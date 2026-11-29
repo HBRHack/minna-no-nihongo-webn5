@@ -6181,7 +6181,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261128-v31").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261129-v32").catch(() => {});
       });
     }
   }

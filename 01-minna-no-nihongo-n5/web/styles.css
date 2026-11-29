@@ -277,6 +277,19 @@ body.hide-romaji .romaji { display: none; }
   font-size: 12px;
 }
 
+.sidebar-nav-grid .sidebar-level-link {
+  grid-column: 1 / -1;
+  text-decoration: none;
+  border-color: var(--color-accent-border);
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.sidebar-nav-grid .sidebar-level-link:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
 .sidebar-stats { display: flex; flex-direction: column; gap: 6px; }
 .stat-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
 .stat-label { color: var(--color-ink-muted); font-weight: 600; }
