@@ -19,32 +19,33 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261127-v30">
-  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg?v=20261127-v30">
-  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261127-v30">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261128-v31">
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg?v=20261128-v31">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=20261128-v31">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./mobile.css?v=20261127-v30">
+  <link rel="stylesheet" href="./mobile.css?v=20261128-v31">
 </head>
 <body>
-  <div class="m-header-wrap">
-    <header class="m-topbar" role="banner">
-      <div class="m-brand">
-        <span class="m-brand-mark" aria-hidden="true">み</span>
-        <div class="m-brand-text">
-          <span class="m-brand-title">Minna N5 <span class="m-pill-mini">Mobile</span></span>
-          <span class="m-brand-sub" id="mHeaderSub">Kotoba · Swipe, Tabel, &amp; Flip Kartu</span>
-        </div>
+  <header class="m-topbar" role="banner">
+    <div class="m-brand">
+      <span class="m-brand-mark" aria-hidden="true">み</span>
+      <div class="m-brand-text">
+        <span class="m-brand-title">Minna N5</span>
+        <span class="m-brand-sub" id="mHeaderSub">Kotoba · Swipe, Tabel, &amp; Flip Kartu</span>
       </div>
-      <div class="m-top-actions">
-        <button type="button" class="m-top-pill m-top-pill-accent" id="btnMobInstallPwa" title="Pasang Aplikasi Mode Mobile (Offline)">📲 App</button>
-        <button type="button" class="m-top-pill" id="btnMobTheme" title="Ganti Tema Gelap / Terang">🌙</button>
-        <button type="button" class="m-top-pill" id="btnMobRomaji" title="Tampilkan / Sembunyikan Romaji">R:ON</button>
-        <button type="button" class="m-top-pill" id="btnMobPcMode" title="Buka Versi PC untuk Materi Bab 1–25 &amp; Tes Akhir">💻 PC</button>
-      </div>
-    </header>
+    </div>
+    <div class="m-top-actions">
+      <button type="button" class="m-top-pill m-top-pill-accent" id="btnMobInstallPwa" title="Pasang Aplikasi Mode Mobile (Offline)">📲</button>
+      <button type="button" class="m-top-pill" id="btnMobProfile" title="Ubah Nama &amp; Ganti Profil Belajar">👤</button>
+      <button type="button" class="m-top-pill" id="btnMobTheme" title="Ganti Tema Gelap / Terang">🌙</button>
+      <button type="button" class="m-top-pill" id="btnMobRomaji" title="Tampilkan / Sembunyikan Romaji">R:ON</button>
+      <button type="button" class="m-top-pill" id="btnMobPcMode" title="Buka Versi PC untuk Materi Bab 1–25 &amp; Tes Akhir">💻 PC</button>
+    </div>
+  </header>
 
+  <div class="m-header-wrap">
     <nav class="m-tabbar" id="mTabbar" aria-label="Menu Utama Mobile">
       <button type="button" class="m-tab-btn is-active" data-mtab="kotoba">
         <span class="m-tab-icon" aria-hidden="true">🃏</span>
@@ -75,25 +76,37 @@
 
   <div class="m-install-hint" id="mInstallHint" hidden></div>
 
+  <div class="m-modal-overlay" id="mProfileModal" hidden role="dialog" aria-modal="true" aria-labelledby="mProfileTitle">
+    <div class="m-modal-card">
+      <div class="m-modal-head">
+        <div>
+          <p class="m-eyebrow">PROFIL LOKAL (SINKRON PC &amp; MOBILE)</p>
+          <h2 id="mProfileTitle" style="margin:2px 0 0; font-size:16px;">Profil Belajar</h2>
+        </div>
+        <button type="button" class="m-top-pill" id="btnCloseMobProfile" aria-label="Tutup Profil">✕</button>
+      </div>
+      <div class="m-modal-body" id="mProfileBody"></div>
+    </div>
+  </div>
+
   <main class="m-main" id="mApp" aria-live="polite"></main>
 
   <footer class="m-pc-focus-banner">
     <p>
-      <strong>Fokus Mode Mobile:</strong> Kotoba, Kuis Kotoba, Kuis Modul (Flash/Rapid), Kaiwa, Referensi (11), &amp; Kana. Untuk <strong>Materi Pembahasan Tata Bahasa, Rumus Cepat, &amp; Tes Akhir Gabungan Bab 1–25</strong>, buka di <strong>PC / Laptop</strong>.
+      <strong>Fokus Mode Mobile:</strong> Kotoba, Kuis Kotoba, Kuis Modul (Flash/Rapid), Kaiwa, Referensi (12), &amp; Kana. Untuk <strong>Materi Pembahasan Tata Bahasa, Rumus Cepat, &amp; Tes Akhir Gabungan Bab 1–25</strong>, buka di <strong>PC / Laptop</strong>.
     </p>
-    <button type="button" class="m-btn-soft" id="btnBannerGoPc" style="width:100%;">💻 Buka Versi PC</button>
   </footer>
 
   <!-- Data ringan khusus Mobile: Kuis Modul mengambil JSON bank per bab secara on-demand tanpa memuat Modul Tata Bahasa -->
-  <script src="../data/kana-dasar.js?v=20261127-v30"></script>
-  <script src="../data/kotoba-1-25.js?v=20261127-v30"></script>
-  <script src="../data/kaiwa-01-05.js?v=20261127-v30"></script>
-  <script src="../data/kaiwa-06-10.js?v=20261127-v30"></script>
-  <script src="../data/kaiwa-11-15.js?v=20261127-v30"></script>
-  <script src="../data/kaiwa-16-20.js?v=20261127-v30"></script>
-  <script src="../data/kaiwa-21-25.js?v=20261127-v30"></script>
-  <script src="../data/referensi-minna.js?v=20261127-v30"></script>
-  <script src="../shared-core.js?v=20261127-v30"></script>
-  <script src="./mobile.js?v=20261127-v30"></script>
+  <script src="../data/kana-dasar.js?v=20261128-v31"></script>
+  <script src="../data/kotoba-1-25.js?v=20261128-v31"></script>
+  <script src="../data/kaiwa-01-05.js?v=20261128-v31"></script>
+  <script src="../data/kaiwa-06-10.js?v=20261128-v31"></script>
+  <script src="../data/kaiwa-11-15.js?v=20261128-v31"></script>
+  <script src="../data/kaiwa-16-20.js?v=20261128-v31"></script>
+  <script src="../data/kaiwa-21-25.js?v=20261128-v31"></script>
+  <script src="../data/referensi-minna.js?v=20261128-v31"></script>
+  <script src="../shared-core.js?v=20261128-v31"></script>
+  <script src="./mobile.js?v=20261128-v31"></script>
 </body>
 </html>

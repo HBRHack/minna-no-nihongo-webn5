@@ -5475,7 +5475,11 @@
       </section>
 
       <section class="profile-section">
-        <h3>2. Ganti / Tambah Profil Lokal (Jika 1 Laptop Dipakai Bergantian)</h3>
+        <h3>2. Ubah Nama, Ganti, &amp; Tambah Profil Lokal</h3>
+        <form class="profile-create-row" id="renameProfileForm" style="margin-bottom:10px;">
+          <input type="text" class="profile-input" id="renameProfileInput" maxlength="30" value="${esc(prof.name)}" placeholder="Ubah nama profil aktif...">
+          <button type="submit" class="btn-secondary">✏️ Ubah Nama</button>
+        </form>
         <div class="profile-list">
           ${allProfiles.map((p) => {
             const isAct = p.id === prof.id;
@@ -5601,6 +5605,22 @@
         }
       });
     });
+
+    const renameForm = document.getElementById("renameProfileForm");
+    if (renameForm) {
+      renameForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("renameProfileInput");
+        const nextName = (input && input.value ? input.value : "").trim();
+        if (!nextName || nextName === activeProfile().name) return;
+        activeProfile().name = nextName;
+        persistProfiles();
+        updateTopProfileLabel();
+        state.profileFeedbackMsg = `✓ Nama profil diubah menjadi "${nextName}".`;
+        refreshActiveView();
+        renderProfileModalBody();
+      });
+    }
 
     document.getElementById("createProfileForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -6161,7 +6181,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261127-v30").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261128-v31").catch(() => {});
       });
     }
   }

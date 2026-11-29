@@ -2346,6 +2346,202 @@
     }
   }
 
+  // ===== MOBILE PROFILE MANAGER (UBAH NAMA · GANTI · TAMBAH · BACKUP) =====
+  let mobProfileMsg = "";
+
+  function createEmptyMobileProfile(id, name) {
+    return {
+      id,
+      name,
+      userMode: "teman",
+      chapters: {},
+      kana: {},
+      refs: {},
+      kotoba: { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {} },
+      finalExam: null,
+      wrongBank: {},
+      seenBankIds: {}
+    };
+  }
+
+  function openMobileProfileModal() {
+    const modal = document.getElementById("mProfileModal");
+    if (!modal) return;
+    mobProfileMsg = "";
+    modal.hidden = false;
+    renderMobileProfileModal();
+  }
+
+  function closeMobileProfileModal() {
+    const modal = document.getElementById("mProfileModal");
+    if (modal) modal.hidden = true;
+  }
+
+  function renderMobileProfileModal() {
+    const body = document.getElementById("mProfileBody");
+    if (!body) return;
+    const prof = activeProfile();
+    const allProfiles = Object.values(profileStore.profiles);
+    const modulDone = Object.keys(prof.chapters || {}).filter((k) => prof.chapters[k] && prof.chapters[k].bestPct >= 80).length;
+    const refDone = REFERENCES.filter((r) => prof.refs[r.id] && prof.refs[r.id].bestPct >= 80).length;
+
+    body.innerHTML = `
+      ${mobProfileMsg ? `<div class="m-feedback is-ok">${esc(mobProfileMsg)}</div>` : ""}
+      <div class="m-desktop-note">
+        <strong>Profil Aktif:</strong> ${esc(prof.name)} · Modul Tuntas: <strong>${modulDone}/25</strong> · Kotoba Hafal: <strong>${prof.kotoba.masteredIds.length}</strong> · Referensi: <strong>${refDone}/${REFERENCES.length}</strong>
+      </div>
+
+      <div class="m-setting-group">
+        <span class="m-setting-label">✏️ Ubah Nama Profil Aktif</span>
+        <form class="m-recall-form" id="mRenameProfileForm">
+          <input type="text" class="m-text-input" id="mRenameProfileInput" maxlength="30" value="${esc(prof.name)}" placeholder="Nama profil baru...">
+          <button type="submit" class="m-btn-soft" style="width:100%;">✏️ Simpan Nama Profil</button>
+        </form>
+      </div>
+
+      <div class="m-setting-group">
+        <span class="m-setting-label">🔄 Ganti / Hapus Profil</span>
+        ${allProfiles.map((p) => {
+          const isAct = p.id === prof.id;
+          const bCnt = Object.keys(p.chapters || {}).length;
+          return `
+            <div class="m-prof-row ${isAct ? "is-active" : ""}">
+              <div style="min-width:0;">
+                <strong style="font-size:13.5px;">${esc(p.name)}</strong>
+                <div style="font-size:11.5px; color:var(--color-ink-muted);">${isAct ? "Aktif sekarang · " : ""}${bCnt} bab tersimpan · ${((p.kotoba && p.kotoba.masteredIds) || []).length} kata</div>
+              </div>
+              <div style="display:flex; gap:5px; flex-shrink:0;">
+                ${!isAct ? `<button type="button" class="m-chip is-active" data-mswitch="${esc(p.id)}">Pakai</button>` : ""}
+                ${allProfiles.length > 1 && !isAct ? `<button type="button" class="m-chip is-warn" data-mdel="${esc(p.id)}">Hapus</button>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="m-setting-group">
+        <span class="m-setting-label">➕ Buat Profil Baru (0% Bersih)</span>
+        <form class="m-recall-form" id="mCreateProfileForm">
+          <input type="text" class="m-text-input" id="mNewProfileName" maxlength="30" placeholder="Nama profil baru (mis. Budi)">
+          <button type="submit" class="m-btn-primary" style="width:100%;">+ Buat &amp; Pakai Profil</button>
+        </form>
+      </div>
+
+      <div class="m-setting-group">
+        <span class="m-setting-label">💾 Cadangan Skor (.json)</span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="m-btn-soft" id="btnMobExportJson" style="flex:1;">⬇️ Download</button>
+          <button type="button" class="m-btn-soft" id="btnMobImportJson" style="flex:1;">⬆️ Import</button>
+          <input type="file" id="mImportJsonInput" accept=".json,application/json" hidden>
+        </div>
+      </div>
+    `;
+
+    const renameForm = document.getElementById("mRenameProfileForm");
+    if (renameForm) {
+      renameForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("mRenameProfileInput");
+        const nextName = (inp && inp.value ? inp.value : "").trim();
+        if (!nextName || nextName === activeProfile().name) return;
+        activeProfile().name = nextName;
+        persistProfile();
+        mobProfileMsg = `✓ Nama profil diubah menjadi "${nextName}".`;
+        renderMobileProfileModal();
+      });
+    }
+
+    body.querySelectorAll("[data-mswitch]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.mswitch;
+        if (!profileStore.profiles[id]) return;
+        profileStore.activeId = id;
+        persistProfile();
+        mobProfileMsg = `✓ Beralih ke profil "${activeProfile().name}".`;
+        renderCurrentTab();
+        renderMobileProfileModal();
+      });
+    });
+
+    body.querySelectorAll("[data-mdel]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.mdel;
+        if (id === profileStore.activeId || !profileStore.profiles[id]) return;
+        const removed = profileStore.profiles[id].name;
+        delete profileStore.profiles[id];
+        persistProfile();
+        mobProfileMsg = `Profil "${removed}" dihapus.`;
+        renderMobileProfileModal();
+      });
+    });
+
+    const createForm = document.getElementById("mCreateProfileForm");
+    if (createForm) {
+      createForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("mNewProfileName");
+        const name = (inp && inp.value ? inp.value : "").trim();
+        if (!name) return;
+        const newId = `p_${Date.now()}`;
+        profileStore.profiles[newId] = createEmptyMobileProfile(newId, name);
+        profileStore.activeId = newId;
+        persistProfile();
+        mobProfileMsg = `✓ Profil baru "${name}" dibuat & diaktifkan!`;
+        renderCurrentTab();
+        renderMobileProfileModal();
+      });
+    }
+
+    const btnExp = document.getElementById("btnMobExportJson");
+    if (btnExp && typeof Blob !== "undefined" && typeof URL !== "undefined" && typeof URL.createObjectURL === "function") {
+      btnExp.addEventListener("click", () => {
+        const payload = { app: "minna-no-nihongo-n5", version: 3, exportedAt: new Date().toISOString(), profile: activeProfile() };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `minna-n5-${activeProfile().name.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "backup"}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      });
+    }
+
+    const btnImp = document.getElementById("btnMobImportJson");
+    const impIn = document.getElementById("mImportJsonInput");
+    if (btnImp && impIn) {
+      btnImp.addEventListener("click", () => impIn.click());
+      impIn.addEventListener("change", () => {
+        const file = impIn.files && impIn.files[0];
+        if (!file || typeof FileReader === "undefined") return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            const imp = parsed.profile || parsed;
+            if (!imp || typeof imp !== "object") return;
+            const cur = activeProfile();
+            cur.chapters = imp.chapters || {};
+            cur.kana = imp.kana || {};
+            cur.refs = imp.refs || {};
+            if (imp.kotoba) cur.kotoba = imp.kotoba;
+            if (imp.seenBankIds) cur.seenBankIds = imp.seenBankIds;
+            ensureProfileShapes(cur);
+            persistProfile();
+            mobProfileMsg = `✓ Backup berhasil di-import ke "${cur.name}".`;
+            renderCurrentTab();
+            renderMobileProfileModal();
+          } catch {
+            mobProfileMsg = "File backup JSON tidak valid.";
+            renderMobileProfileModal();
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+  }
+
   function init() {
     applyTheme(state.theme);
     detectJaVoices();
@@ -2360,6 +2556,12 @@
     document.querySelectorAll("#mTabbar [data-mtab]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
 
     const dev = getDeviceInfo();
+    const bProf = document.getElementById("btnMobProfile");
+    if (bProf) bProf.addEventListener("click", openMobileProfileModal);
+    const bCloseProf = document.getElementById("btnCloseMobProfile");
+    if (bCloseProf) bCloseProf.addEventListener("click", closeMobileProfileModal);
+    const mProfModal = document.getElementById("mProfileModal");
+    if (mProfModal) mProfModal.addEventListener("click", (e) => { if (e.target === mProfModal) closeMobileProfileModal(); });
     const bTheme = document.getElementById("btnMobTheme");
     if (bTheme) bTheme.addEventListener("click", () => { applyTheme(state.theme === "dark" ? "light" : "dark"); renderTopBarSync(); });
     const bRom = document.getElementById("btnMobRomaji");
@@ -2368,11 +2570,6 @@
     if (bPc) {
       bPc.hidden = Boolean(dev.isHardPhone);
       bPc.addEventListener("click", goPcDesktop);
-    }
-    const bBannerPc = document.getElementById("btnBannerGoPc");
-    if (bBannerPc) {
-      bBannerPc.hidden = Boolean(dev.isHardPhone);
-      bBannerPc.addEventListener("click", goPcDesktop);
     }
 
     document.addEventListener("click", (e) => {

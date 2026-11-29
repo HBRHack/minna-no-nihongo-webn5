@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261127-v30";
+  const ASSET_VERSION = "20261128-v31";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {

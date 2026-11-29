@@ -264,6 +264,19 @@ body.hide-romaji .romaji { display: none; }
   gap: 10px;
 }
 
+.sidebar-nav-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.sidebar-nav-grid .pill-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
 .sidebar-stats { display: flex; flex-direction: column; gap: 6px; }
 .stat-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; }
 .stat-label { color: var(--color-ink-muted); font-weight: 600; }

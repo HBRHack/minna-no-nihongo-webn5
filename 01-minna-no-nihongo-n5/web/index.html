@@ -46,13 +46,13 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261127-v30">
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261127-v30">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20261127-v30">
+  <link rel="manifest" href="./manifest.webmanifest?v=20261128-v31">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261128-v31">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20261128-v31">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261127-v30">
+  <link rel="stylesheet" href="./styles.css?v=20261128-v31">
 </head>
 <body>
   <header class="topbar" role="banner">
@@ -74,34 +74,16 @@
         <span id="themeIcon" aria-hidden="true">🌙</span>
         <span id="themeLabel">Gelap</span>
       </button>
-      <button type="button" class="pill-btn pill-btn-accent" id="btnInstallPwa" hidden title="Pasang aplikasi ke layar utama (offline)">
-        📲 Install App
-      </button>
       <button type="button" class="pill-btn" id="btnToggleRomaji" aria-pressed="true" title="Tampilkan atau sembunyikan Romaji">
         <span class="dot" aria-hidden="true"></span>
         <span id="romajiLabel">Romaji: ON</span>
       </button>
-      <button type="button" class="pill-btn pill-btn-accent" id="btnOpenCheatSheet">
-        <span id="cheatBtnLabel">Rumus Cepat</span>
-      </button>
-      <button type="button" class="pill-btn" id="btnOpenKana">
-        Kana (あ/ア)
-      </button>
-      <button type="button" class="pill-btn" id="btnOpenKotoba">
-        🃏 Kotoba
-      </button>
-      <button type="button" class="pill-btn" id="btnOpenRefs">
-        Referensi (11)
-      </button>
-      <button type="button" class="pill-btn" id="btnStartFinalExam">
-        Tes Akhir (1–25)
-      </button>
-      <button type="button" class="pill-btn pill-btn-subtle" id="btnShowOverview">
-        Peta Bab
-      </button>
       <button type="button" class="pill-btn" id="btnOpenProfile" title="Profil Belajar, Audio Jepang, &amp; Cadangan Skor">
         <span aria-hidden="true">👤</span>
         <span id="topProfileLabel">Profil &amp; Audio</span>
+      </button>
+      <button type="button" class="pill-btn pill-btn-accent" id="btnInstallPwa" hidden title="Pasang aplikasi ke layar utama (offline)">
+        📲 Install App
       </button>
       <button type="button" class="pill-btn pill-btn-subtle" id="btnSwitchToMobile" title="Buka tampilan ringkas khusus HP &amp; Tablet">
         📱 Mobile
@@ -114,6 +96,27 @@
 
     <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab 1 sampai 25">
       <div class="sidebar-header">
+        <div class="sidebar-nav-grid" role="navigation" aria-label="Menu Utama Studio">
+          <button type="button" class="pill-btn pill-btn-subtle" id="btnShowOverview">
+            🗺️ Peta Bab
+          </button>
+          <button type="button" class="pill-btn pill-btn-accent" id="btnOpenCheatSheet">
+            ⚡ <span id="cheatBtnLabel">Rumus Cepat</span>
+          </button>
+          <button type="button" class="pill-btn" id="btnOpenKana">
+            🔤 Kana (あ/ア)
+          </button>
+          <button type="button" class="pill-btn" id="btnOpenKotoba">
+            🃏 Kotoba
+          </button>
+          <button type="button" class="pill-btn" id="btnOpenRefs">
+            📚 Referensi (12)
+          </button>
+          <button type="button" class="pill-btn pill-btn-accent" id="btnStartFinalExam">
+            🎯 Tes Akhir
+          </button>
+        </div>
+
         <div class="sidebar-stats">
           <div class="stat-row">
             <span class="stat-label">Progres Tuntas (≥80%)</span>
@@ -123,10 +126,6 @@
             <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
           </div>
         </div>
-
-        <button type="button" class="pill-btn pill-btn-accent" id="btnSidebarFinalExam" style="width:100%; justify-content:center; margin-top:8px;">
-          🎯 Tes Akhir Gabungan (Bab 1–25)
-        </button>
 
         <div class="sort-toggle" id="sidebarSortToggle" role="tablist" aria-label="Urutan bab" hidden>
           <button type="button" class="sort-btn" id="btnSortPriority" data-sort="priority" role="tab" aria-selected="false">
@@ -205,50 +204,50 @@
   <!-- Urutan Script: Bab 1–16, Bab 17 ASLI, Bab 18–25, Soal Ekstra, Kana, Kotoba, Referensi (11), Tes Akhir, Bank Bab 1-25, App -->
   <!-- Versi ?v=... wajib naik setiap kali file diubah agar browser tidak memakai cache lama. -->
   <script>window.MNN_MODULES = []; window.MNN_EXTRA_QUESTIONS = {}; window.MNN_BANK = {};</script>
-  <script src="./data/modul-01-05.js?v=20261127-v30"></script>
-  <script src="./data/modul-06-10.js?v=20261127-v30"></script>
-  <script src="./data/modul-11-16.js?v=20261127-v30"></script>
-  <script src="./data/bab-17.js?v=20261127-v30"></script>
-  <script src="./data/modul-18-25.js?v=20261127-v30"></script>
-  <script src="./data/soal-ekstra-merah-oranye.js?v=20261127-v30"></script>
-  <script src="./data/soal-ekstra-hijau.js?v=20261127-v30"></script>
-  <script src="./data/soal-ekstra-kuning-a.js?v=20261127-v30"></script>
-  <script src="./data/soal-ekstra-kuning-b.js?v=20261127-v30"></script>
-  <script src="./data/kana-dasar.js?v=20261127-v30"></script>
-  <script src="./data/kotoba-1-25.js?v=20261127-v30"></script>
-  <script src="./data/kaiwa-01-05.js?v=20261127-v30"></script>
-  <script src="./data/kaiwa-06-10.js?v=20261127-v30"></script>
-  <script src="./data/kaiwa-11-15.js?v=20261127-v30"></script>
-  <script src="./data/kaiwa-16-20.js?v=20261127-v30"></script>
-  <script src="./data/kaiwa-21-25.js?v=20261127-v30"></script>
-  <script src="./data/referensi-minna.js?v=20261127-v30"></script>
-  <script src="./data/tes-akhir-1-25.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-01.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-02.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-03.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-04.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-05.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-06.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-07.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-08.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-09.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-10.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-11.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-12.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-13.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-14.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-15.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-16.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-17.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-18.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-19.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-20.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-21.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-22.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-23.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-24.js?v=20261127-v30"></script>
-  <script src="./data/bank/bab-25.js?v=20261127-v30"></script>
-  <script src="./shared-core.js?v=20261127-v30"></script>
-  <script src="./app.js?v=20261127-v30"></script>
+  <script src="./data/modul-01-05.js?v=20261128-v31"></script>
+  <script src="./data/modul-06-10.js?v=20261128-v31"></script>
+  <script src="./data/modul-11-16.js?v=20261128-v31"></script>
+  <script src="./data/bab-17.js?v=20261128-v31"></script>
+  <script src="./data/modul-18-25.js?v=20261128-v31"></script>
+  <script src="./data/soal-ekstra-merah-oranye.js?v=20261128-v31"></script>
+  <script src="./data/soal-ekstra-hijau.js?v=20261128-v31"></script>
+  <script src="./data/soal-ekstra-kuning-a.js?v=20261128-v31"></script>
+  <script src="./data/soal-ekstra-kuning-b.js?v=20261128-v31"></script>
+  <script src="./data/kana-dasar.js?v=20261128-v31"></script>
+  <script src="./data/kotoba-1-25.js?v=20261128-v31"></script>
+  <script src="./data/kaiwa-01-05.js?v=20261128-v31"></script>
+  <script src="./data/kaiwa-06-10.js?v=20261128-v31"></script>
+  <script src="./data/kaiwa-11-15.js?v=20261128-v31"></script>
+  <script src="./data/kaiwa-16-20.js?v=20261128-v31"></script>
+  <script src="./data/kaiwa-21-25.js?v=20261128-v31"></script>
+  <script src="./data/referensi-minna.js?v=20261128-v31"></script>
+  <script src="./data/tes-akhir-1-25.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-01.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-02.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-03.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-04.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-05.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-06.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-07.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-08.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-09.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-10.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-11.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-12.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-13.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-14.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-15.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-16.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-17.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-18.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-19.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-20.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-21.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-22.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-23.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-24.js?v=20261128-v31"></script>
+  <script src="./data/bank/bab-25.js?v=20261128-v31"></script>
+  <script src="./shared-core.js?v=20261128-v31"></script>
+  <script src="./app.js?v=20261128-v31"></script>
 </body>
 </html>

@@ -569,5 +569,77 @@ window.MNN_REFERENCES = [
       { id: "rsur_9", type: "input", badge: "Ketik · Memesan", prompt: "Ketik cara menunjuk barang/menu yang ingin kamu beli atau pesan: 「Yang ini tolong」 → （　　　）ください。", promptRomaji: "( ___ ) kudasai.", sub: "Ketik 'yang ini + partikel を' dalam Hiragana atau Romaji.", placeholder: "Ketik: これを atau kore o", accepted: ["これを", "kore o", "koreo", "kore wo"], displayAnswer: "これを (kore o)", explain: "BENAR: これを ください! (atau これを おねがいします!)" },
       { id: "rsur_10", type: "input", badge: "Ketik · Tanda Diskon", prompt: "Di supermarket malam hari sering ada stiker 「無料」 (gratis) dan 「半額」. Apa arti kata 「無料 (むりょう)」?", promptRomaji: "muryou = ?", sub: "Ketik 1 kata dalam bahasa Indonesia.", placeholder: "Ketik: gratis", accepted: ["gratis", "cuma-cuma"], displayAnswer: "gratis", explain: "BENAR: 無料 (むりょう) = gratis; 有料 (ゆうりょう) = berbayar; 半額 (はんがく) = setengah harga (diskon 50%)!" }
     ]
+  },
+
+  // ==================== 12. AISATSU LENGKAP (SALAM, KABAR, & UCAPAN SELAMAT) ====================
+  {
+    id: "aisatsu",
+    icon: "🙏",
+    title: "Aisatsu: Salam Harian, Kabar & Ucapan Selamat (挨拶)",
+    refSource: "Bab 1–25 & Salam Budaya Wajib Jepang",
+    summary: "Salam pagi/siang/malam/tidur, pergi & pulang rumah, kabar/kesehatan, makan, ucapan selamat (ultah, lulus, nikah, tahun baru), kerja keras, semangat & belasungkawa.",
+    tip: "Ingat pasangan salam yang tidak boleh tertukar: yang pergi mengucap いってきます (yang tinggal membalas いってらっしゃい); yang pulang mengucap ただいま (yang di rumah membalas おかえりなさい)!",
+    groups: [
+      {
+        name: "Salam Waktu (Pagi, Siang, Malam, & Tidur)",
+        items: [
+          { jp: "おはようございます / おはよう", kanji: "お早うございます", romaji: "ohayou gozaimasu / ohayou", arti: "selamat pagi (sopan ke guru/atasan · kasual ke teman/keluarga)" },
+          { jp: "こんにちは", kanji: "今日は", romaji: "konnichiwa", arti: "selamat siang / halo siang hari" },
+          { jp: "こんばんは", kanji: "今晩は", romaji: "konbanwa", arti: "selamat malam (saat bertemu malam hari)" },
+          { jp: "おやすみなさい / おやすみ", kanji: "お休みなさい", romaji: "oyasuminasai / oyasumi", arti: "selamat tidur / selamat beristirahat malam" }
+        ]
+      },
+      {
+        name: "Berangkat, Pulang Rumah, Tamu & Selamat Datang",
+        items: [
+          { jp: "いってきます ↔ いってらっしゃい", kanji: "行ってきます ↔ 行ってらっしゃい", romaji: "ittekimasu ↔ itterasshai", arti: "saya pergi/berangkat dulu ↔ hati-hati di jalan / selamat jalan" },
+          { jp: "ただいま ↔ おかえりなさい（おかえり）", kanji: "只今 ↔ お帰りなさい", romaji: "tadaima ↔ okaerinasai (okaeri)", arti: "saya sudah pulang ↔ selamat datang kembali di rumah" },
+          { jp: "ようこそ / いらっしゃい（ませ）", kanji: "—", romaji: "youkoso / irasshai(mase)", arti: "selamat datang (acara/kota · tamu di rumah · pelanggan toko)" },
+          { jp: "おじゃまします ↔ よく いらっしゃいました", kanji: "お邪魔します", romaji: "ojama shimasu ↔ yoku irasshaimashita", arti: "permisi masuk bertamu ↔ selamat datang / terima kasih sudah berkunjung" }
+        ]
+      },
+      {
+        name: "Kabar, Lama Tak Jumpa & Kondisi Kesehatan",
+        items: [
+          { jp: "おげんきですか → はい、おかげさまで げんきです", kanji: "お元気ですか → お陰様で元気です", romaji: "ogenki desu ka → hai, okagesama de genki desu", arti: "apa kabar / sehat? → ya, berkat doa Anda saya sehat" },
+          { jp: "おひさしぶりです（ごぶさたしております）", kanji: "お久しぶりです / ご無沙汰しております", romaji: "ohisashiburi desu / gobusata shite orimasu", arti: "lama tidak berjumpa! (sopan ke teman · sangat sopan/formal)" },
+          { jp: "ちょうしは どうですか / だいじょうぶですか", kanji: "調子はどうですか / 大丈夫ですか", romaji: "choushi wa dou desu ka / daijoubu desu ka", arti: "bagaimana kondisinya? / apakah baik-baik saja?" },
+          { jp: "おだいじに（なさってください）", kanji: "お大事に", romaji: "odaiji ni (nasatte kudasai)", arti: "semoga lekas sembuh / jaga kesehatan ya (untuk orang sakit)" }
+        ]
+      },
+      {
+        name: "Ucapan Selamat (Ulang Tahun, Kelulusan, Nikah, Tahun Baru)",
+        items: [
+          { jp: "おたんじょうび おめでとうございます", kanji: "お誕生日おめでとうございます", romaji: "otanjoubi omedetou gozaimasu", arti: "selamat ulang tahun! (kasual: 誕生日おめでとう)" },
+          { jp: "ごそつぎょう おめでとうございます", kanji: "ご卒業おめでとうございます", romaji: "gosotsugyou omedetou gozaimasu", arti: "selamat atas kelulusannya!" },
+          { jp: "ごけっこん おめでとうございます", kanji: "ご結婚おめでとうございます", romaji: "gokekkon omedetou gozaimasu", arti: "selamat menikah!" },
+          { jp: "ごにゅうがく / ごしゅうしょく おめでとうございます", kanji: "ご入学 / ご就職おめでとうございます", romaji: "gonyuugaku / goshuushoku omedetou gozaimasu", arti: "selamat masuk sekolah/kuliah / selamat diterima kerja!" },
+          { jp: "あけましておめでとうございます（ことしもよろしく）", kanji: "明けましておめでとうございます", romaji: "akemashite omedetou gozaimasu", arti: "selamat Tahun Baru! (mohon bantuannya di tahun ini)" }
+        ]
+      },
+      {
+        name: "Makan, Kerja Keras, Semangat & Belasungkawa",
+        items: [
+          { jp: "いただきます ↔ ごちそうさまでした", kanji: "頂きます ↔ ご馳走様でした", romaji: "itadakimasu ↔ gochisousama deshita", arti: "selamat makan (sebelum makan) ↔ terima kasih atas makanannya (sesudah makan)" },
+          { jp: "かんぱい！", kanji: "乾杯！", romaji: "kanpai!", arti: "bersulang! / cheers!" },
+          { jp: "おつかれさまでした / おさきに しつれいします", kanji: "お疲れ様でした / お先に失礼します", romaji: "otsukaresama deshita / osaki ni shitsurei shimasu", arti: "terima kasih kerja kerasnya / saya izin pulang duluan" },
+          { jp: "おせわに なりました / よろしく おねがいします", kanji: "お世話になりました / お願いします", romaji: "osewa ni narimashita / yoroshiku onegaishimasu", arti: "terima kasih atas bantuannya / mohon kerja samanya" },
+          { jp: "がんばりましょう！ / がんばってください", kanji: "頑張りましょう / 頑張って下さい", romaji: "ganbarimashou! / ganbatte kudasai", arti: "mari kita berusaha semangat! / semangat ya!" },
+          { jp: "ごしゅうしょうさまです（おみまい もうしあげます）", kanji: "ご愁傷様です / お見舞い申し上げます", romaji: "goshuushousama desu / omimai moushiagemasu", arti: "turut berduka cita (atas kematian) / semoga tabah atas musibah/sakit" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rais_1", type: "mcq", badge: "Aisatsu · Rumah", prompt: "Saat kamu berangkat keluar rumah ke sekolah/kantor, kamu mengucap 「いってきます」. Keluarga di rumah membalas...", promptRomaji: "Ittekimasu → ?", sub: "Berangkat ↔ hati-hati di jalan.", options: [{ jp: "おかえりなさい", romaji: "okaerinasai" }, { jp: "いってらっしゃい", romaji: "itterasshai" }, { jp: "おじゃまします", romaji: "ojama shimasu" }, { jp: "ただいま", romaji: "tadaima" }], answer: 1, explain: "BENAR: いってきます dibalas いってらっしゃい!" },
+      { id: "rais_2", type: "mcq", badge: "Aisatsu · Pulang", prompt: "Kamu baru tiba kembali di rumah dan membuka pintu. Kamu mengucap 「（　　　）」, lalu keluarga menjawab 「おかえりなさい」.", promptRomaji: "? → Okaerinasai", sub: "Saya sudah pulang = ?", options: [{ jp: "いってきます", romaji: "ittekimasu" }, { jp: "ただいま", romaji: "tadaima" }, { jp: "おやすみなさい", romaji: "oyasuminasai" }, { jp: "ごちそうさまでした", romaji: "gochisousama deshita" }], answer: 1, explain: "BENAR: ただいま (saya pulang) → おかえりなさい (selamat datang kembali)!" },
+      { id: "rais_3", type: "mcq", badge: "Aisatsu · Tidur", prompt: "Sebelum pergi tidur malam hari, salam yang tepat diucapkan adalah...", promptRomaji: "Selamat tidur = ?", sub: "Bukan こんばんは (selamat malam saat bertemu).", options: [{ jp: "おはようございます", romaji: "ohayou gozaimasu" }, { jp: "こんにちは", romaji: "konnichiwa" }, { jp: "おやすみなさい", romaji: "oyasuminasai" }, { jp: "いらっしゃいませ", romaji: "irasshaimase" }], answer: 2, explain: "BENAR: おやすみなさい = selamat tidur / beristirahat!" },
+      { id: "rais_4", type: "mcq", badge: "Aisatsu · Kabar", prompt: "Teman lama bertanya 「おげんきですか。」 Jawaban sopan standar Bahasa Jepang adalah...", promptRomaji: "Ogenki desu ka → ?", sub: "Memakai frasa 'berkat doa Anda'.", options: [{ jp: "はい、おかげさまで げんきです。", romaji: "Hai, okagesama de genki desu." }, { jp: "おだいじに。", romaji: "Odaiji ni." }, { jp: "ごちそうさまでした。", romaji: "Gochisousama deshita." }, { jp: "いってらっしゃい。", romaji: "Itterasshai." }], answer: 0, explain: "BENAR: はい、おかげさまで げんきです (Ya, berkat Anda saya sehat)!" },
+      { id: "rais_5", type: "mcq", badge: "Aisatsu · Sakit", prompt: "Rekanmu sedang demam dan ingin beristirahat di rumah. Ucapan kepedulian yang tepat adalah...", promptRomaji: "Semoga lekas sembuh = ?", sub: "Ungkapan untuk orang sakit.", options: [{ jp: "おめでとうございます", romaji: "omedetou gozaimasu" }, { jp: "おだいじに", romaji: "odaiji ni" }, { jp: "いただきます", romaji: "itadakimasu" }, { jp: "ようこそ", romaji: "youkoso" }], answer: 1, explain: "BENAR: おだいじに (semoga lekas sembuh / jaga kesehatan)!" },
+      { id: "rais_6", type: "mcq", badge: "Aisatsu · Selamat Ultah", prompt: "Bagaimana mengucapkan 「Selamat Ulang Tahun!」 dengan sopan dalam bahasa Jepang?", promptRomaji: "Ulang tahun = たんじょうび", sub: "お + kata benda + おめでとうございます.", options: [{ jp: "ごそつぎょう おめでとうございます", romaji: "gosotsugyou omedetou gozaimasu" }, { jp: "おたんじょうび おめでとうございます", romaji: "otanjoubi omedetou gozaimasu" }, { jp: "あけましておめでとうございます", romaji: "akemashite omedetou gozaimasu" }, { jp: "ごけっこん おめでとうございます", romaji: "gokekkon omedetou gozaimasu" }], answer: 1, explain: "BENAR: おたんじょうび おめでとうございます!" },
+      { id: "rais_7", type: "mcq", badge: "Aisatsu · Kelulusan", prompt: "Temanmu baru saja lulus wisuda kuliah. Ucapan selamat yang tepat adalah...", promptRomaji: "Lulus = そつぎょう", sub: "Cek kata kerja/benda kelulusan!", options: [{ jp: "ごそつぎょう おめでとうございます", romaji: "gosotsugyou omedetou gozaimasu" }, { jp: "ごけっこん おめでとうございます", romaji: "gokekkon omedetou gozaimasu" }, { jp: "ごしゅうしょうさまです", romaji: "goshuushousama desu" }, { jp: "おひさしぶりです", romaji: "ohisashiburi desu" }], answer: 0, explain: "BENAR: ごそつぎょう おめでとうございます = Selamat atas kelulusannya!" },
+      { id: "rais_8", type: "mcq", badge: "Aisatsu · Duka", prompt: "Saat mendengar berita duka ada anggota keluarga kenalan Jepang meninggal dunia, ucapan belasungkawa resminya adalah...", promptRomaji: "Turut berduka cita = ?", sub: "Jangan salah ucap おめでとう atau おだいじに!", options: [{ jp: "ごしゅうしょうさまです", romaji: "goshuushousama desu" }, { jp: "かんぱい", romaji: "kanpai" }, { jp: "おじゃまします", romaji: "ojama shimasu" }, { jp: "いらっしゃいませ", romaji: "irasshaimase" }], answer: 0, explain: "BENAR: ごしゅうしょうさまです (Turut berduka cita sedalam-dalamnya)." },
+      { id: "rais_9", type: "input", badge: "Ketik · Sebelum Makan", prompt: "Ketik ucapan yang wajib diucapkan tepat SEBELUM mulai makan/minum di Jepang!", promptRomaji: "Selamat makan = ?", sub: "Ketik Hiragana atau Romaji.", placeholder: "Ketik: いただきます atau itadakimasu", accepted: ["いただきます", "itadakimasu"], displayAnswer: "いただきます (itadakimasu)", explain: "BENAR: いただきます (sebelum makan), lalu sesudah makan → ごちそうさまでした!" },
+      { id: "rais_10", type: "input", badge: "Ketik · Lama Tak Jumpa", prompt: "Ketik salam 「Lama tidak berjumpa!」 dalam bahasa Jepang (pakai ひさしぶり)!", promptRomaji: "o + hisashiburi + desu", sub: "Ketik Hiragana atau Romaji.", placeholder: "Ketik: おひさしぶりです atau ohisashiburi desu", accepted: ["おひさしぶりです", "ohisashiburi desu", "ohisashiburi"], displayAnswer: "おひさしぶりです (ohisashiburi desu)", explain: "BENAR: おひさしぶりです!" }
+    ]
   }
 ];
