@@ -38,7 +38,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261127-v29";
+  const BANK_VERSION = ASSET_VERSION || "20261201-v34";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -409,6 +409,107 @@
     kanaQuizCorrect: 0
   };
 
+  // ===== URL ROUTING (hash) =====
+  // Rute Mobile:
+  //   #/kotoba · #/kquiz · #/modul/12 · #/kaiwa/12 · #/ref/warna[/kuis] · #/kana
+  // Rute PC (#/bab/12/kuis, #/kotoba/12/quiz, #/tes-akhir) tetap diterima dan
+  // dipetakan ke tab terdekat, supaya deep link yang dibuka di HP tidak nyasar.
+  const ROUTER = window.MNN_ROUTER || null;
+  let applyingRoute = true;
+
+  function clampBabRoute(value) {
+    const num = Number(value);
+    if (!Number.isFinite(num) || num < 1 || num > 25) return 1;
+    return Math.round(num);
+  }
+
+  function buildRouteFromState() {
+    if (!ROUTER) return "";
+    if (state.tab === "mquiz") return ROUTER.build(["modul", state.mquizBab || 1]);
+    if (state.tab === "kaiwa") return ROUTER.build(["kaiwa", state.kaiwaBab || 1]);
+    if (state.tab === "refs") {
+      const parts = ["ref", state.refId || (REFERENCES[0] && REFERENCES[0].id) || "warna"];
+      if (state.refTab === "kuis") parts.push("kuis");
+      return ROUTER.build(parts);
+    }
+    if (state.tab === "kquiz") return ROUTER.build(["kquiz"]);
+    if (state.tab === "kana") return ROUTER.build(["kana"]);
+    return ROUTER.build(["kotoba"]);
+  }
+
+  function syncRoute(opts) {
+    if (!ROUTER) return;
+    const hash = buildRouteFromState();
+    if (!hash) return;
+    if (applyingRoute) {
+      ROUTER.replace(hash);
+      return;
+    }
+    if (opts && opts.replace) ROUTER.replace(hash);
+    else ROUTER.push(hash);
+  }
+
+  /** Pindah tab tanpa membangun ulang sesi bila tab-nya sudah aktif. */
+  function goTab(tab) {
+    const needsSession = (tab === "kotoba" || tab === "kquiz") && state.kotobaDeck.length === 0;
+    if (state.tab === tab && !needsSession) {
+      renderCurrentTab();
+      return;
+    }
+    switchTab(tab);
+  }
+
+  function applyRoute(parts) {
+    const p = Array.isArray(parts) ? parts : [];
+    const head = String(p[0] || "").toLowerCase();
+    applyingRoute = true;
+    try {
+      if (head === "modul" || head === "bab") {
+        const num = clampBabRoute(p[1]);
+        if (p[2] === "kaiwa") {
+          state.tab = "kaiwa";
+          state.kaiwaBab = num;
+          renderCurrentTab();
+        } else {
+          state.tab = "mquiz";
+          if (state.mquizBab === num && state.mquizDeck.length > 0) renderCurrentTab();
+          else loadModulBank(num, state.mquizModeTag);
+        }
+      } else if (head === "kaiwa") {
+        state.tab = "kaiwa";
+        state.kaiwaBab = clampBabRoute(p[1]);
+        renderCurrentTab();
+      } else if (head === "ref") {
+        const wantMix = p[1] === "mix";
+        const cat = (wantMix ? null : REFERENCES.find((r) => r.id === p[1])) || REFERENCES.find((r) => r.id === state.refId) || REFERENCES[0];
+        const wantQuiz = p[2] === "kuis";
+        const sameRef = state.tab === "refs" && state.refId === cat.id;
+        state.tab = "refs";
+        state.refId = cat.id;
+        if (wantQuiz) {
+          if (!sameRef || state.refTab !== "kuis" || state.refQuizIsMix !== wantMix || state.refQuizDeck.length === 0) {
+            startRefQuiz(cat, wantMix);
+          }
+        } else {
+          state.refTab = "materi";
+        }
+        renderCurrentTab();
+      } else if (head === "kana") {
+        goTab("kana");
+      } else if (head === "kquiz") {
+        goTab("kquiz");
+      } else if (head === "kotoba") {
+        goTab("kotoba");
+      } else {
+        // Termasuk #/tes-akhir (tidak tersedia di Mode Mobile) -> tab Kotoba.
+        goTab("kotoba");
+      }
+    } finally {
+      applyingRoute = false;
+      syncRoute({ replace: true });
+    }
+  }
+
   // ===== SHARED UI BUILDERS (DRY INTERNAL HELPERS) =====
   function getDeviceInfo() {
     return typeof detectDeviceProfile === "function"
@@ -420,7 +521,7 @@
     if (getDeviceInfo().isHardPhone) return;
     stopKaiwaPlayback();
     try { localStorage.setItem(STORAGE_UI_MODE, "desktop"); } catch {}
-    window.location.href = "../?mode=desktop";
+    window.location.href = `../?mode=desktop${window.location.hash || ""}`;
   }
 
   function renderMcqOptionsHtml(items, answered, pickedIdx, correctIdx, dataAttr, optMapper) {
@@ -1799,6 +1900,7 @@
   }
 
   function renderRefsTab(app) {
+    syncRoute();
     const cat = REFERENCES.find((r) => r.id === state.refId) || REFERENCES[0];
     if (!cat) { app.innerHTML = `<div class="m-result-card"><p>Data Referensi tidak tersedia.</p></div>`; return; }
     const prof = activeProfile();
@@ -2279,6 +2381,7 @@
   }
 
   function renderCurrentTab() {
+    syncRoute();
     renderTopBarSync();
     const app = document.getElementById("mApp");
     if (!app) return;
@@ -2549,9 +2652,15 @@
       window.speechSynthesis.addEventListener("voiceschanged", detectJaVoices);
     }
 
-    startKotobaSession("1", "swipe", null, "kotoba");
     rebuildKanaDeck();
-    renderCurrentTab();
+    if (ROUTER) {
+      ROUTER.init("#/kotoba");
+      ROUTER.onChange((parts) => applyRoute(parts));
+      applyRoute(ROUTER.current());
+    } else {
+      startKotobaSession("1", "swipe", null, "kotoba");
+      renderCurrentTab();
+    }
 
     document.querySelectorAll("#mTabbar [data-mtab]").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
 

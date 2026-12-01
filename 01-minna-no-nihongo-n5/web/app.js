@@ -156,7 +156,7 @@
   const REFERENCES = window.MNN_REFERENCES || [];
   const KAIWA_BY_BAB = window.MNN_KAIWA || {};
   const FINAL_EXAM = window.FINAL_EXAM_1_25 || [];
-  const ASSET_VERSION = "20261127-v28";
+  const ASSET_VERSION = "20261201-v34";
   const FINAL_MAX_PER_BAB = 10;
   const FINAL_HARD_CAP = 250;
   const FINAL_BANK_CACHE = {};
@@ -433,6 +433,105 @@
     finalSession: null,
     finalReviewFilter: "all" // 'all' | 'wrong' | 'correct'
   };
+
+  // ===== URL ROUTING (hash) =====
+  // Rute PC:
+  //   #/                    Peta Bab
+  //   #/bab/12              Bab 12 · materi
+  //   #/bab/12/kuis         Bab 12 · kuis
+  //   #/bab/12/kaiwa        Bab 12 · kaiwa
+  //   #/kana[/aturan…]      Modul Kana
+  //   #/kotoba/12/flip      Kotoba (scope + mode)
+  //   #/ref/warna[/kuis]    Referensi
+  //   #/tes-akhir           Tes Akhir
+  // Rute milik Mode Mobile (#/modul/12, #/kquiz) tetap diterima, supaya deep
+  // link dari HP tidak berakhir di halaman kosong.
+  const ROUTER = window.MNN_ROUTER || null;
+  const KANA_TABS = ["hiragana", "katakana", "aturan", "kembar", "kuis"];
+  const KOTOBA_ROUTE_MODES = ["flip", "quiz", "recall", "final"];
+  // Selama render awal / popstate, perubahan state tidak boleh menambah entri history.
+  let applyingRoute = true;
+
+  function buildRouteFromState() {
+    if (!ROUTER) return "";
+    if (state.view === "chapter" && state.selectedNum) {
+      const parts = ["bab", state.selectedNum];
+      if (state.activeTab === "kuis" || state.activeTab === "kaiwa") parts.push(state.activeTab);
+      return ROUTER.build(parts);
+    }
+    if (state.view === "kana") {
+      const sub = state.kanaTab || "hiragana";
+      return ROUTER.build(sub === "hiragana" ? ["kana"] : ["kana", sub]);
+    }
+    if (state.view === "kotoba") {
+      return ROUTER.build(["kotoba", String(state.kotobaScope || "1"), state.kotobaMode || "flip"]);
+    }
+    if (state.view === "references") {
+      const isMix = !!(state.activeRefQuizObj && state.activeRefQuizObj.refId === "mix");
+      const refId = isMix ? "mix" : state.selectedRefId || (REFERENCES[0] && REFERENCES[0].id) || "warna";
+      const parts = ["ref", refId];
+      if (state.refTab === "kuis") parts.push("kuis");
+      return ROUTER.build(parts);
+    }
+    if (state.view === "final_exam") return ROUTER.build(["tes-akhir"]);
+    return ROUTER.build([]);
+  }
+
+  function syncRoute(opts) {
+    if (!ROUTER) return;
+    const hash = buildRouteFromState();
+    if (!hash) return;
+    if (applyingRoute) {
+      ROUTER.replace(hash);
+      return;
+    }
+    if (opts && opts.replace) ROUTER.replace(hash);
+    else ROUTER.push(hash);
+  }
+
+  function applyRoute(parts) {
+    const p = Array.isArray(parts) ? parts : [];
+    const head = String(p[0] || "").toLowerCase();
+    applyingRoute = true;
+    try {
+      if (head === "bab") {
+        const num = Number(p[1]);
+        const tab = p[2] === "kuis" || p[2] === "kaiwa" ? p[2] : "materi";
+        if (getChapter(num)) openChapter(num, tab, { fromHistory: true });
+        else renderOverview();
+      } else if (head === "kana") {
+        openKana(KANA_TABS.includes(p[1]) ? p[1] : "hiragana", { fromHistory: true });
+      } else if (head === "kotoba") {
+        // #/kotoba · #/kotoba/quiz · #/kotoba/12 · #/kotoba/12/quiz
+        let scope = null;
+        let mode = "flip";
+        if (KOTOBA_ROUTE_MODES.includes(p[1])) mode = p[1];
+        else if (p[1]) {
+          scope = p[1];
+          if (KOTOBA_ROUTE_MODES.includes(p[2])) mode = p[2];
+        }
+        openKotobaFlashcard(scope, mode, null, { fromHistory: true });
+      } else if (head === "ref") {
+        const tab = p[2] === "kuis" ? "kuis" : "materi";
+        if (p[1] === "mix" && tab === "kuis") openRefMixQuiz();
+        else openReferences(p[1], tab, { fromHistory: true });
+      } else if (head === "tes-akhir") {
+        openFinalExam({ fromHistory: true });
+      } else if (head === "modul") {
+        // Padanan rute Mode Mobile bila link PC dibuka tanpa gate HP.
+        const num = Number(p[1]);
+        if (getChapter(num)) openChapter(num, "kuis", { fromHistory: true });
+        else renderOverview();
+      } else if (head === "kquiz") {
+        openKotobaFlashcard(null, "quiz", null, { fromHistory: true });
+      } else {
+        renderOverview();
+      }
+    } finally {
+      applyingRoute = false;
+      syncRoute({ replace: true });
+    }
+  }
 
   function activeProfile() {
     const p = profileStore.profiles[profileStore.activeId];
@@ -1230,6 +1329,7 @@
     state.view = "overview";
     state.selectedNum = null;
     updateCheatButtonLabel();
+    syncRoute();
     updateTopProfileLabel();
     renderSidebar();
 
@@ -1415,20 +1515,25 @@
   }
 
   // ===== BUKA SATU BAB =====
-  function openChapter(num, tab) {
+  function openChapter(num, tab, opts) {
     stopKaiwaPlayback();
     const ch = getChapter(num);
     if (!ch) return;
+    const fromHistory = !!(opts && opts.fromHistory);
+    const sameChapter = state.view === "chapter" && state.selectedNum === num;
     state.view = "chapter";
     state.selectedNum = num;
     state.activeTab = tab || "materi";
     state.labIndex = 0;
-    const isBank = !!ch.bankSize;
-    const indices = isBank ? pickSampleIndices(ch) : ch.questions.map((_, i) => i);
-    const quizLabel = isBank
-      ? `${indices.length} Soal Acak dari Bank ${ch.bankSize} Bab ${ch.num}`
-      : `Semua ${ch.questions.length} Soal Murni Bab ${ch.num}`;
-    resetQuiz(indices, quizLabel, false);
+    // Saat Back/Forward ke bab yang sama, jangan acak ulang soal & hapus progres.
+    if (!(fromHistory && sameChapter)) {
+      const isBank = !!ch.bankSize;
+      const indices = isBank ? pickSampleIndices(ch) : ch.questions.map((_, i) => i);
+      const quizLabel = isBank
+        ? `${indices.length} Soal Acak dari Bank ${ch.bankSize} Bab ${ch.num}`
+        : `Semua ${ch.questions.length} Soal Murni Bab ${ch.num}`;
+      resetQuiz(indices, quizLabel, false);
+    }
     updateCheatButtonLabel();
     renderSidebar();
     renderChapterView();
@@ -1451,6 +1556,7 @@
   function renderChapterView() {
     const ch = getChapter(state.selectedNum);
     if (!ch) return;
+    syncRoute();
     const ws = document.getElementById("workspace");
     const prof = activeProfile();
     ensureProfileKotoba(prof);
@@ -2304,8 +2410,9 @@
     resetQuiz(pool.map((_, i) => i), state.activeKanaQuizObj.title, false);
   }
 
-  function openKana(subTab) {
+  function openKana(subTab, opts) {
     stopKaiwaPlayback();
+    const fromHistory = !!(opts && opts.fromHistory);
     state.view = "kana";
     state.selectedNum = null;
     state.kanaTab = subTab || "hiragana";
@@ -2314,7 +2421,7 @@
       state.selectedKana = KANA_DATA.hiraganaRows[0] && KANA_DATA.hiraganaRows[0].cells[0];
     } else if (state.kanaTab === "katakana") {
       state.selectedKana = KANA_DATA.katakanaRows[0] && KANA_DATA.katakanaRows[0].cells[0];
-    } else if (state.kanaTab === "kuis") {
+    } else if (state.kanaTab === "kuis" && (!fromHistory || !state.activeKanaQuizObj)) {
       startKanaQuiz(state.kanaQuizSet || "all");
     }
     updateCheatButtonLabel();
@@ -2324,6 +2431,7 @@
   }
 
   function renderKanaView() {
+    syncRoute();
     const ws = document.getElementById("workspace");
     const savedAll = activeProfile().kana && activeProfile().kana.all;
 
@@ -2591,12 +2699,25 @@
     return pool.slice(start, start + size);
   }
 
-  function openKotobaFlashcard(scope, mode, customIds) {
+  function openKotobaFlashcard(scope, mode, customIds, opts) {
     stopKaiwaPlayback();
+    const fromHistory = !!(opts && opts.fromHistory);
+    const hasCustom = Array.isArray(customIds) && customIds.length > 0;
+    const sameTarget = state.view === "kotoba"
+      && state.kotobaDeck.length > 0
+      && !hasCustom
+      && (!scope || String(state.kotobaScope) === String(scope))
+      && (!mode || state.kotobaMode === mode);
     state.view = "kotoba";
     state.selectedNum = null;
     if (scope) state.kotobaScope = String(scope);
     if (mode) state.kotobaMode = mode;
+    if (fromHistory && sameTarget) {
+      updateCheatButtonLabel();
+      renderSidebar();
+      renderKotobaView();
+      return;
+    }
 
     const prof = activeProfile();
     ensureProfileKotoba(prof);
@@ -2998,6 +3119,7 @@
   }
 
   function renderKotobaView() {
+    syncRoute();
     const ws = document.getElementById("workspace");
     const prof = activeProfile();
     ensureProfileKotoba(prof);
@@ -3549,13 +3671,27 @@
     return REFERENCES.find((r) => r.id === id) || REFERENCES[0];
   }
 
-  function openReferences(refId, tab) {
+  function openReferences(refId, tab, opts) {
     stopKaiwaPlayback();
+    const fromHistory = !!(opts && opts.fromHistory);
+    const nextId = refId || state.selectedRefId;
+    const nextTab = tab || "materi";
+    const sameTarget = state.view === "references"
+      && state.selectedRefId === nextId
+      && state.refTab === nextTab
+      && state.activeRefQuizObj
+      && state.activeRefQuizObj.refId !== "mix";
     state.view = "references";
     state.selectedNum = null;
     if (refId) state.selectedRefId = refId;
-    state.refTab = tab || "materi";
+    state.refTab = nextTab;
     state.activeTab = state.refTab === "kuis" ? "kuis" : "materi";
+    if (fromHistory && sameTarget) {
+      updateCheatButtonLabel();
+      renderSidebar();
+      renderReferencesView();
+      return;
+    }
     const refCat = getRefCategory(state.selectedRefId);
     state.activeRefQuizObj = {
       num: "Ref",
@@ -3572,7 +3708,32 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Kuis acak gabungan semua kategori referensi (dipakai tombol & rute #/ref/mix/kuis).
+  function openRefMixQuiz() {
+    stopKaiwaPlayback();
+    const pool = REFERENCES.flatMap((r) => r.questions);
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 20);
+    state.view = "references";
+    state.selectedNum = null;
+    state.refTab = "kuis";
+    state.activeTab = "kuis";
+    state.activeRefQuizObj = {
+      num: "Ref",
+      isFinalExam: true,
+      isRefQuiz: true,
+      refId: "mix",
+      title: "Kuis Acak Semua Referensi (20 Soal)",
+      questions: shuffled
+    };
+    resetQuiz(shuffled.map((_, i) => i), "Kuis Acak Semua Referensi (20 Soal)", false);
+    updateCheatButtonLabel();
+    renderSidebar();
+    renderReferencesView();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function renderReferencesView() {
+    syncRoute();
     const ws = document.getElementById("workspace");
     const cat = getRefCategory(state.selectedRefId);
     const totalRefQ = REFERENCES.reduce((s, r) => s + r.questions.length, 0);
@@ -3624,28 +3785,13 @@
       btn.addEventListener("click", () => openReferences(btn.dataset.refId, "materi"));
     });
     document.getElementById("tabRefMateri").addEventListener("click", () => {
-      state.refTab = "materi";
-      state.activeTab = "materi";
-      renderReferencesView();
+      openReferences(cat.id, "materi");
     });
     document.getElementById("tabRefKuis").addEventListener("click", () => {
       openReferences(cat.id, "kuis");
     });
     document.getElementById("btnRefMixQuiz").addEventListener("click", () => {
-      const pool = REFERENCES.flatMap((r) => r.questions);
-      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 20);
-      state.refTab = "kuis";
-      state.activeTab = "kuis";
-      state.activeRefQuizObj = {
-        num: "Ref",
-        isFinalExam: true,
-        isRefQuiz: true,
-        refId: "mix",
-        title: "Kuis Acak Semua Referensi (20 Soal)",
-        questions: shuffled
-      };
-      resetQuiz(shuffled.map((_, i) => i), "Kuis Acak Semua Referensi (20 Soal)", false);
-      renderReferencesView();
+      openRefMixQuiz();
     });
 
     if (state.refTab === "materi") {
@@ -4050,8 +4196,12 @@
     `;
   }
 
-  function openFinalExam() {
+  function openFinalExam(opts) {
     stopKaiwaPlayback();
+    if (opts && opts.fromHistory && state.view === "final_exam") {
+      renderFinalExamView();
+      return;
+    }
     clearFinalTimer();
     state.view = "final_exam";
     state.selectedNum = null;
@@ -4071,6 +4221,7 @@
   }
 
   function renderFinalExamView() {
+    syncRoute();
     renderFinalExamHeader();
     if (state.finalPhase === "running" && state.finalSession) {
       renderFinalExamRunning();
@@ -5865,7 +6016,23 @@
       });
     }
 
-    renderOverview();
+    // URL routing: baca hash lebih dulu, baru render.
+    if (ROUTER) {
+      ROUTER.init("#/");
+      ROUTER.onChange((parts) => {
+        if (isFinalExamActive()) {
+          // Tes Akhir sedang berjalan: Back tidak boleh jadi jalan pintas keluar.
+          // push (bukan replace) agar entri tujuan Back tidak ikut tertimpa.
+          ROUTER.push(buildRouteFromState());
+          guardFinalExamExit(() => applyRoute(parts));
+          return;
+        }
+        applyRoute(parts);
+      });
+      applyRoute(ROUTER.current());
+    } else {
+      renderOverview();
+    }
 
     // Delegated TTS Audio handler (stops propagation so parent cards don't flip/trigger)
     document.addEventListener("click", (e) => {
@@ -6181,7 +6348,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261129-v32").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261201-v34").catch(() => {});
       });
     }
   }

@@ -48,6 +48,7 @@ Seluruh aplikasi belajar interaktif tersedia di folder [`web/`](./web/):
 - **11 Kategori Referensi (110 Soal):** Ringkasan partikel, konjugasi, penunjuk, bilangan/waktu, dan pola penting.
 - **Tes Akhir 1–25 Fleksibel:** Ujian gabungan lintas bab dengan pengaturan rentang bab & kuota soal per bab (hingga **250 soal**), dengan opsi koreksi langsung atau koreksi di akhir.
 - **PWA Offline-Ready & Multi-Profil:** Bisa dipasang di HP/desktop (`manifest.webmanifest` + Service Worker [`web/sw.js`](./web/sw.js)) sehingga seluruh fitur inti & audio berjalan offline; mendukung **Profil Belajar** terpisah, **Mode Teman 0%**, dan **Export/Import JSON** lewat `localStorage`.
+- **URL Routing (Hash) + Tombol Back:** setiap halaman punya alamat sendiri, mis. `#/bab/12/kuis`, `#/kana/aturan`, `#/kotoba/12/quiz`, `#/ref/warna/kuis`, `#/tes-akhir`. Mode Mobile memakai `#/modul/12`, `#/kaiwa/5`, `#/ref/warna`, `#/kana`. Halaman bisa di-bookmark & dibagikan, dan Back/Forward browser berfungsi (Back saat Tes Akhir berjalan tetap memunculkan konfirmasi keluar).
 
 ### 1. Menjalankan di Laptop & HP Satu Wi-Fi (Lokal)
 
