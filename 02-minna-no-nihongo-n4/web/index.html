@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141923">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Minna N4">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Minna no Nihongo II (Bab 26–50) — Edisi 2 (第2版)</title>
+  <script src="./core/theme-boot.js?v=20261201-n4-v7"></script>
+  <script src="./core/route-guard.js?v=20261201-n4-v7"></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261201-n4-v7">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261201-n4-v7">
+  <link rel="stylesheet" href="./styles.css?v=20261201-n4-v7">
+</head>
+<body data-reading-aid="furigana">
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn mobile-only" id="btnToggleSidebar" aria-label="Buka daftar Bab 26–50" aria-expanded="false">
+        <span aria-hidden="true">☰</span>
+      </button>
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <span class="brand-mark" aria-hidden="true">み</span>
+        <div>
+          <span class="brand-title">Minna no Nihongo II (Bab 26–50)</span>
+          <span class="brand-sub">Edisi 2 (第2版) · Furigana · Bank 100 Soal/Bab</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="pill-btn" id="btnToggleTheme" aria-pressed="true">
+        <span id="themeLabel">Gelap</span>
+      </button>
+      <button type="button" class="pill-btn pill-btn-accent" id="btnOpenCheatModal" title="Buka modal Rumus Cepat Bab 26–50">
+        <span id="cheatBtnLabel">⚡ Rumus Cepat</span>
+      </button>
+      <button type="button" class="pill-btn" id="btnOpenProfileModal" title="Kelola Profil &amp; Backup JSON">
+        <span id="profileBtnLabel">👤 Profil</span>
+      </button>
+      <button type="button" class="pill-btn pill-btn-accent" id="btnCycleReadingAid">
+        <span id="readingAidLabel">Bacaan: Furigana</span>
+      </button>
+      <button type="button" class="pill-btn" id="btnToggleLegacyEdition" aria-pressed="false" title="Aktifkan hanya jika ingin menguji kosakata/soal khusus Edisi 1">
+        <span id="legacyEditionLabel">Materi Lama Tes: OFF</span>
+      </button>
+      <button type="button" class="pill-btn" id="btnSwitchMobile" title="Buka Mode Mobile (/mobile/)">
+        📱 Mobile
+      </button>
+      <button type="button" class="pill-btn pill-btn-accent" id="btnInstallPwa" hidden>
+        Install App
+      </button>
+    </div>
+  </header>
+
+  <div class="quota-banner" id="storageQuotaBanner" role="alert" hidden></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi Bab 26 sampai 50">
+      <div class="sidebar-stats">
+        <div class="stat-row">
+          <span>Progres Tuntas (≥80%)</span>
+          <span id="sidebarProgressText">0 / 25 bab</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="sidebarProgressBar">
+          <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+      <nav class="chapter-list" id="chapterList" aria-label="Daftar 25 bab Minna no Nihongo II"></nav>
+    </aside>
+
+    <main class="workspace" id="workspace" tabindex="-1"></main>
+  </div>
+
+  <div class="modal-backdrop" id="cheatModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="cheatModalTitle" hidden></div>
+  <div class="modal-backdrop" id="profileModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle" hidden></div>
+
+  <script src="./data/bootstrap.js?v=20261201-n4-v7"></script>
+  <script src="./data/modul-26-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/modul-31-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/modul-36-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/modul-41-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/modul-46-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-26-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-31-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-36-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-41-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-46-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-tambahan-42-46.js?v=20261201-n4-v7"></script>
+  <script src="./data/kotoba-tambahan-47-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-26-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-31-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-36-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-41-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-46-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/kaiwa-casual-26-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/dokkai-26-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/dokkai-31-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/dokkai-36-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/dokkai-41-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/dokkai-46-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/kanji-26-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/kanji-31-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/kanji-36-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/kanji-41-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/kanji-46-50.js?v=20261201-n4-v7"></script>
+  <script src="./data/referensi-n4.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-26.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-27.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-28.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-29.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-30.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-31.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-32.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-33.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-34.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-35.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-36.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-37.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-38.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-39.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-40.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-41.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-42.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-43.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-44.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-45.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-46.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-47.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-48.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-49.js?v=20261201-n4-v7"></script>
+  <script src="./data/bank/bab-50.js?v=20261201-n4-v7"></script>
+  <script type="module" src="./app.js?v=20261201-n4-v7"></script>
+</body>
+</html>

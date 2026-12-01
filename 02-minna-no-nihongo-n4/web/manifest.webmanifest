@@ -1,0 +1,21 @@
+{
+  "name": "Minna no Nihongo II (Bab 26–50) — Edisi 2",
+  "short_name": "Minna N4",
+  "description": "Studio belajar Minna no Nihongo II (第2版) Bab 26–50: Furigana, Kanji N4, Kotoba, Kaiwa Audio, & Bank 2.500 Soal.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#141923",
+  "theme_color": "#141923",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

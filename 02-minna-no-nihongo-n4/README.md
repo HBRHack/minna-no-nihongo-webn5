@@ -23,6 +23,34 @@ Folder ini disiapkan untuk **Seri 2**: lanjutan resmi dari [`01-minna-no-nihongo
 
 ---
 
+## URL Routing (Hash)
+
+Sejak 2026-12-01 setiap perpindahan halaman PC & Mobile mengubah URL, sehingga
+halaman bisa di-bookmark/dibagikan dan tombol Back kembali ke tampilan
+sebelumnya (bukan keluar situs). Routing memakai **hash** agar semua aset relatif
+(`./data/...`), Netlify, `serve.py`, dan Service Worker tetap bekerja tanpa
+perubahan.
+
+Contoh PC: `#/`, `#/bab/26`, `#/bab/26/quiz`, `#/lab`, `#/kanji`,
+`#/refs/rambu`, `#/tes-akhir`.
+Contoh Mobile: `#/kotoba/26`, `#/kquiz/26`, `#/modul/26`, `#/kaiwa/26`,
+`#/refs/komunikasi`, `#/kanji/26`.
+
+Rute PC yang dibuka di HP otomatis dipetakan ke tab terdekat
+(`#/bab/26/quiz` → `#/modul/26`). Peta rute lengkap, keputusan desain, dan
+checklist uji ada di
+[`.scratch/n4/url-routing-hash/spec.md`](../.scratch/n4/url-routing-hash/spec.md).
+
+Uji cepat:
+
+```bash
+python3 serve.py                              # http://localhost:8766
+node --test tests/*.test.mjs                  # termasuk 11 tes router
+node tools/check-version-sync.mjs             # ASSET_VERSION == CACHE_VERSION == ?v=
+```
+
+---
+
 ## Catatan Desain Lanjutan (Dari Seri 1 → Seri 2)
 
 - **Transisi Furigana:** Tidak seperti Seri 1 (N5) yang memakai *romaji* sebagai alat bantu awal, di N4 pembacaan Kanji disiapkan mengarah ke **Furigana** (dengan opsi bantu toggle untuk pemula).

@@ -1,0 +1,22 @@
+{
+  "id": "/mobile/",
+  "name": "Minna no Nihongo II · Mode Mobile",
+  "short_name": "Minna N4 Mobile",
+  "description": "Aplikasi belajar Minna no Nihongo II (第2版, Bab 26–50) khusus HP: Kotoba Swipe & Tabel, Kuis Kotoba, Kuis Modul Flash/Rapid, Kaiwa Audio, Referensi N4, & Kanji N4.",
+  "lang": "id",
+  "start_url": "/mobile/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#141923",
+  "theme_color": "#141923",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "../icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

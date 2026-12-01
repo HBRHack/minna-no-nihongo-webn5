@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#141923">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Minna N4 Mobile">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <title>Minna no Nihongo II · Mode Mobile</title>
+  <script src="../core/theme-boot.js?v=20261201-n4-v7"></script>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261201-n4-v7">
+  <link rel="icon" type="image/svg+xml" href="../icons/icon.svg?v=20261201-n4-v7">
+  <link rel="stylesheet" href="./mobile.css?v=20261201-n4-v7">
+</head>
+<body data-reading-aid="furigana">
+  <div class="m-header-wrap">
+    <header class="m-topbar" role="banner">
+      <div class="m-brand">
+        <span class="m-brand-mark" aria-hidden="true">み</span>
+        <div class="m-brand-text">
+          <span class="m-brand-title">Minna N4 <span class="m-pill-mini">Mobile</span></span>
+          <span class="m-brand-sub" id="mHeaderSub">Kotoba · Swipe, Tabel Edisi 2, &amp; Flip Kartu</span>
+        </div>
+      </div>
+      <div class="m-top-actions">
+        <button type="button" class="m-top-pill m-top-pill-accent" id="btnMobInstallPwa" title="Pasang Aplikasi Mode Mobile (Offline)">📲 App</button>
+        <button type="button" class="m-top-pill" id="btnMobTheme" title="Ganti Tema Gelap / Terang">🌙</button>
+        <button type="button" class="m-top-pill" id="btnMobReadingAid" title="Ubah Mode Bacaan">あ</button>
+        <button type="button" class="m-top-pill" id="btnMobLegacyEdition" aria-pressed="false" title="Aktifkan hanya jika ingin menguji materi khusus Edisi 1">Ed2</button>
+        <button type="button" class="m-top-pill" id="btnMobPcMode" title="Buka Versi PC untuk Materi Bab 26–50 &amp; Tes Akhir">💻 PC</button>
+      </div>
+    </header>
+
+    <div class="m-level-strip" aria-label="Pindah Level Minna dan JLPT">
+      <a class="m-level-link" id="linkMobGoN5" href="https://minna-no-nihongo-n5.netlify.app" target="_blank" rel="noopener noreferrer" title="Kembali ke Studio Minna no Nihongo I (N5 · Bab 1–25)">
+        <span>📗 Web <strong>N5</strong></span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <button type="button" class="m-level-link is-soon" id="btnMobN3N2Soon" title="Materi JLPT N3 &amp; N2 sedang disiapkan">
+        <span>📚 <strong>N3–N2</strong></span>
+        <span class="m-soon-pill">Coming Soon</span>
+      </button>
+    </div>
+
+    <nav class="m-tabbar" id="mTabbar" aria-label="Menu Utama Mobile (6 Tab Terbatas)">
+      <button type="button" class="m-tab-btn is-active" data-mtab="kotoba">
+        <span class="m-tab-icon" aria-hidden="true">🃏</span>
+        <span class="m-tab-lbl">Kotoba</span>
+      </button>
+      <button type="button" class="m-tab-btn" data-mtab="kquiz">
+        <span class="m-tab-icon" aria-hidden="true">⚡</span>
+        <span class="m-tab-lbl">Kuis Kotoba</span>
+      </button>
+      <button type="button" class="m-tab-btn" data-mtab="mquiz">
+        <span class="m-tab-icon" aria-hidden="true">📝</span>
+        <span class="m-tab-lbl">Kuis Modul</span>
+      </button>
+      <button type="button" class="m-tab-btn" data-mtab="kaiwa">
+        <span class="m-tab-icon" aria-hidden="true">🎧</span>
+        <span class="m-tab-lbl">Kaiwa</span>
+      </button>
+      <button type="button" class="m-tab-btn" data-mtab="refs">
+        <span class="m-tab-icon" aria-hidden="true">🇯🇵</span>
+        <span class="m-tab-lbl">Referensi</span>
+      </button>
+      <button type="button" class="m-tab-btn" data-mtab="kanji">
+        <span class="m-tab-icon" aria-hidden="true">漢</span>
+        <span class="m-tab-lbl">Kanji N4</span>
+      </button>
+    </nav>
+  </div>
+
+  <div class="m-quota-banner" id="mQuotaBanner" role="alert" hidden></div>
+  <div class="m-install-hint" id="mInstallHint" hidden></div>
+  <div class="m-install-hint" id="mSoonHint" hidden></div>
+
+  <main class="m-main" id="mApp" aria-live="polite"></main>
+
+  <footer class="m-pc-focus-banner">
+    <p>
+      <strong>Limitasi Fokus Mode Mobile:</strong> Hanya memuat <strong>Kotoba, Kuis Kotoba, Kuis Modul (Flash/Rapid), Kaiwa, Referensi N4, &amp; Kanji N4</strong> berbasis <strong>Edisi 2 (第2版)</strong>. Untuk <strong>Materi Pembahasan Tata Bahasa, Lab Konjugasi, Rumus Cepat, &amp; Tes Akhir Gabungan Bab 26–50</strong>, buka di <strong>PC / Laptop</strong>.
+    </p>
+    <button type="button" class="m-btn-soft" id="btnBannerGoPc" style="width:100%;">💻 Buka Versi PC</button>
+  </footer>
+
+  <script src="../data/bootstrap.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-26-30.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-31-35.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-36-40.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-41-45.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-46-50.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-tambahan-42-46.js?v=20261201-n4-v7"></script>
+  <script src="../data/kotoba-tambahan-47-50.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-26-30.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-31-35.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-36-40.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-41-45.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-46-50.js?v=20261201-n4-v7"></script>
+  <script src="../data/kaiwa-casual-26-50.js?v=20261201-n4-v7"></script>
+  <script src="../data/kanji-26-30.js?v=20261201-n4-v7"></script>
+  <script src="../data/kanji-31-35.js?v=20261201-n4-v7"></script>
+  <script src="../data/kanji-36-40.js?v=20261201-n4-v7"></script>
+  <script src="../data/kanji-41-45.js?v=20261201-n4-v7"></script>
+  <script src="../data/kanji-46-50.js?v=20261201-n4-v7"></script>
+  <script src="../data/referensi-n4.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-26.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-27.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-28.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-29.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-30.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-31.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-32.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-33.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-34.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-35.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-36.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-37.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-38.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-39.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-40.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-41.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-42.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-43.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-44.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-45.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-46.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-47.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-48.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-49.js?v=20261201-n4-v7"></script>
+  <script src="../data/bank/bab-50.js?v=20261201-n4-v7"></script>
+  <script type="module" src="./mobile.js?v=20261201-n4-v7"></script>
+</body>
+</html>
