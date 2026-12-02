@@ -28,7 +28,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "おきます (置[お]きます, Kelompok I) berarti meletakkan atau menaruh benda di suatu tempat (dengan partikel に)."
+    "explain": "おきます (置[お]きます, Kelompok I) berarti meletakkan atau menaruh benda di suatu tempat (dengan partikel に).",
+    "quickAnswer": "「おきます」 (Kelompok I) berarti meletakkan atau menaruh benda ke tempat bertanda partikel 「に」.",
+    "optionExplains": [
+      "SALAH: Mengambil adalah 「とります」 (dan tempat asalnya memakai 「から」), bukan 「おきます」.",
+      "SALAH: Membawa adalah 「もって いきます」 atau 「もちます」, bukan 「おきます」.",
+      "BENAR: 「おきます」 berarti meletakkan atau menaruh 「かばん」 (tas) di 「つくえの うえ」 (atas meja).",
+      "SALAH: Membuat adalah 「つくります」, bukan 「おきます」."
+    ]
   },
   {
     "id": "b15-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "つくります (Kelompok I) berarti membuat atau memproduksi sesuatu."
+    "explain": "つくります (Kelompok I) berarti membuat atau memproduksi sesuatu.",
+    "quickAnswer": "「つくります」 (Kelompok I) berarti membuat atau memproduksi barang dan masakan.",
+    "optionExplains": [
+      "BENAR: 「つくります」 berarti membuat, menciptakan, atau memproduksi sesuatu.",
+      "SALAH: Menjual adalah 「うります」, bukan 「つくります」.",
+      "SALAH: Memakai adalah 「つかいます」, bunyinya mirip tetapi artinya berbeda dengan 「つくります」.",
+      "SALAH: Meneliti adalah 「けんきゅうします」, bukan 「つくります」."
+    ]
   },
   {
     "id": "b15-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "うります (Kelompok I) berarti menjual."
+    "explain": "うります (Kelompok I) berarti menjual.",
+    "quickAnswer": "「うります」 (Kelompok I) berarti menjual barang atau produk.",
+    "optionExplains": [
+      "SALAH: Membeli adalah lawan katanya, yaitu 「かいます」.",
+      "SALAH: Mengirim adalah 「おくります」, bukan 「うります」.",
+      "SALAH: Meminjamkan adalah 「かします」, bukan 「うります」.",
+      "BENAR: 「うります」 berarti menjual (misalnya 「くるまを うります」 = menjual mobil)."
+    ]
   },
   {
     "id": "b15-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "けんきゅうします (Kelompok III) berarti meneliti atau melakukan penelitian."
+    "explain": "けんきゅうします (Kelompok III) berarti meneliti atau melakukan penelitian.",
+    "quickAnswer": "「けんきゅうします」 (Kelompok III) berarti meneliti atau melakukan riset.",
+    "optionExplains": [
+      "SALAH: Bekerja adalah 「はたらきます」, bukan 「けんきゅうします」.",
+      "BENAR: 「けんきゅうします」 adalah kata kerja Kelompok III yang berarti meneliti.",
+      "SALAH: Mengajar adalah 「おしえます」, bukan 「けんきゅうします」.",
+      "SALAH: Mengingat kembali adalah 「おもいだします」, bukan 「けんきゅうします」."
+    ]
   },
   {
     "id": "b15-05",

@@ -28,7 +28,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "きります berarti memotong atau menggunting, seperti かみを きります."
+    "explain": "きります berarti memotong atau menggunting, seperti かみを きります.",
+    "quickAnswer": "Kata kerja きります berarti memotong atau menggunting, dan sering memakai alat berpartikel で.",
+    "optionExplains": [
+      "SALAH: 'meminjam' dalam bahasa Jepang adalah かります, bukan きります.",
+      "SALAH: 'memberi' dalam bahasa Jepang adalah あげます, bukan きります.",
+      "SALAH: 'mengirim' dalam bahasa Jepang adalah おくります, bukan きります.",
+      "BENAR: きります berarti memotong atau menggunting (misalnya memotong kertas dengan gunting)."
+    ]
   },
   {
     "id": "b7-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "おくります berarti mengirim, misalnya てがみを おくります."
+    "explain": "おくります berarti mengirim, misalnya てがみを おくります.",
+    "quickAnswer": "Kata kerja おくります berarti mengirim (surat, paket, email, atau barang) kepada penerima.",
+    "optionExplains": [
+      "SALAH: 'mengajar' dalam bahasa Jepang adalah おしえます, bukan おくります.",
+      "BENAR: おくります berarti mengirim, misalnya mengirim surat atau paket ke orang lain.",
+      "SALAH: 'menerima' dalam bahasa Jepang adalah もらいます, bukan おくります.",
+      "SALAH: 'memotong' dalam bahasa Jepang adalah きります, bukan おくります."
+    ]
   },
   {
     "id": "b7-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "かします berarti meminjamkan, yaitu barang keluar dari diri kita."
+    "explain": "かします berarti meminjamkan, yaitu barang keluar dari diri kita.",
+    "quickAnswer": "Kata kerja かします berarti meminjamkan (memberi pinjaman barang kepada orang lain).",
+    "optionExplains": [
+      "SALAH: 'menerima' dalam bahasa Jepang adalah もらいます, bukan かします.",
+      "SALAH: 'meminjam' adalah かります (arah barang masuk ke kita), kebalikan dari かします.",
+      "SALAH: 'memberi' adalah あげます (tanpa dikembalikan), bukan meminjamkan.",
+      "BENAR: かします berarti meminjamkan barang kepada seseorang dengan penerima berpartikel に."
+    ]
   },
   {
     "id": "b7-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "かります berarti meminjam, yaitu barang masuk kepada diri kita."
+    "explain": "かります berarti meminjam, yaitu barang masuk kepada diri kita.",
+    "quickAnswer": "Kata kerja かります berarti meminjam (menerima pinjaman barang dari orang atau tempat lain).",
+    "optionExplains": [
+      "SALAH: 'mengirim' dalam bahasa Jepang adalah おくります, bukan かります.",
+      "SALAH: 'meminjamkan' adalah かします (barang keluar dari kita), kebalikan dari かります.",
+      "SALAH: 'memotong' dalam bahasa Jepang adalah きります, bukan かります.",
+      "BENAR: かります berarti meminjam barang dari seseorang atau tempat (sumber berpartikel に/から)."
+    ]
   },
   {
     "id": "b7-05",

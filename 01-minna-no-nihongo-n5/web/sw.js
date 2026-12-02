@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261201-v34";
+const CACHE_VERSION = "20261202-v39";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -19,6 +19,9 @@ const CORE_DATA_JS = [
   "kaiwa-11-15.js",
   "kaiwa-16-20.js",
   "kaiwa-21-25.js",
+  "kaiwa-kasual.js",
+  "mensetsu-32.js",
+  "fondasi-dasar.js",
   "referensi-minna.js",
   "tes-akhir-1-25.js"
 ];
@@ -44,6 +47,10 @@ const PRECACHE_URLS = [
   `./shared-core.js?v=${CACHE_VERSION}`,
   `./router.js?v=${CACHE_VERSION}`,
   `./app.js?v=${CACHE_VERSION}`,
+  `./vendor/hanzi-writer.min.js?v=${CACHE_VERSION}`,
+  `./data/kana-town-reading.json?v=${CACHE_VERSION}`,
+  `./data/kana-strokes.json?v=${CACHE_VERSION}`,
+  `./data/kanji-kotoba-n5.json?v=${CACHE_VERSION}`,
   `./icons/icon.svg?v=${CACHE_VERSION}`,
   `./icons/apple-touch-icon.png?v=${CACHE_VERSION}`,
   "./icons/icon-192.png",

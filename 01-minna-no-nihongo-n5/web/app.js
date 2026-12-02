@@ -22,6 +22,12 @@
     formatRomajiHtml,
     shuffleCopy,
     shuffleQuestionOptions,
+    ensureExtendedProfileFields,
+    recordProfileHistory,
+    getQuestionQuickAnswer,
+    renderOptionBreakdownHtml,
+    sanitizeKotobaPoolFilter,
+    filterKotobaPool,
     isKotobaEd2,
     isKotobaEd2New,
     isKotobaArchiveEd1,
@@ -33,7 +39,21 @@
     stripKotobaMeta,
     getAcceptedKotobaForms,
     numberToJapanese,
-    DATE_READINGS
+    DATE_READINGS,
+    ASSET_VERSION,
+    isKanaTownRomajiMatch,
+    loadVendorScriptOnce,
+    createStrokeWriterSession,
+    recordKanaWriteProgress,
+    summarizeKanaProgress,
+    getKanaWriterItems,
+    buildKanaTownQuestion,
+    buildMensetsuQuizDeck,
+    sanitizeLoopTarget,
+    buildCustomTownPool,
+    buildLoopedDeck,
+    queueRequeueItem,
+    getKanaRowGroups
   } = window.MNN_SHARED || {};
 
   const STORAGE_PROFILES_V3 = "mnn_profiles_v3";
@@ -98,6 +118,10 @@
   if (window.BAB17_DATA) {
     ALL_CHAPTERS.push(mergeBab17FromOriginal(window.BAB17_DATA));
   }
+  const KAIWA_CASUAL = Array.isArray(window.MNN_KAIWA_CASUAL) ? window.MNN_KAIWA_CASUAL : [];
+  const KAIWA_BOOK_QUIZ = window.MNN_KAIWA_BOOK_QUIZ || {};
+  const MENSETSU_DATA = window.MNN_MENSETSU || { meta: {}, categories: [], questions: [] };
+  const FONDASI_DATA = window.MNN_FONDASI || { sections: [], tricks: [] };
   const EXTRA_Q = window.MNN_EXTRA_QUESTIONS || {};
   const BANK_Q = window.MNN_BANK || {};
   ALL_CHAPTERS.forEach((ch) => {
@@ -156,7 +180,6 @@
   const REFERENCES = window.MNN_REFERENCES || [];
   const KAIWA_BY_BAB = window.MNN_KAIWA || {};
   const FINAL_EXAM = window.FINAL_EXAM_1_25 || [];
-  const ASSET_VERSION = "20261201-v34";
   const FINAL_MAX_PER_BAB = 10;
   const FINAL_HARD_CAP = 250;
   const FINAL_BANK_CACHE = {};
@@ -263,7 +286,7 @@
   }
 
   function createEmptyProfile(id, name, userMode) {
-    return {
+    const prof = {
       id,
       name: String(name || "Profil Belajar").slice(0, 32),
       userMode: userMode === "perbaikan" ? "perbaikan" : "teman",
@@ -275,6 +298,7 @@
       wrongBank: {},
       seenBankIds: {}
     };
+    return typeof ensureExtendedProfileFields === "function" ? ensureExtendedProfileFields(prof) : prof;
   }
 
   function loadLegacyChapters() {
@@ -319,6 +343,7 @@
             if (!p.wrongBank) p.wrongBank = {};
             if (!p.seenBankIds || typeof p.seenBankIds !== "object") p.seenBankIds = {};
             ensureProfileKotoba(p);
+            if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(p);
             if (p.userMode !== "perbaikan" && p.userMode !== "teman") p.userMode = "teman";
           });
           return { activeId, profiles: raw.profiles };
@@ -356,12 +381,68 @@
     activeTab: "materi", // 'materi' | 'kuis'
     labIndex: 0,
     // Kana state
-    kanaTab: "hiragana", // 'hiragana' | 'katakana' | 'aturan' | 'kembar' | 'kuis'
+    kanaTab: "hiragana", // 'hiragana' | 'katakana' | 'aturan' | 'kembar' | 'kuis' | 'town' | 'tulis' | 'baca' | 'kanji'
     selectedKana: (KANA_DATA.hiraganaRows[0] && KANA_DATA.hiraganaRows[0].cells[0]) || null,
     kanaQuizSet: "all",
     activeKanaQuizObj: null,
+    // Kana Town, Stroke Writer, Latihan Baca 10 Kalimat, & Kanji Kotoba Bab 1-25 (lazy-loaded)
+    lazyKanaTown: null,
+    lazyKanaStrokes: null,
+    lazyKanjiKotoba: null,
+    lazyKanjiStrokes: null,
+    lazyLoadingKey: "",
+    lazyErrorMsg: "",
+    townGroup: "all",
+    townPosId: "hira-1",
+    townSelectedPosIds: ["hira-1"],
+    townSelectedChars: [],
+    townGoal: "loop", // 'loop' | 'test'
+    townLoopTarget: 1, // 0 = Infinite, 1..20 = custom loop count
+    townMode: "kana2rom", // 'kana2rom' | 'rom2kana' | 'pair' | 'audio'
+    townDeck: [],
+    townIdx: 0,
+    townInput: "",
+    townAnswered: false,
+    townOk: false,
+    townCorrect: 0,
+    townTotalAnswered: 0,
+    townStreak: 0,
+    townFinishedManually: false,
+    townPicked: null,
+    townMcqOpts: [],
+    writerScript: "hira", // 'hira' | 'kata' | 'dakuten'
+    writerChar: "あ",
+    writerOutline: true,
+    writerMode: "practice", // 'practice' | 'quiz'
+    writerGoal: "loop", // 'loop' | 'test'
+    writerLoopTarget: 1, // 0 = Infinite, 1..20
+    writerLeniency: 1.3,
+    writerShowPicker: false,
+    writerSelectedChars: [],
+    writerDeck: [],
+    writerIdx: 0,
+    writerAnswered: false,
+    writerLastMistakes: 0,
+    writerCorrectCount: 0,
+    writerTotalDone: 0,
+    writerStreak: 0,
+    writerFinished: false,
+    writerMsg: "Klik ▶️ Contoh untuk lihat urutan tarikan, atau ✍️ Mulai Koreksi Goresan.",
+    writerActiveInstance: null,
+    readingId: "read-01",
+    readingSpaced: true,
+    readingHideHelp: false,
+    readingViewMode: "lines", // 'lines' | 'para'
+    readingQuizAns: {},
+    readingQuizSubmitted: false,
+    kanjiBab: 1,
+    kanjiWordId: "",
+    kanjiChar: "先",
+    kanjiOutline: true,
+    kanjiWriterMsg: "Pilih kata Kotoba berkanji lalu tulis tiap Kanji sesuai urutan goresan.",
     // Kotoba Flashcard & Kuis Akhir Kotoba state
     kotobaScope: "1",
+    kotobaPoolFilter: "all", // 'all' | 'unmastered' | 'review'
     kotobaMode: "flip", // 'flip' | 'quiz' | 'recall' | 'final'
     kotobaDir: "jp2id", // 'jp2id' | 'id2jp' | 'emoji'
     kotobaEmojiSize: initialPrefs.kotobaEmojiSize,
@@ -413,6 +494,24 @@
     kaiwaRepeatMode: false,
     kaiwaRepeatPause: false,
     kaiwaLastError: "",
+    kaiwaCasualId: "kasual-01",
+    kaiwaQuizActive: false,
+    kaiwaQuizDeck: [],
+    kaiwaQuizIdx: 0,
+    kaiwaQuizPicked: null,
+    kaiwaQuizCorrect: 0,
+    kaiwaQuizLabel: "",
+    kaiwaQuizScopeKey: "",
+    // Mensetsu 33, Fondasi, & Statistik
+    mensetsuCat: "all",
+    mensetsuOnlyRed: false,
+    mensetsuSearch: "",
+    mensetsuMode: "list", // 'list' | 'quiz'
+    mensetsuQuizDeck: [],
+    mensetsuQuizIdx: 0,
+    mensetsuQuizPicked: null,
+    mensetsuQuizCorrect: 0,
+    statsFilterKind: "all",
     profileFeedbackMsg: "",
     confirmResetArmed: false,
     // Quiz state (NO TIMER!)
@@ -447,7 +546,7 @@
   // Rute milik Mode Mobile (#/modul/12, #/kquiz) tetap diterima, supaya deep
   // link dari HP tidak berakhir di halaman kosong.
   const ROUTER = window.MNN_ROUTER || null;
-  const KANA_TABS = ["hiragana", "katakana", "aturan", "kembar", "kuis"];
+  const KANA_TABS = ["hiragana", "katakana", "aturan", "kembar", "kuis", "town", "tulis", "baca", "kanji"];
   const KOTOBA_ROUTE_MODES = ["flip", "quiz", "recall", "final"];
   // Selama render awal / popstate, perubahan state tidak boleh menambah entri history.
   let applyingRoute = true;
@@ -470,10 +569,17 @@
       const isMix = !!(state.activeRefQuizObj && state.activeRefQuizObj.refId === "mix");
       const refId = isMix ? "mix" : state.selectedRefId || (REFERENCES[0] && REFERENCES[0].id) || "warna";
       const parts = ["ref", refId];
-      if (state.refTab === "kuis") parts.push("kuis");
+      if (refId === "mensetsu") {
+        if (state.mensetsuMode === "quiz" || state.refTab === "kuis") parts.push("kuis");
+      } else if (state.refTab === "kuis") {
+        parts.push("kuis");
+      }
       return ROUTER.build(parts);
     }
     if (state.view === "final_exam") return ROUTER.build(["tes-akhir"]);
+    if (state.view === "fondasi") return ROUTER.build(["fondasi"]);
+    if (state.view === "stats") return ROUTER.build(["statistik"]);
+    if (state.view === "kaiwa_casual") return ROUTER.build(["kaiwa", "kasual", state.kaiwaCasualId || "kasual-01"]);
     return ROUTER.build([]);
   }
 
@@ -517,6 +623,20 @@
         else openReferences(p[1], tab, { fromHistory: true });
       } else if (head === "tes-akhir") {
         openFinalExam({ fromHistory: true });
+      } else if (head === "fondasi") {
+        openFondasi({ fromHistory: true });
+      } else if (head === "mensetsu") {
+        openReferences("mensetsu", p[1] === "kuis" ? "kuis" : "materi", { fromHistory: true });
+      } else if (head === "statistik") {
+        openStats({ fromHistory: true });
+      } else if (head === "kaiwa") {
+        if (String(p[1] || "").toLowerCase() === "kasual") {
+          openKaiwaCasual(p[2] || state.kaiwaCasualId, { fromHistory: true });
+        } else {
+          const num = Number(p[1]) || 1;
+          if (getChapter(num)) openChapter(num, "kaiwa", { fromHistory: true });
+          else openKaiwaCasual(state.kaiwaCasualId, { fromHistory: true });
+        }
       } else if (head === "modul") {
         // Padanan rute Mode Mobile bila link PC dibuka tanpa gate HP.
         const num = Number(p[1]);
@@ -535,10 +655,14 @@
 
   function activeProfile() {
     const p = profileStore.profiles[profileStore.activeId];
-    if (p) return p;
+    if (p) {
+      if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(p);
+      return p;
+    }
     const firstId = Object.keys(profileStore.profiles)[0];
     if (firstId) {
       profileStore.activeId = firstId;
+      if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(profileStore.profiles[firstId]);
       return profileStore.profiles[firstId];
     }
     const fallback = createEmptyProfile("default", "Belajar Saya", "teman");
@@ -1054,6 +1178,9 @@
         bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
         attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
       };
+      if (typeof recordProfileHistory === "function") {
+        recordProfileHistory(prof, { kind: "kana", scope: kKey, label: `Kuis Kana (${kKey})`, correct, total, pct });
+      }
       persistProfiles();
       return;
     }
@@ -1067,6 +1194,9 @@
         bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
         attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
       };
+      if (typeof recordProfileHistory === "function") {
+        recordProfileHistory(prof, { kind: "refs", scope: rKey, label: ch.title || `Referensi (${rKey})`, correct, total, pct });
+      }
       persistProfiles();
       return;
     }
@@ -1079,6 +1209,9 @@
         bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
         attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
       };
+      if (typeof recordProfileHistory === "function") {
+        recordProfileHistory(prof, { kind: "exam", scope: "final", label: "Tes Akhir Gabungan (Bab 1–25)", correct, total, pct });
+      }
       persistProfiles();
       return;
     }
@@ -1096,6 +1229,9 @@
         bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
         attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
       };
+      if (typeof recordProfileHistory === "function") {
+        recordProfileHistory(prof, { kind: "modul", scope: String(ch.num), label: `Kuis Modul Bab ${ch.num}`, correct, total, pct });
+      }
       persistProfiles();
       renderSidebar();
     }
@@ -1321,6 +1457,20 @@
         });
       });
     });
+
+    const navStateMap = {
+      btnShowOverview: state.view === "overview",
+      btnOpenKana: state.view === "kana",
+      btnOpenKotoba: state.view === "kotoba",
+      btnOpenRefs: state.view === "references",
+      btnOpenFondasi: state.view === "fondasi",
+      btnOpenStats: state.view === "stats",
+      btnStartFinalExam: state.view === "final_exam"
+    };
+    Object.entries(navStateMap).forEach(([elId, isAct]) => {
+      const el = document.getElementById(elId);
+      if (el) el.classList.toggle("is-active", Boolean(isAct));
+    });
   }
 
   // ===== OVERVIEW PETA BAB 1–25 =====
@@ -1524,6 +1674,7 @@
     state.view = "chapter";
     state.selectedNum = num;
     state.activeTab = tab || "materi";
+    state.kaiwaQuizActive = false;
     state.labIndex = 0;
     // Saat Back/Forward ke bab yang sama, jangan acak ulang soal & hapus progres.
     if (!(fromHistory && sameChapter)) {
@@ -1892,8 +2043,25 @@
       </div>
     ` : "";
 
+    const bookQuizItems = Array.isArray(KAIWA_BOOK_QUIZ[String(ch.num)] || KAIWA_BOOK_QUIZ[ch.num])
+      ? (KAIWA_BOOK_QUIZ[String(ch.num)] || KAIWA_BOOK_QUIZ[ch.num])
+      : [];
+    const quizBoxHtml = state.kaiwaQuizActive
+      ? renderDesktopKaiwaQuizHtml(ch.num)
+      : `
+        <div class="kaiwa-source-bar">
+          <div class="kotoba-setting-pills">
+            <button type="button" class="filter-chip is-active" data-kwsource="buku">📖 Kaiwa Buku (Bab ${ch.num})</button>
+            <button type="button" class="filter-chip" data-kwsource="kasual">💬 Kaiwa Kasual (10 Skenario Luar Buku)</button>
+          </div>
+          ${bookQuizItems.length > 0 ? `<button type="button" class="btn-primary" id="btnStartBookKaiwaQuiz">⚡ Mulai Kuis Kaiwa Bab ${ch.num} (${bookQuizItems.length} Soal)</button>` : ""}
+        </div>
+      `;
+
     body.innerHTML = `
       <section class="study-section">
+        ${quizBoxHtml}
+        ${state.kaiwaQuizActive ? "" : `
         <div class="kaiwa-card">
           <div class="kaiwa-meta-top">
             <div>
@@ -1939,8 +2107,28 @@
           <div class="kaiwa-stage">${linesHtml}</div>
           ${tipsHtml}
         </div>
+        `}
       </section>
     `;
+
+    body.querySelectorAll("[data-kwsource]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.kwsource === "kasual") {
+          openKaiwaCasual(state.kaiwaCasualId);
+        }
+      });
+    });
+    const btnStartBq = document.getElementById("btnStartBookKaiwaQuiz");
+    if (btnStartBq) {
+      btnStartBq.addEventListener("click", () => {
+        startDesktopKaiwaQuiz(bookQuizItems, `Kuis Kaiwa Buku Bab ${ch.num}`, `buku-${ch.num}`);
+        renderChapterKaiwa(ch);
+      });
+    }
+    if (state.kaiwaQuizActive) {
+      wireDesktopKaiwaQuiz(body, () => renderChapterKaiwa(ch));
+      return;
+    }
 
     document.getElementById("btnKaiwaPlayAll").addEventListener("click", () => {
       if (state.kaiwaPlaying) stopKaiwaPlayback(true);
@@ -2430,17 +2618,44 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  function fetchLazyAsset(cacheField, urlPath, rerenderFn) {
+    if (state[cacheField]) return Promise.resolve(state[cacheField]);
+    const ver = ASSET_VERSION || "20261202-v39";
+    state.lazyLoadingKey = cacheField;
+    state.lazyErrorMsg = "";
+    return fetch(`${urlPath}?v=${ver}`)
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        state[cacheField] = data;
+        state.lazyLoadingKey = "";
+        if (typeof rerenderFn === "function") rerenderFn();
+        return data;
+      })
+      .catch((err) => {
+        state.lazyLoadingKey = "";
+        state.lazyErrorMsg = `Gagal memuat ${urlPath} (${err && err.message ? err.message : "offline"}).`;
+        if (typeof rerenderFn === "function") rerenderFn();
+        return null;
+      });
+  }
+
   function renderKanaView() {
     syncRoute();
     const ws = document.getElementById("workspace");
-    const savedAll = activeProfile().kana && activeProfile().kana.all;
+    const prof = activeProfile();
+    const savedAll = prof.kana && prof.kana.all;
+    const kanaSum = typeof summarizeKanaProgress === "function" ? summarizeKanaProgress(prof) : { kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
 
     ws.innerHTML = `
       <section class="chapter-header">
         <div class="chapter-header-top">
-          <span class="zone-pill zone-green">MODUL KANA DASAR (五十音 · 濁音 · 拗音 · 促音 · 長音)</span>
-          <span class="zone-pill zone-neutral">46 Hiragana · 46 Katakana · ${KANA_DATA.questions.length} Soal Kuis</span>
-          ${savedAll ? `<span class="zone-pill zone-green">Skor Kana: ${savedAll.bestPct}%</span>` : ""}
+          <span class="zone-pill zone-green">MODUL AKSARA · KANA TOWN, KOREKSI TULIS, BACA 10, &amp; KANJI KOTOBA</span>
+          <span class="zone-pill zone-neutral">Hafal Tulis: ${kanaSum.kanaMasteredTotal}/92 Kana · ${kanaSum.kanjiMastered} Kanji</span>
+          <span class="zone-pill zone-neutral">Pos Town: ${kanaSum.townDone}/16 · Baca 10: ${kanaSum.readingDone}/5</span>
+          ${savedAll ? `<span class="zone-pill zone-green">Kuis Kana: ${savedAll.bestPct}%</span>` : ""}
         </div>
         <h1 class="page-title">${esc(KANA_DATA.title)}</h1>
         <p class="page-lead">${esc(KANA_DATA.subtitle)}</p>
@@ -2448,9 +2663,13 @@
         <div class="mode-tabs" role="tablist" aria-label="Tab modul Kana">
           <button type="button" class="mode-tab ${state.kanaTab === "hiragana" ? "is-active" : ""}" data-ktab="hiragana">あ Hiragana (46)</button>
           <button type="button" class="mode-tab ${state.kanaTab === "katakana" ? "is-active" : ""}" data-ktab="katakana">ア Katakana (46)</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "aturan" ? "is-active" : ""}" data-ktab="aturan">゛ Aturan Bunyi (っ・ー・Yōon)</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "kembar" ? "is-active" : ""}" data-ktab="kembar">👀 Huruf Kembar (シ/ツ・ソ/ン)</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "kuis" ? "is-active" : ""}" data-ktab="kuis">✍️ Kuis Kana (${KANA_DATA.questions.length} Soal)</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "town" ? "is-active" : ""}" data-ktab="town">🏘️ Kana Town</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "tulis" ? "is-active" : ""}" data-ktab="tulis">✍️ Koreksi Tulis</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "baca" ? "is-active" : ""}" data-ktab="baca">📖 Baca 10 Kalimat</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "kanji" ? "is-active" : ""}" data-ktab="kanji">🈯 Kanji Bab 1–25</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "aturan" ? "is-active" : ""}" data-ktab="aturan">゛ Aturan Bunyi</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "kembar" ? "is-active" : ""}" data-ktab="kembar">👀 Kembar</button>
+          <button type="button" class="mode-tab ${state.kanaTab === "kuis" ? "is-active" : ""}" data-ktab="kuis">📝 Kuis (${KANA_DATA.questions.length})</button>
         </div>
       </section>
 
@@ -2468,6 +2687,14 @@
       renderKanaRulesBody(body);
     } else if (state.kanaTab === "kembar") {
       renderKanaLookalikeBody(body);
+    } else if (state.kanaTab === "town") {
+      renderKanaTownBody(body);
+    } else if (state.kanaTab === "tulis") {
+      renderKanaWriterBody(body);
+    } else if (state.kanaTab === "baca") {
+      renderKanaReadingBody(body);
+    } else if (state.kanaTab === "kanji") {
+      renderKanjiKotobaBody(body);
     } else {
       if (!state.activeKanaQuizObj) startKanaQuiz(state.kanaQuizSet || "all");
       renderQuizBody(state.activeKanaQuizObj);
@@ -2496,6 +2723,7 @@
           </div>
           <div class="kana-spot-actions">
             <button type="button" class="btn-secondary" data-speak="${esc(cur.k)}">🔊 Bunyi Huruf</button>
+            <button type="button" class="btn-secondary" id="btnChartToWriter">✍️ Tulis Huruf Ini</button>
             <button type="button" class="btn-primary" data-speak="${esc(cur.w)}">🔊 Bunyi Kata (${esc(cur.w)})</button>
           </div>
         ` : ""}
@@ -2546,6 +2774,14 @@
         }
       });
     });
+    const btnSpotWrite = document.getElementById("btnChartToWriter");
+    if (btnSpotWrite && cur) {
+      btnSpotWrite.addEventListener("click", () => {
+        state.writerScript = state.kanaTab === "katakana" ? "kata" : "hira";
+        state.writerChar = cur.k;
+        openKana("tulis");
+      });
+    }
     document.getElementById("btnStartKanaFromChart").addEventListener("click", () => {
       state.kanaQuizSet = state.kanaTab === "hiragana" ? "hiragana" : "katakana";
       openKana("kuis");
@@ -2621,6 +2857,1061 @@
       state.kanaQuizSet = "kembar";
       openKana("kuis");
     });
+  }
+
+  function prepareTownDeck(districts, mode) {
+    const custom = buildCustomTownPool(districts || [], state.townSelectedPosIds, state.townSelectedChars);
+    const effectiveLoop = state.townGoal === "test" ? 1 : sanitizeLoopTarget(state.townLoopTarget);
+    state.townDeck = buildLoopedDeck(custom.pool, effectiveLoop);
+    state.townIdx = 0;
+    state.townInput = "";
+    state.townAnswered = false;
+    state.townOk = false;
+    state.townCorrect = 0;
+    state.townTotalAnswered = 0;
+    state.townStreak = 0;
+    state.townFinishedManually = false;
+    state.townPicked = null;
+    if (mode) state.townMode = mode;
+    state.townMcqOpts = [];
+  }
+
+  function renderKanaTownBody(body) {
+    const data = state.lazyKanaTown;
+    if (!data) {
+      fetchLazyAsset("lazyKanaTown", "./data/kana-town-reading.json", () => {
+        if (state.kanaTab === "town") renderKanaView();
+      });
+      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat 16 Pos Kana Town...")}</p></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const districts = Array.isArray(data.districts) ? data.districts : [];
+    const groups = [
+      ["all", `Semua Pos (${districts.length})`],
+      ["hiragana", "Hiragana (8)"],
+      ["katakana", "Katakana (4)"],
+      ["dakuten", "Dakuten ゛゜ (2)"],
+      ["yoon", "Yoon ゃゅょ (1)"],
+      ["lookalike", "Kembar & Sokuon (1)"]
+    ];
+    const filtered = state.townGroup === "all" ? districts : districts.filter((d) => d.group === state.townGroup);
+    if (!Array.isArray(state.townSelectedPosIds) || state.townSelectedPosIds.length === 0) {
+      state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
+    }
+    const customInfo = buildCustomTownPool(districts, state.townSelectedPosIds, state.townSelectedChars);
+    if (!state.townDeck.length && customInfo.pool.length) {
+      prepareTownDeck(districts);
+    }
+
+    const isInf = state.townGoal === "loop" && sanitizeLoopTarget(state.townLoopTarget) === 0;
+    const totalDeck = state.townDeck.length;
+    const isFinished = state.townFinishedManually || (!isInf && totalDeck > 0 && state.townIdx >= totalDeck);
+    const curItem = !isFinished && totalDeck > 0 ? state.townDeck[state.townIdx] : null;
+    const activeDist = (curItem && districts.find((d) => d.id === curItem._distId)) || customInfo.selectedDistricts[0] || districts[0];
+    const qObj = curItem ? buildKanaTownQuestion(activeDist, curItem, state.townMode, districts) : null;
+    if (qObj && !state.townMcqOpts.length) state.townMcqOpts = qObj.options;
+
+    const savedPos = prof.kanaProgress.townPos || {};
+    const selPosSet = new Set(state.townSelectedPosIds);
+    const selCharSet = new Set(state.townSelectedChars || []);
+    const activeLoopVal = sanitizeLoopTarget(state.townLoopTarget);
+    const pctDone = state.townTotalAnswered > 0 ? Math.round((state.townCorrect / state.townTotalAnswered) * 100) : 0;
+
+    body.innerHTML = `
+      <div class="kotoba-filter-row" style="margin-top:16px;">
+        <div class="kotoba-setting-pills">
+          ${groups.map(([gKey, gLabel]) => `
+            <button type="button" class="filter-chip ${state.townGroup === gKey ? "is-active" : ""}" data-tgroup="${gKey}">${esc(gLabel)}</button>
+          `).join("")}
+        </div>
+        <div class="kotoba-setting-pills">
+          ${[["kana2rom","Kana → Romaji"],["rom2kana","Romaji → Kana"],["pair","あ ↔ ア"],["audio","🔊 Audio → Kana"]].map(([mKey, mLbl]) => `
+            <button type="button" class="filter-chip ${state.townMode === mKey ? "is-active" : ""}" data-tmode="${mKey}">${esc(mLbl)}</button>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="town-custom-panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="font-size:13.5px;">🎯 Multi-Pilih Pos &amp; Satuan (${customInfo.selectedDistricts.length} Pos · ${customInfo.pool.length} huruf aktif)</strong>
+          <div class="kotoba-setting-pills">
+            <button type="button" class="pill-btn" id="btnTownPickAllPos">Pilih Semua Pos</button>
+            <button type="button" class="pill-btn" id="btnTownPickHiraPos">Semua Hira</button>
+            <button type="button" class="pill-btn" id="btnTownPickKataPos">Semua Kata</button>
+            <button type="button" class="pill-btn" id="btnTownResetPos1">Reset Pos 1</button>
+          </div>
+        </div>
+        <div class="loop-bar">
+          <button type="button" class="filter-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-tgoal="loop">🔁 Mode Hafalan (Loop)</button>
+          <button type="button" class="filter-chip ${state.townGoal === "test" ? "is-active" : ""}" data-tgoal="test">📝 Mode Testing (Ujian 1×)</button>
+          ${state.townGoal === "loop" ? `
+            <span style="font-size:12.5px; color:var(--color-ink-muted); margin-left:6px;">Loop:</span>
+            ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️ Infinite"]].map(([lv, lbl]) => `
+              <button type="button" class="filter-chip ${activeLoopVal === lv ? "is-active" : ""}" data-tloop="${lv}">${esc(lbl)}</button>
+            `).join("")}
+            <input type="number" min="1" max="20" id="townLoopInput" class="loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" title="Atur jumlah putaran bebas (1–20)" />
+          ` : `<span class="zone-pill zone-amber">Setiap huruf diuji tepat 1× tanpa pengulangan</span>`}
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+            <span style="font-size:12.5px; color:var(--color-ink-muted);">Pilih huruf satu per satu (${selCharSet.size > 0 ? `${selCharSet.size} dipilih` : "Semua huruf dari Pos tercentang"}):</span>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="pill-btn" id="btnTownAllChars">Centang Semua</button>
+              <button type="button" class="pill-btn" id="btnTownClearChars">Semua (Default)</button>
+            </div>
+          </div>
+          <div class="town-char-chips">
+            ${customInfo.allPosItems.map((it) => `
+              <button type="button" class="town-char-chip ${selCharSet.has(it.k) ? "is-picked" : ""}" data-tchar="${esc(it.k)}">${esc(it.k)}</button>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="town-grid">
+        ${filtered.map((d) => {
+          const st = savedPos[d.id];
+          const done = st && st.bestPct >= 80;
+          const isPicked = selPosSet.has(d.id);
+          return `
+            <button type="button" class="town-card ${isPicked ? "is-active" : ""} ${done ? "is-done" : ""}" data-tpos="${esc(d.id)}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
+                <strong>${isPicked ? "✓ " : ""}${esc(d.title)}</strong>
+                ${st ? `<span class="zone-pill ${done ? "zone-green" : "zone-amber"}">${st.bestPct}%</span>` : `<span class="zone-pill zone-neutral">${d.items.length}</span>`}
+              </div>
+              <span style="font-size:12px; color:var(--color-ink-muted);">${esc(d.subtitle)}</span>
+              <span class="jp" style="font-size:13px;">${esc(d.items.slice(0, 6).map((x) => x.k).join(" · "))}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${customInfo.pool.length ? `
+        <section class="grammar-card" style="margin-top:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+            <div>
+              <h2 class="grammar-title" style="margin:0;">${customInfo.selectedDistricts.length > 1 ? `Gabungan ${customInfo.selectedDistricts.length} Pos (${customInfo.pool.length} Huruf)` : esc(activeDist.title)}</h2>
+              <p class="grammar-explain" style="margin:4px 0 0;">${state.townGoal === "loop" ? (isInf ? "♾️ Mode Infinite aktif (salah otomatis diulang)" : `🔁 Mode Hafalan ${activeLoopVal}× putaran (${totalDeck} kartu total)`) : `📝 Mode Testing Resmi (${totalDeck} soal)`}</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="zone-pill zone-neutral">${isInf ? `Dijawab: ${state.townTotalAnswered} · 🔥 ${state.townStreak}` : `${Math.min(state.townIdx + (isFinished ? 0 : 1), totalDeck)} / ${totalDeck} · Benar: ${state.townCorrect}`}</span>
+              ${isInf && !isFinished && state.townTotalAnswered > 0 ? `<button type="button" class="pill-btn" id="btnTownFinishInf">🏁 Selesai &amp; Simpan</button>` : ""}
+            </div>
+          </div>
+
+          ${isFinished ? `
+            <div style="text-align:center; padding:18px 10px;">
+              <div style="font-size:42px; font-weight:800; color:var(--color-accent);">${pctDone}%</div>
+              <p style="margin:8px 0 16px;">Selesai! <strong>${state.townCorrect}/${state.townTotalAnswered}</strong> jawaban tepat (${state.townGoal === "loop" ? "Mode Hafalan Loop" : "Mode Testing Resmi"}).</p>
+              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-secondary" id="btnTownRestart">↻ Ulangi Sesi Ini</button>
+                <button type="button" class="btn-primary" id="btnTownNextPos">Pos Berikutnya →</button>
+              </div>
+            </div>
+          ` : qObj ? `
+            <div style="text-align:center; padding:14px 10px; background:var(--color-paper); border-radius:14px; border:1px solid var(--color-border);">
+              ${curItem._loopRound && activeLoopVal > 1 ? `<div class="zone-pill zone-neutral" style="margin-bottom:6px;">Putaran ke-${curItem._loopRound}/${activeLoopVal} ${curItem._requeued ? "· 🔁 Ulangi Salah" : ""}</div>` : curItem._requeued ? `<div class="zone-pill zone-amber" style="margin-bottom:6px;">🔁 Ulangi Yang Salah</div>` : ""}
+              <div class="${qObj.effectiveMode === "rom2kana" ? "romaji" : "jp"}" style="font-size:58px; font-weight:800; line-height:1.15;">${esc(qObj.promptMain)}</div>
+              ${qObj.effectiveMode === "audio" || state.townAnswered ? `<div style="margin-top:10px;"><button type="button" class="pill-btn" data-speak="${esc(qObj.speakText)}">🔊 Putar Audio Huruf</button></div>` : ""}
+            </div>
+
+            ${qObj.isTextInputEligible ? `
+              <form id="townRomajiForm" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+                <input type="text" id="townRomajiInput" class="search-input" style="flex:1; min-width:180px;" placeholder="Ketik romaji (mis. shi / si, tsu / tu)..." value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" />
+                <button type="submit" class="btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek Jawaban</button>
+              </form>
+            ` : ""}
+
+            <div class="quiz-options" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              ${state.townMcqOpts.map((opt) => {
+                const isSel = state.townPicked === opt;
+                const isRight = state.townAnswered && (opt === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(opt, qObj.answerVal, qObj.altAnswers)));
+                const cls = state.townAnswered ? (isRight ? "is-correct" : isSel ? "is-wrong" : "") : "";
+                return `<button type="button" class="quiz-option ${cls}" data-townopt="${esc(opt)}" ${state.townAnswered ? "disabled" : ""}><span class="jp" style="font-size:20px;">${esc(opt)}</span></button>`;
+              }).join("")}
+            </div>
+
+            ${state.townAnswered ? `
+              <div class="trap-note" style="margin-top:12px; border-left:4px solid ${state.townOk ? "#16a34a" : "#dc2626"};">
+                <strong>${state.townOk ? "✓ Tepat!" : "✕ Belum tepat."}</strong>
+                Jawaban: <strong class="jp">${esc(curItem.k)}</strong> = <span class="romaji">${esc(curItem.r)}</span>
+                ${curItem.altR && curItem.altR.length ? `(atau ${esc(curItem.altR.join(", "))})` : ""}
+                ${curItem.pair ? ` · Pasangan: <span class="jp">${esc(curItem.pair)}</span>` : ""}
+                ${curItem.example ? ` · Contoh: <span class="jp">${esc(curItem.example)}</span> (${esc(curItem.arti || "")})` : ""}
+                <div style="margin-top:10px;">
+                  <button type="button" class="btn-primary" id="btnTownNextCard">Lanjut Soal Berikutnya →</button>
+                </div>
+              </div>
+            ` : ""}
+          ` : ""}
+        </section>
+      ` : ""}
+    `;
+
+    const finishTownSession = () => {
+      const answeredTotal = Math.max(1, state.townTotalAnswered);
+      const pct = Math.round((state.townCorrect / answeredTotal) * 100);
+      if (customInfo.selectedDistricts.length === 1 && !state.townSelectedChars.length) {
+        const onlyId = customInfo.selectedDistricts[0].id;
+        const prev = prof.kanaProgress.townPos[onlyId];
+        prof.kanaProgress.townPos[onlyId] = {
+          attempts: (prev && prev.attempts ? prev.attempts : 0) + 1,
+          bestPct: prev ? Math.max(prev.bestPct || 0, pct) : pct,
+          lastPct: pct
+        };
+      }
+      recordProfileHistory(prof, {
+        kind: "kana",
+        scope: customInfo.selectedDistricts.length === 1 ? `town-${customInfo.selectedDistricts[0].id}` : "town-custom",
+        label: `Kana Town (${state.townGoal === "test" ? "Testing" : "Loop"}): ${customInfo.selectedDistricts.length} Pos`,
+        correct: state.townCorrect,
+        total: state.townTotalAnswered
+      });
+      persistProfiles();
+    };
+
+    const submitTownAnswer = (okVal, pickedLabel) => {
+      if (state.townAnswered || !qObj) return;
+      state.townAnswered = true;
+      state.townOk = !!okVal;
+      state.townPicked = pickedLabel;
+      state.townTotalAnswered += 1;
+      if (state.townOk) {
+        state.townCorrect += 1;
+        state.townStreak += 1;
+      } else {
+        state.townStreak = 0;
+        if (state.townGoal === "loop") queueRequeueItem(state.townDeck, state.townIdx, curItem, 2);
+      }
+      if (!isInf && state.townIdx + 1 >= state.townDeck.length) finishTownSession();
+      renderKanaView();
+    };
+
+    body.querySelectorAll("[data-tgroup]").forEach((btn) => btn.addEventListener("click", () => {
+      state.townGroup = btn.dataset.tgroup;
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-tmode]").forEach((btn) => btn.addEventListener("click", () => {
+      state.townMode = btn.dataset.tmode;
+      prepareTownDeck(districts);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-tgoal]").forEach((btn) => btn.addEventListener("click", () => {
+      state.townGoal = btn.dataset.tgoal;
+      prepareTownDeck(districts);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-tloop]").forEach((btn) => btn.addEventListener("click", () => {
+      state.townLoopTarget = sanitizeLoopTarget(btn.dataset.tloop);
+      prepareTownDeck(districts);
+      renderKanaView();
+    }));
+    const loopInp = document.getElementById("townLoopInput");
+    if (loopInp) loopInp.addEventListener("change", () => {
+      state.townLoopTarget = sanitizeLoopTarget(loopInp.value);
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    body.querySelectorAll("[data-tpos]").forEach((btn) => btn.addEventListener("click", () => {
+      const id = btn.dataset.tpos;
+      const curSet = new Set(state.townSelectedPosIds);
+      if (curSet.has(id)) {
+        if (curSet.size > 1) curSet.delete(id);
+      } else {
+        curSet.add(id);
+      }
+      state.townSelectedPosIds = [...curSet];
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-tchar]").forEach((btn) => btn.addEventListener("click", () => {
+      const ch = btn.dataset.tchar;
+      const set = new Set(state.townSelectedChars);
+      if (set.has(ch)) set.delete(ch);
+      else set.add(ch);
+      state.townSelectedChars = [...set];
+      prepareTownDeck(districts);
+      renderKanaView();
+    }));
+    document.getElementById("btnTownPickAllPos").addEventListener("click", () => {
+      state.townSelectedPosIds = districts.map((d) => d.id);
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    document.getElementById("btnTownPickHiraPos").addEventListener("click", () => {
+      state.townSelectedPosIds = districts.filter((d) => d.group === "hiragana").map((d) => d.id);
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    document.getElementById("btnTownPickKataPos").addEventListener("click", () => {
+      state.townSelectedPosIds = districts.filter((d) => d.group === "katakana").map((d) => d.id);
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    document.getElementById("btnTownResetPos1").addEventListener("click", () => {
+      state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    document.getElementById("btnTownAllChars").addEventListener("click", () => {
+      state.townSelectedChars = customInfo.allPosItems.map((it) => it.k);
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    document.getElementById("btnTownClearChars").addEventListener("click", () => {
+      state.townSelectedChars = [];
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+
+    const romForm = document.getElementById("townRomajiForm");
+    if (romForm && qObj) {
+      romForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = document.getElementById("townRomajiInput");
+        const val = inp ? inp.value : "";
+        state.townInput = val;
+        submitTownAnswer(isKanaTownRomajiMatch(val, qObj.answerVal, qObj.altAnswers), val);
+      });
+    }
+    body.querySelectorAll("[data-townopt]").forEach((btn) => btn.addEventListener("click", () => {
+      if (!qObj) return;
+      const val = btn.dataset.townopt;
+      const ok = qObj.effectiveMode === "kana2rom"
+        ? isKanaTownRomajiMatch(val, qObj.answerVal, qObj.altAnswers)
+        : val === qObj.answerVal;
+      submitTownAnswer(ok, val);
+    }));
+    const btnNext = document.getElementById("btnTownNextCard");
+    if (btnNext) btnNext.addEventListener("click", () => {
+      state.townIdx += 1;
+      if (isInf && state.townIdx >= state.townDeck.length) {
+        state.townDeck.push(...shuffleCopy(customInfo.pool));
+      }
+      state.townAnswered = false;
+      state.townOk = false;
+      state.townInput = "";
+      state.townPicked = null;
+      state.townMcqOpts = [];
+      renderKanaView();
+    });
+    const btnFinInf = document.getElementById("btnTownFinishInf");
+    if (btnFinInf) btnFinInf.addEventListener("click", () => {
+      finishTownSession();
+      state.townFinishedManually = true;
+      renderKanaView();
+    });
+    const btnRestart = document.getElementById("btnTownRestart");
+    if (btnRestart) btnRestart.addEventListener("click", () => {
+      prepareTownDeck(districts);
+      renderKanaView();
+    });
+    const btnNextPos = document.getElementById("btnTownNextPos");
+    if (btnNextPos && activeDist) btnNextPos.addEventListener("click", () => {
+      const idx = districts.findIndex((d) => d.id === activeDist.id);
+      const nxt = districts[(idx + 1) % districts.length];
+      if (nxt) {
+        state.townSelectedPosIds = [nxt.id];
+        state.townSelectedChars = [];
+        state.townGroup = "all";
+        prepareTownDeck(districts);
+        renderKanaView();
+      }
+    });
+  }
+
+  function mountDesktopStrokeWriter({ stageId, statusId, char, charData, outline, kind, leniency, hintAfter, silentMode, onProgressSaved }) {
+    const stageEl = document.getElementById(stageId);
+    const statusEl = document.getElementById(statusId);
+    const setStatus = (txt) => { if (statusEl) statusEl.textContent = txt; };
+    if (!stageEl || !charData) {
+      setStatus("Data goresan huruf tidak tersedia.");
+      return null;
+    }
+    const writer = createStrokeWriterSession(stageEl, char, charData, {
+      size: 260,
+      showOutline: outline,
+      drawingWidth: 18,
+      leniency: Number(leniency) || 1.3,
+      showHintAfterMisses: Number(hintAfter) || 3
+    });
+    state.writerActiveInstance = writer;
+    if (!writer) {
+      setStatus("Engine koreksi goresan sedang disiapkan...");
+      return null;
+    }
+    const startQuiz = () => {
+      setStatus(silentMode
+        ? `⚡ Tulis huruf dari ingatan (${charData.strokes.length} goresan · 3× salah baru petunjuk).`
+        : `✍️ Tulis "${char}" pada kotak di atas sesuai urutan goresan (${charData.strokes.length} goresan).`);
+      writer.quiz({
+        onMistake: (sd) => {
+          const miss = sd.totalMistakes || 1;
+          setStatus(`⚠️ Goresan ke-${(sd.strokeNum || 0) + 1} belum tepat (${miss} salah · petunjuk otomatis muncul setelah 3× meleset).`);
+        },
+        onCorrectStroke: (sd) => {
+          const total = (sd.strokeNum || 0) + (sd.strokesRemaining || 0) + 1;
+          setStatus(`✓ Goresan ${sd.strokeNum + 1}/${total} tepat! Lanjutkan...`);
+        },
+        onComplete: (summary) => {
+          const mistakes = summary && typeof summary.totalMistakes === "number" ? summary.totalMistakes : 0;
+          const prof = activeProfile();
+          const res = recordKanaWriteProgress(prof, kind, char, mistakes);
+          recordProfileHistory(prof, {
+            kind: "kana",
+            scope: `tulis-${kind}-${char}`,
+            label: `${silentMode ? "Kuis Tulis" : "Tulis"} ${kind === "kanji" ? "Kanji" : "Kana"}: ${char}`,
+            correct: mistakes <= (silentMode ? 3 : 1) ? 1 : 0,
+            total: 1,
+            pct: Math.max(0, 100 - mistakes * 20)
+          });
+          persistProfiles();
+          setStatus(res && res.mastered
+            ? `🎉 Mantap! "${char}" selesai (${mistakes} salah) & ditandai Dikuasai!`
+            : `✓ Selesai menulis "${char}" (${mistakes} salah).`);
+          if (typeof onProgressSaved === "function") onProgressSaved(res, mistakes);
+        }
+      });
+    };
+    return { writer, startQuiz, setStatus };
+  }
+
+  function prepareWriterQuizDeck(chars) {
+    const picked = new Set(state.writerSelectedChars || []);
+    const pool = picked.size > 0 ? chars.filter((c) => picked.has(c.k)) : chars;
+    const base = pool.length ? pool : chars;
+    const effectiveLoop = state.writerGoal === "test" ? 1 : sanitizeLoopTarget(state.writerLoopTarget);
+    state.writerDeck = buildLoopedDeck(base, effectiveLoop);
+    state.writerIdx = 0;
+    state.writerAnswered = false;
+    state.writerLastMistakes = 0;
+    state.writerCorrectCount = 0;
+    state.writerTotalDone = 0;
+    state.writerStreak = 0;
+    state.writerFinished = false;
+  }
+
+  function renderKanaWriterBody(body) {
+    const strokes = state.lazyKanaStrokes;
+    const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
+    if (!strokes || !hasEngine) {
+      if (!hasEngine) {
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v39"}`, "HanziWriter")
+          .then(() => { if (state.kanaTab === "tulis" && state.lazyKanaStrokes) renderKanaView(); })
+          .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
+      }
+      if (!strokes) {
+        fetchLazyAsset("lazyKanaStrokes", "./data/kana-strokes.json", () => {
+          if (state.kanaTab === "tulis" && typeof window !== "undefined" && window.HanziWriter) renderKanaView();
+        });
+      }
+      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat engine Koreksi Tulis & dataset goresan Kana...")}</p></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const chars = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
+    const rowGroups = getKanaRowGroups(state.writerScript, KANA_DATA, strokes);
+    const pickedSet = new Set(state.writerSelectedChars || []);
+    const activePool = pickedSet.size > 0 ? chars.filter((c) => pickedSet.has(c.k)) : chars;
+    const masteredMap = prof.kanaProgress.writtenKana || {};
+    const masteredCount = chars.filter((c) => masteredMap[c.k] && masteredMap[c.k].mastered).length;
+    const isQuizMode = state.writerMode === "quiz";
+    const isInf = state.writerGoal === "loop" && sanitizeLoopTarget(state.writerLoopTarget) === 0;
+    const activeLoopVal = sanitizeLoopTarget(state.writerLoopTarget);
+
+    if (isQuizMode && !state.writerDeck.length && !state.writerFinished) {
+      prepareWriterQuizDeck(chars);
+    }
+
+    const quizTotal = state.writerDeck.length;
+    const activeItem = isQuizMode
+      ? (state.writerIdx < quizTotal ? state.writerDeck[state.writerIdx] : null)
+      : (chars.find((c) => c.k === state.writerChar) || chars[0]);
+    if (!isQuizMode && activeItem) state.writerChar = activeItem.k;
+
+    body.innerHTML = `
+      <div class="kotoba-filter-row" style="margin-top:16px;">
+        <div class="kotoba-setting-pills">
+          ${[["hira","あ Hiragana (46)"],["kata","ア Katakana (46)"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `
+            <button type="button" class="filter-chip ${state.writerScript === k ? "is-active" : ""}" data-wscript="${k}">${esc(lbl)}</button>
+          `).join("")}
+        </div>
+        <div class="kotoba-setting-pills">
+          <button type="button" class="filter-chip ${!isQuizMode ? "is-active" : ""}" data-wmode="practice">✍️ Latihan (Panduan)</button>
+          <button type="button" class="filter-chip ${isQuizMode ? "is-active" : ""}" data-wmode="quiz">⚡ Kuis Tulis (Tanpa Contekan)</button>
+          <button type="button" class="pill-btn" id="btnWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran Mirip (1.3)" : "📏 Ketat (1.0)"}</button>
+          <span class="zone-pill zone-green">Dikuasai: ${masteredCount}/${chars.length}</span>
+        </div>
+      </div>
+
+      ${isQuizMode ? `
+        <div class="town-custom-panel">
+          <div class="loop-bar">
+            <button type="button" class="filter-chip ${state.writerGoal === "loop" ? "is-active" : ""}" data-wgoal="loop">🔁 Hafalan (Loop)</button>
+            <button type="button" class="filter-chip ${state.writerGoal === "test" ? "is-active" : ""}" data-wgoal="test">📝 Testing (1× Ujian)</button>
+            ${state.writerGoal === "loop" ? `
+              <span style="font-size:12.5px; color:var(--color-ink-muted); margin-left:4px;">Loop:</span>
+              ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️ Infinite"]].map(([lv, lbl]) => `
+                <button type="button" class="filter-chip ${activeLoopVal === lv ? "is-active" : ""}" data-wloop="${lv}">${esc(lbl)}</button>
+              `).join("")}
+              <input type="number" min="1" max="20" id="writerLoopInput" class="loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" />
+            ` : ""}
+            <span class="zone-pill zone-neutral">Aktif: ${activePool.length} huruf · 3× salah baru petunjuk</span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span style="font-size:12.5px; color:var(--color-ink-muted);">Blok cepat:</span>
+            ${rowGroups.map((rg, ri) => `<button type="button" class="pill-btn" data-wrow="${ri}">${esc(rg.label)}</button>`).join("")}
+            <button type="button" class="pill-btn" id="btnWriterPickAll">Semua</button>
+            <button type="button" class="pill-btn" id="btnWriterClearPick">Reset</button>
+            <button type="button" class="pill-btn" id="btnToggleWriterPicker">${state.writerShowPicker ? "🙈 Tutup Pilihan Huruf" : "⚙️ Pilih Huruf Satuan"}</button>
+          </div>
+        </div>
+      ` : ""}
+
+      <div class="writer-layout">
+        <div class="writer-panel">
+          ${isQuizMode && state.writerFinished ? `
+            <div style="text-align:center; padding:14px 8px;">
+              <div style="font-size:38px; font-weight:800; color:var(--color-accent);">${state.writerTotalDone > 0 ? Math.round((state.writerCorrectCount / state.writerTotalDone) * 100) : 0}%</div>
+              <p style="margin:6px 0 14px;">Selesai Kuis Tulis! <strong>${state.writerCorrectCount}/${state.writerTotalDone}</strong> huruf lulus (≤3 salah).</p>
+              <button type="button" class="btn-primary" id="btnWriterQuizReplay">↻ Mulai Kuis Tulis Lagi</button>
+            </div>
+          ` : activeItem ? `
+            ${isQuizMode ? `
+              <div class="writer-blind-prompt">
+                <div style="font-size:12px; color:var(--color-ink-muted); font-weight:700;">
+                  ${isInf ? `♾️ Dijawab: ${state.writerTotalDone} · 🔥 ${state.writerStreak}` : `Soal ${state.writerIdx + 1}/${quizTotal} · Lulus: ${state.writerCorrectCount}`}
+                </div>
+                <div style="font-size:26px; font-weight:800; margin-top:4px;">Tulis huruf: <span class="romaji">"${esc(activeItem.r)}"</span></div>
+                ${state.writerAnswered ? `<div class="jp" style="font-size:34px; font-weight:800; color:var(--color-accent); margin-top:4px;">${esc(activeItem.k)} (${state.writerLastMistakes} salah)</div>` : ""}
+              </div>
+            ` : `
+              <div style="text-align:center;">
+                <span class="jp" style="font-size:28px; font-weight:800;">${esc(activeItem.k)}</span>
+                <span class="romaji" style="font-size:15px; margin-left:6px;">"${esc(activeItem.r)}"</span>
+                <div style="font-size:12px; color:var(--color-ink-muted); margin-top:2px;">
+                  ${strokes[activeItem.k] ? `${strokes[activeItem.k].strokes.length} goresan resmi` : ""}
+                </div>
+              </div>
+            `}
+            <div class="writer-stage" id="kanaWriterStage" aria-label="Area tulis huruf Jepang"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              ${!isQuizMode ? `<button type="button" class="btn-secondary" id="btnWriterAnimate">▶️ Contoh</button>` : ""}
+              <button type="button" class="btn-primary" id="btnWriterQuiz">${isQuizMode ? "↻ Coba Tulis Ulang" : "✍️ Koreksi Goresan"}</button>
+              ${!isQuizMode ? `<button type="button" class="pill-btn" id="btnWriterOutline">${state.writerOutline ? "👁️ Sembunyikan Panduan" : "👁️ Tampilkan Panduan"}</button>` : ""}
+              <button type="button" class="pill-btn" data-speak="${esc(activeItem.k)}">🔊 Audio</button>
+              ${isQuizMode && state.writerAnswered ? `<button type="button" class="btn-primary" id="btnWriterNextQ">Lanjut Soal →</button>` : ""}
+              ${isQuizMode && isInf && state.writerTotalDone > 0 ? `<button type="button" class="pill-btn" id="btnWriterFinishInf">🏁 Selesai</button>` : ""}
+            </div>
+            <p id="kanaWriterStatus" style="font-size:13px; text-align:center; color:var(--color-ink-muted); margin:0;">${esc(state.writerMsg)}</p>
+          ` : `<p>Tidak ada huruf dipilih.</p>`}
+        </div>
+
+        ${!isQuizMode || state.writerShowPicker ? `
+          <div class="grammar-card" style="margin:0;">
+            <h3 class="grammar-title" style="margin-bottom:8px;">${isQuizMode ? "Centang Huruf Satuan untuk Kuis / Loop" : "Pilih Huruf untuk Dilatih"}</h3>
+            <div class="writer-char-picker">
+              ${chars.map((c) => {
+                const isAct = activeItem && c.k === activeItem.k && !isQuizMode;
+                const isPicked = isQuizMode && pickedSet.has(c.k);
+                const isMast = masteredMap[c.k] && masteredMap[c.k].mastered;
+                return `
+                  <button type="button" class="writer-char-btn ${isAct ? "is-active" : ""} ${isPicked ? "is-picked" : ""} ${isMast ? "is-mastered" : ""}" data-wchar="${esc(c.k)}" ${isQuizMode ? "" : `title="${esc(c.r)}"`}>
+                    <div>${esc(c.k)}</div>
+                    ${isQuizMode ? "" : `<div style="font-size:10px; font-weight:500; color:var(--color-ink-muted);">${esc(c.r)}</div>`}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : `<div class="grammar-card" style="margin:0;"><p style="margin:0; font-size:13px; color:var(--color-ink-muted);">Daftar huruf disembunyikan selama Kuis Tulis agar tidak menjadi contekan. Klik <strong>⚙️ Pilih Huruf Satuan</strong> di atas jika ingin mengganti daftar huruf.</p></div>`}
+      </div>
+    `;
+
+    const shouldShowOutline = isQuizMode ? state.writerAnswered : state.writerOutline;
+    const ctrl = activeItem && !state.writerFinished ? mountDesktopStrokeWriter({
+      stageId: "kanaWriterStage",
+      statusId: "kanaWriterStatus",
+      char: activeItem.k,
+      charData: strokes[activeItem.k],
+      outline: shouldShowOutline,
+      kind: "kana",
+      leniency: state.writerLeniency,
+      hintAfter: 3,
+      silentMode: isQuizMode,
+      onProgressSaved: (_res, mistakes) => {
+        const pickerBtn = body.querySelector(`[data-wchar="${activeItem.k}"]`);
+        if (pickerBtn && mistakes <= 1) pickerBtn.classList.add("is-mastered");
+        if (isQuizMode && !state.writerAnswered) {
+          state.writerAnswered = true;
+          state.writerLastMistakes = mistakes;
+          state.writerTotalDone += 1;
+          if (mistakes <= 3) {
+            state.writerCorrectCount += 1;
+            state.writerStreak += 1;
+          } else {
+            state.writerStreak = 0;
+          }
+          if (state.writerGoal === "loop" && mistakes > 1) {
+            queueRequeueItem(state.writerDeck, state.writerIdx, activeItem, 2);
+          }
+          renderKanaView();
+        }
+      }
+    }) : null;
+    if (ctrl && (!isQuizMode || !state.writerAnswered)) ctrl.startQuiz();
+
+    const btnAnim = document.getElementById("btnWriterAnimate");
+    if (btnAnim && ctrl && ctrl.writer) {
+      btnAnim.addEventListener("click", () => {
+        ctrl.setStatus("▶️ Menampilkan animasi urutan goresan...");
+        ctrl.writer.animateCharacter({ onComplete: () => ctrl.startQuiz() });
+      });
+    }
+    const btnQuiz = document.getElementById("btnWriterQuiz");
+    if (btnQuiz && ctrl) btnQuiz.addEventListener("click", () => {
+      if (isQuizMode && state.writerAnswered) {
+        state.writerAnswered = false;
+        renderKanaView();
+      } else {
+        ctrl.startQuiz();
+      }
+    });
+    const btnOut = document.getElementById("btnWriterOutline");
+    if (btnOut) btnOut.addEventListener("click", () => {
+      state.writerOutline = !state.writerOutline;
+      renderKanaView();
+    });
+    const btnLen = document.getElementById("btnWriterLeniency");
+    if (btnLen) btnLen.addEventListener("click", () => {
+      state.writerLeniency = state.writerLeniency >= 1.2 ? 1.0 : 1.3;
+      renderKanaView();
+    });
+    const btnNextQ = document.getElementById("btnWriterNextQ");
+    if (btnNextQ) btnNextQ.addEventListener("click", () => {
+      state.writerIdx += 1;
+      if (isInf && state.writerIdx >= state.writerDeck.length) {
+        state.writerDeck.push(...shuffleCopy(activePool));
+      } else if (!isInf && state.writerIdx >= state.writerDeck.length) {
+        state.writerFinished = true;
+      }
+      state.writerAnswered = false;
+      renderKanaView();
+    });
+    const btnFinInfW = document.getElementById("btnWriterFinishInf");
+    if (btnFinInfW) btnFinInfW.addEventListener("click", () => {
+      state.writerFinished = true;
+      renderKanaView();
+    });
+    const btnWReplay = document.getElementById("btnWriterQuizReplay");
+    if (btnWReplay) btnWReplay.addEventListener("click", () => {
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    });
+
+    body.querySelectorAll("[data-wscript]").forEach((btn) => btn.addEventListener("click", () => {
+      state.writerScript = btn.dataset.wscript;
+      state.writerSelectedChars = [];
+      const list = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
+      if (list[0]) state.writerChar = list[0].k;
+      if (isQuizMode) prepareWriterQuizDeck(list);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-wmode]").forEach((btn) => btn.addEventListener("click", () => {
+      state.writerMode = btn.dataset.wmode;
+      if (state.writerMode === "quiz") prepareWriterQuizDeck(chars);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-wgoal]").forEach((btn) => btn.addEventListener("click", () => {
+      state.writerGoal = btn.dataset.wgoal;
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-wloop]").forEach((btn) => btn.addEventListener("click", () => {
+      state.writerLoopTarget = sanitizeLoopTarget(btn.dataset.wloop);
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    }));
+    const wLoopInp = document.getElementById("writerLoopInput");
+    if (wLoopInp) wLoopInp.addEventListener("change", () => {
+      state.writerLoopTarget = sanitizeLoopTarget(wLoopInp.value);
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    });
+    body.querySelectorAll("[data-wrow]").forEach((btn) => btn.addEventListener("click", () => {
+      const grp = rowGroups[Number(btn.dataset.wrow)];
+      if (!grp) return;
+      const cur = new Set(state.writerSelectedChars);
+      const allIn = grp.chars.every((ch) => cur.has(ch));
+      grp.chars.forEach((ch) => (allIn ? cur.delete(ch) : cur.add(ch)));
+      state.writerSelectedChars = [...cur];
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    }));
+    const btnToggleWP = document.getElementById("btnToggleWriterPicker");
+    if (btnToggleWP) btnToggleWP.addEventListener("click", () => {
+      state.writerShowPicker = !state.writerShowPicker;
+      renderKanaView();
+    });
+    const btnPickAll = document.getElementById("btnWriterPickAll");
+    if (btnPickAll) btnPickAll.addEventListener("click", () => {
+      state.writerSelectedChars = chars.map((c) => c.k);
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    });
+    const btnClearPick = document.getElementById("btnWriterClearPick");
+    if (btnClearPick) btnClearPick.addEventListener("click", () => {
+      state.writerSelectedChars = [];
+      prepareWriterQuizDeck(chars);
+      renderKanaView();
+    });
+    body.querySelectorAll("[data-wchar]").forEach((btn) => btn.addEventListener("click", () => {
+      const ch = btn.dataset.wchar;
+      if (isQuizMode) {
+        const cur = new Set(state.writerSelectedChars);
+        if (cur.has(ch)) cur.delete(ch);
+        else cur.add(ch);
+        state.writerSelectedChars = [...cur];
+        prepareWriterQuizDeck(chars);
+      } else {
+        state.writerChar = ch;
+      }
+      renderKanaView();
+    }));
+  }
+
+  function renderKanaReadingBody(body) {
+    const data = state.lazyKanaTown;
+    if (!data) {
+      fetchLazyAsset("lazyKanaTown", "./data/kana-town-reading.json", () => {
+        if (state.kanaTab === "baca") renderKanaView();
+      });
+      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat 5 Tema Latihan Baca 10 Kalimat...")}</p></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const readings = Array.isArray(data.readings) ? data.readings : [];
+    const activeRead = readings.find((r) => r.id === state.readingId) || readings[0];
+    if (activeRead) state.readingId = activeRead.id;
+    const savedRead = prof.kanaProgress.readingDone || {};
+    const fullSpeech = activeRead ? activeRead.sentences.map((s) => s.jp).join("。") : "";
+
+    body.innerHTML = `
+      <div class="kotoba-filter-row" style="margin-top:16px;">
+        <div class="kotoba-setting-pills">
+          ${readings.map((r) => {
+            const st = savedRead[r.id];
+            const done = st && st.bestPct >= 80;
+            return `<button type="button" class="filter-chip ${activeRead && r.id === activeRead.id ? "is-active" : ""}" data-readid="${esc(r.id)}">${esc(r.title)} ${done ? "✓" : ""}</button>`;
+          }).join("")}
+        </div>
+        <div class="kotoba-setting-pills">
+          <button type="button" class="pill-btn" id="btnToggleReadView">${state.readingViewMode === "para" ? "📄 Mode Baris (10)" : "📃 Mode Paragraf"}</button>
+          <button type="button" class="pill-btn" id="btnToggleReadSpace">${state.readingSpaced ? "Spasi Kata: ON" : "Spasi Kata: OFF"}</button>
+          <button type="button" class="pill-btn" id="btnToggleReadHelp">${state.readingHideHelp ? "👁️ Tampilkan Romaji & Arti" : "🙈 Mode Uji Baca Murni"}</button>
+          <button type="button" class="btn-primary" data-speak="${esc(fullSpeech)}">🔊 Baca 10 Kalimat</button>
+        </div>
+      </div>
+
+      ${activeRead ? `
+        <section class="grammar-card" style="margin-top:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <div>
+              <h2 class="grammar-title" style="margin:0;">${esc(activeRead.title)}</h2>
+              <p class="grammar-explain" style="margin:4px 0 0;">${esc(activeRead.level || "Kana Dasar")} · 10 Kalimat Murni Hiragana/Katakana</p>
+            </div>
+            ${savedRead[activeRead.id] ? `<span class="zone-pill zone-green">Skor Baca: ${savedRead[activeRead.id].bestPct}%</span>` : ""}
+          </div>
+
+          ${state.readingViewMode === "para" ? `
+            <div class="reading-para-box">
+              ${activeRead.sentences.map((s) => `<span>${esc(state.readingSpaced ? (s.jpSpaced || s.jp) : s.jp)}</span> `).join("")}
+            </div>
+            ${!state.readingHideHelp ? `
+              <div style="margin-top:12px; display:grid; gap:6px; font-size:13.5px; color:var(--color-ink-muted);">
+                ${activeRead.sentences.map((s, idx) => `<div><strong>${idx + 1}.</strong> <span class="romaji">${esc(s.romaji)}</span> — ${esc(s.id)}</div>`).join("")}
+              </div>
+            ` : ""}
+          ` : `
+            <div style="display:grid; gap:8px;">
+              ${activeRead.sentences.map((s, idx) => `
+                <div class="reading-line-card">
+                  <div>
+                    <div style="font-size:12px; color:var(--color-ink-muted); font-weight:700;">Kalimat ${idx + 1}</div>
+                    <div class="jp" style="font-size:19px; font-weight:600; margin:2px 0;">${esc(state.readingSpaced ? (s.jpSpaced || s.jp) : s.jp)}</div>
+                    ${!state.readingHideHelp ? `
+                      <div class="romaji" style="font-size:13px;">${esc(s.romaji)}</div>
+                      <div style="font-size:13.5px; color:var(--color-ink-muted); margin-top:2px;">${esc(s.id)}</div>
+                    ` : ""}
+                  </div>
+                  <button type="button" class="pill-btn" data-speak="${esc(s.jp)}">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </section>
+
+        <section class="grammar-card" style="margin-top:14px;">
+          <h3 class="grammar-title">📝 Pemahaman Bacaan (${(activeRead.quiz || []).length} Soal)</h3>
+          <div style="display:grid; gap:14px;">
+            ${(activeRead.quiz || []).map((q, qIdx) => {
+              const chosen = state.readingQuizAns[qIdx];
+              const sub = state.readingQuizSubmitted;
+              return `
+                <div style="padding:12px; border:1px solid var(--color-border); border-radius:12px;">
+                  <div style="font-weight:700; margin-bottom:8px;">${qIdx + 1}. ${esc(q.prompt)}</div>
+                  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:8px;">
+                    ${q.options.map((opt, oIdx) => {
+                      const cls = sub ? (oIdx === q.answer ? "is-correct" : chosen === oIdx ? "is-wrong" : "") : (chosen === oIdx ? "is-selected" : "");
+                      return `
+                        <button type="button" class="quiz-option ${cls}" data-rq="${qIdx}" data-ropt="${oIdx}" ${sub ? "disabled" : ""}>
+                          <span class="jp">${esc(opt.jp)}</span>
+                          ${!state.readingHideHelp && opt.romaji ? `<span class="romaji" style="display:block; font-size:11.5px;">${esc(opt.romaji)}</span>` : ""}
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                  ${sub ? `
+                    <div class="trap-note" style="margin-top:8px;">
+                      <strong>${chosen === q.answer ? "✓ Benar!" : "✕ Belum tepat."}</strong>
+                      ${esc(q.quickAnswer || "")} — ${esc(q.explain || "")}
+                      ${Array.isArray(q.optionExplains) ? `<ul style="margin:6px 0 0 18px; font-size:12.5px;">${q.optionExplains.map((ex, i) => `<li><strong>${"ABCD"[i]}.</strong> ${esc(ex)}</li>`).join("")}</ul>` : ""}
+                    </div>
+                  ` : ""}
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            ${!state.readingQuizSubmitted ? `<button type="button" class="btn-primary" id="btnSubmitReadQuiz">Periksa Jawaban Bacaan</button>` : `<button type="button" class="btn-secondary" id="btnResetReadQuiz">↻ Ulangi Kuis Baca</button>`}
+          </div>
+        </section>
+      ` : ""}
+    `;
+
+    body.querySelectorAll("[data-readid]").forEach((btn) => btn.addEventListener("click", () => {
+      state.readingId = btn.dataset.readid;
+      state.readingQuizAns = {};
+      state.readingQuizSubmitted = false;
+      renderKanaView();
+    }));
+    document.getElementById("btnToggleReadView").addEventListener("click", () => {
+      state.readingViewMode = state.readingViewMode === "para" ? "lines" : "para";
+      renderKanaView();
+    });
+    document.getElementById("btnToggleReadSpace").addEventListener("click", () => {
+      state.readingSpaced = !state.readingSpaced;
+      renderKanaView();
+    });
+    document.getElementById("btnToggleReadHelp").addEventListener("click", () => {
+      state.readingHideHelp = !state.readingHideHelp;
+      renderKanaView();
+    });
+    body.querySelectorAll("[data-rq]").forEach((btn) => btn.addEventListener("click", () => {
+      state.readingQuizAns[Number(btn.dataset.rq)] = Number(btn.dataset.ropt);
+      renderKanaView();
+    }));
+    const btnSub = document.getElementById("btnSubmitReadQuiz");
+    if (btnSub && activeRead) btnSub.addEventListener("click", () => {
+      state.readingQuizSubmitted = true;
+      const qs = activeRead.quiz || [];
+      const correct = qs.filter((q, i) => state.readingQuizAns[i] === q.answer).length;
+      const pct = qs.length > 0 ? Math.round((correct / qs.length) * 100) : 100;
+      const prev = prof.kanaProgress.readingDone[activeRead.id];
+      prof.kanaProgress.readingDone[activeRead.id] = {
+        attempts: (prev && prev.attempts ? prev.attempts : 0) + 1,
+        bestPct: prev ? Math.max(prev.bestPct || 0, pct) : pct,
+        lastPct: pct
+      };
+      recordProfileHistory(prof, {
+        kind: "kana",
+        scope: activeRead.id,
+        label: `Baca: ${activeRead.title}`,
+        correct,
+        total: qs.length
+      });
+      persistProfiles();
+      renderKanaView();
+    });
+    const btnRes = document.getElementById("btnResetReadQuiz");
+    if (btnRes) btnRes.addEventListener("click", () => {
+      state.readingQuizAns = {};
+      state.readingQuizSubmitted = false;
+      renderKanaView();
+    });
+  }
+
+  function renderKanjiKotobaBody(body) {
+    const kData = state.lazyKanjiKotoba;
+    const kStrokes = state.lazyKanjiStrokes;
+    const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
+    if (!kData || !kStrokes || !hasEngine) {
+      if (!hasEngine) {
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v39"}`, "HanziWriter")
+          .then(() => { if (state.kanaTab === "kanji" && state.lazyKanjiKotoba && state.lazyKanjiStrokes) renderKanaView(); })
+          .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
+      }
+      if (!kData) {
+        fetchLazyAsset("lazyKanjiKotoba", "./data/kanji-kotoba-n5.json", () => {
+          if (state.kanaTab === "kanji" && state.lazyKanjiStrokes && typeof window !== "undefined" && window.HanziWriter) renderKanaView();
+        });
+      }
+      if (!kStrokes) {
+        fetchLazyAsset("lazyKanjiStrokes", "./data/kanji-strokes-n5.json", () => {
+          if (state.kanaTab === "kanji" && state.lazyKanjiKotoba && typeof window !== "undefined" && window.HanziWriter) renderKanaView();
+        });
+      }
+      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat Kanji Kotoba Bab 1–25 & dataset goresan (530 Kanji N5)...")}</p></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const words = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
+    let activeWord = words.find((w) => w.id === state.kanjiWordId) || words[0] || null;
+    if (activeWord) {
+      state.kanjiWordId = activeWord.id;
+      const charsInWord = Array.isArray(activeWord.chars) ? activeWord.chars.filter((c) => kStrokes[c]) : [];
+      if (!charsInWord.includes(state.kanjiChar) && charsInWord[0]) {
+        state.kanjiChar = charsInWord[0];
+      }
+    }
+    const masteredKanji = prof.kanaProgress.writtenKanji || {};
+    const kanjiSum = summarizeKanaProgress(prof);
+
+    body.innerHTML = `
+      <div class="kotoba-filter-row" style="margin-top:16px;">
+        <div class="kotoba-setting-pills" style="flex-wrap:wrap;">
+          ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => `
+            <button type="button" class="filter-chip ${state.kanjiBab === n ? "is-active" : ""}" data-kbab="${n}">Bab ${n}</button>
+          `).join("")}
+        </div>
+        <span class="zone-pill zone-green">Kanji Dikuasai: ${kanjiSum.kanjiMastered} / ${kData.totalUniqueKanji || 530}</span>
+      </div>
+
+      ${activeWord ? `
+        <div class="writer-layout">
+          <div class="writer-panel">
+            <div style="text-align:center;">
+              <div class="jp" style="font-size:26px; font-weight:800;">${esc(activeWord.kanji)}</div>
+              <div style="font-size:13px; color:var(--color-ink-muted);"><span class="jp">${esc(activeWord.kana)}</span> · <span class="romaji">${esc(activeWord.romaji)}</span></div>
+              <div style="font-size:13.5px; font-weight:600; margin-top:2px;">${esc(activeWord.arti)}</div>
+            </div>
+            <div class="writer-char-picker" style="justify-content:center;">
+              ${(activeWord.chars || []).filter((c) => kStrokes[c]).map((ch) => `
+                <button type="button" class="writer-char-btn ${state.kanjiChar === ch ? "is-active" : ""} ${masteredKanji[ch] && masteredKanji[ch].mastered ? "is-mastered" : ""}" data-kchar="${esc(ch)}">${esc(ch)}</button>
+              `).join("")}
+            </div>
+            <div class="writer-stage" id="kanjiWriterStage" aria-label="Area tulis Kanji Kotoba"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button type="button" class="btn-secondary" id="btnKanjiAnimate">▶️ Contoh</button>
+              <button type="button" class="btn-primary" id="btnKanjiQuiz">✍️ Koreksi Goresan</button>
+              <button type="button" class="pill-btn" id="btnKanjiOutline">${state.kanjiOutline ? "👁️ Sembunyikan Panduan" : "👁️ Panduan"}</button>
+              <button type="button" class="pill-btn" data-speak="${esc(activeWord.kana)}">🔊 Audio</button>
+            </div>
+            <p id="kanjiWriterStatus" style="font-size:13px; text-align:center; color:var(--color-ink-muted); margin:0;">${esc(state.kanjiWriterMsg)}</p>
+          </div>
+
+          <div class="grammar-card" style="margin:0;">
+            <h3 class="grammar-title" style="margin-bottom:4px;">Kotoba Berkanji · Bab ${state.kanjiBab} (${words.length} kata)</h3>
+            <p class="grammar-explain" style="margin-top:0;">Klik kata atau tiap huruf Kanji untuk langsung berlatih urutan goresan.</p>
+            <div class="kanji-word-grid">
+              ${words.map((w) => {
+                const isCur = activeWord && w.id === activeWord.id;
+                return `
+                  <div class="kanji-word-card" style="${isCur ? "border-color:var(--color-accent); background:var(--color-accent-soft);" : ""}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                      <div>
+                        <div class="jp" style="font-size:19px; font-weight:800;">${esc(w.kanji)}</div>
+                        <div style="font-size:12.5px; color:var(--color-ink-muted);"><span class="jp">${esc(w.kana)}</span> · <span class="romaji">${esc(w.romaji)}</span></div>
+                      </div>
+                      <button type="button" class="pill-btn" data-kword="${esc(w.id)}">Pilih</button>
+                    </div>
+                    <div style="font-size:13px;">${esc(w.arti)}</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                      ${(w.chars || []).filter((c) => kStrokes[c]).map((ch) => {
+                        const done = masteredKanji[ch] && masteredKanji[ch].mastered;
+                        return `<button type="button" class="writer-char-btn ${done ? "is-mastered" : ""}" style="min-width:34px; min-height:34px; font-size:15px;" data-kwordchar="${esc(w.id)}|${esc(ch)}">${esc(ch)}${done ? "✓" : ""}</button>`;
+                      }).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      ` : `<section class="grammar-card" style="margin-top:14px;"><p>Tidak ada Kotoba berkanji khusus pada Bab ${state.kanjiBab}.</p></section>`}
+    `;
+
+    const ctrl = activeWord && kStrokes[state.kanjiChar] ? mountDesktopStrokeWriter({
+      stageId: "kanjiWriterStage",
+      statusId: "kanjiWriterStatus",
+      char: state.kanjiChar,
+      charData: kStrokes[state.kanjiChar],
+      outline: state.kanjiOutline,
+      kind: "kanji",
+      onProgressSaved: () => {
+        body.querySelectorAll(`[data-kchar="${state.kanjiChar}"], [data-kwordchar$="|${state.kanjiChar}"]`).forEach((el) => {
+          el.classList.add("is-mastered");
+        });
+      }
+    }) : null;
+    if (ctrl) ctrl.startQuiz();
+
+    const btnAnim = document.getElementById("btnKanjiAnimate");
+    if (btnAnim && ctrl && ctrl.writer) {
+      btnAnim.addEventListener("click", () => {
+        ctrl.setStatus("▶️ Menampilkan animasi urutan goresan Kanji...");
+        ctrl.writer.animateCharacter({ onComplete: () => ctrl.startQuiz() });
+      });
+    }
+    const btnQuiz = document.getElementById("btnKanjiQuiz");
+    if (btnQuiz && ctrl) btnQuiz.addEventListener("click", () => ctrl.startQuiz());
+    const btnOut = document.getElementById("btnKanjiOutline");
+    if (btnOut) btnOut.addEventListener("click", () => {
+      state.kanjiOutline = !state.kanjiOutline;
+      renderKanaView();
+    });
+
+    body.querySelectorAll("[data-kbab]").forEach((btn) => btn.addEventListener("click", () => {
+      state.kanjiBab = Number(btn.dataset.kbab) || 1;
+      const list = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
+      if (list[0]) {
+        state.kanjiWordId = list[0].id;
+        state.kanjiChar = (list[0].chars && list[0].chars[0]) || "";
+      }
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-kchar]").forEach((btn) => btn.addEventListener("click", () => {
+      state.kanjiChar = btn.dataset.kchar;
+      renderKanaView();
+    }));
+    body.querySelectorAll("[data-kword]").forEach((btn) => btn.addEventListener("click", () => {
+      const target = words.find((w) => w.id === btn.dataset.kword);
+      if (target) {
+        state.kanjiWordId = target.id;
+        state.kanjiChar = (target.chars && target.chars.find((c) => kStrokes[c])) || state.kanjiChar;
+        renderKanaView();
+      }
+    }));
+    body.querySelectorAll("[data-kwordchar]").forEach((btn) => btn.addEventListener("click", () => {
+      const [wid, ch] = String(btn.dataset.kwordchar || "").split("|");
+      if (wid) state.kanjiWordId = wid;
+      if (ch) state.kanjiChar = ch;
+      renderKanaView();
+    }));
   }
 
   // ===== KOTOBA FLASHCARD, TES HAFALAN KETIK, & KUIS AKHIR KOTOBA PER BAB (1.174 KATA) =====
@@ -2725,6 +4016,7 @@
 
     const all = getAllKotoba();
     const allowEd1 = state.kotobaMode !== "final" && Boolean(state.showEd1Archive);
+    const reviewSet = new Set(prof.kotoba.reviewIds);
     let pool;
     if (Array.isArray(customIds) && customIds.length > 0) {
       const idSet = new Set(customIds);
@@ -2735,6 +4027,9 @@
       if (state.kotobaMode === "final") {
         // Kuis Akhir Kotoba khusus Edisi 2 (Arsip Edisi 1 tidak masuk Tes/Kuis Akhir)
         pool = pool.filter(isKotobaEd2);
+      }
+      if (state.kotobaScope !== "review" && typeof filterKotobaPool === "function") {
+        pool = filterKotobaPool(pool, state.kotobaPoolFilter, masteredSet, reviewSet).filtered;
       }
       state.kotobaIsWrongRetry = false;
     }
@@ -2821,20 +4116,31 @@
   }
 
   function saveKotobaChapterQuizScore(correct, total) {
-    if (state.kotobaIsWrongRetry || total <= 0) return;
-    if (!/^\d+$/.test(state.kotobaScope)) return;
-    if (state.kotobaMode === "flip") return;
-    const bab = Number(state.kotobaScope);
+    if (total <= 0) return;
     const prof = activeProfile();
     ensureProfileKotoba(prof);
+    if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(prof);
     const pct = Math.round((correct / total) * 100);
-    const prev = prof.kotoba.chapterScores[bab];
-    prof.kotoba.chapterScores[bab] = {
-      correct: !prev || pct >= prev.bestPct ? correct : prev.correct,
-      total: !prev || pct >= prev.bestPct ? total : prev.total,
-      bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
-      attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
-    };
+    if (typeof recordProfileHistory === "function") {
+      recordProfileHistory(prof, {
+        kind: "kotoba",
+        scope: String(state.kotobaScope),
+        label: `Kotoba ${/^\d+$/.test(state.kotobaScope) ? `Bab ${state.kotobaScope}` : state.kotobaScope} (${state.kotobaMode})`,
+        correct,
+        total,
+        pct
+      });
+    }
+    if (!state.kotobaIsWrongRetry && /^\d+$/.test(state.kotobaScope) && state.kotobaMode !== "flip") {
+      const bab = Number(state.kotobaScope);
+      const prev = prof.kotoba.chapterScores[bab];
+      prof.kotoba.chapterScores[bab] = {
+        correct: !prev || pct >= prev.bestPct ? correct : prev.correct,
+        total: !prev || pct >= prev.bestPct ? total : prev.total,
+        bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+        attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
+      };
+    }
     persistProfiles();
     renderSidebar();
   }
@@ -3136,6 +4442,23 @@
     const curBabScore = curBabNum ? prof.kotoba.chapterScores[curBabNum] : null;
     const savedWrongForScope = prof.kotoba.wrongIdsByScope[state.kotobaScope] || [];
     const romajiOffCls = state.kotobaRomajiMode === "off" ? "kotoba-romaji-off" : "";
+    const reviewSet = new Set(prof.kotoba.reviewIds);
+    const scopeBaseWords = (() => {
+      const baseAll = allowEd1 ? getAllKotoba() : getAllKotoba().filter(isKotobaEd2);
+      if (state.kotobaScope === "all") return baseAll;
+      if (state.kotobaScope === "review") return baseAll.filter((w) => reviewSet.has(w.id));
+      if (/^\d+-\d+$/.test(state.kotobaScope)) {
+        const [a, b] = state.kotobaScope.split("-").map(Number);
+        return baseAll.filter((w) => w.bab >= a && w.bab <= b);
+      }
+      const bNum = Number(state.kotobaScope) || 1;
+      return (KOTOBA_BY_BAB[bNum] || []).filter((w) => allowEd1 || isKotobaEd2(w));
+    })();
+    const poolMeta = typeof filterKotobaPool === "function"
+      ? filterKotobaPool(scopeBaseWords, state.kotobaPoolFilter, masteredSet, reviewSet)
+      : { counts: { all: scopeBaseWords.length, unmastered: 0, review: 0 } };
+    const poolCounts = poolMeta.counts;
+    const scopeTitleShort = isSingleBab ? `Bab ${curBabNum}` : state.kotobaScope === "all" ? "Semua" : `Bab ${state.kotobaScope}`;
 
     const scopeOptions = [
       `<option value="all" ${state.kotobaScope === "all" ? "selected" : ""}>Semua Bab 1–25 (${allCount} kata)</option>`,
@@ -3154,12 +4477,25 @@
 
     let stageHtml = "";
     if (total === 0 && state.kotobaFullPool.length === 0) {
+      const isPoolEmpty = state.kotobaScope !== "review" && state.kotobaPoolFilter !== "all";
       stageHtml = `
         <div class="result-card" style="margin-top: 20px;">
-          <p class="eyebrow">DEK KOTOBA KOSONG</p>
-          <div class="result-score" style="font-size:28px;">Belum ada kartu di dek ini!</div>
-          <p class="result-msg">Pilih salah satu Bab (1–25) atau "Semua Bab" di atas untuk mulai belajar dan tes Kotoba.</p>
-          <button type="button" class="btn-primary" id="btnKotobaStartBab1">Buka Kotoba Bab 1 →</button>
+          <p class="eyebrow">${isPoolEmpty ? "FILTER KOTOBA BERSIH" : "DEK KOTOBA KOSONG"}</p>
+          <div class="result-score" style="font-size:26px;">${
+            isPoolEmpty && state.kotobaPoolFilter === "unmastered"
+              ? `Semua kata di ${esc(scopeTitleShort)} sudah hafal!`
+              : isPoolEmpty && state.kotobaPoolFilter === "review"
+              ? `Tidak ada kata ditandai ulang di ${esc(scopeTitleShort)}!`
+              : "Belum ada kartu di dek ini!"
+          }</div>
+          <p class="result-msg">${
+            isPoolEmpty
+              ? "Hebat! Kembalikan filter ke 'Semua Kata' untuk meninjau ulang seluruh kata pada bab ini."
+              : "Pilih salah satu Bab (1–25) atau \"Semua Bab\" di atas untuk mulai belajar dan tes Kotoba."
+          }</p>
+          ${isPoolEmpty
+            ? `<button type="button" class="btn-primary" id="btnKotobaShowAllPool">Tampilkan Semua Kata (${poolCounts.all})</button>`
+            : `<button type="button" class="btn-primary" id="btnKotobaStartBab1">Buka Kotoba Bab 1 →</button>`}
         </div>
       `;
     } else if (state.kotobaMode === "flip") {
@@ -3399,6 +4735,15 @@
             }).join("")}
           </div>
 
+          ${state.kotobaScope !== "review" ? `
+            <div class="kotoba-pool-strip" aria-label="Filter Hafalan Per-Bab">
+              <span class="kotoba-setting-label" style="margin-right:4px;">Filter ${esc(scopeTitleShort)}:</span>
+              <button type="button" class="filter-chip ${state.kotobaPoolFilter === "all" ? "is-active" : ""}" data-kpool="all">Semua (${poolCounts.all})</button>
+              <button type="button" class="filter-chip ${state.kotobaPoolFilter === "unmastered" ? "is-active" : ""}" data-kpool="unmastered">🎯 Belum Hafal (${poolCounts.unmastered})</button>
+              <button type="button" class="filter-chip ${state.kotobaPoolFilter === "review" ? "is-active" : ""}" data-kpool="review">🔁 Ditandai Ulang (${poolCounts.review})</button>
+            </div>
+          ` : ""}
+
           <div class="mode-tabs" style="margin-top:0;" role="tablist">
             <button type="button" class="mode-tab ${state.kotobaMode === "flip" ? "is-active" : ""}" data-kmode="flip">🃏 Flip Kartu</button>
             <button type="button" class="mode-tab ${state.kotobaMode === "quiz" ? "is-active" : ""}" data-kmode="quiz">⚡ Kuis Kotoba (1–50)</button>
@@ -3567,6 +4912,19 @@
 
     const btnStartBab1 = document.getElementById("btnKotobaStartBab1");
     if (btnStartBab1) btnStartBab1.addEventListener("click", () => openKotobaFlashcard("1", state.kotobaMode));
+    const btnShowAllPool = document.getElementById("btnKotobaShowAllPool");
+    if (btnShowAllPool) {
+      btnShowAllPool.addEventListener("click", () => {
+        state.kotobaPoolFilter = "all";
+        openKotobaFlashcard(state.kotobaScope, state.kotobaMode);
+      });
+    }
+    ws.querySelectorAll("[data-kpool]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kotobaPoolFilter = sanitizeKotobaPoolFilter(btn.dataset.kpool);
+        openKotobaFlashcard(state.kotobaScope, state.kotobaMode);
+      });
+    });
     const btnRetrySesWrong = document.getElementById("btnKotobaRetrySessionWrong");
     if (btnRetrySesWrong) {
       btnRetrySesWrong.addEventListener("click", () => {
@@ -3676,6 +5034,26 @@
     const fromHistory = !!(opts && opts.fromHistory);
     const nextId = refId || state.selectedRefId;
     const nextTab = tab || "materi";
+    if (nextId === "mensetsu") {
+      state.view = "references";
+      state.selectedNum = null;
+      state.selectedRefId = "mensetsu";
+      state.refTab = nextTab;
+      state.activeTab = nextTab === "kuis" ? "kuis" : "materi";
+      state.activeRefQuizObj = null;
+      state.mensetsuMode = nextTab === "kuis" ? "quiz" : "list";
+      if (state.mensetsuMode === "quiz" && (!fromHistory || !state.mensetsuQuizDeck.length)) {
+        state.mensetsuQuizDeck = buildMensetsuQuizDeck(MENSETSU_DATA.questions);
+        state.mensetsuQuizIdx = 0;
+        state.mensetsuQuizPicked = null;
+        state.mensetsuQuizCorrect = 0;
+      }
+      updateCheatButtonLabel();
+      renderSidebar();
+      renderReferencesView();
+      if (!fromHistory) window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const sameTarget = state.view === "references"
       && state.selectedRefId === nextId
       && state.refTab === nextTab
@@ -3735,43 +5113,62 @@
   function renderReferencesView() {
     syncRoute();
     const ws = document.getElementById("workspace");
-    const cat = getRefCategory(state.selectedRefId);
+    const isMixQuizActive = state.refTab === "kuis" && !!(state.activeRefQuizObj && state.activeRefQuizObj.refId === "mix");
+    const isMensetsu = state.selectedRefId === "mensetsu" && !isMixQuizActive;
+    const cat = getRefCategory(isMensetsu ? null : state.selectedRefId);
     const totalRefQ = REFERENCES.reduce((s, r) => s + r.questions.length, 0);
-    const refScores = activeProfile().refs || {};
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const refScores = prof.refs || {};
+    const msPracticedCount = (prof.mensetsu && Array.isArray(prof.mensetsu.practicedIds)) ? prof.mensetsu.practicedIds.length : 0;
 
     const catGridHtml = `
       <div class="ref-cat-grid" role="tablist" aria-label="Pilih kategori referensi">
         ${REFERENCES.map((r) => {
           const sc = refScores[r.id];
           return `
-            <button type="button" class="ref-cat-btn ${r.id === cat.id ? "is-active" : ""}" data-ref-id="${esc(r.id)}">
+            <button type="button" class="ref-cat-btn ${!isMensetsu && r.id === cat.id ? "is-active" : ""}" data-ref-id="${esc(r.id)}">
               <span class="ref-cat-icon" aria-hidden="true">${r.icon}</span>
               <span class="ref-cat-name">${esc(r.title)}</span>
               <span class="ref-cat-count">${sc ? `Skor ${sc.bestPct}% · ` : ""}${r.questions.length} soal kuis</span>
             </button>
           `;
         }).join("")}
+        <button type="button" class="ref-cat-btn ${isMensetsu ? "is-active" : ""}" data-ref-id="mensetsu">
+          <span class="ref-cat-icon" aria-hidden="true">🎤</span>
+          <span class="ref-cat-name">Mensetsu Wajib (33)</span>
+          <span class="ref-cat-count">${msPracticedCount}/33 dilatih · ${prof.mensetsu && prof.mensetsu.quizBest ? `Best ${prof.mensetsu.quizBest.bestPct}%` : "10 soal kuis"}</span>
+        </button>
       </div>
     `;
 
     ws.innerHTML = `
       <section class="chapter-header">
         <div class="chapter-header-top">
-          <span class="zone-pill zone-green">REFERENSI LENGKAP MINNA NO NIHONGO I (参考語彙)</span>
-          <span class="zone-pill zone-neutral">${REFERENCES.length} Kategori · ${totalRefQ} Soal Interaktif · Audio 🔊</span>
+          <span class="zone-pill zone-green">REFERENSI LENGKAP MINNA NO NIHONGO I &amp; MENSETSU (参考語彙)</span>
+          <span class="zone-pill zone-neutral">${REFERENCES.length + 1} Kategori · ${totalRefQ + 10} Soal Interaktif · Audio 🔊</span>
         </div>
-        <h1 class="page-title">${cat.icon} ${esc(cat.title)}</h1>
-        <p class="page-lead">${esc(cat.summary)} <span style="opacity:0.8">(${esc(cat.refSource)})</span></p>
+        <h1 class="page-title">${isMensetsu ? `🎤 ${esc((MENSETSU_DATA.meta && MENSETSU_DATA.meta.title) || "Simulasi Mensetsu 33 Pertanyaan")}` : `${cat.icon} ${esc(cat.title)}`}</h1>
+        <p class="page-lead">${isMensetsu ? esc((MENSETSU_DATA.meta && MENSETSU_DATA.meta.subtitle) || "") : `${esc(cat.summary)} <span style="opacity:0.8">(${esc(cat.refSource)})</span>`}</p>
 
         ${catGridHtml}
 
         <div class="mode-tabs" role="tablist">
-          <button type="button" class="mode-tab ${state.refTab === "materi" ? "is-active" : ""}" id="tabRefMateri" role="tab">
-            1. Materi &amp; Kartu Interaktif
-          </button>
-          <button type="button" class="mode-tab ${state.refTab === "kuis" ? "is-active" : ""}" id="tabRefKuis" role="tab">
-            2. Kuis ${esc(cat.title.split(" (")[0])} (${cat.questions.length} Soal)
-          </button>
+          ${isMensetsu ? `
+            <button type="button" class="mode-tab ${state.mensetsuMode === "list" ? "is-active" : ""}" id="tabRefMateri" role="tab">
+              1. Daftar 33 Pertanyaan &amp; Template (${msPracticedCount}/33)
+            </button>
+            <button type="button" class="mode-tab ${state.mensetsuMode === "quiz" ? "is-active" : ""}" id="tabRefKuis" role="tab">
+              2. Kuis Respon Mensetsu (10 Soal)
+            </button>
+          ` : `
+            <button type="button" class="mode-tab ${state.refTab === "materi" ? "is-active" : ""}" id="tabRefMateri" role="tab">
+              1. Materi &amp; Kartu Interaktif
+            </button>
+            <button type="button" class="mode-tab ${state.refTab === "kuis" ? "is-active" : ""}" id="tabRefKuis" role="tab">
+              2. Kuis ${esc(cat.title.split(" (")[0])} (${cat.questions.length} Soal)
+            </button>
+          `}
           <button type="button" class="mode-tab" id="btnRefMixQuiz" role="tab">
             🎲 Kuis Acak Semua Referensi (20 Soal)
           </button>
@@ -3785,16 +5182,19 @@
       btn.addEventListener("click", () => openReferences(btn.dataset.refId, "materi"));
     });
     document.getElementById("tabRefMateri").addEventListener("click", () => {
-      openReferences(cat.id, "materi");
+      openReferences(isMensetsu ? "mensetsu" : cat.id, "materi");
     });
     document.getElementById("tabRefKuis").addEventListener("click", () => {
-      openReferences(cat.id, "kuis");
+      openReferences(isMensetsu ? "mensetsu" : cat.id, "kuis");
     });
     document.getElementById("btnRefMixQuiz").addEventListener("click", () => {
       openRefMixQuiz();
     });
 
-    if (state.refTab === "materi") {
+    const bodyEl = document.getElementById("chapterBody");
+    if (isMensetsu) {
+      renderMensetsuBody(bodyEl);
+    } else if (state.refTab === "materi") {
       renderRefMateriBody(cat);
     } else {
       renderQuizBody(state.activeRefQuizObj);
@@ -5346,16 +6746,24 @@
             ${!ch.isKanaQuiz && speakPrompt ? ttsBtnHtml(speakPrompt) : ""}
           </div>
           ${q.promptRomaji ? `<span class="romaji quiz-prompt-romaji">${formatRomajiHtml(q.promptRomaji)}</span>` : ""}
-          <p class="quiz-sub">${esc(q.sub)}</p>
+          ${!(ch && ch.isKanaQuiz) && q.sub ? `<p class="quiz-sub">${esc(q.sub)}</p>` : ""}
 
           ${interactionHtml}
 
-          ${state.answered ? `
-            <div class="feedback-box ${state.isCorrectCurrent ? "is-correct" : "is-wrong"}">
-              <div class="feedback-title">${state.isCorrectCurrent ? "✓ Benar!" : "✕ Belum tepat — pelajari penjelasannya:"}</div>
-              <p class="feedback-explain">${formatJpHtml(q.explain)}</p>
-            </div>
-          ` : ""}
+          ${state.answered ? (() => {
+            const qaText = typeof getQuestionQuickAnswer === "function" ? getQuestionQuickAnswer(q) : "";
+            const breakdownHtml = q.type === "mcq" && typeof renderOptionBreakdownHtml === "function"
+              ? renderOptionBreakdownHtml(q, state.selectedOption, { clsPrefix: "opt-exp", showRomaji: state.showRomaji })
+              : "";
+            return `
+              <div class="feedback-box ${state.isCorrectCurrent ? "is-correct" : "is-wrong"}">
+                <div class="feedback-title">${state.isCorrectCurrent ? "✓ Benar!" : "✕ Belum tepat — pelajari pembahasannya:"}</div>
+                ${qaText ? `<div class="quick-answer-banner"><strong>⚡ Jawaban Cepat:</strong> ${formatJpHtml(qaText)}</div>` : ""}
+                <p class="feedback-explain">${formatJpHtml(q.explain)}</p>
+                ${breakdownHtml ? `<div class="opt-exp-heading">📖 Pembahasan Lengkap · Analisis Opsi A / B / C / D</div>${breakdownHtml}` : ""}
+              </div>
+            `;
+          })() : ""}
 
           <div class="quiz-nav-row">
             <span class="kbd-hint">${q.type === "mcq" ? "Pintasan: angka 1–4 pilih · Enter lanjut" : "Ketik Hiragana atau Romaji lalu Enter"}</span>
@@ -5577,6 +6985,10 @@
     else if (state.view === "kotoba") renderKotobaView();
     else if (state.view === "references") renderReferencesView();
     else if (state.view === "final_exam") renderFinalExamView();
+    else if (state.view === "fondasi") renderFondasiView();
+    else if (state.view === "mensetsu") openReferences("mensetsu", "materi", { fromHistory: true });
+    else if (state.view === "stats") renderStatsView();
+    else if (state.view === "kaiwa_casual") renderKaiwaCasualView();
   }
 
   function renderProfileModalBody() {
@@ -5936,6 +7348,11 @@
           cur.finalExam = imported.finalExam || null;
           cur.wrongBank = imported.wrongBank || {};
           cur.seenBankIds = imported.seenBankIds && typeof imported.seenBankIds === "object" ? imported.seenBankIds : {};
+          if (Array.isArray(imported.history)) cur.history = imported.history;
+          if (imported.kaiwa && typeof imported.kaiwa === "object") cur.kaiwa = imported.kaiwa;
+          if (imported.mensetsu && typeof imported.mensetsu === "object") cur.mensetsu = imported.mensetsu;
+          if (imported.kanaProgress && typeof imported.kanaProgress === "object") cur.kanaProgress = imported.kanaProgress;
+          if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(cur);
           if (imported.userMode === "perbaikan" || imported.userMode === "teman") {
             cur.userMode = imported.userMode;
           }
@@ -5985,6 +7402,10 @@
         cur.finalExam = null;
         cur.wrongBank = {};
         cur.seenBankIds = {};
+        cur.history = [];
+        cur.kaiwa = {};
+        cur.mensetsu = { practicedIds: [], quizBest: null };
+        cur.kanaProgress = { writtenKana: {}, writtenKanji: {}, townPos: {}, readingDone: {} };
         state.confirmResetArmed = false;
         persistProfiles();
         state.profileFeedbackMsg = `✓ Semua skor pada profil "${cur.name}" telah di-reset ke 0%.`;
@@ -5992,6 +7413,674 @@
         renderProfileModalBody();
       });
     }
+  }
+
+  // ===== KAIWA QUIZ (BUKU & KASUAL), KAIWA KASUAL, FONDASI, MENSETSU 33, & STATISTIK =====
+  function startDesktopKaiwaQuiz(questions, label, scopeKey) {
+    const arr = Array.isArray(questions) ? questions : [];
+    state.kaiwaQuizDeck = arr.map((q) => shuffleQuestionOptions({ ...q, type: "mcq" }, 0));
+    state.kaiwaQuizIdx = 0;
+    state.kaiwaQuizPicked = null;
+    state.kaiwaQuizCorrect = 0;
+    state.kaiwaQuizLabel = label || "Kuis Kaiwa";
+    state.kaiwaQuizScopeKey = scopeKey || "kaiwa";
+    state.kaiwaQuizActive = true;
+  }
+
+  function renderDesktopKaiwaQuizHtml() {
+    const deck = state.kaiwaQuizDeck || [];
+    const total = deck.length;
+    if (total === 0 || state.kaiwaQuizIdx >= total) {
+      const pct = total > 0 ? Math.round((state.kaiwaQuizCorrect / total) * 100) : 0;
+      return `
+        <div class="result-card">
+          <p class="eyebrow">HASIL · ${esc(state.kaiwaQuizLabel)}</p>
+          <div class="result-score">${state.kaiwaQuizCorrect} / ${total} <span class="result-pct">(${pct}%)</span></div>
+          <p class="result-msg">${pct >= 80 ? "Mantap! Pemahaman dialog Kaiwa ini sudah sangat kuat." : "Bagus! Ulangi audio dialog lalu coba kuisnya sekali lagi."}</p>
+          <div class="result-actions">
+            <button type="button" class="btn-primary" id="btnKwQuizRetry">🔁 Ulangi Kuis</button>
+            <button type="button" class="btn-secondary" id="btnKwQuizClose">← Kembali ke Dialog</button>
+          </div>
+        </div>
+      `;
+    }
+    const q = deck[state.kaiwaQuizIdx];
+    const answered = state.kaiwaQuizPicked !== null;
+    const isOk = answered && state.kaiwaQuizPicked === q.answer;
+    const qaText = typeof getQuestionQuickAnswer === "function" ? getQuestionQuickAnswer(q) : "";
+    const breakdownHtml = typeof renderOptionBreakdownHtml === "function"
+      ? renderOptionBreakdownHtml(q, state.kaiwaQuizPicked, { clsPrefix: "opt-exp", showRomaji: state.showRomaji })
+      : "";
+    return `
+      <div class="quiz-card">
+        <div class="quiz-tag-row">
+          <span class="quiz-type-badge">${esc(state.kaiwaQuizLabel)} · Soal ${state.kaiwaQuizIdx + 1}/${total}</span>
+          <button type="button" class="link-btn" id="btnKwQuizClose">← Tutup Kuis</button>
+        </div>
+        <div class="quiz-prompt-row">
+          <div class="quiz-prompt">${formatPromptHtml(q.prompt)}</div>
+          ${q.speakText ? ttsBtnHtml(q.speakText) : ""}
+        </div>
+        ${q.promptRomaji ? `<span class="romaji quiz-prompt-romaji">${esc(q.promptRomaji)}</span>` : ""}
+        <div class="options-grid">
+          ${(q.options || []).map((opt, idx) => {
+            let cls = "";
+            if (answered) {
+              if (idx === q.answer) cls = "is-correct";
+              else if (idx === state.kaiwaQuizPicked) cls = "is-wrong";
+            }
+            return `
+              <div class="option-row">
+                <button type="button" class="option-btn ${cls}" data-kwqopt="${idx}" ${answered ? "disabled" : ""}>
+                  <span class="option-key">${idx + 1}</span>
+                  <div class="option-content">
+                    <span class="option-jp">${formatJpHtml(opt.jp)}</span>
+                    ${opt.romaji ? `<span class="romaji">${esc(opt.romaji)}</span>` : ""}
+                  </div>
+                </button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        ${answered ? `
+          <div class="feedback-box ${isOk ? "is-correct" : "is-wrong"}">
+            <div class="feedback-title">${isOk ? "✓ Tepat!" : "✕ Belum tepat:"}</div>
+            ${qaText ? `<div class="quick-answer-banner"><strong>⚡ Jawaban Cepat:</strong> ${formatJpHtml(qaText)}</div>` : ""}
+            <p class="feedback-explain">${formatJpHtml(q.explain || "")}</p>
+            ${breakdownHtml ? `<div class="opt-exp-heading">📖 Analisis Opsi A / B / C / D</div>${breakdownHtml}` : ""}
+          </div>
+          <div class="quiz-nav-row">
+            <span></span>
+            <button type="button" class="btn-primary" id="btnKwQuizNext">${state.kaiwaQuizIdx + 1 < total ? "Soal Berikutnya →" : "Lihat Hasil →"}</button>
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function wireDesktopKaiwaQuiz(container, rerender) {
+    const btnClose = container.querySelector("#btnKwQuizClose");
+    if (btnClose) btnClose.addEventListener("click", () => { state.kaiwaQuizActive = false; rerender(); });
+    const btnRetry = container.querySelector("#btnKwQuizRetry");
+    if (btnRetry) btnRetry.addEventListener("click", () => {
+      startDesktopKaiwaQuiz(state.kaiwaQuizDeck, state.kaiwaQuizLabel, state.kaiwaQuizScopeKey);
+      rerender();
+    });
+    container.querySelectorAll("[data-kwqopt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.kaiwaQuizPicked !== null) return;
+        const idx = Number(btn.dataset.kwqopt);
+        const cur = state.kaiwaQuizDeck[state.kaiwaQuizIdx];
+        state.kaiwaQuizPicked = idx;
+        if (idx === cur.answer) state.kaiwaQuizCorrect += 1;
+        if (state.kaiwaQuizIdx + 1 >= state.kaiwaQuizDeck.length) {
+          const prof = activeProfile();
+          ensureExtendedProfileFields(prof);
+          const total = state.kaiwaQuizDeck.length;
+          const pct = total > 0 ? Math.round((state.kaiwaQuizCorrect / total) * 100) : 0;
+          const prev = prof.kaiwa[state.kaiwaQuizScopeKey];
+          prof.kaiwa[state.kaiwaQuizScopeKey] = {
+            correct: !prev || pct >= prev.bestPct ? state.kaiwaQuizCorrect : prev.correct,
+            total,
+            bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+            attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
+          };
+          recordProfileHistory(prof, {
+            kind: "kaiwa",
+            scope: state.kaiwaQuizScopeKey,
+            label: state.kaiwaQuizLabel,
+            correct: state.kaiwaQuizCorrect,
+            total,
+            pct
+          });
+          persistProfiles();
+        }
+        rerender();
+      });
+    });
+    const btnNext = container.querySelector("#btnKwQuizNext");
+    if (btnNext) btnNext.addEventListener("click", () => {
+      state.kaiwaQuizIdx += 1;
+      state.kaiwaQuizPicked = null;
+      rerender();
+    });
+  }
+
+  function openKaiwaCasual(id, opts) {
+    stopKaiwaPlayback();
+    state.view = "kaiwa_casual";
+    state.selectedNum = null;
+    if (id && KAIWA_CASUAL.some((k) => k.id === id)) state.kaiwaCasualId = id;
+    else if (!KAIWA_CASUAL.some((k) => k.id === state.kaiwaCasualId) && KAIWA_CASUAL[0]) state.kaiwaCasualId = KAIWA_CASUAL[0].id;
+    state.kaiwaQuizActive = false;
+    updateCheatButtonLabel();
+    renderSidebar();
+    renderKaiwaCasualView();
+    if (!(opts && opts.fromHistory)) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderKaiwaCasualView() {
+    syncRoute();
+    const ws = document.getElementById("workspace");
+    const sc = KAIWA_CASUAL.find((k) => k.id === state.kaiwaCasualId) || KAIWA_CASUAL[0];
+    if (!sc) {
+      ws.innerHTML = `<div class="result-card"><p>Data Kaiwa Kasual belum dimuat.</p></div>`;
+      return;
+    }
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const savedQuiz = prof.kaiwa[sc.id];
+
+    ws.innerHTML = `
+      <section class="chapter-header">
+        <div class="chapter-header-top">
+          <span class="zone-pill zone-green">💬 KAIWA KASUAL · LUAR BUKU MINNA NO NIHONGO</span>
+          ${savedQuiz ? `<span class="zone-pill ${savedQuiz.bestPct >= 80 ? "zone-green" : "zone-amber"}">Skor Kuis: ${savedQuiz.bestPct}%</span>` : ""}
+        </div>
+        <h1 class="page-title">${formatJpHtml(sc.title)}</h1>
+        <p class="page-lead">${esc(sc.scene)}</p>
+        <div class="kaiwa-source-bar">
+          <div class="kotoba-setting-pills">
+            <button type="button" class="filter-chip" id="btnBackKaiwaBuku">📖 Kaiwa Buku (Bab 1–25)</button>
+            <button type="button" class="filter-chip is-active">💬 Kaiwa Kasual (${KAIWA_CASUAL.length} Skenario)</button>
+          </div>
+          ${Array.isArray(sc.quiz) && sc.quiz.length > 0 && !state.kaiwaQuizActive
+            ? `<button type="button" class="btn-primary" id="btnStartCasualQuiz">⚡ Kuis Skenario Ini (${sc.quiz.length} Soal)</button>`
+            : ""}
+        </div>
+        <div class="kotoba-bab-strip">
+          ${KAIWA_CASUAL.map((item) => `
+            <button type="button" class="kotoba-bab-pill ${item.id === sc.id ? "is-active" : ""} ${prof.kaiwa[item.id] && prof.kaiwa[item.id].bestPct >= 80 ? "is-done" : ""}" data-kcas="${esc(item.id)}">
+              ${item.no}. ${esc(item.category)}
+            </button>
+          `).join("")}
+        </div>
+      </section>
+
+      <div id="kaiwaCasualBody">
+        ${state.kaiwaQuizActive ? renderDesktopKaiwaQuizHtml() : `
+          <div class="cheatsheet-takeaway" style="margin-bottom: 16px;">💡 ${formatJpHtml(sc.levelNote || "")}</div>
+          <div class="kaiwa-card">
+            <div class="kaiwa-toolbar">
+              <div class="kotoba-setting-pills">
+                <button type="button" class="pill-btn ${state.kaiwaHideId ? "pill-btn-accent" : ""}" id="btnCasToggleId">
+                  ${state.kaiwaHideId ? "👀 Tampilkan Arti" : "🙈 Sembunyikan Arti"}
+                </button>
+              </div>
+            </div>
+            <div class="kaiwa-stage">
+              ${sc.lines.map((l) => {
+                const role = (sc.roles || []).find((r) => r.id === l.speakerId) || {};
+                const g = l.gender === "female" ? "female" : "male";
+                return `
+                  <article class="kaiwa-row ${g === "female" ? "is-female" : "is-male"}">
+                    <div class="kaiwa-bubble">
+                      <div class="kaiwa-head">
+                        <div class="kaiwa-speaker">
+                          <span aria-hidden="true">${role.avatar || "💬"}</span>
+                          <strong>${formatJpHtml(l.speaker)}</strong>
+                        </div>
+                        ${ttsBtnHtml(l.jp, "tts-btn-sm", g, 0, role.tempo || "normal")}
+                      </div>
+                      <div class="kaiwa-jp">${formatJpHtml(l.jp)}</div>
+                      <div class="romaji">${esc(l.romaji)}</div>
+                      ${!state.kaiwaHideId ? `<div class="kaiwa-id">${esc(l.id)}</div>` : ""}
+                      ${l.politeJp ? `<div class="kaiwa-note">Versi sopan buku: <span class="jp">${formatJpHtml(l.politeJp)}</span></div>` : ""}
+                      ${l.note ? `<div class="kaiwa-note">💡 ${formatJpHtml(l.note)}</div>` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+            ${Array.isArray(sc.tips) && sc.tips.length > 0 ? `
+              <div class="cheatsheet-takeaway" style="margin-top:16px;">
+                <strong>Tips Kasual:</strong>
+                <ul style="margin:6px 0 0 18px; padding:0;">${sc.tips.map((t) => `<li>${formatJpHtml(t)}</li>`).join("")}</ul>
+              </div>
+            ` : ""}
+          </div>
+        `}
+      </div>
+    `;
+
+    ws.querySelectorAll("[data-kcas]").forEach((btn) => btn.addEventListener("click", () => openKaiwaCasual(btn.dataset.kcas)));
+    const btnBuku = document.getElementById("btnBackKaiwaBuku");
+    if (btnBuku) btnBuku.addEventListener("click", () => openChapter(20, "kaiwa"));
+    const btnStartQ = document.getElementById("btnStartCasualQuiz");
+    if (btnStartQ) btnStartQ.addEventListener("click", () => {
+      startDesktopKaiwaQuiz(sc.quiz, `Kuis Kaiwa Kasual · ${sc.category}`, sc.id);
+      renderKaiwaCasualView();
+    });
+    const btnToggleId = document.getElementById("btnCasToggleId");
+    if (btnToggleId) btnToggleId.addEventListener("click", () => { state.kaiwaHideId = !state.kaiwaHideId; renderKaiwaCasualView(); });
+    if (state.kaiwaQuizActive) wireDesktopKaiwaQuiz(ws, renderKaiwaCasualView);
+  }
+
+  function openFondasi(opts) {
+    stopKaiwaPlayback();
+    state.view = "fondasi";
+    state.selectedNum = null;
+    updateCheatButtonLabel();
+    renderSidebar();
+    renderFondasiView();
+    if (!(opts && opts.fromHistory)) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderFondasiView() {
+    syncRoute();
+    const ws = document.getElementById("workspace");
+    const fd = FONDASI_DATA;
+    ws.innerHTML = `
+      <section class="feature-hero">
+        <div class="chapter-header-top">
+          <span class="zone-pill zone-green">🧱 BAB 0 · PONDASI NOL BAHASA JEPANG</span>
+        </div>
+        <h1 class="page-title">${esc(fd.title || "Fondasi Dasar N5 & Trik Cepat")}</h1>
+        <p class="page-lead">${esc(fd.subtitle || "")}</p>
+      </section>
+
+      <div class="fondasi-grid">
+        ${(fd.sections || []).map((sec) => `
+          <article class="grammar-card">
+            <span class="zone-pill zone-neutral">${esc(sec.badge || "")}</span>
+            <h2 class="grammar-title" style="margin-top:8px;">${esc(sec.title || "")}</h2>
+            <p class="grammar-explain">${esc(sec.summary || "")}</p>
+            ${Array.isArray(sec.points) ? sec.points.map((pt) => `
+              <div class="mensetsu-template-box">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <strong>${esc(pt.label)}</strong>
+                  ${ttsBtnHtml(pt.jp, "tts-btn-sm")}
+                </div>
+                <div class="example-jp" style="margin-top:6px;">${formatJpHtml(pt.jp)}</div>
+                <div class="romaji">${esc(pt.romaji)}</div>
+                <div style="font-size:13px; color:var(--color-ink-muted); margin-top:4px;">${esc(pt.id)}</div>
+              </div>
+            `).join("") : ""}
+            ${Array.isArray(sec.scripts) ? `
+              <div class="table-wrap" style="margin-top:12px;">
+                <table class="vocab-table">
+                  <thead><tr><th>Aksara</th><th>Fungsi Utama</th><th>Contoh</th></tr></thead>
+                  <tbody>${sec.scripts.map((s) => `<tr><td><strong>${formatJpHtml(s.name)}</strong></td><td>${esc(s.use)}</td><td class="jp">${formatJpHtml(s.example)}</td></tr>`).join("")}</tbody>
+                </table>
+              </div>
+            ` : ""}
+            ${Array.isArray(sec.particles) ? `
+              <div class="table-wrap" style="margin-top:12px;">
+                <table class="vocab-table">
+                  <thead><tr><th>Partikel</th><th>Fungsi &amp; Aturan</th><th>Contoh Kalimat</th><th>Audio</th></tr></thead>
+                  <tbody>
+                    ${sec.particles.map((pt) => `
+                      <tr>
+                        <td class="jp" style="font-size:18px; font-weight:800;">${esc(pt.p)} <span class="romaji">(${esc(pt.romaji)})</span></td>
+                        <td><strong>${esc(pt.role)}</strong><div style="font-size:12.5px; color:var(--color-ink-muted);">${esc(pt.rule)}</div></td>
+                        <td><div class="jp">${formatJpHtml(pt.jp)}</div><div class="romaji">${esc(pt.exampleRomaji)}</div><div style="font-size:12.5px;">${esc(pt.id)}</div></td>
+                        <td>${ttsBtnHtml(pt.jp, "tts-btn-sm")}</td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+              </div>
+            ` : ""}
+            ${Array.isArray(sec.groups) ? sec.groups.map((grp) => `
+              <h3 style="margin:14px 0 8px; font-size:15px;">${esc(grp.label)}</h3>
+              <div class="table-wrap">
+                <table class="vocab-table">
+                  <thead><tr><th>Bentuk</th><th>Makna &amp; Rumus</th><th>Contoh</th></tr></thead>
+                  <tbody>
+                    ${grp.rows.map((r) => `<tr><td class="jp"><strong>${formatJpHtml(r.form)}</strong> <span class="romaji">(${esc(r.romaji)})</span></td><td>${esc(r.meaning)}</td><td class="jp">${formatJpHtml(r.example)}</td></tr>`).join("")}
+                  </tbody>
+                </table>
+              </div>
+            `).join("") : ""}
+          </article>
+        `).join("")}
+
+        <section class="study-section">
+          <h2 class="study-section-title">⚡ 5 Trik Jitu Mengerjakan Soal Pilihan Ganda N5</h2>
+          <div class="fondasi-grid">
+            ${(fd.tricks || []).map((tr) => `
+              <article class="trick-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <h3 style="margin:0; font-size:16px;">Trik #${tr.no}: ${esc(tr.title)}</h3>
+                  ${ttsBtnHtml(tr.exampleJp, "tts-btn-sm")}
+                </div>
+                <p style="margin:8px 0; font-size:13.5px; line-height:1.6;">${esc(tr.rule)}</p>
+                <div class="mensetsu-template-box">
+                  <div class="example-jp">${formatJpHtml(tr.exampleJp)}</div>
+                  <div class="romaji">${esc(tr.exampleRomaji)}</div>
+                  <div style="font-size:13px; color:var(--color-ink-muted);">${esc(tr.exampleId)}</div>
+                </div>
+                <div class="cheatsheet-takeaway" style="margin-top:10px;">💡 ${formatJpHtml(tr.takeaway)}</div>
+              </article>
+            `).join("")}
+          </div>
+        </section>
+      </div>
+    `;
+  }
+
+  function openMensetsu(opts) {
+    openReferences("mensetsu", opts && opts.tab ? opts.tab : "materi", opts);
+  }
+
+  function renderMensetsuBody(body) {
+    if (!body) return;
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const practicedSet = new Set(prof.mensetsu.practicedIds);
+    const msQuestions = Array.isArray(MENSETSU_DATA.questions) ? MENSETSU_DATA.questions : [];
+    const qFilter = state.mensetsuSearch.trim().toLowerCase();
+
+    const filtered = msQuestions.filter((q) => {
+      if (state.mensetsuOnlyRed && !q.isCriticalRedFlag) return false;
+      if (state.mensetsuCat !== "all" && q.category !== state.mensetsuCat) return false;
+      if (qFilter) {
+        const hay = `${q.no} ${q.jp} ${q.romaji} ${q.idText} ${q.tips} ${q.redFlag}`.toLowerCase();
+        if (!hay.includes(qFilter)) return false;
+      }
+      return true;
+    });
+
+    let stageHtml = "";
+    if (state.mensetsuMode === "quiz") {
+      const deck = state.mensetsuQuizDeck || [];
+      const total = deck.length;
+      if (total === 0 || state.mensetsuQuizIdx >= total) {
+        const pct = total > 0 ? Math.round((state.mensetsuQuizCorrect / total) * 100) : 0;
+        stageHtml = `
+          <div class="result-card">
+            <p class="eyebrow">HASIL SIMULASI KUIS MENSETSU</p>
+            <div class="result-score">${state.mensetsuQuizCorrect} / ${total} <span class="result-pct">(${pct}%)</span></div>
+            <p class="result-msg">${pct >= 80 ? "Siap tempur! Respon wawancara sudah aman dari jebakan Red Flag." : "Tinjau ulang No. 18 (Min Bab 20) & No. 29 (HRD vs Manajer), lalu coba lagi!"}</p>
+            <div class="result-actions">
+              <button type="button" class="btn-primary" id="btnMsQuizRestart">🔁 Ulangi Kuis 10 Soal</button>
+              <button type="button" class="btn-secondary" id="btnMsBackList">← Lihat 33 Pertanyaan</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const item = deck[state.mensetsuQuizIdx];
+        const q = item.shuffledQuiz;
+        const answered = state.mensetsuQuizPicked !== null;
+        const isOk = answered && state.mensetsuQuizPicked === q.answer;
+        const breakdownHtml = renderOptionBreakdownHtml(q, state.mensetsuQuizPicked, { clsPrefix: "opt-exp", showRomaji: state.showRomaji });
+        stageHtml = `
+          <div class="quiz-card">
+            <div class="quiz-tag-row">
+              <span class="quiz-type-badge">🎤 Simulasi #${item.no} · Soal ${state.mensetsuQuizIdx + 1}/${total}</span>
+              ${item.isCriticalRedFlag ? `<span class="zone-pill zone-red">⚠️ RED FLAG WAJIB</span>` : ""}
+            </div>
+            <div class="quiz-prompt-row">
+              <div class="quiz-prompt" style="font-size:18px;">${formatJpHtml(q.prompt)}</div>
+              ${ttsBtnHtml(item.jp)}
+            </div>
+            <div class="options-grid">
+              ${q.options.map((opt, idx) => `
+                <div class="option-row">
+                  <button type="button" class="option-btn ${answered ? (idx === q.answer ? "is-correct" : idx === state.mensetsuQuizPicked ? "is-wrong" : "") : ""}" data-msopt="${idx}" ${answered ? "disabled" : ""}>
+                    <span class="option-key">${idx + 1}</span>
+                    <div class="option-content">
+                      <span class="option-jp">${formatJpHtml(opt.jp)}</span>
+                      ${opt.romaji ? `<span class="romaji">${esc(opt.romaji)}</span>` : ""}
+                    </div>
+                  </button>
+                </div>
+              `).join("")}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isOk ? "is-correct" : "is-wrong"}">
+                <div class="feedback-title">${isOk ? "✓ Respon Tepat!" : "✕ Hati-hati — jawaban ini berisiko gagal!"}</div>
+                <div class="quick-answer-banner"><strong>⚡ Inti Kunci:</strong> ${formatJpHtml(q.quickAnswer || "")}</div>
+                <p class="feedback-explain">${formatJpHtml(q.explain || "")}</p>
+                ${breakdownHtml}
+              </div>
+              <div class="quiz-nav-row"><span></span><button type="button" class="btn-primary" id="btnMsQuizNext">${state.mensetsuQuizIdx + 1 < total ? "Lanjut →" : "Lihat Hasil →"}</button></div>
+            ` : ""}
+          </div>
+        `;
+      }
+    } else {
+      stageHtml = `
+        <div class="mensetsu-list">
+          ${filtered.map((q) => {
+            const done = practicedSet.has(q.id);
+            return `
+              <article class="mensetsu-card ${q.isCriticalRedFlag ? "is-critical" : ""}">
+                <div class="mensetsu-card-top">
+                  <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <span class="zone-pill ${q.isCriticalRedFlag ? "zone-red" : "zone-neutral"}">No. ${q.no}${q.isBonus ? " (Wajib Pelengkap)" : ""}</span>
+                    ${q.isCriticalRedFlag ? `<span class="zone-pill zone-red">🚨 RAWAN DISKUALIFIKASI</span>` : ""}
+                    ${done ? `<span class="zone-pill zone-green">✓ Sudah Dilatih</span>` : ""}
+                  </div>
+                  <button type="button" class="filter-chip ${done ? "chip-green is-active" : ""}" data-mspractice="${esc(q.id)}">
+                    ${done ? "✓ Terlatih" : "Tandai Latihan"}
+                  </button>
+                </div>
+                <div class="mensetsu-q-row">
+                  <div>
+                    <div class="example-jp" style="font-size:17px; font-weight:700;">${formatJpHtml(q.jp)}</div>
+                    <div class="romaji">${esc(q.romaji)}</div>
+                    <div style="font-weight:700; margin-top:4px;">${esc(q.idText)}</div>
+                  </div>
+                  ${ttsBtnHtml(q.jp)}
+                </div>
+                <div class="mensetsu-template-box">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                    <strong style="font-size:12.5px; color:var(--color-accent);">💬 Template Jawaban Siap Baca:</strong>
+                    ${ttsBtnHtml(q.templateJp, "tts-btn-sm")}
+                  </div>
+                  <div class="jp">${formatJpHtml(q.templateJp)}</div>
+                  <div class="romaji">${esc(q.templateRomaji)}</div>
+                  <div style="font-size:13px; color:var(--color-ink-muted); margin-top:4px;">${esc(q.templateId)}</div>
+                </div>
+                <div class="cheatsheet-takeaway" style="margin-top:10px; white-space:pre-line;">
+                  <strong>Cara Menjawab &amp; Saran:</strong> ${formatJpHtml(q.tips)}
+                </div>
+                <div class="mensetsu-redflag-box">${formatJpHtml(q.redFlag)}</div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    body.innerHTML = `
+      ${state.mensetsuMode === "list" ? `
+        <div class="kotoba-filter-row" style="margin-top:16px;">
+          <div class="kotoba-setting-pills">
+            ${(MENSETSU_DATA.categories || []).map((c) => `
+              <button type="button" class="filter-chip ${state.mensetsuCat === c.id && !state.mensetsuOnlyRed ? "is-active" : ""}" data-mscat="${esc(c.id)}">${esc(c.label)}</button>
+            `).join("")}
+            <button type="button" class="filter-chip chip-red ${state.mensetsuOnlyRed ? "is-active" : ""}" id="btnMsOnlyRed">🚨 Red Flag Wajib (5)</button>
+          </div>
+          <input type="search" class="kotoba-search-input" id="inpMsSearch" value="${esc(state.mensetsuSearch)}" placeholder="🔍 Cari pertanyaan / kata kunci...">
+        </div>
+      ` : ""}
+
+      <div class="mensetsu-warning-grid" style="margin-top:14px;">
+        ${((MENSETSU_DATA.meta && MENSETSU_DATA.meta.criticalWarnings) || []).map((w) => `
+          <div class="mensetsu-alert-card">
+            <h3>${esc(w.title)}</h3>
+            <p>${formatJpHtml(w.detail)}</p>
+          </div>
+        `).join("")}
+      </div>
+
+      ${stageHtml}
+    `;
+
+    body.querySelectorAll("[data-mscat]").forEach((btn) => {
+      btn.addEventListener("click", () => { state.mensetsuCat = btn.dataset.mscat; state.mensetsuOnlyRed = false; renderReferencesView(); });
+    });
+    const btnRed = document.getElementById("btnMsOnlyRed");
+    if (btnRed) btnRed.addEventListener("click", () => { state.mensetsuOnlyRed = !state.mensetsuOnlyRed; renderReferencesView(); });
+    const inpSearch = document.getElementById("inpMsSearch");
+    if (inpSearch) inpSearch.addEventListener("input", () => { state.mensetsuSearch = inpSearch.value; renderMensetsuBody(body); });
+    body.querySelectorAll("[data-mspractice]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.mspractice;
+        const p = activeProfile();
+        ensureExtendedProfileFields(p);
+        const set = new Set(p.mensetsu.practicedIds);
+        if (set.has(id)) set.delete(id);
+        else set.add(id);
+        p.mensetsu.practicedIds = [...set];
+        persistProfiles();
+        renderReferencesView();
+      });
+    });
+    body.querySelectorAll("[data-msopt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (state.mensetsuQuizPicked !== null) return;
+        const idx = Number(btn.dataset.msopt);
+        const cur = state.mensetsuQuizDeck[state.mensetsuQuizIdx];
+        state.mensetsuQuizPicked = idx;
+        if (idx === cur.shuffledQuiz.answer) state.mensetsuQuizCorrect += 1;
+        if (state.mensetsuQuizIdx + 1 >= state.mensetsuQuizDeck.length) {
+          const p = activeProfile();
+          ensureExtendedProfileFields(p);
+          const total = state.mensetsuQuizDeck.length;
+          const pct = Math.round((state.mensetsuQuizCorrect / total) * 100);
+          const prev = p.mensetsu.quizBest;
+          p.mensetsu.quizBest = {
+            correct: !prev || pct >= prev.bestPct ? state.mensetsuQuizCorrect : prev.correct,
+            total,
+            bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+            attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
+          };
+          recordProfileHistory(p, { kind: "mensetsu", scope: "simulasi", label: "Simulasi Mensetsu 33", correct: state.mensetsuQuizCorrect, total, pct });
+          persistProfiles();
+        }
+        renderMensetsuBody(body);
+      });
+    });
+    const btnMsNext = document.getElementById("btnMsQuizNext");
+    if (btnMsNext) btnMsNext.addEventListener("click", () => { state.mensetsuQuizIdx += 1; state.mensetsuQuizPicked = null; renderMensetsuBody(body); });
+    const btnMsRestart = document.getElementById("btnMsQuizRestart");
+    if (btnMsRestart) btnMsRestart.addEventListener("click", () => {
+      openReferences("mensetsu", "kuis");
+    });
+    const btnMsBack = document.getElementById("btnMsBackList");
+    if (btnMsBack) btnMsBack.addEventListener("click", () => { openReferences("mensetsu", "materi"); });
+  }
+
+  function openStats(opts) {
+    stopKaiwaPlayback();
+    state.view = "stats";
+    state.selectedNum = null;
+    updateCheatButtonLabel();
+    renderSidebar();
+    renderStatsView();
+    if (!(opts && opts.fromHistory)) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderStatsView() {
+    syncRoute();
+    const ws = document.getElementById("workspace");
+    const prof = activeProfile();
+    ensureProfileKotoba(prof);
+    ensureExtendedProfileFields(prof);
+
+    const history = Array.isArray(prof.history) ? prof.history : [];
+    const totalSessions = history.length;
+    const avgPct = totalSessions > 0 ? Math.round(history.reduce((s, h) => s + (Number(h.pct) || 0), 0) / totalSessions) : 0;
+    const totalItemsDone = history.reduce((s, h) => s + (Number(h.total) || 0), 0);
+    const babTuntas = ALL_CHAPTERS.filter((c) => isMastered(c.num)).length;
+    const allEd2 = getAllKotoba().filter(isKotobaEd2);
+    const masteredSet = new Set(prof.kotoba.masteredIds);
+    const kotobaHafal = allEd2.filter((w) => masteredSet.has(w.id)).length;
+    const kanaSum = typeof summarizeKanaProgress === "function"
+      ? summarizeKanaProgress(prof)
+      : { hiraMastered: 0, kataMastered: 0, kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
+    const filteredHistory = state.statsFilterKind === "all"
+      ? history
+      : history.filter((h) => h.kind === state.statsFilterKind);
+
+    ws.innerHTML = `
+      <section class="feature-hero">
+        <div class="chapter-header-top">
+          <span class="zone-pill zone-green">📊 STATISTIK USER · PROFIL ${esc(prof.name)}</span>
+        </div>
+        <h1 class="page-title">Statistik Progres Per-Bab &amp; Riwayat Belajar Lengkap</h1>
+        <p class="page-lead">Rekap akurasi keseluruhan, penguasaan Modul &amp; Kotoba per Bab (1–25), jumlah soal salah tersimpan, serta kronologi riwayat latihan.</p>
+      </section>
+
+      <div class="stats-kpi-grid">
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${totalSessions}</div><div class="stats-kpi-lbl">Total Sesi Tersimpan</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${avgPct}%</div><div class="stats-kpi-lbl">Rata-Rata Akurasi</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${totalItemsDone}</div><div class="stats-kpi-lbl">Total Soal/Kata Dikerjakan</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${babTuntas}/25</div><div class="stats-kpi-lbl">Modul Tuntas (≥80%)</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${kotobaHafal}/${allEd2.length}</div><div class="stats-kpi-lbl">Kotoba Ed. 2 Hafal</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${(prof.mensetsu.practicedIds || []).length}/33</div><div class="stats-kpi-lbl">Mensetsu Dilatih</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.hiraMastered}/46 · ${kanaSum.kataMastered}/46</div><div class="stats-kpi-lbl">Tulis Hira · Kata Hafal</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.townDone}/16 · Baca ${kanaSum.readingDone}/5</div><div class="stats-kpi-lbl">Kana Town · Baca 10</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.kanjiMastered}</div><div class="stats-kpi-lbl">Kanji Kotoba Dikuasai</div></div>
+      </div>
+
+      <article class="grammar-card" style="margin-bottom:18px;">
+        <h2 class="grammar-title">📘 Statistik Per-Bab (Bab 1–25)</h2>
+        <div class="table-wrap">
+          <table class="vocab-table">
+            <thead>
+              <tr><th>Bab</th><th>Skor Modul</th><th>Kotoba Hafal</th><th>Skor Kuis Kotoba</th><th>Salah Bank</th><th>Percobaan</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              ${ALL_CHAPTERS.map((ch) => {
+                const mod = prof.chapters[ch.num];
+                const kList = (KOTOBA_BY_BAB[ch.num] || []).filter(isKotobaEd2);
+                const kDone = kList.filter((w) => masteredSet.has(w.id)).length;
+                const kPct = kList.length > 0 ? Math.round((kDone / kList.length) * 100) : 0;
+                const kQuiz = prof.kotoba.chapterScores[ch.num];
+                const wrongCnt = Array.isArray(prof.wrongBank[`bab-${ch.num}`]) ? prof.wrongBank[`bab-${ch.num}`].length : 0;
+                const attempts = (mod && mod.attempts ? mod.attempts : 0) + (kQuiz && kQuiz.attempts ? kQuiz.attempts : 0);
+                return `
+                  <tr>
+                    <td><strong>Bab ${ch.num}</strong><div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(ch.title)}</div></td>
+                    <td>${mod ? `<span class="zone-pill ${mod.bestPct >= 80 ? "zone-green" : "zone-amber"}">${mod.bestPct}%</span>` : "-"}</td>
+                    <td>${kDone}/${kList.length} (${kPct}%)</td>
+                    <td>${kQuiz ? `${kQuiz.bestPct}%` : "-"}</td>
+                    <td>${wrongCnt > 0 ? `<span class="zone-pill zone-red">${wrongCnt}</span>` : "0"}</td>
+                    <td>${attempts}×</td>
+                    <td><button type="button" class="pill-btn" data-statbab="${ch.num}">Buka Bab</button></td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="grammar-card">
+        <div class="kotoba-filter-row" style="margin-bottom:12px;">
+          <h2 class="grammar-title" style="margin:0;">🕒 Riwayat History Terbaru (${filteredHistory.length})</h2>
+          <div class="kotoba-setting-pills">
+            ${[["all","Semua"],["modul","Modul"],["kotoba","Kotoba"],["kaiwa","Kaiwa"],["mensetsu","Mensetsu"],["refs","Referensi"],["kana","Kana"]].map(([k, lbl]) => `
+              <button type="button" class="filter-chip ${state.statsFilterKind === k ? "is-active" : ""}" data-stkind="${k}">${lbl}</button>
+            `).join("")}
+          </div>
+        </div>
+        ${filteredHistory.length === 0 ? `<p class="grammar-explain">Belum ada riwayat latihan pada filter ini. Selesaikan satu kuis untuk mencatat log otomatis!</p>` : `
+          <div class="history-timeline">
+            ${filteredHistory.slice(0, 60).map((h) => `
+              <div class="history-row">
+                <div>
+                  <span class="zone-pill zone-neutral">${esc(h.kind.toUpperCase())}</span>
+                  <strong style="margin-left:6px;">${esc(h.label)}</strong>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <span>${h.correct}/${h.total}</span>
+                  <span class="zone-pill ${h.pct >= 80 ? "zone-green" : h.pct >= 60 ? "zone-amber" : "zone-red"}">${h.pct}%</span>
+                  <span style="font-size:11.5px; color:var(--color-ink-muted);">${esc(String(h.ts || "").slice(0, 16).replace("T", " "))}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `}
+      </article>
+    `;
+
+    ws.querySelectorAll("[data-statbab]").forEach((btn) => btn.addEventListener("click", () => openChapter(Number(btn.dataset.statbab), "materi")));
+    ws.querySelectorAll("[data-stkind]").forEach((btn) => btn.addEventListener("click", () => { state.statsFilterKind = btn.dataset.stkind; renderStatsView(); }));
   }
 
   function closeDrawer() {
@@ -6177,6 +8266,24 @@
         closeDrawer();
       });
     });
+    const btnFondasi = document.getElementById("btnOpenFondasi");
+    if (btnFondasi) {
+      btnFondasi.addEventListener("click", () => {
+        guardFinalExamExit(() => {
+          openFondasi();
+          closeDrawer();
+        });
+      });
+    }
+    const btnStats = document.getElementById("btnOpenStats");
+    if (btnStats) {
+      btnStats.addEventListener("click", () => {
+        guardFinalExamExit(() => {
+          openStats();
+          closeDrawer();
+        });
+      });
+    }
 
     const btnSwitchMobile = document.getElementById("btnSwitchToMobile");
     if (btnSwitchMobile) {
@@ -6348,7 +8455,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261201-v34").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261202-v39").catch(() => {});
       });
     }
   }

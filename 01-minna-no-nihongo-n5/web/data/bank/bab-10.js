@@ -28,7 +28,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "あります menyatakan keberadaan benda mati atau tumbuhan."
+    "explain": "あります menyatakan keberadaan benda mati atau tumbuhan.",
+    "quickAnswer": "Kata kerja あります menyatakan keberadaan benda mati, tempat, atau tumbuhan (bukan makhluk bergerak).",
+    "optionExplains": [
+      "SALAH: 'pergi' dalam bahasa Jepang adalah いきます, bukan あります.",
+      "BENAR: あります berarti ada, khusus dipakai untuk benda mati, tanaman, atau acara.",
+      "SALAH: 'membeli' dalam bahasa Jepang adalah かいます, bukan あります.",
+      "SALAH: Keberadaan manusia atau hewan memakai kata kerja います, bukan あります."
+    ]
   },
   {
     "id": "b10-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "います menyatakan keberadaan manusia atau hewan."
+    "explain": "います menyatakan keberadaan manusia atau hewan.",
+    "quickAnswer": "Kata kerja います menyatakan keberadaan makhluk hidup yang bergerak sendiri (manusia dan hewan).",
+    "optionExplains": [
+      "SALAH: 'minum' dalam bahasa Jepang adalah のみます, bukan います.",
+      "BENAR: います berarti ada, khusus dipakai untuk manusia atau hewan.",
+      "SALAH: 'makan' dalam bahasa Jepang adalah たべます, bukan います.",
+      "SALAH: Keberadaan benda mati atau tumbuhan memakai kata kerja あります, bukan います."
+    ]
   },
   {
     "id": "b10-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "うえ berarti 'atas'; lawannya した (bawah)."
+    "explain": "うえ berarti 'atas'; lawannya した (bawah).",
+    "quickAnswer": "Kata posisi うえ berarti atas, biasa dipakai dengan pola [benda]の うえに.",
+    "optionExplains": [
+      "SALAH: 'depan' dalam bahasa Jepang adalah まえ, bukan うえ.",
+      "SALAH: 'belakang' dalam bahasa Jepang adalah うしろ, bukan うえ.",
+      "BENAR: うえ berarti atas (misalnya つくえの うえ = di atas meja).",
+      "SALAH: 'bawah' adalah した, yang merupakan lawan kata dari うえ."
+    ]
   },
   {
     "id": "b10-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "した berarti 'bawah'; lawannya うえ (atas)."
+    "explain": "した berarti 'bawah'; lawannya うえ (atas).",
+    "quickAnswer": "Kata posisi した berarti bawah, kebalikan dari うえ (atas).",
+    "optionExplains": [
+      "BENAR: した berarti bawah (misalnya つくえの した = di bawah meja).",
+      "SALAH: 'kanan' dalam bahasa Jepang adalah みぎ, bukan した.",
+      "SALAH: 'atas' adalah うえ, yang merupakan lawan kata dari した.",
+      "SALAH: 'kiri' dalam bahasa Jepang adalah ひだり, bukan した."
+    ]
   },
   {
     "id": "b10-05",

@@ -28,7 +28,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "これ dipakai untuk benda yang dekat dengan pembicara."
+    "explain": "これ dipakai untuk benda yang dekat dengan pembicara.",
+    "quickAnswer": "これ adalah kata tunjuk benda yang berdiri sendiri untuk barang dekat pembicara.",
+    "optionExplains": [
+      "BENAR: これ berdiri sendiri sebagai subjek sebelum は untuk benda dekat pembicara.",
+      "SALAH: どの adalah kata tanya yang wajib langsung diikuti kata benda ('yang mana').",
+      "SALAH: それ dipakai untuk benda yang dekat dengan lawan bicara, bukan pembicara.",
+      "SALAH: あれ dipakai untuk benda yang jauh dari pembicara maupun lawan bicara."
+    ]
   },
   {
     "id": "b2-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "それ dipakai untuk benda yang dekat dengan lawan bicara."
+    "explain": "それ dipakai untuk benda yang dekat dengan lawan bicara.",
+    "quickAnswer": "それ dipakai untuk menunjuk benda yang berada dekat dengan lawan bicara.",
+    "optionExplains": [
+      "SALAH: あれ menunjuk benda yang jauh dari pembicara dan lawan bicara.",
+      "BENAR: それ berdiri sendiri sebelum は untuk menunjuk benda dekat lawan bicara.",
+      "SALAH: これ menunjuk benda yang dekat dengan pembicara, bukan lawan bicara.",
+      "SALAH: どれ adalah kata tanya ('yang mana') dan tidak cocok dengan konteks penunjuk ini."
+    ]
   },
   {
     "id": "b2-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "あれ dipakai untuk benda yang jauh dari keduanya."
+    "explain": "あれ dipakai untuk benda yang jauh dari keduanya.",
+    "quickAnswer": "あれ menunjuk benda yang letaknya jauh dari pembicara sekaligus jauh dari lawan bicara.",
+    "optionExplains": [
+      "SALAH: どれ adalah kata tanya ('yang mana'), bukan kata tunjuk pernyataan.",
+      "SALAH: それ digunakan untuk benda yang dekat dengan lawan bicara.",
+      "SALAH: これ digunakan untuk benda yang dekat dengan pembicara.",
+      "BENAR: あれ berdiri sendiri sebelum は untuk benda yang jauh dari pembicara dan lawan bicara."
+    ]
   },
   {
     "id": "b2-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "この wajib langsung diikuti kata benda: この ほん."
+    "explain": "この wajib langsung diikuti kata benda: この ほん.",
+    "quickAnswer": "Kata tunjuk この wajib langsung diikuti kata benda untuk benda dekat pembicara.",
+    "optionExplains": [
+      "SALAH: その dipakai untuk benda dekat lawan bicara, bukan dekat pembicara.",
+      "SALAH: あの dipakai untuk benda yang jauh dari kedua pembicara.",
+      "SALAH: これ berdiri sendiri dan tidak bisa langsung diikuti kata benda 'ほん'.",
+      "BENAR: この langsung menerangkan kata benda 'ほん' untuk barang dekat pembicara."
+    ]
   },
   {
     "id": "b2-05",

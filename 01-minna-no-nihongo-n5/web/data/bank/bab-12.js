@@ -28,7 +28,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "かんたん[な] berarti mudah atau gampang."
+    "explain": "かんたん[な] berarti mudah atau gampang.",
+    "quickAnswer": "「かんたん[な]」 adalah kata sifat-na yang berarti mudah atau sederhana.",
+    "optionExplains": [
+      "SALAH: Mahal dalam bahasa Jepang adalah 「たかい」, bukan 「かんたん[な]」.",
+      "BENAR: 「かんたん[な]」 berarti mudah atau gampang (kata sifat-na).",
+      "SALAH: Ramai adalah 「にぎやか[な]」, bukan 「かんたん[な]」.",
+      "SALAH: Sulit adalah lawan katanya, yaitu 「むずかしい」."
+    ]
   },
   {
     "id": "b12-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "ひま[な] berarti senggang atau tidak ada kegiatan."
+    "explain": "ひま[な] berarti senggang atau tidak ada kegiatan.",
+    "quickAnswer": "「ひま[な]」 adalah kata sifat-na yang berarti senggang atau punya waktu luang.",
+    "optionExplains": [
+      "SALAH: Lelah dinyatakan dengan kata kerja 「つかれました」, bukan 「ひま[な]」.",
+      "SALAH: Rajin atau tekun adalah 「まじめ[な]」, bukan 「ひま[な]」.",
+      "BENAR: 「ひま[な]」 berarti senggang atau tidak sibuk (kata sifat-na).",
+      "SALAH: Sibuk adalah lawan katanya, yaitu kata sifat-i 「いそがしい」."
+    ]
   },
   {
     "id": "b12-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "ちかい berarti dekat."
+    "explain": "ちかい berarti dekat.",
+    "quickAnswer": "「ちかい」 adalah kata sifat-i yang berarti dekat (jarak).",
+    "optionExplains": [
+      "SALAH: Tinggi adalah 「たかい」, bukan 「ちかい」.",
+      "BENAR: 「ちかい」 adalah kata sifat-i yang menyatakan jarak dekat.",
+      "SALAH: Jauh adalah lawan katanya, yaitu 「とおい」.",
+      "SALAH: Rendah adalah 「ひくい」, bukan 「ちかい」."
+    ]
   },
   {
     "id": "b12-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "とおい berarti jauh."
+    "explain": "とおい berarti jauh.",
+    "quickAnswer": "「とおい」 adalah kata sifat-i yang berarti jauh (jarak).",
+    "optionExplains": [
+      "SALAH: Sempit adalah 「せまい」, bukan 「とおい」.",
+      "SALAH: Lebar atau luas adalah 「ひろい」, bukan 「とおい」.",
+      "BENAR: 「とおい」 adalah kata sifat-i yang berarti jauh.",
+      "SALAH: Dekat adalah lawan katanya, yaitu 「ちかい」."
+    ]
   },
   {
     "id": "b12-05",

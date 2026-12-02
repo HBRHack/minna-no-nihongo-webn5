@@ -28,7 +28,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 1,
-    "explain": "のみます (み・び・に → んで/んだ) bentuk -Ta-nya adalah のんだ. Hati-hati: のった berasal dari のります (naik)."
+    "explain": "のみます (み・び・に → んで/んだ) bentuk -Ta-nya adalah のんだ. Hati-hati: のった berasal dari のります (naik).",
+    "quickAnswer": "Bentuk -Ta Kelompok I akhiran み・び・に mengikuti pola -Te (んで) dan berubah menjadi んだ.",
+    "optionExplains": [
+      "SALAH: のった adalah bentuk -Ta dari のります ('naik'), bukan のみます.",
+      "BENAR: のみます berakhiran み, sehingga mengikuti aturan み・び・に → んだ menjadi のんだ.",
+      "SALAH: のみた salah karena kata kerja Kelompok I tidak langsung menyambung た setelah stem.",
+      "SALAH: Akhiran いた hanya untuk kata kerja berakhiran き (selain いきます), bukan み."
+    ]
   },
   {
     "id": "b19-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 2,
-    "explain": "のぼります berakhiran り (ri), mengikuti aturan い・ち・り → って/った. Jadi のぼります → のぼった."
+    "explain": "のぼります berakhiran り (ri), mengikuti aturan い・ち・り → って/った. Jadi のぼります → のぼった.",
+    "quickAnswer": "Kelompok I berakhiran い・ち・り sebelum ます berubah menjadi った pada bentuk -Ta.",
+    "optionExplains": [
+      "SALAH: Akhiran んだ hanya berlaku untuk kata kerja berakhiran み・び・に, bukan り.",
+      "SALAH: のぼりた salah karena kelompok I akhiran り mengalami peluluhan bunyi menjadi った.",
+      "BENAR: のぼります adalah Kelompok I berakhiran り, sehingga mengikuti pola い・ち・り → った menjadi のぼった.",
+      "SALAH: Akhiran いた dipakai untuk akhiran き (kecuali いきます), bukan untuk akhiran り."
+    ]
   },
   {
     "id": "b19-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 0,
-    "explain": "Sama seperti bentuk -Te-nya (いって), bentuk -Ta dari いきます adalah pengecualian: いった (bukan いいた)."
+    "explain": "Sama seperti bentuk -Te-nya (いって), bentuk -Ta dari いきます adalah pengecualian: いった (bukan いいた).",
+    "quickAnswer": "いきます adalah pengecualian Kelompok I: bentuk -Ta-nya adalah いった (sama seperti いって).",
+    "optionExplains": [
+      "BENAR: Meskipun berakhiran き, いきます adalah pengecualian wajib yang bentuk -Ta-nya menjadi いった.",
+      "SALAH: いいた berasal dari いいます ('berkata'), bukan bentuk -Ta dari いきます.",
+      "SALAH: いきた salah karena Kelompok I tidak menempelkan た langsung ke stem.",
+      "SALAH: Akhiran いだ hanya untuk kata kerja berakhiran ぎ, bukan untuk いきます."
+    ]
   },
   {
     "id": "b19-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 3,
-    "explain": "ぎ berubah menjadi いで pada bentuk -Te dan いだ pada bentuk -Ta (mempertahankan bunyi d). Jadi およぎます → およいだ."
+    "explain": "ぎ berubah menjadi いで pada bentuk -Te dan いだ pada bentuk -Ta (mempertahankan bunyi d). Jadi およぎます → およいだ.",
+    "quickAnswer": "Kelompok I berakhiran ぎ berubah menjadi いだ pada bentuk -Ta dengan mempertahankan bunyi 'd'.",
+    "optionExplains": [
+      "SALAH: およいた menghilangkan bunyi dakuten pada ぎ; seharusnya memakai だ bukan た.",
+      "SALAH: Akhiran った hanya untuk akhiran い・ち・り (dan pengecualian いきます), bukan ぎ.",
+      "SALAH: およぎた salah karena Kelompok I tidak langsung menyambung た ke stem ぎ.",
+      "BENAR: およぎます berakhiran ぎ, sehingga berubah menjadi いだ → およいだ."
+    ]
   },
   {
     "id": "b19-05",

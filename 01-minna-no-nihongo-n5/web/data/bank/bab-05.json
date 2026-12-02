@@ -26,7 +26,14 @@
       }
     ],
     "answer": 2,
-    "explain": "へ menandai arah tujuan perpindahan dan dibaca 'e'."
+    "explain": "へ menandai arah tujuan perpindahan dan dibaca 'e'.",
+    "quickAnswer": "Partikel へ (dibaca 'e') menandai tempat tujuan perpindahan dengan いきます.",
+    "optionExplains": [
+      "SALAH: と menandai teman yang melakukan aktivitas bersama ('dengan'), bukan tempat tujuan.",
+      "SALAH: で menandai alat transportasi atau tempat aksi, bukan arah tujuan いきます.",
+      "BENAR: へ menandai 'にほん' sebagai arah tujuan kata kerja perpindahan いきます.",
+      "SALAH: を menandai objek langsung kata kerja transitif, bukan tempat tujuan."
+    ]
   },
   {
     "id": "b5-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Partikel へ ditulis 'he' tetapi dibaca 'e'."
+    "explain": "Partikel へ ditulis 'he' tetapi dibaca 'e'.",
+    "quickAnswer": "Sebagai partikel arah, huruf へ tetap ditulis 'he' tetapi dibaca 'e'.",
+    "optionExplains": [
+      "SALAH: 'he' adalah bacaan normal huruf へ dalam kata biasa, bukan saat menjadi partikel.",
+      "SALAH: 'wa' adalah bacaan khusus untuk partikel は, bukan partikel へ.",
+      "SALAH: 'o' adalah bacaan untuk partikel を, bukan partikel へ.",
+      "BENAR: Saat berfungsi sebagai partikel arah, へ selalu dibaca 'e'."
+    ]
   },
   {
     "id": "b5-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 3,
-    "explain": "えきへ 行[い]きます menandai stasiun sebagai tujuan perpindahan."
+    "explain": "えきへ 行[い]きます menandai stasiun sebagai tujuan perpindahan.",
+    "quickAnswer": "Gunakan partikel へ setelah nama tempat untuk menandai tujuan いきます.",
+    "optionExplains": [
+      "SALAH: と dipakai untuk menyatakan pasangan atau teman bersama, bukan arah stasiun.",
+      "SALAH: で menandai kendaraan/alat, padahal 'えき' (stasiun) adalah tempat tujuan.",
+      "SALAH: を menandai objek langsung, bukan tujuan dari kata kerja いきます.",
+      "BENAR: へ menandai 'えき' sebagai arah tujuan bus dengan kata kerja いきます."
+    ]
   },
   {
     "id": "b5-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 1,
-    "explain": "どこへも 行[い]きません berarti tidak pergi ke mana pun; へ boleh dipakai sebelum も."
+    "explain": "どこへも 行[い]きません berarti tidak pergi ke mana pun; へ boleh dipakai sebelum も.",
+    "quickAnswer": "Pola 'どこへも + negatif' (atau どこも) berarti tidak pergi ke mana pun.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai untuk tujuan いきません sehingga tidak membentuk 'どこをも'.",
+      "BENAR: Partikel arah へ boleh muncul sebelum も pada pola penyangkalan 'どこへも いきません'.",
+      "SALAH: と tidak menandai tujuan arah tempat untuk いきます/いきません.",
+      "SALAH: で menandai tempat aktivitas atau alat, bukan arah tujuan 'ke mana pun'."
+    ]
   },
   {
     "id": "b5-05",

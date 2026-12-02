@@ -28,7 +28,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 1,
-    "explain": "まわします berarti memutar (misalnya memutar kenop atau tombol putar)."
+    "explain": "まわします berarti memutar (misalnya memutar kenop atau tombol putar).",
+    "quickAnswer": "Kata kerja 「まわします」 berarti memutar (seperti memutar kenop, tombol, atau setir).",
+    "optionExplains": [
+      "SALAH: 'Menarik' dalam bahasa Jepang di bab ini adalah 「ひきます」, bukan 「まわします」.",
+      "BENAR: 「まわします」 berarti memutar, misalnya 「つまみを まわします」 (memutar kenop).",
+      "SALAH: 'Menekan' atau mendorong adalah 「おします」, berbeda makna dengan 「まわします」.",
+      "SALAH: 'Mengubah' atau mengganti adalah 「かえます」, bukan 「まわします」."
+    ]
   },
   {
     "id": "b23-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "ひきます di Bab 23 berarti menarik (misalnya menarik tuas atau pintu). Lawannya adalah おします (mendorong/menekan)."
+    "explain": "ひきます di Bab 23 berarti menarik (misalnya menarik tuas atau pintu). Lawannya adalah おします (mendorong/menekan).",
+    "quickAnswer": "Di Bab 23, kata kerja 「ひきます」 berarti menarik (lawan katanya adalah 「おします」 = mendorong/menekan).",
+    "optionExplains": [
+      "BENAR: 「ひきます」 berarti menarik (misalnya menarik pintu atau tuas), sesuai kosakata Bab 23.",
+      "SALAH: 'Menyentuh' adalah 「さわります」, bukan arti dari 「ひきます」.",
+      "SALAH: 'Mendorong' adalah 「おします」, yang justru merupakan lawan kata dari 「ひきます」.",
+      "SALAH: 'Berbelok' dalam bahasa Jepang adalah 「まがります」, bukan 「ひきます」."
+    ]
   },
   {
     "id": "b23-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 2,
-    "explain": "かえます (変[か]えます) berarti mengubah atau mengganti, sedangkan かいます (買[か]います) berarti membeli."
+    "explain": "かえます (変[か]えます) berarti mengubah atau mengganti, sedangkan かいます (買[か]います) berarti membeli.",
+    "quickAnswer": "Dalam ungkapan 「サイズを かえます」, kata kerja 「かえます」 (Kelompok II) berarti mengubah atau mengganti.",
+    "optionExplains": [
+      "SALAH: 'Mengukur' ukuran atau panjang adalah 「はかります」, bukan 「かえます」.",
+      "SALAH: 'Memilih' dalam bahasa Jepang adalah 「えらびます」, bukan 「かえます」.",
+      "BENAR: 「かえます」 berarti mengubah atau mengganti, sehingga 「サイズを かえます」 artinya mengubah ukuran.",
+      "SALAH: 'Memperbaiki' adalah 「なおします」 (dipelajari di Bab 24), bukan 「かえます」."
+    ]
   },
   {
     "id": "b23-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 3,
-    "explain": "さびしい adalah kata sifat-い yang berarti sepi atau kesepian."
+    "explain": "さびしい adalah kata sifat-い yang berarti sepi atau kesepian.",
+    "quickAnswer": "Kata sifat-い 「さびしい」 menyatakan perasaan sepi atau kesepian.",
+    "optionExplains": [
+      "SALAH: 'Ramai' dalam bahasa Jepang adalah kata sifat-な 「にぎやか」, bukan 「さびしい」.",
+      "SALAH: 'Mengantuk' adalah kata sifat-い 「ねむい」, berbeda dari 「さびしい」.",
+      "SALAH: 'Berbahaya' dalam bahasa Jepang adalah 「あぶない」, bukan 「さびしい」.",
+      "BENAR: 「さびしい」 adalah kata sifat-い yang berarti sepi (suasana) atau kesepian (perasaan)."
+    ]
   },
   {
     "id": "b23-05",

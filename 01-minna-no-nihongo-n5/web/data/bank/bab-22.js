@@ -28,7 +28,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "やちん (家賃[やちん]) berarti uang sewa tempat tinggal (rumah atau apartemen)."
+    "explain": "やちん (家賃[やちん]) berarti uang sewa tempat tinggal (rumah atau apartemen).",
+    "quickAnswer": "Kosakata 「やちん」 berarti uang sewa rumah atau apartemen, sesuai konteks 「アパート」 yang murah sewanya.",
+    "optionExplains": [
+      "BENAR: 「やちん」 berarti biaya atau uang sewa tempat tinggal (rumah/apartemen), cocok dengan 「アパート」.",
+      "SALAH: 'Kamar bergaya Jepang' dalam bahasa Jepang disebut 「わしつ」, bukan 「やちん」.",
+      "SALAH: 「やちん」 khusus merujuk pada sewa tempat tinggal, bukan uang belanja kebutuhan harian.",
+      "SALAH: 'Dapur dan ruang makan' disebut 「ダイニングキッチン」, bukan 「やちん」."
+    ]
   },
   {
     "id": "b22-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "ふとん (kasur dan selimut lipat Jepang) biasanya disimpan di dalam おしいれ (lemari dinding di kamar tatami/わしつ)."
+    "explain": "ふとん (kasur dan selimut lipat Jepang) biasanya disimpan di dalam おしいれ (lemari dinding di kamar tatami/わしつ).",
+    "quickAnswer": "「おしいれ」 adalah lemari dinding di kamar tatami yang khusus dipakai untuk menyimpan 「ふとん」 (kasur/selimut lipat).",
+    "optionExplains": [
+      "SALAH: 「やちん」 berarti uang sewa rumah/apartemen, bukan benda yang disimpan di dalam lemari dinding.",
+      "BENAR: 「ふとん」 (kasur dan selimut lipat Jepang) adalah perlengkapan tidur yang lazim dimasukkan ke dalam 「おしいれ」.",
+      "SALAH: 「つごう」 berarti keadaan/kesempatan waktu (konsep abstrak), tidak bisa dimasukkan ke lemari.",
+      "SALAH: 「めがね」 berarti kacamata, bukan perlengkapan kamar yang biasa disimpan di 「おしいれ」."
+    ]
   },
   {
     "id": "b22-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "わしつ (和室[わしつ]) berarti kamar bergaya Jepang yang berlantai tatami."
+    "explain": "わしつ (和室[わしつ]) berarti kamar bergaya Jepang yang berlantai tatami.",
+    "quickAnswer": "Kamar bergaya tradisional Jepang yang berlantai tikar 「たたみ」 disebut 「わしつ」.",
+    "optionExplains": [
+      "SALAH: 「おしいれ」 adalah lemari dinding untuk menyimpan futon, bukan nama ruangan berkamar tatami.",
+      "SALAH: 「アパート」 berarti gedung atau unit apartemen secara keseluruhan, bukan khusus kamar tatami.",
+      "BENAR: 「わしつ」 adalah istilah khusus untuk kamar bergaya Jepang yang menggunakan lantai 「たたみ」.",
+      "SALAH: 「ダイニングキッチン」 berarti ruang makan sekaligus dapur, bukan kamar berlantai tatami."
+    ]
   },
   {
     "id": "b22-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Tempat kelahiran dinyatakan dengan partikel で (karena melahirkan/kelahiran adalah peristiwa di suatu tempat): ジャカルタで うまれました."
+    "explain": "Tempat kelahiran dinyatakan dengan partikel で (karena melahirkan/kelahiran adalah peristiwa di suatu tempat): ジャカルタで うまれました.",
+    "quickAnswer": "Tempat kejadian/kelahiran sebelum kata kerja 「うまれました」 ditandai dengan partikel 「で」.",
+    "optionExplains": [
+      "SALAH: Partikel 「を」 menandai objek langsung atau lintasan gerak, sedangkan 「うまれます」 adalah kata kerja intransitif.",
+      "SALAH: Partikel 「へ」 menunjukkan arah tujuan perpindahan tempat, bukan lokasi peristiwa kelahiran.",
+      "SALAH: Partikel 「と」 berarti 'bersama' atau kutipan, tidak berfungsi menandai nama kota tempat lahir.",
+      "BENAR: Partikel 「で」 menandai tempat terjadinya peristiwa 'lahir' pada pola 「[tempat] で うまれました」."
+    ]
   },
   {
     "id": "b22-05",

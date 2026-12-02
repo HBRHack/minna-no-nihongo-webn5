@@ -28,7 +28,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 0,
-    "explain": "おおきい berarti besar dan termasuk kata sifat-い."
+    "explain": "おおきい berarti besar dan termasuk kata sifat-い.",
+    "quickAnswer": "Kata sifat-い おおきい berarti besar, kebalikan dari ちいさい (kecil).",
+    "optionExplains": [
+      "BENAR: おおきい adalah kata sifat-い yang berarti besar (ukuran fisik atau skala).",
+      "SALAH: 'lama' (untuk benda) dalam bahasa Jepang adalah ふるい, bukan おおきい.",
+      "SALAH: 'kecil' adalah ちいさい, yang merupakan lawan kata dari おおきい.",
+      "SALAH: 'baru' dalam bahasa Jepang adalah あたらしい, bukan おおきい."
+    ]
   },
   {
     "id": "b8-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 3,
-    "explain": "ちいさい berarti kecil dan termasuk kata sifat-い."
+    "explain": "ちいさい berarti kecil dan termasuk kata sifat-い.",
+    "quickAnswer": "Kata sifat-い ちいさい berarti kecil, kebalikan dari おおきい (besar).",
+    "optionExplains": [
+      "SALAH: 'murah' dalam bahasa Jepang adalah やすい, bukan ちいさい.",
+      "SALAH: 'mahal' (atau tinggi) dalam bahasa Jepang adalah たかい, bukan ちいさい.",
+      "SALAH: 'besar' adalah おおきい, yang merupakan lawan kata dari ちいさい.",
+      "BENAR: ちいさい adalah kata sifat-い yang berarti kecil."
+    ]
   },
   {
     "id": "b8-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 2,
-    "explain": "あたらしい berarti baru, biasanya untuk benda seperti あたらしい くるま."
+    "explain": "あたらしい berarti baru, biasanya untuk benda seperti あたらしい くるま.",
+    "quickAnswer": "Kata sifat-い あたらしい berarti baru, kebalikan dari ふるい (lama/tua untuk benda).",
+    "optionExplains": [
+      "SALAH: 'rendah' dalam bahasa Jepang adalah ひくい, bukan あたらしい.",
+      "SALAH: 'lama' adalah ふるい, yang merupakan lawan kata dari あたらしい.",
+      "BENAR: あたらしい adalah kata sifat-い yang berarti baru (misalnya untuk barang atau gedung).",
+      "SALAH: 'tinggi' dalam bahasa Jepang adalah たかい, bukan あたらしい."
+    ]
   },
   {
     "id": "b8-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 3,
-    "explain": "ふるい berarti lama atau tua dan dipakai untuk benda, bukan orang."
+    "explain": "ふるい berarti lama atau tua dan dipakai untuk benda, bukan orang.",
+    "quickAnswer": "Kata sifat-い ふるい berarti lama atau tua khusus untuk benda, bukan usia manusia.",
+    "optionExplains": [
+      "SALAH: 'enak' dalam bahasa Jepang adalah おいしい, bukan ふるい.",
+      "SALAH: 'sibuk' dalam bahasa Jepang adalah いそがしい, bukan ふるい.",
+      "SALAH: 'baru' adalah あたらしい, yang merupakan lawan kata dari ふるい.",
+      "BENAR: ふるい berarti lama atau tua untuk benda/bangunan, kebalikan dari あたらしい."
+    ]
   },
   {
     "id": "b8-05",

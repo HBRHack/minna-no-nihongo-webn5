@@ -69,6 +69,7 @@ const warnings = [];
 const globalPromptAnswer = new Map();
 const globalPrompts = new Map();
 let totalQuestions = 0;
+let upgradedCount = 0;
 let filesChecked = 0;
 
 for (let bab = 1; bab <= 25; bab++) {
@@ -194,6 +195,43 @@ for (let bab = 1; bab <= 25; bab++) {
       problems.push(`${where}: answer harus indeks 0-3`);
     }
 
+    if (q.quickAnswer !== undefined) {
+      if (typeof q.quickAnswer !== "string" || !q.quickAnswer.trim()) {
+        problems.push(`${where}: quickAnswer harus string non-kosong jika diisi`);
+      } else {
+        const qaErr = findFuriganaIssues(q.quickAnswer);
+        if (qaErr) problems.push(`${where} (quickAnswer): ${qaErr}`);
+        const qaNorm = norm(q.quickAnswer);
+        for (const obs of OBSOLETE_ED1_WORDS) {
+          if (qaNorm.includes(obs)) problems.push(`${where} (quickAnswer): kosakata usang Ed.1 ("${obs}")`);
+        }
+      }
+    }
+
+    if (q.optionExplains !== undefined) {
+      const optLen = Array.isArray(q.options) ? q.options.length : 4;
+      if (!Array.isArray(q.optionExplains) || q.optionExplains.length !== optLen) {
+        problems.push(`${where}: optionExplains harus array tepat ${optLen} elemen`);
+      } else {
+        q.optionExplains.forEach((ex, ei) => {
+          if (typeof ex !== "string" || !ex.trim()) {
+            problems.push(`${where}: optionExplains[${ei}] kosong`);
+          } else {
+            const exErr = findFuriganaIssues(ex);
+            if (exErr) problems.push(`${where} (optionExplains[${ei}]): ${exErr}`);
+            const exNorm = norm(ex);
+            for (const obs of OBSOLETE_ED1_WORDS) {
+              if (exNorm.includes(obs)) problems.push(`${where} (optionExplains[${ei}]): kosakata usang Ed.1 ("${obs}")`);
+            }
+          }
+        });
+      }
+    }
+
+    if (typeof q.quickAnswer === "string" && q.quickAnswer.trim() && Array.isArray(q.optionExplains) && q.optionExplains.length === 4) {
+      upgradedCount++;
+    }
+
     const hasJp =
       JP_RE.test(String(q.prompt || "")) ||
       (Array.isArray(q.options) && q.options.some((o) => o && JP_RE.test(String(o.jp || ""))));
@@ -224,7 +262,7 @@ for (let bab = 1; bab <= 25; bab++) {
   });
 }
 
-console.log(`Diperiksa: ${filesChecked} file, ${totalQuestions} soal.`);
+console.log(`Diperiksa: ${filesChecked} file, ${totalQuestions} soal (${upgradedCount} soal dilengkapi quickAnswer + 4 optionExplains).`);
 
 if (warnings.length) {
   console.log("\nCatatan:");

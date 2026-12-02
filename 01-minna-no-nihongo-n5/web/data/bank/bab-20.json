@@ -26,7 +26,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いります (Kelompok I) berarti memerlukan atau membutuhkan, dan objek kebutuhannya ditandai dengan partikel が (ビザが いります)."
+    "explain": "いります (Kelompok I) berarti memerlukan atau membutuhkan, dan objek kebutuhannya ditandai dengan partikel が (ビザが いります).",
+    "quickAnswer": "いります (Kelompok I) berarti memerlukan atau membutuhkan, ditandai partikel が.",
+    "optionExplains": [
+      "BENAR: いります berarti memerlukan/membutuhkan, sehingga ビザが いります artinya 'memerlukan visa'.",
+      "SALAH: 'Membuat visa' menggunakan kata kerja つくります (ビザを つくります).",
+      "SALAH: 'Kehilangan visa' menggunakan kata kerja なくします (ビザを なくします).",
+      "SALAH: 'Memeriksa visa' menggunakan kata kerja しらべます (ビザを しらべます)."
+    ]
   },
   {
     "id": "b20-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 1,
-    "explain": "しらべます berarti memeriksa atau mencari tahu (misalnya mencari arti kata di kamus). しゅうりします dan なおします berarti memperbaiki."
+    "explain": "しらべます berarti memeriksa atau mencari tahu (misalnya mencari arti kata di kamus). しゅうりします dan なおします berarti memperbaiki.",
+    "quickAnswer": "しらべます berarti memeriksa atau mencari tahu informasi, misalnya arti kata di kamus.",
+    "optionExplains": [
+      "SALAH: しゅうりします berarti mereparasi mesin/barang rusak, tidak cocok untuk kata di kamus.",
+      "BENAR: しらべます berarti mencari tahu atau memeriksa, tepat untuk mencari kosakata baru di kamus.",
+      "SALAH: いります berarti membutuhkan dan memakai partikel が, tidak cocok untuk konteks mencari arti di kamus.",
+      "SALAH: なおします berarti memperbaiki atau mengoreksi kesalahan, bukan mencari arti kata."
+    ]
   },
   {
     "id": "b20-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 2,
-    "explain": "なおします dipakai untuk memperbaiki barang rusak maupun mengoreksi kesalahan (まちがいを なおします), sedangkan しゅうりします khusus mereparasi mesin/barang."
+    "explain": "なおします dipakai untuk memperbaiki barang rusak maupun mengoreksi kesalahan (まちがいを なおします), sedangkan しゅうりします khusus mereparasi mesin/barang.",
+    "quickAnswer": "なおします dipakai untuk memperbaiki barang maupun mengoreksi kesalahan (まちがいを なおします).",
+    "optionExplains": [
+      "SALAH: でんわします berarti menelepon, tidak bisa dipasangkan dengan まちがい (kesalahan).",
+      "SALAH: しらべます hanya berarti memeriksa/mencari tahu, bukan membetulkan atau mengoreksi kesalahan.",
+      "BENAR: なおします berarti memperbaiki atau mengoreksi, cocok dengan objek まちがい (kesalahan karangan).",
+      "SALAH: いります berarti memerlukan dan memakai partikel が, bukan untuk mengoreksi kesalahan."
+    ]
   },
   {
     "id": "b20-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ぶっか (物価[ぶっか]) berarti harga barang-barang kebutuhan secara umum."
+    "explain": "ぶっか (物価[ぶっか]) berarti harga barang-barang kebutuhan secara umum.",
+    "quickAnswer": "ぶっか berarti tingkat harga barang-barang kebutuhan secara umum.",
+    "optionExplains": [
+      "SALAH: 'Gedung' dalam bahasa Jepang adalah ビル atau たてもの, bukan ぶっか.",
+      "SALAH: 'Cuaca' dalam bahasa Jepang adalah てんき, bukan ぶっか.",
+      "SALAH: 'Lalu lintas' dalam bahasa Jepang adalah こうつう, bukan ぶっか.",
+      "BENAR: ぶっか berarti harga barang, sehingga ぶっかが たかい berarti 'harga barang mahal'."
+    ]
   },
   {
     "id": "b20-05",

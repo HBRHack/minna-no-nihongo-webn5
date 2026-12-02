@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261201-v34";
+  const ASSET_VERSION = "20261202-v39";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -126,15 +126,151 @@
   function shuffleQuestionOptions(q, babNum) {
     const cloned = { ...q, bab: Number(q.bab) || babNum };
     if (cloned.type === "mcq" && Array.isArray(cloned.options) && cloned.options.length > 1) {
+      const hasExplains =
+        Array.isArray(cloned.optionExplains) &&
+        cloned.optionExplains.length === cloned.options.length;
       const tagged = cloned.options.map((opt, idx) => ({
         opt: opt && typeof opt === "object" ? { ...opt } : { jp: String(opt || ""), romaji: "" },
+        optExplain: hasExplains ? String(cloned.optionExplains[idx] || "") : null,
         isCorrect: idx === cloned.answer
       }));
       const mixed = shuffleCopy(tagged);
       cloned.options = mixed.map((item) => item.opt);
       cloned.answer = mixed.findIndex((item) => item.isCorrect);
+      if (hasExplains) {
+        cloned.optionExplains = mixed.map((item) => item.optExplain);
+      }
     }
     return cloned;
+  }
+
+  function ensureExtendedProfileFields(prof) {
+    if (!prof || typeof prof !== "object") return prof;
+    if (!Array.isArray(prof.history)) prof.history = [];
+    if (!prof.kaiwa || typeof prof.kaiwa !== "object" || Array.isArray(prof.kaiwa)) {
+      prof.kaiwa = {};
+    }
+    if (!prof.mensetsu || typeof prof.mensetsu !== "object" || Array.isArray(prof.mensetsu)) {
+      prof.mensetsu = { practicedIds: [], quizBest: null };
+    } else {
+      if (!Array.isArray(prof.mensetsu.practicedIds)) prof.mensetsu.practicedIds = [];
+      if (prof.mensetsu.quizBest === undefined) prof.mensetsu.quizBest = null;
+    }
+    if (!prof.kanaProgress || typeof prof.kanaProgress !== "object" || Array.isArray(prof.kanaProgress)) {
+      prof.kanaProgress = { writtenKana: {}, writtenKanji: {}, townPos: {}, readingDone: {} };
+    } else {
+      if (!prof.kanaProgress.writtenKana || typeof prof.kanaProgress.writtenKana !== "object") prof.kanaProgress.writtenKana = {};
+      if (!prof.kanaProgress.writtenKanji || typeof prof.kanaProgress.writtenKanji !== "object") prof.kanaProgress.writtenKanji = {};
+      if (!prof.kanaProgress.townPos || typeof prof.kanaProgress.townPos !== "object") prof.kanaProgress.townPos = {};
+      if (!prof.kanaProgress.readingDone || typeof prof.kanaProgress.readingDone !== "object") prof.kanaProgress.readingDone = {};
+    }
+    return prof;
+  }
+
+  function recordProfileHistory(prof, entry) {
+    if (!prof || !entry) return null;
+    ensureExtendedProfileFields(prof);
+    const total = Math.max(0, Number(entry.total) || 0);
+    const correct = Math.max(0, Number(entry.correct) || 0);
+    const pct = Number.isFinite(entry.pct)
+      ? Math.round(entry.pct)
+      : total > 0
+      ? Math.round((correct / total) * 100)
+      : 0;
+    const item = {
+      ts: entry.ts || new Date().toISOString(),
+      kind: String(entry.kind || "modul"),
+      scope: String(entry.scope || ""),
+      label: String(entry.label || ""),
+      correct,
+      total,
+      pct
+    };
+    prof.history = [item, ...prof.history].slice(0, 200);
+    return item;
+  }
+
+  function getQuestionQuickAnswer(q) {
+    if (!q || typeof q !== "object") return "";
+    if (typeof q.quickAnswer === "string" && q.quickAnswer.trim()) {
+      return q.quickAnswer.trim();
+    }
+    const exp = String(q.explain || "").trim();
+    if (!exp) return "";
+    const firstSentence = exp.split(/(?<=[.!?])\s+/)[0] || exp;
+    return firstSentence.length > 145 ? `${firstSentence.slice(0, 142)}...` : firstSentence;
+  }
+
+  function renderOptionBreakdownHtml(q, pickedIdx, opts = {}) {
+    if (!q || !Array.isArray(q.options) || q.options.length === 0) return "";
+    const cls = opts.clsPrefix || "opt-exp";
+    const showRomaji = opts.showRomaji !== false;
+    const letters = ["A", "B", "C", "D"];
+    const hasManualExplains =
+      Array.isArray(q.optionExplains) && q.optionExplains.length === q.options.length;
+    const correctOpt = q.options[q.answer] || {};
+    const correctDisplay = stripFuriganaMarkup(correctOpt.jp || "");
+
+    const items = q.options
+      .map((opt, idx) => {
+        const isCorrect = idx === q.answer;
+        const isPickedWrong = pickedIdx === idx && !isCorrect;
+        const stateCls = isCorrect
+          ? "is-correct"
+          : isPickedWrong
+          ? "is-picked-wrong"
+          : "is-wrong";
+        const badgeText = isCorrect
+          ? "✓ Jawaban Benar"
+          : isPickedWrong
+          ? "✕ Pilihanmu (Salah)"
+          : "✕ Salah";
+        const reason = hasManualExplains
+          ? String(q.optionExplains[idx] || "")
+          : isCorrect
+          ? String(q.explain || "Sesuai dengan pola kalimat, partikel, dan konteks pada soal.")
+          : `Tidak tepat untuk soal ini — pilihan yang sesuai pola adalah 「${correctDisplay}」.`;
+        const romHtml =
+          showRomaji && opt && opt.romaji
+            ? ` <span class="${esc(cls)}-romaji">(${esc(opt.romaji)})</span>`
+            : "";
+
+        return `<div class="${esc(cls)}-item ${stateCls}">
+          <div class="${esc(cls)}-head">
+            <span class="${esc(cls)}-letter">${letters[idx] || idx + 1}</span>
+            <span class="${esc(cls)}-jp">${formatJpHtml(opt && opt.jp ? opt.jp : "")}${romHtml}</span>
+            <span class="${esc(cls)}-badge ${stateCls}">${badgeText}</span>
+          </div>
+          <p class="${esc(cls)}-text">${formatJpHtml(reason)}</p>
+        </div>`;
+      })
+      .join("");
+
+    return `<div class="${esc(cls)}-list">${items}</div>`;
+  }
+
+  function sanitizeKotobaPoolFilter(val) {
+    const s = String(val || "all");
+    return s === "unmastered" || s === "review" ? s : "all";
+  }
+
+  function filterKotobaPool(words, poolFilter, masteredSet, reviewSet) {
+    const list = Array.isArray(words) ? words : [];
+    const mSet = masteredSet instanceof Set ? masteredSet : new Set();
+    const rSet = reviewSet instanceof Set ? reviewSet : new Set();
+    const unmasteredList = list.filter((w) => w && !mSet.has(w.id));
+    const reviewList = list.filter((w) => w && rSet.has(w.id));
+    const mode = sanitizeKotobaPoolFilter(poolFilter);
+    const filtered =
+      mode === "unmastered" ? unmasteredList : mode === "review" ? reviewList : list;
+    return {
+      filtered,
+      counts: {
+        all: list.length,
+        unmastered: unmasteredList.length,
+        review: reviewList.length
+      }
+    };
   }
 
   function isKotobaEd2(w) {
@@ -307,6 +443,289 @@
     31: ["さんじゅういちにち", "sanjuuichinichi", false]
   };
 
+  // ===== KANA TOWN ROMAJI NORMALIZATION & HANZI-WRITER SESSION HELPERS =====
+  const KANA_ROMAJI_VARIANTS = {
+    shi: ["si"], chi: ["ti"], tsu: ["tu"], fu: ["hu"],
+    ji: ["zi", "di"], zu: ["du"],
+    sha: ["sya"], shu: ["syu"], sho: ["syo"],
+    cha: ["tya", "cya"], chu: ["tyu", "cyu"], cho: ["tyo", "cyo"],
+    ja: ["jya", "zya", "dya"], ju: ["jyu", "zyu", "dyu"], jo: ["jyo", "zyo", "dyo"],
+    wo: ["o"], n: ["nn", "m", "n'"],
+    byou: ["byo"], koohii: ["kohi", "ko-hi-"], sakkaa: ["sakka"]
+  };
+
+  function normalizeKanaTownRomaji(str) {
+    return String(str || "").trim().toLowerCase().replace(/[\s'’-]/g, "");
+  }
+
+  function getAcceptedKanaRomaji(canonicalRomaji, altList) {
+    const out = new Set();
+    const canon = normalizeKanaTownRomaji(canonicalRomaji);
+    if (canon) out.add(canon);
+    if (KANA_ROMAJI_VARIANTS[canon]) {
+      KANA_ROMAJI_VARIANTS[canon].forEach((v) => out.add(normalizeKanaTownRomaji(v)));
+    }
+    if (Array.isArray(altList)) {
+      altList.forEach((a) => {
+        const c = normalizeKanaTownRomaji(a);
+        if (c) out.add(c);
+      });
+    }
+    return [...out].filter(Boolean);
+  }
+
+  function isKanaTownRomajiMatch(input, canonicalRomaji, altList) {
+    const cleaned = normalizeKanaTownRomaji(input);
+    if (!cleaned) return false;
+    return getAcceptedKanaRomaji(canonicalRomaji, altList).includes(cleaned);
+  }
+
+  const loadedVendorPromises = {};
+  function loadVendorScriptOnce(src, globalName) {
+    if (typeof window !== "undefined" && globalName && window[globalName]) {
+      return Promise.resolve(window[globalName]);
+    }
+    if (typeof document === "undefined" || typeof document.createElement !== "function") {
+      return Promise.resolve(null);
+    }
+    if (loadedVendorPromises[src]) return loadedVendorPromises[src];
+    loadedVendorPromises[src] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve(globalName && typeof window !== "undefined" ? window[globalName] : true);
+      s.onerror = () => {
+        delete loadedVendorPromises[src];
+        reject(new Error(`Gagal memuat skrip ${src}`));
+      };
+      const head = document.head || document.body || document.documentElement;
+      if (head && typeof head.appendChild === "function") head.appendChild(s);
+      else resolve(null);
+    });
+    return loadedVendorPromises[src];
+  }
+
+  function createStrokeWriterSession(targetEl, char, charData, opts = {}) {
+    if (!targetEl || typeof window === "undefined" || !window.HanziWriter || !charData) {
+      return null;
+    }
+    targetEl.innerHTML = "";
+    const size = Math.max(180, Math.min(340, Number(opts.size) || 260));
+    const writer = window.HanziWriter.create(targetEl, char, {
+      width: size,
+      height: size,
+      padding: 12,
+      showOutline: opts.showOutline !== false,
+      showCharacter: false,
+      strokeAnimationSpeed: 1.2,
+      delayBetweenStrokes: 220,
+      strokeColor: opts.strokeColor || "#38bdf8",
+      outlineColor: opts.outlineColor || "rgba(148, 163, 184, 0.35)",
+      drawingColor: opts.drawingColor || "#22c55e",
+      highlightColor: opts.highlightColor || "#f59e0b",
+      drawingWidth: Number(opts.drawingWidth) || 18,
+      showHintAfterMisses: Number.isFinite(Number(opts.showHintAfterMisses)) && Number(opts.showHintAfterMisses) > 0
+        ? Number(opts.showHintAfterMisses)
+        : 3,
+      leniency: Number(opts.leniency) > 0 ? Number(opts.leniency) : 1.3,
+      charDataLoader: (_c, onLoad) => onLoad(charData)
+    });
+    return writer;
+  }
+
+  function recordKanaWriteProgress(prof, kind, char, mistakes) {
+    if (!prof || !char) return null;
+    ensureExtendedProfileFields(prof);
+    const bucket = kind === "kanji" ? prof.kanaProgress.writtenKanji : prof.kanaProgress.writtenKana;
+    const prev = bucket[char];
+    const m = Math.max(0, Number(mistakes) || 0);
+    const next = {
+      attempts: (prev && prev.attempts ? prev.attempts : 0) + 1,
+      bestMistakes: prev && typeof prev.bestMistakes === "number" ? Math.min(prev.bestMistakes, m) : m,
+      mastered: Boolean((prev && prev.mastered) || m <= 1)
+    };
+    bucket[char] = next;
+    return next;
+  }
+
+  function summarizeKanaProgress(prof) {
+    ensureExtendedProfileFields(prof);
+    const kp = prof.kanaProgress || {};
+    const wk = kp.writtenKana || {};
+    const wj = kp.writtenKanji || {};
+    const hiraCount = Object.entries(wk).filter(([ch, v]) => v && v.mastered && /[\u3041-\u3096]/.test(ch)).length;
+    const kataCount = Object.entries(wk).filter(([ch, v]) => v && v.mastered && /[\u30a1-\u30f6]/.test(ch)).length;
+    const kanjiCount = Object.values(wj).filter((v) => v && v.mastered).length;
+    const townDone = Object.values(kp.townPos || {}).filter((v) => v && v.bestPct >= 80).length;
+    const readingDone = Object.values(kp.readingDone || {}).filter((v) => v && v.bestPct >= 80).length;
+    return {
+      hiraMastered: hiraCount,
+      kataMastered: kataCount,
+      kanaMasteredTotal: hiraCount + kataCount,
+      kanjiMastered: kanjiCount,
+      townDone,
+      readingDone
+    };
+  }
+
+  const DAKUTEN_WRITER_ITEMS = [
+    ["が","ga"],["ぎ","gi"],["ぐ","gu"],["げ","ge"],["ご","go"],
+    ["ざ","za"],["じ","ji"],["ず","zu"],["ぜ","ze"],["ぞ","zo"],
+    ["だ","da"],["ぢ","di/ji"],["づ","du/zu"],["で","de"],["ど","do"],
+    ["ば","ba"],["び","bi"],["ぶ","bu"],["べ","be"],["ぼ","bo"],
+    ["ぱ","pa"],["ぴ","pi"],["ぷ","pu"],["ぺ","pe"],["ぽ","po"],
+    ["ガ","ga"],["ギ","gi"],["グ","gu"],["ゲ","ge"],["ゴ","go"],
+    ["ザ","za"],["ジ","ji"],["ズ","zu"],["ゼ","ze"],["ゾ","zo"],
+    ["ダ","da"],["デ","de"],["ド","do"],
+    ["バ","ba"],["ビ","bi"],["ブ","bu"],["ベ","be"],["ボ","bo"],
+    ["パ","pa"],["ピ","pi"],["プ","pu"],["ペ","pe"],["ポ","po"]
+  ].map(([k, r]) => ({ k, r }));
+
+  function getKanaWriterItems(scriptKey, kanaData, strokeMap) {
+    let raw = [];
+    if (scriptKey === "hira" && kanaData && Array.isArray(kanaData.hiraganaRows)) {
+      raw = kanaData.hiraganaRows.flatMap((r) => r.cells).filter(Boolean);
+    } else if (scriptKey === "kata" && kanaData && Array.isArray(kanaData.katakanaRows)) {
+      raw = kanaData.katakanaRows.flatMap((r) => r.cells).filter(Boolean);
+    } else {
+      raw = DAKUTEN_WRITER_ITEMS;
+    }
+    return strokeMap ? raw.filter((c) => c && c.k && strokeMap[c.k]) : raw;
+  }
+
+  function buildKanaTownQuestion(district, item, mode, allDistricts) {
+    const effectiveMode = mode === "pair" && !item.pair ? "kana2rom" : mode;
+    const pool = [...(district && district.items ? district.items : [])];
+    if (Array.isArray(allDistricts)) {
+      allDistricts.forEach((d) => {
+        if (!district || d.group === district.group) pool.push(...(d.items || []));
+      });
+      if (pool.length < 8) {
+        allDistricts.forEach((d) => pool.push(...(d.items || [])));
+      }
+    }
+    const field = effectiveMode === "kana2rom" ? "r" : effectiveMode === "pair" ? "pair" : "k";
+    const answerVal = String(item[field] || item.r || item.k);
+    const seen = new Set([answerVal]);
+    const distractors = [];
+    const shuffledPool = shuffleCopy(pool);
+    for (const candidate of shuffledPool) {
+      if (distractors.length >= 3) break;
+      const val = candidate && candidate[field] ? String(candidate[field]) : "";
+      if (!val || seen.has(val)) continue;
+      seen.add(val);
+      distractors.push(val);
+    }
+    const options = shuffleCopy([answerVal, ...distractors]);
+    let promptMain = item.k;
+    const promptSub = "";
+    const hintText = "";
+    if (effectiveMode === "kana2rom") {
+      promptMain = item.k;
+    } else if (effectiveMode === "rom2kana") {
+      promptMain = item.r;
+    } else if (effectiveMode === "pair") {
+      promptMain = item.k;
+    } else {
+      promptMain = "🔊";
+    }
+    return {
+      effectiveMode,
+      promptMain,
+      promptSub,
+      hintText,
+      answerVal,
+      altAnswers: Array.isArray(item.altR) ? item.altR : [],
+      options,
+      isTextInputEligible: effectiveMode === "kana2rom",
+      speakText: item.k
+    };
+  }
+
+  function buildMensetsuQuizDeck(msQuestions) {
+    const allQs = Array.isArray(msQuestions) ? msQuestions : [];
+    const prio = allQs.filter((q) => q && q.isCriticalRedFlag);
+    const rest = shuffleCopy(allQs.filter((q) => q && !q.isCriticalRedFlag)).slice(0, Math.max(0, 10 - prio.length));
+    return shuffleCopy([...prio, ...rest]).map((item) => ({
+      ...item,
+      shuffledQuiz: shuffleQuestionOptions({ ...item.quiz, type: "mcq" }, 0)
+    }));
+  }
+
+  function sanitizeLoopTarget(val) {
+    if (val === 0 || val === "0" || val === Infinity) return 0;
+    const raw = String(val == null ? "" : val).trim().toLowerCase();
+    if (raw === "inf" || raw === "infinite") return 0;
+    const n = parseInt(raw, 10);
+    if (!Number.isFinite(n) || n < 1) return 1;
+    return Math.min(20, n);
+  }
+
+  function buildCustomTownPool(districts, selectedPosIds, selectedChars) {
+    const allDist = Array.isArray(districts) ? districts : [];
+    const wantedIds = new Set(Array.isArray(selectedPosIds) && selectedPosIds.length ? selectedPosIds : (allDist[0] ? [allDist[0].id] : []));
+    let selectedDistricts = allDist.filter((d) => wantedIds.has(d.id));
+    if (!selectedDistricts.length && allDist[0]) selectedDistricts = [allDist[0]];
+
+    const allPosItems = [];
+    const seenKeys = new Set();
+    selectedDistricts.forEach((d) => {
+      (d.items || []).forEach((it) => {
+        if (!it || !it.k || seenKeys.has(it.k)) return;
+        seenKeys.add(it.k);
+        allPosItems.push({ ...it, _distTitle: d.title, _distGroup: d.group, _distId: d.id });
+      });
+    });
+
+    const wantedChars = new Set(Array.isArray(selectedChars) ? selectedChars : []);
+    let pool = wantedChars.size > 0
+      ? allPosItems.filter((it) => wantedChars.has(it.k))
+      : [...allPosItems];
+    if (!pool.length) pool = [...allPosItems];
+    return { pool, allPosItems, selectedDistricts };
+  }
+
+  function buildLoopedDeck(items, loopTarget) {
+    const base = Array.isArray(items) ? items.filter(Boolean) : [];
+    if (!base.length) return [];
+    const loops = sanitizeLoopTarget(loopTarget);
+    if (loops === 0) {
+      return shuffleCopy(base).map((it) => ({ ...it, _loopRound: 1 }));
+    }
+    const out = [];
+    for (let r = 0; r < loops; r++) {
+      shuffleCopy(base).forEach((it) => {
+        out.push({ ...it, _loopRound: r + 1 });
+      });
+    }
+    return out;
+  }
+
+  function queueRequeueItem(deck, curIdx, item, gap = 2) {
+    if (!Array.isArray(deck) || !item) return deck;
+    const insertAt = Math.min(deck.length, Math.max(0, Number(curIdx) || 0) + 1 + Math.max(1, Number(gap) || 2));
+    deck.splice(insertAt, 0, { ...item, _requeued: true });
+    return deck;
+  }
+
+  function getKanaRowGroups(scriptKey, kanaData, strokeMap) {
+    if (scriptKey === "hira" || scriptKey === "kata") {
+      const rows = scriptKey === "hira" ? (kanaData && kanaData.hiraganaRows) : (kanaData && kanaData.katakanaRows);
+      if (!Array.isArray(rows)) return [];
+      return rows.map((rowObj) => {
+        const chars = (rowObj.cells || []).filter(Boolean).map((c) => c.k).filter((k) => !strokeMap || !!strokeMap[k]);
+        const shortLbl = `${chars[0] || rowObj.row}行`;
+        return { label: shortLbl, chars };
+      }).filter((g) => g.chars.length > 0);
+    }
+    const hiraDak = DAKUTEN_WRITER_ITEMS.filter((x) => /[\u3041-\u3096]/.test(x.k) && (!strokeMap || !!strokeMap[x.k])).map((x) => x.k);
+    const kataDak = DAKUTEN_WRITER_ITEMS.filter((x) => /[\u30a1-\u30f6]/.test(x.k) && (!strokeMap || !!strokeMap[x.k])).map((x) => x.k);
+    return [
+      { label: "が・ぱ (Hira)", chars: hiraDak },
+      { label: "ガ・パ (Kata)", chars: kataDak }
+    ].filter((g) => g.chars.length > 0);
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
@@ -322,6 +741,12 @@
     formatRomajiHtml,
     shuffleCopy,
     shuffleQuestionOptions,
+    ensureExtendedProfileFields,
+    recordProfileHistory,
+    getQuestionQuickAnswer,
+    renderOptionBreakdownHtml,
+    sanitizeKotobaPoolFilter,
+    filterKotobaPool,
     isKotobaEd2,
     isKotobaEd2New,
     isKotobaArchiveEd1,
@@ -333,6 +758,21 @@
     stripKotobaMeta,
     getAcceptedKotobaForms,
     numberToJapanese,
-    DATE_READINGS
+    DATE_READINGS,
+    normalizeKanaTownRomaji,
+    getAcceptedKanaRomaji,
+    isKanaTownRomajiMatch,
+    loadVendorScriptOnce,
+    createStrokeWriterSession,
+    recordKanaWriteProgress,
+    summarizeKanaProgress,
+    getKanaWriterItems,
+    buildKanaTownQuestion,
+    buildMensetsuQuizDeck,
+    sanitizeLoopTarget,
+    buildCustomTownPool,
+    buildLoopedDeck,
+    queueRequeueItem,
+    getKanaRowGroups
   };
 })(typeof window !== "undefined" ? window : globalThis);

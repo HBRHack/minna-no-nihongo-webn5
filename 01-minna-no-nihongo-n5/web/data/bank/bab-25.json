@@ -26,7 +26,14 @@
       }
     ],
     "answer": 3,
-    "explain": "かんがえます (考[かんが]えます) adalah kata kerja Kelompok II yang berarti berpikir atau mempertimbangkan."
+    "explain": "かんがえます (考[かんが]えます) adalah kata kerja Kelompok II yang berarti berpikir atau mempertimbangkan.",
+    "quickAnswer": "Kata kerja Kelompok II 「かんがえます」 berarti berpikir atau mempertimbangkan sesuatu.",
+    "optionExplains": [
+      "SALAH: 'Tiba / sampai' adalah 「つきます」, bukan 「かんがえます」.",
+      "SALAH: 'Berusaha keras' adalah 「がんばります」, bukan 「かんがえます」.",
+      "SALAH: 'Mencukupi' adalah 「たります」, bukan 「かんがえます」.",
+      "BENAR: 「かんがえます」 berarti berpikir, memikirkan, atau mempertimbangkan suatu hal."
+    ]
   },
   {
     "id": "b25-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 0,
-    "explain": "つきます (着[つ]きます) berarti tiba atau sampai di suatu tempat, dan tempat tujuannya ditandai partikel に (えきに つきます)."
+    "explain": "つきます (着[つ]きます) berarti tiba atau sampai di suatu tempat, dan tempat tujuannya ditandai partikel に (えきに つきます).",
+    "quickAnswer": "Pada pola 「[tempat] に つきます」, kata kerja 「つきます」 berarti tiba atau sampai di tujuan.",
+    "optionExplains": [
+      "BENAR: 「つきます」 berarti tiba/sampai, dan tempat kedatangannya (「えき」) ditandai dengan partikel 「に」.",
+      "SALAH: 'Berangkat' adalah 「でます」 atau 「しゅっぱつします」, kebalikan dari 「つきます」.",
+      "SALAH: 'Menunggu' dalam bahasa Jepang adalah 「まちます」, bukan 「つきます」.",
+      "SALAH: 'Melewati' adalah 「とおります」, yang menggunakan partikel 「を」, bukan 「に つきます」."
+    ]
   },
   {
     "id": "b25-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 1,
-    "explain": "としを とります (年[とし]を 取[と]ります) berarti bertambah tua atau menua."
+    "explain": "としを とります (年[とし]を 取[と]ります) berarti bertambah tua atau menua.",
+    "quickAnswer": "Ungkapan idiomatis 「としを とります」 (harfiah: mengambil tahun/umur) berarti bertambah usia atau menua.",
+    "optionExplains": [
+      "SALAH: 'Mengambil cuti/libur' adalah 「やすみを とります」, bukan 「としを とります」.",
+      "BENAR: 「とし」 berarti umur/usia, sehingga gabungan 「としを とります」 berarti bertambah usia atau menua.",
+      "SALAH: Kata 「とし」 di sini bermakna 'usia', bukan perayaan tahun baru (「おしょうがつ」).",
+      "SALAH: 'Pindah ke desa' tidak berkaitan dengan kata 「とし」 maupun 「とります」."
+    ]
   },
   {
     "id": "b25-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 2,
-    "explain": "たります (足[た]ります) adalah kata kerja Kelompok II (bentuk-ない: たりない) yang berarti cukup atau mencukupi."
+    "explain": "たります (足[た]ります) adalah kata kerja Kelompok II (bentuk-ない: たりない) yang berarti cukup atau mencukupi.",
+    "quickAnswer": "Kata kerja Kelompok II 「たります」 berarti cukup atau mencukupi (biasanya dengan partikel 「が」).",
+    "optionExplains": [
+      "SALAH: 'Menghabiskan' atau memakai uang adalah 「つかいます」, bukan 「たります」.",
+      "SALAH: 'Meminjamkan' dalam bahasa Jepang adalah 「かします」, bukan 「たります」.",
+      "BENAR: 「たります」 berarti cukup/mencukupi, sehingga 「おかねが たります」 artinya uangnya cukup.",
+      "SALAH: 'Berkurang' tidak sesuai dengan makna 「たります」 yang berarti memadai atau cukup."
+    ]
   },
   {
     "id": "b25-05",

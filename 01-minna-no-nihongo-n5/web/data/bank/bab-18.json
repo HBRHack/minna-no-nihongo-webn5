@@ -26,7 +26,14 @@
       }
     ],
     "answer": 1,
-    "explain": "かきます adalah kata kerja Kelompok I. Bunyi baris -i (き) sebelum ます diubah ke baris -u menjadi く → かく."
+    "explain": "かきます adalah kata kerja Kelompok I. Bunyi baris -i (き) sebelum ます diubah ke baris -u menjadi く → かく.",
+    "quickAnswer": "Bentuk kamus Kelompok I mengubah bunyi baris -i sebelum ます ke baris -u: き menjadi く.",
+    "optionExplains": [
+      "SALAH: Akhiran る langsung dipakai untuk Kelompok II, sedangkan かきます adalah Kelompok I.",
+      "BENAR: かきます adalah Kelompok I, sehingga き berubah ke baris -u menjadi く → かく.",
+      "SALAH: かける adalah kata kerja lain ('bisa menulis' atau 'menggantung/menelepon'), bukan bentuk kamus かきます.",
+      "SALAH: かいた adalah bentuk lampau (-Ta), bukan bentuk kamus."
+    ]
   },
   {
     "id": "b18-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dalam deret hiragana た・ち・つ・て・と, bunyi -u dari ち (chi) adalah つ (tsu). Jadi まちます → まつ."
+    "explain": "Dalam deret hiragana た・ち・つ・て・と, bunyi -u dari ち (chi) adalah つ (tsu). Jadi まちます → まつ.",
+    "quickAnswer": "Dalam deret た・ち・つ・て・と, bentuk kamus Kelompok I mengubah ち menjadi つ.",
+    "optionExplains": [
+      "SALAH: Penambahan る langsung hanya berlaku untuk Kelompok II, bukan まちます (Kelompok I).",
+      "SALAH: Mengubah ます menjadi う setelah ち tidak sesuai aturan deret kana baris -u.",
+      "BENAR: まちます termasuk Kelompok I; bunyi baris -i dari ち berubah ke baris -u menjadi つ → まつ.",
+      "SALAH: また mengubah ち ke baris -a (た), padahal bentuk kamus harus memakai baris -u (つ)."
+    ]
   },
   {
     "id": "b18-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pada Kelompok I berakhiran います, huruf い berubah menjadi う (bukan る!). Jadi あらいます → あらう."
+    "explain": "Pada Kelompok I berakhiran います, huruf い berubah menjadi う (bukan る!). Jadi あらいます → あらう.",
+    "quickAnswer": "Pada Kelompok I berakhiran います, bentuk kamus mengubah い sebelum ます menjadi う.",
+    "optionExplains": [
+      "BENAR: あらいます adalah Kelompok I dengan akhiran い, sehingga berubah ke baris -u menjadi う → あらう.",
+      "SALAH: あらい hanya membuang ます (bentuk sambung/stem), bukan bentuk kamus.",
+      "SALAH: あられる adalah bentuk pasif/potensial dari あらう, bukan bentuk kamus.",
+      "SALAH: あらいる salah karena menempelkan る seperti Kelompok II, bukan mengubah い menjadi う."
+    ]
   },
   {
     "id": "b18-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 3,
-    "explain": "およぎます adalah Kelompok I: ぎ (gi) berubah menjadi ぐ (gu) → およぐ."
+    "explain": "およぎます adalah Kelompok I: ぎ (gi) berubah menjadi ぐ (gu) → およぐ.",
+    "quickAnswer": "Bentuk kamus Kelompok I mempertahankan dakuten (゛), sehingga ぎ berubah menjadi ぐ.",
+    "optionExplains": [
+      "SALAH: Penambahan る langsung hanya untuk Kelompok II, sedangkan およぎます adalah Kelompok I.",
+      "SALAH: およく menghilangkan tanda dakuten (゛) pada ぎ yang seharusnya tetap menjadi ぐ.",
+      "SALAH: およげる adalah bentuk potensial ('bisa berenang'), bukan bentuk kamus dasar.",
+      "BENAR: およぎます adalah Kelompok I; huruf ぎ berubah ke baris -u dengan dakuten tetap → およぐ."
+    ]
   },
   {
     "id": "b18-05",

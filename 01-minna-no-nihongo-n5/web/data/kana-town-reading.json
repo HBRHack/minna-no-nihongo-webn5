@@ -1,0 +1,589 @@
+{
+  "districts": [
+    {
+      "id": "hira-1",
+      "group": "hiragana",
+      "title": "Pos 1 · Vokal (あ–お)",
+      "subtitle": "5 huruf vokal dasar Hiragana",
+      "items": [
+        { "k": "あ", "r": "a", "pair": "ア", "example": "あさ", "arti": "pagi" },
+        { "k": "い", "r": "i", "pair": "イ", "example": "いぬ", "arti": "anjing" },
+        { "k": "う", "r": "u", "pair": "ウ", "example": "うみ", "arti": "laut" },
+        { "k": "え", "r": "e", "pair": "エ", "example": "えき", "arti": "stasiun" },
+        { "k": "お", "r": "o", "pair": "オ", "example": "おちゃ", "arti": "teh" }
+      ]
+    },
+    {
+      "id": "hira-2",
+      "group": "hiragana",
+      "title": "Pos 2 · Baris K (か–こ)",
+      "subtitle": "Konsonan K + vokal",
+      "items": [
+        { "k": "か", "r": "ka", "pair": "カ", "example": "かさ", "arti": "payung" },
+        { "k": "き", "r": "ki", "pair": "キ", "example": "きっぷ", "arti": "tiket" },
+        { "k": "く", "r": "ku", "pair": "ク", "example": "くつ", "arti": "sepatu" },
+        { "k": "け", "r": "ke", "pair": "ケ", "example": "けさ", "arti": "tadi pagi" },
+        { "k": "こ", "r": "ko", "pair": "コ", "example": "こども", "arti": "anak" }
+      ]
+    },
+    {
+      "id": "hira-3",
+      "group": "hiragana",
+      "title": "Pos 3 · Baris S (さ–そ)",
+      "subtitle": "Waspada し = shi / si",
+      "items": [
+        { "k": "さ", "r": "sa", "pair": "サ", "example": "さかな", "arti": "ikan" },
+        { "k": "し", "r": "shi", "altR": ["si"], "pair": "シ", "example": "しごと", "arti": "kerja" },
+        { "k": "す", "r": "su", "pair": "ス", "example": "すし", "arti": "sushi" },
+        { "k": "せ", "r": "se", "pair": "セ", "example": "せんせい", "arti": "guru" },
+        { "k": "そ", "r": "so", "pair": "ソ", "example": "そら", "arti": "langit" }
+      ]
+    },
+    {
+      "id": "hira-4",
+      "group": "hiragana",
+      "title": "Pos 4 · Baris T (た–と)",
+      "subtitle": "Waspada ち = chi/ti & つ = tsu/tu",
+      "items": [
+        { "k": "た", "r": "ta", "pair": "タ", "example": "たまご", "arti": "telur" },
+        { "k": "ち", "r": "chi", "altR": ["ti"], "pair": "チ", "example": "ちず", "arti": "peta" },
+        { "k": "つ", "r": "tsu", "altR": ["tu"], "pair": "ツ", "example": "つくえ", "arti": "meja" },
+        { "k": "て", "r": "te", "pair": "テ", "example": "てがみ", "arti": "surat" },
+        { "k": "と", "r": "to", "pair": "ト", "example": "とけい", "arti": "jam" }
+      ]
+    },
+    {
+      "id": "hira-5",
+      "group": "hiragana",
+      "title": "Pos 5 · Baris N (な–の)",
+      "subtitle": "Awas huruf kembar ぬ vs め!",
+      "items": [
+        { "k": "な", "r": "na", "pair": "ナ", "example": "なまえ", "arti": "nama" },
+        { "k": "に", "r": "ni", "pair": "ニ", "example": "にほん", "arti": "Jepang" },
+        { "k": "ぬ", "r": "nu", "pair": "ヌ", "example": "いぬ", "arti": "anjing" },
+        { "k": "ね", "r": "ne", "pair": "ネ", "example": "ねこ", "arti": "kucing" },
+        { "k": "の", "r": "no", "pair": "ノ", "example": "のみもの", "arti": "minuman" }
+      ]
+    },
+    {
+      "id": "hira-6",
+      "group": "hiragana",
+      "title": "Pos 6 · Baris H (は–ほ)",
+      "subtitle": "Waspada ふ = fu / hu",
+      "items": [
+        { "k": "は", "r": "ha", "pair": "ハ", "example": "はな", "arti": "bunga" },
+        { "k": "ひ", "r": "hi", "pair": "ヒ", "example": "ひこうき", "arti": "pesawat" },
+        { "k": "ふ", "r": "fu", "altR": ["hu"], "pair": "フ", "example": "ふね", "arti": "kapal" },
+        { "k": "へ", "r": "he", "pair": "ヘ", "example": "へや", "arti": "kamar" },
+        { "k": "ほ", "r": "ho", "pair": "ホ", "example": "ほん", "arti": "buku" }
+      ]
+    },
+    {
+      "id": "hira-7",
+      "group": "hiragana",
+      "title": "Pos 7 · Baris M (ま–も)",
+      "subtitle": "Konsonan M + vokal",
+      "items": [
+        { "k": "ま", "r": "ma", "pair": "マ", "example": "まち", "arti": "kota" },
+        { "k": "み", "r": "mi", "pair": "ミ", "example": "みず", "arti": "air" },
+        { "k": "む", "r": "mu", "pair": "ム", "example": "むし", "arti": "serangga" },
+        { "k": "め", "r": "me", "pair": "メ", "example": "めがね", "arti": "kacamata" },
+        { "k": "も", "r": "mo", "pair": "モ", "example": "もも", "arti": "persik" }
+      ]
+    },
+    {
+      "id": "hira-8",
+      "group": "hiragana",
+      "title": "Pos 8 · Y·R·W·N (や–ん)",
+      "subtitle": "11 huruf penutup Hiragana",
+      "items": [
+        { "k": "や", "r": "ya", "pair": "ヤ", "example": "やま", "arti": "gunung" },
+        { "k": "ゆ", "r": "yu", "pair": "ユ", "example": "ゆき", "arti": "salju" },
+        { "k": "よ", "r": "yo", "pair": "ヨ", "example": "よる", "arti": "malam" },
+        { "k": "ら", "r": "ra", "pair": "ラ", "example": "らいげつ", "arti": "bulan depan" },
+        { "k": "り", "r": "ri", "pair": "リ", "example": "りんご", "arti": "apel" },
+        { "k": "る", "r": "ru", "pair": "ル", "example": "くるま", "arti": "mobil" },
+        { "k": "れ", "r": "re", "pair": "レ", "example": "れいぞうこ", "arti": "kulkas" },
+        { "k": "ろ", "r": "ro", "pair": "ロ", "example": "ろく", "arti": "enam" },
+        { "k": "わ", "r": "wa", "pair": "ワ", "example": "わたし", "arti": "saya" },
+        { "k": "を", "r": "wo", "altR": ["o"], "pair": "ヲ", "example": "ほんをよむ", "arti": "partikel objek" },
+        { "k": "ん", "r": "n", "altR": ["nn", "m"], "pair": "ン", "example": "にほん", "arti": "Jepang" }
+      ]
+    },
+    {
+      "id": "kata-1",
+      "group": "katakana",
+      "title": "Pos 9 · Katakana Vokal (ア–オ)",
+      "subtitle": "5 huruf vokal Katakana untuk kata serapan",
+      "items": [
+        { "k": "ア", "r": "a", "pair": "あ", "example": "アメリカ", "arti": "Amerika" },
+        { "k": "イ", "r": "i", "pair": "い", "example": "インドネシア", "arti": "Indonesia" },
+        { "k": "ウ", "r": "u", "pair": "う", "example": "ウイスキー", "arti": "wiski" },
+        { "k": "エ", "r": "e", "pair": "え", "example": "エアコン", "arti": "AC" },
+        { "k": "オ", "r": "o", "pair": "お", "example": "オレンジ", "arti": "jeruk" }
+      ]
+    },
+    {
+      "id": "kata-2",
+      "group": "katakana",
+      "title": "Pos 10 · Katakana K & S (カ–ソ)",
+      "subtitle": "Hati-hati シ vs ツ dan ソ vs ン",
+      "items": [
+        { "k": "カ", "r": "ka", "pair": "か", "example": "カメラ", "arti": "kamera" },
+        { "k": "キ", "r": "ki", "pair": "き", "example": "キッチン", "arti": "dapur" },
+        { "k": "ク", "r": "ku", "pair": "く", "example": "クラス", "arti": "kelas" },
+        { "k": "ケ", "r": "ke", "pair": "け", "example": "ケーキ", "arti": "kue" },
+        { "k": "コ", "r": "ko", "pair": "こ", "example": "コーヒー", "arti": "kopi" },
+        { "k": "サ", "r": "sa", "pair": "さ", "example": "サッカー", "arti": "sepak bola" },
+        { "k": "シ", "r": "shi", "altR": ["si"], "pair": "し", "example": "シャツ", "arti": "kemeja" },
+        { "k": "ス", "r": "su", "pair": "す", "example": "スーパー", "arti": "supermarket" },
+        { "k": "セ", "r": "se", "pair": "せ", "example": "セーター", "arti": "sweter" },
+        { "k": "ソ", "r": "so", "pair": "そ", "example": "ソファ", "arti": "sofa" }
+      ]
+    },
+    {
+      "id": "kata-3",
+      "group": "katakana",
+      "title": "Pos 11 · Katakana T & N (タ–ノ)",
+      "subtitle": "Waspada ツ vs シ & チ vs テ",
+      "items": [
+        { "k": "タ", "r": "ta", "pair": "た", "example": "タクシー", "arti": "taksi" },
+        { "k": "チ", "r": "chi", "altR": ["ti"], "pair": "ち", "example": "チーム", "arti": "tim" },
+        { "k": "ツ", "r": "tsu", "altR": ["tu"], "pair": "つ", "example": "ツアー", "arti": "tur" },
+        { "k": "テ", "r": "te", "pair": "て", "example": "テーブル", "arti": "meja" },
+        { "k": "ト", "r": "to", "pair": "と", "example": "トイレ", "arti": "toilet" },
+        { "k": "ナ", "r": "na", "pair": "な", "example": "ナイフ", "arti": "pisau" },
+        { "k": "ニ", "r": "ni", "pair": "に", "example": "ニュース", "arti": "berita" },
+        { "k": "ヌ", "r": "nu", "pair": "ぬ", "example": "ヌードル", "arti": "mi" },
+        { "k": "ネ", "r": "ne", "pair": "ね", "example": "ネクタイ", "arti": "dasi" },
+        { "k": "ノ", "r": "no", "pair": "の", "example": "ノート", "arti": "buku catatan" }
+      ]
+    },
+    {
+      "id": "kata-4",
+      "group": "katakana",
+      "title": "Pos 12 · Katakana H–N Akhir (ハ–ン)",
+      "subtitle": "21 huruf akhir Katakana",
+      "items": [
+        { "k": "ハ", "r": "ha", "pair": "は", "example": "ハンカチ", "arti": "saputangan" },
+        { "k": "ヒ", "r": "hi", "pair": "ひ", "example": "ヒーター", "arti": "pemanas" },
+        { "k": "フ", "r": "fu", "altR": ["hu"], "pair": "ふ", "example": "フォーク", "arti": "garpu" },
+        { "k": "ヘ", "r": "he", "pair": "へ", "example": "ヘルメット", "arti": "helm" },
+        { "k": "ホ", "r": "ho", "pair": "ほ", "example": "ホテル", "arti": "hotel" },
+        { "k": "マ", "r": "ma", "pair": "ま", "example": "マスク", "arti": "masker" },
+        { "k": "ミ", "r": "mi", "pair": "み", "example": "ミルク", "arti": "susu" },
+        { "k": "ム", "r": "mu", "pair": "む", "example": "チーム", "arti": "tim" },
+        { "k": "メ", "r": "me", "pair": "め", "example": "メモ", "arti": "catatan" },
+        { "k": "モ", "r": "mo", "pair": "も", "example": "モノレール", "arti": "monorel" },
+        { "k": "ヤ", "r": "ya", "pair": "や", "example": "ヤング", "arti": "muda" },
+        { "k": "ユ", "r": "yu", "pair": "ゆ", "example": "ユニフォーム", "arti": "seragam" },
+        { "k": "ヨ", "r": "yo", "pair": "よ", "example": "ヨーロッパ", "arti": "Eropa" },
+        { "k": "ラ", "r": "ra", "pair": "ら", "example": "ラジオ", "arti": "radio" },
+        { "k": "リ", "r": "ri", "pair": "り", "example": "リスト", "arti": "daftar" },
+        { "k": "ル", "r": "ru", "pair": "る", "example": "ルール", "arti": "aturan" },
+        { "k": "レ", "r": "re", "pair": "れ", "example": "レストラン", "arti": "restoran" },
+        { "k": "ロ", "r": "ro", "pair": "ろ", "example": "ロボット", "arti": "robot" },
+        { "k": "ワ", "r": "wa", "pair": "わ", "example": "ワイン", "arti": "anggur/wine" },
+        { "k": "ヲ", "r": "wo", "altR": ["o"], "pair": "を", "example": "ヲタ", "arti": "jarang dipakai" },
+        { "k": "ン", "r": "n", "altR": ["nn", "m"], "pair": "ん", "example": "パン", "arti": "roti" }
+      ]
+    },
+    {
+      "id": "dakuten-hira",
+      "group": "dakuten",
+      "title": "Pos 13 · Dakuten & Handakuten Hiragana (が–ぽ)",
+      "subtitle": "Bunyi bersuara tenten (゛) & maru (゜)",
+      "items": [
+        { "k": "が", "r": "ga", "pair": "ガ", "example": "がっこう", "arti": "sekolah" },
+        { "k": "ぎ", "r": "gi", "pair": "ギ", "example": "ぎんこう", "arti": "bank" },
+        { "k": "ぐ", "r": "gu", "pair": "グ", "example": "ぐあい", "arti": "kondisi" },
+        { "k": "げ", "r": "ge", "pair": "ゲ", "example": "げんき", "arti": "sehat" },
+        { "k": "ご", "r": "go", "pair": "ゴ", "example": "ごはん", "arti": "nasi" },
+        { "k": "ざ", "r": "za", "pair": "ザ", "example": "ざっし", "arti": "majalah" },
+        { "k": "じ", "r": "ji", "altR": ["zi"], "pair": "ジ", "example": "じかん", "arti": "waktu" },
+        { "k": "ず", "r": "zu", "pair": "ズ", "example": "ちず", "arti": "peta" },
+        { "k": "ぜ", "r": "ze", "pair": "ゼ", "example": "ぜんぶ", "arti": "semuanya" },
+        { "k": "ぞ", "r": "zo", "pair": "ゾ", "example": "かぞく", "arti": "keluarga" },
+        { "k": "だ", "r": "da", "pair": "ダ", "example": "だいがく", "arti": "universitas" },
+        { "k": "ぢ", "r": "ji", "altR": ["di"], "pair": "ヂ", "example": "はなぢ", "arti": "mimisan" },
+        { "k": "づ", "r": "zu", "altR": ["du"], "pair": "ヅ", "example": "つづく", "arti": "berlanjut" },
+        { "k": "で", "r": "de", "pair": "デ", "example": "でんしゃ", "arti": "kereta" },
+        { "k": "ど", "r": "do", "pair": "ド", "example": "まど", "arti": "jendela" },
+        { "k": "ば", "r": "ba", "pair": "バ", "example": "かばん", "arti": "tas" },
+        { "k": "び", "r": "bi", "pair": "ビ", "example": "びょういん", "arti": "rumah sakit" },
+        { "k": "ぶ", "r": "bu", "pair": "ブ", "example": "しんぶん", "arti": "koran" },
+        { "k": "べ", "r": "be", "pair": "ベ", "example": "べんきょう", "arti": "belajar" },
+        { "k": "ぼ", "r": "bo", "pair": "ボ", "example": "ぼうし", "arti": "topi" },
+        { "k": "ぱ", "r": "pa", "pair": "パ", "example": "いっぱい", "arti": "penuh" },
+        { "k": "ぴ", "r": "pi", "pair": "ピ", "example": "えんぴつ", "arti": "pensil" },
+        { "k": "ぷ", "r": "pu", "pair": "プ", "example": "てんぷら", "arti": "tempura" },
+        { "k": "ぺ", "r": "pe", "pair": "ペ", "example": "ぺらぺら", "arti": "fasih" },
+        { "k": "ぽ", "r": "po", "pair": "ポ", "example": "さんぽ", "arti": "jalan santai" }
+      ]
+    },
+    {
+      "id": "dakuten-kata",
+      "group": "dakuten",
+      "title": "Pos 14 · Dakuten & Handakuten Katakana (ガ–ポ)",
+      "subtitle": "Kata serapan bersuara G, Z, D, B, P",
+      "items": [
+        { "k": "ガ", "r": "ga", "pair": "が", "example": "ガス", "arti": "gas" },
+        { "k": "ギ", "r": "gi", "pair": "ぎ", "example": "ギター", "arti": "gitar" },
+        { "k": "グ", "r": "gu", "pair": "ぐ", "example": "グラス", "arti": "gelas" },
+        { "k": "ゲ", "r": "ge", "pair": "げ", "example": "ゲーム", "arti": "gim" },
+        { "k": "ゴ", "r": "go", "pair": "ご", "example": "ゴミ", "arti": "sampah" },
+        { "k": "ザ", "r": "za", "pair": "ざ", "example": "ピザ", "arti": "pizza" },
+        { "k": "ジ", "r": "ji", "altR": ["zi"], "pair": "じ", "example": "ジュース", "arti": "jus" },
+        { "k": "ズ", "r": "zu", "pair": "ず", "example": "チーズ", "arti": "keju" },
+        { "k": "ゼ", "r": "ze", "pair": "ぜ", "example": "ゼロ", "arti": "nol" },
+        { "k": "ゾ", "r": "zo", "pair": "ぞ", "example": "ゾンビ", "arti": "zombi" },
+        { "k": "ダ", "r": "da", "pair": "だ", "example": "ダンス", "arti": "tari" },
+        { "k": "デ", "r": "de", "pair": "で", "example": "デパート", "arti": "mal" },
+        { "k": "ド", "r": "do", "pair": "ど", "example": "ドア", "arti": "pintu" },
+        { "k": "バ", "r": "ba", "pair": "ば", "example": "バス", "arti": "bus" },
+        { "k": "ビ", "r": "bi", "pair": "び", "example": "ビール", "arti": "bir" },
+        { "k": "ブ", "r": "bu", "pair": "ぶ", "example": "テーブル", "arti": "meja" },
+        { "k": "ベ", "r": "be", "pair": "べ", "example": "ベッド", "arti": "kasur" },
+        { "k": "ボ", "r": "bo", "pair": "ぼ", "example": "ボールペン", "arti": "pulpen" },
+        { "k": "パ", "r": "pa", "pair": "ぱ", "example": "パソコン", "arti": "komputer" },
+        { "k": "ピ", "r": "pi", "pair": "ぴ", "example": "ピアノ", "arti": "piano" },
+        { "k": "プ", "r": "pu", "pair": "ぷ", "example": "スプーン", "arti": "sendok" },
+        { "k": "ペ", "r": "pe", "pair": "ぺ", "example": "ペン", "arti": "pena" },
+        { "k": "ポ", "r": "po", "pair": "ぽ", "example": "ポスト", "arti": "kotak pos" }
+      ]
+    },
+    {
+      "id": "yoon-all",
+      "group": "yoon",
+      "title": "Pos 15 · Yoon / Bunyi Gabung (きゃ〜ぴょ & キャ〜ピョ)",
+      "subtitle": "Huruf kecil ゃ・ゅ・ょ & ャ・ュ・ョ (bolak-balik Hira ↔ Kata)",
+      "items": [
+        { "k": "きゃ", "r": "kya", "pair": "キャ", "example": "きゃく", "arti": "tamu" },
+        { "k": "きゅ", "r": "kyu", "pair": "キュ", "example": "きゅうりょう", "arti": "gaji" },
+        { "k": "きょ", "r": "kyo", "pair": "キョ", "example": "きょねん", "arti": "tahun lalu" },
+        { "k": "しゃ", "r": "sha", "altR": ["sya"], "pair": "シャ", "example": "しゃしん", "arti": "foto" },
+        { "k": "しゅ", "r": "shu", "altR": ["syu"], "pair": "シュ", "example": "しゅみ", "arti": "hobi" },
+        { "k": "しょ", "r": "sho", "altR": ["syo"], "pair": "ショ", "example": "しょくじ", "arti": "makan" },
+        { "k": "ちゃ", "r": "cha", "altR": ["tya", "cya"], "pair": "チャ", "example": "おちゃ", "arti": "teh" },
+        { "k": "ちゅ", "r": "chu", "altR": ["tyu", "cyu"], "pair": "チュ", "example": "ちゅうごく", "arti": "Tiongkok" },
+        { "k": "ちょ", "r": "cho", "altR": ["tyo", "cyo"], "pair": "チョ", "example": "ちょっと", "arti": "sebentar" },
+        { "k": "にゃ", "r": "nya", "pair": "ニャ", "example": "にゃん", "arti": "meong" },
+        { "k": "にゅ", "r": "nyu", "pair": "ニュ", "example": "にゅうがく", "arti": "masuk sekolah" },
+        { "k": "にょ", "r": "nyo", "pair": "ニョ", "example": "にょうぼう", "arti": "istri" },
+        { "k": "ひゃ", "r": "hya", "pair": "ヒャ", "example": "ひゃく", "arti": "seratus" },
+        { "k": "りゃ", "r": "rya", "pair": "リャ", "example": "りゃくご", "arti": "singkatan" },
+        { "k": "りゅ", "r": "ryu", "pair": "リュ", "example": "りゅうがくせい", "arti": "pelajar asing" },
+        { "k": "りょ", "r": "ryo", "pair": "リョ", "example": "りょうり", "arti": "masakan" },
+        { "k": "じゃ", "r": "ja", "altR": ["jya", "zya"], "pair": "ジャ", "example": "じゃあ", "arti": "kalau begitu" },
+        { "k": "じゅ", "r": "ju", "altR": ["jyu", "zyu"], "pair": "ジュ", "example": "じゅう", "arti": "sepuluh" },
+        { "k": "じょ", "r": "jo", "altR": ["jyo", "zyo"], "pair": "ジョ", "example": "じょうず", "arti": "pandai" },
+        { "k": "びょう", "r": "byou", "altR": ["byo"], "pair": "ビョウ", "example": "びょういん", "arti": "rumah sakit" }
+      ]
+    },
+    {
+      "id": "lookalike-sokuon",
+      "group": "lookalike",
+      "title": "Pos 16 · Huruf Kembar, Sokuon (っ), & Chouon (ー)",
+      "subtitle": "Latihan kata perangkap yang sering tertukar pembacaan",
+      "items": [
+        { "k": "シ", "r": "shi", "altR": ["si"], "pair": "し", "example": "シャツ (kemeja — garis miring datar)", "arti": "shi" },
+        { "k": "ツ", "r": "tsu", "altR": ["tu"], "pair": "つ", "example": "ツアー (tur — titik turun dari atas)", "arti": "tsu" },
+        { "k": "ソ", "r": "so", "pair": "そ", "example": "ソファ (sofa — tarikan turun curam)", "arti": "so" },
+        { "k": "ン", "r": "n", "altR": ["nn"], "pair": "ん", "example": "パン (roti — sapuan naik dari bawah)", "arti": "n" },
+        { "k": "ぬ", "r": "nu", "pair": "ヌ", "example": "いぬ (anjing — ADA simpul ekor kecil)", "arti": "nu" },
+        { "k": "め", "r": "me", "pair": "メ", "example": "めがね (kacamata — TANPA simpul ekor)", "arti": "me" },
+        { "k": "わ", "r": "wa", "pair": "ワ", "example": "わたし (tarikan bulat ke dalam)", "arti": "wa" },
+        { "k": "れ", "r": "re", "pair": "レ", "example": "れいぞうこ (ekor naik lurus ke atas)", "arti": "re" },
+        { "k": "ね", "r": "ne", "pair": "ネ", "example": "ねこ (punya simpul bulat di kanan)", "arti": "ne" },
+        { "k": "る", "r": "ru", "pair": "ル", "example": "くるま (ada lingkaran kecil di bawah)", "arti": "ru" },
+        { "k": "ろ", "r": "ro", "pair": "ロ", "example": "ろく (terbuka bersih tanpa lingkaran)", "arti": "ro" },
+        { "k": "きって", "r": "kitte", "example": "konsonan rangkap tt dari っ", "arti": "prangko" },
+        { "k": "ざっし", "r": "zasshi", "altR": ["zassi"], "example": "konsonan rangkap ssh dari っ", "arti": "majalah" },
+        { "k": "コーヒー", "r": "koohii", "altR": ["kohi"], "example": "ー memanjangkan vokal o dan i", "arti": "kopi" },
+        { "k": "サッカー", "r": "sakkaa", "altR": ["sakka"], "example": "ッ menggandakan k, ー memanjangkan a", "arti": "sepak bola" }
+      ]
+    }
+  ],
+  "readings": [
+    {
+      "id": "read-01",
+      "no": 1,
+      "title": "はじめまして (Perkenalan Diri & Asal)",
+      "level": "Bab 1–3 · Murni Hiragana & Katakana",
+      "sentences": [
+        { "jp": "はじめまして。", "jpSpaced": "はじめまして。", "romaji": "Hajimemashite.", "id": "Perkenalkan." },
+        { "jp": "わたしのなまえはディカです。", "jpSpaced": "わたしの なまえは ディカです。", "romaji": "Watashi no namae wa Dika desu.", "id": "Nama saya Dika." },
+        { "jp": "インドネシアのバンドンからきました。", "jpSpaced": "インドネシアの バンドンから きました。", "romaji": "Indoneshia no Bandon kara kimashita.", "id": "Saya datang dari Bandung, Indonesia." },
+        { "jp": "わたしはにじゅうにさいです。", "jpSpaced": "わたしは にじゅうにさいです。", "romaji": "Watashi wa nijuu-ni-sai desu.", "id": "Saya berusia 22 tahun." },
+        { "jp": "さくらこうじょうのけんしゅうせいです。", "jpSpaced": "さくら こうじょうの けんしゅうせいです。", "romaji": "Sakura koujou no kenshuusei desu.", "id": "Saya peserta magang di pabrik Sakura." },
+        { "jp": "せんせいはたなかさんです。", "jpSpaced": "せんせいは たなかさんです。", "romaji": "Sensei wa Tanaka-san desu.", "id": "Gurunya adalah Pak Tanaka." },
+        { "jp": "しゅみはサッカーとりょうりです。", "jpSpaced": "しゅみは サッカーと りょうりです。", "romaji": "Shumi wa sakkaa to ryouri desu.", "id": "Hobi saya sepak bola dan memasak." },
+        { "jp": "にほんごのべんきょうはたのしいです。", "jpSpaced": "にほんごの べんきょうは たのしいです。", "romaji": "Nihongo no benkyou wa tanoshii desu.", "id": "Belajar bahasa Jepang menyenangkan." },
+        { "jp": "これからおせわになります。", "jpSpaced": "これから おせわに なります。", "romaji": "Korekara osewa ni narimasu.", "id": "Mulai sekarang saya mohon bantuannya." },
+        { "jp": "どうぞよろしくおねがいします。", "jpSpaced": "どうぞ よろしく おねがいします。", "romaji": "Douzo yoroshiku onegaishimasu.", "id": "Mohon bimbingannya." }
+      ],
+      "quiz": [
+        {
+          "prompt": "Berdasarkan paragraf bacaan di atas, Dika berasal dari mana?",
+          "options": [
+            { "jp": "インドネシアの バンドン", "romaji": "Bandung, Indonesia" },
+            { "jp": "とうきょうの しぶや", "romaji": "Shibuya, Tokyo" },
+            { "jp": "おおさかの うめだ", "romaji": "Umeda, Osaka" },
+            { "jp": "アメリカ", "romaji": "Amerika" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #3 menyebut: インドネシアの バンドンから きました.",
+          "explain": "Kata インドネシアの バンドン dibaca di kalimat ke-3.",
+          "optionExplains": [
+            "BENAR: Sesuai kalimat ke-3 paragraf.",
+            "SALAH: Tokyo tidak disebut di bacaan.",
+            "SALAH: Osaka tidak disebut di bacaan.",
+            "SALAH: Amerika bukan asal Dika."
+          ]
+        },
+        {
+          "prompt": "Apa hobi Dika yang tertulis pada paragraf perkenalan tersebut?",
+          "options": [
+            { "jp": "サッカーと りょうり", "romaji": "Sepak bola dan memasak" },
+            { "jp": "テニスと えいが", "romaji": "Tenis dan film" },
+            { "jp": "やきゅうと おんがく", "romaji": "Bisbol dan musik" },
+            { "jp": "水泳[すいえい]と どくしょ", "romaji": "Berenang dan membaca" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #7 berbunyi: しゅみは サッカーと りょうりです.",
+          "explain": "サッカー ditulis memakai Katakana, sedangkan りょうり memakai Yoon Hiragana.",
+          "optionExplains": [
+            "BENAR: Tertulis persis di kalimat #7.",
+            "SALAH: Bukan tenis atau film.",
+            "SALAH: Bukan bisbol atau musik.",
+            "SALAH: Tidak disebut di teks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-02",
+      "no": 2,
+      "title": "まいにちの せいかつ (Jadwal Harian 10 Kalimat)",
+      "level": "Bab 4–6 · Jam, Kerja, & Aktivitas",
+      "sentences": [
+        { "jp": "わたしはまいあさろくじにおきます。", "jpSpaced": "わたしは まいあさ ろくじに おきます。", "romaji": "Watashi wa maiasa roku-ji ni okimasu.", "id": "Setiap pagi saya bangun jam 6." },
+        { "jp": "あさごはんにパンとたまごをたべます。", "jpSpaced": "あさごはんに パンと たまごを たべます。", "romaji": "Asagohan ni pan to tamago o tabemasu.", "id": "Untuk sarapan saya makan roti dan telur." },
+        { "jp": "コーヒーもいっぱいののみます。", "jpSpaced": "コーヒーも いっぱい のみます。", "romaji": "Koohii mo ippai nomimasu.", "id": "Saya juga minum segelas kopi." },
+        { "jp": "しちじはんにじてんしゃでかいしゃへいきます。", "jpSpaced": "しちじはんに じてんしゃで かいしゃへ いきます。", "romaji": "Shichi-ji han ni jitensha de kaisha e ikimasu.", "id": "Jam 7.30 saya pergi ke perusahaan naik sepeda." },
+        { "jp": "しごとははちじからごじまでです。", "jpSpaced": "しごとは はちじから ごじまでです。", "romaji": "Shigoto wa hachi-ji kara go-ji made desu.", "id": "Jam kerja dari jam 8 sampai jam 5." },
+        { "jp": "ひるやすみにしょくどうでおべんとうをたべます。", "jpSpaced": "ひるやすみに しょくどうで おべんとうを たべます。", "romaji": "Hiruyasumi ni shokudou de obentou o tabemasu.", "id": "Saat istirahat siang saya makan bento di kantin." },
+        { "jp": "しごとのあとでスーパーへいきます。", "jpSpaced": "しごとの あとで スーパーへ いきます。", "romaji": "Shigoto no ato de suupaa e ikimasu.", "id": "Sepulang kerja saya pergi ke supermarket." },
+        { "jp": "うちへかえって、ばんごはんをつくります。", "jpSpaced": "うちへ かえって、ばんごはんを つくります。", "romaji": "Uchi e kaette, bangohan o tsukurimasu.", "id": "Pulang ke rumah lalu membuat makan malam." },
+        { "jp": "よるはにじゅっぷんにほんごをべんきょうします。", "jpSpaced": "よるは にじゅっぷん にほんごを べんきょうします。", "romaji": "Yoru wa nijuppun Nihongo o benkyou shimasu.", "id": "Malam hari saya belajar bahasa Jepang 20 menit." },
+        { "jp": "じゅういちじにねます。", "jpSpaced": "じゅういちじに ねます。", "romaji": "Juuichi-ji ni nemasu.", "id": "Saya tidur jam 11." }
+      ],
+      "quiz": [
+        {
+          "prompt": "Dengan kendaraan apa ia berangkat ke perusahaan jam 7.30?",
+          "options": [
+            { "jp": "じてんしゃ", "romaji": "Sepeda" },
+            { "jp": "タクシー", "romaji": "Taksi" },
+            { "jp": "ひこうき", "romaji": "Pesawat" },
+            { "jp": "ふね", "romaji": "Kapal" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #4: しちじはんに じてんしゃで かいしゃへ いきます.",
+          "explain": "じてんしゃ berarti sepeda, dan partikel で menandai alat transportasi.",
+          "optionExplains": [
+            "BENAR: Tertulis jelas pada kalimat ke-4.",
+            "SALAH: Tidak memakai taksi.",
+            "SALAH: Bukan pesawat.",
+            "SALAH: Bukan kapal."
+          ]
+        },
+        {
+          "prompt": "Setelah pulang kerja (しごとの あとで), ke mana ia pergi?",
+          "options": [
+            { "jp": "スーパー", "romaji": "Supermarket" },
+            { "jp": "びょういん", "romaji": "Rumah sakit" },
+            { "jp": "ぎんこう", "romaji": "Bank" },
+            { "jp": "ゆうびんきょく", "romaji": "Kantor pos" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #7: しごとの あとで スーパーへ いきます.",
+          "explain": "Katakana スーパー adalah singkatan dari supermarket.",
+          "optionExplains": [
+            "BENAR: Sesuai kalimat ke-7.",
+            "SALAH: Tidak disebut pergi ke rumah sakit.",
+            "SALAH: Tidak ke bank.",
+            "SALAH: Tidak ke kantor pos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-03",
+      "no": 3,
+      "title": "コンビニと かいもの (Belanja di Konbini)",
+      "level": "Katakana Intensif + Sokuon/Chouon",
+      "sentences": [
+        { "jp": "きょうはとてもあついです。", "jpSpaced": "きょうは とても あついです。", "romaji": "Kyou wa totemo atsui desu.", "id": "Hari ini sangat panas." },
+        { "jp": "わたしはコンビニへはいりました。", "jpSpaced": "わたしは コンビニへ はいりました。", "romaji": "Watashi wa konbini e hairimashita.", "id": "Saya masuk ke konbini." },
+        { "jp": "つめたいジュースとおちゃをかいたいです。", "jpSpaced": "つめたい ジュースと おちゃを かいたいです。", "romaji": "Tsumetai juusu to ocha o kaitai desu.", "id": "Saya ingin membeli jus dingin dan teh hijau." },
+        { "jp": "それからおにぎりとおべんとうもえらびました。", "jpSpaced": "それから おにぎりと おべんとうも えらびました。", "romaji": "Sorekara onigiri to obentou mo erabimashita.", "id": "Lalu saya juga memilih onigiri dan bento." },
+        { "jp": "レジのてんいんさんがあたためますかとききました。", "jpSpaced": "レジの てんいんさんが あたためますかと ききました。", "romaji": "Reji no ten'in-san ga atatamemasu ka to kikimashita.", "id": "Kasir bertanya apakah mau dihangatkan." },
+        { "jp": "わたしははいおねがいしますといいました。", "jpSpaced": "わたしは はい おねがいしますと いいました。", "romaji": "Watashi wa hai onegaishimasu to iimashita.", "id": "Saya menjawab ya, tolong hangatkan." },
+        { "jp": "ふくろはいりません。", "jpSpaced": "ふくろは いりません。", "romaji": "Fukuro wa irimasen.", "id": "Saya tidak perlu kantong plastik." },
+        { "jp": "ぜんぶでろっぴゃくごじゅうえんでした。", "jpSpaced": "ぜんぶで ろっぴゃくごじゅうえんでした。", "romaji": "Zenbu de roppyaku-gojuu-en deshita.", "id": "Semuanya 650 yen." },
+        { "jp": "せんえんでおしはらいしました。", "jpSpaced": "せんえんで おしはらいしました。", "romaji": "Sen-en de oshiharai shimashita.", "id": "Saya membayar dengan uang 1.000 yen." },
+        { "jp": "おつりとレシートをもらってそとへでました。", "jpSpaced": "おつりと レシートを もらって そとへ でました。", "romaji": "Otsuri to reshiito o moratte soto e demashita.", "id": "Menerima uang kembalian dan struk lalu keluar." }
+      ],
+      "quiz": [
+        {
+          "prompt": "Berapa total belanjaan di konbini (ぜんぶで)?",
+          "options": [
+            { "jp": "ろっぴゃくごじゅうえん (650 yen)", "romaji": "650 yen" },
+            { "jp": "さんびゃくえん (300 yen)", "romaji": "300 yen" },
+            { "jp": "はっぴゃくえん (800 yen)", "romaji": "800 yen" },
+            { "jp": "せんごひゃくえん (1500 yen)", "romaji": "1500 yen" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #8: ぜんぶで ろっぴゃくごじゅうえんでした (650 yen).",
+          "explain": "Ingat pengecualian 600 = ろっぴゃく (roppyaku) memakai sokuon っ.",
+          "optionExplains": [
+            "BENAR: ろっぴゃくごじゅうえん = 650 yen.",
+            "SALAH: 300 yen adalah biaya lain yang tidak disebut.",
+            "SALAH: 800 yen tidak disebut.",
+            "SALAH: Terlalu besar."
+          ]
+        },
+        {
+          "prompt": "Apa yang dikatakan pembeli tentang kantong plastik (ふくろ)?",
+          "options": [
+            { "jp": "いりません (Tidak perlu)", "romaji": "Tidak perlu" },
+            { "jp": "にまいください (Minta 2 lembar)", "romaji": "Minta 2 lembar" },
+            { "jp": "おおきいのがいいです", "romaji": "Mau yang besar" },
+            { "jp": "あかくしてください", "romaji": "Warnanya merah" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #7: ふくろは いりません = tidak butuh kantong plastik.",
+          "explain": "いりません berarti tidak memerlukan.",
+          "optionExplains": [
+            "BENAR: Menolak kantong berbayar.",
+            "SALAH: Pembeli tidak meminta 2 lembar.",
+            "SALAH: Tidak disebut.",
+            "SALAH: Tidak disebut."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-04",
+      "no": 4,
+      "title": "えきと でんしゃ (Naik Kereta di Stasiun)",
+      "level": "Bab 5 & 23 · Rute & Angka Stasiun",
+      "sentences": [
+        { "jp": "にちようびにともだちとおおさかへいきました。", "jpSpaced": "にちようびに ともだちと おおさかへ いきました。", "romaji": "Nichiyoubi ni tomodachi to Oosaka e ikimashita.", "id": "Hari Minggu saya pergi ke Osaka bersama teman." },
+        { "jp": "あさくじにえきのまえであいました。", "jpSpaced": "あさ くじに えきの まえで あいました。", "romaji": "Asa ku-ji ni eki no mae de aimashita.", "id": "Pagi jam 9 kami bertemu di depan stasiun." },
+        { "jp": "きっぷうりばでさんびゃくごじゅうえんのきっぷをかいました。", "jpSpaced": "きっぷうりばで さんびゃくごじゅうえんの きっぷを かいました。", "romaji": "Kippu uriba de sanbyaku-gojuu-en no kippu o kaimashita.", "id": "Di loket tiket saya membeli karcis seharga 350 yen." },
+        { "jp": "えきいんさんにほーむをききました。", "jpSpaced": "えきいんさんに ほーむを ききました。", "romaji": "Ekiin-san ni hoomu o kikimashita.", "id": "Saya bertanya peron kepada petugas stasiun." },
+        { "jp": "ごばんせんのきゅうこうがはやいです。", "jpSpaced": "ごばんせんの きゅうこうが はやいです。", "romaji": "Go-bansen no kyuukou ga hayai desu.", "id": "Kereta ekspres di peron 5 yang paling cepat." },
+        { "jp": "わたしたちはでんしゃにのりました。", "jpSpaced": "わたしたちは でんしゃに のりました。", "romaji": "Watashitachi wa densha ni norimashita.", "id": "Kami naik kereta." },
+        { "jp": "でんしゃのなかはしずかできれいでした。", "jpSpaced": "でんしゃの なかは しずかで きれいでした。", "romaji": "Densha no naka wa shizuka de kirei deshita.", "id": "Di dalam kereta tenang dan bersih." },
+        { "jp": "にじゅっぷんぐらいでおおさかえきにつきました。", "jpSpaced": "にじゅっぷんぐらいで おおさかえきに つきました。", "romaji": "Nijuppun gurai de Oosaka-eki ni tsukimashita.", "id": "Dalam sekitar 20 menit kami tiba di Stasiun Osaka." },
+        { "jp": "わたしたちはちゅうおうぐちからでました。", "jpSpaced": "わたしたちは ちゅうおうぐちから でました。", "romaji": "Watashitachi wa chuuouguchi kara demashita.", "id": "Kami keluar dari pintu keluar tengah." },
+        { "jp": "おいしいラーメンをたべてとてもたのしかったです。", "jpSpaced": "おいしい ラーメンを たべて とても たのしかったです。", "romaji": "Oishii raamen o tabete totemo tanoshikatta desu.", "id": "Makan ramen lezat dan sangat menyenangkan." }
+      ],
+      "quiz": [
+        {
+          "prompt": "Mereka naik kereta ekspres dari peron nomor berapa?",
+          "options": [
+            { "jp": "ごばんせん (Peron 5)", "romaji": "Peron 5" },
+            { "jp": "いちばんせん (Peron 1)", "romaji": "Peron 1" },
+            { "jp": "さんばんせん (Peron 3)", "romaji": "Peron 3" },
+            { "jp": "はちばんせん (Peron 8)", "romaji": "Peron 8" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #5: ごばんせんの きゅうこうが はやいです.",
+          "explain": "ごばんせん berarti jalur/peron nomor 5.",
+          "optionExplains": [
+            "BENAR: Tertulis di kalimat #5.",
+            "SALAH: Bukan peron 1.",
+            "SALAH: Bukan peron 3.",
+            "SALAH: Bukan peron 8."
+          ]
+        },
+        {
+          "prompt": "Berapa lama perjalanan kereta menuju Stasiun Osaka?",
+          "options": [
+            { "jp": "にじゅっぷんぐらい (Sekitar 20 menit)", "romaji": "Sekitar 20 menit" },
+            { "jp": "さんじかん (3 jam)", "romaji": "3 jam" },
+            { "jp": "ごふん (5 menit)", "romaji": "5 menit" },
+            { "jp": "ついたち (1 hari)", "romaji": "Tanggal 1" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #8: にじゅっぷんぐらいで おおさかえきに つきました.",
+          "explain": "にじゅっぷん = 20 menit (angka 10 = じゅっぷん memakai っ).",
+          "optionExplains": [
+            "BENAR: Sesuai kalimat #8.",
+            "SALAH: Tidak selama 3 jam.",
+            "SALAH: Bukan 5 menit.",
+            "SALAH: ついたち adalah tanggal 1."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "read-05",
+      "no": 5,
+      "title": "しゅうまつと りょうり (Akhir Pekan di Asrama)",
+      "level": "Bab 8–19 · Kata Sifat & Pengalaman",
+      "sentences": [
+        { "jp": "きのうはどようびでやすみでした。", "jpSpaced": "きのうは どようびで やすみでした。", "romaji": "Kinou wa doyoubi de yasumi deshita.", "id": "Kemarin hari Sabtu dan merupakan hari libur." },
+        { "jp": "あさはてんきがよくてすずしかったです。", "jpSpaced": "あさは てんきが よくて すずしかったです。", "romaji": "Asa wa tenki ga yokute suzushikatta desu.", "id": "Pagi hari cuacanya cerah dan sejuk." },
+        { "jp": "わたしはへやをそうじしたりせんたくしたりしました。", "jpSpaced": "わたしは へやを そうじしたり せんたくしたり しました。", "romaji": "Watashi wa heya o souji shitari sentaku shitari shimashita.", "id": "Saya bersih-bersih kamar, mencuci baju, dan sebagainya." },
+        { "jp": "ひるからりょうのみんなとやきめしをつくりました。", "jpSpaced": "ひるから りょうの みんなと やきめしを つくりました。", "romaji": "Hiru kara ryou no minna to yakimeshi o tsukurimashita.", "id": "Dari siang saya memasak nasi goreng bersama teman asrama." },
+        { "jp": "やきめしはからかったですがとてもおいしかったです。", "jpSpaced": "やきめしは からかったですが とても おいしかったです。", "romaji": "Yakimeshi wa karakatta desu ga totemo oishikatta desu.", "id": "Nasi gorengnya pedas, tapi sangat lezat." },
+        { "jp": "ごごはちかくのこうえんへさんぽにいきました。", "jpSpaced": "ごごは ちかくの こうえんへ さんぽに いきました。", "romaji": "Gogo wa chikaku no kouen e sanpo ni ikimashita.", "id": "Sorenya saya pergi jalan santai ke taman terdekat." },
+        { "jp": "こうえんにはきれいなさくらがたくさんありました。", "jpSpaced": "こうえんには きれいな さくらが たくさん ありました。", "romaji": "Kouen ni wa kirei na sakura ga takusan arimashita.", "id": "Di taman ada banyak bunga sakura yang indah." },
+        { "jp": "わたしはスマホでしゃしんをじゅうまいとりました。", "jpSpaced": "わたしは スマホで しゃしんを じゅうまい とりました。", "romaji": "Watashi wa sumaho de shashin o juu-mai torimashita.", "id": "Saya mengambil 10 foto dengan ponsel." },
+        { "jp": "ゆうがたあめがすこしふりました。", "jpSpaced": "ゆうがた あめが すこし ふりました。", "romaji": "Yuugata ame ga sukoshi furimashita.", "id": "Petang hari turun hujan sedikit." },
+        { "jp": "またらいしゅうもたのしくすごしたいです。", "jpSpaced": "また らいしゅうも たのしく すごしたいです。", "romaji": "Mata raishuu mo tanoshiku sugoshitai desu.", "id": "Minggu depan lagi saya ingin melewatkannya dengan menyenangkan." }
+      ],
+      "quiz": [
+        {
+          "prompt": "Apa yang dimasak bersama teman asrama saat siang hari?",
+          "options": [
+            { "jp": "やきめし (Nasi goreng)", "romaji": "Nasi goreng" },
+            { "jp": "てんぷら (Tempura)", "romaji": "Tempura" },
+            { "jp": "うどん (Udon)", "romaji": "Udon" },
+            { "jp": "パン (Roti)", "romaji": "Roti" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #4: やきめしを つくりました (membuat nasi goreng).",
+          "explain": "やきめし adalah kata murni Hiragana untuk nasi goreng.",
+          "optionExplains": [
+            "BENAR: Tertulis pada kalimat ke-4 dan ke-5.",
+            "SALAH: Bukan tempura.",
+            "SALAH: Bukan udon.",
+            "SALAH: Bukan roti."
+          ]
+        },
+        {
+          "prompt": "Berapa lembar foto sakura yang diambil di taman?",
+          "options": [
+            { "jp": "じゅうまい (10 lembar)", "romaji": "10 lembar" },
+            { "jp": "さんまい (3 lembar)", "romaji": "3 lembar" },
+            { "jp": "ごまい (5 lembar)", "romaji": "5 lembar" },
+            { "jp": "ひゃくまい (100 lembar)", "romaji": "100 lembar" }
+          ],
+          "answer": 0,
+          "quickAnswer": "Kalimat #8: しゃしんを じゅうまい とりました (10 lembar foto).",
+          "explain": "Kata bantu bilangan untuk benda tipis & foto adalah ～まい.",
+          "optionExplains": [
+            "BENAR: じゅうまい = 10 lembar foto.",
+            "SALAH: Bukan 3 lembar.",
+            "SALAH: Bukan 5 lembar.",
+            "SALAH: Bukan 100 lembar."
+          ]
+        }
+      ]
+    }
+  ]
+}

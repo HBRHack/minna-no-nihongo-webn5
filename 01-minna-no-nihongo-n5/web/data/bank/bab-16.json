@@ -26,7 +26,14 @@
       }
     ],
     "answer": 3,
-    "explain": "のりかえます (Kelompok II) berarti berganti atau pindah kendaraan (transit), misalnya ganti dari kereta ke bus."
+    "explain": "のりかえます (Kelompok II) berarti berganti atau pindah kendaraan (transit), misalnya ganti dari kereta ke bus.",
+    "quickAnswer": "のりかえます berarti berganti atau pindah kendaraan (transit) di tengah perjalanan.",
+    "optionExplains": [
+      "SALAH: 'Naik kendaraan' dalam bahasa Jepang adalah のります, bukan のりかえます.",
+      "SALAH: 'Turun dari kendaraan' dalam bahasa Jepang adalah おります.",
+      "SALAH: 'Memarkir kendaraan' adalah とめます (atau ちゅうしゃします), bukan のりかえます.",
+      "BENAR: のりかえます (Kelompok II) berarti berganti atau pindah kendaraan saat transit."
+    ]
   },
   {
     "id": "b16-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 1,
-    "explain": "あびます (Kelompok II) dalam ungkapan シャワーを あびます berarti mandi dengan pancuran (shower)."
+    "explain": "あびます (Kelompok II) dalam ungkapan シャワーを あびます berarti mandi dengan pancuran (shower).",
+    "quickAnswer": "あびます dalam ungkapan シャワーを あびます berarti mandi dengan pancuran (shower).",
+    "optionExplains": [
+      "SALAH: 'Mencuci tangan' adalah てを あらいます, bukan シャワーを あびます.",
+      "BENAR: シャワーを あびます berarti mandi menggunakan pancuran (shower).",
+      "SALAH: 'Berenang' adalah およぎます, tidak memakai kata kerja あびます.",
+      "SALAH: 'Minum air' adalah みずを のみます, sedangkan あびます berarti mengguyur/mandi."
+    ]
   },
   {
     "id": "b16-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 0,
-    "explain": "おろします (Kelompok I) dalam ungkapan おかねを おろします berarti menarik atau mengambil uang di bank atau mesin ATM."
+    "explain": "おろします (Kelompok I) dalam ungkapan おかねを おろします berarti menarik atau mengambil uang di bank atau mesin ATM.",
+    "quickAnswer": "おかねを おろします berarti menarik atau mengambil uang dari rekening bank atau ATM.",
+    "optionExplains": [
+      "BENAR: おろします bersama おかね berarti menarik atau mengambil uang di bank/ATM.",
+      "SALAH: 'Memasukkan uang' menggunakan いれます (おかねを いれます), bukan おろします.",
+      "SALAH: 'Meminjam uang' menggunakan かります (おかねを かります).",
+      "SALAH: 'Membayar uang' menggunakan はらいます (おかねを はらいます)."
+    ]
   },
   {
     "id": "b16-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おします (Kelompok I) berarti menekan atau mendorong (misalnya menekan tombol ATM)."
+    "explain": "おします (Kelompok I) berarti menekan atau mendorong (misalnya menekan tombol ATM).",
+    "quickAnswer": "おします berarti menekan atau mendorong benda seperti tombol (ボタンを おします).",
+    "optionExplains": [
+      "SALAH: 'Menarik' dalam bahasa Jepang adalah ひきます, lawan dari おします.",
+      "SALAH: 'Memperbaiki' menggunakan なおします atau しゅうりします, bukan おします.",
+      "BENAR: おします (Kelompok I) berarti menekan atau mendorong, cocok untuk ボタン (tombol).",
+      "SALAH: 'Menunjukkan' menggunakan みせます, bukan おします."
+    ]
   },
   {
     "id": "b16-05",

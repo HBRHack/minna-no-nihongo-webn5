@@ -12,7 +12,8 @@ const KAIWA_FILES = [
   "kaiwa-06-10.js",
   "kaiwa-11-15.js",
   "kaiwa-16-20.js",
-  "kaiwa-21-25.js"
+  "kaiwa-21-25.js",
+  "kaiwa-kasual.js"
 ];
 
 const JP_RE = /[\u3040-\u309f\u30a0-\u30ff\u4e00-\u9faf]/;
@@ -224,7 +225,51 @@ for (const bab of targetBabs) {
 const chapters = Object.keys(data).map(Number).sort((a, b) => a - b);
 const totalLines = chapters.reduce((s, n) => s + (Array.isArray(data[n].lines) ? data[n].lines.length : 0), 0);
 
-console.log(`File kaiwa dimuat: ${loaded} · Bab tersedia: ${chapters.join(", ")} · ${totalLines} baris dialog.`);
+const casualList = Array.isArray(sandbox.window.MNN_KAIWA_CASUAL) ? sandbox.window.MNN_KAIWA_CASUAL : [];
+if (!onlyBabs) {
+  if (casualList.length < 10) {
+    problems.push(`MNN_KAIWA_CASUAL: baru ${casualList.length} skenario, minimal 10`);
+  }
+  casualList.forEach((sc, idx) => {
+    const cw = `Kasual #${idx + 1} (${sc && sc.id})`;
+    checkText(cw, "title", sc.title, { checkKanji: true });
+    checkText(cw, "scene", sc.scene);
+    const lines = Array.isArray(sc.lines) ? sc.lines : [];
+    if (lines.length < 5) problems.push(`${cw}: minimal 5 baris dialog`);
+    lines.forEach((l, li) => {
+      checkText(`${cw} baris #${li + 1}`, "jp", l.jp, { japanese: true, checkKanji: true });
+      checkText(`${cw} baris #${li + 1}`, "romaji", l.romaji);
+      checkText(`${cw} baris #${li + 1}`, "id", l.id);
+    });
+    const quizzes = Array.isArray(sc.quiz) ? sc.quiz : [];
+    if (quizzes.length < 2) problems.push(`${cw}: minimal 2 soal kuis`);
+    quizzes.forEach((qz, qi) => {
+      const qw = `${cw} kuis #${qi + 1}`;
+      checkText(qw, "prompt", qz.prompt, { checkKanji: true });
+      if (!Array.isArray(qz.options) || qz.options.length !== 4) problems.push(`${qw}: options harus 4`);
+      else qz.options.forEach((o, oi) => checkText(qw, `opsi ${oi + 1}`, o && o.jp, { checkKanji: true }));
+      if (!Array.isArray(qz.optionExplains) || qz.optionExplains.length !== 4) problems.push(`${qw}: optionExplains harus 4`);
+      else qz.optionExplains.forEach((ex, ei) => checkText(qw, `optionExplains[${ei}]`, ex, { checkKanji: true }));
+    });
+  });
+
+  const bookQuiz = sandbox.window.MNN_KAIWA_BOOK_QUIZ || {};
+  for (let b = 1; b <= 25; b++) {
+    const arr = bookQuiz[String(b)] || bookQuiz[b];
+    if (!Array.isArray(arr) || arr.length < 2) {
+      problems.push(`MNN_KAIWA_BOOK_QUIZ Bab ${b}: minimal 2 soal`);
+    } else {
+      arr.forEach((qz, qi) => {
+        checkText(`BookQuiz Bab ${b} #${qi + 1}`, "prompt", qz.prompt, { checkKanji: true });
+        if (!Array.isArray(qz.optionExplains) || qz.optionExplains.length !== 4) {
+          problems.push(`BookQuiz Bab ${b} #${qi + 1}: optionExplains harus 4`);
+        }
+      });
+    }
+  }
+}
+
+console.log(`File kaiwa dimuat: ${loaded} · Bab buku: ${chapters.join(", ")} (${totalLines} baris) · Kaiwa Kasual: ${casualList.length} skenario.`);
 if (onlyBabs) console.log(`Memeriksa khusus: Bab ${onlyBabs.join(", ")}.`);
 
 if (warnings.length) {

@@ -28,7 +28,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "を menandai objek langsung kata kerja transitif dan dibaca 'o'."
+    "explain": "を menandai objek langsung kata kerja transitif dan dibaca 'o'.",
+    "quickAnswer": "Partikel を (dibaca o) menandai objek langsung kata kerja transitif 飲[の]みます (minum).",
+    "optionExplains": [
+      "SALAH: に menandai waktu, tujuan, atau keberadaan, bukan objek minuman yang diminum.",
+      "SALAH: が menandai subjek atau objek keadaan/kemampuan, bukan objek langsung kata kerja transitif.",
+      "SALAH: で menandai tempat aktivitas atau alat, bukan objek langsung dari 飲[の]みます.",
+      "BENAR: を menandai objek langsung kata kerja transitif, sehingga コーヒーを 飲[の]みます berarti minum kopi."
+    ]
   },
   {
     "id": "b6-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "くつを 買[か]いました: を menandai benda yang dibeli."
+    "explain": "くつを 買[か]いました: を menandai benda yang dibeli.",
+    "quickAnswer": "Gunakan を untuk menandai benda yang menjadi objek langsung kata kerja transitif 買[か]いました (membeli).",
+    "optionExplains": [
+      "BENAR: を menandai objek langsung yang dibeli, sehingga くつを 買[か]いました tepat.",
+      "SALAH: へ menyatakan arah tujuan perpindahan tempat, bukan objek benda yang dibeli.",
+      "SALAH: に menandai waktu spesifik atau titik tujuan, bukan objek langsung kata kerja 買[か]いました.",
+      "SALAH: で sudah dipakai pada デパートで untuk tempat beraksi, bukan untuk menandai benda yang dibeli."
+    ]
   },
   {
     "id": "b6-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "本[ほん]を 読[よ]みます: を menandai objek dari kata kerja 読[よ]みます."
+    "explain": "本[ほん]を 読[よ]みます: を menandai objek dari kata kerja 読[よ]みます.",
+    "quickAnswer": "Partikel を menandai objek langsung yang dibaca pada kata kerja transitif 読[よ]みます (membaca).",
+    "optionExplains": [
+      "BENAR: を menandai objek langsung dari 読[よ]みます, sehingga 本[ほん]を 読[よ]みます berarti membaca buku.",
+      "SALAH: に menandai waktu atau tujuan, tidak dipakai sebagai penanda objek bacaan 読[よ]みます.",
+      "SALAH: と berarti 'bersama' atau 'dan', bukan penanda objek langsung kata kerja 読[よ]みます.",
+      "SALAH: が menandai subjek kalimat, padahal 本[ほん] di sini adalah objek yang dibaca."
+    ]
   },
   {
     "id": "b6-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "えいがを 見[み]ます: を menandai objek yang ditonton."
+    "explain": "えいがを 見[み]ます: を menandai objek yang ditonton.",
+    "quickAnswer": "Partikel を dipakai untuk menandai objek langsung yang ditonton dengan kata kerja 見[み]ます (menonton).",
+    "optionExplains": [
+      "SALAH: で menandai tempat aktivitas atau sarana, bukan objek tontonan dari 見[み]ます.",
+      "SALAH: へ menandai arah tujuan pergi, datang, atau pulang, bukan objek tontonan.",
+      "BENAR: を menandai objek langsung dari 見[み]ます, sehingga えいがを 見[み]ます berarti menonton film.",
+      "SALAH: に menandai waktu atau tujuan, bukan penanda objek langsung untuk kata kerja 見[み]ます."
+    ]
   },
   {
     "id": "b6-05",

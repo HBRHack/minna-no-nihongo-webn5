@@ -28,7 +28,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "きょうしつ berarti ruang kelas."
+    "explain": "きょうしつ berarti ruang kelas.",
+    "quickAnswer": "きょうしつ berarti ruang kelas (tempat kegiatan belajar mengajar berlangsung).",
+    "optionExplains": [
+      "SALAH: Ruang rapat dalam bahasa Jepang adalah かいぎしつ, bukan きょうしつ.",
+      "BENAR: きょうしつ secara tepat berarti ruang kelas.",
+      "SALAH: Kantin dalam bahasa Jepang adalah しょくどう, bukan きょうしつ.",
+      "SALAH: Kantor dalam bahasa Jepang adalah じむしょ, bukan きょうしつ."
+    ]
   },
   {
     "id": "b3-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "しょくどう adalah kantin tempat makan."
+    "explain": "しょくどう adalah kantin tempat makan.",
+    "quickAnswer": "しょくどう adalah kantin atau ruang makan di sekolah/perusahaan.",
+    "optionExplains": [
+      "SALAH: Kantor dalam bahasa Jepang adalah じむしょ, bukan しょくどう.",
+      "SALAH: Ruang kelas dalam bahasa Jepang adalah きょうしつ, bukan しょくどう.",
+      "SALAH: Toilet dalam bahasa Jepang adalah トイレ atau おてあらい, bukan しょくどう.",
+      "BENAR: しょくどう secara tepat berarti kantin atau ruang makan."
+    ]
   },
   {
     "id": "b3-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "じむしょ berarti kantor."
+    "explain": "じむしょ berarti kantor.",
+    "quickAnswer": "じむしょ berarti kantor (ruang administrasi atau kerja tata usaha).",
+    "optionExplains": [
+      "SALAH: Kamar dalam bahasa Jepang adalah へや, bukan じむしょ.",
+      "SALAH: Resepsionis dalam bahasa Jepang adalah うけつけ, bukan じむしょ.",
+      "SALAH: Ruang rapat dalam bahasa Jepang adalah かいぎしつ, bukan じむしょ.",
+      "BENAR: じむしょ secara tepat berarti kantor."
+    ]
   },
   {
     "id": "b3-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "かいぎしつ berarti ruang rapat."
+    "explain": "かいぎしつ berarti ruang rapat.",
+    "quickAnswer": "かいぎしつ berarti ruang rapat (かいぎ = rapat, しつ = ruangan).",
+    "optionExplains": [
+      "SALAH: Ruang kelas adalah きょうしつ, bukan かいぎしつ.",
+      "SALAH: Kamar adalah へや, bukan かいぎしつ.",
+      "SALAH: Kantin adalah しょくどう, bukan かいぎしつ.",
+      "BENAR: かいぎしつ secara tepat berarti ruang rapat."
+    ]
   },
   {
     "id": "b3-05",

@@ -26,7 +26,14 @@
       }
     ],
     "answer": 1,
-    "explain": "は menandai topik kalimat dan dibaca 'wa'."
+    "explain": "は menandai topik kalimat dan dibaca 'wa'.",
+    "quickAnswer": "Partikel は (dibaca 'wa') menandai topik kalimat sebelum predikat kata benda.",
+    "optionExplains": [
+      "SALAH: に menandai waktu spesifik, tujuan, atau keberadaan, bukan topik kalimat.",
+      "BENAR: は menandai 'わたし' sebagai topik kalimat dan dibaca 'wa'.",
+      "SALAH: で menandai tempat aktivitas atau alat, bukan penanda topik.",
+      "SALAH: を menandai objek langsung kata kerja transitif, bukan topik sebelum です."
+    ]
   },
   {
     "id": "b1-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata benda dinegatifkan dengan じゃありません, bukan くないです."
+    "explain": "Kata benda dinegatifkan dengan じゃありません, bukan くないです.",
+    "quickAnswer": "Bentuk negatif sopan untuk kata benda adalah じゃありません (atau ではありません).",
+    "optionExplains": [
+      "SALAH: ません adalah akhiran negatif untuk kata kerja bentuk ます, bukan kata benda.",
+      "SALAH: くないです dipakai untuk menegatifkan kata sifat -い, bukan kata benda.",
+      "SALAH: Bentuk ini tidak baku; negatif kata benda harus memakai ありません.",
+      "BENAR: Kata benda 'がくせい' dinegatifkan dengan じゃありません untuk kalimat sopan."
+    ]
   },
   {
     "id": "b1-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 2,
-    "explain": "も menggantikan は untuk menyatakan 'juga'."
+    "explain": "も menggantikan は untuk menyatakan 'juga'.",
+    "quickAnswer": "Partikel も menggantikan は ketika subjek kedua memiliki keterangan yang sama ('juga').",
+    "optionExplains": [
+      "SALAH: は hanya menandai topik biasa dan tidak menyampaikan makna 'juga'.",
+      "SALAH: の menghubungkan dua kata benda sebagai kepemilikan atau keterangan, bukan 'juga'.",
+      "BENAR: も menggantikan は untuk menyatakan Sdr. Gupta juga pegawai perusahaan.",
+      "SALAH: と menghubungkan dua kata benda berarti 'dan' atau 'bersama', bukan predikat 'juga'."
+    ]
   },
   {
     "id": "b1-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 3,
-    "explain": "N1 の N2 menghubungkan organisasi dengan status: IMC の しゃいん."
+    "explain": "N1 の N2 menghubungkan organisasi dengan status: IMC の しゃいん.",
+    "quickAnswer": "Pola 'N1 の N2' menghubungkan nama organisasi/perusahaan dengan status atau anggotanya.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga' untuk topik/subjek, bukan penghubung nama perusahaan dan jabatan.",
+      "SALAH: は menandai topik utama ('ミラーさん'), tidak dipakai menghubungkan IMC dan しゃいん.",
+      "SALAH: か diletakkan di akhir kalimat untuk membentuk kalimat tanya, bukan di antara kata benda.",
+      "BENAR: の menghubungkan dua kata benda sehingga 'IMC の しゃいん' berarti pegawai IMC."
+    ]
   },
   {
     "id": "b1-05",

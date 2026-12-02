@@ -28,7 +28,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "おきます berarti bangun tidur."
+    "explain": "おきます berarti bangun tidur.",
+    "quickAnswer": "おきます adalah kata kerja sopan yang berarti bangun tidur.",
+    "optionExplains": [
+      "SALAH: Bekerja adalah はたらきます, bukan おきます.",
+      "BENAR: おきます secara tepat berarti bangun tidur.",
+      "SALAH: Belajar adalah べんきょうします, bukan おきます.",
+      "SALAH: Tidur adalah ねます, kebalikan dari おきます."
+    ]
   },
   {
     "id": "b4-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "ねます berarti tidur."
+    "explain": "ねます berarti tidur.",
+    "quickAnswer": "ねます adalah kata kerja sopan yang berarti tidur.",
+    "optionExplains": [
+      "SALAH: Beristirahat adalah やすみます, bukan ねます.",
+      "SALAH: Bekerja adalah はたらきます, bukan ねます.",
+      "SALAH: Selesai adalah おわります, bukan ねます.",
+      "BENAR: ねます secara tepat berarti tidur."
+    ]
   },
   {
     "id": "b4-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "はたらきます berarti bekerja."
+    "explain": "はたらきます berarti bekerja.",
+    "quickAnswer": "はたらきます adalah kata kerja sopan yang berarti bekerja.",
+    "optionExplains": [
+      "SALAH: Selesai adalah おわります, bukan はたらきます.",
+      "SALAH: Belajar adalah べんきょうします, bukan はたらきます.",
+      "SALAH: Beristirahat adalah やすみます, bukan はたらきます.",
+      "BENAR: はたらきます secara tepat berarti bekerja."
+    ]
   },
   {
     "id": "b4-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "やすみます berarti beristirahat atau libur."
+    "explain": "やすみます berarti beristirahat atau libur.",
+    "quickAnswer": "やすみます berarti beristirahat atau libur (dari kerja/sekolah).",
+    "optionExplains": [
+      "BENAR: やすみます secara tepat berarti beristirahat atau libur.",
+      "SALAH: Belajar adalah べんきょうします, bukan やすみます.",
+      "SALAH: Bekerja adalah はたらきます, bukan やすみます.",
+      "SALAH: Bangun tidur adalah おきます, bukan やすみます."
+    ]
   },
   {
     "id": "b4-05",

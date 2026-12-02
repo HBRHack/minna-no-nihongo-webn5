@@ -28,7 +28,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "つけます berarti menyalakan atau menghidupkan alat listrik seperti AC (エアコン) atau lampu (でんき)."
+    "explain": "つけます berarti menyalakan atau menghidupkan alat listrik seperti AC (エアコン) atau lampu (でんき).",
+    "quickAnswer": "「つけます」 (Kelompok II) berarti menyalakan alat listrik seperti AC atau lampu.",
+    "optionExplains": [
+      "SALAH: Mematikan alat listrik memakai lawan katanya yaitu 「けします」, bukan 「つけます」.",
+      "BENAR: 「つけます」 digunakan untuk menghidupkan atau menyalakan perangkat listrik seperti 「エアコン」.",
+      "SALAH: Membuka adalah 「あけます」 (untuk pintu atau jendela), bukan 「つけます」.",
+      "SALAH: Memperbaiki adalah 「なおします」 atau 「しゅうりします」, bukan 「つけます」."
+    ]
   },
   {
     "id": "b14-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "けします berarti mematikan atau memadamkan (lampu, AC, api), serta menghapus tulisan."
+    "explain": "けします berarti mematikan atau memadamkan (lampu, AC, api), serta menghapus tulisan.",
+    "quickAnswer": "「けします」 (Kelompok I) berarti mematikan alat listrik seperti lampu atau AC.",
+    "optionExplains": [
+      "SALAH: Menyalakan lampu memakai 「つけます」, bukan 「けします」.",
+      "SALAH: Membeli adalah 「かいます」, bukan 「けします」.",
+      "BENAR: 「でんきを けします」 berarti mematikan lampu (atau aliran listrik).",
+      "SALAH: Memegang atau membawa adalah 「もちます」, bukan 「けします」."
+    ]
   },
   {
     "id": "b14-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "しめます (Kelompok II) berarti menutup (pintu, jendela). Lawan katanya adalah あけます (membuka)."
+    "explain": "しめます (Kelompok II) berarti menutup (pintu, jendela). Lawan katanya adalah あけます (membuka).",
+    "quickAnswer": "「しめます」 (Kelompok II) berarti menutup benda seperti pintu atau jendela.",
+    "optionExplains": [
+      "BENAR: 「しめます」 berarti menutup (misalnya 「ドアを しめます」 = menutup pintu).",
+      "SALAH: Membuka adalah lawan katanya, yaitu 「あけます」.",
+      "SALAH: Menghentikan adalah 「とめます」, bukan 「しめます」.",
+      "SALAH: Meminjam adalah 「かります」, bukan 「しめます」."
+    ]
   },
   {
     "id": "b14-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "いそぎます (Kelompok I) berarti bergegas atau terburu-buru."
+    "explain": "いそぎます (Kelompok I) berarti bergegas atau terburu-buru.",
+    "quickAnswer": "「いそぎます」 (Kelompok I) berarti bergegas atau melakukan sesuatu dengan cepat.",
+    "optionExplains": [
+      "SALAH: Menunggu adalah 「まちます」, bukan 「いそぎます」.",
+      "SALAH: Berjalan pelan adalah 「ゆっくり あるきます」, bertentangan dengan 「いそぎます」.",
+      "SALAH: Berhenti adalah 「とまります」, bukan 「いそぎます」.",
+      "BENAR: 「いそぎます」 berarti bergegas atau terburu-buru karena mengejar waktu."
+    ]
   },
   {
     "id": "b14-05",

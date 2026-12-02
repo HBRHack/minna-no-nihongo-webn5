@@ -28,7 +28,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "やくに たちます berarti berguna atau bermanfaat."
+    "explain": "やくに たちます berarti berguna atau bermanfaat.",
+    "quickAnswer": "Ungkapan 「やくに たちます」 berarti berguna atau bermanfaat, sehingga kalimat ini memuji kegunaan kamus.",
+    "optionExplains": [
+      "BENAR: 「この じしょ」 (kamus ini) + 「とても やくに たちます」 (sangat berguna) tepat artinya secara kontekstual.",
+      "SALAH: 'Sangat mahal' dalam bahasa Jepang adalah 「とても たかいです」, bukan 「やくに たちます」.",
+      "SALAH: 'Sudah rusak' dinyatakan dengan 「こわれました」, bukan ungkapan 「やくに たちます」.",
+      "SALAH: 'Tidak cukup' adalah bentuk negatif 「たりません」, bukan 「やくに たちます」."
+    ]
   },
   {
     "id": "b21-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "かちます berarti menang (lawan katanya adalah まけます = kalah). Karena kalimatnya lampau dan merasa senang (うれしかった), jawabannya adalah かちました."
+    "explain": "かちます berarti menang (lawan katanya adalah まけます = kalah). Karena kalimatnya lampau dan merasa senang (うれしかった), jawabannya adalah かちました.",
+    "quickAnswer": "Konteks pertandingan sepak bola (しあい) dan rasa senang (うれしかった) menuntut kata kerja 'menang' lampau: かちました.",
+    "optionExplains": [
+      "SALAH: 「まけました」 berarti 'kalah', bertentangan dengan kalimat berikutnya 「とても うれしかったです」 (sangat senang).",
+      "BENAR: 「かちました」 (menang, bentuk lampau dari かちます) cocok dengan konteks pertandingan kemarin dan perasaan senang.",
+      "SALAH: 「やめました」 berarti 'berhenti/mundur', tidak sesuai dengan hasil menang dalam pertandingan.",
+      "SALAH: 「たりました」 berarti 'cukup', biasanya untuk jumlah atau uang, bukan hasil pertandingan."
+    ]
   },
   {
     "id": "b21-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "たります (cukup) adalah kata kerja Kelompok II, sehingga bentuk negatifnya adalah たりない, bukan たらない."
+    "explain": "たります (cukup) adalah kata kerja Kelompok II, sehingga bentuk negatifnya adalah たりない, bukan たらない.",
+    "quickAnswer": "Kata kerja 「たります」 (cukup) termasuk Kelompok II, sehingga bentuk -ない yang benar sebelum 「から」 adalah 「たりない」.",
+    "optionExplains": [
+      "SALAH: 「たらなく」 salah konjugasi (menganggap Kelompok I) dan bentuk adverbial -く tidak bisa langsung diikuti 「から」.",
+      "SALAH: 「たらない」 keliru mengonjugasikan 「たります」 sebagai Kelompok I; kata ini termasuk Kelompok II.",
+      "BENAR: 「たります」 adalah kata kerja Kelompok II, jadi bentuk negatif biasanya menjadi 「たりない」 sebelum 「から」.",
+      "SALAH: 「たりますない」 tidak gramatikal karena akhiran sopan 「-ます」 tidak boleh langsung ditempeli 「ない」."
+    ]
   },
   {
     "id": "b21-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "うごきます berarti bergerak atau berfungsi (untuk mesin, jam, kendaraan)."
+    "explain": "うごきます berarti bergerak atau berfungsi (untuk mesin, jam, kendaraan).",
+    "quickAnswer": "Setelah mengganti baterai jam (でんちを かえました), jam kembali berfungsi/bergerak menggunakan kata kerja 「うごきます」.",
+    "optionExplains": [
+      "SALAH: 「やめます」 berarti 'berhenti/keluar' (misalnya dari pekerjaan), bukan berfungsinya jam.",
+      "SALAH: 「まけます」 berarti 'kalah', tidak cocok untuk menyatakan jam yang kembali berjalan.",
+      "SALAH: 「いいます」 berarti 'berkata/mengucapkan', tidak masuk akal sebagai kondisi jam setelah ganti baterai.",
+      "BENAR: 「うごきます」 berarti 'bergerak/berfungsi' (untuk jam atau mesin), tepat setelah mengganti baterai."
+    ]
   },
   {
     "id": "b21-05",

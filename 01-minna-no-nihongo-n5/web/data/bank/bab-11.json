@@ -26,7 +26,14 @@
       }
     ],
     "answer": 2,
-    "explain": "かかります dipakai untuk waktu atau biaya yang diperlukan."
+    "explain": "かかります dipakai untuk waktu atau biaya yang diperlukan.",
+    "quickAnswer": "「かかります」 berarti memakan atau membutuhkan waktu maupun biaya.",
+    "optionExplains": [
+      "SALAH: Berjalan kaki adalah 「あるいていきます」 atau 「あるきます」, bukan 「かかります」.",
+      "SALAH: Membayar dengan kartu memakai 「カードで はらいます」, bukan 「かかります」.",
+      "BENAR: 「かかります」 dipakai saat menyatakan durasi waktu atau jumlah biaya yang dibutuhkan.",
+      "SALAH: Menunggu di stasiun adalah 「えきで まちます」, sedangkan 「かかります」 tentang waktu atau biaya."
+    ]
   },
   {
     "id": "b11-02",
@@ -55,7 +62,14 @@
       }
     ],
     "answer": 3,
-    "explain": "きって berarti perangko, sedangkan tiket adalah きっぷ."
+    "explain": "きって berarti perangko, sedangkan tiket adalah きっぷ.",
+    "quickAnswer": "「きって」 berarti perangko untuk menempel surat; jangan tertukar dengan 「きっぷ」 (tiket).",
+    "optionExplains": [
+      "SALAH: Amplop dalam bahasa Jepang adalah 「ふうとう」, bukan 「きって」.",
+      "SALAH: Tiket kereta adalah 「きっぷ」, mirip bunyinya tetapi berbeda huruf akhir dengan 「きって」.",
+      "SALAH: Kartu pos dalam bahasa Jepang adalah 「はがき」, bukan 「きって」.",
+      "BENAR: 「きって」 berarti perangko yang ditempel pada surat atau kartu pos."
+    ]
   },
   {
     "id": "b11-03",
@@ -84,7 +98,14 @@
       }
     ],
     "answer": 2,
-    "explain": "はがき berarti kartu pos."
+    "explain": "はがき berarti kartu pos.",
+    "quickAnswer": "「はがき」 berarti kartu pos yang bisa langsung ditulis dan dikirim tanpa amplop.",
+    "optionExplains": [
+      "SALAH: Perangko adalah 「きって」, yang ditempelkan di sudut kartu pos.",
+      "SALAH: Amplop adalah 「ふうとう」, sedangkan 「はがき」 tidak memakai amplop.",
+      "BENAR: 「はがき」 adalah kosakata benda pos untuk kartu pos.",
+      "SALAH: Surat dalam bahasa Jepang adalah 「てがみ」, bukan 「はがき」."
+    ]
   },
   {
     "id": "b11-04",
@@ -113,7 +134,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ふうとう berarti amplop."
+    "explain": "ふうとう berarti amplop.",
+    "quickAnswer": "「ふうとう」 berarti amplop tempat memasukkan surat sebelum dikirim.",
+    "optionExplains": [
+      "BENAR: 「ふうとう」 berarti amplop untuk membungkus surat atau dokumen.",
+      "SALAH: Kotak surat di jalan adalah 「ポスト」, bukan 「ふうとう」.",
+      "SALAH: Kartu pos dalam bahasa Jepang adalah 「はがき」, bukan 「ふうとう」.",
+      "SALAH: Perangko adalah 「きって」, yang ditempel di luar amplop."
+    ]
   },
   {
     "id": "b11-05",

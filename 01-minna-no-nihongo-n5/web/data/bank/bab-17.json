@@ -27,7 +27,14 @@
       }
     ],
     "answer": 1,
-    "explain": "のみます adalah kata kerja Kelompok I. Bunyi み (mi) sebelum ます berubah ke baris -a menjadi ま (ma), lalu ditambah ない → のまない. のみない salah karena tidak mengubah み."
+    "explain": "のみます adalah kata kerja Kelompok I. Bunyi み (mi) sebelum ます berubah ke baris -a menjadi ま (ma), lalu ditambah ない → のまない. のみない salah karena tidak mengubah み.",
+    "quickAnswer": "Bentuk -Nai Kelompok I mengubah vokal baris -i sebelum ます ke baris -a: み menjadi ま + ない.",
+    "optionExplains": [
+      "SALAH: のみない keliru karena vokal -i pada み belum diubah ke baris -a (ま).",
+      "BENAR: のみます termasuk Kelompok I, sehingga み berubah ke baris -a menjadi ま + ない → のまない.",
+      "SALAH: Akhiran わない hanya dipakai jika huruf sebelum ます adalah い (bukan み).",
+      "SALAH: のめない adalah bentuk potensial negatif ('tidak bisa minum'), bukan bentuk -Nai biasa."
+    ]
   },
   {
     "id": "b17-02",
@@ -57,7 +64,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pada Kelompok I, jika huruf sebelum ます adalah い, perubahannya menjadi わ (BUKAN あ) + ない. Jadi はらいます → はらわない."
+    "explain": "Pada Kelompok I, jika huruf sebelum ます adalah い, perubahannya menjadi わ (BUKAN あ) + ない. Jadi はらいます → はらわない.",
+    "quickAnswer": "Pada Kelompok I berakhiran います, huruf い sebelum ます berubah menjadi わ (bukan あ) + ない.",
+    "optionExplains": [
+      "SALAH: Huruf い sebelum ます tidak pernah berubah menjadi あ; aturan khusus mengubahnya menjadi わ.",
+      "SALAH: はらいない salah karena い sebelum ます belum diubah ke baris -a/わ.",
+      "BENAR: Pada Kelompok I, akhiran います berubah menjadi わない, sehingga はらいます → はらわない.",
+      "SALAH: はらない menghilangkan huruf い secara keliru (bentuk -Nai dari はります)."
+    ]
   },
   {
     "id": "b17-03",
@@ -87,7 +101,14 @@
       }
     ],
     "answer": 0,
-    "explain": "かいます termasuk Kelompok I dengan い sebelum ます, sehingga い berubah menjadi わ + ない = かわない."
+    "explain": "かいます termasuk Kelompok I dengan い sebelum ます, sehingga い berubah menjadi わ + ない = かわない.",
+    "quickAnswer": "Kata kerja Kelompok I berakhiran います mengubah い menjadi わ lalu ditambah ない.",
+    "optionExplains": [
+      "BENAR: かいます adalah Kelompok I dengan い sebelum ます, jadi い berubah menjadi わ + ない → かわない.",
+      "SALAH: Huruf い sebelum ます tidak berubah menjadi あ, melainkan harus menjadi わ.",
+      "SALAH: かいない salah karena bentuk -i (い) tidak diubah terlebih dahulu sebelum ditambah ない.",
+      "SALAH: かない menghilangkan bunyi い/わ yang wajib ada pada perubahan います → わない."
+    ]
   },
   {
     "id": "b17-04",
@@ -117,7 +138,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pengecualian mutlak: bentuk -Nai dari あります adalah ない (bukan あらない atau ありない)."
+    "explain": "Pengecualian mutlak: bentuk -Nai dari あります adalah ない (bukan あらない atau ありない).",
+    "quickAnswer": "あります memiliki bentuk -Nai pengecualian mutlak, yaitu ない (bukan あらない).",
+    "optionExplains": [
+      "SALAH: Meskipun あります tampak seperti Kelompok I akhiran り, bentuk あらない tidak dipakai untuk makna 'tidak ada'.",
+      "SALAH: ありない salah karena tidak mengikuti aturan perubahan maupun bentuk pengecualiannya.",
+      "SALAH: あわない berasal dari あいます ('bertemu/cocok'), bukan dari あります.",
+      "BENAR: あります adalah kata kerja pengecualian yang bentuk -Nai-nya langsung menjadi ない."
+    ]
   },
   {
     "id": "b17-05",

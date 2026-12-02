@@ -28,7 +28,14 @@ window.MNN_BANK[24] = [
       }
     ],
     "answer": 2,
-    "explain": "くれます berarti 'memberi kepada saya atau keluarga saya', dengan subjek kalimat adalah si pemberi."
+    "explain": "くれます berarti 'memberi kepada saya atau keluarga saya', dengan subjek kalimat adalah si pemberi.",
+    "quickAnswer": "Kata kerja 「くれます」 berarti memberi dengan arah penerima khusus ke saya atau anggota keluarga saya.",
+    "optionExplains": [
+      "SALAH: Memberi kepada orang lain (dari saya atau antar-orang lain) menggunakan 「あげます」, bukan 「くれます」.",
+      "SALAH: Menerima dari orang lain menggunakan 「もらいます」, di mana penerimanya menjadi subjek.",
+      "BENAR: 「くれます」 dipakai ketika orang lain memberi sesuatu kepada pembicara (saya) atau keluarga pembicara.",
+      "SALAH: 'Meminjamkan' dalam bahasa Jepang adalah 「かします」, bukan 「くれます」."
+    ]
   },
   {
     "id": "b24-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[24] = [
       }
     ],
     "answer": 0,
-    "explain": "なおします (直[なお]します) berarti memperbaiki (benda rusak) atau mengoreksi (tulisan/kesalahan)."
+    "explain": "なおします (直[なお]します) berarti memperbaiki (benda rusak) atau mengoreksi (tulisan/kesalahan).",
+    "quickAnswer": "Kata kerja 「なおします」 berarti memperbaiki (benda seperti sepeda) atau mengoreksi kesalahan.",
+    "optionExplains": [
+      "BENAR: 「なおします」 berarti memperbaiki benda yang rusak (seperti 「じてんしゃ」) atau mengoreksi kesalahan.",
+      "SALAH: 'Membawa pergi' adalah 「もって いきます」, bukan 「なおします」.",
+      "SALAH: 'Memperkenalkan' adalah 「しょうかいします」, bukan 「なおします」.",
+      "SALAH: 'Mengantar pulang' atau mengantar seseorang adalah 「おくります」, bukan 「なおします」."
+    ]
   },
   {
     "id": "b24-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[24] = [
       }
     ],
     "answer": 1,
-    "explain": "あんないします (案内[あんない]します) berarti memandu atau mengantar berkeliling suatu tempat."
+    "explain": "あんないします (案内[あんない]します) berarti memandu atau mengantar berkeliling suatu tempat.",
+    "quickAnswer": "Kata kerja 「あんないします」 dengan objek tempat (きょうと) berarti memandu atau mengantar berkeliling.",
+    "optionExplains": [
+      "SALAH: 'Menjelaskan' adalah 「せつめいします」, dan tidak ada kata 'sejarah' dalam kalimat soal.",
+      "BENAR: 「あんないします」 berarti memandu atau menunjukkan jalan/tempat sekitar, sehingga artinya memandu berkeliling Kyoto.",
+      "SALAH: 'Pindah rumah' dalam bahasa Jepang adalah 「ひっこしします」, bukan 「あんないします」.",
+      "SALAH: 'Mengundang' tidak sama dengan 「あんないします」 dan tidak ada kata 'teman' di kalimat ini."
+    ]
   },
   {
     "id": "b24-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[24] = [
       }
     ],
     "answer": 3,
-    "explain": "しょうかいします (紹介[しょうかい]します) berarti memperkenalkan. せつめいします = menjelaskan, あんないします = memandu."
+    "explain": "しょうかいします (紹介[しょうかい]します) berarti memperkenalkan. せつめいします = menjelaskan, あんないします = memandu.",
+    "quickAnswer": "Padanan kata kerja untuk 'memperkenalkan' (orang atau hal) dalam Bab 24 adalah 「しょうかいします」.",
+    "optionExplains": [
+      "SALAH: 「せつめいします」 berarti 'menjelaskan' (misalnya cara pakai atau arti), bukan memperkenalkan.",
+      "SALAH: 「あんないします」 berarti 'memandu' berkeliling suatu tempat, bukan memperkenalkan.",
+      "SALAH: 「てつだいます」 berarti 'membantu' pekerjaan atau tugas orang lain, bukan memperkenalkan.",
+      "BENAR: 「しょうかいします」 berarti 'memperkenalkan' (misalnya memperkenalkan teman atau budaya)."
+    ]
   },
   {
     "id": "b24-05",

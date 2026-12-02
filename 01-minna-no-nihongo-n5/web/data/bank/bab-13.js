@@ -28,7 +28,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "ほしい dipakai untuk menyatakan keinginan memiliki benda, bukan kegiatan."
+    "explain": "ほしい dipakai untuk menyatakan keinginan memiliki benda, bukan kegiatan.",
+    "quickAnswer": "「ほしい」 adalah kata sifat-i untuk menyatakan keinginan memiliki benda (bukan kegiatan).",
+    "optionExplains": [
+      "BENAR: 「ほしい」 dipakai dengan pola 「[benda] が ほしいです」 untuk menyatakan ingin memiliki sesuatu.",
+      "SALAH: Pergi adalah kata kerja 「いきます」, sedangkan 「ほしい」 menyatakan keinginan akan benda.",
+      "SALAH: Ingin melakukan kegiatan memakai akhiran 「～たいです」 pada kata kerja, bukan 「ほしい」.",
+      "SALAH: Membeli adalah 「かいます」, bukan 「ほしい」 yang berarti menginginkan."
+    ]
   },
   {
     "id": "b13-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "おかね berarti uang."
+    "explain": "おかね berarti uang.",
+    "quickAnswer": "「おかね」 berarti uang (dengan awalan sopan 「お」).",
+    "optionExplains": [
+      "SALAH: Waktu adalah 「じかん」, bukan 「おかね」.",
+      "SALAH: Janji adalah 「やくそく」, bukan 「おかね」.",
+      "BENAR: 「おかね」 adalah kata benda N5 yang berarti uang.",
+      "SALAH: Pekerjaan adalah 「しごと」, bukan 「おかね」."
+    ]
   },
   {
     "id": "b13-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "じかん berarti waktu."
+    "explain": "じかん berarti waktu.",
+    "quickAnswer": "「じかん」 berarti waktu atau durasi jam.",
+    "optionExplains": [
+      "SALAH: Tempat adalah 「ところ」 atau 「ばしょ」, bukan 「じかん」.",
+      "BENAR: 「じかん」 berarti waktu (misalnya 「じかんが ありません」 = tidak ada waktu).",
+      "SALAH: Uang adalah 「おかね」, bukan 「じかん」.",
+      "SALAH: Urusan adalah 「ようじ」, bukan 「じかん」."
+    ]
   },
   {
     "id": "b13-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "ようじ berarti urusan atau keperluan yang harus dilakukan."
+    "explain": "ようじ berarti urusan atau keperluan yang harus dilakukan.",
+    "quickAnswer": "「ようじ」 berarti urusan atau keperluan yang harus dikerjakan.",
+    "optionExplains": [
+      "BENAR: 「ようじ」 berarti urusan atau keperluan (sering dipakai dengan 「ようじが あります」).",
+      "SALAH: Perjalanan atau wisata adalah 「りょこう」, bukan 「ようじ」.",
+      "SALAH: Janji adalah 「やくそく」, berbeda dengan keperluan pribadi 「ようじ」.",
+      "SALAH: Belanja adalah 「かいもの」, bukan 「ようじ」."
+    ]
   },
   {
     "id": "b13-05",

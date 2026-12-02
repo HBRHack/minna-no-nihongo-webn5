@@ -28,7 +28,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "すき berarti 'suka'; lawannya adalah きらい."
+    "explain": "すき berarti 'suka'; lawannya adalah きらい.",
+    "quickAnswer": "Kata sifat-な すき berarti suka atau gemar, dan objek yang disukai memakai partikel が.",
+    "optionExplains": [
+      "SALAH: 'pandai' dalam bahasa Jepang adalah じょうず, bukan すき.",
+      "SALAH: 'benci' adalah きらい, yang merupakan lawan kata dari すき.",
+      "SALAH: 'payah' dalam bahasa Jepang adalah へた, bukan すき.",
+      "BENAR: すき adalah kata sifat-な yang berarti suka (memakai pola ～が すきです)."
+    ]
   },
   {
     "id": "b9-02",
@@ -57,7 +64,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "きらい berarti 'benci / tidak suka' dan objeknya memakai が."
+    "explain": "きらい berarti 'benci / tidak suka' dan objeknya memakai が.",
+    "quickAnswer": "Kata sifat-な きらい berarti benci atau tidak suka, kebalikan dari すき (suka).",
+    "optionExplains": [
+      "SALAH: 'mengerti' adalah kata kerja わかります, bukan きらい.",
+      "SALAH: 'pandai' dalam bahasa Jepang adalah じょうず, bukan きらい.",
+      "SALAH: 'suka' adalah すき, yang merupakan lawan kata dari きらい.",
+      "BENAR: きらい adalah kata sifat-な yang berarti benci atau tidak suka (pola ～が きらいです)."
+    ]
   },
   {
     "id": "b9-03",
@@ -86,7 +100,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "じょうず berarti 'pandai / mahir'; lawannya へた."
+    "explain": "じょうず berarti 'pandai / mahir'; lawannya へた.",
+    "quickAnswer": "Kata sifat-な じょうず berarti pandai atau mahir dalam suatu bidang, memakai partikel が.",
+    "optionExplains": [
+      "SALAH: 'suka' dalam bahasa Jepang adalah すき, bukan じょうず.",
+      "BENAR: じょうず adalah kata sifat-な yang berarti pandai atau mahir (pola ～が じょうずです).",
+      "SALAH: 'payah' adalah へた, yang merupakan lawan kata dari じょうず.",
+      "SALAH: 'sedikit' dalam bahasa Jepang adalah すこし, bukan じょうず."
+    ]
   },
   {
     "id": "b9-04",
@@ -115,7 +136,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "へた berarti 'payah / tidak pandai' dan memakai partikel が."
+    "explain": "へた berarti 'payah / tidak pandai' dan memakai partikel が.",
+    "quickAnswer": "Kata sifat-な へた berarti payah atau tidak pandai, kebalikan dari じょうず (pandai).",
+    "optionExplains": [
+      "SALAH: 'pandai' adalah じょうず, yang merupakan lawan kata dari へた.",
+      "BENAR: へた adalah kata sifat-な yang berarti payah atau tidak terampil (pola ～が へたです).",
+      "SALAH: 'cepat' dalam bahasa Jepang adalah はやい, bukan へた.",
+      "SALAH: 'banyak' dalam bahasa Jepang adalah おおい atau たくさん, bukan へた."
+    ]
   },
   {
     "id": "b9-05",
