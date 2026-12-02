@@ -1044,9 +1044,13 @@
     state.kaiwaPlaying = false;
     state.kaiwaLineIdx = -1;
     state.kaiwaRepeatPause = false;
-    if (rerender && wasPlaying && state.view === "chapter" && state.activeTab === "kaiwa") {
-      const ch = getChapter(state.selectedNum);
-      if (ch) renderChapterKaiwa(ch);
+    if (rerender && wasPlaying) {
+      if (state.view === "chapter" && state.activeTab === "kaiwa") {
+        const ch = getChapter(state.selectedNum);
+        if (ch) renderChapterKaiwa(ch);
+      } else if (state.view === "kaiwa_casual") {
+        renderKaiwaCasualView();
+      }
     }
   }
 
@@ -1797,35 +1801,55 @@
     return Math.min(45000, Math.max(15000, Math.round((len * 320) / effRate) + 8000));
   }
 
-  function startKaiwaAutoPlay(chNum) {
-    const kaiwa = KAIWA_BY_BAB[chNum];
+  function startKaiwaAutoPlay(target, opts) {
+    const options = opts && typeof opts === "object" ? opts : {};
+    const isCasual = Boolean(options.isCasual);
+    const kaiwa = isCasual
+      ? (typeof target === "object" && target ? target : KAIWA_CASUAL.find((k) => k.id === state.kaiwaCasualId))
+      : KAIWA_BY_BAB[target];
     if (!kaiwa || !Array.isArray(kaiwa.lines) || kaiwa.lines.length === 0) return;
+
+    const startIdx = Number.isInteger(options.startIdx) && options.startIdx >= 0 ? options.startIdx : 0;
+    const fromZero = Boolean(options.fromZero) || startIdx > 0 || isCasual;
+
     stopKaiwaPlayback();
     const token = kaiwaRunToken;
     state.kaiwaPlaying = true;
     state.kaiwaRepeatPause = false;
+
+    const isViewActive = () => {
+      if (isCasual) {
+        return state.view === "kaiwa_casual" && state.kaiwaCasualId === kaiwa.id && !state.kaiwaQuizActive;
+      }
+      return state.view === "chapter" && state.selectedNum === target && state.activeTab === "kaiwa" && !state.kaiwaQuizActive;
+    };
+
+    const refreshKaiwaView = () => {
+      if (isCasual) {
+        renderKaiwaCasualView();
+      } else {
+        const ch = getChapter(target);
+        if (ch) renderChapterKaiwa(ch);
+      }
+    };
 
     const finishPlayback = () => {
       if (token !== kaiwaRunToken) return;
       state.kaiwaPlaying = false;
       state.kaiwaLineIdx = -1;
       state.kaiwaRepeatPause = false;
-      const ch = getChapter(chNum);
-      if (ch) renderChapterKaiwa(ch);
+      refreshKaiwaView();
     };
 
     const playNarrator = (narObj, sentinelIdx, onDone) => {
-      if (token !== kaiwaRunToken || state.view !== "chapter" || state.selectedNum !== chNum || state.activeTab !== "kaiwa") {
-        return;
-      }
+      if (token !== kaiwaRunToken || !isViewActive()) return;
       if (!narObj || !narObj.jp) {
         onDone();
         return;
       }
       state.kaiwaLineIdx = sentinelIdx;
       state.kaiwaRepeatPause = false;
-      const ch = getChapter(chNum);
-      if (ch) renderChapterKaiwa(ch);
+      refreshKaiwaView();
 
       let doneFlag = false;
       const doneFn = () => {
@@ -1851,11 +1875,9 @@
     };
 
     const playStep = (idx) => {
-      if (token !== kaiwaRunToken || state.view !== "chapter" || state.selectedNum !== chNum || state.activeTab !== "kaiwa") {
-        return;
-      }
+      if (token !== kaiwaRunToken || !isViewActive()) return;
       if (idx >= kaiwa.lines.length) {
-        if (state.kaiwaWithIntro && kaiwa.outro) {
+        if (!fromZero && state.kaiwaWithIntro && kaiwa.outro) {
           playNarrator(kaiwa.outro, -3, finishPlayback);
         } else {
           finishPlayback();
@@ -1864,8 +1886,13 @@
       }
       state.kaiwaLineIdx = idx;
       state.kaiwaRepeatPause = false;
-      const ch = getChapter(chNum);
-      if (ch) renderChapterKaiwa(ch);
+      refreshKaiwaView();
+      const activeRow = typeof document !== "undefined" && typeof document.querySelector === "function"
+        ? document.querySelector(`[data-kline="${idx}"]`)
+        : null;
+      if (activeRow && typeof activeRow.scrollIntoView === "function") {
+        try { activeRow.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch {}
+      }
 
       const line = kaiwa.lines[idx];
       const isMuted = state.kaiwaMuteGender === line.gender;
@@ -1886,8 +1913,7 @@
         }
         if (state.kaiwaRepeatMode) {
           state.kaiwaRepeatPause = true;
-          const cNow = getChapter(chNum);
-          if (cNow) renderChapterKaiwa(cNow);
+          refreshKaiwaView();
           kaiwaTimerId = setTimeout(() => {
             if (token === kaiwaRunToken) {
               state.kaiwaRepeatPause = false;
@@ -1912,14 +1938,14 @@
       speakJapanese(speechText, null, { gender: line.gender, roleSlot, roleTempo, onEnd: advance });
     };
 
-    if (state.kaiwaWithIntro && kaiwa.intro) {
+    if (!fromZero && state.kaiwaWithIntro && kaiwa.intro) {
       playNarrator(kaiwa.intro, -2, () => {
         kaiwaTimerId = setTimeout(() => {
-          if (token === kaiwaRunToken) playStep(0);
+          if (token === kaiwaRunToken) playStep(startIdx);
         }, 650);
       });
     } else {
-      playStep(0);
+      playStep(startIdx);
     }
   }
 
@@ -1932,6 +1958,176 @@
       counts[g] += 1;
     });
     return map;
+  }
+
+  function buildKaiwaPanelParts(kaiwa, opts) {
+    const options = opts && typeof opts === "object" ? opts : {};
+    const showPolite = Boolean(options.showPolite);
+    const hasIntro = Boolean(kaiwa.intro);
+    const routerSummary = describeVoiceRouterStatus();
+    const roleSlots = buildKaiwaRoleSlots(kaiwa);
+    const genderTotal = { male: 0, female: 0, neutral: 0 };
+    (kaiwa.roles || []).forEach((r) => {
+      const g = r.gender === "female" ? "female" : r.gender === "male" ? "male" : "neutral";
+      genderTotal[g] += 1;
+    });
+
+    const rolesHtml = (kaiwa.roles || []).map((r) => {
+      const g = r.gender === "female" ? "female" : "male";
+      const slot = roleSlots[r.id] || 0;
+      const gText = g === "female" ? "Wanita" : "Pria";
+      const slotSuffix = genderTotal[g] > 1 ? ` #${slot + 1}` : "";
+      return `
+        <span class="kaiwa-role-chip ${g === "female" ? "is-female" : "is-male"}">
+          <span>${r.avatar || (g === "female" ? "👩" : "👨")}</span>
+          <strong>${formatJpHtml(r.name)}</strong>
+          <span class="kaiwa-role-gender">${gText}${slotSuffix}</span>
+        </span>
+      `;
+    }).join("");
+
+    const linesHtml = (kaiwa.lines || []).map((line, idx) => {
+      const isSpeaking = state.kaiwaPlaying && state.kaiwaLineIdx === idx;
+      const g = line.gender === "female" ? "female" : "male";
+      const isMuted = state.kaiwaMuteGender === g;
+      const roleObj = (kaiwa.roles || []).find((r) => r.id === line.speakerId) || {};
+      const slot = Object.prototype.hasOwnProperty.call(roleSlots, line.speakerId) ? roleSlots[line.speakerId] : 0;
+      const roleTempo = roleObj.rateBias !== undefined ? roleObj.rateBias : roleObj.tempo;
+      const genderLabel = `${g === "female" ? "Wanita" : "Pria"}${genderTotal[g] > 1 ? ` #${slot + 1}` : ""}`;
+      return `
+        <article class="kaiwa-row ${g === "female" ? "is-female" : "is-male"} ${isSpeaking ? "is-speaking-line" : ""} ${isMuted ? "is-role-muted" : ""}" data-kline="${idx}">
+          <div class="kaiwa-bubble">
+            <div class="kaiwa-head">
+              <div class="kaiwa-speaker">
+                <span aria-hidden="true">${roleObj.avatar || (g === "female" ? "👩" : "👨")}</span>
+                <strong>${formatJpHtml(line.speaker)}</strong>
+                <span class="zone-pill ${g === "female" ? "zone-orange" : "zone-neutral"}">${genderLabel}</span>
+                ${isSpeaking ? `<span class="zone-pill zone-green">${isMuted ? "🎙️ Giliranmu Baca" : state.kaiwaRepeatPause ? "🎙️ Tirukan Sekarang..." : "🔊 Sedang Bicara"}</span>` : ""}
+              </div>
+              ${ttsBtnHtml(line.tts || line.jp, "tts-btn-sm", g, slot, roleTempo)}
+            </div>
+            <div class="kaiwa-jp">${formatJpHtml(line.jp)}</div>
+            <div class="romaji">${esc(line.romaji)}</div>
+            ${!state.kaiwaHideId ? `<div class="kaiwa-id">${esc(line.id)}</div>` : ""}
+            ${showPolite && line.politeJp ? `<div class="kaiwa-note">Versi sopan buku: <span class="jp">${formatJpHtml(line.politeJp)}</span></div>` : ""}
+            ${line.note ? `<div class="kaiwa-note">💡 ${formatJpHtml(line.note)}</div>` : ""}
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    const playLabel = state.kaiwaPlaying
+      ? "⏹️ Hentikan Dialog"
+      : (hasIntro && state.kaiwaWithIntro ? "▶️ Putar Seluruh Dialog" : "▶️ Putar Dialog dari Awal (0)");
+
+    const toolbarHtml = `
+      <div class="kaiwa-toolbar">
+        <div class="kotoba-setting-pills">
+          <button type="button" class="${state.kaiwaPlaying ? "btn-danger-soft" : "btn-primary"}" id="btnKaiwaPlayAll">
+            ${playLabel}
+          </button>
+          ${hasIntro && state.kaiwaWithIntro && !state.kaiwaPlaying ? `
+            <button type="button" class="pill-btn" id="btnKaiwaPlayFromZero" title="Lewati intro CD dan langsung putar percakapan dari baris pertama (0)">
+              ⏮️ Putar dari Baris 1 (0)
+            </button>
+          ` : ""}
+          ${hasIntro ? `
+            <button type="button" class="pill-btn ${state.kaiwaWithIntro ? "pill-btn-accent" : ""}" id="btnKaiwaToggleIntro" title="Nyalakan/matikan pengantar & penutup Narator CD saat Putar Seluruh Dialog">
+              🎙️ Intro CD: ${state.kaiwaWithIntro ? "ON" : "OFF"}
+            </button>
+          ` : ""}
+          <button type="button" class="pill-btn ${state.kaiwaRepeatMode ? "pill-btn-accent" : ""}" id="btnKaiwaToggleRepeat" title="Beri jeda 4 detik setelah tiap baris untuk menirukan (Listen & Repeat)">
+            🔁 Mode Tirukan: ${state.kaiwaRepeatMode ? "ON" : "OFF"}
+          </button>
+          <button type="button" class="pill-btn ${state.kaiwaHideId ? "pill-btn-accent" : ""}" id="btnKaiwaToggleId">
+            ${state.kaiwaHideId ? "👀 Tampilkan Arti" : "🙈 Sembunyikan Arti"}
+          </button>
+          <button type="button" class="pill-btn ${state.speechRate === 1.0 ? "pill-btn-accent" : ""}" data-krate="1" title="Kecepatan suara normal 1.0×">
+            🔊 1.0×
+          </button>
+          <button type="button" class="pill-btn ${state.speechRate === 0.75 ? "pill-btn-accent" : ""}" data-krate="0.75" title="Kecepatan suara pelan 0.75×">
+            🐢 0.75×
+          </button>
+          <button type="button" class="pill-btn ${state.voiceSwapGender ? "pill-btn-accent" : ""}" id="btnKaiwaSwapVoice" title="Tukar suara Pria dan Wanita jika suara browser tertukar">
+            ${state.voiceSwapGender ? "⇄ Suara Ditukar (Aktif)" : "⇄ Tukar Suara Pria ↔ Wanita"}
+          </button>
+          <button type="button" class="pill-btn" id="btnKaiwaAudioSettings" title="Pilih suara Pria/Wanita secara manual">
+            ⚙️ Atur Suara
+          </button>
+        </div>
+        <div class="kotoba-setting-pills">
+          <button type="button" class="filter-chip ${state.kaiwaMuteGender === "none" ? "is-active" : ""}" data-kmute="none">🔊 Semua Suara</button>
+          <button type="button" class="filter-chip ${state.kaiwaMuteGender === "male" ? "is-active" : ""}" data-kmute="male">🎭 Bisukan Pria</button>
+          <button type="button" class="filter-chip ${state.kaiwaMuteGender === "female" ? "is-active" : ""}" data-kmute="female">🎭 Bisukan Wanita</button>
+        </div>
+      </div>
+    `;
+
+    return { routerSummary, rolesHtml, linesHtml, toolbarHtml };
+  }
+
+  function wireKaiwaPanelControls(rootEl, opts) {
+    const btnPlay = document.getElementById("btnKaiwaPlayAll");
+    if (btnPlay) {
+      btnPlay.addEventListener("click", () => {
+        if (state.kaiwaPlaying) stopKaiwaPlayback(true);
+        else opts.onPlayAll();
+      });
+    }
+    const btnPlayZero = document.getElementById("btnKaiwaPlayFromZero");
+    if (btnPlayZero && typeof opts.onPlayFromZero === "function") {
+      btnPlayZero.addEventListener("click", () => {
+        if (state.kaiwaPlaying) stopKaiwaPlayback(true);
+        opts.onPlayFromZero();
+      });
+    }
+    const btnIntro = document.getElementById("btnKaiwaToggleIntro");
+    if (btnIntro) {
+      btnIntro.addEventListener("click", () => {
+        state.kaiwaWithIntro = !state.kaiwaWithIntro;
+        opts.rerender();
+      });
+    }
+    const btnRep = document.getElementById("btnKaiwaToggleRepeat");
+    if (btnRep) {
+      btnRep.addEventListener("click", () => {
+        state.kaiwaRepeatMode = !state.kaiwaRepeatMode;
+        opts.rerender();
+      });
+    }
+    const btnHide = document.getElementById("btnKaiwaToggleId");
+    if (btnHide) {
+      btnHide.addEventListener("click", () => {
+        state.kaiwaHideId = !state.kaiwaHideId;
+        opts.rerender();
+      });
+    }
+    rootEl.querySelectorAll("[data-krate]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.speechRate = Number(btn.dataset.krate) === 0.75 ? 0.75 : 1.0;
+        persistPrefs();
+        opts.rerender();
+      });
+    });
+    const btnSwap = document.getElementById("btnKaiwaSwapVoice");
+    if (btnSwap) {
+      btnSwap.addEventListener("click", () => {
+        state.voiceSwapGender = !state.voiceSwapGender;
+        state.kaiwaLastError = "";
+        persistPrefs();
+        opts.rerender();
+      });
+    }
+    const btnSettings = document.getElementById("btnKaiwaAudioSettings");
+    if (btnSettings) {
+      btnSettings.addEventListener("click", () => openProfileModal());
+    }
+    rootEl.querySelectorAll("[data-kmute]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.kaiwaMuteGender = btn.dataset.kmute;
+        opts.rerender();
+      });
+    });
   }
 
   function renderChapterKaiwa(ch) {
@@ -1963,56 +2159,7 @@
       return;
     }
 
-    const routerSummary = describeVoiceRouterStatus();
-    const roleSlots = buildKaiwaRoleSlots(kaiwa);
-    const genderTotal = { male: 0, female: 0, neutral: 0 };
-    (kaiwa.roles || []).forEach((r) => {
-      const g = r.gender === "female" ? "female" : r.gender === "male" ? "male" : "neutral";
-      genderTotal[g] += 1;
-    });
-
-    const rolesHtml = (kaiwa.roles || []).map((r) => {
-      const g = r.gender === "female" ? "female" : "male";
-      const slot = roleSlots[r.id] || 0;
-      const gText = g === "female" ? "Wanita" : "Pria";
-      const slotSuffix = genderTotal[g] > 1 ? ` #${slot + 1}` : "";
-      return `
-        <span class="kaiwa-role-chip ${g === "female" ? "is-female" : "is-male"}">
-          <span>${r.avatar || (g === "female" ? "👩" : "👨")}</span>
-          <strong>${formatJpHtml(r.name)}</strong>
-          <span class="kaiwa-role-gender">${gText}${slotSuffix}</span>
-        </span>
-      `;
-    }).join("");
-
-    const linesHtml = kaiwa.lines.map((line, idx) => {
-      const isSpeaking = state.kaiwaPlaying && state.kaiwaLineIdx === idx;
-      const isMuted = state.kaiwaMuteGender === line.gender;
-      const roleObj = (kaiwa.roles || []).find((r) => r.id === line.speakerId) || {};
-      const g = line.gender === "female" ? "female" : "male";
-      const slot = Object.prototype.hasOwnProperty.call(roleSlots, line.speakerId) ? roleSlots[line.speakerId] : 0;
-      const roleTempo = roleObj.rateBias !== undefined ? roleObj.rateBias : roleObj.tempo;
-      const genderLabel = `${g === "female" ? "Wanita" : "Pria"}${genderTotal[g] > 1 ? ` #${slot + 1}` : ""}`;
-      return `
-        <article class="kaiwa-row ${g === "female" ? "is-female" : "is-male"} ${isSpeaking ? "is-speaking-line" : ""} ${isMuted ? "is-role-muted" : ""}">
-          <div class="kaiwa-bubble">
-            <div class="kaiwa-head">
-              <div class="kaiwa-speaker">
-                <span aria-hidden="true">${roleObj.avatar || (g === "female" ? "👩" : "👨")}</span>
-                <strong>${formatJpHtml(line.speaker)}</strong>
-                <span class="zone-pill ${g === "female" ? "zone-orange" : "zone-neutral"}">${genderLabel}</span>
-                ${isSpeaking ? `<span class="zone-pill zone-green">${isMuted ? "🎙️ Giliranmu Baca" : state.kaiwaRepeatPause ? "🎙️ Tirukan Sekarang..." : "🔊 Sedang Bicara"}</span>` : ""}
-              </div>
-              ${ttsBtnHtml(line.tts || line.jp, "tts-btn-sm", line.gender, slot, roleTempo)}
-            </div>
-            <div class="kaiwa-jp">${formatJpHtml(line.jp)}</div>
-            <div class="romaji">${esc(line.romaji)}</div>
-            ${!state.kaiwaHideId ? `<div class="kaiwa-id">${esc(line.id)}</div>` : ""}
-            ${line.note ? `<div class="kaiwa-note">💡 ${formatJpHtml(line.note)}</div>` : ""}
-          </div>
-        </article>
-      `;
-    }).join("");
+    const { routerSummary, rolesHtml, linesHtml, toolbarHtml } = buildKaiwaPanelParts(kaiwa, { showPolite: false });
 
     const isIntroSpeaking = state.kaiwaPlaying && state.kaiwaLineIdx === -2;
     const isOutroSpeaking = state.kaiwaPlaying && state.kaiwaLineIdx === -3;
@@ -2075,33 +2222,7 @@
           <div class="kaiwa-voice-status">${esc(routerSummary)}</div>
           <div class="kaiwa-error-banner" id="kaiwaErrorBanner"${state.kaiwaLastError ? "" : " hidden"}>${state.kaiwaLastError ? `⚠️ ${esc(state.kaiwaLastError)}` : ""}</div>
 
-          <div class="kaiwa-toolbar">
-            <div class="kotoba-setting-pills">
-              <button type="button" class="${state.kaiwaPlaying ? "btn-danger-soft" : "btn-primary"}" id="btnKaiwaPlayAll">
-                ${state.kaiwaPlaying ? "⏹️ Hentikan Dialog" : "▶️ Putar Seluruh Dialog"}
-              </button>
-              <button type="button" class="pill-btn ${state.kaiwaWithIntro ? "pill-btn-accent" : ""}" id="btnKaiwaToggleIntro" title="Nyalakan/matikan pengantar & penutup Narator CD saat Putar Seluruh Dialog">
-                🎙️ Intro CD: ${state.kaiwaWithIntro ? "ON" : "OFF"}
-              </button>
-              <button type="button" class="pill-btn ${state.kaiwaRepeatMode ? "pill-btn-accent" : ""}" id="btnKaiwaToggleRepeat" title="Beri jeda 4 detik setelah tiap baris untuk menirukan (Listen & Repeat)">
-                🔁 Mode Tirukan: ${state.kaiwaRepeatMode ? "ON" : "OFF"}
-              </button>
-              <button type="button" class="pill-btn ${state.kaiwaHideId ? "pill-btn-accent" : ""}" id="btnKaiwaToggleId">
-                ${state.kaiwaHideId ? "👀 Tampilkan Arti" : "🙈 Sembunyikan Arti"}
-              </button>
-              <button type="button" class="pill-btn ${state.voiceSwapGender ? "pill-btn-accent" : ""}" id="btnKaiwaSwapVoice" title="Tukar suara Pria dan Wanita jika suara browser tertukar">
-                ${state.voiceSwapGender ? "⇄ Suara Ditukar (Aktif)" : "⇄ Tukar Suara Pria ↔ Wanita"}
-              </button>
-              <button type="button" class="pill-btn" id="btnKaiwaAudioSettings" title="Pilih suara Pria/Wanita secara manual">
-                ⚙️ Atur Suara
-              </button>
-            </div>
-            <div class="kotoba-setting-pills">
-              <button type="button" class="filter-chip ${state.kaiwaMuteGender === "none" ? "is-active" : ""}" data-kmute="none">🔊 Semua Suara</button>
-              <button type="button" class="filter-chip ${state.kaiwaMuteGender === "male" ? "is-active" : ""}" data-kmute="male">🎭 Bisukan Pria</button>
-              <button type="button" class="filter-chip ${state.kaiwaMuteGender === "female" ? "is-active" : ""}" data-kmute="female">🎭 Bisukan Wanita</button>
-            </div>
-          </div>
+          ${toolbarHtml}
 
           ${narratorHtml}
           <div class="kaiwa-stage">${linesHtml}</div>
@@ -2130,36 +2251,10 @@
       return;
     }
 
-    document.getElementById("btnKaiwaPlayAll").addEventListener("click", () => {
-      if (state.kaiwaPlaying) stopKaiwaPlayback(true);
-      else startKaiwaAutoPlay(ch.num);
-    });
-    document.getElementById("btnKaiwaToggleIntro").addEventListener("click", () => {
-      state.kaiwaWithIntro = !state.kaiwaWithIntro;
-      renderChapterKaiwa(ch);
-    });
-    document.getElementById("btnKaiwaToggleRepeat").addEventListener("click", () => {
-      state.kaiwaRepeatMode = !state.kaiwaRepeatMode;
-      renderChapterKaiwa(ch);
-    });
-    document.getElementById("btnKaiwaToggleId").addEventListener("click", () => {
-      state.kaiwaHideId = !state.kaiwaHideId;
-      renderChapterKaiwa(ch);
-    });
-    document.getElementById("btnKaiwaSwapVoice").addEventListener("click", () => {
-      state.voiceSwapGender = !state.voiceSwapGender;
-      state.kaiwaLastError = "";
-      persistPrefs();
-      renderChapterKaiwa(ch);
-    });
-    document.getElementById("btnKaiwaAudioSettings").addEventListener("click", () => {
-      openProfileModal();
-    });
-    body.querySelectorAll("[data-kmute]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.kaiwaMuteGender = btn.dataset.kmute;
-        renderChapterKaiwa(ch);
-      });
+    wireKaiwaPanelControls(body, {
+      rerender: () => renderChapterKaiwa(ch),
+      onPlayAll: () => startKaiwaAutoPlay(ch.num),
+      onPlayFromZero: () => startKaiwaAutoPlay(ch.num, { fromZero: true })
     });
   }
 
@@ -2620,7 +2715,7 @@
 
   function fetchLazyAsset(cacheField, urlPath, rerenderFn) {
     if (state[cacheField]) return Promise.resolve(state[cacheField]);
-    const ver = ASSET_VERSION || "20261202-v39";
+    const ver = ASSET_VERSION || "20261202-v40";
     state.lazyLoadingKey = cacheField;
     state.lazyErrorMsg = "";
     return fetch(`${urlPath}?v=${ver}`)
@@ -3304,7 +3399,7 @@
     const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
     if (!strokes || !hasEngine) {
       if (!hasEngine) {
-        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v39"}`, "HanziWriter")
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v40"}`, "HanziWriter")
           .then(() => { if (state.kanaTab === "tulis" && state.lazyKanaStrokes) renderKanaView(); })
           .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
       }
@@ -3759,7 +3854,7 @@
     const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
     if (!kData || !kStrokes || !hasEngine) {
       if (!hasEngine) {
-        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v39"}`, "HanziWriter")
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v40"}`, "HanziWriter")
           .then(() => { if (state.kanaTab === "kanji" && state.lazyKanjiKotoba && state.lazyKanjiStrokes) renderKanaView(); })
           .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
       }
@@ -7206,6 +7301,7 @@
         state.speechRate = Number(btn.dataset.rate) === 0.75 ? 0.75 : 1.0;
         persistPrefs();
         state.profileFeedbackMsg = `✓ Kecepatan audio disetel ke ${state.speechRate}×.`;
+        refreshActiveView();
         renderProfileModalBody();
       });
     });
@@ -7570,6 +7666,7 @@
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
     const savedQuiz = prof.kaiwa[sc.id];
+    const { routerSummary, rolesHtml, linesHtml, toolbarHtml } = buildKaiwaPanelParts(sc, { showPolite: true });
 
     ws.innerHTML = `
       <section class="chapter-header">
@@ -7601,37 +7698,11 @@
         ${state.kaiwaQuizActive ? renderDesktopKaiwaQuizHtml() : `
           <div class="cheatsheet-takeaway" style="margin-bottom: 16px;">💡 ${formatJpHtml(sc.levelNote || "")}</div>
           <div class="kaiwa-card">
-            <div class="kaiwa-toolbar">
-              <div class="kotoba-setting-pills">
-                <button type="button" class="pill-btn ${state.kaiwaHideId ? "pill-btn-accent" : ""}" id="btnCasToggleId">
-                  ${state.kaiwaHideId ? "👀 Tampilkan Arti" : "🙈 Sembunyikan Arti"}
-                </button>
-              </div>
-            </div>
-            <div class="kaiwa-stage">
-              ${sc.lines.map((l) => {
-                const role = (sc.roles || []).find((r) => r.id === l.speakerId) || {};
-                const g = l.gender === "female" ? "female" : "male";
-                return `
-                  <article class="kaiwa-row ${g === "female" ? "is-female" : "is-male"}">
-                    <div class="kaiwa-bubble">
-                      <div class="kaiwa-head">
-                        <div class="kaiwa-speaker">
-                          <span aria-hidden="true">${role.avatar || "💬"}</span>
-                          <strong>${formatJpHtml(l.speaker)}</strong>
-                        </div>
-                        ${ttsBtnHtml(l.jp, "tts-btn-sm", g, 0, role.tempo || "normal")}
-                      </div>
-                      <div class="kaiwa-jp">${formatJpHtml(l.jp)}</div>
-                      <div class="romaji">${esc(l.romaji)}</div>
-                      ${!state.kaiwaHideId ? `<div class="kaiwa-id">${esc(l.id)}</div>` : ""}
-                      ${l.politeJp ? `<div class="kaiwa-note">Versi sopan buku: <span class="jp">${formatJpHtml(l.politeJp)}</span></div>` : ""}
-                      ${l.note ? `<div class="kaiwa-note">💡 ${formatJpHtml(l.note)}</div>` : ""}
-                    </div>
-                  </article>
-                `;
-              }).join("")}
-            </div>
+            <div class="kaiwa-roles-bar">${rolesHtml}</div>
+            <div class="kaiwa-voice-status">${esc(routerSummary)}</div>
+            <div class="kaiwa-error-banner" id="kaiwaErrorBanner"${state.kaiwaLastError ? "" : " hidden"}>${state.kaiwaLastError ? `⚠️ ${esc(state.kaiwaLastError)}` : ""}</div>
+            ${toolbarHtml}
+            <div class="kaiwa-stage">${linesHtml}</div>
             ${Array.isArray(sc.tips) && sc.tips.length > 0 ? `
               <div class="cheatsheet-takeaway" style="margin-top:16px;">
                 <strong>Tips Kasual:</strong>
@@ -7648,12 +7719,19 @@
     if (btnBuku) btnBuku.addEventListener("click", () => openChapter(20, "kaiwa"));
     const btnStartQ = document.getElementById("btnStartCasualQuiz");
     if (btnStartQ) btnStartQ.addEventListener("click", () => {
+      stopKaiwaPlayback();
       startDesktopKaiwaQuiz(sc.quiz, `Kuis Kaiwa Kasual · ${sc.category}`, sc.id);
       renderKaiwaCasualView();
     });
-    const btnToggleId = document.getElementById("btnCasToggleId");
-    if (btnToggleId) btnToggleId.addEventListener("click", () => { state.kaiwaHideId = !state.kaiwaHideId; renderKaiwaCasualView(); });
-    if (state.kaiwaQuizActive) wireDesktopKaiwaQuiz(ws, renderKaiwaCasualView);
+    if (state.kaiwaQuizActive) {
+      wireDesktopKaiwaQuiz(ws, renderKaiwaCasualView);
+      return;
+    }
+    wireKaiwaPanelControls(ws, {
+      rerender: renderKaiwaCasualView,
+      onPlayAll: () => startKaiwaAutoPlay(sc, { isCasual: true, fromZero: true }),
+      onPlayFromZero: () => startKaiwaAutoPlay(sc, { isCasual: true, fromZero: true })
+    });
   }
 
   function openFondasi(opts) {
@@ -8101,6 +8179,8 @@
         if (!state.kaiwaPlaying && state.view === "chapter" && state.activeTab === "kaiwa") {
           const ch = getChapter(state.selectedNum);
           if (ch && KAIWA_BY_BAB[ch.num]) renderChapterKaiwa(ch);
+        } else if (!state.kaiwaPlaying && state.view === "kaiwa_casual") {
+          renderKaiwaCasualView();
         }
       });
     }
@@ -8455,7 +8535,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261202-v39").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261202-v40").catch(() => {});
       });
     }
   }
