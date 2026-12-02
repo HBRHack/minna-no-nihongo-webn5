@@ -32,7 +32,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "数[かぞ]えます (Golongan II) berarti 'menghitung' jumlah benda atau orang secara satu per satu."
+    "explain": "数[かぞ]えます (Golongan II) berarti 'menghitung' jumlah benda atau orang secara satu per satu.",
+    "quickAnswer": "Menghitung jumlah peserta atau benda satu per satu memakai 「数[かぞ]えます」.",
+    "optionExplains": [
+      "Benar: 数[かぞ]えます (Gol. II) berarti menghitung jumlah orang atau benda (人数[にんずう]を 数[かぞ]えます).",
+      "Salah arti: 測[はか]ります berarti mengukur panjang, tinggi, atau luas memakai alat ukur, bukan menghitung jumlah orang.",
+      "Salah arti: 酔[よ]います berarti mabuk (kendaraan/alkohol), tidak bisa mengambil objek 「人数[にんずう]を」.",
+      "Salah arti: 合[あ]います berarti pas/cocok (ukuran) atau bertemu, bukan menghitung jumlah peserta."
+    ]
   },
   {
     "id": "b40-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "測[はか]ります (Golongan I) dipakai untuk mengukur panjang (長[なが]さ), tinggi (高[たか]さ), suhu, atau luas."
+    "explain": "測[はか]ります (Golongan I) dipakai untuk mengukur panjang (長[なが]さ), tinggi (高[たか]さ), suhu, atau luas.",
+    "quickAnswer": "Mengukur panjang (長[なが]さ) celana memakai 「測[はか]って みました」.",
+    "optionExplains": [
+      "Salah arti: 数[かぞ]えて berarti menghitung jumlah satuan, bukan mengukur panjang celana.",
+      "Benar: 測[はか]ります (bentuk-て: 測[はか]って) dipakai untuk mengukur panjang, tinggi, suhu, atau luas.",
+      "Salah nuansa: 確[たし]かめて berarti mengecek/memastikan kebenaran, bukan mengukur panjang fisik.",
+      "Salah arti: 到着[とうちゃく]して berarti tiba/sampai di tempat tujuan, tidak cocok dengan 「長[なが]さを」."
+    ]
   },
   {
     "id": "b40-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk berat (重[おも]さ) atau volume/takaran, kata 「はかります」 ditulis dengan kanji 量[はか]ります."
+    "explain": "Untuk berat (重[おも]さ) atau volume/takaran, kata 「はかります」 ditulis dengan kanji 量[はか]ります.",
+    "quickAnswer": "Menimbang berat (重[おも]さ) koper memakai kanji 「量[はか]って」.",
+    "optionExplains": [
+      "Salah kanji: 計[はか]ります umumnya dipakai untuk mengukur waktu atau merencanakan, bukan menimbang berat koper.",
+      "Salah kanji: 測[はか]ります dipakai untuk mengukur panjang, tinggi, atau luas, bukan menimbang berat (重[おも]さ).",
+      "Benar: Kanji 量[はか]ります khusus digunakan untuk menimbang berat (重[おも]さ) atau menakar volume.",
+      "Salah arti: 数[かぞ]えて berarti menghitung jumlah satuan barang, bukan menimbang berat."
+    ]
   },
   {
     "id": "b40-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "確[たし]かめます (Golongan II) berarti memastikan atau mengecek apakah suatu hal benar atau sesuai."
+    "explain": "確[たし]かめます (Golongan II) berarti memastikan atau mengecek apakah suatu hal benar atau sesuai.",
+    "quickAnswer": "Mengecek/memastikan paspor ada di tas atau tidak memakai 「確[たし]かめます」.",
+    "optionExplains": [
+      "Salah arti: 数[かぞ]えます berarti menghitung jumlah, tidak cocok dengan klausa 「入[はい]っているかどうか」.",
+      "Salah arti: 酔[よ]います berarti mabuk kendaraan/alkohol, bukan memeriksa isi tas.",
+      "Salah arti: 量[はか]ります berarti menimbang berat/volume, bukan memastikan keberadaan paspor.",
+      "Benar: 確[たし]かめます (Gol. II) berarti memastikan atau mengecek kebenaran suatu keadaan."
+    ]
   },
   {
     "id": "b40-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Kolokasi tetap Bab 40 adalah 「サイズが 合[あ]います」 (ukurannya pas/cocok) atau 「合[あ]いません」 (tidak pas)."
+    "explain": "Kolokasi tetap Bab 40 adalah 「サイズが 合[あ]います」 (ukurannya pas/cocok) atau 「合[あ]いません」 (tidak pas).",
+    "quickAnswer": "Kolokasi untuk 'ukurannya tidak pas/cocok' adalah 「サイズが 合[あ]いません」.",
+    "optionExplains": [
+      "Salah kolokasi: 数[かぞ]えません berarti tidak menghitung, tidak berpasangan dengan 「サイズが」.",
+      "Benar: Kolokasi baku Bab 40 adalah サイズが 合[あ]います (pas) atau サイズが 合[あ]いません (tidak pas).",
+      "Salah kolokasi: 酔[よ]いません berarti tidak mabuk, tidak cocok dengan subjek ukuran baju.",
+      "Salah kolokasi: 測[はか]りません berarti tidak mengukur, dan memakai partikel を, bukan が pada サイズ."
+    ]
   },
   {
     "id": "b40-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "出発[しゅっぱつ]します berarti berangkat; titik keberangkatan memakai partikel を (空港[くうこう]を 出発[しゅっぱつ]します)."
+    "explain": "出発[しゅっぱつ]します berarti berangkat; titik keberangkatan memakai partikel を (空港[くうこう]を 出発[しゅっぱつ]します).",
+    "quickAnswer": "Pesawat berangkat dari bandara (成田空港を) memakai 「出発[しゅっぱつ]する」.",
+    "optionExplains": [
+      "Salah arti/partikel: 到着[とうちゃく]する berarti tiba di tujuan (memakai に), berlawanan dengan titik asal を.",
+      "Salah arti: 酔[よ]う berarti mabuk, tidak cocok dengan subjek pesawat dan bandara Narita.",
+      "Benar: 出発[しゅっぱつ]します (kamus: 出発[しゅっぱつ]する) berarti berangkat dan memakai を pada titik berangkat.",
+      "Salah arti: 数[かぞ]える berarti menghitung, tidak cocok dengan subjek pesawat di bandara."
+    ]
   },
   {
     "id": "b40-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "到着[とうちゃく]します berarti tiba/mendarat di suatu tempat (tujuan ditandai partikel に)."
+    "explain": "到着[とうちゃく]します berarti tiba/mendarat di suatu tempat (tujuan ditandai partikel に).",
+    "quickAnswer": "Kereta tiba/sampai di stasiun (駅[えき]に) memakai 「到着[とうちゃく]する」.",
+    "optionExplains": [
+      "Benar: 到着[とうちゃく]します (kamus: 到着[とうちゃく]する) berarti tiba di tempat tujuan dengan partikel に.",
+      "Salah arti/partikel: 出発[しゅっぱつ]する berarti berangkat dari tempat asal (memakai を), bukan tiba di 駅[えき]に.",
+      "Salah arti: 合[あ]う berarti pas/cocok atau bertemu, tidak menyatakan kedatangan kereta di stasiun.",
+      "Salah arti: 確[たし]かめる berarti memastikan/mengecek, bukan kereta tiba di stasiun."
+    ]
   },
   {
     "id": "b40-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "酔[よ]います (Golongan I, bentuk-て: 酔[よ]って) berarti mabuk kendaraan (船[ふね]に 酔[よ]います) atau mabuk minuman keras."
+    "explain": "酔[よ]います (Golongan I, bentuk-て: 酔[よ]って) berarti mabuk kendaraan (船[ふね]に 酔[よ]います) atau mabuk minuman keras.",
+    "quickAnswer": "Mabuk saat naik bus atau kapal memakai 「酔[よ]って しまいます」.",
+    "optionExplains": [
+      "Salah arti: 合[あ]って berasal dari 合[あ]います (cocok/bertemu), tidak cocok dengan 「バスや 船[ふね]に 乗[の]ると」.",
+      "Salah arti: 測[はか]って berarti mengukur, tidak menyatakan mabuk perjalanan.",
+      "Salah arti: 数[かぞ]えて berarti menghitung, bukan efek naik bus atau kapal.",
+      "Benar: 酔[よ]います (bentuk-て: 酔[よ]って) berarti mabuk kendaraan (バスに 酔[よ]う) atau alkohol."
+    ]
   },
   {
     "id": "b40-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "危険[きけん]［な］ berarti berbahaya (lawan kata dari 安全[あんぜん]［な］)."
+    "explain": "危険[きけん]［な］ berarti berbahaya (lawan kata dari 安全[あんぜん]［な］).",
+    "quickAnswer": "Berjalan sendirian di jalan gelap malam hari itu berbahaya → 「危険[きけん]」.",
+    "optionExplains": [
+      "Salah konteks: 必要[ひつよう] berarti perlu/dibutuhkan, bertentangan dengan larangan 「やめて ください」.",
+      "Salah arti: 本当[ほんとう] berarti benar/sungguhan, tidak tepat melarang jalan malam sendirian.",
+      "Benar: 危険[きけん]［な］ berarti berbahaya, alasan logis melarang berjalan di jalan gelap sendirian.",
+      "Salah konteks: 安全[あんぜん] berarti aman, bertolak belakang dengan konteks jalan gelap dan larangan."
+    ]
   },
   {
     "id": "b40-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "必要[ひつよう]［な］ berarti perlu atau dibutuhkan. Perhatikan sebelum かどうか tidak memakai だ."
+    "explain": "必要[ひつよう]［な］ berarti perlu atau dibutuhkan. Perhatikan sebelum かどうか tidak memakai だ.",
+    "quickAnswer": "Mengecek apakah paspor dan visa diperlukan untuk ke luar negeri → 「必要[ひつよう]」.",
+    "optionExplains": [
+      "Benar: 必要[ひつよう]［な］ berarti perlu/dibutuhkan (membuang だ sebelum かどうか → 必要[ひつよう]かどうか).",
+      "Salah konteks: 危険[きけん] berarti berbahaya, tidak masuk akal untuk paspor dan visa saat bepergian.",
+      "Salah konteks: 大変[たいへん] berarti berat/sulit, kurang tepat untuk syarat dokumen perjalanan.",
+      "Salah konteks: 無理[むり] berarti mustahil/dipaksakan, tidak cocok untuk mengecek syarat paspor dan visa."
+    ]
   },
   {
     "id": "b40-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "宇宙[うちゅう] berarti ruang angkasa atau alam semesta."
+    "explain": "宇宙[うちゅう] berarti ruang angkasa atau alam semesta.",
+    "quickAnswer": "Tempat pergi di masa depan untuk melihat bintang-bintang adalah luar angkasa → 「宇宙[うちゅう]」.",
+    "optionExplains": [
+      "Salah tempat: 地球[ちきゅう] adalah Bumi tempat kita sudah tinggal sekarang, bukan tujuan perjalanan luar angkasa.",
+      "Salah arti: 大会[たいかい] berarti turnamen/kejuaraan, bukan tempat melihat bintang.",
+      "Salah arti: 表[おもて] berarti sisi depan/luar, bukan ruang angkasa.",
+      "Benar: 宇宙[うちゅう] berarti ruang angkasa/alam semesta."
+    ]
   },
   {
     "id": "b40-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "地球[ちきゅう] berarti planet Bumi."
+    "explain": "地球[ちきゅう] berarti planet Bumi.",
+    "quickAnswer": "Planet tempat kita tinggal yang tampak biru dari bulan adalah Bumi → 「地球[ちきゅう]」.",
+    "optionExplains": [
+      "Salah cakupan: 宇宙[うちゅう] adalah seluruh alam semesta, bukan planet biru tempat kita tinggal.",
+      "Benar: 地球[ちきゅう] berarti planet Bumi tempat manusia tinggal.",
+      "Salah arti: 裏[うら] berarti sisi belakang/balik, bukan nama planet.",
+      "Salah arti: 様子[ようす] berarti keadaan/suasana, bukan planet tempat tinggal."
+    ]
   },
   {
     "id": "b40-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "忘年会[ぼうねんかい] (secara harfiah 'pertemuan melupakan tahun') adalah pesta tutup tahun pada bulan Desember."
+    "explain": "忘年会[ぼうねんかい] (secara harfiah 'pertemuan melupakan tahun') adalah pesta tutup tahun pada bulan Desember.",
+    "quickAnswer": "Pesta tutup tahun di bulan Desember bersama rekan kantor adalah 「忘年会[ぼうねんかい]」.",
+    "optionExplains": [
+      "Benar: 忘年会[ぼうねんかい] adalah pesta tutup tahun pada akhir Desember untuk melupakan lelah sepanjang tahun.",
+      "Salah waktu: 新年会[しんねんかい] adalah pesta tahun baru yang diadakan pada bulan Januari.",
+      "Salah acara: 運動会[うんどうかい] adalah festival/lomba olahraga, bukan pesta akhir tahun Desember.",
+      "Salah acara: 大会[たいかい] berarti turnamen/konvensi besar, bukan pesta tutup tahun kantor."
+    ]
   },
   {
     "id": "b40-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "新年会[しんねんかい] berarti pesta tahun baru yang diadakan pada awal tahun (Januari)."
+    "explain": "新年会[しんねんかい] berarti pesta tahun baru yang diadakan pada awal tahun (Januari).",
+    "quickAnswer": "Pesta merayakan tahun baru di bulan Januari adalah 「新年会[しんねんかい]」.",
+    "optionExplains": [
+      "Salah waktu: 忘年会[ぼうねんかい] diadakan pada akhir Desember untuk menutup tahun lama.",
+      "Salah acara: 二次会[にじかい] adalah pesta ronde kedua setelah acara utama selesai, bukan khusus perayaan Januari.",
+      "Salah acara: コンテスト berarti kontes/lomba, bukan pesta tahun baru.",
+      "Benar: 新年会[しんねんかい] berarti pesta perayaan tahun baru di bulan Januari."
+    ]
   },
   {
     "id": "b40-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "二次会[にじかい] adalah pesta lanjutan (ronde kedua) setelah acara utama seperti 忘年会[ぼうねんかい] selesai."
+    "explain": "二次会[にじかい] adalah pesta lanjutan (ronde kedua) setelah acara utama seperti 忘年会[ぼうねんかい] selesai.",
+    "quickAnswer": "Pesta lanjutan (ronde kedua) ke karaoke setelah bonenkai disebut 「二次会[にじかい]」.",
+    "optionExplains": [
+      "Salah acara: 新年会[しんねんかい] adalah pesta tahun baru (acara tersendiri di Januari), bukan lanjutan bonenkai.",
+      "Benar: 二次会[にじかい] berarti pesta lanjutan/ronde kedua setelah acara utama berakhir.",
+      "Salah acara: 大会[たいかい] berarti turnamen/kejuaraan besar, bukan acara karaoke lanjutan.",
+      "Salah arti: 申[もう]し込[こ]み berarti pendaftaran, bukan acara lanjutan pesta."
+    ]
   },
   {
     "id": "b40-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "大会[たいかい] berarti turnamen, kejuaraan, atau pertemuan besar (misalnya テニスの 大会[たいかい])."
+    "explain": "大会[たいかい] berarti turnamen, kejuaraan, atau pertemuan besar (misalnya テニスの 大会[たいかい]).",
+    "quickAnswer": "Turnamen atau kejuaraan tenis bulan depan memakai 「大会[たいかい]」.",
+    "optionExplains": [
+      "Salah arti: 返事[へんじ] berarti balasan/jawaban, tidak berpasangan dengan 「テニスの」.",
+      "Salah arti: 傷[きず] berarti luka/goresan, tidak cocok untuk ajang latihan tenis.",
+      "Benar: 大会[たいかい] berarti turnamen atau kejuaraan besar (テニスの 大会[たいかい]).",
+      "Salah arti: 裏[うら] berarti sisi belakang, bukan acara pertandingan tenis."
+    ]
   },
   {
     "id": "b40-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "マラソン (marason) berarti lomba lari maraton; sering bergabung menjadi マラソン大会[たいかい]."
+    "explain": "マラソン (marason) berarti lomba lari maraton; sering bergabung menjadi マラソン大会[たいかい].",
+    "quickAnswer": "Lomba lari 10 km di kota memakai 「マラソン」 (マラソン大会).",
+    "optionExplains": [
+      "Salah arti: クラス berarti kelas, tidak membentuk ajang lomba lari 10 km.",
+      "Salah arti: ズボン berarti celana panjang, bukan lomba lari.",
+      "Salah kolokasi: コンテスト dipakai untuk kontes pidato/foto/seni, bukan lomba lari 10 km (マラソン大会).",
+      "Benar: マラソン berarti lomba lari maraton dan berkolokasi menjadi マラソン大会[たいかい]."
+    ]
   },
   {
     "id": "b40-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "コンテスト (kontesuto) berarti kontes atau lomba (misalnya スピーチコンテスト = kontes pidato)."
+    "explain": "コンテスト (kontesuto) berarti kontes atau lomba (misalnya スピーチコンテスト = kontes pidato).",
+    "quickAnswer": "Lomba/kontes pidato menggunakan kata serapan 「コンテスト」 (スピーチコンテスト).",
+    "optionExplains": [
+      "Benar: コンテスト berarti kontes/perlombaan, membentuk kata baku スピーチコンテスト (kontes pidato).",
+      "Salah arti: マラソン berarti lomba lari jarak jauh, tidak cocok setelah スピーチ (pidato).",
+      "Salah kolokasi: テスト berarti ujian/tes sekolah, bukan lomba pidato 「スピーチコンテスト」.",
+      "Salah arti: ズボン berarti celana panjang, tidak ada hubungannya dengan lomba pidato."
+    ]
   },
   {
     "id": "b40-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "表[おもて] berarti sisi depan atau bagian muka (misalnya bagian depan kartu pos atau kertas)."
+    "explain": "表[おもて] berarti sisi depan atau bagian muka (misalnya bagian depan kartu pos atau kertas).",
+    "quickAnswer": "Menulis alamat dan nama penerima pada sisi depan/muka kartu pos → 「表[おもて]」.",
+    "optionExplains": [
+      "Salah posisi: 裏[うら] adalah sisi belakang/balik, tempat isi pesan kartu pos, bukan bagian alamat.",
+      "Salah arti: 傷[きず] berarti goresan/luka, bukan bagian permukaan kartu pos.",
+      "Benar: 表[おもて] berarti sisi depan/bagian muka kartu pos tempat menuliskan nama dan alamat tujuan.",
+      "Salah arti: 返事[へんじ] berarti balasan, bukan sisi muka kartu pos."
+    ]
   },
   {
     "id": "b40-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "裏[うら] adalah sisi belakang atau bagian balik, berpasangan dengan 表[おもて] (sisi depan)."
+    "explain": "裏[うら] adalah sisi belakang atau bagian balik, berpasangan dengan 表[おもて] (sisi depan).",
+    "quickAnswer": "Membalik kertas (ひっくり返[かえ]して) untuk melihat catatan di sisi belakang → 「裏[うら]」.",
+    "optionExplains": [
+      "Salah posisi: 表[おもて] adalah sisi depan; jika harus dibalik dulu, catatannya ada di sisi belakang.",
+      "Benar: 裏[うら] berarti sisi belakang/balik kertas, lawan kata dari 表[おもて].",
+      "Salah posisi: 中[なか] berarti di dalam (kotak/ruangan), bukan sisi balik selembar kertas.",
+      "Salah posisi: 上[うえ] berarti di atas permukaan, tidak membutuhkan membalik kertas."
+    ]
   },
   {
     "id": "b40-21",
@@ -692,7 +832,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "返事[へんじ] berarti balasan atau jawaban atas surat, pesan, atau panggilan."
+    "explain": "返事[へんじ] berarti balasan atau jawaban atas surat, pesan, atau panggilan.",
+    "quickAnswer": "Sudah mengirim email tetapi belum datang balasan → 「返事[へんじ]」.",
+    "optionExplains": [
+      "Salah arti: 間違[まちが]い berarti kesalahan, tidak cocok dengan menunggu respons email.",
+      "Salah arti: 申[もう]し込[こ]み berarti pendaftaran, bukan jawaban dari teman atas email yang dikirim.",
+      "Benar: 返事[へんじ] berarti balasan atau jawaban atas pesan/email/panggilan.",
+      "Salah arti: 成績[せいせき] berarti nilai/prestasi, bukan balasan email."
+    ]
   },
   {
     "id": "b40-22",
@@ -725,7 +872,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "申[もう]し込[こ]み berasal dari kata kerja 申[もう]し込[こ]みます (mendaftar) dan berarti pendaftaran atau aplikasi."
+    "explain": "申[もう]し込[こ]み berasal dari kata kerja 申[もう]し込[こ]みます (mendaftar) dan berarti pendaftaran atau aplikasi.",
+    "quickAnswer": "Mengecek batas waktu pendaftaran wisata di beranda situs → 「申[もう]し込[こ]み」.",
+    "optionExplains": [
+      "Benar: 申[もう]し込[こ]み berarti pendaftaran/pengajuan (旅行[りょこう]の 申[もう]し込[こ]み).",
+      "Salah arti: 返事[へんじ] berarti balasan pesan, bukan pendaftaran paket perjalanan.",
+      "Salah arti: 様子[ようす] berarti keadaan/suasana, tidak memiliki tenggat waktu 「いつまでか」 untuk mendaftar.",
+      "Salah arti: 間違[まちが]い berarti kesalahan, tidak cocok dengan konteks mengecek batas pendaftaran tur."
+    ]
   },
   {
     "id": "b40-23",
@@ -758,7 +912,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "本当[ほんとう] berarti kebenaran atau sungguhan. Sebelum かどうか, kata benda tidak memakai だ."
+    "explain": "本当[ほんとう] berarti kebenaran atau sungguhan. Sebelum かどうか, kata benda tidak memakai だ.",
+    "quickAnswer": "Belum tahu apakah berita itu benar/sungguhan atau tidak → 「本当[ほんとう]」.",
+    "optionExplains": [
+      "Salah konteks: 間違[まちが]い berarti kesalahan; untuk mengecek kebenaran berita dipakai 本当[ほんとう]かどうか.",
+      "Salah konteks: 必要[ひつよう] berarti perlu/dibutuhkan, tidak menanyakan kebenaran berita.",
+      "Salah arti: 傷[きず] berarti goresan/luka, tidak cocok dengan subjek berita.",
+      "Benar: 本当[ほんとう] berarti benar/nyata; langsung diikuti かどうか tanpa だ."
+    ]
   },
   {
     "id": "b40-24",
@@ -791,7 +952,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "間違[まちが]い berarti kesalahan atau kekeliruan (berasal dari kata kerja 間違[まちが]います)."
+    "explain": "間違[まちが]い berarti kesalahan atau kekeliruan (berasal dari kata kerja 間違[まちが]います).",
+    "quickAnswer": "Mengecek apakah ada kesalahan kanji sebelum mengumpulkan laporan → 「間違[まちが]い」.",
+    "optionExplains": [
+      "Salah arti: 傷[きず] berarti goresan/cacat fisik, bukan kesalahan penulisan kanji.",
+      "Benar: 間違[まちが]い berarti kesalahan atau kekeliruan (漢字[かんじ]の 間違[まちが]い).",
+      "Salah arti: 返事[へんじ] berarti balasan, bukan kesalahan dalam laporan.",
+      "Salah arti: 本当[ほんとう] berarti kebenaran, tidak cocok dengan pola 「～が ないかどうか」 pada pengecekan huruf."
+    ]
   },
   {
     "id": "b40-25",
@@ -824,7 +992,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "傷[きず] berarti goresan/cacat pada benda maupun luka kecil pada tubuh."
+    "explain": "傷[きず] berarti goresan/cacat pada benda maupun luka kecil pada tubuh.",
+    "quickAnswer": "Mengecek apakah ada goresan/cacat pada kamera yang dibeli online → 「傷[きず]」.",
+    "optionExplains": [
+      "Salah arti: 間違[まちが]い berarti kesalahan (jawaban/ejaan), bukan cacat fisik pada kamera baru.",
+      "Salah arti: 返事[へんじ] berarti balasan, tidak berada di dalam kotak kamera.",
+      "Salah arti: 成績[せいせき] berarti nilai/prestasi, bukan cacat fisik barang.",
+      "Benar: 傷[きず] berarti goresan, cacat fisik pada benda, atau luka kecil."
+    ]
   },
   {
     "id": "b40-26",
@@ -857,7 +1032,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "ズボン berarti celana panjang dan memakai kata kerja はきます (memakai dari pinggang ke bawah)."
+    "explain": "ズボン berarti celana panjang dan memakai kata kerja はきます (memakai dari pinggang ke bawah).",
+    "quickAnswer": "Pakaian bawahan yang dicoba pakai (はいて みて) dan agak panjang adalah celana → 「ズボン」.",
+    "optionExplains": [
+      "Salah arti: マラソン berarti lomba lari, tidak memakai kata kerja はきます ('memakai celana/sepatu').",
+      "Benar: ズボン berarti celana panjang dan dipasangkan dengan kata kerja はきます.",
+      "Salah arti: コンテスト berarti kontes, bukan pakaian yang bisa diperbaiki panjangnya.",
+      "Salah arti: クラス berarti kelas, bukan pakaian."
+    ]
   },
   {
     "id": "b40-27",
@@ -890,7 +1072,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "高[たか]い berubah menjadi 高[たか]さ untuk menyatakan ketinggian (gunung, gedung, lompatan)."
+    "explain": "高[たか]い berubah menjadi 高[たか]さ untuk menyatakan ketinggian (gunung, gedung, lompatan).",
+    "quickAnswer": "Ketinggian Gunung Fuji (3.776 m) memakai nomina dari 高[たか]い → 「高[たか]さ」.",
+    "optionExplains": [
+      "Salah ukuran: 重[おも]さ berarti berat, tidak diukur dengan satuan meter.",
+      "Salah ukuran: 長[なが]さ berarti panjang (horizontal/benda memanjang), sedangkan gunung memakai ketinggian.",
+      "Benar: 高[たか]い → 高[たか]さ berarti ketinggian (untuk gunung, gedung, lompatan).",
+      "Salah ukuran: 大[おお]きさ berarti ukuran/besarnya secara umum, bukan tinggi 3.776 meter."
+    ]
   },
   {
     "id": "b40-28",
@@ -923,7 +1112,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "重[おも]さ berasal dari 重[おも]い dan berarti beratnya suatu benda, berpasangan dengan 量[はか]ります."
+    "explain": "重[おも]さ berasal dari 重[おも]い dan berarti beratnya suatu benda, berpasangan dengan 量[はか]ります.",
+    "quickAnswer": "Kata benda ukuran yang ditimbang dengan 「量[はか]ります」 di kantor pos adalah berat → 「重[おも]さ」.",
+    "optionExplains": [
+      "Benar: 重[おも]さ berarti beratnya paket, berpasangan tepat dengan 量[はか]って untuk menentukan perangko.",
+      "Salah ukuran: 高[たか]さ berarti ketinggian, bukan sesuatu yang ditimbang dengan 量[はか]ります.",
+      "Salah ukuran: 長[なが]さ berarti panjang (memakai 測[はか]ります), bukan untuk ditimbang.",
+      "Salah ukuran: 大[おお]きさ berarti besarnya ukuran, kurang spesifik untuk kata kerja menimbang 量[はか]ります."
+    ]
   },
   {
     "id": "b40-29",
@@ -956,7 +1152,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Akhiran ～便[びん] dipakai khusus untuk menyebutkan nomor penerbangan pesawat (misalnya 105便[びん])."
+    "explain": "Akhiran ～便[びん] dipakai khusus untuk menyebutkan nomor penerbangan pesawat (misalnya 105便[びん]).",
+    "quickAnswer": "Akhiran untuk nomor penerbangan pesawat adalah 「～便[びん]」 → 「105便[びん]」.",
+    "optionExplains": [
+      "Salah akhiran: ～号[ごう] dipakai untuk nomor kereta Shinkansen atau topan, bukan nomor penerbangan.",
+      "Benar: Akhiran ～便[びん] khusus digunakan untuk nomor penerbangan pesawat (105便[びん]).",
+      "Salah akhiran: ～番[ばん] berarti nomor urut umum/peron, bukan nomor penerbangan pesawat.",
+      "Salah akhiran: ～台[だい] adalah kata bantu hitung jumlah unit kendaraan/mesin, bukan nomor penerbangan."
+    ]
   },
   {
     "id": "b40-30",
@@ -989,7 +1192,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "～号[ごう] dipakai untuk nomor kereta ekspres/Shinkansen (のぞみ25号[ごう]) serta nomor topan (台風[たいふう]10号[ごう])."
+    "explain": "～号[ごう] dipakai untuk nomor kereta ekspres/Shinkansen (のぞみ25号[ごう]) serta nomor topan (台風[たいふう]10号[ごう]).",
+    "quickAnswer": "Akhiran untuk nomor kereta Shinkansen (のぞみ 25号) adalah 「～号[ごう]」.",
+    "optionExplains": [
+      "Salah akhiran: ～便[びん] dipakai untuk nomor penerbangan pesawat, bukan kereta Shinkansen.",
+      "Salah akhiran: ～回[かい] berarti kali (frekuensi), bukan nomor seri kereta.",
+      "Salah akhiran: ～階[かい] berarti lantai gedung, bukan nomor kereta Shinkansen.",
+      "Benar: ～号[ごう] digunakan untuk nomor kereta Shinkansen/ekspres (のぞみ 25号[ごう]) dan nomor topan."
+    ]
   },
   {
     "id": "b40-31",
@@ -1022,7 +1232,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "～以上[いじょう] berarti '～ atau lebih' (termasuk angka batasnya: 20キロ以上[いじょう] = ≥ 20 kg)."
+    "explain": "～以上[いじょう] berarti '～ atau lebih' (termasuk angka batasnya: 20キロ以上[いじょう] = ≥ 20 kg).",
+    "quickAnswer": "Berat 20 kg atau lebih (≥ 20 kg) memakai 「20キロ 以上[いじょう]」.",
+    "optionExplains": [
+      "Benar: ～以上[いじょう] berarti '～ atau lebih' (inklusif ≥ 20 kg) sehingga butuh biaya tambahan.",
+      "Salah arah: ～以下[いか] berarti '～ atau kurang' (≤ 20 kg).",
+      "Salah nuansa: ～以内[いない] berarti 'dalam batas maksimal ～' (kurang dari atau sama dengan).",
+      "Salah arti: ～以外[いがい] berarti 'selain ～', bukan batas berat 20 kg ke atas."
+    ]
   },
   {
     "id": "b40-32",
@@ -1055,7 +1272,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "～以下[いか] berarti '～ atau kurang' (termasuk angka batasnya: 120センチ以下[いか] = ≤ 120 cm)."
+    "explain": "～以下[いか] berarti '～ atau kurang' (termasuk angka batasnya: 120センチ以下[いか] = ≤ 120 cm).",
+    "quickAnswer": "Tinggi badan 120 cm atau kurang (≤ 120 cm) memakai 「120センチ 以下[いか]」.",
+    "optionExplains": [
+      "Salah arah: ～以上[いじょう] berarti 120 cm atau lebih (tidak logis melarang anak tinggi naik wahana anak).",
+      "Salah arti: 以前[いぜん] berarti sebelum (waktu di masa lampau), bukan ukuran tinggi badan.",
+      "Benar: ～以下[いか] berarti '～ atau kurang' (≤ 120 cm tidak boleh naik wahana demi keamanan).",
+      "Salah arti: 以後[いご] berarti setelah/sejak (waktu), bukan ukuran tinggi badan."
+    ]
   },
   {
     "id": "b40-33",
@@ -1087,7 +1311,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "成績[せいせき] berarti nilai atau hasil prestasi belajar/kerja (kosakata penekanan Edisi 2 Bab 40)."
+    "explain": "成績[せいせき] berarti nilai atau hasil prestasi belajar/kerja (kosakata penekanan Edisi 2 Bab 40).",
+    "quickAnswer": "Hasil atau nilai tes yang bagus (Ed. 2 Bab 40) memakai 「成績[せいせき]」.",
+    "optionExplains": [
+      "Salah arti: 様子[ようす] berarti keadaan/suasana, bukan skor atau nilai ujian.",
+      "Benar: 成績[せいせき] (Ed. 2) berarti nilai/hasil prestasi belajar.",
+      "Salah arti: 返事[へんじ] berarti balasan pesan, bukan nilai tes.",
+      "Salah arti: 申[もう]し込[こ]み berarti pendaftaran, bukan nilai hasil tes."
+    ]
   },
   {
     "id": "b40-34",
@@ -1119,7 +1350,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "様子[ようす] berarti kondisi, keadaan, atau gelagat/suasana seseorang maupun situasi (kosakata Edisi 2 Bab 40)."
+    "explain": "様子[ようす] berarti kondisi, keadaan, atau gelagat/suasana seseorang maupun situasi (kosakata Edisi 2 Bab 40).",
+    "quickAnswer": "Khawatir dengan keadaan/kondisi teman yang murung (Ed. 2 Bab 40) memakai 「様子[ようす]」.",
+    "optionExplains": [
+      "Benar: 様子[ようす] berarti keadaan, kondisi, atau gelagat seseorang yang dikhawatirkan.",
+      "Salah arti: 成績[せいせき] berarti nilai/prestasi, bukan kondisi umum teman yang tampak tak bersemangat.",
+      "Salah arti: 長[なが]さ berarti panjang ukuran fisik, tidak cocok untuk kondisi teman.",
+      "Salah arti: 重[おも]さ berarti berat ukuran fisik, bukan keadaan teman."
+    ]
   },
   {
     "id": "b40-35",
@@ -1151,7 +1389,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "ところで berarti 'ngomong-ngomong' dan digunakan untuk mengalihkan pembicaraan ke topik lain."
+    "explain": "ところで berarti 'ngomong-ngomong' dan digunakan untuk mengalihkan pembicaraan ke topik lain.",
+    "quickAnswer": "Kata sambung untuk beralih ke topik baru ('ngomong-ngomong', Ed. 2) adalah 「ところで」.",
+    "optionExplains": [
+      "Salah fungsi: さあ berarti 'entahlah / ayo', tidak dipakai untuk berpindah ke topik baru.",
+      "Salah fungsi: 本当[ほんとう]に berarti 'sungguh/benar-benar', bukan penanda pindah topik.",
+      "Salah fungsi: どうでしょうか berarti 'bagaimana ya?', merupakan pertanyaan, bukan pengalih topik.",
+      "Benar: ところで berarti 'ngomong-ngomong' dan digunakan untuk beralih ke topik pembicaraan baru."
+    ]
   },
   {
     "id": "b40-36",
@@ -1184,7 +1429,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum か pada pertanyaan sisipan, kata kerja wajib diubah ke Bentuk Biasa (始[はじ]まる, bukan 始[はじ]まります)."
+    "explain": "Sebelum か pada pertanyaan sisipan, kata kerja wajib diubah ke Bentuk Biasa (始[はじ]まる, bukan 始[はじ]まります).",
+    "quickAnswer": "Sebelum 「か」 pada pertanyaan sisipan wajib memakai Bentuk Biasa → 「始[はじ]まる」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan ます (始[はじ]まります) tidak dipakai di dalam klausa pertanyaan sisipan sebelum か.",
+      "Salah bentuk: Bentuk-て (始[はじ]まって) tidak dapat langsung disambung ke か.",
+      "Benar: Sebelum か pada pertanyaan sisipan wajib bentuk biasa kamus → 何時[なんじ]に 始[はじ]まるか.",
+      "Salah bentuk/makna: 「始[はじ]まらないで」 berarti 'tanpa mulai', tidak gramatikal sebelum か."
+    ]
   },
   {
     "id": "b40-37",
@@ -1217,7 +1469,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Pertanyaan sisipan peristiwa lampau menggunakan bentuk lampau biasa (V-た): だれが 割[わ]ったか."
+    "explain": "Pertanyaan sisipan peristiwa lampau menggunakan bentuk lampau biasa (V-た): だれが 割[わ]ったか.",
+    "quickAnswer": "Pertanyaan sisipan peristiwa lampau memakai V-た + か → 「割[わ]った」.",
+    "optionExplains": [
+      "Benar: Kejadian yang sudah terjadi memakai bentuk biasa lampau V-た → だれが 割[わ]ったか.",
+      "Salah bentuk: Bentuk sopan ました tidak dipakai di dalam klausa pertanyaan sisipan sebelum か.",
+      "Salah bentuk: Bentuk-て (割[わ]って) tidak dapat langsung diikuti partikel か.",
+      "Salah sambungan: Jangan menyisipkan pembenda の sebelum か (割[わ]るの + か salah di pola ini)."
+    ]
   },
   {
     "id": "b40-38",
@@ -1250,7 +1509,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif lampau biasa dari 来[き]ます (Golongan III) adalah 来[こ]なかった (bukan 来[き]ない)."
+    "explain": "Bentuk negatif lampau biasa dari 来[き]ます (Golongan III) adalah 来[こ]なかった (bukan 来[き]ない).",
+    "quickAnswer": "Negatif lampau biasa dari 「来[き]ます」 (Gol. III) sebelum 「か」 adalah 「来[こ]なかった」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan ませんでした tidak boleh digunakan sebelum か pada pertanyaan sisipan.",
+      "Salah kala: 来[き]ない salah bacaan (harusnya 来[こ]ない) dan kala non-lampau, tidak sesuai peristiwa kemarin/lalu.",
+      "Benar: Bentuk negatif lampau biasa dari 来[き]ます adalah 来[こ]なかった, langsung diikuti か.",
+      "Salah bentuk: 来[こ]なく tidak lengkap dan tidak bisa langsung diikuti か."
+    ]
   },
   {
     "id": "b40-39",
@@ -1283,7 +1549,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "KS-い langsung disambung ke か tanpa です maupun だ: どのぐらい 遠[とお]いか."
+    "explain": "KS-い langsung disambung ke か tanpa です maupun だ: どのぐらい 遠[とお]いか.",
+    "quickAnswer": "Kata sifat-い sebelum 「か」 langsung memakai bentuk dasar tanpa です/だ → 「遠[とお]い」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan です tidak dipakai di dalam klausa sisipan sebelum か.",
+      "Benar: Kata sifat-い langsung diikuti か (どのぐらい 遠[とお]いか).",
+      "Salah bentuk: Kata sifat-い tidak pernah diikuti だ (遠[とお]いだ salah).",
+      "Salah bentuk: Bentuk adverbia 遠[とお]く tidak dapat langsung disambung ke か."
+    ]
   },
   {
     "id": "b40-40",
@@ -1316,7 +1589,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk lampau biasa dari KS-い 難[むずか]しい adalah 難[むずか]しかった, lalu langsung diikuti か."
+    "explain": "Bentuk lampau biasa dari KS-い 難[むずか]しい adalah 難[むずか]しかった, lalu langsung diikuti か.",
+    "quickAnswer": "Lampau biasa KS-い 「難[むずか]しい」 sebelum 「か」 adalah 「難[むずか]しかった」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan でした tidak dipakai di dalam klausa sisipan sebelum か.",
+      "Salah konjugasi: KS-い tidak pernah ditambah だ (難[むずか]しいだ salah).",
+      "Salah konjugasi: Lampau KS-い adalah ～かった, bukan ～いだった.",
+      "Benar: Bentuk lampau biasa KS-い 難[むずか]しかった langsung diikuti か."
+    ]
   },
   {
     "id": "b40-41",
@@ -1349,7 +1629,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam kalimat tanya sisipan sebelum か, KS-な dan Kata Benda membuang だ (serta tidak memakai な): どの 店[みせ]が 一番[いちばん] 有名[ゆうめい]か."
+    "explain": "Dalam kalimat tanya sisipan sebelum か, KS-な dan Kata Benda membuang だ (serta tidak memakai な): どの 店[みせ]が 一番[いちばん] 有名[ゆうめい]か.",
+    "quickAnswer": "Kata sifat-な sebelum 「か」 wajib membuang だ dan な → 「有名[ゆうめい]」.",
+    "optionExplains": [
+      "Salah sambungan: Sebelum か dalam pertanyaan sisipan, KS-な tidak boleh memakai だ.",
+      "Benar: KS-な 有名[ゆうめい] membuang だ dan langsung diikuti か (一番[いちばん] 有名[ゆうめい]か).",
+      "Salah sambungan: Di depan か tidak memakai な (な hanya di depan kata benda/の/ので).",
+      "Salah bentuk: Bentuk sopan です tidak dipakai di dalam klausa sisipan sebelum か."
+    ]
   },
   {
     "id": "b40-42",
@@ -1382,7 +1669,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata tanya atau Kata Benda sebelum か tidak memakai だ, な, maupun の: langsung 「いつか」."
+    "explain": "Kata tanya atau Kata Benda sebelum か tidak memakai だ, な, maupun の: langsung 「いつか」.",
+    "quickAnswer": "Kata tanya/Kata benda sebelum 「か」 tidak memakai だ, な, atau の → langsung 「いつか」.",
+    "optionExplains": [
+      "Salah sambungan: Sebelum か pada pertanyaan sisipan, だ wajib dibuang.",
+      "Salah sambungan: Kata tanya/Kata benda tidak memakai な sebelum か.",
+      "Salah sambungan: Tidak memakai の sebelum か pada pola pertanyaan sisipan.",
+      "Benar: Kata tanya 「いつ」 langsung bertemu 「か」 tanpa だ, な, maupun の → いつか."
+    ]
   },
   {
     "id": "b40-43",
@@ -1415,7 +1709,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Hanya だ (non-lampau positif) yang dibuang sebelum か. Untuk lampau Kata Benda/KS-な, だった tetap dipakai: 何日[なんにち]だったか."
+    "explain": "Hanya だ (non-lampau positif) yang dibuang sebelum か. Untuk lampau Kata Benda/KS-な, だった tetap dipakai: 何日[なんにち]だったか.",
+    "quickAnswer": "Bentuk lampau kata benda sebelum 「か」 tetap memakai 「だった」 → 「何日[なんにち]だったか」.",
+    "optionExplains": [
+      "Benar: Hanya だ non-lampau yang dibuang; untuk lampau (先月[せんげつ]), だった tetap dipakai → 何日[なんにち]だったか.",
+      "Salah kala & aturan: Selain salah kala (bulan lalu), だ non-lampau tidak boleh dipakai sebelum か.",
+      "Salah bentuk: Bentuk sopan でした tidak dipakai dalam klausa sisipan sebelum か.",
+      "Salah bentuk: な bukan penanda waktu lampau dan tidak boleh dipakai sebelum か."
+    ]
   },
   {
     "id": "b40-44",
@@ -1448,7 +1749,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "いくら adalah kata tanya, jadi langsung diikuti か tanpa だ dan tanpa どうか: いくらか."
+    "explain": "いくら adalah kata tanya, jadi langsung diikuti か tanpa だ dan tanpa どうか: いくらか.",
+    "quickAnswer": "Kata tanya 「いくら」 langsung diikuti 「か」 tanpa だ maupun どうか → 「いくらか」.",
+    "optionExplains": [
+      "Salah sambungan: Kata tanya いくら tidak boleh ditambah だ sebelum か.",
+      "Salah aturan: Karena いくら adalah kata tanya, dilarang digabung dengan かどうか.",
+      "Benar: Kata tanya いくら langsung disambung ke か → この ズボンが いくらか.",
+      "Salah sambungan: Kata tanya いくら tidak memakai な sebelum か."
+    ]
   },
   {
     "id": "b40-45",
@@ -1481,7 +1789,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Dengan kata tanya どこで, bentuk yang tepat adalah bentuk biasa する + か (tanpa ます dan tanpa どうか)."
+    "explain": "Dengan kata tanya どこで, bentuk yang tepat adalah bentuk biasa する + か (tanpa ます dan tanpa どうか).",
+    "quickAnswer": "Pertanyaan sisipan dengan kata tanya 「どこで」 memakai bentuk biasa + か → 「どこで する」.",
+    "optionExplains": [
+      "Benar: Dengan kata tanya どこで, gunakan bentuk kamus biasa する + か → どこで するか.",
+      "Salah bentuk: Bentuk sopan します tidak dipakai dalam klausa sisipan sebelum か.",
+      "Salah bentuk: Bentuk-て (して) tidak dapat langsung disambung ke か.",
+      "Salah aturan: Kalimat berkemungkinan kata tanya (どこで) tidak boleh memakai かどうか."
+    ]
   },
   {
     "id": "b40-46",
@@ -1514,7 +1829,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena diawali 今[いま] (sekarang), dipakai bentuk sedang berlangsung biasa: 起[お]きて いる + か."
+    "explain": "Karena diawali 今[いま] (sekarang), dipakai bentuk sedang berlangsung biasa: 起[お]きて いる + か.",
+    "quickAnswer": "Kejadian yang sedang berlangsung sekarang memakai bentuk biasa 「～て いる」 + か → 「起[お]きて いる」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan います tidak dipakai dalam klausa sisipan sebelum か.",
+      "Salah bentuk: Bentuk-て (起[お]きて いて) tidak dapat langsung diikuti か.",
+      "Benar: Dengan penanda 今[いま], dipakai bentuk biasa sedang berlangsung 起[お]きて いる + か.",
+      "Salah kala: Bentuk lampau 起[お]きて いた tidak sesuai dengan keterangan waktu 今[いま] (sekarang)."
+    ]
   },
   {
     "id": "b40-47",
@@ -1547,7 +1869,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata tanya どちら dan KS-な 便利[べんり] keduanya menuntut bentuk tanpa だ dan tanpa どうか: 「どちらの ほうが 便利[べんり]か」."
+    "explain": "Kata tanya どちら dan KS-な 便利[べんり] keduanya menuntut bentuk tanpa だ dan tanpa どうか: 「どちらの ほうが 便利[べんり]か」.",
+    "quickAnswer": "Kata tanya 「どちら」 + KS-な 「便利[べんり]」 membuang だ dan tidak memakai どうか → 「便利[べんり]」.",
+    "optionExplains": [
+      "Salah sambungan: KS-な 便利[べんり] harus membuang だ sebelum か.",
+      "Salah sambungan: KS-な tidak memakai な sebelum か.",
+      "Salah aturan: Ada kata tanya どちら sehingga dilarang memakai かどうか (wajib か saja).",
+      "Benar: 「どちらの ほうが 便利[べんり]」 langsung diikuti か tanpa だ dan tanpa どうか."
+    ]
   },
   {
     "id": "b40-48",
@@ -1580,7 +1909,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menanyakan nomor penerbangan pesawat dalam kalimat sisipan, dipakai kata tanya 何便[なんびん] (penerbangan berapa)."
+    "explain": "Untuk menanyakan nomor penerbangan pesawat dalam kalimat sisipan, dipakai kata tanya 何便[なんびん] (penerbangan berapa).",
+    "quickAnswer": "Menanyakan nomor penerbangan pesawat memakai kata tanya 「何便[なんびん]」.",
+    "optionExplains": [
+      "Salah kata tanya: 何号[なんごう] dipakai untuk nomor kereta Shinkansen atau topan, bukan pesawat.",
+      "Benar: 何便[なんびん] adalah kata tanya khusus untuk menanyakan nomor penerbangan pesawat.",
+      "Salah kata tanya: 何回[なんかい] menanyakan berapa kali frekuensi, bukan nomor penerbangan yang dinaiki.",
+      "Salah kata tanya: 何枚[なんまい] menanyakan jumlah lembaran benda tipis, bukan penerbangan."
+    ]
   },
   {
     "id": "b40-49",
@@ -1613,7 +1949,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena partikel か sudah ada di luar garis kosong (＿＿＿＿ か), bagian kosong diisi 「どんな 人[ひと]」 tanpa だ dan tanpa menggandakan か."
+    "explain": "Karena partikel か sudah ada di luar garis kosong (＿＿＿＿ か), bagian kosong diisi 「どんな 人[ひと]」 tanpa だ dan tanpa menggandakan か.",
+    "quickAnswer": "Partikel 「か」 sudah ada di luar garis kosong, jadi cukup 「どんな 人[ひと]」 tanpa だ dan tanpa ulang か.",
+    "optionExplains": [
+      "Salah sambungan: Kata benda 人[ひと] tidak boleh memakai だ sebelum か.",
+      "Salah sambungan: Kata benda tidak memakai な sebelum か.",
+      "Salah duplikasi: Karena か sudah tertulis di luar celah (＿＿＿＿ か), menuliskan か lagi menjadi ganda.",
+      "Benar: 「どんな 人[ひと]」 membuang だ dan menyambung tepat ke か yang sudah tersedia di kalimat."
+    ]
   },
   {
     "id": "b40-50",
@@ -1646,7 +1989,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk kamus/biasa dari 参加[さんか]できます adalah 参加[さんか]できる, langsung diikuti か."
+    "explain": "Bentuk kamus/biasa dari 参加[さんか]できます adalah 参加[さんか]できる, langsung diikuti か.",
+    "quickAnswer": "Bentuk biasa potensial 「参加[さんか]できます」 sebelum 「か」 adalah 「参加[さんか]できる」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan できます tidak dipakai sebelum か dalam klausa sisipan.",
+      "Salah bentuk: Bentuk-て (できて) tidak dapat langsung menyambung ke か.",
+      "Benar: Bentuk kamus biasa 参加[さんか]できる langsung disambung ke か → 何人[なんにん] 参加[さんか]できるか.",
+      "Salah bentuk: Kata kerja tidak pernah ditambah だ (参加[さんか]できるだ salah)."
+    ]
   },
   {
     "id": "b40-51",
@@ -1679,7 +2029,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam bahasa Jepang, kata tanya yang berfungsi sebagai subjek (だれ, 何[なに], どれ) selalu memakai partikel が, termasuk di dalam pertanyaan sisipan (だれが 来[く]るか, bukan だれは)."
+    "explain": "Dalam bahasa Jepang, kata tanya yang berfungsi sebagai subjek (だれ, 何[なに], どれ) selalu memakai partikel が, termasuk di dalam pertanyaan sisipan (だれが 来[く]るか, bukan だれは).",
+    "quickAnswer": "Kata tanya subjek (だれ, 何[なに], どれ) selalu memakai partikel 「が」, tidak pernah 「は」.",
+    "optionExplains": [
+      "Benar: Kata tanya subjek seperti だれ selalu mengambil partikel が (tidak boleh だれは), termasuk di klausa sisipan.",
+      "Salah alasan: Golongan kata kerja utama 知[し]って います tidak menentukan partikel subjek untuk だれ.",
+      "Salah alasan: Partikel lain (に, で, を) boleh saja ada di klausa berujung か; hanya subjek kata tanya yang wajib が.",
+      "Salah alasan: Kata kerja 来[く]る tentu saja berpasangan dengan orang (penanda subjeknya が)."
+    ]
   },
   {
     "id": "b40-52",
@@ -1712,7 +2069,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk pertanyaan tanpa kata tanya ('apakah hadir atau tidak'), gunakan bentuk biasa + かどうか: 出席[しゅっせき]するかどうか."
+    "explain": "Untuk pertanyaan tanpa kata tanya ('apakah hadir atau tidak'), gunakan bentuk biasa + かどうか: 出席[しゅっせき]するかどうか.",
+    "quickAnswer": "Pertanyaan ya/tidak tanpa kata tanya memakai Bentuk Biasa + かどうか → 「出席[しゅっせき]する」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan します tidak boleh dipakai sebelum かどうか.",
+      "Benar: Bentuk biasa kamus 出席[しゅっせき]する + かどうか menanyakan apakah hadir atau tidak.",
+      "Salah bentuk: Bentuk-て (して) tidak dapat langsung disambung ke かどうか.",
+      "Salah bentuk: Kata kerja tidak pernah ditambah だ (出席[しゅっせき]するだ salah)."
+    ]
   },
   {
     "id": "b40-53",
@@ -1745,7 +2109,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menanyakan apakah sesuatu sudah terjadi atau belum, pakai bentuk lampau biasa V-た + かどうか: 届[とど]いたかどうか."
+    "explain": "Untuk menanyakan apakah sesuatu sudah terjadi atau belum, pakai bentuk lampau biasa V-た + かどうか: 届[とど]いたかどうか.",
+    "quickAnswer": "Menanyakan apakah email sudah sampai atau belum memakai bentuk biasa lampau V-た → 「届[とど]いた」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan ました tidak dipakai sebelum かどうか.",
+      "Salah bentuk: Bentuk-て (届[とど]いて) tidak dapat langsung diikuti かどうか.",
+      "Benar: Bentuk lampau biasa 届[とど]いた + かどうか menanyakan apakah sudah sampai atau belum.",
+      "Salah sambungan: Tidak memakai の sebelum かどうか (届[とど]くのかどうか bukan bentuk dasar soal ini)."
+    ]
   },
   {
     "id": "b40-54",
@@ -1778,7 +2149,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "KS-い langsung diikuti かどうか tanpa だ maupun です: いいかどうか."
+    "explain": "KS-い langsung diikuti かどうか tanpa だ maupun です: いいかどうか.",
+    "quickAnswer": "Kata sifat-い sebelum 「かどうか」 langsung memakai bentuk dasar tanpa だ/です → 「いい」.",
+    "optionExplains": [
+      "Salah bentuk: Kata sifat-い tidak pernah diikuti だ (いいだ salah).",
+      "Benar: KS-い いい langsung diikuti かどうか → サイズが いいかどうか.",
+      "Salah bentuk: Bentuk sopan です tidak boleh dipakai di dalam klausa sisipan sebelum かどうか.",
+      "Salah jenis kata: よさ adalah nomina ('kebaikan'), sedangkan sebelum かどうか memakai predikat biasa いい."
+    ]
   },
   {
     "id": "b40-55",
@@ -1811,7 +2189,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Sama seperti sebelum か, sebelum かどうか pun KS-な dan KB wajib membuang だ: 危険[きけん]かどうか."
+    "explain": "Sama seperti sebelum か, sebelum かどうか pun KS-な dan KB wajib membuang だ: 危険[きけん]かどうか.",
+    "quickAnswer": "Kata sifat-な 「危険[きけん]」 sebelum 「かどうか」 membuang だ dan な → 「危険[きけん]」.",
+    "optionExplains": [
+      "Benar: KS-な membuang だ dan langsung diikuti かどうか → 危険[きけん]かどうか.",
+      "Salah sambungan: Sebelum かどうか, だ pada KS-な wajib dihilangkan (危険[きけん]だかどうか salah).",
+      "Salah sambungan: KS-な tidak memakai な sebelum かどうか.",
+      "Salah sambungan: KS-な tidak memakai の sebelum かどうか."
+    ]
   },
   {
     "id": "b40-56",
@@ -1844,7 +2229,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata Benda 「休[やす]み」 langsung diikuti かどうか tanpa だ: 休[やす]みかどうか."
+    "explain": "Kata Benda 「休[やす]み」 langsung diikuti かどうか tanpa だ: 休[やす]みかどうか.",
+    "quickAnswer": "Kata benda 「休[やす]み」 sebelum 「かどうか」 membuang だ → 「休[やす]み」.",
+    "optionExplains": [
+      "Salah sambungan: Kata benda wajib membuang だ sebelum かどうか (休[やす]みだかどうか salah).",
+      "Salah sambungan: Kata benda tidak memakai な sebelum かどうか (な hanya sebelum pembenda の/ので).",
+      "Salah bentuk: Bentuk sopan です tidak dipakai di dalam klausa sisipan sebelum かどうか.",
+      "Benar: Kata benda 休[やす]み langsung diikuti かどうか tanpa だ → 休[やす]みかどうか."
+    ]
   },
   {
     "id": "b40-57",
@@ -1877,7 +2269,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa dari ありません adalah ない, sehingga terbentuk 「間違[まちが]いが ないかどうか」."
+    "explain": "Bentuk biasa dari ありません adalah ない, sehingga terbentuk 「間違[まちが]いが ないかどうか」.",
+    "quickAnswer": "Bentuk negatif biasa 「ありません」 sebelum 「かどうか」 adalah 「ない」 → 「間違[まちが]いが ないかどうか」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan ありません tidak dipakai sebelum かどうか.",
+      "Salah bentuk: Bentuk adverbia なく tidak dapat disambung langsung ke かどうか.",
+      "Benar: Bentuk biasa dari ありません adalah ない → 間違[まちが]いが ないかどうか.",
+      "Salah bentuk: Kata sifat/negatif ない tidak pernah diikuti だ (ないだ salah)."
+    ]
   },
   {
     "id": "b40-58",
@@ -1910,7 +2309,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "「要[い]ります」 diubah ke bentuk kamus 「要[い]る」 lalu ditambah かどうか."
+    "explain": "「要[い]ります」 diubah ke bentuk kamus 「要[い]る」 lalu ditambah かどうか.",
+    "quickAnswer": "Gabungan pola Bab 40 mengubah 「要[い]ります」 menjadi bentuk kamus 「要[い]る」 + かどうか.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan 要[い]ります tidak boleh diletakkan sebelum かどうか.",
+      "Salah kala: Kalimat asal berbentuk kini/kebiasaan (要[い]ります), bukan lampau (要[い]った).",
+      "Salah aturan: Ada kata tanya どうして yang terlarang digabung dengan かどうか dan tidak ada di kalimat asal.",
+      "Benar: Bentuk kamus 要[い]る langsung disambung ke かどうか → パスポートが 要[い]るかどうか."
+    ]
   },
   {
     "id": "b40-59",
@@ -1943,7 +2349,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk ～たい berkonjugasi seperti KS-い, sehingga langsung menjadi 「行[い]きたいかどうか」."
+    "explain": "Bentuk ～たい berkonjugasi seperti KS-い, sehingga langsung menjadi 「行[い]きたいかどうか」.",
+    "quickAnswer": "Bentuk 「～たい」 berkonjugasi seperti KS-い, sehingga langsung menjadi 「行[い]きたいかどうか」.",
+    "optionExplains": [
+      "Benar: Bentuk keinginan 行[い]きたい langsung diikuti かどうか tanpa だ maupun です.",
+      "Salah bentuk: Akhiran ～たい tidak pernah ditambah だ (行[い]きたいだ salah).",
+      "Salah bentuk: Bentuk-て (行[い]きたくて) tidak dapat disambung ke かどうか.",
+      "Salah bentuk: Bentuk sopan です tidak dipakai sebelum かどうか."
+    ]
   },
   {
     "id": "b40-60",
@@ -1976,7 +2389,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata Benda 「もの」 langsung disambung ke かどうか tanpa だ: 「あったものかどうか」."
+    "explain": "Kata Benda 「もの」 langsung disambung ke かどうか tanpa だ: 「あったものかどうか」.",
+    "quickAnswer": "Kata benda 「もの」 sebelum 「かどうか」 membuang だ → 「あった ものかどうか」.",
+    "optionExplains": [
+      "Salah sambungan: Kata benda もの wajib membuang だ sebelum かどうか.",
+      "Benar: Kata benda もの langsung diikuti かどうか tanpa だ → あった ものかどうか.",
+      "Salah sambungan: Kata benda tidak memakai な sebelum かどうか.",
+      "Salah sambungan: Bentuk-て で tidak bisa menyambung ke かどうか."
+    ]
   },
   {
     "id": "b40-61",
@@ -2009,7 +2429,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola ～か / ～かどうか sering ditutup dengan kata kerja informasi/ingatan seperti 覚[おぼ]えて いません (tidak ingat), わかりません, 確[たし]かめます."
+    "explain": "Pola ～か / ～かどうか sering ditutup dengan kata kerja informasi/ingatan seperti 覚[おぼ]えて いません (tidak ingat), わかりません, 確[たし]かめます.",
+    "quickAnswer": "Klausa sisipan 「～かどうか」 ditutup kata kerja pengetahuan/ingatan/pengecekan → 「覚[おぼ]えて いません」.",
+    "optionExplains": [
+      "Salah konteks: 買[か]いました (membeli) tidak nyambung dengan pertanyaan sisipan apakah lampu dimatikan atau tidak.",
+      "Salah konteks: 飲[の]みました (minum) tidak bisa mengambil klausa sisipan 「電気[でんき]を 消[け]したかどうか」.",
+      "Salah konteks: 走[はし]りました (berlari) tidak berhubungan dengan mengingat apakah lampu sudah dimatikan.",
+      "Benar: Klausa ～かどうか tepat ditutup kata kerja informasi/ingatan seperti 覚[おぼ]えて いません ('saya tidak ingat')."
+    ]
   },
   {
     "id": "b40-62",
@@ -2042,7 +2469,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "いらっしゃいます (Golongan I spesial) memiliki bentuk lampau biasa 「いらっしゃった」, sehingga menjadi 「いらっしゃったかどうか」."
+    "explain": "いらっしゃいます (Golongan I spesial) memiliki bentuk lampau biasa 「いらっしゃった」, sehingga menjadi 「いらっしゃったかどうか」.",
+    "quickAnswer": "Bentuk lampau biasa dari 「いらっしゃいます」 adalah 「いらっしゃった」 + かどうか.",
+    "optionExplains": [
+      "Benar: いらっしゃいます bentuk lampau biasanya adalah いらっしゃった, langsung diikuti かどうか.",
+      "Salah bentuk: Bentuk sopan いらっしゃいました tidak dipakai sebelum かどうか.",
+      "Salah bentuk: Bentuk-て (いらっしゃって) tidak dapat disambung ke かどうか.",
+      "Salah sambungan: Tidak memakai の sebelum かどうか (いらっしゃるの + かどうか salah)."
+    ]
   },
   {
     "id": "b40-63",
@@ -2075,7 +2509,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menguji apakah mesin bekerja dengan benar, dipakai 「使[つか]って みます」 (mencoba memakai)."
+    "explain": "Untuk menguji apakah mesin bekerja dengan benar, dipakai 「使[つか]って みます」 (mencoba memakai).",
+    "quickAnswer": "Mencoba memakai mesin untuk mengecek kerjanya menggunakan pola Bab 40 「使[つか]って みます」.",
+    "optionExplains": [
+      "Salah makna/tulisan: 「～て 見[み]ています」 memakai kanji 見 (melihat dengan mata), bukan kata bantu mencoba みます.",
+      "Benar: Pola V-て みます (ditulis dengan hiragana みます) berarti mencoba melakukan untuk mengetahui hasilnya.",
+      "Salah pola: ～て しまいます menyatakan selesai tuntas atau penyesalan, bukan mencoba memakai.",
+      "Salah pola: ～て おきます berarti melakukan persiapan terlebih dahulu, bukan mencoba memakai."
+    ]
   },
   {
     "id": "b40-64",
@@ -2108,7 +2549,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-な (好[す]き［な］) wajib membuang だ dan な sebelum かどうか: 「好[す]きかどうか」."
+    "explain": "KS-な (好[す]き［な］) wajib membuang だ dan な sebelum かどうか: 「好[す]きかどうか」.",
+    "quickAnswer": "KS-な 「好[す]き」 wajib membuang だ dan な sebelum 「かどうか」 → 「好[す]きかどうか」.",
+    "optionExplains": [
+      "Salah aturan: KS-な tidak boleh menyisakan だ sebelum かどうか (好[す]きだかどうか salah).",
+      "Salah aturan: KS-な tidak boleh memakai な sebelum かどうか (好[す]きなかどうか salah).",
+      "Benar: KS-な 好[す]き membuang だ/な dan langsung bertemu かどうか → 好[す]きかどうか.",
+      "Salah bentuk: Bentuk sopan です tidak boleh berada di dalam klausa sisipan sebelum かどうか."
+    ]
   },
   {
     "id": "b40-65",
@@ -2141,7 +2589,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata tanya/KB sebelum 「か」 pada pertanyaan sisipan tidak boleh memakai 「だ」 maupun 「です」: 「ミラーさんの 国[くに]は どこか、覚[おぼ]えて いません。」"
+    "explain": "Kata tanya/KB sebelum 「か」 pada pertanyaan sisipan tidak boleh memakai 「だ」 maupun 「です」: 「ミラーさんの 国[くに]は どこか、覚[おぼ]えて いません。」",
+    "quickAnswer": "Kata tanya/KB sebelum 「か」 tidak boleh memakai 「だ」 atau 「です」 → 「国[くに]は どこか」.",
+    "optionExplains": [
+      "Salah aturan: Ada だ yang terlarang sebelum か pada いつだか.",
+      "Salah aturan: Ada だ yang terlarang sebelum か pada どこだか.",
+      "Benar: Kata tanya どこ langsung diikuti か tanpa だ maupun です → ミラーさんの 国[くに]は どこか.",
+      "Salah bentuk: Bentuk sopan です tidak boleh dipakai pada klausa pertanyaan sisipan (どこですか、覚えていません salah)."
+    ]
   },
   {
     "id": "b40-66",
@@ -2174,7 +2629,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Kalimat dengan kata tanya 「だれが」 tidak boleh memakai 「かどうか」 (hanya memakai 「か」), dan kata tanya subjek wajib memakai partikel 「が」."
+    "explain": "Kalimat dengan kata tanya 「だれが」 tidak boleh memakai 「かどうか」 (hanya memakai 「か」), dan kata tanya subjek wajib memakai partikel 「が」.",
+    "quickAnswer": "Ada kata tanya 「だれ」 → pakai 「が」 (bukan は) dan pakai 「か」 saja (dilarang 「かどうか」).",
+    "optionExplains": [
+      "Salah aturan: Kata tanya だれ tidak boleh digabung dengan かどうか (wajib か saja).",
+      "Salah bentuk: Tidak pernah ada partikel だ di belakang か (かだ salah).",
+      "Salah partikel: Kata tanya subjek だれ tidak boleh memakai partikel は; wajib が.",
+      "Benar: だれが + bentuk biasa + か memenuhi kedua aturan: partikel subjek が dan hanya memakai か."
+    ]
   },
   {
     "id": "b40-67",
@@ -2207,7 +2669,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Kalimat 「何時[なんじ]に 出発[しゅっぱつ]するかどうか」 SALAH karena menggabungkan kata tanya 「何時[なんじ]」 dengan 「かどうか」. Seharusnya cukup 「何時[なんじ]に 出発[しゅっぱつ]するか」."
+    "explain": "Kalimat 「何時[なんじ]に 出発[しゅっぱつ]するかどうか」 SALAH karena menggabungkan kata tanya 「何時[なんじ]」 dengan 「かどうか」. Seharusnya cukup 「何時[なんじ]に 出発[しゅっぱつ]するか」.",
+    "quickAnswer": "Menggabungkan kata tanya 「何時[なんじ]」 dengan 「かどうか」 adalah SALAH; cukup 「何時[なんじ]に 出発[しゅっぱつ]するか」.",
+    "optionExplains": [
+      "Salah pilihan (kalimat benar): Tidak ada kata tanya, sehingga pemakaian かどうか sudah tepat.",
+      "Benar (kalimat yang SALAH): Kata tanya 何時[なんじ] dilarang keras digabungkan dengan かどうか; seharusnya cukup か.",
+      "Salah pilihan (kalimat benar): Kata tanya 何時[なんじ] tepat berpasangan dengan か saja.",
+      "Salah pilihan (kalimat benar): Pertanyaan ya/tidak tanpa kata tanya tepat memakai かどうか."
+    ]
   },
   {
     "id": "b40-68",
@@ -2240,7 +2709,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "本当[ほんとう] (KB/KS-な) tidak boleh memakai だ, な, atau の sebelum かどうか: 「本当[ほんとう]かどうか」."
+    "explain": "本当[ほんとう] (KB/KS-な) tidak boleh memakai だ, な, atau の sebelum かどうか: 「本当[ほんとう]かどうか」.",
+    "quickAnswer": "「本当[ほんとう]」 (KB/KS-な) langsung diikuti 「かどうか」 tanpa だ/な/の → 「本当[ほんとう]かどうか」.",
+    "optionExplains": [
+      "Benar: 本当[ほんとう] membuang だ dan langsung diikuti かどうか → 本当[ほんとう]かどうか.",
+      "Salah aturan: Tidak boleh memakai だ sebelum かどうか (本当[ほんとう]だかどうか salah).",
+      "Salah aturan: Tidak boleh menyisipkan な sebelum かどうか (本当[ほんとう]なかどうか salah).",
+      "Salah aturan: Tidak boleh menyisipkan の sebelum かどうか (本当[ほんとう]のかどうか salah)."
+    ]
   },
   {
     "id": "b40-69",
@@ -2273,7 +2749,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena ada kata tanya 「どうやって」 (bagaimana caranya), hanya boleh memakai bentuk biasa + 「か」: 「使[つか]うか」."
+    "explain": "Karena ada kata tanya 「どうやって」 (bagaimana caranya), hanya boleh memakai bentuk biasa + 「か」: 「使[つか]うか」.",
+    "quickAnswer": "Ada kata tanya 「どうやって」, jadi memakai bentuk biasa + 「か」 saja → 「使[つか]うか」.",
+    "optionExplains": [
+      "Benar: Dengan kata tanya どうやって, pakai bentuk kamus biasa 使[つか]う + か saja.",
+      "Salah aturan: Kata tanya どうやって tidak boleh digabungkan dengan かどうか.",
+      "Salah bentuk: Bentuk sopan ます tidak dipakai dalam klausa sisipan sebelum か.",
+      "Salah bentuk: Kata kerja tidak pernah ditambah だ sebelum か (使[つか]うだか salah)."
+    ]
   },
   {
     "id": "b40-70",
@@ -2306,7 +2789,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola mencoba melakukan sesuatu adalah 「V-て + みます」. Untuk meminta secara sopan: 「はいて みて ください」 (silakan coba pakai)."
+    "explain": "Pola mencoba melakukan sesuatu adalah 「V-て + みます」. Untuk meminta secara sopan: 「はいて みて ください」 (silakan coba pakai).",
+    "quickAnswer": "Pola mencoba memakai celana adalah 「V-て + みます」 → 「はいて みて ください」.",
+    "optionExplains": [
+      "Salah bentuk: Sebelum みます dalam pola mencoba wajib bentuk-て, bukan bentuk kamus はく.",
+      "Benar: はきます (Gol. I) menjadi bentuk-て はいて + みて ください ('silakan coba pakai').",
+      "Salah bentuk: Di depan ください harus bentuk-て (みて), bukan bentuk lampau みた.",
+      "Salah bentuk: Tidak pernah menempelkan みて pada bentuk lampau た (はいた みて salah)."
+    ]
   },
   {
     "id": "b40-71",
@@ -2339,7 +2829,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "「食[た]べて みます」 digabung dengan 「たいです」 membuang ます pada みます: 「食[た]べて みたいです」."
+    "explain": "「食[た]べて みます」 digabung dengan 「たいです」 membuang ます pada みます: 「食[た]べて みたいです」.",
+    "quickAnswer": "Gabungan 'ingin mencoba makan' adalah 「食[た]べて みます」 + たいです → 「食[た]べて みたいです」.",
+    "optionExplains": [
+      "Salah bentuk: Di depan たいです harus stem-ます (み), bukan bentuk kamus みる.",
+      "Salah bentuk: Kata kerja sebelum みて wajib berbentuk-て (食[た]べて), bukan stem 食[た]べ.",
+      "Salah bentuk: Kata kerja sebelum み wajib berbentuk-て (食[た]べて), bukan kamus 食[た]べる.",
+      "Benar: V-て (食[た]べて) + み (stem みます) + たいです membentuk 食[た]べて みたいです."
+    ]
   },
   {
     "id": "b40-72",
@@ -2372,7 +2869,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk-て dari 出[で]ます adalah 出[で]て, lalu diikuti みました untuk pengalaman mencoba di masa lalu: 出[で]て みました."
+    "explain": "Bentuk-て dari 出[で]ます adalah 出[で]て, lalu diikuti みました untuk pengalaman mencoba di masa lalu: 出[で]て みました.",
+    "quickAnswer": "Pengalaman mencoba di masa lalu (去年) memakai 「V-て みました」 → 「出[で]て みました」.",
+    "optionExplains": [
+      "Salah kala: Karena ada keterangan 去年[きょねん] (tahun lalu), penutupnya harus lampau みました, bukan みます.",
+      "Salah bentuk: Sebelum みました wajib bentuk-て (出[で]て), bukan stem 出[で].",
+      "Benar: Bentuk-て 出[で]て + みました menyatakan pengalaman mencoba ikut lomba tahun lalu.",
+      "Salah bentuk: Kata kerja sebelum みました tidak boleh memakai bentuk kamus 出[で]る."
+    ]
   },
   {
     "id": "b40-73",
@@ -2405,7 +2909,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "聞[き]きます → 聞[き]いて + みましょう menjadi 「聞[き]いて みましょう」 ('Mari kita coba tanya')."
+    "explain": "聞[き]きます → 聞[き]いて + みましょう menjadi 「聞[き]いて みましょう」 ('Mari kita coba tanya').",
+    "quickAnswer": "Ajakan 'mari kita coba bertanya' memakai 「V-て + みましょう」 → 「聞[き]いて みましょう」.",
+    "optionExplains": [
+      "Salah bentuk: Sebelum みましょう wajib bentuk-て (聞[き]いて), bukan bentuk kamus 聞[き]く.",
+      "Salah bentuk: Tidak boleh memakai bentuk lampau 聞[き]いた sebelum みましょう.",
+      "Salah bentuk: Tidak memakai stem-ます (聞[き]き) sebelum みましょう.",
+      "Benar: 聞[き]きます (Gol. I) menjadi bentuk-て 聞[き]いて + みましょう ('mari kita coba tanya')."
+    ]
   },
   {
     "id": "b40-74",
@@ -2438,7 +2949,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum つもりです wajib bentuk kamus, sehingga 「読[よ]んで みます」 menjadi 「読[よ]んで みる つもりです」."
+    "explain": "Sebelum つもりです wajib bentuk kamus, sehingga 「読[よ]んで みます」 menjadi 「読[よ]んで みる つもりです」.",
+    "quickAnswer": "Sebelum 「つもりです」 wajib bentuk kamus, jadi 「読[よ]んで みる つもりです」.",
+    "optionExplains": [
+      "Salah bentuk: Sebelum つもりです wajib bentuk biasa kamus みる, bukan bentuk sopan みます.",
+      "Salah bentuk: Kata kerja sebelum みる harus berbentuk-て (読[よ]んで), bukan bentuk kamus 読[よ]む.",
+      "Benar: Bentuk-て 読[よ]んで + bentuk kamus みる menyambung tepat ke つもりです ('berencana mencoba membaca').",
+      "Salah kala/bentuk: Bentuk lampau みた tidak dipakai sebelum つもりです untuk rencana masa depan."
+    ]
   },
   {
     "id": "b40-75",
@@ -2471,7 +2989,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "「V-て みます」 berarti mencoba melakukan sesuatu untuk mengetahui hasil atau rasanya; tidak berarti melihat dengan mata (「見[み]ます」)."
+    "explain": "「V-て みます」 berarti mencoba melakukan sesuatu untuk mengetahui hasil atau rasanya; tidak berarti melihat dengan mata (「見[み]ます」).",
+    "quickAnswer": "「V-て みました」 berarti sudah mencoba melakukan sesuatu untuk tahu hasil/rasanya.",
+    "optionExplains": [
+      "Benar: Pola V-て みます berarti mencoba melakukan suatu tindakan untuk mengetahui rasanya atau hasilnya.",
+      "Salah arti: Pola mencoba ditulis tanpa kanji dan tidak bermakna 'melihat dengan mata' (見[み]ます).",
+      "Salah pola: Makna terpaksa/pasif-kausatif tidak dinyatakan oleh ～て みます.",
+      "Salah pola: Makna 'menyiapkan lebih dulu' adalah ～て おきます, bukan ～て みます."
+    ]
   },
   {
     "id": "b40-76",
@@ -2504,7 +3029,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "考[かんが]えます (Golongan II) memiliki bentuk-て 「考[かんが]えて」, sehingga 「考[かんが]えて みます」 berarti mencoba memikirkannya."
+    "explain": "考[かんが]えます (Golongan II) memiliki bentuk-て 「考[かんが]えて」, sehingga 「考[かんが]えて みます」 berarti mencoba memikirkannya.",
+    "quickAnswer": "Bentuk-て Gol. II 「考[かんが]えます」 sebelum 「みます」 adalah 「考[かんが]えて」.",
+    "optionExplains": [
+      "Salah ejaan: Jangan menggandakan huruf て (考[かんが]えて て salah).",
+      "Benar: 考[かんが]えます (Gol. II) berbentuk-て 考[かんが]えて + みます ('coba memikirkan').",
+      "Salah bentuk: Stem 考[かんが]え tidak dapat langsung diikuti みます tanpa て.",
+      "Salah bentuk: Bentuk kamus 考[かんが]える tidak dapat diikuti みます dalam pola mencoba."
+    ]
   },
   {
     "id": "b40-77",
@@ -2537,7 +3069,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menominalisasi KS-い menjadi ukuran/derajat, buang huruf い lalu tambahkan さ: 深[ふか]い → 深[ふか]さ (kedalaman)."
+    "explain": "Untuk menominalisasi KS-い menjadi ukuran/derajat, buang huruf い lalu tambahkan さ: 深[ふか]い → 深[ふか]さ (kedalaman).",
+    "quickAnswer": "Nominalisasi KS-い menjadi ukuran/derajat membuang い + さ → 「深[ふか]い」 menjadi 「深[ふか]さ」.",
+    "optionExplains": [
+      "Salah jenis kata: 深[ふか]く adalah bentuk adverbia, bukan kata benda yang bisa diikuti partikel を.",
+      "Benar: KS-い 深[ふか]い melepas い dan menambah さ menjadi kata benda 深[ふか]さ ('kedalaman').",
+      "Salah konjugasi: Huruf い terakhir wajib dibuang sebelum menambah さ (深[ふか]いさ salah).",
+      "Salah nuansa/pola: Pola ukuran/derajat Bab 40 memakai ～さ (深[ふか]さ), bukan ～いこと."
+    ]
   },
   {
     "id": "b40-78",
@@ -2570,7 +3109,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "長[なが]い membuang い dan mendapat さ menjadi 長[なが]さ (panjangnya)."
+    "explain": "長[なが]い membuang い dan mendapat さ menjadi 長[なが]さ (panjangnya).",
+    "quickAnswer": "Nominalisasi KS-い 「長[なが]い」 membuang い + さ → 「長[なが]さ」 (panjangnya).",
+    "optionExplains": [
+      "Benar: 長[なが]い melepas い lalu mendapat さ menjadi kata benda 長[なが]さ ('panjangnya').",
+      "Salah konjugasi: Jangan menyisakan huruf い sebelum さ (長[なが]いさ salah).",
+      "Salah bentuk: 長[なが]く adalah adverbia, bukan kata benda subjek sebelum は.",
+      "Salah bentuk: 長[なが]かった adalah predikat lampau, bukan nomina ukuran panjang."
+    ]
   },
   {
     "id": "b40-79",
@@ -2603,7 +3149,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "重[おも]い → 重[おも]さ dan 大[おお]きい → 大[おお]きさ (keduanya membuang い terakhir sebelum menambah さ)."
+    "explain": "重[おも]い → 重[おも]さ dan 大[おお]きい → 大[おお]きさ (keduanya membuang い terakhir sebelum menambah さ).",
+    "quickAnswer": "「重[おも]い」 → 「重[おも]さ」 dan 「大[おお]きい」 → 「大[おお]きさ」 (buang い lalu tambah さ).",
+    "optionExplains": [
+      "Salah jenis kata: 重[おも]い dan 大[おお]きい masih berbentuk kata sifat, tidak bisa berdiri sebagai subjek kata benda dengan と/は.",
+      "Salah konjugasi: Akhiran さ menempel setelah membuang い, bukan setelah mengubah ke bentuk く (くさ salah).",
+      "Benar: Keduanya membuang huruf い terakhir dan menambah さ → 重[おも]さと 大[おお]きさは どのぐらいですか.",
+      "Salah konjugasi: Huruf い sebelum さ tidak boleh dipertahankan (重[おも]いさ / 大[おお]きいさ salah)."
+    ]
   },
   {
     "id": "b40-80",
@@ -2636,7 +3189,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "速[はや]い → 速[はや]さ berarti kecepatan (derajat cepatnya). Hati-hati jangan menyisakan huruf い sebelum さ."
+    "explain": "速[はや]い → 速[はや]さ berarti kecepatan (derajat cepatnya). Hati-hati jangan menyisakan huruf い sebelum さ.",
+    "quickAnswer": "Nominalisasi KS-い 「速[はや]い」 membuang い + さ → 「速[はや]さ」 (kecepatan).",
+    "optionExplains": [
+      "Salah konjugasi: Huruf い pada 速[はや]い harus dibuang sebelum menambah さ (速[はや]いさ salah).",
+      "Salah bentuk: 速[はや]く adalah bentuk adverbia, tidak bisa diikuti partikel に di sini.",
+      "Salah bentuk: 速[はや]くて adalah bentuk-て kata sifat, bukan kata benda kecepatan.",
+      "Benar: 速[はや]い melepas い dan menambah さ menjadi nomina 速[はや]さ ('kecepatan')."
+    ]
   },
   {
     "id": "b40-81",
@@ -2668,7 +3228,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam Kaiwa Bab 40, Guru menanyakan apakah Ichiro sudah terbiasa dengan kelas barunya: 「新[あたら]しい クラスに 慣[な]れましたか。」"
+    "explain": "Dalam Kaiwa Bab 40, Guru menanyakan apakah Ichiro sudah terbiasa dengan kelas barunya: 「新[あたら]しい クラスに 慣[な]れましたか。」",
+    "quickAnswer": "Di Kaiwa Bab 40, Guru membuka percakapan menanyakan apakah Ichiro sudah terbiasa → 「慣[な]れましたか」.",
+    "optionExplains": [
+      "Benar: Sesuai pembuka Kaiwa Bab 40, Guru bertanya: 「一郎[いちろう]くんは 新[あたら]しい クラスに 慣[な]れましたか。」",
+      "Salah isi dialog: Guru tidak menanyakan apakah Ichiro sudah tiba (到着) di kelas baru.",
+      "Salah konteks: 酔[よ]いました berarti mabuk, tidak cocok dengan kelas baru.",
+      "Salah konteks: 数[かぞ]えました berarti menghitung, tidak berpasangan dengan 「クラスに」."
+    ]
   },
   {
     "id": "b40-82",
@@ -2700,7 +3267,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Ibu Hayashi mengungkapkan kekhawatirannya: 「友[とも]だちが できたかどうか、心配[しんぱい]なんです。」 ('Saya khawatir apakah dia sudah mendapat teman atau belum')."
+    "explain": "Ibu Hayashi mengungkapkan kekhawatirannya: 「友[とも]だちが できたかどうか、心配[しんぱい]なんです。」 ('Saya khawatir apakah dia sudah mendapat teman atau belum').",
+    "quickAnswer": "Judul dan inti Kaiwa Bab 40: Ibu Hayashi khawatir 「友[とも]だちが できたかどうか」.",
+    "optionExplains": [
+      "Salah pola/dialog: Pertanyaan ya/tidak tanpa kata tanya dalam dialog ini memakai 「できたかどうか」.",
+      "Salah sambungan: Sebelum かどうか tidak boleh menyisipkan だ (できただかどうか salah).",
+      "Benar: Sesuai judul & teks Kaiwa Bab 40, Ibu Hayashi berkata 「友[とも]だちが できたかどうか、心配[しんぱい]なんです」.",
+      "Salah bentuk: Bentuk sopan できました tidak dipakai sebelum かどうか."
+    ]
   },
   {
     "id": "b40-83",
@@ -2732,7 +3306,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Ibu Hayashi berkata 「あまり 話[はな]してくれないので」 (karena Ichiro tidak terlalu mau bercerita di rumah)."
+    "explain": "Ibu Hayashi berkata 「あまり 話[はな]してくれないので」 (karena Ichiro tidak terlalu mau bercerita di rumah).",
+    "quickAnswer": "Ibu Hayashi khawatir karena Ichiro tidak banyak bercerita di rumah (あまり 話[はな]してくれないので).",
+    "optionExplains": [
+      "Salah fakta dialog: Tidak disebutkan Ichiro menyembunyikan nilai tes setiap hari.",
+      "Benar: Ibu Hayashi menjelaskan 「それが、あまり 話[はな]してくれないので、友[とも]だちが できたかどうか、心配[しんぱい]なんです」.",
+      "Salah fakta dialog: Tidak disebutkan Ichiro menolak pergi ke kelas barunya.",
+      "Salah fakta dialog: Dialog berlangsung langsung antara Ibu Hayashi dan Guru, bukan karena tak ada balasan surat."
+    ]
   },
   {
     "id": "b40-84",
@@ -2764,7 +3345,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Guru menenangkan Ibu Hayashi dengan mengatakan: 「昼休[ひるやす]みに みんなで よく 遊[あそ]んでいますから、大丈夫[だいじょうぶ]ですよ。」"
+    "explain": "Guru menenangkan Ibu Hayashi dengan mengatakan: 「昼休[ひるやす]みに みんなで よく 遊[あそ]んでいますから、大丈夫[だいじょうぶ]ですよ。」",
+    "quickAnswer": "Guru menenangkan Ibu Hayashi bahwa saat istirahat siang Ichiro sering bermain bersama teman-teman.",
+    "optionExplains": [
+      "Salah fakta dialog: Guru tidak mengatakan Ichiro membaca buku sendirian di perpustakaan saat jam istirahat.",
+      "Salah fakta dialog: Tidak ada kegiatan mengecek kesalahan tes bersama teman sekelas di dialog ini.",
+      "Salah fakta dialog: Guru tidak berkata sedang menghitung kanji baru bersama Ichiro saat istirahat siang.",
+      "Benar: Guru menjawab 「昼休[ひるやす]みに みんなで よく 遊[あそ]んでいますから、大丈夫[だいじょうぶ]ですよ。」"
+    ]
   },
   {
     "id": "b40-85",
@@ -2796,7 +3384,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Ibu Hayashi memakai ungkapan sopan kosakata Bab 40: 「授業[じゅぎょう]の 様子[ようす]や 成績[せいせき]は どうでしょうか。」 ('Bagaimana dengan keadaan di kelas dan nilainya, Pak?')."
+    "explain": "Ibu Hayashi memakai ungkapan sopan kosakata Bab 40: 「授業[じゅぎょう]の 様子[ようす]や 成績[せいせき]は どうでしょうか。」 ('Bagaimana dengan keadaan di kelas dan nilainya, Pak?').",
+    "quickAnswer": "Ibu Hayashi menanyakan keadaan di kelas dan nilai dengan sopan: 「どうでしょうか」.",
+    "optionExplains": [
+      "Salah konteks: 何[なん]ですか ('apa?') tidak cocok untuk menanyakan kondisi belajar dan nilai anak.",
+      "Benar: Ungkapan sopan Bab 40 untuk menanyakan kondisi/pendapat adalah 「授業[じゅぎょう]の 様子[ようす]や 成績[せいせき]は どうでしょうか。」",
+      "Salah fungsi: 「さあ、どうですか」 bernuansa ragu-ragu menjawab pertanyaan orang lain, bukan bertanya kepada guru.",
+      "Salah kata tanya: どこでしょうか ('di mana ya?') tidak cocok untuk menanyakan kondisi dan nilai."
+    ]
   },
   {
     "id": "b40-86",
@@ -2828,7 +3423,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Guru menjawab: 「真面目[まじめ]に 勉強[べんきょう]していますよ。」 ('Dia belajar dengan tekun kok')."
+    "explain": "Guru menjawab: 「真面目[まじめ]に 勉強[べんきょう]していますよ。」 ('Dia belajar dengan tekun kok').",
+    "quickAnswer": "Guru menilai sikap belajar Ichiro tekun/serius → 「真面目[まじめ]に 勉強[べんきょう]して います」.",
+    "optionExplains": [
+      "Benar: Guru melaporkan 「真面目[まじめ]に 勉強[べんきょう]していますよ」 (belajar dengan sungguh-sungguh).",
+      "Salah fakta dialog: Guru tidak mengatakan Ichiro sering terlambat ke pelajaran.",
+      "Salah fakta dialog: Guru tidak melaporkan Ichiro kesulitan memahami pelajaran.",
+      "Salah fakta dialog: Nilai tes Ichiro belum dilaporkan buruk; tesnya baru bulan depan."
+    ]
   },
   {
     "id": "b40-87",
@@ -2860,7 +3462,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Guru berkata tentang tes bulan depan (belum terjadi): 「どのぐらい できるか、見[み]て みましょう。」"
+    "explain": "Guru berkata tentang tes bulan depan (belum terjadi): 「どのぐらい できるか、見[み]て みましょう。」",
+    "quickAnswer": "Guru berkata tentang tes bulan depan: 「どのぐらい できるか、見[み]て みましょう」.",
+    "optionExplains": [
+      "Salah aturan: Ada kata tanya どのぐらい sehingga dilarang memakai かどうか.",
+      "Salah bentuk: Bentuk sopan できます tidak dipakai di dalam klausa sisipan sebelum か.",
+      "Salah kala: Tesnya baru bulan depan (来月[らいげつ]), sehingga bukan bentuk lampau できた.",
+      "Benar: Kata tanya どのぐらい + bentuk kamus biasa できる + か → どのぐらい できるか."
+    ]
   },
   {
     "id": "b40-88",
@@ -2892,7 +3501,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk mengganti topik dari nilai pelajaran ke lomba estafet, Ibu Hayashi memakai 「ところで」 ('Ngomong-ngomong...')."
+    "explain": "Untuk mengganti topik dari nilai pelajaran ke lomba estafet, Ibu Hayashi memakai 「ところで」 ('Ngomong-ngomong...').",
+    "quickAnswer": "Ibu Hayashi beralih ke topik lomba estafet festival olahraga memakai 「ところで」.",
+    "optionExplains": [
+      "Salah fungsi: それでは dipakai untuk menutup pembicaraan atau memulai langkah berikutnya, bukan pengalih topik.",
+      "Salah fungsi: それに berarti 'selain itu' (menambah informasi setopik), bukan berganti ke topik baru.",
+      "Benar: ところで ('ngomong-ngomong') dipakai Ibu Hayashi untuk beralih ke topik 運動会[うんどうかい].",
+      "Salah fungsi: それで berarti 'karena itu / lalu', menyatakan kelanjutan sebab-akibat, bukan pindah topik."
+    ]
   },
   {
     "id": "b40-89",
@@ -2924,7 +3540,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "Guru melaporkan: 「今[いま]、みんなと 一生懸命[いっしょうけんめい] 走[はし]る 練習[れんしゅう]を していますよ。」"
+    "explain": "Guru melaporkan: 「今[いま]、みんなと 一生懸命[いっしょうけんめい] 走[はし]る 練習[れんしゅう]を していますよ。」",
+    "quickAnswer": "Menurut Guru, menjelang lomba estafet Ichiro sedang giat berlatih lari bersama teman-temannya.",
+    "optionExplains": [
+      "Salah fakta dialog: Ichiro sudah ikut estafet, bukan ragu apakah ikut atau tidak.",
+      "Salah fakta dialog: Tidak ada pembahasan menulis formulir pendaftaran festival olahraga.",
+      "Benar: Guru menjelaskan 「今[いま]、みんなと 一生懸命[いっしょうけんめい] 走[はし]る 練習[れんしゅう]を していますよ。」",
+      "Salah fakta dialog: Guru tidak menyebut mereka sedang mengukur lintasan estafet."
+    ]
   },
   {
     "id": "b40-90",
@@ -2956,7 +3579,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "Di akhir dialog, Ibu Hayashi menjawab mantap: 「はい、必[かなら]ず 行[い]きます。今日[きょう]は 本当[ほんとう]に ありがとう ございました。」"
+    "explain": "Di akhir dialog, Ibu Hayashi menjawab mantap: 「はい、必[かなら]ず 行[い]きます。今日[きょう]は 本当[ほんとう]に ありがとう ございました。」",
+    "quickAnswer": "Di akhir Kaiwa Bab 40, Ibu Hayashi menjawab mantap: 「はい、必[かなら]ず 行[い]きます」.",
+    "optionExplains": [
+      "Salah fakta dialog: Ibu Hayashi tidak ragu-ragu; ia langsung berjanji pasti datang.",
+      "Benar: Di penutup Kaiwa Bab 40, Ibu Hayashi menjawab 「はい、必[かなら]ず 行[い]きます。」",
+      "Salah fakta dialog: Ia tidak mengatakan sibuk atau sekadar 'coba pergi'.",
+      "Salah fakta dialog: Ia tidak memberi syarat 'kalau ada waktu', melainkan pasti datang."
+    ]
   },
   {
     "id": "b40-91",
@@ -2989,7 +3619,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "「確かめます」 dibaca たしかめます (確 = たし, artinya memastikan atau mengecek kebenaran)."
+    "explain": "「確かめます」 dibaca たしかめます (確 = たし, artinya memastikan atau mengecek kebenaran).",
+    "quickAnswer": "Kanji 「確かめます」 (memastikan) dibaca 「たしかめます」.",
+    "optionExplains": [
+      "Benar: 「確かめます」 dibaca たしかめます (確 = たし).",
+      "Salah bacaan: 確 pada 確かめます dibaca たし, bukan かたし (かた adalah akar kata sifat 硬/固).",
+      "Salah bacaan: あつめます adalah bacaan untuk 集[あつ]めます (mengumpulkan), bukan 確かめます.",
+      "Salah bacaan: しらかめます bukan bacaan yang valid untuk kanji 確かめます."
+    ]
   },
   {
     "id": "b40-92",
@@ -3022,7 +3659,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "「出発」 dibaca しゅっぱつ (しゅっ + ぱつ)."
+    "explain": "「出発」 dibaca しゅっぱつ (しゅっ + ぱつ).",
+    "quickAnswer": "「出発」 (keberangkatan) dibaca 「しゅっぱつ」 (sokuon っ + handakuten ぱ).",
+    "optionExplains": [
+      "Salah perubahan bunyi: Bunyi つ + は pada 出発 berasimilasi menjadi っ + ぱ (しゅつはつ salah).",
+      "Salah bacaan: 出 pada kata majemuk 出発 memakai on'yomi しゅっ, bukan kun'yomi で.",
+      "Salah sokuon: Huruf っ ganda wajib ada sebelum ぱつ (しゅぱつ salah).",
+      "Benar: 「出発」 dibaca しゅっぱつ (出 = しゅっ, 発 = ぱつ)."
+    ]
   },
   {
     "id": "b40-93",
@@ -3055,7 +3699,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "「到着」 dibaca とうちゃく (dengan vokal panjang とう, bukan とちゃく)."
+    "explain": "「到着」 dibaca とうちゃく (dengan vokal panjang とう, bukan とちゃく).",
+    "quickAnswer": "「到着」 (kedatangan) dibaca 「とうちゃく」 (vokal panjang とう, 着 tanpa tenten).",
+    "optionExplains": [
+      "Salah panjang vokal: 到 harus dibaca とう panjang, bukan と pendek (とちゃく salah).",
+      "Benar: 「到着」 dibaca とうちゃく (到 = とう, 着 = ちゃく).",
+      "Salah dakuten: 着 pada 到着 dibaca ちゃく tanpa tenten, bukan じゃく.",
+      "Salah dakuten: 到 dibaca とう tanpa tenten, bukan どう."
+    ]
   },
   {
     "id": "b40-94",
@@ -3088,7 +3739,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "「危険」 dibaca きけん (危 = き, 険 = けん, tanpa tenten)."
+    "explain": "「危険」 dibaca きけん (危 = き, 険 = けん, tanpa tenten).",
+    "quickAnswer": "「危険」 (berbahaya) dibaca 「きけん」 (keduanya tanpa tenten).",
+    "optionExplains": [
+      "Salah dakuten: 危 dibaca き tanpa tenten, bukan ぎ.",
+      "Salah dakuten: 険 dalam 危険 dibaca けん tanpa tenten, bukan げん (きげん biasanya 期限/機嫌).",
+      "Benar: 「危険」 dibaca きけん (危 = き, 険 = けん).",
+      "Salah bacaan: Kun'yomi 危 adalah あぶ-ない, tidak digabung menjadi あぶけん."
+    ]
   },
   {
     "id": "b40-95",
@@ -3121,7 +3779,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "「忘年会」 dibaca ぼうねんかい (忘 = ぼう, 年 = ねん, 会 = かい)."
+    "explain": "「忘年会」 dibaca ぼうねんかい (忘 = ぼう, 年 = ねん, 会 = かい).",
+    "quickAnswer": "「忘年会」 (pesta tutup tahun) dibaca 「ぼうねんかい」 (忘 vokal panjang ぼう).",
+    "optionExplains": [
+      "Salah panjang vokal: 忘 dibaca ぼう panjang, bukan ぼ pendek (ぼねんかい salah).",
+      "Salah dakuten: 会 dalam 忘年会 dibaca かい tanpa tenten, bukan がい.",
+      "Salah bacaan: 忘 memakai on'yomi ぼう dalam kata majemuk 忘年会, bukan kun'yomi わす.",
+      "Benar: 「忘年会」 dibaca ぼうねんかい (忘 = ぼう, 年 = ねん, 会 = かい)."
+    ]
   },
   {
     "id": "b40-96",
@@ -3153,7 +3818,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "「成績」 dibaca せいせき (成 = せい, 績 = せき tanpa tenten)."
+    "explain": "「成績」 dibaca せいせき (成 = せい, 績 = せき tanpa tenten).",
+    "quickAnswer": "「成績」 (nilai/prestasi, Ed. 2) dibaca 「せいせき」.",
+    "optionExplains": [
+      "Benar: 「成績」 dibaca せいせき (成 = せい, 績 = せき).",
+      "Salah dakuten: 績 dibaca せき tanpa tenten, bukan ぜき.",
+      "Salah panjang vokal: 成 dibaca せい (ei), bukan せ pendek.",
+      "Salah bacaan: 成 pada 成績 dibaca せい, bukan じょう."
+    ]
   },
   {
     "id": "b40-97",
@@ -3185,7 +3857,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 2,
-    "explain": "「様子」 dibaca ようす (様 = よう, 子 = す)."
+    "explain": "「様子」 dibaca ようす (様 = よう, 子 = す).",
+    "quickAnswer": "「様子」 (keadaan/suasana, Ed. 2) dibaca 「ようす」 (様 = よう, 子 = す).",
+    "optionExplains": [
+      "Salah bacaan: 子 dalam kata 様子 dibaca す, bukan し.",
+      "Salah bacaan: 様 dibaca よう dan 子 dibaca す, bukan よこ.",
+      "Benar: 「様子」 dibaca ようす (様 = よう, 子 = す).",
+      "Salah dakuten: 子 pada 様子 dibaca す tanpa tenten, bukan ず."
+    ]
   },
   {
     "id": "b40-98",
@@ -3218,7 +3897,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 3,
-    "explain": "Aturan emas Bab 40: Kata Benda dan KS-な (seperti 暇[ひま], 休[やす]み, 有名[ゆうめい]) wajib membuang 「だ」 di depan 「か」 atau 「かどうか」 → 「暇[ひま]かどうか」."
+    "explain": "Aturan emas Bab 40: Kata Benda dan KS-な (seperti 暇[ひま], 休[やす]み, 有名[ゆうめい]) wajib membuang 「だ」 di depan 「か」 atau 「かどうか」 → 「暇[ひま]かどうか」.",
+    "quickAnswer": "KS-な 「暇[ひま]」 dan Kata Benda wajib membuang 「だ」 sebelum 「か／かどうか」 → 「暇[ひま]かどうか」.",
+    "optionExplains": [
+      "Salah analisis: 暇[ひま] adalah kata sifat-な (暇[ひま]な 日[ひ]), bukan kata sifat-い (tidak ada 暇[ひま]い).",
+      "Salah analisis: わかりません adalah predikat penutup yang sangat lazim setelah ～かどうか.",
+      "Salah analisis: Keterangan waktu あした boleh saja digunakan di dalam klausa pertanyaan sisipan.",
+      "Benar: Kata sifat-な dan kata benda wajib membuang だ sebelum か/かどうか (暇[ひま]かどうか)."
+    ]
   },
   {
     "id": "b40-99",
@@ -3251,7 +3937,14 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 1,
-    "explain": "「7時[じ]に 終[お]わるかどうか」 tidak memakai kata tanya sehingga benar memakai 「かどうか」. Tiga opsi lainnya memakai kata tanya (何時[なんじ], だれ, 何人[なんにん]) sehingga dilarang memakai 「かどうか」."
+    "explain": "「7時[じ]に 終[お]わるかどうか」 tidak memakai kata tanya sehingga benar memakai 「かどうか」. Tiga opsi lainnya memakai kata tanya (何時[なんじ], だれ, 何人[なんにん]) sehingga dilarang memakai 「かどうか」.",
+    "quickAnswer": "Kalimat ya/tidak tanpa kata tanya (7時[じ]に 終[お]わるかどうか) sah memakai 「かどうか」.",
+    "optionExplains": [
+      "Salah (melanggar aturan): Ada kata tanya 何時[なんじ], sehingga terlarang memakai かどうか (harusnya 終[お]わるか).",
+      "Benar: Tidak ada kata tanya pada 「7時[じ]に 終[お]わるかどうか」, sehingga pemakaian かどうか tepat.",
+      "Salah (melanggar aturan): Ada kata tanya だれ, sehingga dilarang memakai かどうか (harusnya 歌[うた]うか).",
+      "Salah (melanggar aturan): Ada kata tanya 何人[なんにん], sehingga dilarang memakai かどうか (harusnya 来[く]るか)."
+    ]
   },
   {
     "id": "b40-100",
@@ -3284,6 +3977,13 @@ window.MNN_N4_BANK[40] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam bahasa Jepang, 「～以上[いじょう]」 (≥) dan 「～以下[いか]」 (≤) selalu MENCAKUP angka batas yang disebutkan. Jadi 「18歳[さい]以上[いじょう]」 berarti 18 tahun ke atas (18 tahun boleh masuk)."
+    "explain": "Dalam bahasa Jepang, 「～以上[いじょう]」 (≥) dan 「～以下[いか]」 (≤) selalu MENCAKUP angka batas yang disebutkan. Jadi 「18歳[さい]以上[いじょう]」 berarti 18 tahun ke atas (18 tahun boleh masuk).",
+    "quickAnswer": "「～以上[いじょう]」 (≥) dan 「～以下[いか]」 (≤) bersifat inklusif: tepat 18 tahun sudah termasuk.",
+    "optionExplains": [
+      "Benar: 「18歳[さい]以上[いじょう]」 mencakup batas 18 tahun (≥ 18), sehingga usia tepat 18 tahun boleh masuk.",
+      "Salah aturan: Yang mulai 19 tahun adalah 'lebih dari 18' secara eksklusif; 以上[いじょう] dalam bahasa Jepang inklusif.",
+      "Salah arah: 'Maksimal 18 tahun' adalah 18歳[さい]以下[いか], bukan 以上[いじょう].",
+      "Salah syarat: Tidak ada aturan pendampingan oleh usia 18 tahun ke bawah pada tanda 「18歳[さい]以上[いじょう]」."
+    ]
   }
 ];

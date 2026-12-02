@@ -35,15 +35,29 @@ import {
   resolveJapaneseVoice
 } from "../web/core/voice-router.js";
 import {
+  createEmptyProfile,
   generateProfileId,
   loadPrefs,
   loadProfileStore,
   persistPrefs,
   persistProfileStore,
+  recordKanjiWriteProgress,
+  recordProfileHistory,
   sanitizeFinalSetup,
   upsertBestScore,
   validateImportPayload
 } from "../web/core/store.js";
+import { shuffleOptionsAndRemapAnswer } from "../web/core/final-exam.js";
+import {
+  buildConjugationDrillPool,
+  buildConjugationDrillQuestion,
+  buildKanjiDrillQuestion,
+  buildLoopedDeck,
+  filterKotobaPool,
+  queueRequeueItem,
+  sanitizeLoopTarget
+} from "../web/core/drill-engine.js";
+import { getQuestionQuickAnswer, renderOptionBreakdownHtml } from "../web/core/question-explain.js";
 
 function createMemoryStorage() {
   const map = new Map();
@@ -620,4 +634,166 @@ test("N5 Parity Updates: Quiz <=25 Cap, Final Exam Live Notes, Kaiwa Intro CD Pr
   assert.equal(sanitizeEmojiSize("invalid"), "large");
   assert.equal(sanitizePrefs({ speechRate: 1.15, kotobaEmojiSize: "normal" }).speechRate, 1.15);
   assert.equal(sanitizePrefs({ speechRate: 1.15, kotobaEmojiSize: "normal" }).kotobaEmojiSize, "normal");
+});
+
+test("N4 Upgrade Engines: shuffle optionExplains lockstep, drill-engine, question-explain, store history & kanjiWrite", async () => {
+  // 1. shuffleOptionsAndRemapAnswer remaps optionExplains together with options
+  const sampleQ = {
+    id: "q_shuffle",
+    options: [{ jp: "A" }, { jp: "B" }, { jp: "C" }, { jp: "D" }],
+    optionExplains: ["Exp-A", "Exp-B", "Exp-C", "Exp-D"],
+    answer: 2
+  };
+  for (let i = 0; i < 15; i++) {
+    const sh = shuffleOptionsAndRemapAnswer(sampleQ);
+    assert.equal(sh.options[sh.answer].jp, "C");
+    assert.equal(sh.optionExplains[sh.answer], "Exp-C");
+    for (let k = 0; k < 4; k++) {
+      assert.equal(sh.optionExplains[k], `Exp-${sh.options[k].jp}`);
+    }
+  }
+
+  // 2. drill-engine: loop target, looped deck, requeue, kotoba filter, kanji & conjugation drills
+  assert.equal(sanitizeLoopTarget(0), 0);
+  assert.equal(sanitizeLoopTarget("inf"), 0);
+  assert.equal(sanitizeLoopTarget(99), 20);
+  assert.equal(sanitizeLoopTarget(-3), 1);
+
+  const deck = buildLoopedDeck([{ id: 1 }, { id: 2 }], 3);
+  assert.equal(deck.length, 6);
+  const infDeck = buildLoopedDeck([{ id: 1 }, { id: 2 }], 0);
+  assert.equal(infDeck.length, 2);
+  queueRequeueItem(infDeck, 0, infDeck[0], 2);
+  assert.equal(infDeck.length, 3);
+  assert.equal(infDeck[2]._requeued, true);
+
+  const kw = [{ id: "w1" }, { id: "w2" }, { id: "w3" }];
+  assert.deepEqual(filterKotobaPool(kw, "unmastered", ["w1"], ["w2"]).filtered.map((x) => x.id), ["w2", "w3"]);
+  assert.deepEqual(filterKotobaPool(kw, "mastered", ["w1"], ["w2"]).filtered.map((x) => x.id), ["w1"]);
+  assert.deepEqual(filterKotobaPool(kw, "review", ["w1"], ["w2"]).filtered.map((x) => x.id), ["w2"]);
+
+  const kanjiSample = [
+    { id: "k1", bab: 26, kanji: "見", on: "ケン", kun: "み", arti: "melihat" },
+    { id: "k2", bab: 26, kanji: "聞", on: "ブン", kun: "き", arti: "mendengar" },
+    { id: "k3", bab: 27, kanji: "話", on: "ワ", kun: "はな", arti: "berbicara" },
+    { id: "k4", bab: 27, kanji: "書", on: "ショ", kun: "か", arti: "menulis" }
+  ];
+  const kdQ = buildKanjiDrillQuestion(kanjiSample[0], kanjiSample, { mode: "kanji2arti", hideClue: true });
+  assert.equal(kdQ.sub, "");
+  assert.equal(kdQ.options.length, 4);
+  assert.equal(kdQ.optionExplains.length, 4);
+
+  const conjPool = buildConjugationDrillPool([N4_CONJUGATION_LABS[0].id]);
+  assert.ok(conjPool.length >= 8);
+  const conjQ = buildConjugationDrillQuestion(conjPool[0], conjPool, { hideClue: false });
+  assert.equal(conjQ.options.length, 4);
+  assert.equal(conjQ.optionExplains.length, 4);
+
+  // 3. question-explain helper
+  assert.equal(getQuestionQuickAnswer({ quickAnswer: "Ringkas!", explain: "Panjang." }), "Ringkas!");
+  const brk = renderOptionBreakdownHtml(
+    {
+      options: [{ jp: "X" }, { jp: "Y" }],
+      optionsId: ["Arti X", "Arti Y"],
+      answer: 1,
+      optionExplains: ["Alasan X", "Alasan Y"]
+    },
+    0,
+    { clsPrefix: "opt-exp" }
+  );
+  assert.match(brk, /is-picked-wrong/);
+  assert.match(brk, /is-correct/);
+  assert.match(brk, /Alasan X/);
+  assert.match(brk, /Arti X/);
+
+  // Dokkai: analisis opsi tetap Jepang (tanpa duplikat terjemahan opsi).
+  const brkNoId = renderOptionBreakdownHtml(
+    {
+      options: [{ jp: "X" }, { jp: "Y" }],
+      optionsId: ["Arti X", "Arti Y"],
+      answer: 1,
+      optionExplains: ["Alasan X", "Alasan Y"]
+    },
+    0,
+    { clsPrefix: "opt-exp", showOptionId: false }
+  );
+  assert.doesNotMatch(brkNoId, /Arti X/);
+  assert.match(brkNoId, /Alasan X/);
+
+  // 4. store history cap & kanjiWrite progress + backward-compat import
+  const p = createEmptyProfile({ id: "u_hist", name: "Tester" });
+  recordKanjiWriteProgress(p, "漢", 2);
+  recordKanjiWriteProgress(p, "漢", 0);
+  assert.equal(p.kanjiWrite["漢"].attempts, 2);
+  assert.equal(p.kanjiWrite["漢"].mastered, true);
+  assert.equal(p.kanjiWrite["漢"].bestMistakes, 0);
+  for (let i = 0; i < 215; i++) {
+    recordProfileHistory(p, { kind: "modul", scope: "26", label: `Sesi ${i}`, correct: 8, total: 10 });
+  }
+  assert.equal(p.history.length, 200);
+  const legacyPayload = {
+    version: 1,
+    prefs: { readingAid: "furigana" },
+    profile: {
+      id: "p1",
+      name: "Old User",
+      chapters: { "26": { bestPct: 90, correct: 9, total: 10, attempts: 1 } }
+    }
+  };
+  const imp = validateImportPayload(legacyPayload);
+  assert.equal(imp.ok, true);
+  assert.deepEqual(imp.profile.history, []);
+  assert.deepEqual(imp.profile.kanjiWrite, {});
+});
+
+test("N4 Upgrade Data Modules: 663 Kanji Strokes (250 Dek + Kotoba), Fondasi N4, Mensetsu N4, Situasi Nyata 10, & Kaiwa Quiz 125", async () => {
+  const vm = await import("node:vm");
+  const fs = await import("node:fs");
+  const { fileURLToPath } = await import("node:url");
+
+  // 1. Kanji strokes covers all 250 Dek Kanji + >= 669 unique total (including archive Kotoba Kanji)
+  const strokeSandbox = { window: {} };
+  for (const kFile of ["26-30", "31-35", "36-40", "41-45", "46-50"]) {
+    const p = fileURLToPath(new URL(`../web/data/kanji-${kFile}.js`, import.meta.url));
+    vm.runInNewContext(fs.readFileSync(p, "utf8"), strokeSandbox);
+  }
+  const strokeDataPath = fileURLToPath(new URL("../web/data/kanji-strokes-n4.js", import.meta.url));
+  vm.runInNewContext(fs.readFileSync(strokeDataPath, "utf8"), strokeSandbox);
+  const strokes = strokeSandbox.window.MNN_N4_KANJI_STROKES;
+  const deckKanji = strokeSandbox.window.MNN_N4_KANJI || [];
+  assert.equal(deckKanji.length, 250);
+  assert.ok(Object.keys(strokes).length >= 669, `Expected >= 669 strokes, got ${Object.keys(strokes).length}`);
+  for (const dk of deckKanji) {
+    assert.ok(strokes[dk.kanji] && Array.isArray(strokes[dk.kanji].strokes) && strokes[dk.kanji].strokes.length > 0, `Missing stroke for ${dk.kanji}`);
+  }
+  for (const archChar of ["辺", "販", "加", "篤", "閣", "寺"]) {
+    assert.ok(strokes[archChar]?.strokes?.length > 0, `Missing kotoba archive Kanji stroke for ${archChar}`);
+  }
+  const vendorWriterPath = fileURLToPath(new URL("../web/vendor/hanzi-writer.min.js", import.meta.url));
+  assert.ok(fs.existsSync(vendorWriterPath) && fs.statSync(vendorWriterPath).size > 10000);
+
+  // 2. Fondasi, Mensetsu, Situasi Nyata 10, Kaiwa Quiz 26-50
+  const sb = { window: {} };
+  for (const rel of [
+    "../web/data/fondasi-n4.js",
+    "../web/data/mensetsu-n4.js",
+    "../web/data/kaiwa-situasi-n4.js",
+    "../web/data/kaiwa-quiz-26-50.js"
+  ]) {
+    vm.runInNewContext(fs.readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"), sb);
+  }
+  assert.equal(sb.window.MNN_N4_FONDASI.cards.length, 4);
+  assert.equal(sb.window.MNN_N4_MENSETSU.questions.length, 20);
+  assert.equal(sb.window.MNN_N4_KAIWA_SITUASI.length, 10);
+  const sitQuizCount = sb.window.MNN_N4_KAIWA_SITUASI.reduce((s, it) => s + (it.quiz?.length || 0), 0);
+  assert.equal(sitQuizCount, 30);
+
+  let formalQ = 0;
+  let casualQ = 0;
+  for (let b = 26; b <= 50; b++) {
+    formalQ += (sb.window.MNN_N4_KAIWA_QUIZ.formal[String(b)] || []).length;
+    casualQ += (sb.window.MNN_N4_KAIWA_QUIZ.casual[String(b)] || []).length;
+  }
+  assert.equal(formalQ, 75);
+  assert.equal(casualQ, 50);
 });

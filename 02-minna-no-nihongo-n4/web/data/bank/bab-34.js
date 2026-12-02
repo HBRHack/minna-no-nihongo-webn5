@@ -32,7 +32,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "磨[みが]きます (Golongan I) berarti menggosok atau memoles, dipakai dalam kolokasi 「歯[は]を 磨[みが]きます」 (menggosok gigi) dan 「靴[くつ]を 磨[みが]きます」 (menyemir sepatu)."
+    "explain": "磨[みが]きます (Golongan I) berarti menggosok atau memoles, dipakai dalam kolokasi 「歯[は]を 磨[みが]きます」 (menggosok gigi) dan 「靴[くつ]を 磨[みが]きます」 (menyemir sepatu).",
+    "quickAnswer": "「歯を磨きます」 (みがきます, Gol. I) = menggosok gigi.",
+    "optionExplains": [
+      "折[お]ります berarti 'melipat (kertas)' atau 'mematahkan', bukan untuk membersihkan gigi.",
+      "Benar! 磨[みが]きます (Golongan I) berkolokasi dengan 歯[は]を untuk 'menggosok gigi'.",
+      "回[まわ]します berarti 'memutar' (kenop/mangkuk teh), tidak cocok untuk gigi.",
+      "載[の]せます berarti 'meletakkan di atas', tidak sesuai dengan objek gigi."
+    ]
   },
   {
     "id": "b34-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Selain menggosok gigi, 磨[みが]きます juga berarti memoles atau menyemir permukaan benda seperti sepatu kulit (靴[くつ]を 磨[みが]きます) atau lantai."
+    "explain": "Selain menggosok gigi, 磨[みが]きます juga berarti memoles atau menyemir permukaan benda seperti sepatu kulit (靴[くつ]を 磨[みが]きます) atau lantai.",
+    "quickAnswer": "「革靴を磨きました」: 磨きます juga berarti menyemir/memoles sepatu.",
+    "optionExplains": [
+      "Benar! 磨[みが]きます juga berarti menyemir/memoles sepatu kulit agar bersih mengilap sebelum wawancara.",
+      "さしました dipakai untuk membuka payung (傘[かさ]を さします), bukan menyemir sepatu.",
+      "つけました berarti 'menempelkan/mencelupkan' atau menyalakan alat, bukan memoles sepatu.",
+      "折[お]りました berarti 'melipat/mematahkan', tidak cocok untuk merapikan sepatu kulit."
+    ]
   },
   {
     "id": "b34-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "組[く]み 立[た]てます (Golongan II) berarti merakit atau menyusun komponen menjadi satu kesatuan utuh, seperti merakit rak buku, meja, atau model mainan."
+    "explain": "組[く]み 立[た]てます (Golongan II) berarti merakit atau menyusun komponen menjadi satu kesatuan utuh, seperti merakit rak buku, meja, atau model mainan.",
+    "quickAnswer": "組み立てます (くみたてます, Gol. II) = merakit (rak buku sesuai manual).",
+    "optionExplains": [
+      "見[み]つかりました adalah intransitif ('ditemukan/ketemu'), tidak bisa memakai objek 本棚[ほんだな]を.",
+      "質問[しつもん]しました berarti 'bertanya', tidak sesuai dengan objek rak buku baru.",
+      "Benar! 組[く]み 立[た]てます (Golongan II) berarti merakit komponen furnitur sambil melihat buku petunjuk.",
+      "お 茶[ちゃ]を たてました berarti menyeduh/mengocok teh matcha upacara, bukan merakit rak buku."
+    ]
   },
   {
     "id": "b34-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "組[く]み 立[た]てます berarti merakit atau menyusun bagian-bagian (misalnya furnitur atau mesin) sesuai buku petunjuk (説明書[せつめいしょ])."
+    "explain": "組[く]み 立[た]てます berarti merakit atau menyusun bagian-bagian (misalnya furnitur atau mesin) sesuai buku petunjuk (説明書[せつめいしょ]).",
+    "quickAnswer": "組み立てます = merakit / menyusun bagian-bagian menjadi satu.",
+    "optionExplains": [
+      "'Memutar ke arah kanan' adalah 右[みぎ]へ 回[まわ]します, bukan 組[く]み 立[た]てます.",
+      "'Membuka payung' adalah 傘[かさ]を さします, bukan 組[く]み 立[た]てます.",
+      "'Mencelupkan ke dalam saus' adalah ソースを つけます, bukan 組[く]み 立[た]てます.",
+      "Benar! 組[く]み 立[た]てます berarti merakit atau menyusun bagian-bagian (furnitur/mesin)."
+    ]
   },
   {
     "id": "b34-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "折[お]ります (Golongan I, bentuk て: 折[お]って) berarti melipat kertas (misalnya origami) atau mematahkan benda panjang seperti ranting/tulang."
+    "explain": "折[お]ります (Golongan I, bentuk て: 折[お]って) berarti melipat kertas (misalnya origami) atau mematahkan benda panjang seperti ranting/tulang.",
+    "quickAnswer": "「紙を折って」: 折ります (おります, Gol. I) = melipat kertas origami.",
+    "optionExplains": [
+      "Benar! 折[お]ります (bentuk て: 折[お]って) berarti melipat kertas mengikuti garis untuk membuat bangau origami.",
+      "回[まわ]して berasal dari 回[まわ]します ('memutar'), bukan melipat kertas origami.",
+      "磨[みが]いて berasal dari 磨[みが]きます ('menggosok/memoles'), tidak cocok untuk membuat origami.",
+      "さして berasal dari さします ('membuka payung'), bukan melipat kertas."
+    ]
   },
   {
     "id": "b34-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Selain melipat kertas, 折[お]ります juga berarti mematahkan (misalnya 「骨[ほね]を 折[お]ります」 = patah tulang)."
+    "explain": "Selain melipat kertas, 折[お]ります juga berarti mematahkan (misalnya 「骨[ほね]を 折[お]ります」 = patah tulang).",
+    "quickAnswer": "「骨を折ってしまいました」: 折ります = mematahkan (tulang kaki).",
+    "optionExplains": [
+      "載[の]せて berarti 'meletakkan di atas', tidak sesuai untuk cedera patah tulang saat ski.",
+      "つけて berarti 'mencelupkan/menempelkan', bukan mematahkan tulang.",
+      "Benar! 折[お]ります juga bermakna mematahkan benda panjang/keras seperti tulang: 「骨[ほね]を 折[お]って しまいました」.",
+      "組[く]み 立[た]てて berarti 'merakit', tidak cocok untuk cedera tulang kaki."
+    ]
   },
   {
     "id": "b34-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Kolokasi baku adalah 「～に 気[き]が つきます」 (menyadari / memperhatikan sesuatu), memakai partikel に, bukan を."
+    "explain": "Kolokasi baku adalah 「～に 気[き]が つきます」 (menyadari / memperhatikan sesuatu), memakai partikel に, bukan を.",
+    "quickAnswer": "Kolokasi baku: 「～に 気がつきます」 = menyadari/tersadar akan ~ (pakai に).",
+    "optionExplains": [
+      "Partikel を tidak dipakai sebelum 気[き]が つきます; frasa ini sudah punya が dan targetnya memakai に.",
+      "Benar! Pola wajibnya adalah 「忘[わす]れ物[もの]に 気[き]が つきました」 (baru sadar ada barang tertinggal).",
+      "Partikel で menandai tempat/cara, bukan objek yang disadari dalam 気[き]が つきます.",
+      "Partikel と berarti 'dengan/dan', tidak dipakai pada pola 「～に 気[き]が つきます」."
+    ]
   },
   {
     "id": "b34-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "しょうゆ berarti kecap asin Jepang. Ungkapan 「しょうゆを つけて 食[た]べます」 berarti makan dengan mencelupkan ke kecap asin."
+    "explain": "しょうゆ berarti kecap asin Jepang. Ungkapan 「しょうゆを つけて 食[た]べます」 berarti makan dengan mencelupkan ke kecap asin.",
+    "quickAnswer": "しょうゆをつけて食べます = makan sushi dengan dicelup ke kecap asin.",
+    "optionExplains": [
+      "お 菓子[かし] berarti 'kue/camilan', tidak dicelupkan ke sushi.",
+      "お 茶[ちゃ] berarti 'teh hijau', minuman pendamping, bukan bumbu celup sushi.",
+      "茶[ちゃ]わん berarti 'mangkuk teh/nasi', bukan bumbu yang dibubuhkan ke sushi.",
+      "Benar! しょうゆ ('kecap asin Jepang') paling umum dipakai dengan 「しょうゆを つけて 食[た]べます」."
+    ]
   },
   {
     "id": "b34-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "ソース adalah saus (seperti saus tonkatsu/Worcestershire), dibedakan dari しょうゆ (kecap asin Jepang)."
+    "explain": "ソース adalah saus (seperti saus tonkatsu/Worcestershire), dibedakan dari しょうゆ (kecap asin Jepang).",
+    "quickAnswer": "ソースをかけて食べます = makan tonkatsu/kol dengan menyiram saus.",
+    "optionExplains": [
+      "キー berarti 'kunci/tombol keyboard', bukan bumbu makanan.",
+      "線[せん] berarti 'garis', bukan penyedap makanan.",
+      "Benar! ソース ('saus', seperti saus tonkatsu) lazim disiramkan pada kubis dan tonkatsu.",
+      "矢印[やじるし] berarti 'tanda panah', bukan saus makanan."
+    ]
   },
   {
     "id": "b34-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "見[み]つかります (Intransitif) berpasangan dengan subjek が (かぎが 見[み]つかります = kuncinya ketemu/ditemukan), sedangkan 見[み]つけます (Transitif, Bab 31) memakai objek を."
+    "explain": "見[み]つかります (Intransitif) berpasangan dengan subjek が (かぎが 見[み]つかります = kuncinya ketemu/ditemukan), sedangkan 見[み]つけます (Transitif, Bab 31) memakai objek を.",
+    "quickAnswer": "「かぎが見つかりました」: 見つかります (intransitif + が) = kuncinya ketemu.",
+    "optionExplains": [
+      "Benar! 見[み]つかります adalah intransitif sehingga berpasangan dengan かぎが ('kuncinya ditemukan/ketemu').",
+      "見[み]つけました adalah transitif (Bab 31) yang menuntut partikel を (かぎを 見[み]つけました), bukan が.",
+      "教[おし]えました berarti 'mengajar/memberitahu', tidak nyambung dengan subjek kunci.",
+      "質問[しつもん]しました berarti 'bertanya', tidak cocok untuk kunci yang ditemukan."
+    ]
   },
   {
     "id": "b34-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "質問[しつもん]します (Golongan III) berarti bertanya atau mengajukan pertanyaan kepada seseorang (～に 質問[しつもん]します)."
+    "explain": "質問[しつもん]します (Golongan III) berarti bertanya atau mengajukan pertanyaan kepada seseorang (～に 質問[しつもん]します).",
+    "quickAnswer": "「先生に質問してください」: 質問します = bertanya kepada guru.",
+    "optionExplains": [
+      "お 辞儀[じぎ]して berarti 'membungkuk hormat', bukan menanyakan hal yang belum dipahami.",
+      "折[お]って berarti 'melipat/mematahkan', tidak sesuai konteks bertanya ke guru.",
+      "回[まわ]して berarti 'memutar', tidak cocok dengan konteks kalimat.",
+      "Benar! 質問[しつもん]して berasal dari 質問[しつもん]します ('bertanya'): 「先生[せんせい]に 質問[しつもん]して ください」."
+    ]
   },
   {
     "id": "b34-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam bahasa Jepang, memakai/membuka payung menggunakan kata kerja khusus 「傘[かさ]を さします」 (bentuk て: さして)."
+    "explain": "Dalam bahasa Jepang, memakai/membuka payung menggunakan kata kerja khusus 「傘[かさ]を さします」 (bentuk て: さして).",
+    "quickAnswer": "Kolokasi: 「傘をさします」 = membuka/memakai payung (て: さして).",
+    "optionExplains": [
+      "つけて dipakai untuk mencelupkan/menyalakan, tidak berkolokasi dengan payung.",
+      "Benar! Memakai/membuka payung dalam bahasa Jepang khusus memakai 「傘[かさ]を さします」 (さして).",
+      "載[の]せて berarti 'meletakkan di atas', bukan memakai payung saat hujan.",
+      "磨[みが]いて berarti 'menggosok/memoles', bukan membuka payung."
+    ]
   },
   {
     "id": "b34-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "お 茶[ちゃ]を たてます (Golongan II) adalah ungkapan khusus upacara minum teh (茶道[さどう]) yang berarti mengocok bubuk matcha dengan air panas memakai chasen hingga berbuih."
+    "explain": "お 茶[ちゃ]を たてます (Golongan II) adalah ungkapan khusus upacara minum teh (茶道[さどう]) yang berarti mengocok bubuk matcha dengan air panas memakai chasen hingga berbuih.",
+    "quickAnswer": "Kolokasi upacara teh: 「お茶をたてます」 = mengocok teh matcha.",
+    "optionExplains": [
+      "Benar! お 茶[ちゃ]を たてます adalah istilah khusus 茶道[さどう] untuk menyeduh/mengocok matcha dengan chasen.",
+      "さしました dipakai untuk membuka payung (傘[かさ]を さします), bukan menyeduh teh.",
+      "折[お]りました berarti 'melipat/mematahkan', tidak cocok dengan objek teh.",
+      "見[み]つかりました adalah intransitif ('ketemu'), tidak bisa memakai objek お 茶[ちゃ]を."
+    ]
   },
   {
     "id": "b34-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "載[の]せます (Golongan II, transitif) berarti meletakkan benda di atas permukaan sesuatu (～の 上[うえ]に ～を 載[の]せます)."
+    "explain": "載[の]せます (Golongan II, transitif) berarti meletakkan benda di atas permukaan sesuatu (～の 上[うえ]に ～を 載[の]せます).",
+    "quickAnswer": "「棚の上に載せて」: 載せます (のせます, Gol. II) = meletakkan di atas.",
+    "optionExplains": [
+      "回[まわ]して berarti 'memutar', tidak tepat untuk menaruh barang berat di atas rak.",
+      "さして dipakai untuk membuka payung, bukan menaruh barang di rak.",
+      "磨[みが]いて berarti 'menggosok/memoles', bukan meletakkan barang.",
+      "Benar! 載[の]せます (bentuk て: 載[の]せて) berarti meletakkan/menaruh barang di atas permukaan rak."
+    ]
   },
   {
     "id": "b34-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "回[まわ]します (Golongan I, bentuk kamus: 回[まわ]す) berarti memutar sesuatu secara transitif, misalnya memutar kenop atau memutar mangkuk teh."
+    "explain": "回[まわ]します (Golongan I, bentuk kamus: 回[まわ]す) berarti memutar sesuatu secara transitif, misalnya memutar kenop atau memutar mangkuk teh.",
+    "quickAnswer": "「つまみを右へ回す」: 回します (まわします) = memutar kenop ke kanan.",
+    "optionExplains": [
+      "折[お]る berarti 'melipat/mematahkan', bukan memutar kenop kunci pintu.",
+      "載[の]せる berarti 'meletakkan di atas', tidak sesuai dengan arah 右[みぎ]へ dan membuka kunci.",
+      "Benar! 回[まわ]す (bentuk kamus 回[まわ]します) berarti memutar kenop pintu ke kanan.",
+      "さす dipakai untuk payung atau memasukkan kunci (かぎを さす = memasukkan kunci), bukan memutar ke kanan."
+    ]
   },
   {
     "id": "b34-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "苦[にが]い (KS-い) berarti pahit, sering digunakan untuk rasa obat, kopi hitam, atau teh matcha."
+    "explain": "苦[にが]い (KS-い) berarti pahit, sering digunakan untuk rasa obat, kopi hitam, atau teh matcha.",
+    "quickAnswer": "苦い (にがい) = pahit (obat terasa pahit sehingga sulit ditelan).",
+    "optionExplains": [
+      "甘[あま]い berarti 'manis', umumnya tidak membuat obat sulit diminum dengan air.",
+      "Benar! 苦[にが]い berarti pahit, alasan logis mengapa obat sulit ditelan meski dengan air.",
+      "白[しろ]い berarti 'putih', warna obat tidak menyebabkannya pahit/sulit diminum.",
+      "青[あお]い berarti 'biru', bukan rasa obat."
+    ]
   },
   {
     "id": "b34-17",
@@ -559,7 +671,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "お 城[しろ] (atau 城[しろ]) adalah kosakata Edisi 2 Bab 34 yang berarti kastil atau istana tradisional Jepang (seperti Kastil Himeji / Kastil Osaka)."
+    "explain": "お 城[しろ] (atau 城[しろ]) adalah kosakata Edisi 2 Bab 34 yang berarti kastil atau istana tradisional Jepang (seperti Kastil Himeji / Kastil Osaka).",
+    "quickAnswer": "お城 (おしろ, kosakata Ed. 2) = kastil/istana tradisional (seperti Himeji).",
+    "optionExplains": [
+      "スポーツクラブ berarti 'klub olahraga/gym', bukan bangunan putih bersejarah di Himeji.",
+      "説明書[せつめいしょ] berarti 'buku petunjuk', bukan objek wisata bersejarah.",
+      "茶[ちゃ]わん berarti 'mangkuk teh/nasi', bukan bangunan indah di Himeji.",
+      "Benar! お 城[しろ] berarti kastil/istana (seperti Kastil Himeji yang terkenal putih dan indah)."
+    ]
   },
   {
     "id": "b34-18",
@@ -592,7 +711,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "説明書[せつめいしょ] berarti buku petunjuk atau manual pemakaian/perakitan, sangat sering dipadukan dengan pola 「説明書[せつめいしょ]の とおりに」."
+    "explain": "説明書[せつめいしょ] berarti buku petunjuk atau manual pemakaian/perakitan, sangat sering dipadukan dengan pola 「説明書[せつめいしょ]の とおりに」.",
+    "quickAnswer": "説明書 (せつめいしょ) = buku petunjuk/manual penggunaan mesin.",
+    "optionExplains": [
+      "矢印[やじるし] berarti 'tanda panah', terlalu sempit dibanding buku panduan lengkap.",
+      "お 菓子[かし] berarti 'kue/camilan', tidak ada kaitannya dengan cara memakai mesin.",
+      "Benar! 説明書[せつめいしょ] berarti buku petunjuk/manual untuk mempelajari cara memakai mesin.",
+      "お 辞儀[じぎ] berarti 'membungkuk hormat', bukan buku panduan."
+    ]
   },
   {
     "id": "b34-19",
@@ -625,7 +751,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "図[ず] berarti diagram, bagan, atau gambar ilustrasi penjelas (misalnya di buku manual)."
+    "explain": "図[ず] berarti diagram, bagan, atau gambar ilustrasi penjelas (misalnya di buku manual).",
+    "quickAnswer": "図 (ず) = diagram/gambar bagan untuk membantu penjelasan.",
+    "optionExplains": [
+      "Benar! 図[ず] berarti diagram/bagan yang digambar saat penjelasan kata-kata saja kurang jelas.",
+      "茶道[さどう] berarti 'upacara minum teh', tidak berkolokasi dengan 描[か]いて (menggambar).",
+      "キー berarti 'tombol/kunci', bukan gambar ilustrasi penjelas.",
+      "お 客[きゃく]さん berarti 'tamu', bukan ilustrasi yang digambar."
+    ]
   },
   {
     "id": "b34-20",
@@ -658,7 +791,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "線[せん] berarti garis. Kolokasi 「線[せん]を 引[ひ]きます」 berarti menarik atau menggarisbawahi."
+    "explain": "線[せん] berarti garis. Kolokasi 「線[せん]を 引[ひ]きます」 berarti menarik atau menggarisbawahi.",
+    "quickAnswer": "「線を引いて」 = menggarisbawahi kata penting (線 = garis).",
+    "optionExplains": [
+      "城[しろ] berarti 'kastil', tidak bisa digarisbawahi di bawah kata penting.",
+      "Benar! Kolokasi 「線[せん]を 引[ひ]きます」 berarti menarik garis / menggarisbawahi kata penting.",
+      "黒[くろ] berarti 'warna hitam', bertabrakan dengan kata sifat 赤[あか]い (merah) di depannya.",
+      "紺[こん] berarti 'biru dongker', juga tidak cocok setelah 赤[あか]い (merah)."
+    ]
   },
   {
     "id": "b34-21",
@@ -691,7 +831,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "矢印[やじるし] berarti tanda panah (矢[や] = anak panah, 印[しるし] = tanda). Sering dipakai dalam pola 「矢印[やじるし]の とおりに」."
+    "explain": "矢印[やじるし] berarti tanda panah (矢[や] = anak panah, 印[しるし] = tanda). Sering dipakai dalam pola 「矢印[やじるし]の とおりに」.",
+    "quickAnswer": "矢印 (やじるし) = simbol tanda panah penunjuk arah (→, ←).",
+    "optionExplains": [
+      "茶色[ちゃいろ] berarti 'warna cokelat', bukan simbol arah panah.",
+      "お 辞儀[じぎ] berarti 'membungkuk hormat', bukan simbol → / ←.",
+      "Benar! 矢印[やじるし] (矢 anak panah + 印 tanda) berarti simbol panah penunjuk arah.",
+      "説明書[せつめいしょ] berarti 'buku petunjuk', bukan nama simbol panah itu sendiri."
+    ]
   },
   {
     "id": "b34-22",
@@ -724,7 +871,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata warna Bab 34 (黒[くろ], 白[しろ], 赤[あか], 青[あお], 紺[こん], 黄色[きいろ], 茶色[ちゃいろ]) berkelas Kata Benda. Saat menerangkan kata benda lain, wajib memakai partikel の (contoh: 「紺[こん]の もの」)."
+    "explain": "Kata warna Bab 34 (黒[くろ], 白[しろ], 赤[あか], 青[あお], 紺[こん], 黄色[きいろ], 茶色[ちゃいろ]) berkelas Kata Benda. Saat menerangkan kata benda lain, wajib memakai partikel の (contoh: 「紺[こん]の もの」).",
+    "quickAnswer": "Kata benda warna (紺) menerangkan kata benda lain memakai の → 紺の もの.",
+    "optionExplains": [
+      "紺[こん]な salah karena 紺[こん] adalah Kata Benda warna, bukan kata sifat-な.",
+      "紺[こん]い salah karena 紺[こん] tidak bisa berakhiran い seperti 青[あお]い/白[しろ]い.",
+      "紺[こん]で tidak dapat memodifikasi kata benda もの secara langsung.",
+      "Benar! Kata warna 紺[こん] (biru dongker) berkelas Kata Benda, sehingga sebelum もの wajib memakai の."
+    ]
   },
   {
     "id": "b34-23",
@@ -757,7 +911,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "黄色[きいろ] adalah kata benda untuk warna kuning (bila menjadi kata sifat い bentuknya 黄色[きいろ]い). 茶色[ちゃいろ] = cokelat, 紺[こん] = biru tua/dongker."
+    "explain": "黄色[きいろ] adalah kata benda untuk warna kuning (bila menjadi kata sifat い bentuknya 黄色[きいろ]い). 茶色[ちゃいろ] = cokelat, 紺[こん] = biru tua/dongker.",
+    "quickAnswer": "黄色 (きいろ) = warna kuning (lampu lalu lintas kuning).",
+    "optionExplains": [
+      "Benar! 黄色[きいろ] berarti warna kuning; jika lampu kuning menyala, hentikan mobil.",
+      "茶色[ちゃいろ] berarti 'cokelat', tidak ada di lampu lalu lintas.",
+      "紺[こん] berarti 'biru dongker', bukan warna lampu lalu lintas.",
+      "白[しろ] berarti 'putih', bukan warna sinyal lalu lintas."
+    ]
   },
   {
     "id": "b34-24",
@@ -790,7 +951,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "茶色[ちゃいろ] secara harfiah berarti 'warna teh', yaitu cokelat. Bila menerangkan kata benda sebagai kata benda warna dipakai 茶色[ちゃいろ]の ～."
+    "explain": "茶色[ちゃいろ] secara harfiah berarti 'warna teh', yaitu cokelat. Bila menerangkan kata benda sebagai kata benda warna dipakai 茶色[ちゃいろ]の ～.",
+    "quickAnswer": "茶色 (ちゃいろ) = warna cokelat (harfiah: warna teh).",
+    "optionExplains": [
+      "Biru tua / dongker dalam bahasa Jepang adalah 紺[こん], bukan 茶色[ちゃいろ].",
+      "Benar! 茶色[ちゃいろ] (茶 teh + 色 warna) berarti warna cokelat.",
+      "Kuning cerah adalah 黄色[きいろ], bukan 茶色[ちゃいろ].",
+      "Hitam pekat adalah 黒[くろ], bukan 茶色[ちゃいろ]."
+    ]
   },
   {
     "id": "b34-25",
@@ -823,7 +991,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebagai kata benda warna, 青[あお] disambungkan ke kata benda ペン dengan partikel の (青[あお]の ペン), atau sebagai KS-い menjadi 青[あお]い ペン (bukan 黒[くろ]い の maupun 赤[あか]な)."
+    "explain": "Sebagai kata benda warna, 青[あお] disambungkan ke kata benda ペン dengan partikel の (青[あお]の ペン), atau sebagai KS-い menjadi 青[あお]い ペン (bukan 黒[くろ]い の maupun 赤[あか]な).",
+    "quickAnswer": "Kata benda warna + の + KB → 青の ペン (pulpen warna biru).",
+    "optionExplains": [
+      "黒[くろ]い の salah karena 黒[くろ]い (KS-い) langsung menerangkan kata benda tanpa の (黒[くろ]い ペン).",
+      "赤[あか]な salah karena 赤[あか] bukan kata sifat-な (seharusnya 赤[あか]い atau 赤[あか]の).",
+      "Benar! Sebagai kata benda warna, 青[あお] disambungkan ke kata benda ペン dengan partikel の: 「青[あお]の ペン」.",
+      "黒[くろ]に salah partikel; warna yang menerangkan benda tidak memakai に."
+    ]
   },
   {
     "id": "b34-26",
@@ -855,7 +1030,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "キー adalah kata serapan Edisi 2 Bab 34 yang berarti kunci atau tombol pada keyboard/alat elektronik (menggantikan fokus benda teknis tertentu di edisi lama)."
+    "explain": "キー adalah kata serapan Edisi 2 Bab 34 yang berarti kunci atau tombol pada keyboard/alat elektronik (menggantikan fokus benda teknis tertentu di edisi lama).",
+    "quickAnswer": "キー (kosakata Ed. 2) = tombol/kunci pada keyboard komputer.",
+    "optionExplains": [
+      "Benar! キー (tombol) ditekan untuk memajukan tampilan layar komputer.",
+      "図[ず] berarti 'diagram', bukan bagian keyboard yang ditekan.",
+      "ソース berarti 'saus', tidak bisa ditekan di komputer.",
+      "茶道[さどう] berarti 'upacara minum teh', tidak ada kaitannya dengan komputer."
+    ]
   },
   {
     "id": "b34-27",
@@ -888,7 +1070,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "スポーツクラブ berarti klub olahraga atau pusat kebugaran (gym/kolam renang)."
+    "explain": "スポーツクラブ berarti klub olahraga atau pusat kebugaran (gym/kolam renang).",
+    "quickAnswer": "スポーツクラブ = klub olahraga/pusat kebugaran (tempat berenang tiap minggu).",
+    "optionExplains": [
+      "お 城[しろ] berarti 'kastil', bukan tempat rutin pergi berenang tiap minggu.",
+      "茶道[さどう] berarti 'upacara minum teh', bukan tempat berenang.",
+      "Benar! スポーツクラブ ('klub olahraga/gym') cocok untuk rutin pergi berenang karena merasa gemuk.",
+      "説明書[せつめいしょ] berarti 'buku manual', bukan tempat berolahraga."
+    ]
   },
   {
     "id": "b34-28",
@@ -921,7 +1110,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "ゆうべ berarti 'tadi malam' (sinonim lebih lisan dari きのうの 夜[よる]), sedangkan さっき berarti 'baru saja / beberapa saat yang lalu'."
+    "explain": "ゆうべ berarti 'tadi malam' (sinonim lebih lisan dari きのうの 夜[よる]), sedangkan さっき berarti 'baru saja / beberapa saat yang lalu'.",
+    "quickAnswer": "ゆうべ = tadi malam (sinonim lisan dari きのうの夜).",
+    "optionExplains": [
+      "さっき berarti 'baru saja / beberapa saat lalu', bukan tadi malam.",
+      "Benar! ゆうべ berarti 'tadi malam', sama maknanya dengan きのうの 夜[よる].",
+      "先[さき]に berarti 'lebih dulu / duluan', bukan keterangan waktu tadi malam.",
+      "いつも berarti 'selalu', tidak merujuk khusus ke kemarin malam."
+    ]
   },
   {
     "id": "b34-29",
@@ -954,7 +1150,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "さっき merujuk pada waktu yang baru saja berlalu beberapa menit/saat yang lalu."
+    "explain": "さっき merujuk pada waktu yang baru saja berlalu beberapa menit/saat yang lalu.",
+    "quickAnswer": "さっき = baru saja / beberapa saat yang lalu (belum pergi jauh).",
+    "optionExplains": [
+      "Benar! さっき berarti 'baru saja/tadi sebentar lalu', sesuai dengan 'mungkin belum pergi jauh'.",
+      "ゆうべ berarti 'tadi malam', tidak masuk akal diikuti 'mungkin belum pergi jauh sekarang'.",
+      "来年[らいねん] berarti 'tahun depan', bertentangan dengan bentuk lampau 出[で]かけました.",
+      "よく berarti 'sering / dengan baik', tidak sesuai dengan peristiwa tunggal baru saja keluar."
+    ]
   },
   {
     "id": "b34-30",
@@ -987,7 +1190,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "先[さき]に berarti 'lebih dulu / duluan'. Ungkapan 「お 先[さき]に 失礼[しつれい]します」 atau 「先[さき]に 帰[かえ]ります」 sangat lazim saat pulang lebih dulu."
+    "explain": "先[さき]に berarti 'lebih dulu / duluan'. Ungkapan 「お 先[さき]に 失礼[しつれい]します」 atau 「先[さき]に 帰[かえ]ります」 sangat lazim saat pulang lebih dulu.",
+    "quickAnswer": "先に帰ります (さきにかえります) = saya pulang lebih dulu / duluan.",
+    "optionExplains": [
+      "あとで berarti 'nanti setelah ini', tidak sesuai dengan kalimat pamit pulang duluan.",
+      "さっき berarti 'tadi baru saja', tidak bisa dipakai dengan bentuk sekarang 帰[かえ]ります.",
+      "Benar! 「先[さき]に 帰[かえ]ります」 berarti pulang lebih dulu karena pekerjaan rekan belum selesai.",
+      "ゆうべ berarti 'tadi malam', bertentangan dengan bentuk non-lampau 帰[かえ]ります."
+    ]
   },
   {
     "id": "b34-31",
@@ -1020,7 +1230,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「N1 か N2」 berarti 'N1 atau N2' (memilih salah satu di antara alternatif)."
+    "explain": "「N1 か N2」 berarti 'N1 atau N2' (memilih salah satu di antara alternatif).",
+    "quickAnswer": "「N1 か N2」 = N1 atau N2 (pilihan antara kopi atau teh).",
+    "optionExplains": [
+      "Partikel と berarti 'dan' (keduanya), tidak tepat ketika menanyakan pilihan どちらが いいですか.",
+      "Benar! Partikel か di antara dua kata benda (コーヒーか 紅茶[こうちゃ]) berarti 'atau'.",
+      "Partikel や berarti 'dan lain-lain' (contoh tidak lengkap), bukan pilihan alternatif 'atau'.",
+      "Partikel も berarti 'juga', tidak menyatakan pilihan salah satu."
+    ]
   },
   {
     "id": "b34-32",
@@ -1053,7 +1270,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "お 客[きゃく]さん berarti tamu atau pelanggan. Saat menyambut tamu di Jepang, lazim dilakukan お 辞儀[じぎ] (membungkuk hormat)."
+    "explain": "お 客[きゃく]さん berarti tamu atau pelanggan. Saat menyambut tamu di Jepang, lazim dilakukan お 辞儀[じぎ] (membungkuk hormat).",
+    "quickAnswer": "お客さん (おきゃくさん) = tamu/pelanggan yang disambut dengan お辞儀.",
+    "optionExplains": [
+      "お 菓子[かし] berarti 'kue', benda mati yang tidak disambut dengan membungkuk.",
+      "お 城[しろ] berarti 'kastil', bukan tamu yang datang ke perusahaan.",
+      "茶[ちゃ]わん berarti 'mangkuk teh', bukan orang yang datang berkunjung.",
+      "Benar! お 客[きゃく]さん berarti tamu/pelanggan yang disambut dengan membungkuk hormat (お 辞儀[じぎ])."
+    ]
   },
   {
     "id": "b34-33",
@@ -1086,7 +1310,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「これで いいですか」 dipakai untuk mengonfirmasi apakah cara/hasil yang baru saja dilakukan sudah benar."
+    "explain": "「これで いいですか」 dipakai untuk mengonfirmasi apakah cara/hasil yang baru saja dilakukan sudah benar.",
+    "quickAnswer": "「これで いいですか」 = Apakah begini sudah benar/cukup?",
+    "optionExplains": [
+      "さきに どうぞ berarti 'silakan duluan', bukan menanyakan hasil lipatan kertas ke guru.",
+      "もう いいですか berarti 'apakah sudah cukup / boleh selesai?', bukan mengecek kebenaran cara.",
+      "Benar! 「これで いいですか」 dipakai untuk mengonfirmasi apakah cara/hasil yang dikerjakan sudah benar.",
+      "いかがですか berarti 'bagaimana (menurut Anda)?' saat menawarkan sesuatu ke tamu, bukan murid mengecek tugas."
+    ]
   },
   {
     "id": "b34-34",
@@ -1118,7 +1349,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「いかがですか」 adalah bentuk lebih sopan dari 「どうですか」 ('Bagaimana rasanya? / Bagaimana menurut Anda?'), sangat tepat dipakai kepada tamu atau murid saat menawarkan sajian."
+    "explain": "「いかがですか」 adalah bentuk lebih sopan dari 「どうですか」 ('Bagaimana rasanya? / Bagaimana menurut Anda?'), sangat tepat dipakai kepada tamu atau murid saat menawarkan sajian.",
+    "quickAnswer": "「いかがですか」 = bentuk sopan dari 「どうですか」 saat menawarkan sajian.",
+    "optionExplains": [
+      "どれですか berarti 'yang mana?', bukan menanyakan pendapat/kesan tentang rasa sajian.",
+      "Benar! 「いかがですか」 adalah bentuk lebih sopan dari 「どうですか」 saat mempersilakan tamu mencicipi hidangan.",
+      "これで いいですか berarti 'apakah begini sudah benar?', dipakai oleh orang yang meminta konfirmasi pekerjaan.",
+      "どう したんですか berarti 'ada apa / kenapa?', dipakai saat melihat orang tampak bermasalah."
+    ]
   },
   {
     "id": "b34-35",
@@ -1151,7 +1389,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk instruksi 'lakukan persis seperti yang baru saya lakukan', pakai 「V-た形 + とおりに」 → 「わたしが した とおりに」."
+    "explain": "Untuk instruksi 'lakukan persis seperti yang baru saya lakukan', pakai 「V-た形 + とおりに」 → 「わたしが した とおりに」.",
+    "quickAnswer": "Instruksi mengikuti contoh yang baru diperagakan: V-た形 + とおりに → した とおりに.",
+    "optionExplains": [
+      "して (bentuk て) tidak dapat langsung disambung ke とおりに.",
+      "しよう (Bentuk Maksud) tidak bisa dipakai sebelum とおりに.",
+      "しない (bentuk negatif) tidak sesuai untuk meniru gerakan yang sudah diperagakan guru.",
+      "Benar! Pola untuk meniru aksi yang baru dilakukan pembicara adalah 「V-た形 + とおりに」 → した とおりに."
+    ]
   },
   {
     "id": "b34-36",
@@ -1184,7 +1429,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Sebelum とおりに, kata kerja wajib berada dalam bentuk biasa (V-た形 atau V-辞書形), bukan bentuk て atau ます. Jadi yang tepat adalah 「書[か]いた とおりに」."
+    "explain": "Sebelum とおりに, kata kerja wajib berada dalam bentuk biasa (V-た形 atau V-辞書形), bukan bentuk て atau ます. Jadi yang tepat adalah 「書[か]いた とおりに」.",
+    "quickAnswer": "Meniru apa yang sudah ditulis guru: 書いた + とおりに.",
+    "optionExplains": [
+      "Benar! Sebelum とおりに wajib bentuk biasa (di sini lampau 書[か]いた untuk tulisan yang sudah ditulis guru).",
+      "書[か]いて (bentuk て) tidak gramatikal di depan とおりに.",
+      "書[か]きます (bentuk sopan ます) tidak boleh muncul sebelum とおりに.",
+      "書[か]こう (Bentuk Maksud) tidak dapat disambung ke とおりに."
+    ]
   },
   {
     "id": "b34-37",
@@ -1217,7 +1469,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「V-た形 + とおりに」 berarti melakukan sesuatu persis seperti apa yang dilihat/didengar sebelumnya (「見[み]た とおりに」)."
+    "explain": "「V-た形 + とおりに」 berarti melakukan sesuatu persis seperti apa yang dilihat/didengar sebelumnya (「見[み]た とおりに」).",
+    "quickAnswer": "「見た とおりに」 = sesuai dengan apa yang dilihat kemarin.",
+    "optionExplains": [
+      "あとで berarti 'setelah melihat kemarin', tidak cocok dengan konteks meniru cara menyeduh teh.",
+      "Benar! 「きのう 見[み]た とおりに」 berarti 'persis seperti yang dilihat kemarin'.",
+      "ないで tidak bisa menempel setelah bentuk lampau 見[み]た.",
+      "まえに berarti 'sebelum', dan juga tidak bisa menempel setelah bentuk lampau 見[み]た."
+    ]
   },
   {
     "id": "b34-38",
@@ -1250,7 +1509,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena aksi ucapan guru baru akan dilakukan (これから), gunakan Bentuk Kamus (V-辞書形): 「わたしが 言[い]う とおりに」."
+    "explain": "Karena aksi ucapan guru baru akan dilakukan (これから), gunakan Bentuk Kamus (V-辞書形): 「わたしが 言[い]う とおりに」.",
+    "quickAnswer": "Aksi yang akan dilakukan sekarang (これから): V-辞書形 + とおりに → 言う とおりに.",
+    "optionExplains": [
+      "言[い]って (bentuk て) tidak bisa mendahului とおりに.",
+      "言[い]います (bentuk sopan ます) tidak dipakai sebelum とおりに.",
+      "言[い]わ hanyalah stem ない saja, bukan bentuk kata kerja yang utuh.",
+      "Benar! Karena merujuk aksi yang baru akan diucapkan (これから), pakai Bentuk Kamus 言[い]う sebelum とおりに."
+    ]
   },
   {
     "id": "b34-39",
@@ -1283,7 +1549,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「案内[あんない]する とおりに」 (V-辞書形 + とおりに) menunjukkan menyetir persis mengikuti arahan yang diberikan GPS secara langsung."
+    "explain": "「案内[あんない]する とおりに」 (V-辞書形 + とおりに) menunjukkan menyetir persis mengikuti arahan yang diberikan GPS secara langsung.",
+    "quickAnswer": "V-辞書形 + とおりに: 「案内する とおりに」 = sesuai panduan GPS.",
+    "optionExplains": [
+      "Benar! 「案内[あんない]する とおりに」 berarti menyetir persis mengikuti arahan langsung dari GPS.",
+      "あとで harus didahului V-た形, dan artinya 'setelah dipandu' kurang pas saat menyetir bersama GPS.",
+      "ように berarti 'agar / seperti', berbeda dari mengikuti instruksi persis (とおりに).",
+      "だけに berarti 'justru karena', tidak sesuai dengan arti mengikuti panduan rute."
+    ]
   },
   {
     "id": "b34-40",
@@ -1316,7 +1589,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk Kata Benda (seperti 説明書[せつめいしょ], 図[ず], 矢印[やじるし], 線[せん]), pola Bab 34 wajib menyisipkan partikel の: 「N の とおりに」."
+    "explain": "Untuk Kata Benda (seperti 説明書[せつめいしょ], 図[ず], 矢印[やじるし], 線[せん]), pola Bab 34 wajib menyisipkan partikel の: 「N の とおりに」.",
+    "quickAnswer": "Kata Benda + の + とおりに → 説明書の とおりに (sesuai buku petunjuk).",
+    "optionExplains": [
+      "とおりに tanpa の salah jika didahului kata benda bebas seperti 説明書[せつめいしょ].",
+      "な とおりに salah karena 説明書[せつめいしょ] adalah Kata Benda, bukan kata sifat-な.",
+      "Benar! Kata Benda wajib disambung dengan partikel の sebelum とおりに: 「説明書[せつめいしょ]の とおりに」.",
+      "と とおりに tidak gramatikal untuk menyatakan 'sesuai dengan'."
+    ]
   },
   {
     "id": "b34-41",
@@ -1349,7 +1629,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "「この 図[ず]の とおりに」 berarti 'persis sesuai diagram ini'. Kata benda sebelum とおりに wajib menggunakan の."
+    "explain": "「この 図[ず]の とおりに」 berarti 'persis sesuai diagram ini'. Kata benda sebelum とおりに wajib menggunakan の.",
+    "quickAnswer": "Kata Benda + の + とおりに → 図の とおりに (sesuai diagram).",
+    "optionExplains": [
+      "が とおりに salah partikel penghubung kata benda.",
+      "に とおりに salah partikel; di depan とおりに harus の, bukan に.",
+      "を とおりに salah partikel; tidak memakai を di antara 図[ず] dan とおりに.",
+      "Benar! 「この 図[ず]の とおりに」 menyambungkan Kata Benda 図[ず] dengan partikel の sebelum とおりに."
+    ]
   },
   {
     "id": "b34-42",
@@ -1382,7 +1669,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「矢印[やじるし]の とおりに」 berarti 'mengikuti arah tanda panah'."
+    "explain": "「矢印[やじるし]の とおりに」 berarti 'mengikuti arah tanda panah'.",
+    "quickAnswer": "Kata Benda + の + とおりに → 矢印の とおりに (mengikuti tanda panah).",
+    "optionExplains": [
+      "の あとで berarti 'setelah tanda panah', tidak bermakna mengikuti arah panah.",
+      "Benar! 「矢印[やじるし]の とおりに」 berarti berjalan persis mengikuti arah tanda panah.",
+      "を ないで hanya menempel pada kata kerja bentuk ない, bukan kata benda 矢印[やじるし].",
+      "の まえに berarti 'sebelum tanda panah', bukan mengikuti arah panah."
+    ]
   },
   {
     "id": "b34-43",
@@ -1415,7 +1709,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「線[せん]の とおりに 切[き]る」 berarti menggunting tepat mengikuti garis yang digambar."
+    "explain": "「線[せん]の とおりに 切[き]る」 berarti menggunting tepat mengikuti garis yang digambar.",
+    "quickAnswer": "「点線の とおりに」 = mengikuti garis putus-putus.",
+    "optionExplains": [
+      "Benar! 「点線[てんせん]の とおりに」 berarti menggunting persis mengikuti garis putus-putus.",
+      "あとで berarti 'setelah garis putus-putus', tidak masuk akal untuk instruksi menggunting.",
+      "まえに berarti 'sebelum garis putus-putus', bukan mengikuti garis.",
+      "うえで berarti 'setelah / di atas dasar', tidak cocok untuk mengikuti garis guntingan."
+    ]
   },
   {
     "id": "b34-44",
@@ -1448,7 +1749,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「教[おし]えて もらった とおりに」 berarti 'sesuai dengan apa yang telah diajarkan/diberitahukan'."
+    "explain": "「教[おし]えて もらった とおりに」 berarti 'sesuai dengan apa yang telah diajarkan/diberitahukan'.",
+    "quickAnswer": "「教えてもらった とおりに」 = sesuai dengan yang telah diajari teman.",
+    "optionExplains": [
+      "あとで berarti 'setelah diajari', kurang tepat jika fokusnya menyiapkan persis mengikuti saran teman.",
+      "ばかり ('baru saja / melulu') tidak cocok maknanya sebelum 準備[じゅんび]しました.",
+      "Benar! 「教[おし]えて もらった とおりに」 berarti mempersiapkan segala sesuatu persis seperti yang diajari teman.",
+      "ために ('demi / karena') tidak sesuai dengan konteks mengikuti arahan teman."
+    ]
   },
   {
     "id": "b34-45",
@@ -1481,7 +1789,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam kalimat kerja seperti 「進[すす]む」, frasa panduan memakai partikel に → 「言[い]った とおりに」."
+    "explain": "Dalam kalimat kerja seperti 「進[すす]む」, frasa panduan memakai partikel に → 「言[い]った とおりに」.",
+    "quickAnswer": "Diikuti verba aksi (進む), gunakan partikel に → 言った とおりに.",
+    "optionExplains": [
+      "とおりを tidak dipakai sebelum kata kerja aksi seperti 進[すす]む (wajib とおりに).",
+      "Benar! Frasa panduan sebelum kata kerja aksi memakai 「とおりに」 → 「言[い]った とおりに 進[すす]むと」.",
+      "とおりで dipakai jika berarti 'pantas saja / tidak heran', bukan 'mengikuti arahan'.",
+      "とおりな tidak gramatikal sebagai keterangan sebelum kata kerja."
+    ]
   },
   {
     "id": "b34-46",
@@ -1514,7 +1829,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Hanya 「V-た形 + とおりに」 (書[か]いた とおりに) yang benar. Kata benda wajib memakai の (図[ず]の とおりに), dan kata kerja tidak boleh berbentuk て maupun な."
+    "explain": "Hanya 「V-た形 + とおりに」 (書[か]いた とおりに) yang benar. Kata benda wajib memakai の (図[ず]の とおりに), dan kata kerja tidak boleh berbentuk て maupun な.",
+    "quickAnswer": "「わたしが書いたとおりに書いてください」 benar (V-た + とおりに).",
+    "optionExplains": [
+      "図[ず]とおりに salah karena Kata Benda 図[ず] wajib memakai partikel の (図[ず]の とおりに).",
+      "して とおりに salah karena kata kerja sebelum とおりに tidak boleh memakai bentuk て (wajib した).",
+      "マニュアルな とおりに salah karena マニュアル adalah Kata Benda, wajib memakai の bukan な.",
+      "Benar! 「書[か]いた とおりに」 mengikuti pola tepat V-た形 + とおりに."
+    ]
   },
   {
     "id": "b34-47",
@@ -1547,7 +1869,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「計画[けいかく]の とおりに」 berarti 'sesuai dengan rencana'."
+    "explain": "「計画[けいかく]の とおりに」 berarti 'sesuai dengan rencana'.",
+    "quickAnswer": "「計画の とおりに 進んでいます」 = berjalan persis sesuai rencana.",
+    "optionExplains": [
+      "Benar! 「計画[けいかく]の とおりに」 berarti berjalan persis sesuai dengan rencana yang telah dibuat.",
+      "'Setelah rencana dibatalkan' bertentangan dengan makna とおりに.",
+      "'Tanpa membuat rencana' akan memakai pola 計画[けいかく]を 立[た]てないで, bukan とおりに.",
+      "'Sebelum rencana disusun' akan memakai まえに, bukan とおりに."
+    ]
   },
   {
     "id": "b34-48",
@@ -1580,7 +1909,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「思[おも]った とおりに できない」 adalah ungkapan umum yang berarti 'tidak berjalan sesuai harapan/pikiran'."
+    "explain": "「思[おも]った とおりに できない」 adalah ungkapan umum yang berarti 'tidak berjalan sesuai harapan/pikiran'.",
+    "quickAnswer": "「思った とおりに できませんでした」 = tidak berjalan sesuai yang diharapkan.",
+    "optionExplains": [
+      "あとで berarti 'setelah berpikir', tidak cocok dengan kegagalan hasil di pertandingan.",
+      "ないで tidak bisa menempel setelah bentuk lampau 思[おも]った.",
+      "Benar! 「思[おも]った とおりに うまく できませんでした」 berarti tidak bisa tampil sebaik yang dibayangkan/diharapkan.",
+      "まえに berarti 'sebelum', dan juga tidak boleh didahului bentuk lampau 思[おも]った."
+    ]
   },
   {
     "id": "b34-49",
@@ -1613,7 +1949,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena tulisan sudah tercantum di buku resep (keadaan hasil Bab 30), ungkapan naturalnya adalah 「本[ほん]に 書[か]いて ある とおりに」 (persis seperti yang tertulis di buku)."
+    "explain": "Karena tulisan sudah tercantum di buku resep (keadaan hasil Bab 30), ungkapan naturalnya adalah 「本[ほん]に 書[か]いて ある とおりに」 (persis seperti yang tertulis di buku).",
+    "quickAnswer": "「本に 書いてある とおりに」 = sesuai dengan apa yang tertulis di buku.",
+    "optionExplains": [
+      "書[か]いて いる berarti seseorang sedang menulis sekarang, tidak cocok untuk teks tercetak di buku resep.",
+      "書[か]く berarti 'akan menulis', tidak cocok dengan instruksi tercetak di buku resep.",
+      "書[か]いた berarti 'yang telah ditulis (oleh pelaku tertentu)', kurang alami dengan 本[ほん]に dibanding 書いてある.",
+      "Benar! 「本[ほん]に 書[か]いて ある とおりに」 menyatakan sesuatu yang tertulis/tertera di buku resep (V-てある)."
+    ]
   },
   {
     "id": "b34-50",
@@ -1646,7 +1989,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Berlawanan dengan 前[まえ]に yang memakai Bentuk Kamus, pola 「あとで」 (setelah) WAJIB memakai Bentuk Lampau (V-た形): 「終[お]わった あとで」."
+    "explain": "Berlawanan dengan 前[まえ]に yang memakai Bentuk Kamus, pola 「あとで」 (setelah) WAJIB memakai Bentuk Lampau (V-た形): 「終[お]わった あとで」.",
+    "quickAnswer": "Pola あとで (setelah) WAJIB didahului bentuk lampau V-た → 終わった あとで.",
+    "optionExplains": [
+      "終[お]わる (bentuk kamus) tidak boleh dipakai sebelum あとで; bentuk kamus hanya untuk まえに.",
+      "Benar! Berbeda dengan まえに, pola 「あとで」 wajib memakai V-た形: 「仕事[しごと]が 終[お]わった あとで」.",
+      "終[お]わって (bentuk て) hanya dipakai pada ～てから, bukan langsung sebelum あとで.",
+      "終[お]わります (bentuk sopan ます) tidak boleh berada sebelum あとで."
+    ]
   },
   {
     "id": "b34-51",
@@ -1679,7 +2029,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「食[た]べた あとで」 (V-た形 + あとで) berarti 'setelah makan'."
+    "explain": "「食[た]べた あとで」 (V-た形 + あとで) berarti 'setelah makan'.",
+    "quickAnswer": "「昼ごはんを食べた あとで」 = setelah makan siang (V-た + あとで).",
+    "optionExplains": [
+      "まえに ('sebelum') tidak boleh didahului bentuk lampau 食[た]べた (まえに wajib V-辞書形).",
+      "とおりに ('sesuai dengan yang dimakan') tidak masuk akal untuk waktu minum obat.",
+      "Benar! 「食[た]べた あとで」 berarti 'setelah makan siang, minumlah obat'.",
+      "ないで tidak bisa disambung ke bentuk lampau 食[た]べた."
+    ]
   },
   {
     "id": "b34-52",
@@ -1712,7 +2069,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Jika diikuti Kata Benda (seperti 会議[かいぎ], 授業[じゅぎょう], 映画[えいが]), pola Bab 34 memakai partikel の: 「N の あとで」 (「会議[かいぎ]の あとで」 = setelah rapat)."
+    "explain": "Jika diikuti Kata Benda (seperti 会議[かいぎ], 授業[じゅぎょう], 映画[えいが]), pola Bab 34 memakai partikel の: 「N の あとで」 (「会議[かいぎ]の あとで」 = setelah rapat).",
+    "quickAnswer": "Kata Benda + の + あとで → 会議の あとで (setelah rapat).",
+    "optionExplains": [
+      "Benar! Kata Benda 会議[かいぎ] disambung dengan partikel の sebelum あとで: 「会議[かいぎ]の あとで」.",
+      "あとで tanpa の salah untuk Kata Benda; wajib menyisipkan の.",
+      "な あとで salah karena 会議[かいぎ] adalah Kata Benda, bukan kata sifat-な.",
+      "した あとで salah menempelkan した karena dalam kalimat sudah tidak perlu jika menjadi frase KBのあとで (atau harus 会議を した あとで)."
+    ]
   },
   {
     "id": "b34-53",
@@ -1745,7 +2109,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「運動[うんどう]した あとで」 (atau 「運動[うんどう]の あとで」) memakai bentuk lampau した sebelum あとで, bukan bentuk kamus する atau bentuk て."
+    "explain": "「運動[うんどう]した あとで」 (atau 「運動[うんどう]の あとで」) memakai bentuk lampau した sebelum あとで, bukan bentuk kamus する atau bentuk て.",
+    "quickAnswer": "Golongan III sebelum あとで memakai V-た形 → 運動した あとで.",
+    "optionExplains": [
+      "する あとで salah karena memakai bentuk kamus sebelum あとで.",
+      "Benar! 「運動[うんどう]した あとで」 memakai bentuk lampau した sesuai kaidah V-た形 + あとで.",
+      "して あとで salah memakai bentuk て sebelum あとで.",
+      "し あとで salah memakai stem ます tanpa た."
+    ]
   },
   {
     "id": "b34-54",
@@ -1778,7 +2149,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「まえに」 wajib memakai Bentuk Kamus (V-辞書形 → 「行[い]く まえに」), sedangkan 「あとで」 wajib memakai Bentuk Lampau (V-た形 → 「行[い]った あとで」)."
+    "explain": "「まえに」 wajib memakai Bentuk Kamus (V-辞書形 → 「行[い]く まえに」), sedangkan 「あとで」 wajib memakai Bentuk Lampau (V-た形 → 「行[い]った あとで」).",
+    "quickAnswer": "Kontras: 「まえに」 WAJIB memakai Bentuk Kamus (V-辞書形) → 行く まえに.",
+    "optionExplains": [
+      "行[い]った (bentuk た) dipakai untuk あとで, bukan まえに.",
+      "行[い]って (bentuk て) tidak bisa disambung ke まえに.",
+      "Benar! Pola 「まえに」 (Bab 18) selalu memakai Bentuk Kamus: 「日本[にほん]へ 行[い]く まえに」.",
+      "行[い]かない (bentuk ない) tidak dipakai sebelum まえに."
+    ]
   },
   {
     "id": "b34-55",
@@ -1811,7 +2189,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Setelah sampai di Jepang (着[つ]いた あとで), langsung mengirim email. Sebelum あとで wajib V-た形: 着[つ]いた."
+    "explain": "Setelah sampai di Jepang (着[つ]いた あとで), langsung mengirim email. Sebelum あとで wajib V-た形: 着[つ]いた.",
+    "quickAnswer": "V-た形 + あとで → 着いた あとで (setelah tiba di Jepang).",
+    "optionExplains": [
+      "Benar! Sebelum あとで wajib V-た形: 「日本[にほん]へ 着[つ]いた あとで」.",
+      "着[つ]く (bentuk kamus) salah dipakai sebelum あとで.",
+      "着[つ]いて (bentuk て) tidak gramatikal di depan あとで.",
+      "着[つ]きます (bentuk ます) tidak boleh dipakai sebelum あとで."
+    ]
   },
   {
     "id": "b34-56",
@@ -1844,7 +2229,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "「A した あとで、B します」 berarti aksi A (mencuci tangan) dilakukan lebih dulu, lalu setelah itu aksi B (makan kue)."
+    "explain": "「A した あとで、B します」 berarti aksi A (mencuci tangan) dilakukan lebih dulu, lalu setelah itu aksi B (makan kue).",
+    "quickAnswer": "「Aしたあとで、Bします」 = lakukan A dulu (mencuci tangan), baru B.",
+    "optionExplains": [
+      "お 菓子[かし]を 食[た]べます adalah tindakan kedua setelah mencuci tangan.",
+      "Membeli kue tidak disebutkan dalam kalimat soal.",
+      "Tidak mengelap tangan tidak disebutkan dalam kalimat soal.",
+      "Benar! Dalam 「手[て]を 洗[あら]った あとで、お 菓子[かし]を 食[た]べます」, yang dilakukan lebih dulu adalah mencuci tangan."
+    ]
   },
   {
     "id": "b34-57",
@@ -1877,7 +2269,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Pulang lalu mengerjakan PR sama urutannya dengan 「Sebelum mengerjakan PR, pulang ke rumah」 (宿題[しゅくだい]を する まえに、うちへ 帰[かえ]ります)."
+    "explain": "Pulang lalu mengerjakan PR sama urutannya dengan 「Sebelum mengerjakan PR, pulang ke rumah」 (宿題[しゅくだい]を する まえに、うちへ 帰[かえ]ります).",
+    "quickAnswer": "「帰ったあとで宿題」 = 「宿題をするまえに、うちへ帰ります」 (pulang dulu, baru PR).",
+    "optionExplains": [
+      "Salah terbalik: 「宿題[しゅくだい]を してから、うちへ 帰[かえ]ります」 berarti mengerjakan PR dulu baru pulang.",
+      "Salah terbalik: 「帰[かえ]る まえに、宿題[しゅくだい]を します」 berarti mengerjakan PR sebelum pulang.",
+      "Benar! Urutan pulang dulu baru mengerjakan PR sama persis dengan 「Sebelum mengerjakan PR, pulang ke rumah」.",
+      "Salah makna: 「帰[かえ]らないで、宿題[しゅくだい]を します」 berarti mengerjakan PR tanpa pulang ke rumah."
+    ]
   },
   {
     "id": "b34-58",
@@ -1910,7 +2309,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「買[か]った あとで」 = setelah membeli. Diikuti kejadian selanjutnya bahwa sepeda lama malah ketemu (見[み]つかりました)."
+    "explain": "「買[か]った あとで」 = setelah membeli. Diikuti kejadian selanjutnya bahwa sepeda lama malah ketemu (見[み]つかりました).",
+    "quickAnswer": "V-た形 + あとで → 買った あとで (setelah membeli sepeda baru).",
+    "optionExplains": [
+      "Benar! 「買[か]った あとで」 (bentuk lampau dari 買[か]います) menyatakan setelah membeli sepeda baru.",
+      "買[か]う (bentuk kamus) tidak dipakai sebelum あとで.",
+      "買[か]って (bentuk て) tidak gramatikal di depan あとで.",
+      "買[か]おう (Bentuk Maksud) tidak bisa disambung ke あとで."
+    ]
   },
   {
     "id": "b34-59",
@@ -1943,7 +2349,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「コンサートの あとで」 berarti 'setelah konser'. Kata benda コンサート disambung dengan の sebelum あとで."
+    "explain": "「コンサートの あとで」 berarti 'setelah konser'. Kata benda コンサート disambung dengan の sebelum あとで.",
+    "quickAnswer": "Kata Benda + の + あとで → コンサートの あとで (setelah konser).",
+    "optionExplains": [
+      "の とおりに berarti 'sesuai konser', tidak logis untuk pergi makan bersama di restoran.",
+      "Benar! 「コンサートの あとで」 berarti setelah konser selesai, pergi makan bersama teman.",
+      "ないで hanya menempel pada kata kerja bentuk ない, bukan kata benda コンサート.",
+      "の まえは salah partikel penutup (seharusnya の まえに jika sebelum, namun konteksnya selesai konser)."
+    ]
   },
   {
     "id": "b34-60",
@@ -1976,7 +2389,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "「よく 考[かんが]えた あとで」 berarti 'setelah berpikir masak-masak'. Pola ini sering dikombinasikan dengan saran Bab 32 「～た ほうが いい」."
+    "explain": "「よく 考[かんが]えた あとで」 berarti 'setelah berpikir masak-masak'. Pola ini sering dikombinasikan dengan saran Bab 32 「～た ほうが いい」.",
+    "quickAnswer": "「よく考えた あとで」 = setelah berpikir masak-masak (V-た + あとで).",
+    "optionExplains": [
+      "まえに tidak bisa didahului bentuk lampau 考[かんが]えた (dan artinya 'sebelum berpikir' terbalik).",
+      "とおりに ('sesuai dengan yang dipikirkan') tidak cocok dengan maksud menunda balasan sampai selesai berpikir.",
+      "ながら hanya menempel pada stem ます (考[かんが]えながら = sambil berpikir), bukan bentuk lampau 考[かんが]えた.",
+      "Benar! 「よく 考[かんが]えた あとで」 berarti setelah memikirkannya matang-matang, baru memberi jawaban."
+    ]
   },
   {
     "id": "b34-61",
@@ -2009,7 +2429,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「～てから」 (Bab 16) menekankan rangkaian dua aksi berurutan yang langsung bersambung, sedangkan 「～た あとで」 menyoroti bahwa aksi kedua terjadi setelah aksi pertama selesai (dan dapat disambung dari Kata Benda dengan の)."
+    "explain": "「～てから」 (Bab 16) menekankan rangkaian dua aksi berurutan yang langsung bersambung, sedangkan 「～た あとで」 menyoroti bahwa aksi kedua terjadi setelah aksi pertama selesai (dan dapat disambung dari Kata Benda dengan の).",
+    "quickAnswer": "「～たあとで」 menyoroti aksi kedua terjadi sesudah aksi pertama tuntas (bisa berjeda).",
+    "optionExplains": [
+      "Benar! 「～た あとで」 fokus pada aksi kedua terjadi setelah aksi pertama selesai (boleh ada jeda waktu), sedangkan 「～てから」 menekankan urutan berangkai langsung.",
+      "Salah: 「～た あとで」 bebas diikuti kata kerja positif maupun negatif.",
+      "Salah: 「～てから」 memakai bentuk て, bukan bentuk kamus.",
+      "Salah terbalik: 「～た あとで」 artinya sesudah/setelah, bukan sebelum."
+    ]
   },
   {
     "id": "b34-62",
@@ -2042,7 +2469,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「アルバイトの あとで」 (N の あとで) benar. Pilihan lain salah karena 「食[た]べる あとで」 seharusnya 「食[た]べた あとで」, dan 「寝[ね]た まえに」 seharusnya 「寝[ね]る まえに」 (sedangkan 'migakimasu' lebih wajar untuk kebiasaan daripada 'migaite imasu ka' setelah 'gohan no ato de')."
+    "explain": "「アルバイトの あとで」 (N の あとで) benar. Pilihan lain salah karena 「食[た]べる あとで」 seharusnya 「食[た]べた あとで」, dan 「寝[ね]た まえに」 seharusnya 「寝[ね]る まえに」 (sedangkan 'migakimasu' lebih wajar untuk kebiasaan daripada 'migaite imasu ka' setelah 'gohan no ato de').",
+    "quickAnswer": "「アルバイトのあとで、友だちと会います」 benar (N の あとで).",
+    "optionExplains": [
+      "Salah bentuk: 「食[た]べる あとで」 memakai bentuk kamus, padahal あとで wajib V-た (食[た]べた あとで).",
+      "Salah konteks/aspek: kebiasaan menyikat gigi setelah makan memakai 「磨[みが]きます」, bukan pertanyaan sedang berlangsung 「磨[みが]いて いますか」.",
+      "Benar! 「アルバイトの あとで、友[とも]だちと 会[あ]います」 tepat menggunakan pola 「N の あとで」.",
+      "Salah bentuk: 「寝[ね]た まえに」 memakai bentuk lampau, padahal まえに wajib bentuk kamus (寝[ね]る まえに)."
+    ]
   },
   {
     "id": "b34-63",
@@ -2075,7 +2509,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "「授業[じゅぎょう]が 終[お]わった あとで」 berarti 'setelah pelajaran selesai', sesuai untuk meminta izin bertanya pada guru."
+    "explain": "「授業[じゅぎょう]が 終[お]わった あとで」 berarti 'setelah pelajaran selesai', sesuai untuk meminta izin bertanya pada guru.",
+    "quickAnswer": "「授業が終わった あとで」 = setelah pelajaran selesai (V-た + あとで).",
+    "optionExplains": [
+      "まえに tidak boleh didahului bentuk lampau 終[お]わった.",
+      "とおりに ('sesuai selesainya kelas') tidak masuk akal untuk meminta izin bertanya.",
+      "ないで tidak bisa menempel setelah bentuk lampau 終[お]わった.",
+      "Benar! 「授業[じゅぎょう]が 終[お]わった あとで」 berarti setelah pelajaran selesai."
+    ]
   },
   {
     "id": "b34-64",
@@ -2108,7 +2549,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「飲[の]んだ あとで」 dan 「飲[の]んでから」 sama-sama menunjukkan aktivitas dilakukan sesudah minum obat."
+    "explain": "「飲[の]んだ あとで」 dan 「飲[の]んでから」 sama-sama menunjukkan aktivitas dilakukan sesudah minum obat.",
+    "quickAnswer": "「薬を飲んだあとで」 sepadan waktunya dengan 「薬を飲んでから、すぐ寝ます」.",
+    "optionExplains": [
+      "Benar! 「飲[の]んでから」 dan 「飲[の]んだ あとで」 sama-sama menunjukkan tidur dilakukan sesudah minum obat.",
+      "「飲[の]む まえに」 berarti sebelum minum obat (urutan terbalik).",
+      "「飲[の]まないで」 berarti tanpa minum obat sama sekali.",
+      "「飲[の]んだ とおりに」 berarti sesuai dengan cara minum obat, bukan penanda urutan waktu."
+    ]
   },
   {
     "id": "b34-65",
@@ -2141,7 +2589,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyatakan melakukan aksi V2 dalam kondisi TANPA V1, gunakan 「V1-ないで + V2」 (「砂糖[さとう]を 入[い]れないで 飲[の]みます」), bukan 「～なくて」."
+    "explain": "Untuk menyatakan melakukan aksi V2 dalam kondisi TANPA V1, gunakan 「V1-ないで + V2」 (「砂糖[さとう]を 入[い]れないで 飲[の]みます」), bukan 「～なくて」.",
+    "quickAnswer": "Melakukan V2 TANPA V1: V1-ないで + V2 → 入れないで 飲みます.",
+    "optionExplains": [
+      "入[い]れて berarti 'dengan memasukkan gula', bertentangan dengan kalimat 'suka kopi hitam (ブラック)'.",
+      "Benar! Pola Bab 34 「V1-ないで V2」 menyatakan kondisi tanpa V1: 「砂糖[さとう]を 入[い]れないで 飲[の]みます」.",
+      "入[い]れなくて dipakai untuk sebab/alasan ('karena tidak memasukkan'), bukan keadaan menyertai.",
+      "入[い]れない saja tidak bisa menghubungkan dua klausa kata kerja tanpa で."
+    ]
   },
   {
     "id": "b34-66",
@@ -2174,7 +2629,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "つけます adalah Golongan II, sehingga bentuk ない-nya adalah つけない → + で menjadi 「つけないで」 (tanpa mencelupkan)."
+    "explain": "つけます adalah Golongan II, sehingga bentuk ない-nya adalah つけない → + で menjadi 「つけないで」 (tanpa mencelupkan).",
+    "quickAnswer": "「しょうゆをつけないで食べる」 = makan tanpa mencelupkan kecap asin.",
+    "optionExplains": [
+      "Benar! つけます (Golongan II) → つけない + で → 「つけないで」 ('tanpa membubuhkan kecap asin').",
+      "つけなくて dipakai untuk menyatakan sebab/alasan, bukan cara menyantap tanpa kecap.",
+      "つかないで berasal dari つきます (Golongan I intransitif), bukan transitif つけます ('membubuhkan').",
+      "つけない tanpa で tidak dapat menyambung langsung ke 食[た]べる."
+    ]
   },
   {
     "id": "b34-67",
@@ -2207,7 +2669,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "「辞書[じしょ]を 見[み]ないで 書[か]いて ください」 berarti 'tulislah tanpa melihat kamus'. 「見[み]なくて」 salah karena dipakai untuk sebab/alasan, sedangkan 「見[み]るな」 adalah kalimat perintah larangan yang tidak menyambung ke klausa kedua."
+    "explain": "「辞書[じしょ]を 見[み]ないで 書[か]いて ください」 berarti 'tulislah tanpa melihat kamus'. 「見[み]なくて」 salah karena dipakai untuk sebab/alasan, sedangkan 「見[み]るな」 adalah kalimat perintah larangan yang tidak menyambung ke klausa kedua.",
+    "quickAnswer": "「辞書を見ないで書いてください」 = tulislah tanpa melihat kamus.",
+    "optionExplains": [
+      "見[み]て berarti 'dengan melihat kamus', bertentangan dengan situasi ujian.",
+      "見[み]なくて adalah bentuk sebab/alasan, bukan kondisi menyertai 'tanpa melihat kamus'.",
+      "見[み]るな adalah kalimat larangan keras ('Jangan lihat!') yang berdiri sendiri dan tidak menyambung ke klausa kedua.",
+      "Benar! 「辞書[じしょ]を 見[み]ないで 書[か]いて ください」 memakai V-ないで untuk instruksi tanpa melihat kamus."
+    ]
   },
   {
     "id": "b34-68",
@@ -2240,7 +2709,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "消[け]します (Golongan I) → bentuk ない: 消[け]さない → + で: 「消[け]さないで」 (tanpa mematikan lampu)."
+    "explain": "消[け]します (Golongan I) → bentuk ない: 消[け]さない → + で: 「消[け]さないで」 (tanpa mematikan lampu).",
+    "quickAnswer": "消します (Gol. I, し) → 消さないで 寝てしまいました (tidur tanpa mematikan lampu).",
+    "optionExplains": [
+      "消[け]さなくて adalah bentuk sebab/alasan ('karena tidak mematikan'), bukan keadaan menyertai saat tertidur.",
+      "Benar! 消[け]します (Golongan I) berbentuk ない 消[け]さない → 「消[け]さないで 寝[ね]て しまいました」.",
+      "消[け]しないて salah konjugasi ない (し harus jadi さ, dan akhirannya で bukan て).",
+      "消[け]して berarti 'mematikan lampu lalu tidur', tidak sesuai nuansa penyesalan ～て しまいました."
+    ]
   },
   {
     "id": "b34-69",
@@ -2273,7 +2749,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "持[も]ちます (Golongan I) berakhiran ち, sehingga bentuk ない berubah ke deret た → 持[も]たない → 「持[も]たないで」 (tanpa membawa)."
+    "explain": "持[も]ちます (Golongan I) berakhiran ち, sehingga bentuk ない berubah ke deret た → 持[も]たない → 「持[も]たないで」 (tanpa membawa).",
+    "quickAnswer": "持ちます (Gol. I, ち) → 持たないで 出た (keluar tanpa membawa payung).",
+    "optionExplains": [
+      "持[も]って berarti 'dengan membawa payung', tidak masuk akal jika akhirnya kehujanan basah kuyup.",
+      "持[も]ちないで salah konjugasi bentuk ない pada Golongan I (ち harus berubah menjadi た).",
+      "Benar! 持[も]ちます (Golongan I, ち) → 持[も]たない + で → 「傘[かさ]を 持[も]たないで」.",
+      "持[も]たなくて adalah bentuk sebab/alasan, bukan kondisi keluar rumah tanpa membawa payung."
+    ]
   },
   {
     "id": "b34-70",
@@ -2306,7 +2789,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola 「V1-ないで、V2」 dapat menyatakan pilihan untuk tidak melakukan V1 melainkan melakukan V2: 「どこへも 行[い]かないで、うちで 休[やす]みます」."
+    "explain": "Pola 「V1-ないで、V2」 dapat menyatakan pilihan untuk tidak melakukan V1 melainkan melakukan V2: 「どこへも 行[い]かないで、うちで 休[やす]みます」.",
+    "quickAnswer": "Memilih V2 alih-alih V1: 「どこへも行かないで、うちで休みます」.",
+    "optionExplains": [
+      "行[い]かない tanpa で tidak bisa menghubungkan dua predikat kalimat.",
+      "行[い]かなくて menyatakan sebab/alasan, bukan pilihan alternatif ('tidak pergi ke mana-mana, melainkan...').",
+      "行[い]って tidak bisa dipasangkan dengan kata penegas negatif どこへも.",
+      "Benar! Pola 「V1-ないで、V2」 menyatakan memilih melakukan V2 alih-alih V1: 「どこへも 行[い]かないで」."
+    ]
   },
   {
     "id": "b34-71",
@@ -2339,7 +2829,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "乗[の]ります (Golongan I) → 乗[の]らない + で = 「乗[の]らないで」 (tidak naik kereta, melainkan berjalan kaki)."
+    "explain": "乗[の]ります (Golongan I) → 乗[の]らない + で = 「乗[の]らないで」 (tidak naik kereta, melainkan berjalan kaki).",
+    "quickAnswer": "乗ります (Gol. I, り) → 乗らないで 歩いて行く (jalan kaki daripada naik kereta).",
+    "optionExplains": [
+      "Benar! 乗[の]ります (Golongan I) menjadi 乗[の]らないで ('tidak naik kereta, melainkan berjalan kaki').",
+      "乗[の]らなくて adalah bentuk alasan/sebab, bukan pilihan cara alternatif.",
+      "乗[の]りないで salah konjugasi Golongan I (り harus berubah menjadi ら sebelum ない).",
+      "乗[の]って berarti 'naik kereta lalu berjalan kaki', kurang sesuai dengan pilihan alternatif berjalan ke stasiun."
+    ]
   },
   {
     "id": "b34-72",
@@ -2372,7 +2869,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja Golongan I berakhiran い (使[つか]います) berubah menjadi わ sebelum ない → 使[つか]わない → 「使[つか]わないで」."
+    "explain": "Kata kerja Golongan I berakhiran い (使[つか]います) berubah menjadi わ sebelum ない → 使[つか]わない → 「使[つか]わないで」.",
+    "quickAnswer": "使います (Gol. I, い) → 使わないで (わ+ない+で) 階段で上がる.",
+    "optionExplains": [
+      "使[つか]あないで salah konjugasi Golongan I berakhiran い (い wajib menjadi わ, bukan あ).",
+      "Benar! 使[つか]います (Golongan I, い) → 使[つか]わない + で → 「エレベーターを 使[つか]わないで」.",
+      "使[つか]わなくて menyatakan sebab/alasan, bukan pilihan menggunakan tangga alih-alih lift.",
+      "使[つか]って berarti 'memakai lift', bertentangan dengan naik lewat tangga demi kesehatan."
+    ]
   },
   {
     "id": "b34-73",
@@ -2405,7 +2909,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "浴[あ]びます adalah Golongan II, bentuk ない-nya あびない → 「あびないで」 (berangkat tanpa sempat mandi)."
+    "explain": "浴[あ]びます adalah Golongan II, bentuk ない-nya あびない → 「あびないで」 (berangkat tanpa sempat mandi).",
+    "quickAnswer": "浴びます (Gol. II) → あびないで 出かけました (berangkat tanpa mandi).",
+    "optionExplains": [
+      "あびて berarti 'mandi lalu berangkat', bertentangan dengan alasan tidak sempat karena tak ada waktu.",
+      "あびなくて menyatakan sebab/alasan, bukan rangkaian keadaan 'berangkat tanpa mandi'.",
+      "あびるな adalah larangan keras ('Jangan mandi!'), tidak bisa menyambung ke 出[で]かけました.",
+      "Benar! 浴[あ]びます (Golongan II) berbentuk ない あびない → 「シャワーも あびないで」."
+    ]
   },
   {
     "id": "b34-74",
@@ -2438,7 +2949,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "します (Golongan III) → しない → 「しないで」 (tadi malam tidak mengerjakan PR, malah main gim terus)."
+    "explain": "します (Golongan III) → しない → 「しないで」 (tadi malam tidak mengerjakan PR, malah main gim terus).",
+    "quickAnswer": "します (Gol. III) → しないで (tidak mengerjakan PR, malah main game).",
+    "optionExplains": [
+      "Benar! Bentuk ない dari します adalah しない → 「宿題[しゅくだい]を しないで」 (tanpa mengerjakan PR).",
+      "しなくて dipakai untuk alasan/sebab, bukan pilihan mengganti aktivitas PR dengan main game.",
+      "すないで salah bentuk; stem negatif します adalah し, bukan す.",
+      "しない tanpa で tidak dapat menyambung ke klausa kedua."
+    ]
   },
   {
     "id": "b34-75",
@@ -2471,7 +2989,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "「電話[でんわ]も かけないで」 berarti 'bahkan tanpa menelepon dulu'."
+    "explain": "「電話[でんわ]も かけないで」 berarti 'bahkan tanpa menelepon dulu'.",
+    "quickAnswer": "「電話もかけないで」 = bahkan tanpa menelepon dulu (掛けます → かけないで).",
+    "optionExplains": [
+      "かけなくて menyatakan alasan, bukan kondisi 'datang tiba-tiba tanpa menelepon dulu'.",
+      "Benar! 「電話[でんわ]も かけないで、急[きゅう]に うちへ 来[き]た」 berarti datang mendadak tanpa menelepon dulu.",
+      "かけて berarti 'menelepon lalu datang', bertentangan dengan kata 急[きゅう]に (tiba-tiba) dan terkejut.",
+      "かけた (bentuk lampau) tidak dapat menyambung langsung ke klausa berikutnya."
+    ]
   },
   {
     "id": "b34-76",
@@ -2504,7 +3029,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "「テレビを 見[み]ないで、早[はや]く 寝[ね]ます」 (tidak menonton TV, melainkan tidur cepat) memakai ないで dengan tepat. Sebaliknya sebab/alasan seperti 「お金[かね]が なくて」 atau 「バスが 来[こ]なくて」 memakai なくて."
+    "explain": "「テレビを 見[み]ないで、早[はや]く 寝[ね]ます」 (tidak menonton TV, melainkan tidur cepat) memakai ないで dengan tepat. Sebaliknya sebab/alasan seperti 「お金[かね]が なくて」 atau 「バスが 来[こ]なくて」 memakai なくて.",
+    "quickAnswer": "「テレビを見ないで、早く寝ます」 benar (pilihan V-ないで vs sebab V-なくて).",
+    "optionExplains": [
+      "お 金[かね]が ないで salah karena 'tidak punya uang' adalah sebab/alasan tidak bisa membeli, wajib memakai なくて.",
+      "めがねを かけなくて salah karena membaca 'tanpa memakai kacamata' adalah kondisi menyertai, wajib memakai ないで.",
+      "Benar! 「テレビを 見[み]ないで、早[はや]く 寝[ね]ます」 memakai ないで dengan tepat untuk pilihan/kondisi.",
+      "バスが 来[こ]ないで salah karena 'karena bus tidak datang' adalah alasan/sebab repot, wajib memakai なくて."
+    ]
   },
   {
     "id": "b34-77",
@@ -2537,7 +3069,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Kebalikan dari 「～ないで V2」 (tanpa) adalah 「V1-て V2」 (dengan melakukan V1): 「ソースを かけて 食[た]べる」."
+    "explain": "Kebalikan dari 「～ないで V2」 (tanpa) adalah 「V1-て V2」 (dengan melakukan V1): 「ソースを かけて 食[た]べる」.",
+    "quickAnswer": "Keadaan menyertai positif: V1-て + V2 → ソースをかけて 食べる.",
+    "optionExplains": [
+      "Benar! Kebalikan dari ～ないで ('tanpa'), kondisi menyertai positif memakai V-て: 「ソースを かけて 食[た]べる」.",
+      "かけないで berarti 'tanpa menyiram saus', bertentangan dengan saran agar lebih lezat.",
+      "かけた tidak dapat menyambung langsung ke kata kerja 食[た]べる.",
+      "かける (bentuk kamus) tidak bisa langsung menyambung dua kata kerja."
+    ]
   },
   {
     "id": "b34-78",
@@ -2570,7 +3109,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Saat masuk ruangan Jepang, sepatu dilepas lebih dulu lalu masuk: 「靴[くつ]を 脱[ぬ]いで 入[はい]って ください」 (bentuk て dari 脱[ぬ]ぎます adalah 脱[ぬ]いで)."
+    "explain": "Saat masuk ruangan Jepang, sepatu dilepas lebih dulu lalu masuk: 「靴[くつ]を 脱[ぬ]いで 入[はい]って ください」 (bentuk て dari 脱[ぬ]ぎます adalah 脱[ぬ]いで).",
+    "quickAnswer": "「靴を脱いで入ってください」 = silakan masuk dengan melepas sepatu dulu.",
+    "optionExplains": [
+      "脱[ぬ]がないで berarti 'masuk tanpa melepas sepatu', berlawanan dengan tata krama rumah di Jepang.",
+      "Benar! 脱[ぬ]ぎます (Golongan I, ぎ) → 脱[ぬ]いで → 「靴[くつ]を 脱[ぬ]いで 入[はい]って ください」.",
+      "脱[ぬ]ぐと berarti 'kalau melepas sepatu', tidak menyambung wajar dengan kalimat perintah 入[はい]って ください.",
+      "脱[ぬ]がなくて menyatakan alasan negatif, tidak cocok dengan instruksi melepas sepatu."
+    ]
   },
   {
     "id": "b34-79",
@@ -2603,7 +3149,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam Kaiwa Bab 34, Karina belajar tata cara minum teh upacara (茶道[さどう]) bersama Ibu Guru (茶道[さどう]の 先生[せんせい])."
+    "explain": "Dalam Kaiwa Bab 34, Karina belajar tata cara minum teh upacara (茶道[さどう]) bersama Ibu Guru (茶道[さどう]の 先生[せんせい]).",
+    "quickAnswer": "Dalam Kaiwa Bab 34, Karina belajar cara minum teh (茶道) dengan Guru Sadou.",
+    "optionExplains": [
+      "Karina tidak belajar merakit mesin di pabrik dalam Kaiwa Bab 34.",
+      "Karina tidak belajar melipat origami bersama teman dalam Kaiwa Bab 34.",
+      "Karina tidak berlatih salam perusahaan bersama kepala bagian.",
+      "Benar! Dalam Kaiwa Bab 34, Karina belajar tata cara minum teh (お 茶[ちゃ]の 飲[の]み 方[かた]) bersama guru 茶道[さどう]."
+    ]
   },
   {
     "id": "b34-80",
@@ -2636,7 +3189,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Karina memulai dialog dengan bertanya: 「先生[せんせい]、お 茶[ちゃ]は どうやって 飲[の]むんですか。」 (Bu Guru, bagaimana cara meminum tehnya?)."
+    "explain": "Karina memulai dialog dengan bertanya: 「先生[せんせい]、お 茶[ちゃ]は どうやって 飲[の]むんですか。」 (Bu Guru, bagaimana cara meminum tehnya?).",
+    "quickAnswer": "Pertanyaan pembuka Karina: 「先生、お茶は どうやって 飲むんですか。」",
+    "optionExplains": [
+      "Karina tidak memulai dialog dengan menanyakan apakah tehnya pahit.",
+      "Karina belum tahu soal memutar mangkuk teh pada kalimat pembukanya.",
+      "Benar! Karina membuka dialog dengan bertanya: 「先生[せんせい]、お 茶[ちゃ]は どうやって 飲[の]むんですか。」",
+      "Karina tidak menanyakan tempat membeli kue manis."
+    ]
   },
   {
     "id": "b34-81",
@@ -2669,7 +3229,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Guru Sadou menjelaskan urutan etika upacara minum teh: 「先[さき]に お 菓子[かし]を どうぞ。それから お 茶[ちゃ]を 飲[の]みます。」"
+    "explain": "Guru Sadou menjelaskan urutan etika upacara minum teh: 「先[さき]に お 菓子[かし]を どうぞ。それから お 茶[ちゃ]を 飲[の]みます。」",
+    "quickAnswer": "Urutan Sadou: makan 「お菓子」 (kue manis) dulu, baru minum teh matcha.",
+    "optionExplains": [
+      "しょうゆ (kecap asin) tentu tidak dimakan sebelum minum teh upacara.",
+      "Benar! Guru Sadou mempersilakan: 「先[さき]に お 菓子[かし]を どうぞ。それから お 茶[ちゃ]を 飲[の]みます。」",
+      "ソース (saus) bukan sajian upacara minum teh.",
+      "お すし (sushi) tidak disajikan dalam tata cara minum teh Bab 34."
+    ]
   },
   {
     "id": "b34-82",
@@ -2702,7 +3269,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Karina mengonfirmasi dengan terkejut: 「お 茶[ちゃ]を 飲[の]んだ あとで、お 菓子[かし]を 食[た]べるんじゃ ないんですね。」 (Jadi bukan setelah minum teh baru makan kue ya)."
+    "explain": "Karina mengonfirmasi dengan terkejut: 「お 茶[ちゃ]を 飲[の]んだ あとで、お 菓子[かし]を 食[た]べるんじゃ ないんですね。」 (Jadi bukan setelah minum teh baru makan kue ya).",
+    "quickAnswer": "Konfirmasi Karina: 「お茶を 飲んだ あとで、お菓子を食べるんじゃないんですね。」",
+    "optionExplains": [
+      "飲[の]む (bentuk kamus) salah bentuk karena sebelum あとで wajib V-た形.",
+      "飲[の]んで (bentuk て) tidak bisa mendahului あとで.",
+      "飲[の]みます (bentuk sopan ます) tidak dipakai sebelum あとで.",
+      "Benar! Karina memakai bentuk lampau 飲[の]んだ sebelum あとで untuk memastikan urutan makan kue vs minum teh."
+    ]
   },
   {
     "id": "b34-83",
@@ -2735,7 +3309,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Guru menjelaskan: 「ええ。お 茶[ちゃ]は 少[すこ]し 苦[にが]いですから、先[さき]に 甘[あま]い お 菓子[かし]を 食[た]べるんですよ。」"
+    "explain": "Guru menjelaskan: 「ええ。お 茶[ちゃ]は 少[すこ]し 苦[にが]いですから、先[さき]に 甘[あま]い お 菓子[かし]を 食[た]べるんですよ。」",
+    "quickAnswer": "Alasan makan kue manis dulu: 「お茶は 少し 苦いからです」 (karena tehnya agak pahit).",
+    "optionExplains": [
+      "Alasan yang disebutkan guru bukan karena tehnya terlalu panas.",
+      "Bukan karena kue cepat dingin.",
+      "Benar! Guru menjelaskan kue manis dimakan lebih dulu karena tehnya agak pahit (少[すこ]し 苦[にが]いからです).",
+      "Tidak ada hubungannya dengan jumlah tamu yang sedikit."
+    ]
   },
   {
     "id": "b34-84",
@@ -2768,7 +3349,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "Judul Kaiwa Bab 34 adalah 「わたしが した とおりに、して ください」 (Lakukanlah persis seperti yang saya lakukan)."
+    "explain": "Judul Kaiwa Bab 34 adalah 「わたしが した とおりに、して ください」 (Lakukanlah persis seperti yang saya lakukan).",
+    "quickAnswer": "Kalimat inti Kaiwa Bab 34: 「わたしが した とおりに、してください。」",
+    "optionExplains": [
+      "Benar! Judul dan kalimat kunci Kaiwa Bab 34 adalah 「わたしが した とおりに、して ください」.",
+      "する あとで salah secara tata bahasa (まえに/あとで) dan bukan kalimat ajakan meniru guru.",
+      "しないで berarti 'tanpa saya lakukan', bukan maksud guru memperagakan.",
+      "わたしの まえに berarti 'di depan saya', bukan meminta meniru gerakan guru."
+    ]
   },
   {
     "id": "b34-85",
@@ -2801,7 +3389,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Guru mengatakan: 「左[ひだり]の 手[て]の 上[うえ]に 茶[ちゃ]わんを 載[の]せて、右[みぎ]の 手[て]で 2回[にかい] 回[まわ]して、飲[の]みます。」"
+    "explain": "Guru mengatakan: 「左[ひだり]の 手[て]の 上[うえ]に 茶[ちゃ]わんを 載[の]せて、右[みぎ]の 手[て]で 2回[にかい] 回[まわ]して、飲[の]みます。」",
+    "quickAnswer": "Mangkuk teh diletakkan di atas tangan kiri (左の手の上), lalu diputar tangan kanan.",
+    "optionExplains": [
+      "Bukan di atas tangan kanan (tangan kanan dipakai untuk memutar mangkuk 2 kali).",
+      "Bukan di belakang kedua tangan.",
+      "Benar! Guru menjelaskan: 「左[ひだり]の 手[て]の 上[うえ]に 茶[ちゃ]わんを 載[の]せて、右[みぎ]の 手[て]で 2回[にかい] 回[まわ]して…」.",
+      "Mangkuk tidak diletakkan di sudut meja saat prosedur meminumnya."
+    ]
   },
   {
     "id": "b34-86",
@@ -2834,7 +3429,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Sesuai instruksi Guru Sadou, mangkuk teh diputar 2 kali (2回[にかい] 回[まわ]して) dengan tangan kanan sebelum diminum."
+    "explain": "Sesuai instruksi Guru Sadou, mangkuk teh diputar 2 kali (2回[にかい] 回[まわ]して) dengan tangan kanan sebelum diminum.",
+    "quickAnswer": "Mangkuk teh diputar 2 kali (2回) dengan tangan kanan sebelum diminum.",
+    "optionExplains": [
+      "Bukan 1 kali; naskah menyebutkan 2 kali putaran.",
+      "Bukan 3 kali dalam dialog Kaiwa Bab 34.",
+      "Benar! Sesuai penjelasan Guru Sadou, mangkuk teh diputar 2 kali (2回[にかい] 回[まわ]して) dengan tangan kanan.",
+      "Salah: mangkuk harus diputar 2 kali terlebih dahulu, bukan diminum langsung tanpa diputar."
+    ]
   },
   {
     "id": "b34-87",
@@ -2866,7 +3468,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "Guru memuji lalu mempersilakan minum sambil bertanya sopan: 「さあ、どうぞ。いかがですか。」 (Bagaimana rasanya?)."
+    "explain": "Guru memuji lalu mempersilakan minum sambil bertanya sopan: 「さあ、どうぞ。いかがですか。」 (Bagaimana rasanya?).",
+    "quickAnswer": "Guru Sadou bertanya sopan: 「さあ、どうぞ。いかがですか。」 (Bagaimana rasanya?).",
+    "optionExplains": [
+      "どれですか ('yang mana?') tidak dipakai untuk menanyakan rasa teh yang baru diminum.",
+      "Benar! 「いかがですか」 adalah sapaan sopan Guru Sadou menanyakan kesan rasa teh dari Karina.",
+      "そう しましょう ('mari lakukan begitu') adalah kalimat persetujuan, bukan menanyakan rasa.",
+      "いけませんね ('wah gawat') adalah ungkapan simpati musibah, sangat tidak cocok."
+    ]
   },
   {
     "id": "b34-88",
@@ -2899,7 +3508,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Di akhir dialog, Karina berkata: 「少[すこ]し 苦[にが]いですが、とても おいしいです。」 (Agak pahit, tapi sangat enak!)."
+    "explain": "Di akhir dialog, Karina berkata: 「少[すこ]し 苦[にが]いですが、とても おいしいです。」 (Agak pahit, tapi sangat enak!).",
+    "quickAnswer": "Kesan Karina setelah minum teh: 「少し 苦いですが、とても おいしいです。」",
+    "optionExplains": [
+      "Karina tidak mengatakan tehnya terlalu manis dan sulit diminum.",
+      "Karina tidak mengatakan tehnya terlalu panas sampai tak bisa diminum.",
+      "Karina tidak meminta tambahan kue lagi di akhir dialog.",
+      "Benar! Kalimat penutup Karina adalah 「少[すこ]し 苦[にが]いですが、とても おいしいです」."
+    ]
   },
   {
     "id": "b34-89",
@@ -2932,7 +3548,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "磨きます dibaca みがきます (perhatikan suku kedua が memakai tenten). Dipakai untuk 「歯[は]を 磨[みが]きます」 dan 「靴[くつ]を 磨[みが]きます」."
+    "explain": "磨きます dibaca みがきます (perhatikan suku kedua が memakai tenten). Dipakai untuk 「歯[は]を 磨[みが]きます」 dan 「靴[くつ]を 磨[みが]きます」.",
+    "quickAnswer": "磨きます dibaca みがきます (migakimasu = menggosok/memoles).",
+    "optionExplains": [
+      "まきます adalah bacaan untuk 巻[ま]きます ('menggulung') atau 蒔[ま]きます ('menabur'), bukan 磨きます.",
+      "Benar! 磨きます dibaca みがきます (suku kedua が memakai tenten).",
+      "みかきます salah karena suku kedua harus memakai tenten が (みがきます).",
+      "はきます adalah bacaan untuk 履[は]きます ('memakai celana/sepatu') atau 掃[は]きます ('menyapu')."
+    ]
   },
   {
     "id": "b34-90",
@@ -2965,7 +3588,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "組み立てます dibaca くみたてます (tanpa tenten pada く maupun た). Artinya merakit."
+    "explain": "組み立てます dibaca くみたてます (tanpa tenten pada く maupun た). Artinya merakit.",
+    "quickAnswer": "組み立てます dibaca くみたてます (kumitatemasu = merakit).",
+    "optionExplains": [
+      "Benar! 組み立てます dibaca くみたてます (組 = くみ, 立 = たて, tanpa tenten).",
+      "そだてます adalah bacaan untuk 育[そだ]てます ('membesarkan/merawat'), bukan 組み立てます.",
+      "くみだてます salah memberi tenten pada た (tetap たてます, bukan だてます).",
+      "ぐみたてます salah memberi tenten pada く (tetap くみ, bukan ぐみ)."
+    ]
   },
   {
     "id": "b34-91",
@@ -2997,7 +3627,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "お城 dibaca おしろ (dalam gabungan nama kastil seperti 大阪城 dibaca じょう: おおさかじょう, namun saat berdiri sendiri memakai kun'yomi しろ)."
+    "explain": "お城 dibaca おしろ (dalam gabungan nama kastil seperti 大阪城 dibaca じょう: おおさかじょう, namun saat berdiri sendiri memakai kun'yomi しろ).",
+    "quickAnswer": "お城 dibaca おしろ (oshiro = kastil/istana).",
+    "optionExplains": [
+      "おじょう adalah on-yomi じょう (dipakai pada nama spesifik seperti 大阪城[おおさかじょう]), bukan お城 berdiri sendiri.",
+      "おしろい berarti bedak putih (白粉), bukan お城.",
+      "Benar! お城 dibaca おしろ (memakai kun-yomi しろ).",
+      "おまち adalah bacaan untuk お待[ま]ち atau 町[まち], bukan 城."
+    ]
   },
   {
     "id": "b34-92",
@@ -3030,7 +3667,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "説明書 dibaca せつめいしょ (説 = せつ, 明 = めい, 書 = しょ). Artinya buku manual / petunjuk pemakaian."
+    "explain": "説明書 dibaca せつめいしょ (説 = せつ, 明 = めい, 書 = しょ). Artinya buku manual / petunjuk pemakaian.",
+    "quickAnswer": "説明書 dibaca せつめいしょ (setsumeisho = buku manual/petunjuk).",
+    "optionExplains": [
+      "せつめしょ salah karena menghilangkan bunyi い pada 明 (めい).",
+      "せつめいじょ salah memberi tenten pada 書 (tetap しょ, bukan じょ).",
+      "ぜつめいしょ salah memberi tenten pada 説 (tetap せつ, bukan ぜつ).",
+      "Benar! 説明書 dibaca せつめいしょ (説 = せつ, 明 = めい, 書 = しょ)."
+    ]
   },
   {
     "id": "b34-93",
@@ -3063,7 +3707,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "矢印 dibaca やじるし. Kanji 印 (しるし) mengalami rendaku menjadi じるし saat digabung di belakang 矢 (や)."
+    "explain": "矢印 dibaca やじるし. Kanji 印 (しるし) mengalami rendaku menjadi じるし saat digabung di belakang 矢 (や).",
+    "quickAnswer": "矢印 dibaca やじるし (yajirushi, 印 mengalami rendaku menjadi じるし).",
+    "optionExplains": [
+      "しじるし salah memakai on-yomi し untuk 矢 (kun-yomi yang benar や).",
+      "やしるし salah karena 印 mengalami rendaku menjadi じるし setelah や.",
+      "やいん salah memakai on-yomi いん untuk 印 dalam kata ini.",
+      "Benar! 矢印 dibaca やじるし (矢 = や, 印 mengalami rendaku menjadi じるし)."
+    ]
   },
   {
     "id": "b34-94",
@@ -3096,7 +3747,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "苦い dibaca にがい (pahit). Dalam gabungan 苦手[にがて] (tidak pandai/lemah di suatu hal) juga memakai bacaan にが."
+    "explain": "苦い dibaca にがい (pahit). Dalam gabungan 苦手[にがて] (tidak pandai/lemah di suatu hal) juga memakai bacaan にが.",
+    "quickAnswer": "苦い dibaca にがい (nigai = pahit).",
+    "optionExplains": [
+      "からい adalah bacaan untuk 辛[から]い ('pedas'), bukan 苦い.",
+      "Benar! 苦い dibaca にがい ('pahit').",
+      "くがい salah mencampur on-yomi く (dari 苦[く]労[ろう]) ke kata sifat にがい.",
+      "しぶい adalah bacaan untuk 渋[しぶ]い ('sepat'), bukan 苦い."
+    ]
   },
   {
     "id": "b34-95",
@@ -3129,7 +3787,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam buku Minna no Nihongo Bab 34, 茶道 dibaca さどう (perhatikan どう memakai tenten, jangan tertukar dengan さとう = gula)."
+    "explain": "Dalam buku Minna no Nihongo Bab 34, 茶道 dibaca さどう (perhatikan どう memakai tenten, jangan tertukar dengan さとう = gula).",
+    "quickAnswer": "茶道 dibaca さどう (sadou, どう memakai tenten).",
+    "optionExplains": [
+      "ちゃみち salah menggunakan kun-yomi みち untuk 道 dalam istilah resmi upacara minum teh.",
+      "さとう berarti 'gula' (砂糖), berbeda bunyi dan kanji dengan 茶道 (さどう).",
+      "ちゃどう adalah varian bacaan alternatif di luar bacaan utama Bab 34, sedangkan buku Minna no Nihongo menetapkan さどう.",
+      "Benar! Sesuai Minna no Nihongo Bab 34, 茶道 dibaca さどう (tanpa tenten pada さ, dengan tenten pada どう)."
+    ]
   },
   {
     "id": "b34-96",
@@ -3162,7 +3827,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "お菓子 dibaca おかし (tidak memakai tenten pada か, dan berujung pendek し). Artinya kue atau camilan."
+    "explain": "お菓子 dibaca おかし (tidak memakai tenten pada か, dan berujung pendek し). Artinya kue atau camilan.",
+    "quickAnswer": "お菓子 dibaca おかし (okashi = kue/camilan manis).",
+    "optionExplains": [
+      "Benar! お菓子 dibaca おかし (tanpa tenten pada か dan tanpa vokal panjang).",
+      "おこわ adalah nasi ketan kukus (お強飯), bukan お菓子.",
+      "おがし salah memberi tenten pada か (seharusnya か, bukan が).",
+      "おかしら berarti 'kepala/pemimpin' (お頭), bukan お菓子."
+    ]
   },
   {
     "id": "b34-97",
@@ -3195,7 +3867,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 1,
-    "explain": "お辞儀 dibaca おじぎ (kedua suku kata memakai tenten: じ dan ぎ)."
+    "explain": "お辞儀 dibaca おじぎ (kedua suku kata memakai tenten: じ dan ぎ).",
+    "quickAnswer": "お辞儀 dibaca おじぎ (ojigi = membungkuk hormat).",
+    "optionExplains": [
+      "おじき salah karena suku kata terakhir memakai tenten ぎ, bukan き.",
+      "Benar! お辞儀 dibaca おじぎ (辞 = じ, 儀 = ぎ).",
+      "おしき salah karena kedua suku kata memakai tenten じ dan ぎ.",
+      "おしぎ salah karena 辞 dibaca じ dengan tenten, bukan し."
+    ]
   },
   {
     "id": "b34-98",
@@ -3228,7 +3907,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 2,
-    "explain": "Kesalahan klasik pemelajar N4 adalah menyamakan 「あとで」 dengan 「まえに」. Ingat: 「まえに」 pakai bentuk kamus (食[た]べる まえに), sedangkan 「あとで」 WAJIB pakai bentuk た (食[た]べた あとで)!"
+    "explain": "Kesalahan klasik pemelajar N4 adalah menyamakan 「あとで」 dengan 「まえに」. Ingat: 「まえに」 pakai bentuk kamus (食[た]べる まえに), sedangkan 「あとで」 WAJIB pakai bentuk た (食[た]べた あとで)!",
+    "quickAnswer": "「あとで」 wajib V-た形 (食べたあとで), tidak sama dengan 「まえに」 (V-辞書形).",
+    "optionExplains": [
+      "Salah: 「あとで」 bebas dipakai bersama kata kerja apa pun termasuk 飲[の]みます.",
+      "Salah: 「ごはん」 sebagai objek 食[た]べる wajib memakai partikel を, bukan が.",
+      "Benar! 「あとで」 WAJIB memakai bentuk lampau (食[た]べた あとで), sedangkan 「まえに」 memakai bentuk kamus (食[た]べる まえに).",
+      "Salah: kata kerja tidak pernah memakai partikel の sebelum あとで (partikel の hanya untuk Kata Benda)."
+    ]
   },
   {
     "id": "b34-99",
@@ -3261,7 +3947,14 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 0,
-    "explain": "「～ないで」 dipakai untuk kondisi menyertai atau memilih V2 tanpa V1 (しょうゆを つけないで 食[た]べます). Sebaliknya, 「～なくて」 dipakai untuk menyatakan sebab/alasan (時間[じかん]が なくて 行[い]けません)."
+    "explain": "「～ないで」 dipakai untuk kondisi menyertai atau memilih V2 tanpa V1 (しょうゆを つけないで 食[た]べます). Sebaliknya, 「～なくて」 dipakai untuk menyatakan sebab/alasan (時間[じかん]が なくて 行[い]けません).",
+    "quickAnswer": "「醤油をつけないで食べます」(kondisi menyertai) & 「時間がなくて行けません」(alasan).",
+    "optionExplains": [
+      "Benar! Kondisi menyertai/cara ('makan tanpa kecap') memakai ～ないで, dan sebab/alasan ('karena tidak ada waktu') memakai ～なくて.",
+      "Salah terbalik: memakai つけなくて untuk kondisi dan ないで untuk alasan.",
+      "Salah pada kalimat kedua: 「時間[じかん]が ないで」 keliru karena alasan tidak bisa pergi wajib memakai なくて.",
+      "Salah pada kalimat pertama: 「つけなくて」 keliru karena makan tanpa kecap adalah kondisi menyertai (ないで)."
+    ]
   },
   {
     "id": "b34-100",
@@ -3294,6 +3987,13 @@ window.MNN_N4_BANK[34] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat kata benda berdiri langsung di depan とおりに (seperti 地図[ちず], 図[ず], 説明書[せつめいしょ]), wajib menyisipkan partikel の → 「N の とおりに」. (Bentuk tanpa の seperti ～どおり hanya berlaku pada akhiran gabungan khusus tertentu yang bukan pola dasar Bab 34)."
+    "explain": "Saat kata benda berdiri langsung di depan とおりに (seperti 地図[ちず], 図[ず], 説明書[せつめいしょ]), wajib menyisipkan partikel の → 「N の とおりに」. (Bentuk tanpa の seperti ～どおり hanya berlaku pada akhiran gabungan khusus tertentu yang bukan pola dasar Bab 34).",
+    "quickAnswer": "Kata Benda + の + とおりに → sisipkan の menjadi 「地図の とおりに 歩きます」.",
+    "optionExplains": [
+      "地図[ちず]な とおりに salah karena 地図[ちず] adalah Kata Benda, bukan kata sifat-な.",
+      "地図[ちず]で とおりに salah partikel; penghubung kata benda ke とおりに adalah の, bukan で.",
+      "地図[ちず]を とおりに salah partikel; tidak memakai を di depan とおりに.",
+      "Benar! Kata Benda di depan とおりに wajib disambung dengan partikel の → 「地図[ちず]の とおりに 歩[ある]きます」."
+    ]
   }
 ];

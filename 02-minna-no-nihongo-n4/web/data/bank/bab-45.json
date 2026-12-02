@@ -30,7 +30,14 @@
       }
     ],
     "answer": 0,
-    "explain": "謝[あやま]ります (Golongan I) berarti 'meminta maaf' atas kesalahan yang dibuat."
+    "explain": "謝[あやま]ります (Golongan I) berarti 'meminta maaf' atas kesalahan yang dibuat.",
+    "quickAnswer": "Merobek buku teman tanpa sengaja → segera meminta maaf (謝りました).",
+    "optionExplains": [
+      "Benar: 謝[あやま]ります (lampau: 謝[あやま]りました) berarti meminta maaf atas kesalahan yang dibuat.",
+      "Salah: 信[しん]じました berarti mempercayai, tidak sesuai konteks merobek buku teman.",
+      "Salah: 用意[ようい]しました berarti menyiapkan.",
+      "Salah: キャンセルしました berarti membatalkan (pesanan/acara)."
+    ]
   },
   {
     "id": "b45-02",
@@ -63,7 +70,14 @@
       }
     ],
     "answer": 2,
-    "explain": "謝[あやま]りませんでした berarti 'tidak meminta maaf'. Karena termasuk Golongan I (謝る), akar bentuk -ます adalah 謝[あやま]り."
+    "explain": "謝[あやま]りませんでした berarti 'tidak meminta maaf'. Karena termasuk Golongan I (謝る), akar bentuk -ます adalah 謝[あやま]り.",
+    "quickAnswer": "Terlambat 30 menit tetapi tidak meminta maaf → 謝りませんでした.",
+    "optionExplains": [
+      "Salah: 信[しん]じ (percaya) tidak cocok dengan konteks terlambat janji 30 menit.",
+      "Salah: 遭[あ]い (mengalami musibah) memerlukan partikel に, bukan bentuk meminta maaf.",
+      "Benar: 謝[あやま]ります (Golongan I) berakar 謝[あやま]り sebelum ませんでした ('tidak meminta maaf').",
+      "Salah: 用意[ようい]し (menyiapkan) tidak sesuai dengan tidak meminta maaf saat terlambat."
+    ]
   },
   {
     "id": "b45-03",
@@ -96,7 +110,14 @@
       }
     ],
     "answer": 1,
-    "explain": "事故[じこ]に 遭[あ]います berarti 'mengalami kecelakaan'. Kanji 遭[あ]う dipakai khusus untuk musibah atau kejadian buruk."
+    "explain": "事故[じこ]に 遭[あ]います berarti 'mengalami kecelakaan'. Kanji 遭[あ]う dipakai khusus untuk musibah atau kejadian buruk.",
+    "quickAnswer": "Mengalami kecelakaan mobil (～に 遭いました) memakai kata benda 事故.",
+    "optionExplains": [
+      "Salah: 中止[ちゅうし] berarti pembatalan acara, tidak berpasangan dengan に 遭[あ]います.",
+      "Benar: 事故[じこ]に 遭[あ]います adalah kolokasi baku untuk mengalami kecelakaan.",
+      "Salah: 贈[おく]り物[もの] berarti hadiah/pemberian.",
+      "Salah: 間違[まちが]い電話[でんわ] berarti telepon salah sambung."
+    ]
   },
   {
     "id": "b45-04",
@@ -129,7 +150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "事故[じこ]に 遭[あ]った 人[ひと] berarti 'orang yang mengalami kecelakaan'. Bentuk kamus 遭[あ]う berubah menjadi 遭[あ]った pada bentuk た."
+    "explain": "事故[じこ]に 遭[あ]った 人[ひと] berarti 'orang yang mengalami kecelakaan'. Bentuk kamus 遭[あ]う berubah menjadi 遭[あ]った pada bentuk た.",
+    "quickAnswer": "Mengalami kecelakaan di gunung akibat salju lebat → 事故に 遭った 人.",
+    "optionExplains": [
+      "Salah: 謝[あやま]った berarti meminta maaf, tidak memakai pola 事故[じこ]に ～.",
+      "Salah: 信[しん]じた berarti mempercayai.",
+      "Salah: 用意[ようい]した berarti menyiapkan.",
+      "Benar: 事故[じこ]に 遭[あ]う (bentuk-た: 遭[あ]った) dipakai khusus untuk mengalami musibah atau kecelakaan."
+    ]
   },
   {
     "id": "b45-05",
@@ -162,7 +190,14 @@
       }
     ],
     "answer": 0,
-    "explain": "信[しん]じます (Golongan II) berarti 'percaya/mempercayai'. Bentuk て-nya adalah 信[しん]じて."
+    "explain": "信[しん]じます (Golongan II) berarti 'percaya/mempercayai'. Bentuk て-nya adalah 信[しん]じて.",
+    "quickAnswer": "Mempercayai ucapan sahabat di segala situasi memakai 信じて います.",
+    "optionExplains": [
+      "Benar: 信[しん]じます (Golongan II, bentuk-て: 信[しん]じて) berarti percaya/mempercayai.",
+      "Salah: 謝[あやま]って berarti meminta maaf, tidak cocok dengan kata-kata sahabat di segala waktu.",
+      "Salah: 遭[あ]って berarti mengalami musibah (memakai partikel に, bukan を).",
+      "Salah: 用意[ようい]して berarti menyiapkan."
+    ]
   },
   {
     "id": "b45-06",
@@ -195,7 +230,14 @@
       }
     ],
     "answer": 2,
-    "explain": "田中[たなか]さんを 信[しん]じます berarti 'mempercayai Pak Tanaka'."
+    "explain": "田中[たなか]さんを 信[しん]じます berarti 'mempercayai Pak Tanaka'.",
+    "quickAnswer": "Pak Tanaka tidak pernah berbohong sehingga saya mempercayainya → 信じます.",
+    "optionExplains": [
+      "Salah: 謝[あやま]ります berarti meminta maaf.",
+      "Salah: キャンセルします berarti membatalkan.",
+      "Benar: 田中[たなか]さんを 信[しん]じます berarti saya mempercayai Pak Tanaka.",
+      "Salah: 用意[ようい]します berarti menyiapkan."
+    ]
   },
   {
     "id": "b45-07",
@@ -228,7 +270,14 @@
       }
     ],
     "answer": 1,
-    "explain": "用意[ようい]します (Golongan III) berarti 'menyiapkan' barang atau keperluan sebelum suatu kegiatan."
+    "explain": "用意[ようい]します (Golongan III) berarti 'menyiapkan' barang atau keperluan sebelum suatu kegiatan.",
+    "quickAnswer": "Menyiapkan teh dan kue sebelum tamu datang memakai 用意して おきます.",
+    "optionExplains": [
+      "Salah: 中止[ちゅうし]して berarti membatalkan acara, berlawanan dengan menyambut tamu.",
+      "Benar: 用意[ようい]します (bentuk-て: 用意[ようい]して) berarti menyiapkan keperluan sebelumnya.",
+      "Salah: キャンセルして berarti membatalkan pesanan.",
+      "Salah: 謝[あやま]って berarti meminta maaf."
+    ]
   },
   {
     "id": "b45-08",
@@ -261,7 +310,14 @@
       }
     ],
     "answer": 3,
-    "explain": "用意[ようい]して ください berarti 'tolong siapkan'. Cocok untuk menyiapkan barang bawaan perjalanan."
+    "explain": "用意[ようい]して ください berarti 'tolong siapkan'. Cocok untuk menyiapkan barang bawaan perjalanan.",
+    "quickAnswer": "Menyiapkan paspor dan uang sebelum perjalanan luar negeri → 用意して.",
+    "optionExplains": [
+      "Salah: 信[しん]じて berarti mempercayai, tidak cocok untuk paspor dan uang.",
+      "Salah: 遭[あ]って berarti mengalami musibah.",
+      "Salah: 我慢[がまん]して berarti menahan diri/bersabar.",
+      "Benar: 用意[ようい]して ください berarti tolong siapkan dengan matang."
+    ]
   },
   {
     "id": "b45-09",
@@ -294,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "予約[よやく]を キャンセルします berarti 'membatalkan reservasi/pemesanan'."
+    "explain": "予約[よやく]を キャンセルします berarti 'membatalkan reservasi/pemesanan'.",
+    "quickAnswer": "Mendadak dinas sehingga membatalkan reservasi hotel → キャンセルしました.",
+    "optionExplains": [
+      "Benar: 予約[よやく]を キャンセルします (lampau: キャンセルしました) berarti membatalkan reservasi.",
+      "Salah: 用意[ようい]しました berarti menyiapkan, bertentangan dengan pembatalan karena dinas mendadak.",
+      "Salah: 信[しん]じました berarti mempercayai.",
+      "Salah: 楽[たの]しみに しました kurang tepat dan salah makna (seharusnya 楽[たの]しみに しています)."
+    ]
   },
   {
     "id": "b45-10",
@@ -327,7 +390,14 @@
       }
     ],
     "answer": 2,
-    "explain": "予約[よやく]を キャンセルする 場合[ばあい]は berarti 'apabila membatalkan reservasi'."
+    "explain": "予約[よやく]を キャンセルする 場合[ばあい]は berarti 'apabila membatalkan reservasi'.",
+    "quickAnswer": "Jika ingin membatalkan reservasi restoran → キャンセルする 場合は.",
+    "optionExplains": [
+      "Salah: 謝[あやま]る berarti meminta maaf, tidak memakai objek 予約[よやく]を.",
+      "Salah: 信[しん]じる berarti mempercayai.",
+      "Benar: 予約[よやく]を キャンセルする 場合[ばあい]は berarti apabila membatalkan reservasi.",
+      "Salah: 遭[あ]う berarti mengalami musibah."
+    ]
   },
   {
     "id": "b45-11",
@@ -360,7 +430,14 @@
       }
     ],
     "answer": 1,
-    "explain": "うまく いきます (bentuk kamus: うまく いく) berarti 'berjalan lancar' atau 'berhasil dengan baik'."
+    "explain": "うまく いきます (bentuk kamus: うまく いく) berarti 'berjalan lancar' atau 'berhasil dengan baik'.",
+    "quickAnswer": "Sudah persiapan matang sehingga rapat pasti berjalan lancar → うまく いく.",
+    "optionExplains": [
+      "Salah: 仕方[しかた]が ない berarti tidak ada jalan lain/apa boleh buat, bertentangan dengan persiapan matang.",
+      "Benar: うまく いきます (kamus: うまく いく) berarti berjalan lancar atau berhasil dengan baik.",
+      "Salah: 中止[ちゅうし]に なる berarti dibatalkan.",
+      "Salah: 事故[じこ]に 遭[あ]う berarti mengalami kecelakaan."
+    ]
   },
   {
     "id": "b45-12",
@@ -393,7 +470,14 @@
       }
     ],
     "answer": 3,
-    "explain": "うまく いきませんでした berarti 'tidak berjalan lancar' atau 'tidak berhasil dengan baik'."
+    "explain": "うまく いきませんでした berarti 'tidak berjalan lancar' atau 'tidak berhasil dengan baik'.",
+    "quickAnswer": "Latihan berkali-kali tetapi tes piano tidak berjalan lancar → うまく いきませんでした.",
+    "optionExplains": [
+      "Salah: 楽[たの]しみに しませんでした tidak cocok dengan subjek テストが.",
+      "Salah: 用意[ようい]し tidak cocok dengan subjek テストが (memerlukan partikel を).",
+      "Salah: キャンセルし berarti membatalkan.",
+      "Benar: テストが うまく いきませんでした berarti tesnya tidak berjalan lancar (pasangan kontras dengan のに)."
+    ]
   },
   {
     "id": "b45-13",
@@ -426,7 +510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "保証書[ほしょうしょ] berarti 'kartu garansi', dokumen untuk klaim perbaikan gratis saat barang rusak."
+    "explain": "保証書[ほしょうしょ] berarti 'kartu garansi', dokumen untuk klaim perbaikan gratis saat barang rusak.",
+    "quickAnswer": "Dokumen untuk perbaikan gratis saat TV rusak adalah 保証書 (kartu garansi).",
+    "optionExplains": [
+      "Benar: 保証書[ほしょうしょ] berarti kartu garansi untuk klaim perbaikan gratis.",
+      "Salah: 領収書[りょうしゅうしょ] adalah kuitansi/bukti pembayaran (bukan kartu garansi servis).",
+      "Salah: 贈[おく]り物[もの] berarti hadiah/pemberian.",
+      "Salah: 間違[まちが]い電話[でんわ] berarti telepon salah sambung."
+    ]
   },
   {
     "id": "b45-14",
@@ -459,7 +550,14 @@
       }
     ],
     "answer": 2,
-    "explain": "1年間[ねんかん]の 保証書[ほしょうしょ] berarti 'kartu garansi selama satu tahun'."
+    "explain": "1年間[ねんかん]の 保証書[ほしょうしょ] berarti 'kartu garansi selama satu tahun'.",
+    "quickAnswer": "Kartu garansi 1 tahun saat membeli kamera disebut 1年間の 保証書.",
+    "optionExplains": [
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Salah: 係[かかり] berarti petugas bagian.",
+      "Benar: 1年間[ねんかん]の 保証書[ほしょうしょ] berarti kartu garansi selama satu tahun.",
+      "Salah: 中止[ちゅうし] berarti pembatalan acara."
+    ]
   },
   {
     "id": "b45-15",
@@ -492,7 +590,14 @@
       }
     ],
     "answer": 1,
-    "explain": "領収書[りょうしゅうしょ] berarti 'kuitansi' atau tanda terima pembayaran resmi (biasanya untuk penggantian biaya kantor)."
+    "explain": "領収書[りょうしゅうしょ] berarti 'kuitansi' atau tanda terima pembayaran resmi (biasanya untuk penggantian biaya kantor).",
+    "quickAnswer": "Bukti pembayaran resmi untuk klaim uang kantor adalah 領収書 (kuitansi).",
+    "optionExplains": [
+      "Salah: 保証書[ほしょうしょ] adalah kartu garansi produk, bukan bukti pembayaran di kasir untuk klaim kantor.",
+      "Benar: 領収書[りょうしゅうしょ] berarti kuitansi atau tanda terima pembayaran resmi.",
+      "Salah: 贈[おく]り物[もの] berarti hadiah.",
+      "Salah: 辞書[じしょ] berarti kamus."
+    ]
   },
   {
     "id": "b45-16",
@@ -525,7 +630,14 @@
       }
     ],
     "answer": 3,
-    "explain": "領収書[りょうしゅうしょ]を お 願[ねが]いします adalah ungkapan umum untuk meminta kuitansi di kasir atau taksi."
+    "explain": "領収書[りょうしゅうしょ]を お 願[ねが]いします adalah ungkapan umum untuk meminta kuitansi di kasir atau taksi.",
+    "quickAnswer": "Meminta bukti bayar saat turun dari taksi memakai 領収書を お願いします.",
+    "optionExplains": [
+      "Salah: 間違[まちが]い電話[でんわ] berarti telepon salah sambung.",
+      "Salah: 保証書[ほしょうしょ] adalah kartu garansi barang elektronik, bukan bukti naik taksi.",
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Benar: 「領収書[りょうしゅうしょ]を お願[ねが]いします」 adalah ungkapan standar meminta kuitansi di taksi atau kasir."
+    ]
   },
   {
     "id": "b45-17",
@@ -558,7 +670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "贈[おく]り 物[もの] berarti 'hadiah' atau 'pemberian' (berasal dari kata kerja 贈[おく]ります = menghadiahi)."
+    "explain": "贈[おく]り 物[もの] berarti 'hadiah' atau 'pemberian' (berasal dari kata kerja 贈[おく]ります = menghadiahi).",
+    "quickAnswer": "Hadiah pernikahan untuk adik perempuan memakai kata benda 贈り物.",
+    "optionExplains": [
+      "Benar: 贈[おく]り物[もの] berarti hadiah atau pemberian (お祝[いわ]いの 贈[おく]り物[もの] = hadiah ucapan selamat).",
+      "Salah: 領収書[りょうしゅうしょ] adalah kuitansi pembayaran.",
+      "Salah: 保証書[ほしょうしょ] adalah kartu garansi.",
+      "Salah: 仕方[しかた] berarti cara/jalan keluar."
+    ]
   },
   {
     "id": "b45-18",
@@ -591,7 +710,14 @@
       }
     ],
     "answer": 2,
-    "explain": "母[はは]の日[ひ]の 贈[おく]り 物[もの] berarti 'hadiah Hari Ibu'."
+    "explain": "母[はは]の日[ひ]の 贈[おく]り 物[もの] berarti 'hadiah Hari Ibu'.",
+    "quickAnswer": "Hadiah Hari Ibu (母の日の ～) memakai kata benda 贈り物.",
+    "optionExplains": [
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Salah: 点[てん] berarti poin/segi/nilai.",
+      "Benar: 母[はは]の日[ひ]の 贈[おく]り物[もの] berarti hadiah untuk Hari Ibu.",
+      "Salah: 係[かかり] berarti petugas."
+    ]
   },
   {
     "id": "b45-19",
@@ -624,7 +750,14 @@
       }
     ],
     "answer": 1,
-    "explain": "間違[まちが]い 電話[でんわ] berarti 'telepon salah sambung'."
+    "explain": "間違[まちが]い 電話[でんわ] berarti 'telepon salah sambung'.",
+    "quickAnswer": "Telepon tengah malam dari orang asing salah nomor disebut 間違い電話.",
+    "optionExplains": [
+      "Salah: 贈[おく]り物[もの] berarti hadiah (tidak 'berdering/menelepon' dengan かかって きて).",
+      "Benar: 間違[まちが]い電話[でんわ] berarti telepon salah sambung.",
+      "Salah: 保証書[ほしょうしょ] berarti kartu garansi.",
+      "Salah: 領収書[りょうしゅうしょ] berarti kuitansi."
+    ]
   },
   {
     "id": "b45-20",
@@ -657,7 +790,14 @@
       }
     ],
     "answer": 3,
-    "explain": "番号[ばんごう]を 間違[まちが]えて かけると 間違[まちが]い 電話[でんわ] に なります (menjadi salah sambung telepon)."
+    "explain": "番号[ばんごう]を 間違[まちが]えて かけると 間違[まちが]い 電話[でんわ] に なります (menjadi salah sambung telepon).",
+    "quickAnswer": "Menelepon tanpa cek nomor hingga tersambung ke orang salah → 間違い電話.",
+    "optionExplains": [
+      "Salah: 事故[じこ] berarti kecelakaan fisik/lalu lintas.",
+      "Salah: 中止[ちゅうし] berarti pembatalan acara.",
+      "Salah: キャンプ berarti berkemah.",
+      "Benar: Salah menekan nomor menyebabkan 間違[まちが]い電話[でんわ] (telepon salah sambung)."
+    ]
   },
   {
     "id": "b45-21",
@@ -690,7 +830,14 @@
       }
     ],
     "answer": 0,
-    "explain": "キャンプ (camp) berarti 'berkemah'. Sering dipasangkan dengan kata kerja します."
+    "explain": "キャンプ (camp) berarti 'berkemah'. Sering dipasangkan dengan kata kerja します.",
+    "quickAnswer": "Menginap di tenda di gunung saat liburan adalah berkemah → キャンプ.",
+    "optionExplains": [
+      "Benar: キャンプ (camp) berarti berkemah, sesuai dengan kata gunung dan tenda.",
+      "Salah: キャンセル berarti membatalkan.",
+      "Salah: スタート berarti mulai/start lomba.",
+      "Salah: レバー berarti tuas/pengungkit."
+    ]
   },
   {
     "id": "b45-22",
@@ -723,7 +870,14 @@
       }
     ],
     "answer": 2,
-    "explain": "仕方[しかた]が ありません berarti 'apa boleh buat / tidak ada pilihan lain' karena keadaan di luar kendali."
+    "explain": "仕方[しかた]が ありません berarti 'apa boleh buat / tidak ada pilihan lain' karena keadaan di luar kendali.",
+    "quickAnswer": "Topan datang sehingga acara batal → pasrah/apa boleh buat = 仕方が ありません.",
+    "optionExplains": [
+      "Salah: うまく いきます berarti berjalan lancar, bertentangan dengan acara batal akibat topan.",
+      "Salah: 楽[たの]しみに しています berarti menantikan dengan gembira.",
+      "Benar: 仕方[しかた]が ありません berarti 'apa boleh buat / tidak ada pilihan lain' karena di luar kendali.",
+      "Salah: 信[しん]じて います berarti mempercayai."
+    ]
   },
   {
     "id": "b45-23",
@@ -756,7 +910,14 @@
       }
     ],
     "answer": 1,
-    "explain": "仕方[しかた]が ありませんから berarti 'karena apa boleh buat / tidak ada cara lain'."
+    "explain": "仕方[しかた]が ありませんから berarti 'karena apa boleh buat / tidak ada cara lain'.",
+    "quickAnswer": "Hujan deras tak bisa keluar → 'karena apa boleh buat' = 仕方が ありません.",
+    "optionExplains": [
+      "Salah: うまく いきません berarti tidak berjalan lancar (tidak sesuai dengan kata sambung pasrah menonton film di rumah).",
+      "Benar: 仕方[しかた]が ありませんから berarti 'karena tidak ada pilihan lain, mari menonton di rumah'.",
+      "Salah: 間違[まちが]い電話[でんわ]です berarti salah sambung telepon.",
+      "Salah: 楽[たの]しみに しています berarti menantikan dengan gembira."
+    ]
   },
   {
     "id": "b45-24",
@@ -789,7 +950,14 @@
       }
     ],
     "answer": 3,
-    "explain": "係[かかり]の 人[ひと] berarti 'petugas yang bertugas' di suatu tempat atau acara."
+    "explain": "係[かかり]の 人[ひと] berarti 'petugas yang bertugas' di suatu tempat atau acara.",
+    "quickAnswer": "Petugas yang berjaga di lokasi acara (～の 人) disebut 係.",
+    "optionExplains": [
+      "Salah: 点[てん] berarti poin/segi/angka nilai.",
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Salah: 以上[いじょう] berarti lebih dari / sekian.",
+      "Benar: 係[かかり]の 人[ひと] berarti petugas bagian yang bertanggung jawab di tempat acara."
+    ]
   },
   {
     "id": "b45-25",
@@ -822,7 +990,14 @@
       }
     ],
     "answer": 0,
-    "explain": "中止[ちゅうし]に なります berarti 'dibatalkan / dihentikan' (dipakai untuk acara, pertandingan, atau kegiatan)."
+    "explain": "中止[ちゅうし]に なります berarti 'dibatalkan / dihentikan' (dipakai untuk acara, pertandingan, atau kegiatan).",
+    "quickAnswer": "Pertandingan dibatalkan karena salju lebat (～に なりました) → 中止.",
+    "optionExplains": [
+      "Benar: 中止[ちゅうし]に なります berarti acara/pertandingan dibatalkan atau dihentikan.",
+      "Salah: 用意[ようい] berarti persiapan, bertentangan dengan hujan salju lebat.",
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Salah: 保証書[ほしょうしょ] berarti kartu garansi."
+    ]
   },
   {
     "id": "b45-26",
@@ -855,7 +1030,14 @@
       }
     ],
     "answer": 2,
-    "explain": "点[てん] berarti 'poin, nilai, atau aspek/segi'. Di sini 値段[ねだん]が 高[たか]い 点[てん] = segi harganya yang mahal."
+    "explain": "点[てん] berarti 'poin, nilai, atau aspek/segi'. Di sini 値段[ねだん]が 高[たか]い 点[てん] = segi harganya yang mahal.",
+    "quickAnswer": "Segi/aspek harga yang mahal (値段が 高い ～) memakai kata 点.",
+    "optionExplains": [
+      "Salah: 係[かかり] berarti petugas.",
+      "Salah: お札[さつ] berarti uang kertas.",
+      "Benar: 点[てん] berarti segi, poin, atau aspek (値段[ねだん]が 高[たか]い 点[てん] = segi harganya yang mahal).",
+      "Salah: 中止[ちゅうし] berarti pembatalan."
+    ]
   },
   {
     "id": "b45-27",
@@ -888,7 +1070,14 @@
       }
     ],
     "answer": 1,
-    "explain": "お 札[さつ] berarti 'uang kertas' (misalnya uang kertas 10.000 yen)."
+    "explain": "お 札[さつ] berarti 'uang kertas' (misalnya uang kertas 10.000 yen).",
+    "quickAnswer": "Mesin otomatis tidak menerima uang kertas 10.000 yen → お札.",
+    "optionExplains": [
+      "Salah: 領収書[りょうしゅうしょ] adalah kuitansi (mesin justru mengeluarkan struk, bukan tidak bisa memakai kuitansi 10.000 yen).",
+      "Benar: 1万円[まんえん]の お札[さつ] berarti uang kertas pecahan 10.000 yen.",
+      "Salah: 保証書[ほしょうしょ] berarti kartu garansi.",
+      "Salah: 贈[おく]り物[もの] berarti hadiah."
+    ]
   },
   {
     "id": "b45-28",
@@ -921,7 +1110,14 @@
       }
     ],
     "answer": 3,
-    "explain": "急[きゅう]に berarti 'tiba-tiba / secara mendadak'."
+    "explain": "急[きゅう]に berarti 'tiba-tiba / secara mendadak'.",
+    "quickAnswer": "Tadi cerah lalu mendadak turun hujan dingin → kata keterangan 急に.",
+    "optionExplains": [
+      "Salah: 以上[いじょう] berarti lebih dari / sekian.",
+      "Salah: うまく berarti dengan baik/lancar.",
+      "Salah: ほとんど berarti hampir seluruhnya.",
+      "Benar: 急[きゅう]に berarti tiba-tiba atau mendadak."
+    ]
   },
   {
     "id": "b45-29",
@@ -954,7 +1150,14 @@
       }
     ],
     "answer": 0,
-    "explain": "楽[たの]しみに しています berarti 'menantikan dengan penuh harap/gembira'."
+    "explain": "楽[たの]しみに しています berarti 'menantikan dengan penuh harap/gembira'.",
+    "quickAnswer": "Menantikan kedatangan teman bulan depan dengan senang hati → 楽しみに しています.",
+    "optionExplains": [
+      "Benar: 楽[たの]しみに しています berarti menantikan sesuatu dengan penuh harap dan gembira.",
+      "Salah: 仕方[しかた]が ありません berarti apa boleh buat, berlawanan dengan menanti kedatangan teman.",
+      "Salah: キャンセルしています berarti sedang membatalkan.",
+      "Salah: 謝[あやま]っています berarti sedang meminta maaf."
+    ]
   },
   {
     "id": "b45-30",
@@ -987,7 +1190,14 @@
       }
     ],
     "answer": 2,
-    "explain": "以上[いじょう]です dipakai untuk mengakhiri presentasi atau penjelasan, artinya 'sekian / cukup sampai di sini'."
+    "explain": "以上[いじょう]です dipakai untuk mengakhiri presentasi atau penjelasan, artinya 'sekian / cukup sampai di sini'.",
+    "quickAnswer": "Menutup penjelasan/presentasi ('sekian / cukup sampai di sini') memakai 以上.",
+    "optionExplains": [
+      "Salah: 中止[ちゅうし] berarti pembatalan acara.",
+      "Salah: 仕方[しかた] berarti cara.",
+      "Benar: 以上[いじょう]です adalah ungkapan penutup presentasi/penjelasan yang berarti 'sekian'.",
+      "Salah: 係[かかり] berarti petugas."
+    ]
   },
   {
     "id": "b45-31",
@@ -1020,7 +1230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "スタート (start) berarti 'garis start' atau 'mulai' (dengan します)."
+    "explain": "スタート (start) berarti 'garis start' atau 'mulai' (dengan します).",
+    "quickAnswer": "Mulai berlari serentak saat jam 9 memakai kata serapan スタート (start).",
+    "optionExplains": [
+      "Salah: キャンセル berarti membatalkan.",
+      "Benar: スタート (start) berarti mulai atau garis start perlombaan.",
+      "Salah: キャンプ berarti berkemah.",
+      "Salah: レバー berarti tuas."
+    ]
   },
   {
     "id": "b45-32",
@@ -1052,7 +1269,14 @@
       }
     ],
     "answer": 3,
-    "explain": "コース (course) dalam kosakata Edisi 2 Bab 45 berarti 'jalur, rute lomba, atau paket kursus'."
+    "explain": "コース (course) dalam kosakata Edisi 2 Bab 45 berarti 'jalur, rute lomba, atau paket kursus'.",
+    "quickAnswer": "Rute/jalur lari 10 km di tepi sungai (Edisi 2) memakai kata コース.",
+    "optionExplains": [
+      "Salah: ゴール berarti garis finis, bukan jalur lari 10 km yang dipilih.",
+      "Salah: キャンプ berarti berkemah.",
+      "Salah: レバー berarti tuas.",
+      "Benar: コース (course) dalam kosakata Edisi 2 Bab 45 berarti jalur atau rute perlombaan."
+    ]
   },
   {
     "id": "b45-33",
@@ -1084,7 +1308,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ゴール (goal) dalam konteks lomba bahasa Jepang berarti 'garis finis'."
+    "explain": "ゴール (goal) dalam konteks lomba bahasa Jepang berarti 'garis finis'.",
+    "quickAnswer": "Berlari sampai garis finis (Edisi 2) memakai kata serapan ゴール (goal).",
+    "optionExplains": [
+      "Benar: ゴール (goal) dalam lomba di bahasa Jepang berarti garis finis.",
+      "Salah: スタート berarti garis start/awal mulai, bertentangan dengan berlari sampai akhir (最後[さいご]まで).",
+      "Salah: キャンセル berarti pembatalan.",
+      "Salah: キャンプ berarti berkemah."
+    ]
   },
   {
     "id": "b45-34",
@@ -1116,7 +1347,14 @@
       }
     ],
     "answer": 2,
-    "explain": "優勝[ゆうしょう]します (Golongan III) berarti 'memenangkan kejuaraan / menjadi juara pertama'."
+    "explain": "優勝[ゆうしょう]します (Golongan III) berarti 'memenangkan kejuaraan / menjadi juara pertama'.",
+    "quickAnswer": "Memenangkan kejuaraan/juara 1 turnamen tenis (Edisi 2) memakai 優勝しました.",
+    "optionExplains": [
+      "Salah: 中止[ちゅうし]しました berarti membatalkan, bertentangan dengan hasil latihan pagi setiap hari (おかげで).",
+      "Salah: キャンセルしました berarti membatalkan reservasi.",
+      "Benar: 優勝[ゆうしょう]します (lampau: 優勝[ゆうしょう]しました) berarti menjuarai turnamen / menjadi juara pertama.",
+      "Salah: 謝[あやま]りました berarti meminta maaf."
+    ]
   },
   {
     "id": "b45-35",
@@ -1148,7 +1386,14 @@
       }
     ],
     "answer": 1,
-    "explain": "～位[い] berarti 'peringkat ke-~' dalam perlombaan (3位[い] = peringkat ke-3)."
+    "explain": "～位[い] berarti 'peringkat ke-~' dalam perlombaan (3位[い] = peringkat ke-3).",
+    "quickAnswer": "Menyatakan peringkat ke-3 dalam lomba (Edisi 2) memakai akhiran ～位 → 3位.",
+    "optionExplains": [
+      "Salah: 点[てん] menyatakan poin/skor angka, bukan peringkat lomba dari 50 peserta.",
+      "Benar: ～位[い] adalah akhiran peringkat/juara (3位[い] = peringkat ke-3).",
+      "Salah: 番[ばん] berarti nomor urut/antrean, bukan peringkat lomba.",
+      "Salah: 回[かい] berarti frekuensi ('sekian kali')."
+    ]
   },
   {
     "id": "b45-36",
@@ -1181,7 +1426,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sebelum 「場合[ばあい]は」, kata kerja harus diubah ke Bentuk Biasa (di sini Bentuk Kamus 休[やす]む), bukan bentuk -ます atau -て."
+    "explain": "Sebelum 「場合[ばあい]は」, kata kerja harus diubah ke Bentuk Biasa (di sini Bentuk Kamus 休[やす]む), bukan bentuk -ます atau -て.",
+    "quickAnswer": "Sebelum 場合は dipakai Bentuk Biasa (kamus 休む), bukan ます/て/akar.",
+    "optionExplains": [
+      "Benar: 「休[やす]む 場合[ばあい]は」 memakai kata kerja Bentuk Biasa (kamus 休[やす]む) sebelum 場合[ばあい]は.",
+      "Salah: Bentuk-て 休[やす]んで tidak bisa menyambung ke 場合[ばあい]は.",
+      "Salah: Bentuk sopan 休[やす]みます tidak dipakai di depan 場合[ばあい]は.",
+      "Salah: Akar V-ます 休[やす]み tidak gramatikal sebelum 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-37",
@@ -1214,7 +1466,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「変[か]える 場合[ばあい]は」 memakai Bentuk Kamus (変[か]える) untuk menyatakan situasi 'jika ingin/akan mengubah'."
+    "explain": "「変[か]える 場合[ばあい]は」 memakai Bentuk Kamus (変[か]える) untuk menyatakan situasi 'jika ingin/akan mengubah'.",
+    "quickAnswer": "Jika ingin mengubah waktu shinkansen → Bentuk Kamus 変える + 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk-て 変[か]えて tidak boleh sebelum 場合[ばあい]は.",
+      "Salah: Bentuk sopan 変[か]えます tidak dipakai di depan 場合[ばあい]は.",
+      "Salah: Akar 変[か]え tidak dapat menempel pada 場合[ばあい]は.",
+      "Benar: Bentuk Kamus 変[か]える langsung menyambung ke 場合[ばあい]は ('apabila ingin mengubah')."
+    ]
   },
   {
     "id": "b45-38",
@@ -1247,7 +1506,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja Golongan III memakai bentuk kamus 参加[さんか]する di depan 場合[ばあい]は."
+    "explain": "Kata kerja Golongan III memakai bentuk kamus 参加[さんか]する di depan 場合[ばあい]は.",
+    "quickAnswer": "Golongan III 参加します sebelum 場合は memakai Bentuk Kamus → 参加する.",
+    "optionExplains": [
+      "Salah: Bentuk-て 参加[さんか]して tidak gramatikal sebelum 場合[ばあい]は.",
+      "Benar: Golongan III memakai Bentuk Kamus 参加[さんか]する di depan 場合[ばあい]は.",
+      "Salah: Bentuk sopan 参加[さんか]します tidak dipakai sebelum 場合[ばあい]は.",
+      "Salah: Akar 参加[さんか]し tidak bisa menempel langsung ke 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-39",
@@ -1280,7 +1546,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk kondisi yang sudah terjadi sebelum tindakan ('jika kereta terlambat'), gunakan V-た形: 遅[おく]れた 場合[ばあい]は."
+    "explain": "Untuk kondisi yang sudah terjadi sebelum tindakan ('jika kereta terlambat'), gunakan V-た形: 遅[おく]れた 場合[ばあい]は.",
+    "quickAnswer": "Kondisi yang terjadi lebih dulu ('jika kereta terlambat') → V-た形 + 場合は = 遅れた.",
+    "optionExplains": [
+      "Salah: Bentuk-て 遅[おく]れて tidak bisa menyambung ke 場合[ばあい]は.",
+      "Salah: Bentuk sopan 遅[おく]れます tidak dipakai sebelum 場合[ばあい]は.",
+      "Benar: Karena keterlambatan terjadi lebih dulu sebelum menelepon, dipakai V-た形 → 遅[おく]れた 場合[ばあい]は.",
+      "Salah: Akar 遅[おく]れ tidak gramatikal di depan 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-40",
@@ -1313,7 +1586,14 @@
       }
     ],
     "answer": 3,
-    "explain": "鍵[かぎ]を なくした 場合[ばあい]は menggunakan bentuk た (なくした) karena kehilangan kunci terjadi lebih dulu."
+    "explain": "鍵[かぎ]を なくした 場合[ばあい]は menggunakan bentuk た (なくした) karena kehilangan kunci terjadi lebih dulu.",
+    "quickAnswer": "Jika kunci sudah terlanjur hilang ('jika kehilangan') → V-た形 = なくした 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk-て なくして tidak bisa langsung diikuti 場合[ばあい]は.",
+      "Salah: Bentuk sopan なくします tidak dipakai di depan 場合[ばあい]は.",
+      "Salah: Akar なくし tidak gramatikal sebelum 場合[ばあい]は.",
+      "Benar: Peristiwa kehilangan terjadi sebelum melapor ke resepsionis sehingga memakai V-た形 → なくした 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-41",
@@ -1346,7 +1626,14 @@
       }
     ],
     "answer": 3,
-    "explain": "暗証番号[あんしょうばんごう]を 間違[まちが]えた 場合[ばあい]は memakai V-た形 (間違[まちが]えた)."
+    "explain": "暗証番号[あんしょうばんごう]を 間違[まちが]えた 場合[ばあい]は memakai V-た形 (間違[まちが]えた).",
+    "quickAnswer": "Jika salah memasukkan PIN → V-た形 + 場合は = 間違えた 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk-て 間違[まちが]えて tidak dapat menyambung ke 場合[ばあい]は.",
+      "Salah: Bentuk sopan 間違[まちが]えます tidak dipakai sebelum 場合[ばあい]は.",
+      "Salah: Akar 間違[まちが]え tidak gramatikal di depan 場合[ばあい]は.",
+      "Benar: Kesalahan input terjadi lebih dulu sebelum mengulang, sehingga memakai V-た形 → 間違[まちが]えた 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-42",
@@ -1379,7 +1666,14 @@
       }
     ],
     "answer": 1,
-    "explain": "故障[こしょう]した 場合[ばあい]は menggunakan V-た形 untuk menyatakan kasus 'jika komputer mengalami kerusakan'."
+    "explain": "故障[こしょう]した 場合[ばあい]は menggunakan V-た形 untuk menyatakan kasus 'jika komputer mengalami kerusakan'.",
+    "quickAnswer": "Jika komputer rusak (terjadi lebih dulu) → V-た形 = 故障した 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk-て 故障[こしょう]して tidak bisa diikuti 場合[ばあい]は.",
+      "Benar: Kondisi komputer sudah rusak sebelum menelepon memakai V-た形 → 故障[こしょう]した 場合[ばあい]は.",
+      "Salah: Bentuk sopan 故障[こしょう]します tidak dipakai di depan 場合[ばあい]は.",
+      "Salah: Akar 故障[こしょう]し tidak gramatikal sebelum 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-43",
@@ -1412,7 +1706,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif sebelum 「場合[ばあい]は」 wajib memakai V-ない形 (出[で]ない 場合[ばあい]は), bukan 出[で]ません."
+    "explain": "Bentuk negatif sebelum 「場合[ばあい]は」 wajib memakai V-ない形 (出[で]ない 場合[ばあい]は), bukan 出[で]ません.",
+    "quickAnswer": "Negatif sebelum 場合は wajib Bentuk Biasa V-ない形 → 出ない 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk sopan negatif 出[で]ません tidak boleh dipakai sebelum 場合[ばあい]は.",
+      "Salah: Bentuk-て negatif 出[で]なくて tidak menyambung ke 場合[ばあい]は.",
+      "Benar: Bentuk Biasa negatif (V-ない形) 出[で]ない langsung diikuti 場合[ばあい]は ('jika tiket tidak keluar').",
+      "Salah: 出[で]ずに berarti 'tanpa keluar', tidak bisa langsung ditempeli 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-44",
@@ -1445,7 +1746,14 @@
       }
     ],
     "answer": 0,
-    "explain": "動[うご]かない 場合[ばあい]は memakai V-ない形 (動[うご]かない) yang langsung diikuti 場合[ばあい]は."
+    "explain": "動[うご]かない 場合[ばあい]は memakai V-ない形 (動[うご]かない) yang langsung diikuti 場合[ばあい]は.",
+    "quickAnswer": "Negatif sebelum 場合は memakai V-ない形 → 動かない 場合は.",
+    "optionExplains": [
+      "Benar: V-ない形 動[うご]かない langsung bertemu 場合[ばあい]は ('apabila mesin tidak bergerak').",
+      "Salah: Bentuk sopan 動[うご]きません tidak bisa diletakkan di depan 場合[ばあい]は.",
+      "Salah: Bentuk-て negatif 動[うご]かなくて tidak gramatikal sebelum 場合[ばあい]は.",
+      "Salah: 動[うご]くの berarti 'yang bergerak' (positif) dan salah menyisipkan の."
+    ]
   },
   {
     "id": "b45-45",
@@ -1478,7 +1786,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「来[こ]られない 場合[ばあい]は」 berarti 'jika tidak bisa datang'. Bentuk biasa negatif (V-ない形) langsung menempel pada 場合[ばあい]は."
+    "explain": "「来[こ]られない 場合[ばあい]は」 berarti 'jika tidak bisa datang'. Bentuk biasa negatif (V-ない形) langsung menempel pada 場合[ばあい]は.",
+    "quickAnswer": "Potensial negatif sebelum 場合は memakai Bentuk Biasa → 来られない 場合は.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 来[こ]られません tidak dipakai sebelum 場合[ばあい]は.",
+      "Salah: Bentuk-て 来[こ]られなくて tidak bisa diikuti 場合[ばあい]は.",
+      "Salah: 来[く]るの berarti 'datang' (positif) dan salah menyisipkan の.",
+      "Benar: Bentuk Biasa negatif potensial 来[こ]られない langsung menyambung ke 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-46",
@@ -1511,7 +1826,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-い langsung disambungkan dengan 「場合[ばあい]は」 tanpa tambahan の atau な: 悪[わる]い 場合[ばあい]は."
+    "explain": "Kata sifat-い langsung disambungkan dengan 「場合[ばあい]は」 tanpa tambahan の atau な: 悪[わる]い 場合[ばあい]は.",
+    "quickAnswer": "KS-い + 場合は langsung menempel tanpa な/の → 悪い 場合は.",
+    "optionExplains": [
+      "Salah: 悪[わる]いな salah menambahkan な (yang hanya untuk KS-な).",
+      "Benar: KS-い langsung diikuti 場合[ばあい]は tanpa partikel tambahan → 悪[わる]い 場合[ばあい]は.",
+      "Salah: 悪[わる]いの salah menyisipkan の di depan 場合[ばあい]は.",
+      "Salah: Bentuk-て 悪[わる]くて tidak dapat diikuti 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-47",
@@ -1544,7 +1866,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat-い (寒[さむ]い) tetap mempertahankan い dan langsung diikuti 場合[ばあい]は."
+    "explain": "Kata sifat-い (寒[さむ]い) tetap mempertahankan い dan langsung diikuti 場合[ばあい]は.",
+    "quickAnswer": "KS-い 寒い + 場合は langsung tanpa tambahan → 寒い 場合は.",
+    "optionExplains": [
+      "Salah: 寒[さむ]いな salah menambahkan な.",
+      "Salah: 寒[さむ]いの salah menyisipkan の.",
+      "Benar: KS-い (寒[さむ]い) tetap utuh dan langsung disambung ke 場合[ばあい]は.",
+      "Salah: 寒[さむ]く adalah bentuk keterangan, tidak dipakai sebelum kata benda 場合[ばあい]."
+    ]
   },
   {
     "id": "b45-48",
@@ -1577,7 +1906,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な (必要[ひつよう]) wajib memakai 「な」 di depan 「場合[ばあい]は」 → 必要[ひつよう]な 場合[ばあい]は."
+    "explain": "Kata sifat-な (必要[ひつよう]) wajib memakai 「な」 di depan 「場合[ばあい]は」 → 必要[ひつよう]な 場合[ばあい]は.",
+    "quickAnswer": "KS-な + 場合は wajib memakai な → 必要な 場合は.",
+    "optionExplains": [
+      "Benar: KS-な wajib memakai な sebelum kata benda 場合[ばあい]は → 必要[ひつよう]な 場合[ばあい]は.",
+      "Salah: 必要[ひつよう]の salah memakai の (の hanya untuk Kata Benda sebelum 場合[ばあい]は).",
+      "Salah: 必要[ひつよう]だ tidak bisa memodifikasi kata benda 場合[ばあい] secara langsung.",
+      "Salah: 必要[ひつよう] tanpa な tidak gramatikal di depan 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-49",
@@ -1610,7 +1946,14 @@
       }
     ],
     "answer": 3,
-    "explain": "無理[むり] adalah kata sifat-な, sehingga wajib memakai な di depan 場合[ばあい]は (無理[むり]な 場合[ばあい]は)."
+    "explain": "無理[むり] adalah kata sifat-な, sehingga wajib memakai な di depan 場合[ばあい]は (無理[むり]な 場合[ばあい]は).",
+    "quickAnswer": "KS-な 無理 + 場合は wajib memakai な → 無理な 場合は.",
+    "optionExplains": [
+      "Salah: 無理[むり]の salah memakai の milik Kata Benda.",
+      "Salah: 無理[むり]だ tidak bisa menyambung ke 場合[ばあい]は.",
+      "Salah: 無理[むり]で adalah bentuk-て, bukan modifikator kata benda 場合[ばあい].",
+      "Benar: KS-な 無理[むり] memakai な sebelum 場合[ばあい]は → 無理[むり]な 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-50",
@@ -1643,7 +1986,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata Benda (火事[かじ]や 地震[じしん]) memakai 「の」 sebelum 「場合[ばあい]は」 (berbeda dengan 「のに」 yang memakai 「な」)."
+    "explain": "Kata Benda (火事[かじ]や 地震[じしん]) memakai 「の」 sebelum 「場合[ばあい]は」 (berbeda dengan 「のに」 yang memakai 「な」).",
+    "quickAnswer": "Kata Benda (火事・地震) + 場合は wajib memakai の (bukan な).",
+    "optionExplains": [
+      "Salah: な hanya dipakai untuk KS-な sebelum 場合[ばあい]は (atau untuk N/KS-な sebelum のに).",
+      "Benar: Kata Benda sebelum 場合[ばあい]は wajib memakai partikel の → 火事[かじ]や 地震[じしん]の 場合[ばあい]は.",
+      "Salah: だ tidak bisa menyambung ke kata benda 場合[ばあい]は.",
+      "Salah: で tidak menghubungkan kata benda ke 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-51",
@@ -1676,7 +2026,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata Benda + の + 場合[ばあい]は: 台風[たいふう]の 場合[ばあい]は (dalam kasus topan)."
+    "explain": "Kata Benda + の + 場合[ばあい]は: 台風[たいふう]の 場合[ばあい]は (dalam kasus topan).",
+    "quickAnswer": "Kata Benda 台風 + 場合は memakai の → 台風の 場合は.",
+    "optionExplains": [
+      "Salah: な tidak dipakai untuk Kata Benda di depan 場合[ばあい]は.",
+      "Salah: だ tidak bisa menyambung ke 場合[ばあい]は.",
+      "Benar: Kata Benda + の + 場合[ばあい]は → 台風[たいふう]の 場合[ばあい]は ('apabila terjadi topan').",
+      "Salah: に tidak dipakai untuk merangkai kata benda ke 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-52",
@@ -1709,7 +2066,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sebelum 「のに」, kata kerja wajib dalam Bentuk Biasa (飲[の]んだ のに = padahal sudah minum)."
+    "explain": "Sebelum 「のに」, kata kerja wajib dalam Bentuk Biasa (飲[の]んだ のに = padahal sudah minum).",
+    "quickAnswer": "Sebelum のに, kata kerja memakai Bentuk Biasa → 飲んだ のに ('padahal sudah minum').",
+    "optionExplains": [
+      "Benar: V-普通形 lampau 飲[の]んだ + のに menyatakan kontradiksi ('padahal sudah minum obat').",
+      "Salah: Bentuk sopan 飲[の]みました tidak boleh dipakai sebelum のに.",
+      "Salah: Bentuk-て 飲[の]んで tidak dapat menyambung ke のに.",
+      "Salah: 飲[の]むの salah menambahkan partikel の sebelum のに dan waktunya belum diminum."
+    ]
   },
   {
     "id": "b45-53",
@@ -1742,7 +2106,14 @@
       }
     ],
     "answer": 3,
-    "explain": "セットして おいた のに memakai V-た形 (おいた) karena tindakan menyetel alarm sudah dilakukan sebelumnya."
+    "explain": "セットして おいた のに memakai V-た形 (おいた) karena tindakan menyetel alarm sudah dilakukan sebelumnya.",
+    "quickAnswer": "Sudah disetel sebelumnya tetapi tak bisa bangun → bentuk た = おいた のに.",
+    "optionExplains": [
+      "Salah: Bentuk sopan おきました tidak dipakai sebelum のに.",
+      "Salah: Bentuk-て おいて tidak dapat menyambung ke のに.",
+      "Salah: おくの salah menambahkan の dan salah kala waktu.",
+      "Benar: V-た形 おいた + のに ('padahal sudah menyetel alarm sebelumnya')."
+    ]
   },
   {
     "id": "b45-54",
@@ -1775,7 +2146,14 @@
       }
     ],
     "answer": 1,
-    "explain": "なって いる のに memakai bentuk biasa いる (bukan います) di depan のに."
+    "explain": "なって いる のに memakai bentuk biasa いる (bukan います) di depan のに.",
+    "quickAnswer": "～ている dalam Bentuk Biasa sebelum のに memakai いる → なって いる のに.",
+    "optionExplains": [
+      "Salah: Bentuk sopan います tidak dipakai di depan penghubung のに.",
+      "Benar: Bentuk Biasa いる + のに ('padahal sudah masuk bulan April, hari ini sangat dingin').",
+      "Salah: Bentuk-て いて tidak bisa langsung diikuti のに.",
+      "Salah: いたの salah menambahkan の dan memakai bentuk lampau yang tidak pas dengan 'sudah menjadi sekarang'."
+    ]
   },
   {
     "id": "b45-55",
@@ -1808,7 +2186,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa negatif dari しています adalah していない, sehingga menjadi 勉強[べんきょう]して いない のに."
+    "explain": "Bentuk biasa negatif dari しています adalah していない, sehingga menjadi 勉強[べんきょう]して いない のに.",
+    "quickAnswer": "Bentuk Biasa negatif dari しています adalah していない → いない のに.",
+    "optionExplains": [
+      "Salah: Bentuk sopan negatif いません tidak boleh sebelum のに.",
+      "Salah: Bentuk-て negatif いなくて tidak dapat menyambung ke のに.",
+      "Benar: Bentuk Biasa negatif いない + のに ('padahal jarang belajar, nilainya selalu bagus').",
+      "Salah: いないの salah menyisipkan partikel の di depan のに."
+    ]
   },
   {
     "id": "b45-56",
@@ -1841,7 +2226,14 @@
       }
     ],
     "answer": 0,
-    "explain": "試験[しけん]が 始[はじ]まる のに memakai bentuk kamus 始[はじ]まる karena peristiwa ujian akan segera dimulai."
+    "explain": "試験[しけん]が 始[はじ]まる のに memakai bentuk kamus 始[はじ]まる karena peristiwa ujian akan segera dimulai.",
+    "quickAnswer": "Ujian sebentar lagi mulai (bentuk kamus 始まる) + のに.",
+    "optionExplains": [
+      "Benar: Bentuk Biasa kamus 始[はじ]まる + のに ('padahal ujian sebentar lagi mulai').",
+      "Salah: Bentuk sopan 始[はじ]まります tidak dipakai sebelum のに.",
+      "Salah: Bentuk-て 始[はじ]まって tidak bisa menyambung ke のに.",
+      "Salah: 始[はじ]まるの salah menambahkan の di depan のに."
+    ]
   },
   {
     "id": "b45-57",
@@ -1874,7 +2266,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-い langsung disambungkan dengan 「のに」 tanpa tambahan な atau の: おいしい のに."
+    "explain": "Kata sifat-い langsung disambungkan dengan 「のに」 tanpa tambahan な atau の: おいしい のに.",
+    "quickAnswer": "KS-い + のに langsung menempel tanpa な/の → おいしい のに.",
+    "optionExplains": [
+      "Salah: おいしいな salah menambahkan な milik KS-な.",
+      "Salah: おいしいの salah menyisipkan の sebelum のに.",
+      "Salah: おいしく adalah bentuk keterangan, tidak dipakai sebelum のに.",
+      "Benar: KS-い (安[やす]くて おいしい) langsung diikuti のに tanpa tambahan partikel."
+    ]
   },
   {
     "id": "b45-58",
@@ -1907,7 +2306,14 @@
       }
     ],
     "answer": 1,
-    "explain": "近[ちか]い adalah kata sifat-い sehingga langsung bertemu 「のに」 → 近[ちか]い のに."
+    "explain": "近[ちか]い adalah kata sifat-い sehingga langsung bertemu 「のに」 → 近[ちか]い のに.",
+    "quickAnswer": "KS-い 近い + のに langsung tanpa tambahan → 近い のに.",
+    "optionExplains": [
+      "Salah: 近[ちか]いな salah menambahkan な pada kata sifat-い.",
+      "Benar: KS-い 近[ちか]い langsung menyambung ke のに ('padahal sangat dekat dari stasiun').",
+      "Salah: 近[ちか]いの salah menyisipkan の.",
+      "Salah: 近[ちか]く adalah bentuk keterangan, bukan Bentuk Biasa sebelum のに."
+    ]
   },
   {
     "id": "b45-59",
@@ -1940,7 +2346,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk kata sifat-い bentuk lampau di depan 「のに」, gunakan bentuk biasa lampau 「～かった」: 暖[あたた]かかった のに."
+    "explain": "Untuk kata sifat-い bentuk lampau di depan 「のに」, gunakan bentuk biasa lampau 「～かった」: 暖[あたた]かかった のに.",
+    "quickAnswer": "KS-い lampau sebelum のに memakai ～かった → 暖かかった のに.",
+    "optionExplains": [
+      "Salah: 暖[あたた]かかったな salah menambahkan な setelah bentuk lampau KS-い.",
+      "Salah: 暖[あたた]かいの memakai bentuk kini dan salah menambahkan の (kontras dengan 'kemarin').",
+      "Benar: Bentuk Biasa lampau KS-い 暖[あたた]かかった + のに ('padahal kemarin sehangat itu').",
+      "Salah: Bentuk-て 暖[あたた]かくて tidak dapat menyambung ke のに."
+    ]
   },
   {
     "id": "b45-60",
@@ -1973,7 +2386,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な wajib memakai 「な」 sebelum 「のに」 → 便利[べんり]な のに."
+    "explain": "Kata sifat-な wajib memakai 「な」 sebelum 「のに」 → 便利[べんり]な のに.",
+    "quickAnswer": "KS-な + のに wajib memakai な → 便利な のに.",
+    "optionExplains": [
+      "Benar: KS-な 便利[べんり] wajib memakai な sebelum のに → 便利[べんり]な のに.",
+      "Salah: 便利[べんり]の salah memakai の.",
+      "Salah: 便利[べんり]だ tidak bisa langsung diikuti のに.",
+      "Salah: 便利[べんり] tanpa な tidak gramatikal di depan のに."
+    ]
   },
   {
     "id": "b45-61",
@@ -2006,7 +2426,14 @@
       }
     ],
     "answer": 3,
-    "explain": "静[しず]か adalah kata sifat-な sehingga di depan 「のに」 wajib berubah menjadi 静[しず]かな のに."
+    "explain": "静[しず]か adalah kata sifat-な sehingga di depan 「のに」 wajib berubah menjadi 静[しず]かな のに.",
+    "quickAnswer": "KS-な 静か + のに wajib memakai な → 静かな のに.",
+    "optionExplains": [
+      "Salah: 静[しず]かの salah memakai の.",
+      "Salah: 静[しず]かだ tidak dipakai langsung di depan のに.",
+      "Salah: 静[しず]かで adalah bentuk-て, tidak bisa diikuti のに.",
+      "Benar: KS-な 静[しず]か wajib memakai な sebelum のに → 静[しず]かな のに."
+    ]
   },
   {
     "id": "b45-62",
@@ -2039,7 +2466,14 @@
       }
     ],
     "answer": 1,
-    "explain": "元気[げんき] adalah kata sifat-な, jadi bentuk sambungnya sebelum 「のに」 adalah 元気[げんき]な のに."
+    "explain": "元気[げんき] adalah kata sifat-な, jadi bentuk sambungnya sebelum 「のに」 adalah 元気[げんき]な のに.",
+    "quickAnswer": "KS-な 元気 + のに wajib memakai な → 元気な のに.",
+    "optionExplains": [
+      "Salah: 元気[げんき]の salah memakai の.",
+      "Benar: KS-な 元気[げんき] memakai な sebelum のに → 元気[げんき]な のに ('padahal biasanya ceria').",
+      "Salah: 元気[げんき]だ tidak bisa langsung diikuti のに.",
+      "Salah: 元気[げんき]で adalah bentuk-て, bukan sambungan untuk のに."
+    ]
   },
   {
     "id": "b45-63",
@@ -2072,7 +2506,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Aturan kritis Bab 45: Kata Benda sebelum 「のに」 WAJIB memakai 「な」 (日曜日[にちようび]な のに), sama seperti 「～んです」."
+    "explain": "Aturan kritis Bab 45: Kata Benda sebelum 「のに」 WAJIB memakai 「な」 (日曜日[にちようび]な のに), sama seperti 「～んです」.",
+    "quickAnswer": "Kata Benda (日曜日) + のに WAJIB memakai な → 日曜日な のに.",
+    "optionExplains": [
+      "Salah: 日曜日[にちようび]の salah memakai の sebelum のに (jebakan paling sering dari 場合[ばあい]は).",
+      "Salah: 日曜日[にちようび]だ tidak boleh langsung diikuti のに.",
+      "Benar: Aturan emas Bab 45: Kata Benda sebelum のに wajib memakai な → 日曜日[にちようび]な のに.",
+      "Salah: 日曜日[にちようび] tanpa な tidak gramatikal di depan のに."
+    ]
   },
   {
     "id": "b45-64",
@@ -2105,7 +2546,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata Benda (時間[じかん]) sebelum 「のに」 wajib memakai 「な」 → 時間[じかん]なのに."
+    "explain": "Kata Benda (時間[じかん]) sebelum 「のに」 wajib memakai 「な」 → 時間[じかん]なのに.",
+    "quickAnswer": "Kata Benda 時間 + のに wajib memakai な → 時間なのに.",
+    "optionExplains": [
+      "Benar: Kata Benda 時間[じかん] wajib memakai な sebelum のに ('padahal sudah waktunya janji').",
+      "Salah: の hanya dipakai untuk Kata Benda sebelum 場合[ばあい]は, bukan sebelum のに.",
+      "Salah: だ tidak bisa diletakkan di depan のに.",
+      "Salah: に tidak menggantikan な sebelum のに."
+    ]
   },
   {
     "id": "b45-65",
@@ -2138,7 +2586,14 @@
       }
     ],
     "answer": 3,
-    "explain": "祝日[しゅくじつ] adalah Kata Benda sehingga sebelum 「のに」 wajib memakai 「な」 (祝日[しゅくじつ]なのに)."
+    "explain": "祝日[しゅくじつ] adalah Kata Benda sehingga sebelum 「のに」 wajib memakai 「な」 (祝日[しゅくじつ]なのに).",
+    "quickAnswer": "Kata Benda 祝日 + のに wajib memakai な → 祝日なのに.",
+    "optionExplains": [
+      "Salah: の salah dipakai setelah Kata Benda di depan のに.",
+      "Salah: だ tidak gramatikal sebelum のに.",
+      "Salah: で tidak bisa menyambung Kata Benda ke のに.",
+      "Benar: Kata Benda 祝日[しゅくじつ] memakai な sebelum のに ('padahal hari libur nasional')."
+    ]
   },
   {
     "id": "b45-66",
@@ -2171,7 +2626,14 @@
       }
     ],
     "answer": 1,
-    "explain": "8月[がつ] (Kata Benda) + な + のに → 8月[がつ]なのに (padahal bulan Agustus)."
+    "explain": "8月[がつ] (Kata Benda) + な + のに → 8月[がつ]なのに (padahal bulan Agustus).",
+    "quickAnswer": "Kata Benda 8月 + のに wajib memakai な → 8月なのに.",
+    "optionExplains": [
+      "Salah: の salah digunakan setelah Kata Benda sebelum のに.",
+      "Benar: Kata Benda 8月[がつ] wajib memakai な sebelum のに ('padahal sekarang bulan Agustus').",
+      "Salah: だ tidak dipakai sebelum のに.",
+      "Salah: で tidak dipakai sebelum のに."
+    ]
   },
   {
     "id": "b45-67",
@@ -2204,7 +2666,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Perhatikan pasangan kontras Kata Benda Bab 45: sebelum 「場合[ばあい]は」 memakai 「の」 (雨[あめ]の 場合[ばあい]は), sedangkan sebelum 「のに」 wajib memakai 「な」 (雨[あめ]なのに)."
+    "explain": "Perhatikan pasangan kontras Kata Benda Bab 45: sebelum 「場合[ばあい]は」 memakai 「の」 (雨[あめ]の 場合[ばあい]は), sedangkan sebelum 「のに」 wajib memakai 「な」 (雨[あめ]なのに).",
+    "quickAnswer": "Kontras Kata Benda: 雨の 場合は (pakai の) vs 雨なのに (pakai な).",
+    "optionExplains": [
+      "Salah: Terbalik — sebelum 場合[ばあい]は memakai の (bukan な), dan sebelum のに memakai な (bukan の).",
+      "Salah: ② memakai の yang salah untuk Kata Benda + のに.",
+      "Benar: Kata Benda 雨[あめ] memakai の sebelum 場合[ばあい]は dan な sebelum のに.",
+      "Salah: ① memakai な yang salah untuk Kata Benda + 場合[ばあい]は."
+    ]
   },
   {
     "id": "b45-68",
@@ -2237,7 +2706,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「病気[びょうき]の 場合[ばあい]は」 (N + の + 場合は) vs 「病気[びょうき]なのに」 (N + な + のに)."
+    "explain": "「病気[びょうき]の 場合[ばあい]は」 (N + の + 場合は) vs 「病気[びょうき]なのに」 (N + な + のに).",
+    "quickAnswer": "Kontras Kata Benda: 病気の 場合は (①の) vs 病気なのに (②な).",
+    "optionExplains": [
+      "Benar: Kata Benda 病気[びょうき] memakai の sebelum 場合[ばあい]は dan な sebelum のに.",
+      "Salah: Terbalik partikel の dan な antara 場合[ばあい]は dan のに.",
+      "Salah: ① tidak boleh memakai だ di depan 場合[ばあい]は.",
+      "Salah: ② tidak boleh memakai だ di depan のに."
+    ]
   },
   {
     "id": "b45-69",
@@ -2270,7 +2746,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata Benda 「祝日[しゅくじつ]」 memakai 「の」 sebelum 場合[ばあい]は dan wajib memakai 「な」 sebelum のに."
+    "explain": "Kata Benda 「祝日[しゅくじつ]」 memakai 「の」 sebelum 場合[ばあい]は dan wajib memakai 「な」 sebelum のに.",
+    "quickAnswer": "Kontras Kata Benda: 祝日の 場合は (①の) vs 祝日なのに (②な).",
+    "optionExplains": [
+      "Salah: Terbalik penggunaan の dan な untuk Kata Benda 祝日[しゅくじつ].",
+      "Salah: ② memakai の yang salah untuk Kata Benda sebelum のに.",
+      "Salah: だ tidak boleh dipakai baik sebelum 場合[ばあい]は maupun のに.",
+      "Benar: Sebelum 場合[ばあい]は memakai の (祝日[しゅくじつ]の 場合[ばあい]は), sedangkan sebelum のに memakai な (祝日[しゅくじつ]なのに)."
+    ]
   },
   {
     "id": "b45-70",
@@ -2303,7 +2786,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「学生[がくせい]なのに」 benar (N + な + のに). Tiga opsi lain salah karena memakai 「の のに」, 「な 場合は」, dan 「だ 場合は」."
+    "explain": "「学生[がくせい]なのに」 benar (N + な + のに). Tiga opsi lain salah karena memakai 「の のに」, 「な 場合は」, dan 「だ 場合は」.",
+    "quickAnswer": "Kata Benda 学生 + な + のに (学生なのに) adalah kalimat yang benar.",
+    "optionExplains": [
+      "Salah: 日曜日[にちようび]の のに salah karena Kata Benda sebelum のに wajib memakai な, bukan の.",
+      "Salah: 雨[あめ]な 場合[ばあい]は salah karena Kata Benda sebelum 場合[ばあい]は wajib memakai の.",
+      "Benar: Kata Benda 学生[がくせい] + な + のに ('padahal mahasiswa, tiap hari hanya kerja sambilan') benar.",
+      "Salah: 故障[こしょう]だ 場合[ばあい]は salah karena Kata Benda sebelum 場合[ばあい]は wajib memakai の."
+    ]
   },
   {
     "id": "b45-71",
@@ -2336,7 +2826,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata Benda sebelum 「場合[ばあい]は」 harus memakai partikel 「の」: 雪[ゆき]の 場合[ばあい]は."
+    "explain": "Kata Benda sebelum 「場合[ばあい]は」 harus memakai partikel 「の」: 雪[ゆき]の 場合[ばあい]は.",
+    "quickAnswer": "Kata Benda 雪 + の + 場合は → 雪の 場合は.",
+    "optionExplains": [
+      "Benar: Kata Benda 雪[ゆき] memakai partikel の sebelum 場合[ばあい]は.",
+      "Salah: 雪[ゆき]な 場合[ばあい]は salah karena な hanya untuk KS-な di depan 場合[ばあい]は.",
+      "Salah: 雪[ゆき]だ 場合[ばあい]は salah memakai だ.",
+      "Salah: 雪[ゆき]で 場合[ばあい]は salah memakai で."
+    ]
   },
   {
     "id": "b45-72",
@@ -2369,7 +2866,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Belakang 「のに」 wajib berupa fakta yang mengecewakan/tak terduga (だれも 食[た]べて くれませんでした). Ajakan (～ましょう), perintah (～てください), dan tebakan (～でしょう) dilarang setelah 「のに」."
+    "explain": "Belakang 「のに」 wajib berupa fakta yang mengecewakan/tak terduga (だれも 食[た]べて くれませんでした). Ajakan (～ましょう), perintah (～てください), dan tebakan (～でしょう) dilarang setelah 「のに」.",
+    "quickAnswer": "Belakang のに wajib fakta nyata (だれも 食べて くれませんでした), bukan ajakan/perintah/tebakan.",
+    "optionExplains": [
+      "Salah: 食[た]べましょう adalah ajakan, yang terlarang muncul di belakang のに.",
+      "Benar: 「だれも 食[た]べて くれませんでした」 adalah fakta nyata mengecewakan yang cocok setelah のに.",
+      "Salah: 食[た]べて ください adalah permintaan/perintah, terlarang di belakang のに.",
+      "Salah: 甘[あま]いでしょう adalah tebakan/dugaan, tidak cocok di belakang のに."
+    ]
   },
   {
     "id": "b45-73",
@@ -2402,7 +2906,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「のに」 tidak boleh diikuti perintah (来[き]て ください), ajakan (謝[あやま]りましょう), atau dugaan (～でしょう). Hanya fakta nyata 「彼[かれ]は 時間[じかん]どおりに 来[き]ませんでした」 yang benar."
+    "explain": "「のに」 tidak boleh diikuti perintah (来[き]て ください), ajakan (謝[あやま]りましょう), atau dugaan (～でしょう). Hanya fakta nyata 「彼[かれ]は 時間[じかん]どおりに 来[き]ませんでした」 yang benar.",
+    "quickAnswer": "Belakang のに harus fakta nyata (時間どおりに 来ませんでした), dilarang perintah/ajakan/dugaan.",
+    "optionExplains": [
+      "Salah: 来[き]て ください adalah permintaan/perintah yang tidak boleh mengikuti のに.",
+      "Salah: 謝[あやま]りましょう adalah ajakan yang dilarang setelah のに.",
+      "Benar: 「時間[じかん]どおりに 来[き]ませんでした」 adalah fakta nyata yang bertentangan dengan janji.",
+      "Salah: 来[く]るでしょう adalah dugaan/tebakan yang tidak tepat setelah のに."
+    ]
   },
   {
     "id": "b45-74",
@@ -2435,7 +2946,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Hanya opsi 「よく 勉強[べんきょう]したのに、テストが 難[むずか]しくて できませんでした」 yang berisi fakta kontras yang nyata. Ketiga opsi lain memakai ajakan, permintaan, dan dugaan yang terlarang setelah 「のに」."
+    "explain": "Hanya opsi 「よく 勉強[べんきょう]したのに、テストが 難[むずか]しくて できませんでした」 yang berisi fakta kontras yang nyata. Ketiga opsi lain memakai ajakan, permintaan, dan dugaan yang terlarang setelah 「のに」.",
+    "quickAnswer": "Belakang のに wajib fakta kontras nyata (テストが 難しくて できませんでした).",
+    "optionExplains": [
+      "Salah: 働[はたら]きませんか adalah ajakan, dilarang setelah のに.",
+      "Salah: 急[いそ]いで ください adalah perintah/permintaan, dilarang setelah のに.",
+      "Salah: 合格[ごうかく]するでしょう adalah tebakan/dugaan, tidak cocok setelah のに.",
+      "Benar: Fakta nyata bahwa tes tetap sulit walau sudah rajin belajar tepat memakai のに."
+    ]
   },
   {
     "id": "b45-75",
@@ -2468,7 +2986,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena belakang kalimat berupa perintah/saran (行[い]って ください), 「のに」 tidak boleh digunakan; pakailah 「ので」 (sebab-akibat wajar) → 熱[ねつ]が あるので、病院[びょういん]へ 行[い]って ください。"
+    "explain": "Karena belakang kalimat berupa perintah/saran (行[い]って ください), 「のに」 tidak boleh digunakan; pakailah 「ので」 (sebab-akibat wajar) → 熱[ねつ]が あるので、病院[びょういん]へ 行[い]って ください。",
+    "quickAnswer": "Belakang berupa perintah (行って ください) → ganti のに menjadi sebab-akibat ので.",
+    "optionExplains": [
+      "Benar: Mengganti のに dengan ので ('karena demam, pergilah ke RS') membuat kalimat sebab-akibat dengan perintah menjadi sah.",
+      "Salah: 行[い]きましょう adalah ajakan, tetap terlarang di belakang のに.",
+      "Salah: 行[い]きませんか adalah ajakan, tetap terlarang di belakang のに.",
+      "Salah: 行[い]っては いけません adalah larangan/perintah, tetap terlarang di belakang のに."
+    ]
   },
   {
     "id": "b45-76",
@@ -2501,7 +3026,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena jalanan macet (sebab) → terlambat (akibat logis), gunakan 「ので」 (karena), bukan 「のに」 (padahal)."
+    "explain": "Karena jalanan macet (sebab) → terlambat (akibat logis), gunakan 「ので」 (karena), bukan 「のに」 (padahal).",
+    "quickAnswer": "Jalan macet (sebab) → terlambat (akibat wajar) memakai penghubung ので.",
+    "optionExplains": [
+      "Salah: のに menyatakan hasil berlawanan dengan harapan, sedangkan macet → terlambat adalah sebab-akibat wajar.",
+      "Benar: ので menyatakan sebab-akibat wajar ('karena jalan macet, jadi terlambat').",
+      "Salah: 場合[ばあい]は menyatakan pengandaian kasus ('apabila macet'), bukan kejadian lampau yang sudah terlambat.",
+      "Salah: ても menyatakan pengandaian konsesif ('meskipun')."
+    ]
   },
   {
     "id": "b45-77",
@@ -2534,7 +3066,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Padahal sudah berangkat pagi-pagi, tetap terlambat → hasil bertolak belakang dengan ekspektasi sehingga wajib memakai 「のに」."
+    "explain": "Padahal sudah berangkat pagi-pagi, tetap terlambat → hasil bertolak belakang dengan ekspektasi sehingga wajib memakai 「のに」.",
+    "quickAnswer": "Sudah berangkat pagi-pagi, tetap terlambat → hasil bertolak belakang = のに.",
+    "optionExplains": [
+      "Salah: ので bermakna 'karena', tidak logis ('karena berangkat pagi jadi terlambat').",
+      "Salah: から bermakna 'karena', terbalik logikanya dengan berangkat lebih pagi.",
+      "Benar: Berangkat pagi seharusnya tidak terlambat → hasil kontras memakai のに ('padahal').",
+      "Salah: ために menyatakan tujuan atau akibat langsung, tidak sesuai konteks kontradiksi."
+    ]
   },
   {
     "id": "b45-78",
@@ -2567,7 +3106,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kalimat di belakang berupa permintaan (来[き]て ください) dan kondisinya bersifat pengandaian masa depan (明日[あした]), sehingga wajib memakai 「～ても」 (降[ふ]っても = meskipun turun hujan)."
+    "explain": "Kalimat di belakang berupa permintaan (来[き]て ください) dan kondisinya bersifat pengandaian masa depan (明日[あした]), sehingga wajib memakai 「～ても」 (降[ふ]っても = meskipun turun hujan).",
+    "quickAnswer": "Kondisi masa depan + permintaan (来て ください) wajib memakai ～ても → 降っても.",
+    "optionExplains": [
+      "Salah: 降[ふ]るのに salah karena のに dipakai untuk fakta nyata dan tidak boleh diikuti perintah 来[き]て ください.",
+      "Salah: 降[ふ]ったのに juga memakai のに yang terlarang bersama permintaan masa depan.",
+      "Salah: 降[ふ]ったから berarti 'karena sudah hujan', tidak sesuai dengan 明日[あした] dan makna 'meskipun'.",
+      "Benar: ～ても (降[ふ]っても = meskipun besok hujan) sah dipakai untuk pengandaian masa depan dan kalimat perintah."
+    ]
   },
   {
     "id": "b45-79",
@@ -2600,7 +3146,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「どんなに ～ても」 (meskipun betapapun ~) dipakai untuk kondisi hipotetis dan diikuti kemauan (買[か]おうと 思[おも]います), bukan 「のに」."
+    "explain": "「どんなに ～ても」 (meskipun betapapun ~) dipakai untuk kondisi hipotetis dan diikuti kemauan (買[か]おうと 思[おも]います), bukan 「のに」.",
+    "quickAnswer": "どんなに ～ても ('seberapa pun mahalnya') diikuti kemauan 買おうと思います.",
+    "optionExplains": [
+      "Benar: 「どんなに 高[たか]くても」 tepat untuk syarat hipotetis konsesif yang diikuti kalimat kemauan.",
+      "Salah: 高[たか]いのに hanya untuk fakta nyata dan tidak boleh diikuti ungkapan kemauan 買[か]おうと 思[おも]います.",
+      "Salah: 高[たか]いので berarti 'karena mahal', bertentangan dengan tetap membelinya.",
+      "Salah: 高[たか]い 場合[ばあい]は berarti 'kalau mahal', tidak berpasangan dengan どんなに."
+    ]
   },
   {
     "id": "b45-80",
@@ -2633,7 +3186,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Penjelasan sudah dilakukan dengan sungguh-sungguh, tetapi kenyataannya pelanggan tetap tidak mengerti → pakai 「のに」 (padahal)."
+    "explain": "Penjelasan sudah dilakukan dengan sungguh-sungguh, tetapi kenyataannya pelanggan tetap tidak mengerti → pakai 「のに」 (padahal).",
+    "quickAnswer": "Sudah menjelaskan sungguh-sungguh, tetap tak mengerti → fakta kecewa = のに.",
+    "optionExplains": [
+      "Salah: ので berarti 'karena menjelaskan sungguh-sungguh', terbalik logikanya dengan pelanggan tidak mengerti.",
+      "Benar: のに menyatakan kekecewaan atas fakta kontras ('padahal sudah menjelaskan sungguh-sungguh').",
+      "Salah: 場合[ばあい]は menyatakan kondisi pengandaian ('jika menjelaskan'), bukan fakta lampau.",
+      "Salah: ながら menyatakan dua aksi bersamaan, bukan kontradiksi."
+    ]
   },
   {
     "id": "b45-81",
@@ -2665,7 +3225,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dalam Kaiwa Bab 45, Pak Miller bertanya: 「もし 途中[とちゅう]で コースを まちがえた 場合[ばあい]は、どう したら いいですか」 (kalau di tengah jalan salah rute, harus bagaimana)."
+    "explain": "Dalam Kaiwa Bab 45, Pak Miller bertanya: 「もし 途中[とちゅう]で コースを まちがえた 場合[ばあい]は、どう したら いいですか」 (kalau di tengah jalan salah rute, harus bagaimana).",
+    "quickAnswer": "Kaiwa Bab 45: Pak Miller bertanya kalau di tengah jalan salah rute (まちがえた).",
+    "optionExplains": [
+      "Salah: 優勝[ゆうしょう]した berarti menjuarai lomba, tidak sesuai bertanya cara mengatasi masalah di tengah rute.",
+      "Salah: キャンセルした berarti membatalkan.",
+      "Benar: Judul dan kalimat inti Kaiwa Bab 45: 「もし 途中[とちゅう]で コースを まちがえた 場合[ばあい]は」.",
+      "Salah: 用意[ようい]した berarti menyiapkan."
+    ]
   },
   {
     "id": "b45-82",
@@ -2697,7 +3264,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「～場合は、どう したら いいですか」 adalah pola tanya prosedur yang diucapkan Pak Miller di Kaiwa Bab 45."
+    "explain": "「～場合は、どう したら いいですか」 adalah pola tanya prosedur yang diucapkan Pak Miller di Kaiwa Bab 45.",
+    "quickAnswer": "Menanyakan prosedur jika salah rute di Kaiwa Bab 45: 「どう したら いいですか」.",
+    "optionExplains": [
+      "Benar: 「～場合は、どう したら いいですか」 adalah ungkapan meminta saran tindakan jika terjadi masalah.",
+      "Salah: どう して ですか berarti 'mengapa?', bukan menanyakan tindakan yang harus dilakukan.",
+      "Salah: 仕方[しかた]が ありませんか berarti 'apakah tidak ada jalan lain?', tidak wajar sebagai pertanyaan prosedur.",
+      "Salah: うまく いきますか berarti 'apakah akan lancar?'."
+    ]
   },
   {
     "id": "b45-83",
@@ -2729,7 +3303,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pak Suzuki menjawab: 「すぐ 近[ちか]くの 係[かかり]の 人[ひと]に 聞[き]いて ください」 (langsung tanyakan kepada petugas terdekat)."
+    "explain": "Pak Suzuki menjawab: 「すぐ 近[ちか]くの 係[かかり]の 人[ひと]に 聞[き]いて ください」 (langsung tanyakan kepada petugas terdekat).",
+    "quickAnswer": "Saran Pak Suzuki jika salah rute di Kaiwa Bab 45: tanya kepada 係の人 (petugas).",
+    "optionExplains": [
+      "Salah: Pak Suzuki tidak menyuruh bertanya kepada pelari peringkat 1.",
+      "Salah: Tidak ada 'pelanggan' (お客[きゃく]さん) dalam lomba lari maraton ini.",
+      "Salah: Pak Suzuki tidak menyuruh bertanya kepada direktur perusahaan.",
+      "Benar: Pak Suzuki menjawab: 「すぐ 近[ちか]くの 係[かかり]の 人[ひと]に 聞[き]いて ください」."
+    ]
   },
   {
     "id": "b45-84",
@@ -2761,7 +3342,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dalam dialog, Pak Suzuki mengatakan petugas akan memandu rute: 「案内[あんない]して くれますよ。」"
+    "explain": "Dalam dialog, Pak Suzuki mengatakan petugas akan memandu rute: 「案内[あんない]して くれますよ。」",
+    "quickAnswer": "Petugas akan memandu pelari kembali ke rute → 案内して くれますよ.",
+    "optionExplains": [
+      "Salah: 謝[あやま]って くれます berarti 'meminta maaf untuk kita', tidak sesuai konteks menanyakan arah rute.",
+      "Benar: Pak Suzuki berkata petugas akan memandu arahnya: 「案内[あんない]して くれますよ」.",
+      "Salah: 中止[ちゅうし]して くれます tidak masuk akal untuk kesalahan rute.",
+      "Salah: キャンセルして くれます berarti membatalkan untuk kita."
+    ]
   },
   {
     "id": "b45-85",
@@ -2793,7 +3381,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pak Miller menanyakan bagaimana kalau kondisi fisiknya memburuk: 「体調[たいちょう]が 悪[わる]く なった 場合[ばあい]は どうですか。」"
+    "explain": "Pak Miller menanyakan bagaimana kalau kondisi fisiknya memburuk: 「体調[たいちょう]が 悪[わる]く なった 場合[ばあい]は どうですか。」",
+    "quickAnswer": "Pertanyaan kedua Pak Miller di Kaiwa Bab 45: bagaimana kalau kondisi fisik (体調) memburuk.",
+    "optionExplains": [
+      "Salah: 保証書[ほしょうしょ] adalah kartu garansi, bukan kondisi pelari.",
+      "Salah: 領収書[りょうしゅうしょ] adalah kuitansi.",
+      "Benar: Pak Miller bertanya: 「体調[たいちょう]が 悪[わる]く なった 場合[ばあい]は どうですか」.",
+      "Salah: 天気[てんき] berarti cuaca, sedangkan di dialog yang ditanyakan adalah kondisi fisik sendiri."
+    ]
   },
   {
     "id": "b45-86",
@@ -2825,7 +3420,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pak Suzuki berpesan agar tidak memaksakan diri dan segera berhenti/menghentikan lomba: 「無理[むり]を しないで、すぐ 中止[ちゅうし]して ください。」"
+    "explain": "Pak Suzuki berpesan agar tidak memaksakan diri dan segera berhenti/menghentikan lomba: 「無理[むり]を しないで、すぐ 中止[ちゅうし]して ください。」",
+    "quickAnswer": "Jika kondisi fisik memburuk, Pak Suzuki berpesan segera berhenti → 中止して ください.",
+    "optionExplains": [
+      "Benar: Pak Suzuki berpesan jangan memaksakan diri dan segera berhenti: 「すぐ 中止[ちゅうし]して ください」.",
+      "Salah: スタート berarti mulai berlari, bertentangan dengan berhenti saat sakit.",
+      "Salah: 優勝[ゆうしょう] berarti menjadi juara pertama.",
+      "Salah: 用意[ようい] berarti menyiapkan."
+    ]
   },
   {
     "id": "b45-87",
@@ -2857,7 +3459,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Di Kaiwa Bab 45, Pak Suzuki menyemangati Pak Miller dengan: 「応援[おうえん]して いますから、がんばって くださいね。」"
+    "explain": "Di Kaiwa Bab 45, Pak Suzuki menyemangati Pak Miller dengan: 「応援[おうえん]して いますから、がんばって くださいね。」",
+    "quickAnswer": "Kalimat penyemangat Pak Suzuki sebelum lomba di Kaiwa Bab 45: がんばって くださいね.",
+    "optionExplains": [
+      "Salah: 仕方[しかた]が ありません berarti 'apa boleh buat', tidak cocok untuk menyemangati.",
+      "Salah: 謝[あやま]って ください berarti 'tolong minta maaf'.",
+      "Salah: キャンセルして ください berarti 'tolong batalkan'.",
+      "Benar: Pak Suzuki menyemangati dengan 「応援[おうえん]して いますから、がんばって くださいね」."
+    ]
   },
   {
     "id": "b45-88",
@@ -2889,7 +3498,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Setelah lomba selesai, Pak Suzuki terkejut dan kagum mengetahui Pak Miller meraih peringkat ke-2: 「えっ、2位[い] だったんですか。」"
+    "explain": "Setelah lomba selesai, Pak Suzuki terkejut dan kagum mengetahui Pak Miller meraih peringkat ke-2: 「えっ、2位[い] だったんですか。」",
+    "quickAnswer": "Peringkat yang diraih Pak Miller dalam lomba maraton Kaiwa Bab 45 adalah 2位.",
+    "optionExplains": [
+      "Salah: Pak Miller tidak berhenti/batal di tengah lomba.",
+      "Benar: Pak Suzuki kagum mendengar Pak Miller meraih peringkat ke-2: 「えっ、2位[い] だったんですか」.",
+      "Salah: 間違[まちが]い berarti kesalahan, tidak cocok dengan pujian 「すごいですね」.",
+      "Salah: 事故[じこ] berarti kecelakaan."
+    ]
   },
   {
     "id": "b45-89",
@@ -2921,7 +3537,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pak Miller berkata: 「一生懸命[いっしょうけんめい] 走[はし]ったのに、1位[い]の 人[ひと]に 負[ま]けて しまいました。」 (Padahal sudah berlari sekuat tenaga, kalah dari juara 1)."
+    "explain": "Pak Miller berkata: 「一生懸命[いっしょうけんめい] 走[はし]ったのに、1位[い]の 人[ひと]に 負[ま]けて しまいました。」 (Padahal sudah berlari sekuat tenaga, kalah dari juara 1).",
+    "quickAnswer": "「一生懸命 走ったのに、1位の 人に 負けて しまいました」 (sudah berlari keras).",
+    "optionExplains": [
+      "Salah: 休[やす]んだ berarti beristirahat, bertentangan dengan ikut lomba lari.",
+      "Salah: 歩[ある]いた berarti berjalan kaki.",
+      "Benar: Pak Miller berkata 「一生懸命[いっしょうけんめい] 走[はし]ったのに」 ('padahal sudah berlari sekuat tenaga').",
+      "Salah: 謝[あやま]った berarti meminta maaf."
+    ]
   },
   {
     "id": "b45-90",
@@ -2953,7 +3576,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Di akhir dialog, Pak Suzuki memuji: 「初[はじ]めて 参加[さんか]したのに、2位[い]なんて 立派[りっぱ]ですよ！」 (Padahal baru pertama kali ikut, juara 2 itu luar biasa!)."
+    "explain": "Di akhir dialog, Pak Suzuki memuji: 「初[はじ]めて 参加[さんか]したのに、2位[い]なんて 立派[りっぱ]ですよ！」 (Padahal baru pertama kali ikut, juara 2 itu luar biasa!).",
+    "quickAnswer": "Pujian penutup Pak Suzuki: 「初めて 参加したのに、2位なんて 立派ですよ！」.",
+    "optionExplains": [
+      "Benar: 「初[はじ]めて 参加[さんか]したのに」 ('padahal baru pertama kali ikut, juara 2 itu hebat sekali!').",
+      "Salah: 中止[ちゅうし]した berarti berhenti/membatalkan lomba.",
+      "Salah: キャンセルした berarti membatalkan pendaftaran.",
+      "Salah: 間違[まちが]えた berarti melakukan kesalahan."
+    ]
   },
   {
     "id": "b45-91",
@@ -2986,7 +3616,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「謝ります」 dibaca あやまります (謝 = あやま, meminta maaf). Hati-hati tertukar dengan 集[あつ]まります (berkumpul)."
+    "explain": "「謝ります」 dibaca あやまります (謝 = あやま, meminta maaf). Hati-hati tertukar dengan 集[あつ]まります (berkumpul).",
+    "quickAnswer": "「謝ります」 dibaca あやまります (kun'yomi dari 謝 = あやま).",
+    "optionExplains": [
+      "Salah: あつまります adalah bacaan untuk 集[あつ]まります (berkumpul).",
+      "Benar: 「謝[あやま]ります」 dibaca あやまります ('meminta maaf').",
+      "Salah: やすみます adalah bacaan untuk 休[やす]みます (beristirahat).",
+      "Salah: おこります adalah bacaan untuk 怒[おこ]ります (marah)."
+    ]
   },
   {
     "id": "b45-92",
@@ -3019,7 +3656,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「事故に遭います」 dibaca じこに あいます. Jebakan N4: 遭[あ]う dipakai untuk musibah/kecelakaan, beda dengan 会[あ]う (bertemu) dan 合[あ]う (cocok)."
+    "explain": "「事故に遭います」 dibaca じこに あいます. Jebakan N4: 遭[あ]う dipakai untuk musibah/kecelakaan, beda dengan 会[あ]う (bertemu) dan 合[あ]う (cocok).",
+    "quickAnswer": "「事故に 遭います」 dibaca じこに あいます (遭 = あ).",
+    "optionExplains": [
+      "Salah: そうます keliru memakai on'yomi ソウ untuk kanji 遭.",
+      "Salah: こじ salah membalik urutan kanji 事故 (じこ).",
+      "Benar: 「事故[じこ]に 遭[あ]います」 dibaca じこに あいます ('mengalami kecelakaan').",
+      "Salah: みます adalah bacaan untuk 見[み]ます (melihat)."
+    ]
   },
   {
     "id": "b45-93",
@@ -3052,7 +3696,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「信じます」 dibaca しんじます (信 = しん, percaya/mempercayai)."
+    "explain": "「信じます」 dibaca しんじます (信 = しん, percaya/mempercayai).",
+    "quickAnswer": "「信じます」 dibaca しんじます (on'yomi dari 信 = しん).",
+    "optionExplains": [
+      "Salah: かんじます adalah bacaan untuk 感[かん]じます (merasa).",
+      "Salah: あんじます adalah bacaan untuk 案[あん]じます (mencemaskan).",
+      "Salah: じんじます salah memberi tenten pada し menjadi じ.",
+      "Benar: 「信[しん]じます」 dibaca しんじます ('percaya')."
+    ]
   },
   {
     "id": "b45-94",
@@ -3085,7 +3736,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「保証書」 dibaca ほしょうしょ (保 = ほ, 証 = しょう, 書 = しょ)."
+    "explain": "「保証書」 dibaca ほしょうしょ (保 = ほ, 証 = しょう, 書 = しょ).",
+    "quickAnswer": "「保証書」 dibaca ほしょうしょ (保=ほ, 証=しょう, 書=しょ).",
+    "optionExplains": [
+      "Benar: 「保証書[ほしょうしょ]」 dibaca ほしょうしょ (証 bervokal panjang しょう).",
+      "Salah: ほしょしょ menghilangkan vokal panjang う pada しょう.",
+      "Salah: ぼしょうしょ salah memberi tenten pada ほ menjadi ぼ.",
+      "Salah: ほうしょうしょ salah memanjangkan ほ menjadi ほう."
+    ]
   },
   {
     "id": "b45-95",
@@ -3118,7 +3776,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「領収書」 dibaca りょうしゅうしょ (領 = りょう, 収 = しゅう, 書 = しょ; kedua suku kata awal bervokal panjang)."
+    "explain": "「領収書」 dibaca りょうしゅうしょ (領 = りょう, 収 = しゅう, 書 = しょ; kedua suku kata awal bervokal panjang).",
+    "quickAnswer": "「領収書」 dibaca りょうしゅうしょ (領=りょう, 収=しゅう, 書=しょ).",
+    "optionExplains": [
+      "Salah: りょしゅうしょ menghilangkan vokal panjang う pada りょう.",
+      "Benar: 「領収書[りょうしゅうしょ]」 dibaca りょうしゅうしょ (kedua suku kata awal bervokal panjang).",
+      "Salah: りょうしゅしょ menghilangkan vokal panjang う pada しゅう.",
+      "Salah: れいしゅうしょ salah membaca kanji 領 sebagai れい."
+    ]
   },
   {
     "id": "b45-96",
@@ -3151,7 +3816,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「贈り物」 dibaca おくりもの (贈 = おく, 物 = もの). Jangan tertukar dengan 送[おく]る (mengirim surat/mengantar)."
+    "explain": "「贈り物」 dibaca おくりもの (贈 = おく, 物 = もの). Jangan tertukar dengan 送[おく]る (mengirim surat/mengantar).",
+    "quickAnswer": "「贈り物」 dibaca おくりもの (贈 = おく, 物 = もの).",
+    "optionExplains": [
+      "Salah: ぞうりもの salah mencampur on'yomi ぞう dengan okurigana り.",
+      "Salah: とどけもの adalah bacaan untuk 届[とど]け物[もの] (kiriman/barang antar).",
+      "Benar: 「贈[おく]り物[もの]」 dibaca おくりもの ('hadiah / pemberian').",
+      "Salah: かりもの adalah bacaan untuk 借[か]り物[もの] (barang pinjaman)."
+    ]
   },
   {
     "id": "b45-97",
@@ -3184,7 +3856,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「係の人」 dibaca かかりのひと (kun'yomi 「係」 = かかり, petugas yang bertanggung jawab)."
+    "explain": "「係の人」 dibaca かかりのひと (kun'yomi 「係」 = かかり, petugas yang bertanggung jawab).",
+    "quickAnswer": "「係の人」 dibaca かかりのひと (kun'yomi dari 係 = かかり).",
+    "optionExplains": [
+      "Salah: けいのひと salah memakai on'yomi ケイ saat kanji berdiri sendiri sebagai jabatan petugas.",
+      "Salah: まもりのひと adalah bacaan dari 守[まも]り.",
+      "Salah: つなりのひと bukan bacaan kanji 係.",
+      "Benar: 「係[かかり]の人[ひと]」 dibaca かかりのひと ('petugas bagian')."
+    ]
   },
   {
     "id": "b45-98",
@@ -3217,7 +3896,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「中止」 dibaca ちゅうし (中 = ちゅう, 止 = し; perhatikan vokal panjang ちゅう)."
+    "explain": "「中止」 dibaca ちゅうし (中 = ちゅう, 止 = し; perhatikan vokal panjang ちゅう).",
+    "quickAnswer": "「中止」 dibaca ちゅうし (中=ちゅう panjang, 止=し).",
+    "optionExplains": [
+      "Benar: 「中止[ちゅうし]」 dibaca ちゅうし (pembatalan/penghentian acara).",
+      "Salah: なかとめ salah menggabungkan kun'yomi なか dan とめ.",
+      "Salah: ちゅし menghilangkan vokal panjang う pada ちゅう.",
+      "Salah: じゅうし salah memberi tenten pada ち menjadi じ."
+    ]
   },
   {
     "id": "b45-99",
@@ -3250,7 +3936,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk arti 'uang kertas', 「お札」 dibaca おさつ (on'yomi 札 = さつ). Jebakan N4: おふだ berarti jimat kertas di kuil."
+    "explain": "Untuk arti 'uang kertas', 「お札」 dibaca おさつ (on'yomi 札 = さつ). Jebakan N4: おふだ berarti jimat kertas di kuil.",
+    "quickAnswer": "Arti 'uang kertas' pada 「お札」 dibaca おさつ (bukan おふだ = jimat).",
+    "optionExplains": [
+      "Salah: おふだ (kun'yomi ふだ) berarti jimat kertas dari kuil, bukan uang kertas.",
+      "Benar: Untuk arti uang kertas, 「お札[さつ]」 dibaca おさつ (on'yomi さつ).",
+      "Salah: おれい adalah bacaan untuk お礼[れい] (ucapan terima kasih).",
+      "Salah: おせき adalah bacaan untuk お席[せき] (tempat duduk)."
+    ]
   },
   {
     "id": "b45-100",
@@ -3283,6 +3976,13 @@
       }
     ],
     "answer": 3,
-    "explain": "「場合」 dibaca ばあい (場 = ば, 合 = あい). Kalimat ke-4 benar karena memakai 「火事[かじ]の 場合[ばあい]は」 (N+の+場合は) dan 「日曜日[にちようび]なのに」 (N+な+のに) tanpa kalimat perintah setelah 「のに」."
+    "explain": "「場合」 dibaca ばあい (場 = ば, 合 = あい). Kalimat ke-4 benar karena memakai 「火事[かじ]の 場合[ばあい]は」 (N+の+場合は) dan 「日曜日[にちようび]なのに」 (N+な+のに) tanpa kalimat perintah setelah 「のに」.",
+    "quickAnswer": "「火事の 場合は」 (N+の+場合は) dan 「日曜日なのに」 (N+な+のに) tanpa perintah belakang のに.",
+    "optionExplains": [
+      "Salah: 日曜日[にちようび]の のに salah karena Kata Benda sebelum のに wajib memakai な (日曜日[にちようび]なのに).",
+      "Salah: 病気[びょうき]な 場合[ばあい]は salah karena Kata Benda sebelum 場合[ばあい]は wajib memakai の (病気[びょうき]の 場合[ばあい]は).",
+      "Salah: 薬[くすり]を 飲[の]んだのに、早[はや]く 寝[ね]て ください melanggar pantangan kalimat perintah di belakang のに.",
+      "Benar: 「火事[かじ]の 場合[ばあい]は」 (N+の+場合は) dan 「日曜日[にちようび]なのに」 (N+な+のに dengan fakta nyata) keduanya benar sempurna."
+    ]
   }
 ]

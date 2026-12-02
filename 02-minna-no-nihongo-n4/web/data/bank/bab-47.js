@@ -32,7 +32,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "集[あつ]まります (Golongan I, intransitif) berarti orang atau benda 'berkumpul' (dengan partikel に/が). Jangan tertukar dengan 集[あつ]めます (transitif, 'mengumpulkan' dengan partikel を)."
+    "explain": "集[あつ]まります (Golongan I, intransitif) berarti orang atau benda 'berkumpul' (dengan partikel に/が). Jangan tertukar dengan 集[あつ]めます (transitif, 'mengumpulkan' dengan partikel を).",
+    "quickAnswer": "Intransitif 「集まります」 = orang/benda berkumpul (～に/が).",
+    "optionExplains": [
+      "Benar: 集まります (intransitif) berarti semua berkumpul di pintu utara stasiun.",
+      "Salah: 集めます adalah transitif ('mengumpulkan'), membutuhkan objek berpartikel を.",
+      "Salah: 別かれます berarti berpisah, berlawanan konteks dengan berkumpul pagi hari.",
+      "Salah: 比べます adalah transitif ('membandingkan'), butuh objek を."
+    ]
   },
   {
     "id": "b47-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "生徒[せいと]が 集[あつ]まって います berarti 'para murid sedang berkumpul'. Karena memakai partikel が, wajib memilih bentuk intransitif 集[あつ]まります."
+    "explain": "生徒[せいと]が 集[あつ]まって います berarti 'para murid sedang berkumpul'. Karena memakai partikel が, wajib memilih bentuk intransitif 集[あつ]まります.",
+    "quickAnswer": "Subjek 「生徒が」 memakai intransitif 「集まって います」 ('berkumpul').",
+    "optionExplains": [
+      "Salah: 別かれて berarti berpisah, tidak cocok dengan konteks persiapan festival di aula.",
+      "Salah: 知り合って berarti saling berkenalan pertama kali.",
+      "Benar: 生徒が 集まって います (intransitif) berarti sekitar 50 murid sedang berkumpul.",
+      "Salah: さして dipakai untuk membuka payung (傘を さす)."
+    ]
   },
   {
     "id": "b47-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "別[わ]かれます (Golongan II) berarti 'berpisah' (dengan teman, rombongan, atau pasangan) dan memakai partikel と."
+    "explain": "別[わ]かれます (Golongan II) berarti 'berpisah' (dengan teman, rombongan, atau pasangan) dan memakai partikel と.",
+    "quickAnswer": "「～と 別かれます」 = berpisah dengan teman lalu pulang masing-masing.",
+    "optionExplains": [
+      "Salah: 集まって berarti berkumpul, bertentangan dengan pulang ke rumah masing-masing.",
+      "Benar: 別かれて (dari 別かれます, Gol. II) berarti berpisah dengan teman di pintu tiket.",
+      "Salah: 婚約して berarti bertunangan, tidak sesuai konteks berpisah dengan teman.",
+      "Salah: 比べて berarti membandingkan."
+    ]
   },
   {
     "id": "b47-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "恋人[こいびと]と 別[わ]かれます berarti 'putus / berpisah dengan pacar'."
+    "explain": "恋人[こいびと]と 別[わ]かれます berarti 'putus / berpisah dengan pacar'.",
+    "quickAnswer": "「恋人と 別かれます」 = putus / berpisah dengan pacar.",
+    "optionExplains": [
+      "Salah: 知り合った berarti berkenalan, tidak sesuai dengan hubungan yang sudah 5 tahun.",
+      "Salah: 集まった berarti berkumpul bersama.",
+      "Salah: 長生きした berarti berumur panjang.",
+      "Benar: 恋人と 別かれた berarti akhirnya putus/berpisah dengan kekasih."
+    ]
   },
   {
     "id": "b47-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "長生[ながい]きします berarti 'berumur panjang / hidup panjang umur'. Bentuk-て adalah 長生[ながい]きして."
+    "explain": "長生[ながい]きします berarti 'berumur panjang / hidup panjang umur'. Bentuk-て adalah 長生[ながい]きして.",
+    "quickAnswer": "「長生きします」 = berumur panjang / hidup lama.",
+    "optionExplains": [
+      "Benar: 長生きして (dari 長生きします) berarti berumur panjang hingga 95 tahun.",
+      "Salah: 婚約して berarti bertunangan.",
+      "Salah: 実験して berarti melakukan eksperimen.",
+      "Salah: 発表して berarti mengumumkan/mempresentasikan."
+    ]
   },
   {
     "id": "b47-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "音[おと]が します dipakai untuk bunyi benda, mesin, ketukan, langkah kaki, atau alat musik; sedangkan 声[こえ] khusus untuk suara manusia atau hewan."
+    "explain": "音[おと]が します dipakai untuk bunyi benda, mesin, ketukan, langkah kaki, atau alat musik; sedangkan 声[こえ] khusus untuk suara manusia atau hewan.",
+    "quickAnswer": "「音が します」 = bunyi benda/mesin/ketukan (bukan suara makhluk hidup).",
+    "optionExplains": [
+      "Salah: 声 khusus untuk suara manusia atau hewan, bukan bunyi benda 'katakata'.",
+      "Benar: 音が します dipakai untuk bunyi benda, mesin, atau ketukan di dapur.",
+      "Salah: 味 berarti rasa makanan/minuman.",
+      "Salah: におい berarti bau atau aroma."
+    ]
   },
   {
     "id": "b47-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Tangisan bayi (赤[あか]ちゃんの 泣[な]く 声[こえ]) adalah suara manusia/makhluk hidup sehingga memakai 声[こえ]が します."
+    "explain": "Tangisan bayi (赤[あか]ちゃんの 泣[な]く 声[こえ]) adalah suara manusia/makhluk hidup sehingga memakai 声[こえ]が します.",
+    "quickAnswer": "「声が します」 = suara manusia atau hewan (tangisan bayi).",
+    "optionExplains": [
+      "Salah: 音 dipakai untuk bunyi benda mati/mesin, bukan suara tangisan bayi.",
+      "Salah: 味 berarti rasa (indera pengecap).",
+      "Salah: におい berarti bau/aroma (indera penciuman).",
+      "Benar: Tangisan bayi adalah suara makhluk hidup sehingga memakai 声が します."
+    ]
   },
   {
     "id": "b47-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "味[あじ]が します berarti 'terasa rasa ~' (misalnya rasa lemon, asin, manis, atau aneh)."
+    "explain": "味[あじ]が します berarti 'terasa rasa ~' (misalnya rasa lemon, asin, manis, atau aneh).",
+    "quickAnswer": "「味が します」 = terasa rasa ~ (indera pengecap).",
+    "optionExplains": [
+      "Salah: 音 berarti bunyi benda.",
+      "Salah: 声 berarti suara manusia/hewan.",
+      "Benar: 味が します berarti kue terasa rasa lemon yang segar.",
+      "Salah: 調べ berarti hasil survei/penelitian."
+    ]
   },
   {
     "id": "b47-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "においが します berarti 'tercium bau / aroma ~'. Baik aroma harum maupun bau tidak sedap sama-sama memakai においが します."
+    "explain": "においが します berarti 'tercium bau / aroma ~'. Baik aroma harum maupun bau tidak sedap sama-sama memakai においが します.",
+    "quickAnswer": "「においが します」 = tercium bau / aroma ~.",
+    "optionExplains": [
+      "Benar: においが します menyatakan terciumnya aroma mawar yang harum.",
+      "Salah: 味 berarti rasa makanan saat dicicipi, tidak sesuai konteks masuk pintu.",
+      "Salah: 音 berarti bunyi benda.",
+      "Salah: 声 berarti suara manusia/hewan."
+    ]
   },
   {
     "id": "b47-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk payung (傘[かさ]), kata kerja yang benar dalam bahasa Jepang adalah 傘[かさ]を さします (bentuk-て: さして)."
+    "explain": "Untuk payung (傘[かさ]), kata kerja yang benar dalam bahasa Jepang adalah 傘[かさ]を さします (bentuk-て: さして).",
+    "quickAnswer": "Pasangan baku payung adalah 「傘を さします」 (bentuk-て: さして).",
+    "optionExplains": [
+      "Salah: かぶって dipakai untuk topi (帽子を かぶる), bukan payung.",
+      "Salah: かけて dipakai untuk kacamata (眼鏡を かける).",
+      "Salah: はいて dipakai untuk sepatu/celana (靴・ズボンを はく).",
+      "Benar: Untuk payung (傘), kata kerjanya wajib さします → 傘を さして います."
+    ]
   },
   {
     "id": "b47-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "ひどい (KS-い) berarti 'parah, mengerikan, atau kejam'. Bentuk-て adalah ひどくて."
+    "explain": "ひどい (KS-い) berarti 'parah, mengerikan, atau kejam'. Bentuk-て adalah ひどくて.",
+    "quickAnswer": "「ひどい」 (KS-い) = parah / mengerikan (bentuk-て: ひどくて).",
+    "optionExplains": [
+      "Salah: 怖くて berarti menakutkan, kurang tepat untuk mendeskripsikan parahnya angin dan hujan topan.",
+      "Salah: うまい berarti enak atau mahir.",
+      "Benar: ひどくて berarti angin dan hujan topan sangat parah sehingga kereta berhenti.",
+      "Salah: 優しくて berarti ramah/baik hati atau mudah."
+    ]
   },
   {
     "id": "b47-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "怖[こわ]い (KS-い) berarti 'menakutkan / seram'. Jangan tertukar dengan ひどい ('parah/kejam')."
+    "explain": "怖[こわ]い (KS-い) berarti 'menakutkan / seram'. Jangan tertukar dengan ひどい ('parah/kejam').",
+    "quickAnswer": "「怖い」 (KS-い) = menakutkan / seram.",
+    "optionExplains": [
+      "Salah: ひどい berarti parah/kejam, bukan rasa takut setelah menonton film horor.",
+      "Benar: 怖い berarti menakutkan/seram (takut pergi ke toilet malam hari).",
+      "Salah: おかしい berarti aneh atau lucu.",
+      "Salah: つまらない berarti membosankan."
+    ]
   },
   {
     "id": "b47-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "天気予報[てんきよほう] berarti 'prakiraan cuaca', sangat sering muncul bersama pola によると ～ そうです."
+    "explain": "天気予報[てんきよほう] berarti 'prakiraan cuaca', sangat sering muncul bersama pola によると ～ そうです.",
+    "quickAnswer": "「天気予報」 = prakiraan cuaca (～によると ～そうです).",
+    "optionExplains": [
+      "Benar: 天気予報によると berarti menurut prakiraan cuaca pagi ini, suhu turun.",
+      "Salah: 平均寿命 berarti rata-rata usia harapan hidup.",
+      "Salah: 実験 berarti eksperimen/percobaan ilmiah.",
+      "Salah: 発表 berarti pengumuman/presentasi."
+    ]
   },
   {
     "id": "b47-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "発表[はっぴょう] berarti 'pengumuman' atau 'presentasi ilmiah/publik'; bentuk kata kerjanya adalah 発表[はっぴょう]します."
+    "explain": "発表[はっぴょう] berarti 'pengumuman' atau 'presentasi ilmiah/publik'; bentuk kata kerjanya adalah 発表[はっぴょう]します.",
+    "quickAnswer": "「発表する」 = mempresentasikan / mengumumkan hasil penelitian.",
+    "optionExplains": [
+      "Salah: 婚約する berarti bertunangan.",
+      "Salah: 賛成する berarti menyetujui (pakai に, bukan を).",
+      "Benar: 発表する berarti mempresentasikan/mengumumkan hasil penelitian di simposium.",
+      "Salah: 反対する berarti menentang (pakai に, bukan を)."
+    ]
   },
   {
     "id": "b47-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "実験[じっけん] berarti 'eksperimen / percobaan ilmiah' (実験[じっけん]を します = melakukan eksperimen)."
+    "explain": "実験[じっけん] berarti 'eksperimen / percobaan ilmiah' (実験[じっけん]を します = melakukan eksperimen).",
+    "quickAnswer": "「実験」 = eksperimen / percobaan ilmiah (実験を くり返す).",
+    "optionExplains": [
+      "Salah: 化粧 berarti riasan/make-up.",
+      "Salah: 婚約 berarti pertunangan.",
+      "Salah: 人口 berarti jumlah penduduk.",
+      "Benar: 実験 berarti percobaan/eksperimen obat di laboratorium."
+    ]
   },
   {
     "id": "b47-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "人口[じんこう] berarti 'populasi / jumlah penduduk' suatu kota atau negara."
+    "explain": "人口[じんこう] berarti 'populasi / jumlah penduduk' suatu kota atau negara.",
+    "quickAnswer": "「人口」 = jumlah penduduk / populasi kota atau negara.",
+    "optionExplains": [
+      "Salah: 相手 berarti lawan atau pasangan.",
+      "Benar: 人口 berarti jumlah penduduk kota yang menurun dibanding 10 tahun lalu.",
+      "Salah: 博士 berarti Doktor/peneliti.",
+      "Salah: 医学 berarti ilmu kedokteran."
+    ]
   },
   {
     "id": "b47-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "科学[かがく] berarti 'sains / ilmu pengetahuan alam dan teknologi'."
+    "explain": "科学[かがく] berarti 'sains / ilmu pengetahuan alam dan teknologi'.",
+    "quickAnswer": "「科学」 = sains / ilmu pengetahuan alam dan teknologi.",
+    "optionExplains": [
+      "Benar: 科学 berarti sains/ilmu pengetahuan (kemajuan robot dan AI).",
+      "Salah: 文学 berarti sastra.",
+      "Salah: 化粧 berarti make-up/riasan.",
+      "Salah: 恋人 berarti pacar/kekasih."
+    ]
   },
   {
     "id": "b47-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "医学[いがく] berarti 'ilmu kedokteran', bidang studi bagi calon dokter."
+    "explain": "医学[いがく] berarti 'ilmu kedokteran', bidang studi bagi calon dokter.",
+    "quickAnswer": "「医学」 = ilmu kedokteran (untuk menjadi dokter).",
+    "optionExplains": [
+      "Salah: 文学 berarti ilmu sastra.",
+      "Salah: 科学 berarti sains umum, kurang spesifik dibanding 医学 untuk calon dokter.",
+      "Salah: 天気予報 berarti prakiraan cuaca.",
+      "Benar: 医学 berarti ilmu kedokteran yang dipelajari untuk menjadi dokter."
+    ]
   },
   {
     "id": "b47-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "文学[ぶんがく] berarti 'sastra / kesusastraan' (novel, puisi, karya tulis)."
+    "explain": "文学[ぶんがく] berarti 'sastra / kesusastraan' (novel, puisi, karya tulis).",
+    "quickAnswer": "「文学」 = ilmu sastra / kesusastraan (novel dan puisi).",
+    "optionExplains": [
+      "Salah: 医学 berarti ilmu kedokteran.",
+      "Benar: 文学 berarti sastra, cocok dengan minat pada novel dan puisi Jepang.",
+      "Salah: 実験 berarti eksperimen.",
+      "Salah: 脳 berarti otak."
+    ]
   },
   {
     "id": "b47-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "パトカー (dari 'patrol car') berarti 'mobil patroli polisi'."
+    "explain": "パトカー (dari 'patrol car') berarti 'mobil patroli polisi'.",
+    "quickAnswer": "「パトカー」 = mobil patroli polisi.",
+    "optionExplains": [
+      "Salah: 救急車 adalah ambulans, bukan mobil polisi (警察の～).",
+      "Salah: タクシー adalah taksi umum.",
+      "Benar: パトカー adalah mobil patroli polisi (警察の パトカー).",
+      "Salah: 消防車 adalah mobil pemadam kebakaran."
+    ]
   },
   {
     "id": "b47-21",
@@ -692,7 +832,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "救急車[きゅうきゅうしゃ] berarti 'mobil ambulans'. Di Jepang nomor darurat ambulans adalah 119番[ばん]."
+    "explain": "救急車[きゅうきゅうしゃ] berarti 'mobil ambulans'. Di Jepang nomor darurat ambulans adalah 119番[ばん].",
+    "quickAnswer": "「救急車」 = mobil ambulans (nomor darurat 119 di Jepang).",
+    "optionExplains": [
+      "Salah: パトカー adalah mobil polisi (nomor 110), bukan untuk orang pingsan.",
+      "Benar: 救急車 adalah mobil ambulans yang dipanggil melalui 119.",
+      "Salah: バス adalah bus umum.",
+      "Salah: トラック adalah truk barang."
+    ]
   },
   {
     "id": "b47-22",
@@ -725,7 +872,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "賛成[さんせい]します berarti 'setuju / mendukung' usulan (memakai partikel に: 提案[ていあん]に 賛成[さんせい]します)."
+    "explain": "賛成[さんせい]します berarti 'setuju / mendukung' usulan (memakai partikel に: 提案[ていあん]に 賛成[さんせい]します).",
+    "quickAnswer": "「提案に 賛成します」 = menyetujui / setuju terhadap usulan.",
+    "optionExplains": [
+      "Salah: 反対 berarti menentang, bertentangan dengan とてもいい提案 (usulan sangat bagus).",
+      "Salah: 別れ berarti perpisahan.",
+      "Salah: 婚約 berarti pertunangan.",
+      "Benar: 賛成します berarti semua anggota rapat setuju dengan usulan bagus tersebut."
+    ]
   },
   {
     "id": "b47-23",
@@ -758,7 +912,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "反対[はんたい]します berarti 'menentang / berseberangan pendapat' (計画[けいかく]に 反対[はんたい]します)."
+    "explain": "反対[はんたい]します berarti 'menentang / berseberangan pendapat' (計画[けいかく]に 反対[はんたい]します).",
+    "quickAnswer": "Antonim 賛成 adalah 「反対」 = menentang / menolak rencana.",
+    "optionExplains": [
+      "Benar: 反対します berarti warga sekitar menentang rencana penebangan pohon taman.",
+      "Salah: 賛成 berarti setuju, bukan antonim yang dimaksud soal.",
+      "Salah: 発表 berarti presentasi/pengumuman.",
+      "Salah: 実験 berarti eksperimen."
+    ]
   },
   {
     "id": "b47-24",
@@ -791,7 +952,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Secara umum (dan dalam materi bacaan Bab 47), rata-rata usia harapan hidup 女性[じょせい] (wanita) lebih panjang daripada 男性[だんせい] (pria)."
+    "explain": "Secara umum (dan dalam materi bacaan Bab 47), rata-rata usia harapan hidup 女性[じょせい] (wanita) lebih panjang daripada 男性[だんせい] (pria).",
+    "quickAnswer": "Fakta bacaan Bab 47: usia harapan hidup 女性 lebih panjang daripada 男性.",
+    "optionExplains": [
+      "Salah: Pembandingan di sini antara pria (男性) dan wanita (女性), bukan 博士.",
+      "Salah: 恋人 dan 相手 tidak relevan dengan statistik 平均寿命.",
+      "Benar: Urutan 「男性 より 女性 の ほうが」 berarti wanita lebih panjang umur daripada pria.",
+      "Salah: Terbalik jika menyebut pria lebih panjang usia harapan hidupnya dibanding wanita."
+    ]
   },
   {
     "id": "b47-25",
@@ -824,7 +992,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "女性[じょせい] berarti 'wanita / perempuan' (lebih formal daripada 女[おんな]の 人[ひと], berpasangan dengan 男性[だんせい])."
+    "explain": "女性[じょせい] berarti 'wanita / perempuan' (lebih formal daripada 女[おんな]の 人[ひと], berpasangan dengan 男性[だんせい]).",
+    "quickAnswer": "「女性」 = wanita / kaum perempuan (pembeli kosmetik).",
+    "optionExplains": [
+      "Salah: 男性 berarti pria/laki-laki, kurang sesuai untuk produk kosmetik (化粧品) di konteks ini.",
+      "Benar: 女性 berarti wanita/kaum perempuan (若い 女性に 人気が ある).",
+      "Salah: 人口 berarti jumlah penduduk.",
+      "Salah: 相手 berarti lawan/pasangan."
+    ]
   },
   {
     "id": "b47-26",
@@ -857,7 +1032,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "どうも di awal klausa dugaan berarti 'tampaknya / rasanya / entah bagaimana' dan berpasangan alami dengan ～ようです."
+    "explain": "どうも di awal klausa dugaan berarti 'tampaknya / rasanya / entah bagaimana' dan berpasangan alami dengan ～ようです.",
+    "quickAnswer": "「どうも ～ ようです」 = tampaknya / rasanya (dugaan pribadi).",
+    "optionExplains": [
+      "Benar: どうも berpasangan alami dengan ～ようです untuk dugaan berdasarkan wajah pucat.",
+      "Salah: ぜひ berarti 'pasti/mohon sekali' (untuk ajakan/permintaan, bukan dugaan).",
+      "Salah: ちょうど berarti 'tepat/pas sekali'.",
+      "Salah: たった今 berarti 'baru saja barusan' (untuk ～たところです)."
+    ]
   },
   {
     "id": "b47-27",
@@ -890,7 +1072,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "N + によると berarti 'menurut sumber N' dan menjadi pasangan baku bagi kabar angin ～そうです."
+    "explain": "N + によると berarti 'menurut sumber N' dan menjadi pasangan baku bagi kabar angin ～そうです.",
+    "quickAnswer": "「N によると ～ そうです」 = menurut sumber N, katanya...",
+    "optionExplains": [
+      "Salah: について berarti 'mengenai/tentang', bukan penunjuk sumber kabar angin.",
+      "Salah: のために berarti 'demi/untuk' atau 'karena'.",
+      "Benar: によると menandai sumber informasi ('menurut koran hari ini') bagi ～そうです.",
+      "Salah: のほかに berarti 'selain dari ~'."
+    ]
   },
   {
     "id": "b47-28",
@@ -923,7 +1112,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "恋人[こいびと] berarti 'pacar / kekasih' (berlaku umum baik laki-laki maupun perempuan)."
+    "explain": "恋人[こいびと] berarti 'pacar / kekasih' (berlaku umum baik laki-laki maupun perempuan).",
+    "quickAnswer": "「恋人」 = pacar / kekasih.",
+    "optionExplains": [
+      "Salah: 博士 berarti Doktor/peneliti.",
+      "Salah: 人口 berarti populasi.",
+      "Salah: 化粧 berarti riasan/make-up.",
+      "Benar: 恋人 berarti pacar/kekasih yang diajak makan malam Natal bersama."
+    ]
   },
   {
     "id": "b47-29",
@@ -956,7 +1152,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "婚約[こんやく]します berarti 'bertunangan' (memakai partikel と untuk menyatakan dengan siapa bertunangan)."
+    "explain": "婚約[こんやく]します berarti 'bertunangan' (memakai partikel と untuk menyatakan dengan siapa bertunangan).",
+    "quickAnswer": "「婚約します」 = bertunangan (～と 婚約します).",
+    "optionExplains": [
+      "Salah: 長生きしました berarti berumur panjang.",
+      "Benar: 婚約しました berarti bertunangan dengan orang yang sudah dipacari 3 tahun.",
+      "Salah: 実験しました berarti melakukan eksperimen.",
+      "Salah: 賛成しました berarti menyetujui."
+    ]
   },
   {
     "id": "b47-30",
@@ -989,7 +1192,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "相手[あいて] berarti 'lawan (tanding/bicara)' atau 'pasangan (romantis/mitra)'."
+    "explain": "相手[あいて] berarti 'lawan (tanding/bicara)' atau 'pasangan (romantis/mitra)'.",
+    "quickAnswer": "「試合の 相手」 = lawan tanding dalam pertandingan.",
+    "optionExplains": [
+      "Salah: 調べ berarti hasil survei.",
+      "Salah: 声 berarti suara.",
+      "Benar: 相手 berarti lawan tanding (試合の 相手 = lawan pertandingan).",
+      "Salah: 脳 berarti otak."
+    ]
   },
   {
     "id": "b47-31",
@@ -1022,7 +1232,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "知[し]り 合[あ]います (Golongan I) berarti 'berkenalan / saling mengenal pertama kali'."
+    "explain": "知[し]り 合[あ]います (Golongan I) berarti 'berkenalan / saling mengenal pertama kali'.",
+    "quickAnswer": "「知り 合います」 = saling berkenalan pertama kali.",
+    "optionExplains": [
+      "Benar: 知り合いました berarti berkenalan saat kegiatan sukarelawan 3 tahun lalu.",
+      "Salah: 別かれました berarti berpisah.",
+      "Salah: 比べました berarti membandingkan.",
+      "Salah: さしました dipakai untuk membuka payung."
+    ]
   },
   {
     "id": "b47-32",
@@ -1055,7 +1272,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "平均寿命[へいきんじゅみょう] berarti 'rata-rata usia harapan hidup' (平均[へいきん] = rata-rata, 寿命[じゅみょう] = umur/masa hidup)."
+    "explain": "平均寿命[へいきんじゅみょう] berarti 'rata-rata usia harapan hidup' (平均[へいきん] = rata-rata, 寿命[じゅみょう] = umur/masa hidup).",
+    "quickAnswer": "「平均寿命」 = rata-rata usia harapan hidup manusia.",
+    "optionExplains": [
+      "Salah: 天気予報 berarti prakiraan cuaca.",
+      "Salah: 化粧品 berarti produk kosmetik.",
+      "Salah: 救急車 berarti mobil ambulans.",
+      "Benar: 平均寿命 berarti rata-rata usia harapan hidup yang makin panjang berkat ilmu kedokteran."
+    ]
   },
   {
     "id": "b47-33",
@@ -1088,7 +1312,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "比[くら]べます (Golongan II) berarti 'membandingkan' (Aと Bを 比[くら]べます)."
+    "explain": "比[くら]べます (Golongan II) berarti 'membandingkan' (Aと Bを 比[くら]べます).",
+    "quickAnswer": "「値段を 比べます」 = membandingkan harga (A dan B).",
+    "optionExplains": [
+      "Salah: 集まって (intransitif) berarti berkumpul, tidak mengambil objek 値段を.",
+      "Salah: 知り合って berarti saling berkenalan.",
+      "Benar: 比べて (dari 比べます) berarti membandingkan harga antara perusahaan A dan B.",
+      "Salah: 別かれて berarti berpisah."
+    ]
   },
   {
     "id": "b47-34",
@@ -1121,7 +1352,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "博士[はかせ] (atau 博士[はくし] secara resmi) berarti 'Doktor / pakar ilmuwan'. Dalam bacaan Minna no Nihongo Bab 47 dipakai bersama topik penelitian otak (脳[のう]) dan hormon (ホルモン)."
+    "explain": "博士[はかせ] (atau 博士[はくし] secara resmi) berarti 'Doktor / pakar ilmuwan'. Dalam bacaan Minna no Nihongo Bab 47 dipakai bersama topik penelitian otak (脳[のう]) dan hormon (ホルモン).",
+    "quickAnswer": "「博士」 = Doktor / pakar peneliti (山田 博士).",
+    "optionExplains": [
+      "Benar: 博士 adalah gelar Doktor/peneliti yang meneliti otak dan hormon.",
+      "Salah: 恋人 berarti pacar.",
+      "Salah: 相手 berarti lawan/pasangan.",
+      "Salah: 女性 berarti wanita, bukan gelar akademik."
+    ]
   },
   {
     "id": "b47-35",
@@ -1154,7 +1392,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "調[しら]べ (nomina dari 調[しら]べます) berarti 'hasil survei / hasil penyelidikan', sering dipakai dalam pola ～の 調[しら]べによると."
+    "explain": "調[しら]べ (nomina dari 調[しら]べます) berarti 'hasil survei / hasil penyelidikan', sering dipakai dalam pola ～の 調[しら]べによると.",
+    "quickAnswer": "「～の 調べによると」 = menurut hasil survei/penelitian ~.",
+    "optionExplains": [
+      "Salah: 化粧 berarti riasan/make-up.",
+      "Benar: 調べ (nomina) dalam 調べによると berarti hasil survei sebuah rumah sakit.",
+      "Salah: におい berarti bau/aroma.",
+      "Salah: パトカー berarti mobil patroli polisi."
+    ]
   },
   {
     "id": "b47-36",
@@ -1187,7 +1432,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola kabar angin Bab 47 menempel pada Bentuk Biasa (普通形[ふつうけい]): 来[き]ます → 来[く]る + そうです. Kata kerja tidak memakai だ sebelum そうです."
+    "explain": "Pola kabar angin Bab 47 menempel pada Bentuk Biasa (普通形[ふつうけい]): 来[き]ます → 来[く]る + そうです. Kata kerja tidak memakai だ sebelum そうです.",
+    "quickAnswer": "Kabar angin: 「V-辞書形 + そうです」 (tanpa だ/ます).",
+    "optionExplains": [
+      "Salah: Bentuk sopan 来ます tidak dipakai sebelum そうです (wajib bentuk biasa).",
+      "Salah: Bentuk akar 来 tidak dapat disambung langsung ke そうです.",
+      "Salah: Kata kerja tidak boleh ditambah だ sebelum そうです (来るだ salah).",
+      "Benar: Bentuk biasa 来る langsung disambung ke そうです ('katanya akan datang')."
+    ]
   },
   {
     "id": "b47-37",
@@ -1220,7 +1472,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk kabar angin negatif, gunakan bentuk-ない biasa: 参加[さんか]しない + そうです ('katanya tidak ikut berpartisipasi')."
+    "explain": "Untuk kabar angin negatif, gunakan bentuk-ない biasa: 参加[さんか]しない + そうです ('katanya tidak ikut berpartisipasi').",
+    "quickAnswer": "Kabar angin negatif verba: 「V-ない + そうです」.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 参加しません tidak bisa diletakkan di depan そうです.",
+      "Salah: 参加しなさ adalah campuran dengan さそう (untuk visual), bukan kabar angin.",
+      "Benar: Bentuk biasa negatif 参加しない + そうです berarti 'katanya tidak ikut'.",
+      "Salah: Kata kerja bentuk-ない tidak memakai だ sebelum そうです."
+    ]
   },
   {
     "id": "b47-38",
@@ -1253,7 +1512,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Kejadian yang sudah terjadi dalam kabar angin memakai bentuk-た: 合格[ごうかく]した + そうです ('katanya sudah lulus')."
+    "explain": "Kejadian yang sudah terjadi dalam kabar angin memakai bentuk-た: 合格[ごうかく]した + そうです ('katanya sudah lulus').",
+    "quickAnswer": "Kabar angin lampau verba: 「V-た + そうです」.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 合格しました tidak boleh di depan そうです.",
+      "Benar: Bentuk lampau biasa 合格した + そうです berarti 'katanya sudah lulus'.",
+      "Salah: Bentuk akar 合格し tidak gramatikal sebelum そうです.",
+      "Salah: Bentuk-て (合格して) tidak bisa disambung ke そうです."
+    ]
   },
   {
     "id": "b47-39",
@@ -1286,7 +1552,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa lampau negatif dari 売[う]れます adalah 売[う]れなかった, sehingga menjadi 売[う]れなかった そうです ('katanya tidak begitu laku')."
+    "explain": "Bentuk biasa lampau negatif dari 売[う]れます adalah 売[う]れなかった, sehingga menjadi 売[う]れなかった そうです ('katanya tidak begitu laku').",
+    "quickAnswer": "Kabar angin lampau negatif verba: 「V-なかった + そうです」.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 売れませんでした tidak dipakai sebelum そうです.",
+      "Salah: Tidak ada bentuk 売れないだった; lampau negatif dari 売れない adalah 売れなかった.",
+      "Salah: Sisipan さ (売れなさかった) adalah konjugasi yang salah.",
+      "Benar: Bentuk biasa lampau negatif 売れなかった + そうです ('katanya tidak laku')."
+    ]
   },
   {
     "id": "b47-40",
@@ -1319,7 +1592,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Pada kabar angin Bab 47, kata sifat-い TETAP mempertahankan huruf い dan tidak boleh ditambah だ: 寒[さむ]い そうです ('katanya dingin')."
+    "explain": "Pada kabar angin Bab 47, kata sifat-い TETAP mempertahankan huruf い dan tidak boleh ditambah だ: 寒[さむ]い そうです ('katanya dingin').",
+    "quickAnswer": "Kabar angin KS-い: 「KS-い + そうです」 (huruf い tetap dipertahankan!).",
+    "optionExplains": [
+      "Benar: Pada kabar angin, KS-い mempertahankan い dan tanpa だ → 寒い そうです.",
+      "Salah: Membuang い menjadi 寒そうです bermakna kesan visual ('kelihatannya dingin'), bukan kabar angin.",
+      "Salah: Kata sifat-い tidak pernah memakai だ (寒いだ salah).",
+      "Salah: Bentuk sopan 寒いです tidak boleh berada di depan そうです."
+    ]
   },
   {
     "id": "b47-41",
@@ -1352,7 +1632,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk kabar tentang hal yang sudah lewat, kata sifat-い memakai bentuk-かった: 怖[こわ]かった そうです ('katanya sangat menakutkan')."
+    "explain": "Untuk kabar tentang hal yang sudah lewat, kata sifat-い memakai bentuk-かった: 怖[こわ]かった そうです ('katanya sangat menakutkan').",
+    "quickAnswer": "Kabar angin KS-い lampau: 「KS-かった + そうです」.",
+    "optionExplains": [
+      "Salah: Bentuk 怖かった tidak boleh ditambah だ sebelum そうです.",
+      "Salah: Bentuk sopan 怖いです tidak gramatikal di depan そうです.",
+      "Benar: Bentuk biasa lampau KS-い 怖かった + そうです ('katanya menakutkan').",
+      "Salah: 怖そうだった berarti 'kelihatannya menakutkan' (visual Bab 43), bukan kabar dari teman."
+    ]
   },
   {
     "id": "b47-42",
@@ -1385,7 +1672,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif biasa dari いい adalah よくない (bukan いくない), sehingga kabar anginnya menjadi よくない そうです."
+    "explain": "Bentuk negatif biasa dari いい adalah よくない (bukan いくない), sehingga kabar anginnya menjadi よくない そうです.",
+    "quickAnswer": "Negatif biasa 「いい」 adalah 「よくない」 → よくない そうです.",
+    "optionExplains": [
+      "Benar: Bentuk biasa negatif dari いい adalah よくない → よくない そうです.",
+      "Salah: いい selalu berubah menjadi よ- saat dikonjugasi, tidak ada bentuk いくない.",
+      "Salah: よくなさ dipakai untuk kesan visual ～なさそうです (Bab 43), bukan hearsay.",
+      "Salah: Bentuk sopan よくありません tidak boleh berada di depan そうです."
+    ]
   },
   {
     "id": "b47-43",
@@ -1418,7 +1712,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Aturan emas Bab 47: kata sifat-な sebelum そうです (kabar angin) WAJIB menyertakan 「だ」 → 静[しず]かだ そうです!"
+    "explain": "Aturan emas Bab 47: kata sifat-な sebelum そうです (kabar angin) WAJIB menyertakan 「だ」 → 静[しず]かだ そうです!",
+    "quickAnswer": "Kabar angin KS-な: wajib pakai 「だ」 → 「KS-な + だ + そうです」.",
+    "optionExplains": [
+      "Salah: 静か tanpa だ menghasilkan 静かそうです ('kelihatannya tenang', visual Bab 43).",
+      "Salah: 静かな dipakai sebelum ようです atau kata benda, bukan そうです (hearsay).",
+      "Salah: 静かの salah karena 静か adalah KS-な, bukan kata benda, dan bukan sambungan そうです.",
+      "Benar: Kabar angin KS-な wajib memakai だ → 静かだ そうです."
+    ]
   },
   {
     "id": "b47-44",
@@ -1451,7 +1752,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk biasa lampau dari KS-な adalah ～だった, sehingga menjadi 大変[たいへん]だった そうです ('katanya cukup berat/melelahkan')."
+    "explain": "Bentuk biasa lampau dari KS-な adalah ～だった, sehingga menjadi 大変[たいへん]だった そうです ('katanya cukup berat/melelahkan').",
+    "quickAnswer": "Kabar angin KS-な lampau: 「KS-な + だった + そうです」.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 大変でした tidak boleh di depan そうです.",
+      "Benar: Bentuk lampau biasa KS-な memakai だった → 大変だった そうです.",
+      "Salah: 大変な tidak menandai lampau dan tidak disambung ke そうです.",
+      "Salah: 大変だ merujuk waktu non-lampau, bertentangan dengan penanda 昨日の 出張."
+    ]
   },
   {
     "id": "b47-45",
@@ -1484,7 +1792,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa negatif dari KS-な adalah ～じゃない (atau ～ではない), sehingga menjadi 便利[べんり]じゃない そうです."
+    "explain": "Bentuk biasa negatif dari KS-な adalah ～じゃない (atau ～ではない), sehingga menjadi 便利[べんり]じゃない そうです.",
+    "quickAnswer": "Kabar angin KS-な negatif: 「KS-な + じゃない + そうです」.",
+    "optionExplains": [
+      "Salah: KS-な tidak dikonjugasi dengan -くない (便利くない salah).",
+      "Salah: Bentuk sopan 便利じゃありません tidak boleh di depan そうです.",
+      "Benar: Bentuk biasa negatif KS-な adalah 便利じゃない + そうです.",
+      "Salah: 便利じゃなさ adalah bentuk visual (Bab 43), bukan kabar angin."
+    ]
   },
   {
     "id": "b47-46",
@@ -1517,7 +1832,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Sama seperti KS-な, Kata Benda di depan そうです (kabar angin) WAJIB menyertakan 「だ」 → 休[やす]みだ そうです!"
+    "explain": "Sama seperti KS-な, Kata Benda di depan そうです (kabar angin) WAJIB menyertakan 「だ」 → 休[やす]みだ そうです!",
+    "quickAnswer": "Kabar angin Kata Benda: wajib pakai 「だ」 → 「N + だ + そうです」.",
+    "optionExplains": [
+      "Salah: Kata benda tidak boleh menempel langsung ke そうです tanpa だ.",
+      "Salah: Partikel の dipakai sebelum ようです/はずです, bukan sebelum そうです (hearsay).",
+      "Salah: 休みな adalah sambungan KS-な sebelum kata benda/ようです, bukan N + そうです.",
+      "Benar: Kata Benda di depan そうです (kabar angin) wajib memakai だ → 休みだ そうです."
+    ]
   },
   {
     "id": "b47-47",
@@ -1550,7 +1872,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena merujuk masa lalu (昔[むかし]), kata benda memakai bentuk biasa lampau だった → 有名[ゆうめい]な 医者[いしゃ]だった そうです."
+    "explain": "Karena merujuk masa lalu (昔[むかし]), kata benda memakai bentuk biasa lampau だった → 有名[ゆうめい]な 医者[いしゃ]だった そうです.",
+    "quickAnswer": "Kabar angin Kata Benda lampau: 「N + だった + そうです」.",
+    "optionExplains": [
+      "Salah: 医者の adalah bentuk modifikasi nomina/ようです, bukan lampau untuk そうです.",
+      "Benar: Dengan penanda masa lalu 昔, kata benda menjadi bentuk biasa lampau 医者だった そうです.",
+      "Salah: Bentuk sopan 医者でした tidak dipakai di depan そうです.",
+      "Salah: 医者な salah karena 医者 adalah kata benda, bukan KS-な."
+    ]
   },
   {
     "id": "b47-48",
@@ -1583,7 +1912,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif biasa kata benda adalah N + じゃない (atau ではない), sehingga menjadi 雨[あめ]じゃない そうです."
+    "explain": "Bentuk negatif biasa kata benda adalah N + じゃない (atau ではない), sehingga menjadi 雨[あめ]じゃない そうです.",
+    "quickAnswer": "Kabar angin Kata Benda negatif: 「N + じゃない + そうです」.",
+    "optionExplains": [
+      "Benar: Bentuk biasa negatif kata benda adalah 雨じゃない + そうです ('katanya bukan hujan').",
+      "Salah: Bentuk sopan 雨じゃありません tidak dipakai sebelum そうです.",
+      "Salah: 雨の bermakna positif dan hanya dipakai sebelum ようです/はずです.",
+      "Salah: Tidak ada bentuk 雨だない; negatif dari だ adalah じゃない/ではない."
+    ]
   },
   {
     "id": "b47-49",
@@ -1616,7 +1952,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyebutkan sumber informasi bagi ～そうです ('menurut petugas stasiun, katanya...'), gunakan N + によると."
+    "explain": "Untuk menyebutkan sumber informasi bagi ～そうです ('menurut petugas stasiun, katanya...'), gunakan N + によると.",
+    "quickAnswer": "Sumber berita untuk ～そうです menggunakan 「N + によると」.",
+    "optionExplains": [
+      "Salah: によって berarti 'oleh / tergantung pada / akibat ~', bukan pengutip kabar angin.",
+      "Salah: について berarti 'tentang / mengenai'.",
+      "Salah: にとって berarti 'bagi (sudut pandang seseorang)'.",
+      "Benar: 駅員さん によると berarti 'menurut petugas stasiun', pasangan baku ～そうです."
+    ]
   },
   {
     "id": "b47-50",
@@ -1649,7 +1992,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Jika kalimat diawali ～によると (sumber berita), penutupnya wajib kabar angin ～そうです (bukan ～ようです yang merupakan dugaan pribadi dari indera)."
+    "explain": "Jika kalimat diawali ～によると (sumber berita), penutupnya wajib kabar angin ～そうです (bukan ～ようです yang merupakan dugaan pribadi dari indera).",
+    "quickAnswer": "Diawali 「新聞によると」 wajib ditutup kabar angin 「～そうです」.",
+    "optionExplains": [
+      "Salah: ～ようです adalah dugaan pribadi dari indera, tidak cocok dengan kutipan berita 新聞によると.",
+      "Benar: Kutipan sumber 新聞によると wajib ditutup dengan Bentuk Biasa + そうです → 暑い そうです.",
+      "Salah: 暑そうだ そうです menggabungkan dua そうです secara keliru.",
+      "Salah: 暑いだろう adalah dugaan kasar 'mungkin panas', bukan laporan berita ～によると."
+    ]
   },
   {
     "id": "b47-51",
@@ -1682,7 +2032,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola dugaan berdasar bukti indera memakai Bentuk Biasa + ようです: 出[で]かけた ようです ('sepertinya sudah keluar rumah')."
+    "explain": "Pola dugaan berdasar bukti indera memakai Bentuk Biasa + ようです: 出[で]かけた ようです ('sepertinya sudah keluar rumah').",
+    "quickAnswer": "Dugaan indera: 「V-普通形 + ようです」 (sepertinya sudah keluar).",
+    "optionExplains": [
+      "Salah: Bentuk-て (出かけて) tidak bisa langsung menyambung ke ようです.",
+      "Salah: Bentuk akar 出かけ tidak gramatikal sebelum ようです.",
+      "Benar: Melihat bukti sepatu tidak ada, gunakan bentuk lampau biasa 出かけた + ようです.",
+      "Salah: Kata kerja tidak memakai だ setelah bentuk-た (出かけただ salah)."
+    ]
   },
   {
     "id": "b47-52",
@@ -1715,7 +2072,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Sebelum ようです harus bentuk biasa: 起[お]きて います → 起[お]きて いる ようです ('sepertinya masih bangun')."
+    "explain": "Sebelum ようです harus bentuk biasa: 起[お]きて います → 起[お]きて いる ようです ('sepertinya masih bangun').",
+    "quickAnswer": "Dugaan kondisi berjalan: 「V-ている (bentuk biasa) + ようです」.",
+    "optionExplains": [
+      "Benar: Bentuk biasa 起きて いる + ようです menyatakan dugaan 'sepertinya masih bangun'.",
+      "Salah: Bentuk sopan 起きて います tidak boleh berada di depan ようです.",
+      "Salah: Bentuk-て (起きて) tanpa いる tidak menyambung ke ようです.",
+      "Salah: Kata kerja tidak memakai partikel の sebelum ようです."
+    ]
   },
   {
     "id": "b47-53",
@@ -1748,7 +2112,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk biasa negatif dari います adalah いない, sehingga menjadi いない ようです ('sepertinya tidak ada di kantor')."
+    "explain": "Bentuk biasa negatif dari います adalah いない, sehingga menjadi いない ようです ('sepertinya tidak ada di kantor').",
+    "quickAnswer": "Dugaan negatif verba: 「V-ない + ようです」 (いない ようです).",
+    "optionExplains": [
+      "Salah: Bentuk sopan いません tidak dipakai di depan ようです.",
+      "Benar: Bentuk biasa negatif dari います adalah いない → いない ようです.",
+      "Salah: Kata kerja tidak membutuhkan partikel の sebelum ようです.",
+      "Salah: Bentuk いな tidak ada dalam konjugasi."
+    ]
   },
   {
     "id": "b47-54",
@@ -1781,7 +2152,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Melihat jalanan basah lalu menyimpulkan telah turun hujan semalam memakai bentuk-た + ようです: 降[ふ]った ようです."
+    "explain": "Melihat jalanan basah lalu menyimpulkan telah turun hujan semalam memakai bentuk-た + ようです: 降[ふ]った ようです.",
+    "quickAnswer": "Kesimpulan dari bukti jalan basah: 「V-た + ようです」 (降った ようです).",
+    "optionExplains": [
+      "Salah: Bentuk akar 降り tidak bisa disambung ke ようです.",
+      "Salah: Bentuk-て (降って) tidak bisa menempel langsung ke ようです.",
+      "Salah: Bentuk sopan 降ります tidak boleh sebelum ようです.",
+      "Benar: Bukti jalan basah mengarah pada dugaan telah turun hujan → 降った ようです."
+    ]
   },
   {
     "id": "b47-55",
@@ -1814,7 +2192,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い menempel langsung pada ようです tanpa の atau な: 寒[さむ]い ようです."
+    "explain": "Kata sifat-い menempel langsung pada ようです tanpa の atau な: 寒[さむ]い ようです.",
+    "quickAnswer": "KS-い menempel langsung pada 「ようです」 tanpa な/の (寒い ようです).",
+    "optionExplains": [
+      "Benar: KS-い langsung disambung ke ようです → 寒い ようです.",
+      "Salah: KS-い tidak memakai な sebelum ようです (な hanya untuk KS-な).",
+      "Salah: KS-い tidak memakai partikel の sebelum ようです (の hanya untuk Kata Benda).",
+      "Salah: KS-い tidak membuang い sebelum ようです (pembuangan い hanya untuk visual Bab 43)."
+    ]
   },
   {
     "id": "b47-56",
@@ -1847,7 +2232,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena melihat piring sudah kosong (kejadian lampau), gunakan bentuk-かった + ようです: おいしかった ようです."
+    "explain": "Karena melihat piring sudah kosong (kejadian lampau), gunakan bentuk-かった + ようです: おいしかった ようです.",
+    "quickAnswer": "KS-い lampau sebelum ようです: 「KS-かった + ようです」.",
+    "optionExplains": [
+      "Salah: KS-い tidak boleh memakai な sebelum ようです.",
+      "Salah: おいし bukan bentuk lampau dan tidak menempel langsung ke ようです.",
+      "Benar: Melihat piring sudah habis, gunakan bentuk lampau おいしかった + ようです.",
+      "Salah: Bentuk sopan おいしかったです tidak boleh berada di depan ようです."
+    ]
   },
   {
     "id": "b47-57",
@@ -1880,7 +2272,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Berbeda dari そうです (yang pakai だ), kata sifat-な di depan ようです WAJIB memakai 「な」 → 元気[げんき]な ようです!"
+    "explain": "Berbeda dari そうです (yang pakai だ), kata sifat-な di depan ようです WAJIB memakai 「な」 → 元気[げんき]な ようです!",
+    "quickAnswer": "KS-な sebelum 「ようです」 wajib memakai 「な」 → 「KS-な + な + ようです」.",
+    "optionExplains": [
+      "Salah: だ dipakai sebelum そうです (hearsay), bukan sebelum ようです.",
+      "Salah: の dipakai untuk Kata Benda sebelum ようです, sedangkan 元気 adalah KS-な.",
+      "Salah: KS-な tidak boleh tanpa penghubung な sebelum ようです.",
+      "Benar: KS-な di depan ようです wajib memakai な → 元気な ようです."
+    ]
   },
   {
     "id": "b47-58",
@@ -1913,7 +2312,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "好[す]き adalah kata sifat-な sehingga di depan ようです harus memakai な → 好[す]きな ようです."
+    "explain": "好[す]き adalah kata sifat-な sehingga di depan ようです harus memakai な → 好[す]きな ようです.",
+    "quickAnswer": "KS-な 「好き」 di depan 「ようです」 wajib memakai 「な」 → 好きな ようです.",
+    "optionExplains": [
+      "Benar: 好き adalah KS-な, sehingga sebelum ようです wajib menjadi 好きな ようです.",
+      "Salah: 好きだ dipakai sebelum そうです (hearsay), bukan ようです.",
+      "Salah: 好きの salah karena の hanya untuk Kata Benda.",
+      "Salah: 好き tanpa な tidak gramatikal sebelum ようです."
+    ]
   },
   {
     "id": "b47-59",
@@ -1946,7 +2352,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata Benda di depan ようです WAJIB memakai 「の」 → 事故[じこ]の ようです ('sepertinya ada kecelakaan')."
+    "explain": "Kata Benda di depan ようです WAJIB memakai 「の」 → 事故[じこ]の ようです ('sepertinya ada kecelakaan').",
+    "quickAnswer": "Kata Benda sebelum 「ようです」 wajib memakai 「の」 → 「N + の + ようです」.",
+    "optionExplains": [
+      "Salah: 事故だ dipakai sebelum そうです (hearsay), bukan sebelum ようです.",
+      "Salah: 事故な salah karena 事故 adalah Kata Benda, bukan KS-な.",
+      "Benar: Kata Benda di depan ようです wajib memakai の → 事故の ようです.",
+      "Salah: Kata Benda tidak boleh tanpa partikel の di depan ようです."
+    ]
   },
   {
     "id": "b47-60",
@@ -1979,7 +2392,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "風邪[かぜ] adalah kata benda sehingga sebelum ようです wajib ditambah の → 風邪[かぜ]の ようです ('sepertinya masuk angin/flu')."
+    "explain": "風邪[かぜ] adalah kata benda sehingga sebelum ようです wajib ditambah の → 風邪[かぜ]の ようです ('sepertinya masuk angin/flu').",
+    "quickAnswer": "Kata Benda 「風邪」 + の + ようです = sepertinya masuk angin.",
+    "optionExplains": [
+      "Salah: 風邪だ dipakai untuk そうです (hearsay), bukan ようです.",
+      "Benar: 風邪 adalah Kata Benda sehingga wajib memakai の → 風邪の ようです.",
+      "Salah: 風邪な salah karena な khusus untuk KS-な.",
+      "Salah: 風邪 tanpa の tidak gramatikal sebelum ようです."
+    ]
   },
   {
     "id": "b47-61",
@@ -2012,7 +2432,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "留守[るす] adalah kata benda, sehingga wajib memakai の sebelum ようです → 留守[るす]の ようです."
+    "explain": "留守[るす] adalah kata benda, sehingga wajib memakai の sebelum ようです → 留守[るす]の ようです.",
+    "quickAnswer": "Kata Benda 「留守」 + の + ようです = sepertinya sedang tidak di rumah.",
+    "optionExplains": [
+      "Salah: 留守だ dipakai di depan そうです (kabar angin), bukan ようです.",
+      "Salah: 留守な keliru karena 留守 adalah Kata Benda, bukan KS-な.",
+      "Salah: 留守 tanpa の tidak bisa langsung menempel pada ようです.",
+      "Benar: Kata Benda 留守 memakai の sebelum ようです → 留守の ようです."
+    ]
   },
   {
     "id": "b47-62",
@@ -2045,7 +2472,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif biasa 休[やす]みじゃない menempel langsung pada ようです (tanpa の!) menjadi 休[やす]みじゃない ようです."
+    "explain": "Bentuk negatif biasa 休[やす]みじゃない menempel langsung pada ようです (tanpa の!) menjadi 休[やす]みじゃない ようです.",
+    "quickAnswer": "Negatif Kata Benda sebelum ようです: 「N + じゃない + ようです」 (tanpa の).",
+    "optionExplains": [
+      "Salah: Tidak boleh menyisipkan の sebelum じゃない (休みの じゃない salah).",
+      "Benar: Bentuk biasa negatif 休みじゃない langsung disambung ke ようです (tanpa の).",
+      "Salah: Akhiran じゃない tidak ditambah の lagi sebelum ようです.",
+      "Salah: Bentuk sopan 休みじゃありません tidak boleh di depan ようです."
+    ]
   },
   {
     "id": "b47-63",
@@ -2078,7 +2512,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "どうも berpasangan khas dengan ～ようです untuk menyatakan dugaan pribadi setelah memeriksa keadaan sekitar ('sepertinya/rasanya...')."
+    "explain": "どうも berpasangan khas dengan ～ようです untuk menyatakan dugaan pribadi setelah memeriksa keadaan sekitar ('sepertinya/rasanya...').",
+    "quickAnswer": "「どうも ～ ようです」 = tampaknya / sepertinya (dugaan pribadi).",
+    "optionExplains": [
+      "Salah: ぜったいに berarti 'pasti/mutlak' (biasanya + tidak/harus), bertentangan dengan dugaan ～ようです.",
+      "Salah: ちょうど berarti 'pas/tepat sekali'.",
+      "Benar: どうも adalah pasangan khas kata keterangan untuk dugaan ～ようです.",
+      "Salah: さきほど berarti 'tadi/baru saja', tidak menandai nuansa dugaan."
+    ]
   },
   {
     "id": "b47-64",
@@ -2111,7 +2552,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena menyimpulkan sendiri dari bukti indera pendengaran (話[はな]し 声[こえ]が します), pola yang tepat adalah ～ようです (誰[だれ]か 中[なか]に いる ようです)."
+    "explain": "Karena menyimpulkan sendiri dari bukti indera pendengaran (話[はな]し 声[こえ]が します), pola yang tepat adalah ～ようです (誰[だれ]か 中[なか]に いる ようです).",
+    "quickAnswer": "Kesimpulan dari suara percakapan yang terdengar langsung memakai 「～ようです」.",
+    "optionExplains": [
+      "Benar: Menyimpulkan sendiri dari bukti pendengaran (話し声がします) memakai ～ようです.",
+      "Salah: いる そうです berarti kabar dari orang lain, bukan kesimpulan dari suara yang didengar.",
+      "Salah: いそうです adalah kesan visual mata, sedangkan ruangan gelap dan hanya terdengar suara.",
+      "Salah: いない はずです bertentangan dengan fakta terdengar suara percakapan dari dalam."
+    ]
   },
   {
     "id": "b47-65",
@@ -2144,7 +2592,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Ungkapan indera memakai partikel が: 音[おと]が します, 声[こえ]が します, 味[あじ]が します, においが します (bukan を!)."
+    "explain": "Ungkapan indera memakai partikel が: 音[おと]が します, 声[こえ]が します, 味[あじ]が します, においが します (bukan を!).",
+    "quickAnswer": "Pola panca indera wajib memakai partikel 「が」 (～が します).",
+    "optionExplains": [
+      "Salah: Partikel を tidak dipakai dalam ungkapan indera におい・音・声・味が します.",
+      "Salah: Partikel に tidak menandai subjek sensasi indera yang terasa.",
+      "Salah: Partikel で menandai tempat/alat, bukan subjek bau yang tercium.",
+      "Benar: Pola sensasi indera Bab 47 selalu memakai partikel が → においが します."
+    ]
   },
   {
     "id": "b47-66",
@@ -2177,7 +2632,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Suara piano adalah bunyi benda/instrumen musik, sehingga wajib memakai 音[おと]が します."
+    "explain": "Suara piano adalah bunyi benda/instrumen musik, sehingga wajib memakai 音[おと]が します.",
+    "quickAnswer": "Bunyi alat musik/benda memakai 「音が します」.",
+    "optionExplains": [
+      "Salah: 声 khusus untuk suara manusia atau hewan, bukan piano.",
+      "Salah: 味 berarti rasa (indera pengecap).",
+      "Benar: Suara alat musik piano adalah bunyi benda sehingga memakai 音が します.",
+      "Salah: におい berarti bau/aroma."
+    ]
   },
   {
     "id": "b47-67",
@@ -2210,7 +2672,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Suara burung (小鳥[ことり]) maupun manusia termasuk makhluk hidup ber pita suara sehingga memakai 声[こえ]が します."
+    "explain": "Suara burung (小鳥[ことり]) maupun manusia termasuk makhluk hidup ber pita suara sehingga memakai 声[こえ]が します.",
+    "quickAnswer": "Suara burung/makhluk hidup memakai 「声が します」.",
+    "optionExplains": [
+      "Benar: Kicauan burung (小鳥) termasuk suara makhluk hidup sehingga memakai 声が します.",
+      "Salah: 音 dipakai untuk bunyi benda mati atau instrumen, bukan suara burung.",
+      "Salah: におい berarti bau/aroma.",
+      "Salah: 味 berarti rasa."
+    ]
   },
   {
     "id": "b47-68",
@@ -2243,7 +2712,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Rasa makanan atau minuman saat dicicipi dinyatakan dengan 味[あじ]が します."
+    "explain": "Rasa makanan atau minuman saat dicicipi dinyatakan dengan 味[あじ]が します.",
+    "quickAnswer": "Rasa makanan/minuman memakai 「味が します」.",
+    "optionExplains": [
+      "Salah: 音 berarti bunyi, tidak cocok untuk rasa matcha pada es krim.",
+      "Benar: 抹茶の 味が します berarti terasa rasa teh hijau matcha.",
+      "Salah: 声 berarti suara makhluk hidup.",
+      "Salah: 風 berarti angin/gaya, bukan pola indera Bab 47."
+    ]
   },
   {
     "id": "b47-69",
@@ -2276,7 +2752,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Bau gosong dari dapur sebelum melihat keadaannya dirasakan lewat penciuman: 焦[こ]げた においが します."
+    "explain": "Bau gosong dari dapur sebelum melihat keadaannya dirasakan lewat penciuman: 焦[こ]げた においが します.",
+    "quickAnswer": "Bau/aroma gosong memakai 「においが します」.",
+    "optionExplains": [
+      "Benar: 焦げた においが します berarti tercium bau sesuatu yang gosong.",
+      "Salah: 味 berarti rasa di lidah, bukan bau yang tercium sebelum mengecek dapur.",
+      "Salah: 音 berarti bunyi.",
+      "Salah: 声 berarti suara manusia/hewan."
+    ]
   },
   {
     "id": "b47-70",
@@ -2309,7 +2792,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola baku Bab 47 untuk merasakan bunyi, suara, rasa, dan bau menggunakan kata kerja します: 変[へん]な 音[おと]が します."
+    "explain": "Pola baku Bab 47 untuk merasakan bunyi, suara, rasa, dan bau menggunakan kata kerja します: 変[へん]な 音[おと]が します.",
+    "quickAnswer": "Pola sensasi panca indera Bab 47 memakai kata kerja 「します」.",
+    "optionExplains": [
+      "Salah: 音が なります berarti 'berbunyi' (lebih seperti bel/alarm berdering), bukan pola sensasi Bab 47 di sini.",
+      "Salah: 見えます berarti 'terlihat', bukan untuk bunyi.",
+      "Benar: Pola baku Bab 47 adalah 変な 音が します ('terdengar bunyi aneh').",
+      "Salah: あります tidak dipakai untuk menyatakan sensasi indera terasa."
+    ]
   },
   {
     "id": "b47-71",
@@ -2342,7 +2832,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat melihat langsung tampilan kue (kesan visual Bab 43), buang い menjadi おいしそうです ('kelihatannya enak'). Jika memakai おいしい そうです (Bab 47), artinya berubah menjadi 'katanya enak (kata orang lain)'."
+    "explain": "Saat melihat langsung tampilan kue (kesan visual Bab 43), buang い menjadi おいしそうです ('kelihatannya enak'). Jika memakai おいしい そうです (Bab 47), artinya berubah menjadi 'katanya enak (kata orang lain)'.",
+    "quickAnswer": "Kesan visual langsung (Bab 43): buang い → 「おいしそうです」.",
+    "optionExplains": [
+      "Salah: おいしいそうです (hearsay Bab 47) berarti 'katanya enak (kata orang)', tidak cocok saat melihat foto langsung.",
+      "Salah: おいしいようです adalah dugaan dari bukti tidak langsung, bukan seruan kesan visual langsung.",
+      "Salah: KS-い tidak pernah ditambah だ (おいしだ salah).",
+      "Benar: Kesan visual langsung dari melihat foto kue memakai Bab 43: buang い → おいしそうです."
+    ]
   },
   {
     "id": "b47-72",
@@ -2375,7 +2872,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Informasi yang dikutip dari majalah (雑誌[ざっし]によると) wajib memakai Bentuk Biasa Lengkap + そうです → おいしい そうです ('katanya enak')."
+    "explain": "Informasi yang dikutip dari majalah (雑誌[ざっし]によると) wajib memakai Bentuk Biasa Lengkap + そうです → おいしい そうです ('katanya enak').",
+    "quickAnswer": "Ada sumber majalah (～によると) → pakai hearsay Bab 47 「おいしい そうです」.",
+    "optionExplains": [
+      "Salah: おいしそうです adalah kesan visual saat melihat makanan langsung, bukan kutipan majalah.",
+      "Benar: Kutipan sumber 雑誌によると memakai Bentuk Biasa Lengkap + そうです → おいしい そうです.",
+      "Salah: ようです adalah dugaan pribadi, tidak berpasangan dengan 雑誌によると.",
+      "Salah: KS-い tidak memakai な sebelum ようです."
+    ]
   },
   {
     "id": "b47-73",
@@ -2408,7 +2912,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "今[いま]にも + V-ます + そうです (Bab 43) menyatakan sesuatu yang tampak hampir sekali terjadi dari penglihatan awan gelap: 降[ふ]りそうです. Sebaliknya 降[ふ]る そうです adalah kabar dari pihak lain."
+    "explain": "今[いま]にも + V-ます + そうです (Bab 43) menyatakan sesuatu yang tampak hampir sekali terjadi dari penglihatan awan gelap: 降[ふ]りそうです. Sebaliknya 降[ふ]る そうです adalah kabar dari pihak lain.",
+    "quickAnswer": "「今にも + V-ます + そうです」 (Bab 43) = tampak hampir saja terjadi.",
+    "optionExplains": [
+      "Salah: 降る そうです adalah kabar berita ('katanya akan turun'), tidak cocok dengan tanda awan gelap & 今にも.",
+      "Benar: 今にも berpasangan dengan kesan visual Bab 43 (V-ます + そうです) → 降りそうです.",
+      "Salah: 降った ようです berarti 'sepertinya sudah turun' (lampau), bertentangan dengan 今にも.",
+      "Salah: 降る ようです tidak membentuk ungkapan 'hampir saja turun saat ini' bersama 今にも."
+    ]
   },
   {
     "id": "b47-74",
@@ -2441,7 +2952,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena mengutip prakiraan cuaca (天気予報[てんきよほう]によると), gunakan Bentuk Biasa + そうです (Bab 47): 降[ふ]る そうです."
+    "explain": "Karena mengutip prakiraan cuaca (天気予報[てんきよほう]によると), gunakan Bentuk Biasa + そうです (Bab 47): 降[ふ]る そうです.",
+    "quickAnswer": "Kutipan 「天気予報によると」 → kabar angin Bab 47 「降る そうです」.",
+    "optionExplains": [
+      "Benar: Sumber resmi 天気予報によると memakai Bentuk Biasa + そうです → 降る そうです.",
+      "Salah: 降りそうです adalah kesan visual mata sendiri, bukan kutipan prakiraan cuaca.",
+      "Salah: 降る ようです adalah dugaan pribadi, tidak cocok dengan ～によると.",
+      "Salah: 降った ようです bermakna lampau dan berupa dugaan pribadi."
+    ]
   },
   {
     "id": "b47-75",
@@ -2474,7 +2992,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Kesimpulan pribadi berdasarkan bukti tidak langsung (orang-orang melepas mantel) memakai ～ようです: 暖[あたた]かい ようです ('sepertinya sudah hangat')."
+    "explain": "Kesimpulan pribadi berdasarkan bukti tidak langsung (orang-orang melepas mantel) memakai ～ようです: 暖[あたた]かい ようです ('sepertinya sudah hangat').",
+    "quickAnswer": "Dugaan pribadi dari bukti tidak langsung (orang lepas mantel): 「暖かい ようです」.",
+    "optionExplains": [
+      "Salah: 暖かそうです adalah kesan visual langsung pada bendanya, kurang pas untuk menyimpulkan suhu luar dari orang lepas mantel.",
+      "Salah: 暖かい そうです berarti kabar dari orang lain ('katanya hangat'), padahal pembicara menyimpulkan sendiri.",
+      "Benar: どうやら + kesimpulan pribadi dari bukti pengamatan memakai ～ようです → 暖かい ようです.",
+      "Salah: KS-い 暖かい tidak boleh ditambah だ (暖かいだ salah)."
+    ]
   },
   {
     "id": "b47-76",
@@ -2507,7 +3032,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk KS-な 親切[しんせつ]: (1) Visual = 親切[しんせつ]そうです (tanpa な/だ), (2) Hearsay = 親切[しんせつ]だ そうです (wajib だ), (3) Dugaan = 親切[しんせつ]な ようです (wajib な)."
+    "explain": "Untuk KS-な 親切[しんせつ]: (1) Visual = 親切[しんせつ]そうです (tanpa な/だ), (2) Hearsay = 親切[しんせつ]だ そうです (wajib だ), (3) Dugaan = 親切[しんせつ]な ようです (wajib な).",
+    "quickAnswer": "KS-な 親切: Visual 親切そう / Hearsay 親切だそう / Dugaan 親切なよう.",
+    "optionExplains": [
+      "Salah: Urutan tertukar — 親切だそうです adalah hearsay (bukan visual).",
+      "Salah: Urutan kedua dan ketiga tertukar antara ようだ dan hearsay そうだ.",
+      "Salah: KS-な tidak memakai な sebelum そうです (visual) dan tidak memakai の sebelum ようです.",
+      "Benar: Visual = 親切そうです, Hearsay = 親切だそうです (pakai だ), Dugaan = 親切なようです (pakai な)."
+    ]
   },
   {
     "id": "b47-77",
@@ -2540,7 +3072,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena merupakan kabar angin dari sekretaris (～によると), KS-な 暇[ひま] wajib memakai だ: 暇[ひま]だ そうです."
+    "explain": "Karena merupakan kabar angin dari sekretaris (～によると), KS-な 暇[ひま] wajib memakai だ: 暇[ひま]だ そうです.",
+    "quickAnswer": "Kabar angin dari sekretaris untuk KS-な 「暇」: wajib pakai だ → 暇だ そうです.",
+    "optionExplains": [
+      "Benar: Kabar dari sekretaris (秘書の 話によると) untuk KS-な memakai だ → 暇だ そうです.",
+      "Salah: 暇そうです adalah kesan visual ('kelihatannya senggang'), bukan kutipan dari sekretaris.",
+      "Salah: 暇な そうです keliru karena sebelum hearsay そうです memakai だ, bukan な.",
+      "Salah: 暇の ようです salah dua kali: KS-な memakai な sebelum ようです, dan konteks ini kabar berita."
+    ]
   },
   {
     "id": "b47-78",
@@ -2573,7 +3112,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Ketika melihat langsung toko yang sepi lalu memberi kesan visual bahwa makanannya kelihatannya tidak enak, gunakan Bab 43 bentuk negatif さそう: おいしく なさそうです (atau dugaan おいしく ない ようです)."
+    "explain": "Ketika melihat langsung toko yang sepi lalu memberi kesan visual bahwa makanannya kelihatannya tidak enak, gunakan Bab 43 bentuk negatif さそう: おいしく なさそうです (atau dugaan おいしく ない ようです).",
+    "quickAnswer": "Negatif visual Bab 43 untuk KS-い: buang い + 「なさそうです」.",
+    "optionExplains": [
+      "Salah: おいしくないそうです adalah kabar dari orang lain ('katanya tidak enak'), bukan kesan melihat toko sepi.",
+      "Benar: Kesan visual negatif melihat toko tanpa satu pun tamu memakai Bab 43: おいしく なさそうです.",
+      "Salah: おいしなようです salah konjugasi negatif KS-い.",
+      "Salah: Bentuk おいしくない tidak pernah ditambah だ sebelum そうです."
+    ]
   },
   {
     "id": "b47-79",
@@ -2606,7 +3152,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata Benda tidak boleh langsung ditempelkan ke visual ～そうです (*風邪[かぜ]そうです salah). Untuk dugaan berdasar gejala/tanda fisik (apalagi dengan どうも), gunakan N + の + ようです → 風邪[かぜ]の ようです."
+    "explain": "Kata Benda tidak boleh langsung ditempelkan ke visual ～そうです (*風邪[かぜ]そうです salah). Untuk dugaan berdasar gejala/tanda fisik (apalagi dengan どうも), gunakan N + の + ようです → 風邪[かぜ]の ようです.",
+    "quickAnswer": "Kata Benda 「風邪」 tidak bisa memakai visual そう; gunakan 「風邪の ようです」.",
+    "optionExplains": [
+      "Salah: Kata benda tidak boleh disambung ke kesan visual ～そうです (*風邪そうです tidak ada).",
+      "Benar: Dugaan dari gejala fisik (suara serak, wajah merah) + どうも memakai N + の + ようです.",
+      "Salah: だ tidak dipakai sebelum ようです (風邪だ ようです salah).",
+      "Salah: な hanya untuk KS-な, sedangkan 風邪 adalah Kata Benda."
+    ]
   },
   {
     "id": "b47-80",
@@ -2639,7 +3192,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena pembicara menyimpulkan sendiri dari bau asap dan bunyi sirene (bukan mendengar cerita orang), wajib memakai dugaan ～ようです: 起[お]きた ようです."
+    "explain": "Karena pembicara menyimpulkan sendiri dari bau asap dan bunyi sirene (bukan mendengar cerita orang), wajib memakai dugaan ～ようです: 起[お]きた ようです.",
+    "quickAnswer": "Menyimpulkan sendiri dari bau asap & bunyi sirene memakai 「～ようです」.",
+    "optionExplains": [
+      "Salah: 起きた そうです berarti mendengar kabar dari orang lain, bukan menyimpulkan dari asap & sirene.",
+      "Salah: 起きそうです berarti 'kelihatannya hampir terjadi', padahal bau asap dan sirene menandakan sudah terjadi.",
+      "Benar: Kesimpulan pribadi dari bau asap dan bunyi sirene memakai V-た + ようです → 起きた ようです.",
+      "Salah: 起きる そうです berarti kabar dari pihak lain bahwa akan terjadi kebakaran."
+    ]
   },
   {
     "id": "b47-81",
@@ -2671,7 +3231,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Di awal Kaiwa Bab 47, Takahashi berkata: 「総務部[そうむぶ]の 鈴木[すずき]さん、先月[せんげつ] 婚約[こんやく]した そうですよ。」 (katanya bertunangan bulan lalu)."
+    "explain": "Di awal Kaiwa Bab 47, Takahashi berkata: 「総務部[そうむぶ]の 鈴木[すずき]さん、先月[せんげつ] 婚約[こんやく]した そうですよ。」 (katanya bertunangan bulan lalu).",
+    "quickAnswer": "Di Kaiwa Bab 47, Takahashi mengabarkan Suzuki baru bertunangan: 「婚約した そうですよ」.",
+    "optionExplains": [
+      "Salah: Dalam dialog Bab 47 topiknya pertunangan (婚約), bukan kelihatan akan menikah.",
+      "Benar: Takahashi membuka gosip kantor: 「鈴木さん、先月 婚約した そうですよ」.",
+      "Salah: Dalam Kaiwa Bab 47 bukan kabar putus/berpisah, melainkan pertunangan.",
+      "Salah: Mengutip kabar yang didengar dari Tanaka memakai そうです, bukan ようです."
+    ]
   },
   {
     "id": "b47-82",
@@ -2703,7 +3270,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Watanabe terkejut karena sama sekali belum tahu: 「えっ、本当[ほんとう]ですか。全然[ぜんぜん] 知[し]りませんでした。お 相手[あいて]は どんな 人[ひと]なんですか。」"
+    "explain": "Watanabe terkejut karena sama sekali belum tahu: 「えっ、本当[ほんとう]ですか。全然[ぜんぜん] 知[し]りませんでした。お 相手[あいて]は どんな 人[ひと]なんですか。」",
+    "quickAnswer": "Respons terkejut Watanabe di Kaiwa Bab 47: 「えっ、本当ですか。全然 知りませんでした。」",
+    "optionExplains": [
+      "Salah: Watanabe justru sama sekali belum mengetahui berita pertunangan tersebut.",
+      "Salah: Kabarnya adalah pertunangan, bukan perpisahan.",
+      "Benar: Sesuai Kaiwa Bab 47, Watanabe terkejut dan berkata belum tahu sama sekali.",
+      "Salah: Watanabe menanyakan 「お 相手は どんな 人なんですか」, bukan langsung menebak direktur."
+    ]
   },
   {
     "id": "b47-83",
@@ -2735,7 +3309,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Watanabe bertanya dengan sopan menggunakan prefiks お: 「お 相手[あいて]は どんな 人[ひと]なんですか。」 ('Pasangannya orang seperti apa?')."
+    "explain": "Watanabe bertanya dengan sopan menggunakan prefiks お: 「お 相手[あいて]は どんな 人[ひと]なんですか。」 ('Pasangannya orang seperti apa?').",
+    "quickAnswer": "Di Kaiwa Bab 47, Watanabe bertanya sopan tentang tunangan dengan 「お 相手」.",
+    "optionExplains": [
+      "Benar: Watanabe bertanya: 「お 相手は どんな 人なんですか」 ('Pasangannya orang seperti apa?').",
+      "Salah: お客 berarti tamu/pelanggan, bukan pasangan tunangan.",
+      "Salah: お祝い berarti ucapan selamat/perayaan.",
+      "Salah: お礼 berarti ucapan terima kasih."
+    ]
   },
   {
     "id": "b47-84",
@@ -2767,7 +3348,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam dialog Kaiwa Bab 47: 「田中[たなか]さんの 話[はなし]によると、大学[だいがく]の ときに 知[し]り 合[あ]った 先生[せんせい]だ そうです。」 Kata benda 先生[せんせい] wajib memakai だ sebelum そうです."
+    "explain": "Dalam dialog Kaiwa Bab 47: 「田中[たなか]さんの 話[はなし]によると、大学[だいがく]の ときに 知[し]り 合[あ]った 先生[せんせい]だ そうです。」 Kata benda 先生[せんせい] wajib memakai だ sebelum そうです.",
+    "quickAnswer": "Di Kaiwa Bab 47, tunangan Suzuki katanya guru: 「先生だ そうです」 (wajib だ).",
+    "optionExplains": [
+      "Salah: Kata benda 先生 wajib menyertakan だ sebelum そうです (kabar angin).",
+      "Salah: Karena mengutip cerita Tanaka (田中さんの話によると), harus そうです, bukan ようです.",
+      "Salah: 先生な salah karena kata benda memakai だ sebelum hearsay そうです.",
+      "Benar: Dalam Kaiwa Bab 47, Takahashi berkata: 「大学の ときに 知り合った 先生だ そうです」."
+    ]
   },
   {
     "id": "b47-85",
@@ -2799,7 +3387,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Takahashi menyebut sumbernya 「田中[たなか]さんの 話[はなし]によると」 dan mereka berkenalan saat masa kuliah: 「大学[だいがく]の ときに 知[し]り 合[あ]った 先生[せんせい]だ そうです」."
+    "explain": "Takahashi menyebut sumbernya 「田中[たなか]さんの 話[はなし]によると」 dan mereka berkenalan saat masa kuliah: 「大学[だいがく]の ときに 知[し]り 合[あ]った 先生[せんせい]だ そうです」.",
+    "quickAnswer": "Sumber berita adalah 田中さん; Suzuki dan tunangannya berkenalan di 大学.",
+    "optionExplains": [
+      "Salah: Bukan dari Watanabe, dan perkenalannya bukan di kantor 総務部.",
+      "Salah: Bukan dari Suzuki langsung, dan bukan berkenalan di Kyoto (Kyoto adalah tempat nikahnya).",
+      "Benar: Sesuai dialog, info berasal dari 田中さん dan mereka berkenalan saat masa kuliah di 大学.",
+      "Salah: Direktur perusahaan (社長) tidak disebut sebagai sumber info maupun tempat perkenalan."
+    ]
   },
   {
     "id": "b47-86",
@@ -2831,7 +3426,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Watanabe memakai kesan visual Bab 43 sebagai modifikator kata benda: 「とても 幸[しあわ]せそうな 顔[かお]を しているんですね」 ('pantas wajahnya kelihatan bahagia sekali')."
+    "explain": "Watanabe memakai kesan visual Bab 43 sebagai modifikator kata benda: 「とても 幸[しあわ]せそうな 顔[かお]を しているんですね」 ('pantas wajahnya kelihatan bahagia sekali').",
+    "quickAnswer": "Pengamatan visual wajah Suzuki di Kaiwa Bab 47: 「幸せそうな 顔を している」.",
+    "optionExplains": [
+      "Benar: Kesan visual sebagai pewatas nomina dari KS-な 幸せ memakai そうな → 幸せそうな 顔.",
+      "Salah: Kesan visual Bab 43 tidak memakai だ sebelum そう (幸せだそうな salah).",
+      "Salah: 怖そうな berarti 'wajah kelihatan seram', bertentangan dengan konteks kabar bahagia.",
+      "Salah: ひどそうな berarti 'wajah kelihatan parah/kejam'."
+    ]
   },
   {
     "id": "b47-87",
@@ -2863,7 +3465,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Takahashi berkata: 「どうも 京都[きょうと]で する ようですよ」 ('sepertinya akan diadakan di Kyoto')."
+    "explain": "Takahashi berkata: 「どうも 京都[きょうと]で する ようですよ」 ('sepertinya akan diadakan di Kyoto').",
+    "quickAnswer": "Di Kaiwa Bab 47, Takahashi menduga lokasi pernikahan dengan 「どうも 京都で する ようですよ」.",
+    "optionExplains": [
+      "Salah: ちょうど berarti 'pas/tepat sekali', tidak berpasangan dengan dugaan ～ようです.",
+      "Benar: Sesuai dialog Bab 47: 「どうも 京都で する ようですよ」 ('sepertinya diadakan di Kyoto').",
+      "Salah: ぜひ berarti 'pasti/mohon sekali', untuk ajakan atau harapan.",
+      "Salah: きっと berarti 'pasti', kurang pas dengan penutup lunak ～ようです dalam dialog asli."
+    ]
   },
   {
     "id": "b47-88",
@@ -2895,7 +3504,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "Takahashi menyampaikan: 「結婚式[けっこんしき]は 来年[らいねん]の 春[はる] らしいですが、どうも 京都[きょうと]で する ようですよ。」"
+    "explain": "Takahashi menyampaikan: 「結婚式[けっこんしき]は 来年[らいねん]の 春[はる] らしいですが、どうも 京都[きょうと]で する ようですよ。」",
+    "quickAnswer": "Di Kaiwa Bab 47, pernikahan Suzuki kemungkinan musim semi tahun depan (来年の 春) di 京都.",
+    "optionExplains": [
+      "Salah: Bukan musim gugur tahun ini dan bukan di Tokyo.",
+      "Salah: Bukan bulan depan dan bukan di Osaka.",
+      "Salah: Bukan musim panas dan bukan di Kobe.",
+      "Benar: Takahashi berkata: 「結婚式は 来年の 春 らしいですが、どうも 京都で する ようですよ」."
+    ]
   },
   {
     "id": "b47-89",
@@ -2927,7 +3543,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Tepuk tangan (拍手[はくしゅ]) termasuk bunyi benda/tepukan sehingga memakai 拍手[はくしゅ]の 音[おと]が しますね."
+    "explain": "Tepuk tangan (拍手[はくしゅ]) termasuk bunyi benda/tepukan sehingga memakai 拍手[はくしゅ]の 音[おと]が しますね.",
+    "quickAnswer": "Tepuk tangan (拍手) memakai partikel が dan 音: 「拍手の 音が します」.",
+    "optionExplains": [
+      "Benar: Di Kaiwa Bab 47, Watanabe berkata: 「会議室の ほうから 拍手の 音が しますね」.",
+      "Salah: Tepuk tangan adalah bunyi benda/tangan (音), bukan suara vokal (声).",
+      "Salah: においがします berarti tercium bau.",
+      "Salah: Pola indera memakai partikel が, bukan を (音をします salah)."
+    ]
   },
   {
     "id": "b47-90",
@@ -2959,7 +3582,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "Mendengar tepuk tangan dari ruang rapat, Takahashi menyimpulkan: 「みんな もう 集[あつ]まって お 祝[いわ]いを している ようです」 ('tampaknya semua sudah berkumpul merayakan ucapan selamat')."
+    "explain": "Mendengar tepuk tangan dari ruang rapat, Takahashi menyimpulkan: 「みんな もう 集[あつ]まって お 祝[いわ]いを している ようです」 ('tampaknya semua sudah berkumpul merayakan ucapan selamat').",
+    "quickAnswer": "Penutup Kaiwa Bab 47: 「みんな もう 集まって お 祝いを している ようです」.",
+    "optionExplains": [
+      "Salah: 別かれて berarti berpisah, bertentangan dengan suasana pesta ucapan selamat.",
+      "Benar: Takahashi berkata semua orang tampaknya sudah berkumpul (集まって) merayakan di ruang rapat.",
+      "Salah: 比べて berarti membandingkan.",
+      "Salah: 知り合って berarti saling berkenalan."
+    ]
   },
   {
     "id": "b47-91",
@@ -2992,7 +3622,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "「集まります」 dibaca あつまります (intransitif, 'berkumpul'). On'yomi-nya adalah シュウ (seperti 集合[しゅうごう])."
+    "explain": "「集まります」 dibaca あつまります (intransitif, 'berkumpul'). On'yomi-nya adalah シュウ (seperti 集合[しゅうごう]).",
+    "quickAnswer": "「集まります」 dibaca あつまります (intransitif: berkumpul).",
+    "optionExplains": [
+      "Salah: あつめます adalah bacaan untuk transitif 集めます ('mengumpulkan').",
+      "Salah: わかります adalah bacaan untuk 分かります ('mengerti') atau 別れます ('berpisah' = わかれます).",
+      "Salah: しゅう adalah on'yomi kanji 集 (seperti 集合), tidak dipakai pada 集まります.",
+      "Benar: 集まります (intransitif) dibaca あつまります."
+    ]
   },
   {
     "id": "b47-92",
@@ -3025,7 +3662,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "「別れます」 dibaca わかれます ('berpisah'). Hati-hati jangan tertukar dengan わかります ('mengerti')."
+    "explain": "「別れます」 dibaca わかれます ('berpisah'). Hati-hati jangan tertukar dengan わかります ('mengerti').",
+    "quickAnswer": "「別れます」 dibaca わかれます ('berpisah'), jangan tertukar わかります.",
+    "optionExplains": [
+      "Salah: べつ adalah on'yomi kanji 別 (seperti 特別), bukan bacaan kata kerja 別れます.",
+      "Salah: Tidak ada bacaan わかれられます di sini (konjugasi keliru).",
+      "Benar: 別れます dibaca わかれます ('berpisah').",
+      "Salah: はなれます adalah bacaan untuk kanji 離れます ('menjauh/terpisah jarak')."
+    ]
   },
   {
     "id": "b47-93",
@@ -3058,7 +3702,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam ungkapan indera Bab 47: 音[おと]が します (bunyi benda), 声[こえ]が します (suara manusia/hewan), dan 味[あじ]が します (rasa). Sedangkan におい biasanya ditulis hiragana di level N4."
+    "explain": "Dalam ungkapan indera Bab 47: 音[おと]が します (bunyi benda), 声[こえ]が します (suara manusia/hewan), dan 味[あじ]が します (rasa). Sedangkan におい biasanya ditulis hiragana di level N4.",
+    "quickAnswer": "Kun'yomi tiga indera: 音 = おと, 声 = こえ, 味 = あじ.",
+    "optionExplains": [
+      "Salah: Urutan pertama dan kedua tertukar antara こえ (声) dan おと (音).",
+      "Salah: におい bukan bacaan kanji 声 (声 dibaca こえ).",
+      "Benar: 音 (おと), 声 (こえ), 味 (あじ) sesuai pola 音が/声が/味が します.",
+      "Salah: おん dan せい adalah bacaan on'yomi dalam kata majemuk (seperti 音楽/音声), bukan saat berdiri sendiri."
+    ]
   },
   {
     "id": "b47-94",
@@ -3091,7 +3742,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 1,
-    "explain": "「怖い」 dibaca こわい (怖 = こわ, artinya menakutkan / seram)."
+    "explain": "「怖い」 dibaca こわい (怖 = こわ, artinya menakutkan / seram).",
+    "quickAnswer": "「怖い」 dibaca こわい ('menakutkan / seram').",
+    "optionExplains": [
+      "Salah: ひどい ditulis hiragana atau 酷い ('parah/kejam'), bukan kanji 怖い.",
+      "Benar: 怖い dibaca こわい (kun'yomi 怖 = こわ).",
+      "Salah: おもい adalah bacaan untuk 重い ('berat') atau 思い.",
+      "Salah: あぶない adalah bacaan untuk 危ない ('berbahaya')."
+    ]
   },
   {
     "id": "b47-95",
@@ -3124,7 +3782,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "「天気予報」 dibaca てんきよほう (予 = よ pendek, 報 = ほう panjang)."
+    "explain": "「天気予報」 dibaca てんきよほう (予 = よ pendek, 報 = ほう panjang).",
+    "quickAnswer": "「天気予報」 dibaca てんきよほう (予 = よ pendek, 報 = ほう panjang).",
+    "optionExplains": [
+      "Salah: 報 memiliki vokal panjang ほう, bukan pendek よほ.",
+      "Salah: 予 memiliki vokal pendek よ, bukan panjang よう.",
+      "Salah: 報 dibaca ほう tanpa tenten (bukan ぼう).",
+      "Benar: 天気予報 dibaca てんきよほう (よ pendek, ほう panjang)."
+    ]
   },
   {
     "id": "b47-96",
@@ -3157,7 +3822,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "「賛成」 dibaca さんせい (tanpa tenten) dan 「反対」 dibaca はんたい (反 = はん, 対 = たい)."
+    "explain": "「賛成」 dibaca さんせい (tanpa tenten) dan 「反対」 dibaca はんたい (反 = はん, 対 = たい).",
+    "quickAnswer": "「賛成」 = さんせい; 「反対」 = はんたい.",
+    "optionExplains": [
+      "Benar: 賛成 dibaca さんせい (tanpa tenten) dan 反対 dibaca はんたい.",
+      "Salah: 賛 dalam 賛成 tidak memakai tenten (bukan ざん) dan 対 adalah たい (bukan だい).",
+      "Salah: 成 dalam 賛成 dibaca せい (bukan ぜい) dan 反 adalah はん (bukan ばん).",
+      "Salah: 反 dalam 反対 dibaca はん, bukan かん."
+    ]
   },
   {
     "id": "b47-97",
@@ -3190,7 +3862,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "「婚約」 dibaca こんやく (婚 = こん, 約 = やく, artinya pertunangan)."
+    "explain": "「婚約」 dibaca こんやく (婚 = こん, 約 = やく, artinya pertunangan).",
+    "quickAnswer": "「婚約」 dibaca こんやく ('pertunangan').",
+    "optionExplains": [
+      "Salah: けっこん adalah bacaan untuk 結婚 ('pernikahan'), bukan 婚約.",
+      "Salah: 約 dalam 婚約 dibaca やく lengkap, bukan や.",
+      "Salah: 婚 dibaca こん tanpa tenten (bukan ごん).",
+      "Benar: 婚約 dibaca こんやく (婚 = こん, 約 = やく)."
+    ]
   },
   {
     "id": "b47-98",
@@ -3223,7 +3902,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 0,
-    "explain": "Aturan emas Bab 47: 「～によると」 mengutip sumber pihak lain dan berpasangan dengan kabar angin 「～そうです」 (寒[さむ]い そうです). Pola 「～ようです」 adalah kesimpulan pribadi dari indera pembicara, bukan kutipan berita."
+    "explain": "Aturan emas Bab 47: 「～によると」 mengutip sumber pihak lain dan berpasangan dengan kabar angin 「～そうです」 (寒[さむ]い そうです). Pola 「～ようです」 adalah kesimpulan pribadi dari indera pembicara, bukan kutipan berita.",
+    "quickAnswer": "「～によると」 mengutip berita (wajib ～そうです), bukan dugaan pribadi 「～ようです」.",
+    "optionExplains": [
+      "Benar: ～によると menuntut kabar angin ～そうです (寒いそうです), bukan dugaan pribadi ～ようです.",
+      "Salah: Kata sifat 寒い sangat lazim dipakai dalam konteks prakiraan cuaca.",
+      "Salah: 明日 merujuk masa depan sehingga tidak mungkin memakai bentuk lampau 寒かった.",
+      "Salah: Aturan membuang い hanya untuk kesan visual Bab 43, bukan sebelum ようです."
+    ]
   },
   {
     "id": "b47-99",
@@ -3256,7 +3942,14 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 2,
-    "explain": "「祝日[しゅくじつ]だ そうです」 benar karena Kata Benda wajib memakai 「だ」 sebelum そうです (hearsay). Opsi 1 salah karena hilang 「だ」 (*暇[ひま]そうです berarti 'kelihatan senggang', bertentangan dengan 話[はなし]によると); opsi 2 salah karena どうも + bukti harus 「ようです」; opsi 4 salah karena sebelum ようです kata benda wajib pakai 「の」 (風邪[かぜ]の ようです)."
+    "explain": "「祝日[しゅくじつ]だ そうです」 benar karena Kata Benda wajib memakai 「だ」 sebelum そうです (hearsay). Opsi 1 salah karena hilang 「だ」 (*暇[ひま]そうです berarti 'kelihatan senggang', bertentangan dengan 話[はなし]によると); opsi 2 salah karena どうも + bukti harus 「ようです」; opsi 4 salah karena sebelum ようです kata benda wajib pakai 「の」 (風邪[かぜ]の ようです).",
+    "quickAnswer": "N + だ + そうです benar (祝日だ そうです); N + の + ようです.",
+    "optionExplains": [
+      "Salah: Setelah 話によると harusnya pakai だ (暇だそうです); 暇そうです bermakna visual.",
+      "Salah: Penanda どうも + bukti indera menuntut ようです (寝たようです), bukan そうです.",
+      "Benar: ニュースによると + Kata Benda 祝日 wajib memakai だ → 祝日だ そうです.",
+      "Salah: Sebelum ようです, Kata Benda wajib memakai の (風邪のようです), bukan だ."
+    ]
   },
   {
     "id": "b47-100",
@@ -3289,6 +3982,13 @@ window.MNN_N4_BANK[47] = [
       }
     ],
     "answer": 3,
-    "explain": "「足音[あしおと]が します」 memakai partikel が dan 音[おと] untuk bunyi langkah kaki sehingga 100% benar. Opsi 1 salah partikel (*を します); opsi 2 salah karena sirene mobil patroli adalah 音[おと], bukan 声[こえ]; opsi 3 salah karena suara guru adalah 声[こえ], bukan 音[おと]."
+    "explain": "「足音[あしおと]が します」 memakai partikel が dan 音[おと] untuk bunyi langkah kaki sehingga 100% benar. Opsi 1 salah partikel (*を します); opsi 2 salah karena sirene mobil patroli adalah 音[おと], bukan 声[こえ]; opsi 3 salah karena suara guru adalah 声[こえ], bukan 音[おと].",
+    "quickAnswer": "「足音が します」 benar: partikel が + 音 untuk bunyi langkah kaki.",
+    "optionExplains": [
+      "Salah: Ungkapan indera wajib memakai partikel が (においがします), bukan を.",
+      "Salah: Bunyi mobil patroli adalah bunyi benda/sirene (音), bukan suara makhluk hidup (声).",
+      "Salah: Suara guru berbicara adalah suara manusia (声), bukan bunyi benda (音).",
+      "Benar: Langkah kaki (足音) memakai 音 dan partikel yang benar adalah が → 足音が します."
+    ]
   }
 ];

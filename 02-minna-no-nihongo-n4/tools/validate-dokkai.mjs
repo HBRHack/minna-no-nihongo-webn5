@@ -54,7 +54,15 @@ for (let b = 26; b <= 50; b++) {
     if (!Array.isArray(q.options) || q.options.length !== 4 || q.options.some((o) => typeof o !== "string" || !o.trim())) problems.push(`${q.id}: options harus 4 string`);
     else if (new Set(q.options).size !== 4) problems.push(`${q.id}: opsi duplikat`);
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer > 3) problems.push(`${q.id}: answer tidak valid`);
-    if (!q.prompt || !q.explain) problems.push(`${q.id}: prompt/explain kosong`);
+    if (!q.prompt || !q.promptId || !q.explain || !q.quickAnswer) {
+      problems.push(`${q.id}: prompt/promptId/explain/quickAnswer kosong`);
+    }
+    if (!Array.isArray(q.optionsId) || q.optionsId.length !== 4 || q.optionsId.some((o) => typeof o !== "string" || !o.trim())) {
+      problems.push(`${q.id}: optionsId harus 4 string terjemahan Indonesia`);
+    }
+    if (!Array.isArray(q.optionExplains) || q.optionExplains.length !== 4 || q.optionExplains.some((o) => typeof o !== "string" || !o.trim())) {
+      problems.push(`${q.id}: optionExplains harus 4 string analisis opsi`);
+    }
     checkFurigana(`${q.id} prompt`, q.prompt || "");
     (q.options || []).forEach((o, oi) => checkFurigana(`${q.id} opsi ${oi + 1}`, o));
   });

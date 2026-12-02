@@ -1372,3 +1372,460 @@ rt {
   padding: 5px 10px;
   font-size: 12.5px;
 }
+
+/* N4 Upgrade: Jawaban Cepat + A/B/C/D Breakdown, Kanji Write Canvas, & Mensetsu Red Flag */
+.explain-box {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-paper-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.explain-box.is-wrong-state {
+  border-color: var(--zone-red-border);
+}
+.quick-answer-pill {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.explain-main-text {
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.explain-breakdown summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  user-select: none;
+}
+.opt-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.opt-exp-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 13px;
+}
+.opt-exp-item.is-correct {
+  border-color: var(--zone-green-border);
+  background: var(--zone-green-bg);
+}
+.opt-exp-item.is-picked-wrong {
+  border-color: var(--zone-red-border);
+  background: var(--zone-red-bg);
+}
+.opt-exp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-weight: 700;
+}
+.opt-exp-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--color-paper-muted);
+  border: 1px solid var(--color-border-strong);
+  font-size: 11.5px;
+}
+.opt-exp-jp {
+  font-family: var(--font-jp);
+  font-size: 14.5px;
+}
+.opt-exp-romaji {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  font-weight: 500;
+}
+.opt-exp-badge {
+  margin-left: auto;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.opt-exp-badge.is-correct { color: var(--zone-green-fg); }
+.opt-exp-badge.is-picked-wrong, .opt-exp-badge.is-wrong { color: var(--zone-red-fg); }
+.opt-exp-text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: var(--color-ink);
+  line-height: 1.45;
+}
+
+.kanji-write-grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 10px;
+}
+@media (max-width: 780px) {
+  .kanji-write-grid { grid-template-columns: 1fr; }
+}
+.kanji-write-canvas-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.kanji-write-stage {
+  width: 254px;
+  height: 254px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--color-accent-border);
+  background:
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--color-border) 50%, transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--color-border) 50%, transparent calc(50% + 0.5px)),
+    var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+}
+.kw-char-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.kw-char-chip {
+  min-width: 40px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-paper-muted);
+  color: var(--color-ink);
+  font-family: var(--font-jp);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kw-char-chip.is-active {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+.kw-char-chip.is-done {
+  border-color: var(--zone-green-border);
+}
+.kw-char-chip sup {
+  font-size: 10px;
+  margin-left: 2px;
+  color: var(--zone-green-fg);
+}
+.mensetsu-redflag-card {
+  border-color: var(--zone-red-border);
+}
+.kanji-write-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kw-char-chip:disabled,
+.filter-chip:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* N4 Upgrade: Kotoba Multi-Card Flip Grid (Standar N5) & Dokkai Bahasa Indonesia */
+.kotoba-progress-box {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-muted);
+}
+.kotoba-grid-toolbar {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-muted);
+}
+.kotoba-search-input {
+  min-height: 36px;
+  min-width: 210px;
+  flex: 1 1 210px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: inherit;
+  font-size: 13px;
+}
+.kotoba-search-input:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+.kotoba-wave-banner {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--zone-green-border);
+  background: var(--zone-green-bg);
+  color: var(--zone-green-fg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+}
+.kotoba-multi-grid {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 12px;
+}
+.kotoba-multi-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.12s ease;
+}
+.kotoba-multi-card:hover {
+  border-color: var(--color-border-strong);
+}
+.kotoba-multi-card.is-flipped {
+  border-color: var(--color-accent-border);
+  background: var(--color-surface-elevated);
+}
+.kotoba-multi-card.is-mastered {
+  border-color: var(--zone-green-border);
+}
+.kotoba-multi-card.is-review {
+  border-color: var(--zone-amber-border);
+}
+.kotoba-multi-card.is-ed1-archive {
+  border-style: dashed;
+}
+.kotoba-card-face {
+  flex: 1;
+  min-height: 185px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+.kotoba-card-face:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+.kotoba-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-ink-subtle);
+}
+.kotoba-card-badge {
+  font-weight: 700;
+}
+.kotoba-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin: auto 0;
+}
+.kotoba-card-emoji-lg {
+  font-size: 38px;
+  line-height: 1.08;
+}
+.kotoba-card-emoji-md {
+  font-size: 26px;
+  line-height: 1.08;
+}
+.kotoba-card-jp {
+  font-family: var(--font-jp);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-ink);
+  line-height: 1.55;
+  word-break: break-word;
+}
+.kotoba-card-kanji {
+  font-family: var(--font-jp);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.kotoba-card-arti {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-accent);
+  line-height: 1.38;
+}
+.kotoba-card-hint {
+  text-align: center;
+  font-size: 11px;
+  color: var(--color-ink-subtle);
+}
+.tts-btn-sm {
+  min-width: 28px;
+  height: 26px;
+  padding: 2px 7px;
+  font-size: 12px;
+}
+.kotoba-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--color-border);
+  background: var(--color-paper-muted);
+}
+.kotoba-card-actions.has-write {
+  grid-template-columns: 1fr 1fr auto;
+}
+.kotoba-act-btn {
+  min-height: 36px;
+  padding: 6px 8px;
+  border: none;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.kotoba-act-btn + .kotoba-act-btn {
+  border-left: 1px solid var(--color-border);
+}
+.kotoba-act-btn.is-known:hover,
+.kotoba-act-btn.is-known.is-active {
+  background: var(--zone-green-bg);
+  color: var(--zone-green-fg);
+}
+.kotoba-act-btn.is-review:hover,
+.kotoba-act-btn.is-review.is-active {
+  background: var(--zone-amber-bg);
+  color: var(--zone-amber-fg);
+}
+.kotoba-act-btn.is-write {
+  padding: 6px 10px;
+}
+.kotoba-act-btn.is-write:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.kotoba-wave-nav {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.kotoba-wave-info {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.kotoba-table-row {
+  cursor: pointer;
+}
+.kotoba-table-row.is-mastered {
+  background: var(--zone-green-bg);
+}
+.kotoba-arti-masked {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--color-border-strong);
+  background: var(--color-paper-muted);
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+/* Dokkai Bahasa Indonesia */
+.dokkai-mode-bar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-muted);
+}
+.dokkai-line-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.dokkai-line-num {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+}
+.dokkai-id-text {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--color-paper-muted);
+  font-size: 13.5px;
+  color: var(--color-ink);
+  line-height: 1.5;
+}
+.dokkai-q-id {
+  margin-top: 4px;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  font-size: 13px;
+  color: var(--color-ink);
+}
+.dokkai-opt-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  flex: 1 1 auto;
+}
+.dokkai-opt-id {
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+}
+.opt-exp-id {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}

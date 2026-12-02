@@ -32,7 +32,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "運動[うんどう]します (Golongan III) berarti berolahraga atau menggerakkan badan. Sangat sering dipakai bersama frasa kesehatan seperti 「毎日[まいにち] 運動[うんどう]した ほうが いいです」."
+    "explain": "運動[うんどう]します (Golongan III) berarti berolahraga atau menggerakkan badan. Sangat sering dipakai bersama frasa kesehatan seperti 「毎日[まいにち] 運動[うんどう]した ほうが いいです」.",
+    "quickAnswer": "運動します (うんどうします) = berolahraga setiap pagi demi kesehatan.",
+    "optionExplains": [
+      "Benar! 運動[うんどう]します (Golongan III) berarti berolahraga, sangat cocok dengan 「健康[けんこう]のために」.",
+      "心配[しんぱい]します berarti 'khawatir/cemas', bukan aktivitas fisik pagi di taman.",
+      "失敗[しっぱい]します berarti 'gagal', tidak masuk akal dilakukan setiap pagi demi kesehatan.",
+      "無理[むり]を します berarti 'memaksakan diri', justru merusak kesehatan."
+    ]
   },
   {
     "id": "b32-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "成功[せいこう]します berarti berhasil atau sukses dalam suatu usaha, proyek, atau percobaan. Antonimnya adalah 失敗[しっぱい]します (gagal)."
+    "explain": "成功[せいこう]します berarti berhasil atau sukses dalam suatu usaha, proyek, atau percobaan. Antonimnya adalah 失敗[しっぱい]します (gagal).",
+    "quickAnswer": "成功しました (せいこうしました) = berhasil/sukses (lawan kata 失敗しました).",
+    "optionExplains": [
+      "曇[くも]りました berarti 'menjadi mendung', hanya dipakai untuk kondisi langit/cuaca.",
+      "Benar! 成功[せいこう]しました berarti 'telah berhasil/sukses' (proyek baru akhirnya berhasil).",
+      "冷[ひ]やしました berarti 'mendinginkan' (transitif dengan を), tidak cocok dengan subjek プロジェクトが.",
+      "やみました berarti 'berhenti/reda' khusus untuk hujan atau salju, bukan proyek."
+    ]
   },
   {
     "id": "b32-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "失敗[しっぱい]します (gagal) berkolokasi dengan partikel に untuk target ujian atau acara: 「試験[しけん]に 失敗[しっぱい]します」 (gagal dalam ujian)."
+    "explain": "失敗[しっぱい]します (gagal) berkolokasi dengan partikel に untuk target ujian atau acara: 「試験[しけん]に 失敗[しっぱい]します」 (gagal dalam ujian).",
+    "quickAnswer": "「試験に失敗する」: 失敗します (gagal) memakai partikel に.",
+    "optionExplains": [
+      "晴[は]れる berarti 'langit menjadi cerah', tidak cocok dengan partikel に dan ujian JLPT.",
+      "吹[ふ]く berarti 'angin bertiup', bukan tindakan yang terjadi pada ujian.",
+      "Benar! 失敗[しっぱい]する (bentuk kamus sebelum かもしれません) berarti gagal; 「試験[しけん]に 失敗[しっぱい]する」 = gagal ujian.",
+      "運動[うんどう]する berarti 'berolahraga', tidak cocok dengan kurang belajar dan ujian JLPT."
+    ]
   },
   {
     "id": "b32-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "合格[ごうかく]します berarti lulus ujian atau lolos seleksi. Sama seperti 失敗[しっぱい]します, objek ujiannya ditandai partikel に: 「試験[しけん]に 合格[ごうかく]します」."
+    "explain": "合格[ごうかく]します berarti lulus ujian atau lolos seleksi. Sama seperti 失敗[しっぱい]します, objek ujiannya ditandai partikel に: 「試験[しけん]に 合格[ごうかく]します」.",
+    "quickAnswer": "「試験に合格する」: 合格します (lulus ujian) memakai partikel に.",
+    "optionExplains": [
+      "続[つづ]く berarti 'berlanjut', tidak dipakai untuk hasil lulus seleksi ujian universitas.",
+      "治[なお]る berarti 'sembuh' dari penyakit, bukan lulus ujian masuk.",
+      "冷[ひ]やす berarti 'mendinginkan', transitif dengan を dan tidak nyambung dengan ujian.",
+      "Benar! 合格[ごうかく]する (sebelum でしょう) berarti lulus ujian/seleksi dengan partikel に."
+    ]
   },
   {
     "id": "b32-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "やみます (Golongan I) dipakai untuk fenomena alam yang turun dari langit seperti hujan atau salju yang berhenti/reda: 「雨[あめ]が やみます」."
+    "explain": "やみます (Golongan I) dipakai untuk fenomena alam yang turun dari langit seperti hujan atau salju yang berhenti/reda: 「雨[あめ]が やみます」.",
+    "quickAnswer": "「雨がやみます」: やみます khusus untuk hujan atau salju yang berhenti.",
+    "optionExplains": [
+      "Benar! やみます (Golongan I) khusus menyatakan hujan atau salju berhenti/reda: 「雨[あめ]が やみました」.",
+      "ひきました dipakai dalam kolokasi 「かぜを ひきます」 (masuk angin), bukan hujan berhenti.",
+      "吹[ふ]きました dipakai untuk angin bertiup (風[かぜ]が 吹[ふ]く), bukan hujan reda.",
+      "治[なお]りました berarti 'sembuh dari sakit', bukan hujan yang reda."
+    ]
   },
   {
     "id": "b32-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "晴[は]れます (Golongan II) berarti langit menjadi cerah tanpa mendung. Bentuk kamusnya adalah 晴[は]れる, dan kata bendanya adalah 晴[は]れ."
+    "explain": "晴[は]れます (Golongan II) berarti langit menjadi cerah tanpa mendung. Bentuk kamusnya adalah 晴[は]れる, dan kata bendanya adalah 晴[は]れ.",
+    "quickAnswer": "「空が晴れるでしょう」: 晴れます (Gol. II) = langit menjadi cerah.",
+    "optionExplains": [
+      "曇[くも]る berarti 'menjadi mendung', tidak kontras dengan hujan di pagi hari (`雨でしたが`).",
+      "Benar! 晴[は]れる (bentuk kamus 晴[は]れます, Golongan II) berarti langit menjadi cerah.",
+      "続[つづ]く berarti 'berlanjut', tidak pas dengan subjek 空[そら]が (langit) setelah pagi hujan.",
+      "やむ dipakai dengan subjek 雨[あめ]が ('hujan reda'), bukan 空[そら]が ('langit')."
+    ]
   },
   {
     "id": "b32-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "曇[くも]ります (Golongan I, bentuk kamus: 曇[くも]る) berarti langit menjadi mendung atau berawan. Bentuk kata bendanya adalah 曇[くも]り."
+    "explain": "曇[くも]ります (Golongan I, bentuk kamus: 曇[くも]る) berarti langit menjadi mendung atau berawan. Bentuk kata bendanya adalah 曇[くも]り.",
+    "quickAnswer": "「曇るかもしれません」: 曇ります (Gol. I) = menjadi mendung/berawan.",
+    "optionExplains": [
+      "晴[は]れる berarti 'menjadi cerah', maka tidak perlu terburu-buru memasukkan jemuran.",
+      "冷[ひ]やす berarti 'mendinginkan', bukan fenomena cuaca sore hari.",
+      "Benar! 曇[くも]る (bentuk kamus 曇[くも]ります) berarti mendung, alasan logis memasukkan jemuran.",
+      "治[なお]る berarti 'sembuh', bukan kondisi cuaca sore hari."
+    ]
   },
   {
     "id": "b32-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Kolokasi baku untuk angin bertiup adalah 「風[かぜ]が 吹[ふ]きます」 (bentuk て: 吹[ふ]いて). Jangan tertukar dengan 「かぜを ひきます」 (masuk angin)."
+    "explain": "Kolokasi baku untuk angin bertiup adalah 「風[かぜ]が 吹[ふ]きます」 (bentuk て: 吹[ふ]いて). Jangan tertukar dengan 「かぜを ひきます」 (masuk angin).",
+    "quickAnswer": "Kolokasi: 「風が吹く」 = angin bertiup (吹きます → 吹いています).",
+    "optionExplains": [
+      "ひいて berasal dari ひきます, kolokasinya 「かぜを ひく」 (masuk angin), bukan 風[かぜ]が (angin).",
+      "やんで berasal dari やみます ('hujan berhenti'), bukan untuk angin sejuk bertiup.",
+      "曇[くも]って berasal dari 曇[くも]ります ('mendung'), subjeknya langit/cuaca, bukan angin.",
+      "Benar! Kolokasi baku 'angin bertiup' adalah 「風[かぜ]が 吹[ふ]いて います」 (berbeda kanji dan verba dengan masuk angin)."
+    ]
   },
   {
     "id": "b32-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "治[なお]ります (Golongan I) berarti sembuh dari sakit atau luka. Untuk benda rusak yang kembali baik dipakai kanji 直[なお]ります (dibaca sama: なおります)."
+    "explain": "治[なお]ります (Golongan I) berarti sembuh dari sakit atau luka. Untuk benda rusak yang kembali baik dipakai kanji 直[なお]ります (dibaca sama: なおります).",
+    "quickAnswer": "「かぜが治る」: 治ります (なおります) = sembuh dari sakit.",
+    "optionExplains": [
+      "Benar! 治[なお]る (bentuk kamus 治[なお]ります) berarti sembuh dari sakit/flu setelah minum obat dan istirahat.",
+      "吹[ふ]く berarti 'angin bertiup', tidak dipakai dengan subjek かぜ (penyakit flu).",
+      "冷[ひ]やす berarti 'mendinginkan' (transitif), bukan sembuh dari flu.",
+      "晴[は]れる berarti 'cerah' untuk cuaca, bukan kesembuhan penyakit."
+    ]
   },
   {
     "id": "b32-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "直[なお]ります (intransitif) berarti sesuatu yang rusak (mesin, keran, saluran air) menjadi baik kembali setelah diperbaiki."
+    "explain": "直[なお]ります (intransitif) berarti sesuatu yang rusak (mesin, keran, saluran air) menjadi baik kembali setelah diperbaiki.",
+    "quickAnswer": "「水道が直る」: 直ります (なおります) = benda rusak kembali baik/berfungsi.",
+    "optionExplains": [
+      "成功[せいこう]する berarti 'berhasil/sukses' untuk rencana/usaha, bukan saluran air yang selesai diperbaiki.",
+      "Benar! 直[なお]る (intransitif) berarti kerusakan mesin/saluran air (水道[すいどう]) kembali normal.",
+      "ひく berarti 'menarik' atau dalam 'masuk angin', tidak cocok dengan 水道[すいどう]が.",
+      "続[つづ]ける berarti 'melanjutkan' (transitif dengan を), bukan kembali berfungsi."
+    ]
   },
   {
     "id": "b32-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "続[つづ]きます adalah kata kerja intransitif (Golongan I, bentuk て: 続[つづ]いて) yang memakai partikel が: 「熱[ねつ]が 続[つづ]きます」 (demamnya terus berlanjut). Jangan tertukar dengan transitif 続[つづ]けます (Bab 31)."
+    "explain": "続[つづ]きます adalah kata kerja intransitif (Golongan I, bentuk て: 続[つづ]いて) yang memakai partikel が: 「熱[ねつ]が 続[つづ]きます」 (demamnya terus berlanjut). Jangan tertukar dengan transitif 続[つづ]けます (Bab 31).",
+    "quickAnswer": "「熱が続いている」: 続きます (intransitif, Gol. I) → 続いて.",
+    "optionExplains": [
+      "続[つづ]けて berasal dari transitif 続[つづ]けます ('melanjutkan', wajib を), bukan subjek 熱[ねつ]が.",
+      "晴[は]れて berarti 'cerah', hanya untuk cuaca atau suasana hati, bukan demam 38 derajat.",
+      "Benar! 続[つづ]きます adalah intransitif (Golongan I, て-form: 続[つづ]いて) yang berpasangan dengan 熱[ねつ]が.",
+      "冷[ひ]やして berasal dari transitif 冷[ひ]やします ('mendinginkan'), tidak cocok dengan 熱[ねつ]が."
+    ]
   },
   {
     "id": "b32-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam bahasa Jepang, kolokasi baku untuk masuk angin/terserang flu ringan adalah 「かぜを ひきます」 (bentuk lampau: ひいた)."
+    "explain": "Dalam bahasa Jepang, kolokasi baku untuk masuk angin/terserang flu ringan adalah 「かぜを ひきます」 (bentuk lampau: ひいた).",
+    "quickAnswer": "Kolokasi: 「かぜをひく」 = masuk angin / terserang flu (lampau: ひいた).",
+    "optionExplains": [
+      "吹[ふ]いた berasal dari 吹[ふ]きます ('bertiup'), pasangannya 風[かぜ]が (angin), bukan かぜを (flu).",
+      "やんだ berasal dari やみます ('reda/berhenti'), bukan kata kerja untuk terkena flu.",
+      "した berarti 'melakukan', tidak dipakai untuk kolokasi masuk angin.",
+      "Benar! Kolokasi resmi 'masuk angin/flu ringan' adalah 「かぜを ひきます」 (bentuk た: ひいた)."
+    ]
   },
   {
     "id": "b32-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "冷[ひ]やします (Golongan I, bentuk た: 冷[ひ]やした) berarti mendinginkan atau mengompres dengan air dingin/es, misalnya saat kena luka bakar (やけど)."
+    "explain": "冷[ひ]やします (Golongan I, bentuk た: 冷[ひ]やした) berarti mendinginkan atau mengompres dengan air dingin/es, misalnya saat kena luka bakar (やけど).",
+    "quickAnswer": "「冷たい水で冷やしたほうがいい」: 冷やします = mendinginkan/mengompres.",
+    "optionExplains": [
+      "Benar! 冷[ひ]やします (Golongan I, bentuk た: 冷[ひ]やした) berarti mendinginkan luka bakar dengan air dingin.",
+      "治[なお]した berasal dari transitif 治[なお]します ('menyembuhkan/mengobati'), bukan tindakan mendinginkan dengan air.",
+      "吹[ふ]いた berarti 'bertiup' (intransitif), tidak bisa dipakai dengan air dingin pada luka bakar.",
+      "続[つづ]いた berarti 'berlanjut' (intransitif), tidak cocok dengan konteks luka bakar."
+    ]
   },
   {
     "id": "b32-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "無理[むり]を します berarti memaksakan diri melampaui batas kemampuan atau kondisi fisik. Nasihat 「無理[むり]を しない ほうが いいですよ」 artinya 'sebaiknya jangan memaksakan diri ya'."
+    "explain": "無理[むり]を します berarti memaksakan diri melampaui batas kemampuan atau kondisi fisik. Nasihat 「無理[むり]を しない ほうが いいですよ」 artinya 'sebaiknya jangan memaksakan diri ya'.",
+    "quickAnswer": "「無理をしないほうがいい」 = sebaiknya jangan memaksakan diri.",
+    "optionExplains": [
+      "運動[うんどう]しない berarti 'tidak berolahraga', kurang tepat dibanding larangan memaksakan diri saat demam.",
+      "Benar! 「無理[むり]を しない ほうが いいですよ」 = sebaiknya jangan memaksakan diri saat sedang demam.",
+      "合格[ごうかく]しない berarti 'tidak lulus', tidak masuk akal sebagai saran kesehatan.",
+      "心配[しんぱい]する adalah bentuk kamus ('khawatir'), secara tata bahasa juga salah di depan ほうが いい."
+    ]
   },
   {
     "id": "b32-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "十分[じゅうぶん]（な） adalah kata sifat な yang berarti cukup atau memadai, sehingga sebelum kata benda (睡眠[すいみん]) wajib memakai な: 十分[じゅうぶん]な."
+    "explain": "十分[じゅうぶん]（な） adalah kata sifat な yang berarti cukup atau memadai, sehingga sebelum kata benda (睡眠[すいみん]) wajib memakai な: 十分[じゅうぶん]な.",
+    "quickAnswer": "十分な (じゅうぶんな) + KB = cukup/memadai (kata sifat-な).",
+    "optionExplains": [
+      "おかしい berarti 'aneh/ganjil', tidak cocok dengan tidur sebelum ujian.",
+      "うるさい berarti 'berisik', tidak masuk akal menerangkan 睡眠[すいみん] (tidur).",
+      "Benar! 十分[じゅうぶん]な 睡眠[すいみん] berarti tidur yang cukup/memadai sebelum tes.",
+      "心配[しんぱい]な berarti 'mengkhawatirkan', bertentangan dengan saran menjaga kesiapan tes."
+    ]
   },
   {
     "id": "b32-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "おかしい (KS-い) berarti aneh, ganjil, atau lucu. Dalam konteks mesin atau kondisi tubuh, おかしい menunjukkan ada sesuatu yang tidak beres."
+    "explain": "おかしい (KS-い) berarti aneh, ganjil, atau lucu. Dalam konteks mesin atau kondisi tubuh, おかしい menunjukkan ada sesuatu yang tidak beres.",
+    "quickAnswer": "おかしい = aneh/tidak beres (untuk bunyi mesin yang ganjil).",
+    "optionExplains": [
+      "うるさい hanya berarti 'berisik/bising', sedangkan ちょっと ～んです untuk gejala aneh pada mesin lebih tepat おかしい.",
+      "十分[じゅうぶん]な adalah kata sifat-な ('cukup'), dan bentuk な tidak bisa langsung di depan んです.",
+      "重[おも]い berarti 'berat', tidak lazim menggambarkan bunyi mesin mobil.",
+      "Benar! おかしい berarti 'aneh/ada yang tidak beres' pada suara mesin mobil sejak kemarin."
+    ]
   },
   {
     "id": "b32-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "うるさい (KS-い) berarti berisik/bising (untuk suara) atau cerewet/mengganggu (untuk orang)."
+    "explain": "うるさい (KS-い) berarti berisik/bising (untuk suara) atau cerewet/mengganggu (untuk orang).",
+    "quickAnswer": "うるさい = berisik/bising (mengganggu konsentrasi belajar).",
+    "optionExplains": [
+      "Benar! うるさい berarti berisik/bising akibat pekerjaan konstruksi di dekat rumah sehingga tak bisa belajar.",
+      "おかしい berarti 'aneh/lucu', bukan alasan suara konstruksi mengganggu belajar.",
+      "涼[すず]しい berarti 'sejuk', kata sifat untuk suhu udara yang nyaman.",
+      "十分[じゅうぶん]だ berarti 'cukup', tidak menggambarkan kebisingan konstruksi."
+    ]
   },
   {
     "id": "b32-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "やけど berarti luka bakar dan berkolokasi dengan します: 「やけどを します」 (terkena luka bakar)."
+    "explain": "やけど berarti luka bakar dan berkolokasi dengan します: 「やけどを します」 (terkena luka bakar).",
+    "quickAnswer": "やけどをします = terkena luka bakar (karena tersiram air panas).",
+    "optionExplains": [
+      "せき berarti 'batuk' (berkolokasi dengan 出[で]ます, bukan terkena air panas).",
+      "Benar! やけど berarti luka bakar; 「やけどを して しまいました」 = tidak sengaja terkena luka bakar.",
+      "水道[すいどう] berarti 'saluran air ledeng', tidak berkolokasi dengan します untuk cedera tangan.",
+      "失敗[しっぱい] berarti 'kegagalan', bukan cedera fisik akibat air panas."
+    ]
   },
   {
     "id": "b32-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "けが berarti luka/cedera akibat jatuh atau kecelakaan, dan dipakai bersama kata kerja します: 「けがを します」."
+    "explain": "けが berarti luka/cedera akibat jatuh atau kecelakaan, dan dipakai bersama kata kerja します: 「けがを します」.",
+    "quickAnswer": "けがをします = mengalami cedera/luka fisik (jatuh dari tangga).",
+    "optionExplains": [
+      "かぜ berarti 'flu/masuk angin', berkolokasi dengan ひきます dan bukan akibat jatuh dari tangga.",
+      "せき berarti 'batuk', bukan cedera pada kaki akibat terjatuh.",
+      "Benar! 「足[あし]に けがを しました」 berarti kaki mengalami luka/cedera karena jatuh dari tangga.",
+      "太陽[たいよう] berarti 'matahari', tidak masuk akal sebagai cedera kaki."
+    ]
   },
   {
     "id": "b32-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "せき berarti batuk. Dalam bahasa Jepang, gejala batuk diungkapkan dengan kata kerja 出[で]ます: 「せきが 出[で]ます」."
+    "explain": "せき berarti batuk. Dalam bahasa Jepang, gejala batuk diungkapkan dengan kata kerja 出[で]ます: 「せきが 出[で]ます」.",
+    "quickAnswer": "せきが出ます (せきがでます) = mengalami batuk (tenggorokan sakit).",
+    "optionExplains": [
+      "けが berarti 'cedera fisik', berkolokasi dengan します, bukan 出[で]ます.",
+      "やけど berarti 'luka bakar', berkolokasi dengan します, bukan gejala sakit tenggorokan.",
+      "星[ほし] berarti 'bintang', tidak ada hubungannya dengan sakit tenggorokan.",
+      "Benar! Gejala batuk dinyatakan dengan 「せきが 出[で]ます」."
+    ]
   },
   {
     "id": "b32-21",
@@ -691,7 +831,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "インフルエンザ (kosakata Edisi 2 Bab 32) berarti penyakit influenza / flu berat. Kata benda sebelum かもしれません tidak memakai だ."
+    "explain": "インフルエンザ (kosakata Edisi 2 Bab 32) berarti penyakit influenza / flu berat. Kata benda sebelum かもしれません tidak memakai だ.",
+    "quickAnswer": "インフルエンザ = penyakit influenza/flu berat (kosakata Ed. 2 Bab 32).",
+    "optionExplains": [
+      "Benar! Demam tinggi dan batuk terus-menerus mengarah ke kemungkinan インフルエンザ (influenza).",
+      "エンジン berarti 'mesin', tidak mungkin diderita manusia sebagai penyakit.",
+      "チーム berarti 'tim/regu', bukan nama penyakit.",
+      "水道[すいどう] berarti 'air ledeng', tidak cocok dengan gejala demam dan batuk."
+    ]
   },
   {
     "id": "b32-22",
@@ -724,7 +871,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "太陽[たいよう] berarti matahari. Matahari terbit di timur (東[ひがし]) dan terbenam di barat (西[にし])."
+    "explain": "太陽[たいよう] berarti matahari. Matahari terbit di timur (東[ひがし]) dan terbenam di barat (西[にし]).",
+    "quickAnswer": "太陽 (たいよう) = matahari (terbit dari langit timur jam 6 pagi).",
+    "optionExplains": [
+      "星[ほし] berarti 'bintang', terlihat pada malam hari, bukan terbit pukul 6 pagi dari timur.",
+      "Benar! 太陽[たいよう] berarti matahari yang terbit di langit timur (東[ひがし]の 空[そら]).",
+      "風[かぜ] berarti 'angin' (kolokasinya 吹[ふ]きます, bukan 出[で]ます dari arah terbit).",
+      "月[つき] berarti 'bulan', bukan benda langit yang terbit pagi hari pukul 6."
+    ]
   },
   {
     "id": "b32-23",
@@ -757,7 +911,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "星[ほし] berarti bintang di langit malam. Pasangannya di langit malam adalah 月[つき] (bulan)."
+    "explain": "星[ほし] berarti bintang di langit malam. Pasangannya di langit malam adalah 月[つき] (bulan).",
+    "quickAnswer": "星 (ほし) = bintang (terlihat bersama bulan saat malam tak berawan).",
+    "optionExplains": [
+      "太陽[たいよう] berarti 'matahari', tidak muncul pada malam hari (`今夜[こんや]`) bersama bulan.",
+      "水道[すいどう] berarti 'saluran air', bukan benda langit malam.",
+      "Benar! 星[ほし] ('bintang') berpasangan alami dengan 月[つき] ('bulan') di langit malam cerah.",
+      "東[ひがし] berarti 'timur', arah mata angin, bukan benda langit."
+    ]
   },
   {
     "id": "b32-24",
@@ -790,7 +951,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "北[きた] berarti utara. Keempat arah mata angin Bab 32 adalah 北[きた] (utara), 南[みなみ] (selatan), 西[にし] (barat), dan 東[ひがし] (timur)."
+    "explain": "北[きた] berarti utara. Keempat arah mata angin Bab 32 adalah 北[きた] (utara), 南[みなみ] (selatan), 西[にし] (barat), dan 東[ひがし] (timur).",
+    "quickAnswer": "北 (きた) = utara (Hokkaido berada jauh di sebelah utara Tokyo).",
+    "optionExplains": [
+      "南[みなみ] berarti 'selatan', berlawanan dengan letak geografis Hokkaido yang di utara Tokyo.",
+      "西[にし] berarti 'barat', tidak tepat untuk posisi Hokkaido terhadap Tokyo.",
+      "東[ひがし] berarti 'timur', kurang akurat karena Hokkaido terutama berada di sebelah utara.",
+      "Benar! 北[きた] berarti utara; Hokkaido terletak jauh di utara Tokyo."
+    ]
   },
   {
     "id": "b32-25",
@@ -823,7 +991,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "西[にし] berarti barat. Matahari terbit dari 東[ひがし] (timur) dan terbenam di 西[にし] (barat) pada waktu 夕方[ゆうがた] (sore hari)."
+    "explain": "西[にし] berarti barat. Matahari terbit dari 東[ひがし] (timur) dan terbenam di 西[にし] (barat) pada waktu 夕方[ゆうがた] (sore hari).",
+    "quickAnswer": "西 (にし) = barat (matahari terbenam di langit barat pada sore hari).",
+    "optionExplains": [
+      "Benar! 西[にし] berarti barat, arah matahari terbenam (沈[しず]みます) saat sore.",
+      "北[きた] berarti 'utara', bukan arah matahari terbenam.",
+      "東[ひがし] berarti 'timur', arah matahari terbit, bukan terbenam.",
+      "南[みなみ] berarti 'selatan', bukan arah matahari terbenam."
+    ]
   },
   {
     "id": "b32-26",
@@ -856,7 +1031,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "水道[すいどう] berarti saluran air ledeng / keran air. 「水道[すいどう]の 水[みず]」 artinya air keran/PDAM."
+    "explain": "水道[すいどう] berarti saluran air ledeng / keran air. 「水道[すいどう]の 水[みず]」 artinya air keran/PDAM.",
+    "quickAnswer": "水道 (すいどう) = saluran air ledeng/keran (水道の水 = air keran).",
+    "optionExplains": [
+      "エンジン berarti 'mesin', tidak menghasilkan air minum.",
+      "Benar! 「水道[すいどう]の 水[みず]」 berarti air keran/PDAM yang di Jepang aman langsung diminum.",
+      "胃[い] berarti 'lambung', organ tubuh, bukan sumber air minum.",
+      "太陽[たいよう] berarti 'matahari', tidak masuk akal dalam frasa ～の 水[みず]."
+    ]
   },
   {
     "id": "b32-27",
@@ -889,7 +1071,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "エンジン berasal dari bahasa Inggris 'engine' (mesin kendaraan). Kolokasinya antara lain 「エンジンを かける」 (menyalakan mesin) dan 「エンジンを 切[き]る」 (mematikan mesin)."
+    "explain": "エンジン berasal dari bahasa Inggris 'engine' (mesin kendaraan). Kolokasinya antara lain 「エンジンを かける」 (menyalakan mesin) dan 「エンジンを 切[き]る」 (mematikan mesin).",
+    "quickAnswer": "エンジンを切る = mematikan mesin kendaraan setelah memarkir mobil.",
+    "optionExplains": [
+      "チーム berarti 'tim', tidak bisa dimatikan dengan 切[き]ります setelah memarkir mobil.",
+      "水道[すいどう] berarti 'air ledeng', tidak berkolokasi dengan memarkir mobil (車[くるま]を とめた).",
+      "Benar! 「エンジンを 切[き]る」 berarti mematikan mesin mobil setelah berhenti.",
+      "せき berarti 'batuk', tidak cocok dengan tindakan mematikan mesin."
+    ]
   },
   {
     "id": "b32-28",
@@ -922,7 +1111,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "今夜[こんや] berarti malam ini, sama maknanya dengan 今晩[こんばん] (malam ini)."
+    "explain": "今夜[こんや] berarti malam ini, sama maknanya dengan 今晩[こんばん] (malam ini).",
+    "quickAnswer": "今夜 (こんや) = 今晩 (こんばん) = malam ini.",
+    "optionExplains": [
+      "けさ berarti 'tadi pagi', berbeda waktu dengan malam ini.",
+      "あしたの 朝[あさ] berarti 'besok pagi', bukan malam ini.",
+      "きのうの 夜[よる] berarti 'kemarin malam', sudah berlalu.",
+      "Benar! 今夜[こんや] dan 今晩[こんばん] sama-sama berarti 'malam ini'."
+    ]
   },
   {
     "id": "b32-29",
@@ -955,7 +1151,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "胃[い] berarti lambung (perut bagian dalam). Keluhan sakit maag/lambung diucapkan 「胃[い]が 痛[いた]いです」."
+    "explain": "胃[い] berarti lambung (perut bagian dalam). Keluhan sakit maag/lambung diucapkan 「胃[い]が 痛[いた]いです」.",
+    "quickAnswer": "胃 (い) = lambung (胃が痛いです = sakit lambung/maag).",
+    "optionExplains": [
+      "Benar! 胃[い] berarti lambung; makan pedas terlalu banyak memicu 「胃[い]が 痛[いた]く なりました」.",
+      "熱[ねつ] berarti 'demam/suhu panas', tidak berkolokasi dengan 痛[いた]い (sakit nyeri).",
+      "せき berarti 'batuk', gejala pernapasan, bukan organ yang terasa nyeri akibat makanan pedas.",
+      "空[そら] berarti 'langit', bukan bagian tubuh manusia."
+    ]
   },
   {
     "id": "b32-30",
@@ -987,7 +1190,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "ストレス (kosakata Edisi 2 Bab 32) berarti stres atau tekanan mental, yang muncul dalam Kaiwa Bab 32 saat membahas sakit lambung Schmidt."
+    "explain": "ストレス (kosakata Edisi 2 Bab 32) berarti stres atau tekanan mental, yang muncul dalam Kaiwa Bab 32 saat membahas sakit lambung Schmidt.",
+    "quickAnswer": "ストレス = stres/tekanan mental akibat pekerjaan sibuk dan pulang larut.",
+    "optionExplains": [
+      "太陽[たいよう] berarti 'matahari', tidak menumpuk (たまりやすい) akibat kesibukan kerja.",
+      "Benar! ストレス (stres) mudah menumpuk jika sibuk dan pulang larut setiap hari.",
+      "やけど berarti 'luka bakar', bukan akibat beban kerja lembur.",
+      "チーム berarti 'tim', bukan beban psikologis yang menumpuk."
+    ]
   },
   {
     "id": "b32-31",
@@ -1020,7 +1230,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "こんなに dipakai untuk keadaan yang sedang dialami langsung oleh pembicara ('seperti ini / sebegini'). そんなに merujuk pada pihak lawan bicara, sedangkan あんなに merujuk pada hal yang jauh."
+    "explain": "こんなに dipakai untuk keadaan yang sedang dialami langsung oleh pembicara ('seperti ini / sebegini'). そんなに merujuk pada pihak lawan bicara, sedangkan あんなに merujuk pada hal yang jauh.",
+    "quickAnswer": "こんなに = sebegini/seperti ini (dialami langsung oleh pembicara).",
+    "optionExplains": [
+      "あんなに merujuk pada hal yang jauh dari pembicara dan lawan bicara.",
+      "そんなに merujuk pada situasi pihak lawan bicara atau tingkat yang tidak dialami langsung saat itu.",
+      "Benar! こんなに dipakai pembicara untuk mengungkapkan hal yang sedang dirasakan langsung ('sepanas ini').",
+      "どんなに berarti 'betapa / seberapa pun', tidak dipakai dalam kalimat negatif opini 「～とは 思[おも]いませんでした」."
+    ]
   },
   {
     "id": "b32-32",
@@ -1053,7 +1270,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "もしかしたら ('jangan-jangan / barang kali') adalah pasangan tetap untuk pola dugaan bernuansa kemungkinan 「～かも しれません」."
+    "explain": "もしかしたら ('jangan-jangan / barang kali') adalah pasangan tetap untuk pola dugaan bernuansa kemungkinan 「～かも しれません」.",
+    "quickAnswer": "もしかしたら ... ～かもしれません = jangan-jangan / barangkali saja ~.",
+    "optionExplains": [
+      "絶対[ぜったい]に ('pasti/mutlak') bertentangan dengan ketidakpastian pola ～かも しれません.",
+      "十分[じゅうぶん]に ('dengan cukup') tidak berfungsi sebagai penanda dugaan ketidakpastian.",
+      "遅[おそ]く ('terlambat/larut') bermakna keterangan waktu, tidak cocok di posisi awal kalimat dugaan.",
+      "Benar! もしかしたら ('jangan-jangan/barangkali') adalah pasangan khas dari 「～かも しれません」."
+    ]
   },
   {
     "id": "b32-33",
@@ -1086,7 +1310,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "それは いけませんね adalah ungkapan empati khas Bab 32 ('Wah, gawat / tidak enak sekali ya') ketika lawan bicara bercerita tentang sakit atau kejadian buruk."
+    "explain": "それは いけませんね adalah ungkapan empati khas Bab 32 ('Wah, gawat / tidak enak sekali ya') ketika lawan bicara bercerita tentang sakit atau kejadian buruk.",
+    "quickAnswer": "「それは いけませんね」 = ungkapan simpati saat mendengar orang sakit/celaka.",
+    "optionExplains": [
+      "Benar! 「それは いけませんね」 adalah ungkapan empati khas Bab 32 saat teman mengalami cedera atau sakit.",
+      "ごちそうさまでした diucapkan setelah selesai makan/minum, tidak cocok untuk kabar kecelakaan.",
+      "おめでとう ございます adalah ucapan selamat untuk kabar gembira, sangat tidak pantas untuk orang cedera.",
+      "おかげさまで berarti 'berkat doa/dukungan Anda', dipakai untuk menjawab kabar diri sendiri, bukan kabar musibah teman."
+    ]
   },
   {
     "id": "b32-34",
@@ -1119,7 +1350,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "心配[しんぱい]（な） berarti khawatir atau cemas. Bila memakai objek hal yang dicemaskan, dipakai partikel が: 「旅行[りょこう]が 心配[しんぱい]です」."
+    "explain": "心配[しんぱい]（な） berarti khawatir atau cemas. Bila memakai objek hal yang dicemaskan, dipakai partikel が: 「旅行[りょこう]が 心配[しんぱい]です」.",
+    "quickAnswer": "心配 (しんぱい) = khawatir/cemas (menghadapi topan menjelang perjalanan).",
+    "optionExplains": [
+      "十分[じゅうぶん] berarti 'cukup', tidak cocok dengan kekhawatiran datangnya topan.",
+      "Benar! 「旅行[りょこう]が 心配[しんぱい]です」 berarti khawatir akan perjalanan besok karena ada topan.",
+      "無理[むり] berarti 'mustahil/memaksakan', kurang tepat dibanding rasa cemas sebelum keberangkatan.",
+      "おかしい berarti 'aneh/lucu', tidak menggambarkan perasaan cemas menghadapi topan."
+    ]
   },
   {
     "id": "b32-35",
@@ -1152,7 +1390,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "チーム (team) berarti tim atau regu olahraga/kerja. Pada kalimat ini dipadukan dengan kosakata Bab 32 lainnya: 夕方[ゆうがた] (sore menjelang magrib)."
+    "explain": "チーム (team) berarti tim atau regu olahraga/kerja. Pada kalimat ini dipadukan dengan kosakata Bab 32 lainnya: 夕方[ゆうがた] (sore menjelang magrib).",
+    "quickAnswer": "チーム = tim/regu (berlatih sampai sore dan memenangkan pertandingan).",
+    "optionExplains": [
+      "水道[すいどう] berarti 'saluran air', tidak bisa berlatih dan menang pertandingan.",
+      "エンジン berarti 'mesin', bukan kelompok pemain yang berlatih.",
+      "Benar! チーム ('tim/regu') sesuai dengan konteks berlatih tiap hari hingga sore dan memenangkan laga.",
+      "胃[い] berarti 'lambung', tidak masuk akal berlatih untuk pertandingan."
+    ]
   },
   {
     "id": "b32-36",
@@ -1185,7 +1430,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk memberikan saran positif ('sebaiknya melakukan ~'), rumus wajib Bab 32 adalah 「V-た形 + ほうが いいです」 walaupun merujuk ke tindakan sekarang atau nanti: 寝[ね]た ほうが いいです."
+    "explain": "Untuk memberikan saran positif ('sebaiknya melakukan ~'), rumus wajib Bab 32 adalah 「V-た形 + ほうが いいです」 walaupun merujuk ke tindakan sekarang atau nanti: 寝[ね]た ほうが いいです.",
+    "quickAnswer": "Saran positif: V-た形 + ほうがいいですよ → 寝た ほうがいいですよ.",
+    "optionExplains": [
+      "寝[ね]る (bentuk kamus) tidak dipakai sebelum ほうが いい untuk memberi nasihat; wajib bentuk た.",
+      "寝[ね]ます adalah bentuk sopan ます, tidak dapat disambung langsung ke ほうが いい.",
+      "寝[ね]て adalah bentuk て, bukan konjugasi yang benar di depan ほうが いい.",
+      "Benar! Rumus saran positif Bab 32 wajib memakai V-た: 「早[はや]く 寝[ね]た ほうが いいですよ」."
+    ]
   },
   {
     "id": "b32-37",
@@ -1218,7 +1470,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "行[い]きます adalah pengecualian Golongan I: bentuk た-nya menjadi 行[い]った (bukan 行いた). Saran naik kereta bawah tanah: 「行[い]った ほうが いいです」."
+    "explain": "行[い]きます adalah pengecualian Golongan I: bentuk た-nya menjadi 行[い]った (bukan 行いた). Saran naik kereta bawah tanah: 「行[い]った ほうが いいです」.",
+    "quickAnswer": "行きます (pengecualian Gol. I) → 行った + ほうがいいです.",
+    "optionExplains": [
+      "Benar! Bentuk た dari 行[い]きます adalah 行[い]った (pengecualian Golongan I) sebelum ほうが いいです.",
+      "行[い]く (bentuk kamus) salah bentuk; saran positif wajib memakai bentuk た.",
+      "行[い]いた salah konjugasi karena mengira 行[い]きます mengikuti aturan reguler き→いた.",
+      "行[い]きた salah menempelkan た langsung pada stem ます tanpa perubahan bunyi."
+    ]
   },
   {
     "id": "b32-38",
@@ -1251,7 +1510,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "飲[の]みます (Golongan I berakhiran み) berubah menjadi 飲[の]んだ pada bentuk た. Sehingga polanya menjadi 「飲[の]んだ ほうが いいです」."
+    "explain": "飲[の]みます (Golongan I berakhiran み) berubah menjadi 飲[の]んだ pada bentuk た. Sehingga polanya menjadi 「飲[の]んだ ほうが いいです」.",
+    "quickAnswer": "飲みます (Gol. I, み) → 飲んだ + ほうがいいです.",
+    "optionExplains": [
+      "飲[の]む (bentuk kamus) tidak dipakai untuk saran positif ほうが いいです.",
+      "Benar! 飲[の]みます (み) berubah menjadi 飲[の]んだ pada bentuk た → 「飲[の]んだ ほうが いいです」.",
+      "飲[の]み (stem ます) tidak dapat menyambung langsung ke ほうが いいです.",
+      "飲[の]んで (bentuk て) salah bentuk sebelum ほうが いいです (seharusnya た)."
+    ]
   },
   {
     "id": "b32-39",
@@ -1284,7 +1550,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "調[しら]べます adalah Golongan II, sehingga bentuk た dibentuk cukup dengan mengganti ます menjadi た: 調[しら]べた."
+    "explain": "調[しら]べます adalah Golongan II, sehingga bentuk た dibentuk cukup dengan mengganti ます menjadi た: 調[しら]べた.",
+    "quickAnswer": "調べます (Gol. II) → 調べた + ほうがいいです.",
+    "optionExplains": [
+      "調[しら]べる (bentuk kamus) salah bentuk di depan ほうが いいです.",
+      "調[しら]べて (bentuk て) tidak dipakai sebelum ほうが いいです.",
+      "Benar! Golongan II cukup mengganti ます dengan た: 調[しら]べた ほうが いいです.",
+      "調[しら]べった salah menyisipkan っ pada kata kerja Golongan II."
+    ]
   },
   {
     "id": "b32-40",
@@ -1317,7 +1590,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "休[やす]みます berakhiran み (Golongan I) sehingga bentuk た-nya adalah 休[やす]んだ. Sebelum ほうがいい, saran positif memakai bentuk た."
+    "explain": "休[やす]みます berakhiran み (Golongan I) sehingga bentuk た-nya adalah 休[やす]んだ. Sebelum ほうがいい, saran positif memakai bentuk た.",
+    "quickAnswer": "休みます (Gol. I, み) → 休んだ + ほうがいいですよ.",
+    "optionExplains": [
+      "休[やす]む (bentuk kamus) bukan bentuk yang benar untuk saran positif ほうが いいですよ.",
+      "休[やす]んだった salah karena menempelkan だった setelah bentuk lampau 休[やす]んだ.",
+      "休[やす]み (stem ます) tidak bisa menyambung ke ほうが いいですよ.",
+      "Benar! 休[やす]みます (Golongan I, み) menjadi 休[やす]んだ pada bentuk た sebelum ほうが いいですよ."
+    ]
   },
   {
     "id": "b32-41",
@@ -1350,7 +1630,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja Golongan III 相談[そうだん]します memiliki bentuk た 「相談[そうだん]した」. Saran positif selalu memakai 「V-た + ほうが いいです」."
+    "explain": "Kata kerja Golongan III 相談[そうだん]します memiliki bentuk た 「相談[そうだん]した」. Saran positif selalu memakai 「V-た + ほうが いいです」.",
+    "quickAnswer": "相談します (Gol. III) → 相談した + ほうがいいです.",
+    "optionExplains": [
+      "Benar! Golongan III 相談[そうだん]します berbentuk た 「相談[そうだん]した」 sebelum ほうが いいです.",
+      "相談[そうだん]する (bentuk kamus) tidak gramatikal untuk saran positif ほうが いいです.",
+      "相談[そうだん]して (bentuk て) tidak dapat disambung langsung ke ほうが いいです.",
+      "相談[そうだん]します (bentuk sopan ます) tidak boleh muncul sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-42",
@@ -1383,7 +1670,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "つけます (menyalakan lampu, Golongan II) berbentuk た 「つけた」. Jangan terkecoh memakai bentuk kamus つける di depan ほうがいいです."
+    "explain": "つけます (menyalakan lampu, Golongan II) berbentuk た 「つけた」. Jangan terkecoh memakai bentuk kamus つける di depan ほうがいいです.",
+    "quickAnswer": "つけます (Gol. II) → つけた + ほうがいいですよ.",
+    "optionExplains": [
+      "つける (bentuk kamus) salah bentuk untuk pola saran positif 「～ほうが いいですよ」.",
+      "Benar! つけます (Golongan II, menyalakan) berbentuk た 「つけた」 sebelum ほうが いいですよ.",
+      "つきた salah konjugasi (seperti dari つく/tiba atau menempel, bukan transitif つける).",
+      "ついている ('sedang menyala') menyatakan kondisi saat ini, bukan saran menyalakan lampu."
+    ]
   },
   {
     "id": "b32-43",
@@ -1416,7 +1710,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "着[き]ます (memakai pakaian atasan/mantel) adalah Golongan II, sehingga bentuk た-nya adalah 着[き]た (bukan きった yang berasal dari 切[き]ります/memotong)."
+    "explain": "着[き]ます (memakai pakaian atasan/mantel) adalah Golongan II, sehingga bentuk た-nya adalah 着[き]た (bukan きった yang berasal dari 切[き]ります/memotong).",
+    "quickAnswer": "着ます (Gol. II, memakai atasan) → 着た + ほうがいいです.",
+    "optionExplains": [
+      "着[き]る (bentuk kamus) salah bentuk di depan ほうが いいです.",
+      "着[き]った salah karena 着[き]ます adalah Golongan II (きった berasal dari 切[き]ります = memotong).",
+      "Benar! 着[き]ます (Golongan II) menjadi 着[き]た pada bentuk た → 「コートを 着[き]た ほうが いいです」.",
+      "着[き]て (bentuk て) tidak dipakai sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-44",
@@ -1449,7 +1750,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "来[き]ます (Golongan III) memiliki bentuk た 「来[き]た」 (kita). Perhatikan bacaannya: kamus 来[く]る (kuru), ない形 来[こ]ない (konai), た形 来[き]た (kita)."
+    "explain": "来[き]ます (Golongan III) memiliki bentuk た 「来[き]た」 (kita). Perhatikan bacaannya: kamus 来[く]る (kuru), ない形 来[こ]ない (konai), た形 来[き]た (kita).",
+    "quickAnswer": "来ます (Gol. III tak beraturan) → 来た (きた) + ほうがいいです.",
+    "optionExplains": [
+      "来[き]る bukan bentuk baku dari 来[き]ます (bentuk kamusnya 来[く]る).",
+      "来[く]る (bentuk kamus) tidak dipakai untuk saran positif ほうが いいです.",
+      "来[こ]た salah bacaan; hanya bentuk ない yang memakai こ (来[こ]ない), bentuk た memakai き.",
+      "Benar! Bentuk た dari 来[き]ます (Golongan III) adalah 来[き]た (kita) sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-45",
@@ -1482,7 +1790,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "書[か]きます berakhiran き (Golongan I), sehingga bentuk た-nya adalah 書[か]いた. 「書[か]いた ほうが いいですよ」 artinya sebaiknya Anda mencatatnya."
+    "explain": "書[か]きます berakhiran き (Golongan I), sehingga bentuk た-nya adalah 書[か]いた. 「書[か]いた ほうが いいですよ」 artinya sebaiknya Anda mencatatnya.",
+    "quickAnswer": "書きます (Gol. I, き) → 書いた + ほうがいいですよ.",
+    "optionExplains": [
+      "Benar! 書[か]きます (Golongan I, き) berubah menjadi 書[か]いた pada bentuk た sebelum ほうが いいですよ.",
+      "書[か]く (bentuk kamus) tidak dipakai untuk pola saran positif ほうが いいですよ.",
+      "書[か]った salah konjugasi (seharusnya いた untuk akhiran き, bukan った).",
+      "書[か]いて (bentuk て) tidak bisa disambung langsung ke ほうが いいですよ."
+    ]
   },
   {
     "id": "b32-46",
@@ -1515,7 +1830,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Ketika disambung ke 「ほうが いいです」, kata kerja bantu もらいます juga diubah ke bentuk た menjadi 「直[なお]して もらった ほうが いいです」."
+    "explain": "Ketika disambung ke 「ほうが いいです」, kata kerja bantu もらいます juga diubah ke bentuk た menjadi 「直[なお]して もらった ほうが いいです」.",
+    "quickAnswer": "直してもらいます → 直してもらった + ほうがいいです (kata kerja bantu ikut V-た).",
+    "optionExplains": [
+      "直[なお]す (bentuk kamus) artinya memperbaiki sendiri dan bentuknya tidak memakai V-た sebelum ほうが いいです.",
+      "Benar! Kata kerja terakhir dalam frasa (もらいます) diubah ke bentuk た: 「直[なお]して もらった ほうが いいです」.",
+      "直[なお]して もらう masih bentuk kamus, padahal saran positif wajib bentuk た.",
+      "直[なお]した ことが ある berarti 'pernah memperbaiki', bukan memberikan saran."
+    ]
   },
   {
     "id": "b32-47",
@@ -1548,7 +1870,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk membawa pergi barang, dipakai 「持[も]って 行[い]きます」, yang bentuk た-nya adalah 「持[も]って 行[い]った」 sebelum 「ほうが いいですよ」."
+    "explain": "Untuk membawa pergi barang, dipakai 「持[も]って 行[い]きます」, yang bentuk た-nya adalah 「持[も]って 行[い]った」 sebelum 「ほうが いいですよ」.",
+    "quickAnswer": "持って行きます → 持って行った + ほうがいいですよ.",
+    "optionExplains": [
+      "持[も]って 行[い]く masih bentuk kamus, bukan bentuk た yang disyaratkan oleh ほうが いいですよ.",
+      "持[も]ちた salah konjugasi Golongan I (seharusnya もった, dan konteksnya membawa pergi).",
+      "Benar! 「持[も]って 行[い]った ほうが いいですよ」 memakai bentuk た dari 行[い]きます sebelum ほうが いいですよ.",
+      "持[も]った berarti 'memegang/memiliki', kurang lengkap dibanding 「持[も]って 行[い]った」 ('membawa pergi')."
+    ]
   },
   {
     "id": "b32-48",
@@ -1581,7 +1910,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Berbeda dengan saran positif (`V-た`), saran negatif ('sebaiknya jangan melakukan ~') memakai **Bentuk `ない` non-lampau**: 「V-ない + ほうが いいです」. Jangan memakai bentuk lampau `なかった`."
+    "explain": "Berbeda dengan saran positif (`V-た`), saran negatif ('sebaiknya jangan melakukan ~') memakai **Bentuk `ない` non-lampau**: 「V-ない + ほうが いいです」. Jangan memakai bentuk lampau `なかった`.",
+    "quickAnswer": "Saran negatif: V-ない (non-lampau) + ほうがいいですよ → 飲まない ほうがいい.",
+    "optionExplains": [
+      "飲[の]まなかった adalah bentuk lampau negatif; saran negatif wajib memakai ない non-lampau.",
+      "飲[の]みません adalah bentuk sopan ます, tidak boleh sebelum ほうが いいですよ.",
+      "飲[の]むな adalah bentuk larangan keras (Bab 33), tidak bisa disambung ke ほうが いいですよ.",
+      "Benar! Rumus saran negatif Bab 32 wajib memakai V-ない non-lampau: 「飲[の]まない ほうが いいですよ」."
+    ]
   },
   {
     "id": "b32-49",
@@ -1614,7 +1950,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "浴[あ]びます adalah kata kerja Golongan II (bukan Golongan I), sehingga bentuk ない-nya adalah 浴[あ]びない (bukan あばない)."
+    "explain": "浴[あ]びます adalah kata kerja Golongan II (bukan Golongan I), sehingga bentuk ない-nya adalah 浴[あ]びない (bukan あばない).",
+    "quickAnswer": "浴びます (Gol. II) → 浴びない + ほうがいいです.",
+    "optionExplains": [
+      "Benar! 浴[あ]びます adalah Golongan II, sehingga bentuk ない-nya 浴[あ]びない sebelum ほうが いいです.",
+      "浴[あ]びなかった adalah bentuk lampau negatif, salah dipakai sebelum ほうが いいです.",
+      "浴[あ]ばない salah mengonjugasikan kata kerja Golongan II dengan aturan Golongan I.",
+      "浴[あ]びるない salah menempelkan ない pada bentuk kamus 浴[あ]びる."
+    ]
   },
   {
     "id": "b32-50",
@@ -1647,7 +1990,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Saran untuk tidak melakukan sesuatu memakai 「V-ない + ほうが いいです」. Bentuk ない dari 出[で]かけます adalah 出[で]かけない."
+    "explain": "Saran untuk tidak melakukan sesuatu memakai 「V-ない + ほうが いいです」. Bentuk ない dari 出[で]かけます adalah 出[で]かけない.",
+    "quickAnswer": "出かけます (Gol. II) → 出かけない + ほうがいいです.",
+    "optionExplains": [
+      "出[で]かけた adalah saran positif ('sebaiknya pergi keluar'), bertentangan dengan flu yang belum sembuh.",
+      "Benar! 「出[で]かけない ほうが いいです」 memakai bentuk ない non-lampau untuk saran jangan keluar.",
+      "出[で]かけなかった adalah bentuk lampau negatif, salah digunakan di depan ほうが いいです.",
+      "出[で]かけません adalah bentuk sopan ます, tidak gramatikal sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-51",
@@ -1680,7 +2030,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "起[お]きます adalah Golongan II, bentuk ない-nya adalah 起[お]きない. 「遅[おそ]くまで 起[お]きない ほうが いいですよ」 artinya sebaiknya jangan begadang/bangun sampai larut."
+    "explain": "起[お]きます adalah Golongan II, bentuk ない-nya adalah 起[お]きない. 「遅[おそ]くまで 起[お]きない ほうが いいですよ」 artinya sebaiknya jangan begadang/bangun sampai larut.",
+    "quickAnswer": "起きます (Gol. II) → 起きない + ほうがいいですよ (jangan begadang).",
+    "optionExplains": [
+      "起[お]きて いない menyatakan keadaan sedang tidak bangun, bukan bentuk standar larangan saran.",
+      "起[お]きた berarti 'sebaiknya bangun/begadang sampai larut', bertolak belakang dengan jadwal pagi ke bandara.",
+      "Benar! 起[お]きます (Golongan II) berbentuk ない 「起[お]きない」 → sebaiknya jangan bangun/melek sampai larut.",
+      "起[お]かなかった salah karena memakai bentuk lampau dan salah mengira Golongan I."
+    ]
   },
   {
     "id": "b32-52",
@@ -1713,7 +2070,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja Golongan I berakhiran い seperti 使[つか]います berubah menjadi わ sebelum ない: 使[つか]わない (bukan つかあない)."
+    "explain": "Kata kerja Golongan I berakhiran い seperti 使[つか]います berubah menjadi わ sebelum ない: 使[つか]わない (bukan つかあない).",
+    "quickAnswer": "使います (Gol. I, い) → 使わない (わ + ない) + ほうがいいです.",
+    "optionExplains": [
+      "使[つか]あない salah konjugasi; akhiran い pada Golongan I berubah menjadi わ, bukan あ.",
+      "使[つか]いた salah bentuk (dan tidak ada bentuk lampau seperti ini untuk 使[つか]います).",
+      "使[つか]わなかった adalah bentuk lampau negatif, tidak dipakai di depan ほうが いいです.",
+      "Benar! 使[つか]います (Golongan I, い) berubah menjadi 使[つか]わない sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-53",
@@ -1746,7 +2110,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "あきらめます (menyerah, Golongan II) berbentuk ない 「あきらめない」. 「あきらめない ほうが いいですよ」 = sebaiknya jangan menyerah."
+    "explain": "あきらめます (menyerah, Golongan II) berbentuk ない 「あきらめない」. 「あきらめない ほうが いいですよ」 = sebaiknya jangan menyerah.",
+    "quickAnswer": "あきらめます (Gol. II) → あきらめない + ほうがいいですよ.",
+    "optionExplains": [
+      "Benar! 「あきらめない ほうが いいですよ」 memakai bentuk ない dari あきらめます ('sebaiknya jangan menyerah').",
+      "あきらめた berarti 'sebaiknya menyerah', bertolak belakang dengan pesan penyemangat.",
+      "あきらめなかった adalah bentuk lampau negatif, tidak dipakai dalam pola saran ほうが いい.",
+      "あきらめる (bentuk kamus) tidak gramatikal di depan ほうが いいですよ."
+    ]
   },
   {
     "id": "b32-54",
@@ -1779,7 +2150,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "見[み]ます adalah Golongan II, sehingga bentuk ない-nya adalah 見[み]ない. Nasihat melarang memakai 「V-ない + ほうが いいです」."
+    "explain": "見[み]ます adalah Golongan II, sehingga bentuk ない-nya adalah 見[み]ない. Nasihat melarang memakai 「V-ない + ほうが いいです」.",
+    "quickAnswer": "見ます (Gol. II) → 見ない + ほうがいいです.",
+    "optionExplains": [
+      "見[み]た ('sebaiknya menonton/melihat') bertentangan dengan alasan 'buruk untuk mata'.",
+      "Benar! 見[み]ます (Golongan II) menjadi 見[み]ない sebelum ほうが いいです ('sebaiknya tidak melihat ponsel di ruang gelap').",
+      "見[み]なかった adalah bentuk lampau negatif, salah bentuk sebelum ほうが いいです.",
+      "見[み]る (bentuk kamus) tidak gramatikal sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-55",
@@ -1812,7 +2190,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "食[た]べます (Golongan II) berbentuk ない 「食[た]べない」. Di depan 「ほうが いいです」, bentuk negatif tidak pernah diubah menjadi lampau."
+    "explain": "食[た]べます (Golongan II) berbentuk ない 「食[た]べない」. Di depan 「ほうが いいです」, bentuk negatif tidak pernah diubah menjadi lampau.",
+    "quickAnswer": "食べます (Gol. II) → 食べない + ほうがいいです.",
+    "optionExplains": [
+      "食[た]べなかった (lampau negatif) tidak dipakai sebelum ほうが いいです.",
+      "食[た]べる (bentuk kamus) salah bentuk di depan ほうが いいです.",
+      "Benar! 食[た]べます (Golongan II) berbentuk ない 「食[た]べない」 → sebaiknya jangan makan makanan berminyak larut malam.",
+      "食[た]べた ('sebaiknya makan') bertentangan dengan nasihat menjaga kesehatan tubuh."
+    ]
   },
   {
     "id": "b32-56",
@@ -1845,7 +2230,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "走[はし]ります berakhiran り tetapi termasuk Golongan I, sehingga bentuk ない-nya adalah 走[はし]らない (bukan はしない)."
+    "explain": "走[はし]ります berakhiran り tetapi termasuk Golongan I, sehingga bentuk ない-nya adalah 走[はし]らない (bukan はしない).",
+    "quickAnswer": "走ります (pengecualian Gol. I) → 走らない + ほうがいいです.",
+    "optionExplains": [
+      "走[はし]らないで adalah bentuk meminta tolong/sambung ('tanpa lari / jangan lari'), tidak bisa diikuti ほうが いいです.",
+      "走[はし]った ('sebaiknya lari cepat') berlawanan dengan alasan persimpangan sering kecelakaan.",
+      "走[はし]る (bentuk kamus) tidak dipakai sebelum ほうが いいです.",
+      "Benar! 走[はし]ります (Golongan I) berbentuk ない 「走[はし]らない」 sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-57",
@@ -1878,7 +2270,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "心配[しんぱい]します (Golongan III) berbentuk ない 「心配[しんぱい]しない」. Kalimat ini juga melatih kata keterangan Bab 32 「そんなに」 (seperti itu)."
+    "explain": "心配[しんぱい]します (Golongan III) berbentuk ない 「心配[しんぱい]しない」. Kalimat ini juga melatih kata keterangan Bab 32 「そんなに」 (seperti itu).",
+    "quickAnswer": "心配します (Gol. III) → 心配しない + ほうがいいですよ.",
+    "optionExplains": [
+      "Benar! 「そんなに 心配[しんぱい]しない ほうが いいですよ」 = sebaiknya jangan terlalu khawatir.",
+      "心配[しんぱい]した ('sebaiknya khawatir') bertentangan dengan kalimat bahwa hasil tes aman.",
+      "心配[しんぱい]な adalah kata sifat-な yang tidak bisa mendahului ほうが いいですよ.",
+      "心配[しんぱい]しなかった adalah bentuk lampau negatif, salah bentuk di depan ほうが いいですよ."
+    ]
   },
   {
     "id": "b32-58",
@@ -1911,7 +2310,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola dugaan 「～でしょう」 didahului oleh **Bentuk Biasa** (untuk kata kerja non-lampau positif = Bentuk Kamus `降[ふ]る`), bukan bentuk sopan `ます`."
+    "explain": "Pola dugaan 「～でしょう」 didahului oleh **Bentuk Biasa** (untuk kata kerja non-lampau positif = Bentuk Kamus `降[ふ]る`), bukan bentuk sopan `ます`.",
+    "quickAnswer": "Pola dugaan でしょう memakai Bentuk Biasa → 降る でしょう.",
+    "optionExplains": [
+      "降[ふ]ります adalah bentuk sopan ます, tidak dipakai sebelum でしょう.",
+      "Benar! Sebelum でしょう, kata kerja memakai Bentuk Biasa (非過去 = Bentuk Kamus 降[ふ]る).",
+      "降[ふ]って adalah bentuk て, tidak bisa disambung langsung ke でしょう.",
+      "降[ふ]っただ salah menempelkan kopula だ setelah kata kerja lampau 降[ふ]った."
+    ]
   },
   {
     "id": "b32-59",
@@ -1944,7 +2350,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Aturan wajib Bab 32: Kata Benda dan Kata Sifat な positif non-lampau **membuang `だ`** sebelum `でしょう`! Jadi yang benar adalah 「晴[は]れでしょう」, bukan 「晴れだでしょう」."
+    "explain": "Aturan wajib Bab 32: Kata Benda dan Kata Sifat な positif non-lampau **membuang `だ`** sebelum `でしょう`! Jadi yang benar adalah 「晴[は]れでしょう」, bukan 「晴れだでしょう」.",
+    "quickAnswer": "Kata Benda non-lampau + でしょう buang だ → 晴れ でしょう.",
+    "optionExplains": [
+      "晴[は]れだ salah karena Kata Benda non-lampau positif wajib membuang だ sebelum でしょう.",
+      "晴[は]れな salah; な dipakai saat menerangkan kata benda lain, bukan sebelum でしょう.",
+      "Benar! Kata Benda 晴[は]れ membuang だ di depan でしょう: 「きれいな 晴[は]れでしょう」.",
+      "晴[は]れの tidak gramatikal sebelum でしょう."
+    ]
   },
   {
     "id": "b32-60",
@@ -1977,7 +2390,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata Sifat な positif non-lampau juga **membuang `だ`** (dan tidak memakai `な`) di depan `でしょう`: 「静[しず]かでしょう」 (kemungkinan tenang/sepi)."
+    "explain": "Kata Sifat な positif non-lampau juga **membuang `だ`** (dan tidak memakai `な`) di depan `でしょう`: 「静[しず]かでしょう」 (kemungkinan tenang/sepi).",
+    "quickAnswer": "Kata Sifat-な non-lampau + でしょう buang だ → 静か でしょう.",
+    "optionExplains": [
+      "静[しず]かな salah karena partikel な hanya untuk menyambung kata benda, bukan でしょう.",
+      "静[しず]かだ salah karena Kata Sifat-な positif non-lampau wajib membuang だ sebelum でしょう.",
+      "静[しず]かで adalah bentuk sambung て, tidak dapat langsung diikuti でしょう.",
+      "Benar! Kata Sifat-な membuang だ dan な di depan でしょう → 「静[しず]かでしょう」."
+    ]
   },
   {
     "id": "b32-61",
@@ -2010,7 +2430,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata Sifat い langsung disambung ke `でしょう` dalam bentuk kamus tanpa `だ` atau `です`: 「寒[さむ]いでしょう」."
+    "explain": "Kata Sifat い langsung disambung ke `でしょう` dalam bentuk kamus tanpa `だ` atau `です`: 「寒[さむ]いでしょう」.",
+    "quickAnswer": "Kata Sifat-い + でしょう tanpa だ/です → 寒い でしょう.",
+    "optionExplains": [
+      "Benar! Kata Sifat-い langsung disambung ke でしょう dalam bentuk kamusnya: 「寒[さむ]いでしょうから」.",
+      "寒[さむ]いだ salah besar karena Kata Sifat-い tidak pernah diikuti だ.",
+      "寒[さむ]いです bentuk sopan; sebelum でしょう tidak memakai です.",
+      "寒[さむ]く adalah bentuk keterangan/sambung, tidak berdiri sebelum でしょう."
+    ]
   },
   {
     "id": "b32-62",
@@ -2043,7 +2470,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Di depan `でしょう`, gunakan Bentuk Biasa negatif `V-ない`: bentuk ない dari 来[き]ます (Golongan III) adalah **来[こ]ない** (*konai*)."
+    "explain": "Di depan `でしょう`, gunakan Bentuk Biasa negatif `V-ない`: bentuk ない dari 来[き]ます (Golongan III) adalah **来[こ]ない** (*konai*).",
+    "quickAnswer": "Negatif biasa sebelum でしょう: 来ます → 来ない (こない) でしょう.",
+    "optionExplains": [
+      "来[き]ません adalah bentuk sopan ます; sebelum でしょう harus memakai bentuk biasa 来[こ]ない.",
+      "Benar! Bentuk biasa negatif dari 来[き]ます adalah 来[こ]ない (konai) → 「来[こ]ないでしょう」.",
+      "来[き]ない salah bacaan (き seharusnya berubah menjadi こ pada bentuk ない).",
+      "来[く]ない salah bacaan (く hanya untuk bentuk kamus 来[く]る)."
+    ]
   },
   {
     "id": "b32-63",
@@ -2076,7 +2510,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum `でしょう`, kata kerja memakai Bentuk Biasa (勝[か]つ). Tidak perlu menambahkan `だ` setelah kata kerja."
+    "explain": "Sebelum `でしょう`, kata kerja memakai Bentuk Biasa (勝[か]つ). Tidak perlu menambahkan `だ` setelah kata kerja.",
+    "quickAnswer": "Kata kerja biasa sebelum でしょう tanpa だ → 勝つ でしょう.",
+    "optionExplains": [
+      "勝[か]ちます adalah bentuk sopan ます, tidak dipakai sebelum でしょう.",
+      "勝[か]って adalah bentuk て, tidak dapat disambung langsung ke でしょう.",
+      "Benar! Bentuk Biasa (kamus) 勝[か]つ langsung disambung ke でしょう: 「試合[しあい]に 勝[か]つでしょう」.",
+      "勝[か]つだ salah karena kata kerja tidak pernah memakai kopula だ."
+    ]
   },
   {
     "id": "b32-64",
@@ -2109,7 +2550,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata Sifat い cukup memakai bentuk dasarnya (眠[ねむ]い) sebelum `でしょう`."
+    "explain": "Kata Sifat い cukup memakai bentuk dasarnya (眠[ねむ]い) sebelum `でしょう`.",
+    "quickAnswer": "Kata Sifat-い + でしょう tanpa だ/です → 眠い でしょう.",
+    "optionExplains": [
+      "眠[ねむ]いだ salah karena Kata Sifat-い tidak pernah memakai だ.",
+      "眠[ねむ]いです bentuk sopan; tidak memakai です di depan でしょう.",
+      "眠[ねむ]く adalah bentuk adverbia/konjungtif, bukan predikat sebelum でしょう.",
+      "Benar! Kata Sifat-い 眠[ねむ]い langsung disambung ke でしょう ('kemungkinan sangat mengantuk')."
+    ]
   },
   {
     "id": "b32-65",
@@ -2142,7 +2590,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata Sifat い (おいしい) tidak pernah memakai `だ` di belakangnya: 「おいしいでしょう」."
+    "explain": "Kata Sifat い (おいしい) tidak pernah memakai `だ` di belakangnya: 「おいしいでしょう」.",
+    "quickAnswer": "Kata Sifat-い + でしょう: おいしい でしょう (tanpa だ/です).",
+    "optionExplains": [
+      "Benar! Kata Sifat-い おいしい langsung disambung ke でしょう tanpa だ atau です.",
+      "おいしいだ salah karena Kata Sifat-い tidak pernah ditempeli だ.",
+      "おいしだ salah menghilangkan い dan salah menambahkan だ.",
+      "おいしいです bentuk sopan; sebelum でしょう harus bentuk biasa おいしい."
+    ]
   },
   {
     "id": "b32-66",
@@ -2175,7 +2630,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk dugaan peristiwa **lampau**, Kata Benda dan Kata Sifat な memakai bentuk biasa lampau `～だった`: 「曇[くも]りだったでしょう」 (kemungkinan kemarin malam mendung). Yang membuang `だ` hanya bentuk non-lampau positif."
+    "explain": "Untuk dugaan peristiwa **lampau**, Kata Benda dan Kata Sifat な memakai bentuk biasa lampau `～だった`: 「曇[くも]りだったでしょう」 (kemungkinan kemarin malam mendung). Yang membuang `だ` hanya bentuk non-lampau positif.",
+    "quickAnswer": "Dugaan lampau KB/KS-な: ～だった でしょう → 曇りだった でしょう.",
+    "optionExplains": [
+      "曇[くも]りだ salah karena konteksnya kemarin malam (`きのうの 夜[よる]`), dan non-lampau pun tidak memakai だ.",
+      "Benar! Untuk dugaan masa lampau, Kata Benda wajib memakai bentuk biasa lampau だった → 「曇[くも]りだったでしょう」.",
+      "曇[くも]り tanpa だった menyatakan dugaan sekarang/akan datang, tidak cocok dengan きのうの 夜[よる].",
+      "曇[くも]りでした bentuk sopan lampau; sebelum でしょう harus bentuk biasa だった."
+    ]
   },
   {
     "id": "b32-67",
@@ -2208,7 +2670,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk merujuk ke minggu lalu (`先週[せんしゅう]`), Kata Sifat な memakai bentuk biasa lampau `大変[たいへん]だった` sebelum `でしょうね`."
+    "explain": "Untuk merujuk ke minggu lalu (`先週[せんしゅう]`), Kata Sifat な memakai bentuk biasa lampau `大変[たいへん]だった` sebelum `でしょうね`.",
+    "quickAnswer": "Dugaan lampau KS-な: ～だった でしょう → 大変だった でしょうね.",
+    "optionExplains": [
+      "大変[たいへん]な salah karena な tidak dipakai sebelum でしょうね dan tidak bermakna lampau.",
+      "大変[たいへん]でした adalah bentuk sopan lampau; sebelum でしょうね wajib bentuk biasa だった.",
+      "Benar! Merujuk minggu lalu (先週[せんしゅう]), KS-な memakai bentuk biasa lampau 大変[たいへん]だった + でしょうね.",
+      "大変[たいへん]だ salah karena selain tidak lampau, bentuk non-lampau pun membuang だ."
+    ]
   },
   {
     "id": "b32-68",
@@ -2241,7 +2710,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola 「～かも しれません」 juga wajib memakai Bentuk Biasa: 「間[ま]に 合[あ]わないかも しれません」 (mungkin saja tidak keburu tepat waktu)."
+    "explain": "Pola 「～かも しれません」 juga wajib memakai Bentuk Biasa: 「間[ま]に 合[あ]わないかも しれません」 (mungkin saja tidak keburu tepat waktu).",
+    "quickAnswer": "Bentuk biasa sebelum かもしれません → 間に合わない かもしれません.",
+    "optionExplains": [
+      "間[ま]に 合[あ]いません adalah bentuk sopan ます; sebelum かもしれません wajib bentuk biasa.",
+      "間[ま]に 合[あ]った adalah bentuk lampau positif ('sudah sempat'), bertentangan dengan jalanan macet saat ini.",
+      "間[ま]に 合[あ]わなくて adalah bentuk て negatif, tidak bisa menyambung ke かも しれません.",
+      "Benar! Bentuk biasa negatif 「間[ま]に 合[あ]わない」 disambung langsung ke かも しれません."
+    ]
   },
   {
     "id": "b32-69",
@@ -2274,7 +2750,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam bentuk sedang berlangsung/keadaan hasil, Bentuk Biasa dari 間違[まちが]って います adalah 「間違[まちが]って いる」 sebelum 「かも しれません」."
+    "explain": "Dalam bentuk sedang berlangsung/keadaan hasil, Bentuk Biasa dari 間違[まちが]って います adalah 「間違[まちが]って いる」 sebelum 「かも しれません」.",
+    "quickAnswer": "Bentuk biasa sedang berlangsung sebelum かもしれません → 間違っている.",
+    "optionExplains": [
+      "Benar! Bentuk biasa dari 間違[まちが]って います adalah 「間違[まちが]って いる」 sebelum かも しれません.",
+      "間違[まちが]って います adalah bentuk sopan ます, tidak dipakai sebelum かも しれません.",
+      "間違[まちが]い (Kata Benda) bermakna 'kesalahan' dan cocoknya diikuti だ/です dalam kalimat biasa, tapi dengan 住所[じゅうしょ]が lebih tepat keadaan 間違[まちが]って いる.",
+      "間違[まちが]って いるだ salah menempelkan だ setelah kata kerja."
+    ]
   },
   {
     "id": "b32-70",
@@ -2307,7 +2790,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Sama persis seperti `でしょう`, Kata Benda dan Kata Sifat な positif non-lampau membuang `だ` sebelum `かもしれません`: 「病気[びょうき]かも しれません」."
+    "explain": "Sama persis seperti `でしょう`, Kata Benda dan Kata Sifat な positif non-lampau membuang `だ` sebelum `かもしれません`: 「病気[びょうき]かも しれません」.",
+    "quickAnswer": "Kata Benda non-lampau + かもしれません buang だ → 病気 かもしれません.",
+    "optionExplains": [
+      "病気[びょうき]だ salah karena Kata Benda non-lampau positif wajib membuang だ sebelum かも しれません.",
+      "Benar! Sama seperti でしょう, Kata Benda 病気[びょうき] langsung disambung tanpa だ ke かも しれません.",
+      "病気[びょうき]な salah; partikel な tidak dipakai di depan かも しれません.",
+      "病気[びょうき]の hanya untuk menghubungkan kata benda ke kata benda lain, bukan かも しれません."
+    ]
   },
   {
     "id": "b32-71",
@@ -2340,7 +2830,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "故障[こしょう] (kerusakan mesin) adalah Kata Benda sehingga langsung disambung tanpa `だ` atau `です`: 「故障[こしょう]かも しれません」."
+    "explain": "故障[こしょう] (kerusakan mesin) adalah Kata Benda sehingga langsung disambung tanpa `だ` atau `です`: 「故障[こしょう]かも しれません」.",
+    "quickAnswer": "Kata Benda + かもしれません buang だ → 故障 かもしれません.",
+    "optionExplains": [
+      "故障[こしょう]だ salah karena Kata Benda non-lampau positif membuang だ sebelum かも しれません.",
+      "故障[こしょう]な salah karena な tidak dipakai sebelum かも しれません.",
+      "Benar! Kata Benda 故障[こしょう] (kerusakan) langsung diikuti かも しれません tanpa だ.",
+      "故障[こしょう]です bentuk sopan; tidak dipakai di depan かも しれません."
+    ]
   },
   {
     "id": "b32-72",
@@ -2373,7 +2870,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa negatif Kata Sifat い adalah `～くない`: 「暑[あつ]くないかも しれません」 (mungkin musim panas ini tidak terlalu panas)."
+    "explain": "Bentuk biasa negatif Kata Sifat い adalah `～くない`: 「暑[あつ]くないかも しれません」 (mungkin musim panas ini tidak terlalu panas).",
+    "quickAnswer": "Negatif biasa KS-い + かもしれません → 暑くない かもしれません.",
+    "optionExplains": [
+      "暑[あつ]いじゃない salah pembentukan negatif; Kata Sifat-い tidak memakai じゃない.",
+      "暑[あつ]く ありません adalah bentuk sopan, wajib bentuk biasa 暑[あつ]くない sebelum かも しれません.",
+      "暑[あつ]かった adalah bentuk lampau positif ('dulu panas'), tidak cocok dengan あまり ('tidak begitu').",
+      "Benar! Bentuk biasa negatif KS-い adalah 暑[あつ]くない sebelum かも しれません."
+    ]
   },
   {
     "id": "b32-73",
@@ -2406,7 +2910,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "無理[むり] adalah Kata Sifat な yang langsung menempel ke `かもしれません` tanpa `だ`: 「無理[むり]かも しれません」 (mungkin agak terlalu berat/memaksakan)."
+    "explain": "無理[むり] adalah Kata Sifat な yang langsung menempel ke `かもしれません` tanpa `だ`: 「無理[むり]かも しれません」 (mungkin agak terlalu berat/memaksakan).",
+    "quickAnswer": "Kata Sifat-な non-lampau + かもしれません buang だ → 無理 かもしれません.",
+    "optionExplains": [
+      "Benar! Kata Sifat-な 無理[むり] membuang だ dan な sebelum かも しれません ('mungkin agak berat').",
+      "無理[むり]だ salah karena KS-な positif non-lampau tidak memakai だ di depan かも しれません.",
+      "無理[むり]な salah; akhiran な hanya untuk menerangkan kata benda.",
+      "無理[むり]です bentuk sopan; tidak digunakan sebelum かも しれません."
+    ]
   },
   {
     "id": "b32-74",
@@ -2439,7 +2950,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menduga tindakan yang sudah terjadi tadi (`さっき`), gunakan bentuk biasa lampau `V-た`: 「忘[わす]れたかも しれません」."
+    "explain": "Untuk menduga tindakan yang sudah terjadi tadi (`さっき`), gunakan bentuk biasa lampau `V-た`: 「忘[わす]れたかも しれません」.",
+    "quickAnswer": "Dugaan peristiwa lampau (さっき) + かもしれません → 忘れた かもしれません.",
+    "optionExplains": [
+      "忘[わす]れる (non-lampau) berarti 'akan lupa', tidak cocok dengan peristiwa tadi di kafe (さっき).",
+      "Benar! Untuk menduga kejadian yang sudah terjadi tadi (さっき), pakai bentuk biasa lampau V-た: 忘[わす]れた.",
+      "忘[わす]れました adalah bentuk sopan lampau, tidak boleh dipakai sebelum かも しれません.",
+      "忘[わす]れて adalah bentuk て, tidak bisa disambung langsung ke かも しれません."
+    ]
   },
   {
     "id": "b32-75",
@@ -2472,7 +2990,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata Benda `休[やす]み` (libur/absen) sebelum `かもしれません` membuang `だ`: 「今日[きょう]は 休[やす]みかも しれません」 (hari ini mungkin beliau libur/absen)."
+    "explain": "Kata Benda `休[やす]み` (libur/absen) sebelum `かもしれません` membuang `だ`: 「今日[きょう]は 休[やす]みかも しれません」 (hari ini mungkin beliau libur/absen).",
+    "quickAnswer": "Kata Benda non-lampau + かもしれません buang だ → 休み かもしれません.",
+    "optionExplains": [
+      "休[やす]みじゃないだ salah besar karena menggabungkan じゃない dengan だ, dan artinya juga 'tidak libur'.",
+      "休[やす]みだ salah karena Kata Benda non-lampau positif wajib membuang だ sebelum かも しれません.",
+      "Benar! Kata Benda 休[やす]み (libur/tidak masuk) membuang だ sebelum かも しれません.",
+      "休[やす]みじゃ ありません adalah bentuk sopan negatif ('tidak libur'), tidak gramatikal di sini."
+    ]
   },
   {
     "id": "b32-76",
@@ -2505,7 +3030,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "「～でしょう」 menyatakan perkiraan yang cukup yakin (~70–80%) berdasarkan data atau logika, sedangkan 「～かもしれません」 menyatakan kemungkinan (~30–50%, barang kali saja terjadi)."
+    "explain": "「～でしょう」 menyatakan perkiraan yang cukup yakin (~70–80%) berdasarkan data atau logika, sedangkan 「～かもしれません」 menyatakan kemungkinan (~30–50%, barang kali saja terjadi).",
+    "quickAnswer": "～でしょう lebih yakin (~70–80%) daripada ～かもしれません (~30–50%).",
+    "optionExplains": [
+      "Salah terbalik: ～かも しれません justru lebih tidak pasti (~30–50%), bukan 90%.",
+      "Salah: tingkat keyakinan keduanya jelas berbeda secara fungsi komunikasi.",
+      "Salah: ～でしょう juga dipakai untuk perkiraan cuaca besok/masa depan (`あしたは 晴れるでしょう`).",
+      "Benar! ～でしょう menyatakan dugaan cukup kuat (~70–80%), sedangkan ～かも しれません kemungkinan kecil/sedang (~30–50%)."
+    ]
   },
   {
     "id": "b32-77",
@@ -2538,7 +3070,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "もしかしたら ('jangan-jangan / barang kali') mengekspresikan kemungkinan yang belum pasti, sehingga berpasangan secara alami dengan 「～かも しれません」."
+    "explain": "もしかしたら ('jangan-jangan / barang kali') mengekspresikan kemungkinan yang belum pasti, sehingga berpasangan secara alami dengan 「～かも しれません」.",
+    "quickAnswer": "もしかしたら berpasangan khas dengan ～かもしれません.",
+    "optionExplains": [
+      "Benar! Kata keterangan もしかしたら ('jangan-jangan/barangkali') berpasangan tetap dengan 「～かも しれません」.",
+      "ほうが いいです menyatakan saran/nasihat, tidak berpasangan dengan もしかしたら dan bentuk kamus 負[ま]ける.",
+      "つもりです menyatakan niat pribadi, mustahil digabung dengan もしかしたら ('jangan-jangan saya berniat kalah').",
+      "予定[よてい]です menyatakan jadwal tetap, bertolak belakang dengan keraguan もしかしたら."
+    ]
   },
   {
     "id": "b32-78",
@@ -2571,7 +3110,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "「～た ほうが いいです」 bernuansa nasihat tegas yang terdengar agak menggurui jika dipakai langsung kepada atasan (kecuali sudah sangat akrab). Untuk atasan, lebih sopan memakai ungkapan halus seperti 「～ては いかがですか」."
+    "explain": "「～た ほうが いいです」 bernuansa nasihat tegas yang terdengar agak menggurui jika dipakai langsung kepada atasan (kecuali sudah sangat akrab). Untuk atasan, lebih sopan memakai ungkapan halus seperti 「～ては いかがですか」.",
+    "quickAnswer": "Hindari ～たほうがいい secara langsung ke atasan/orang jauh lebih senior.",
+    "optionExplains": [
+      "Dokter ke pasien justru adalah konteks standar yang wajar untuk saran medis ～た ほうが いいです.",
+      "Benar! ～た ほうが いいです terdengar agak menggurui/memerintah jika diucapkan langsung ke atasan atau senior.",
+      "Nasihat ke teman dekat yang sakit sangat wajar memakai ～た ほうが いいですよ (seperti Karina ke Schmidt).",
+      "Buku petunjuk/panduan umum boleh memakai pola ini untuk anjuran keselamatan."
+    ]
   },
   {
     "id": "b32-79",
@@ -2604,7 +3150,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola 「～でしょう」 menyatakan dugaan/perkiraan tentang hal di luar kendali penuh (cuaca, ujian, orang lain), sehingga janggal dipakai untuk rencana keputusan diri sendiri (`わたしは ... 起きるでしょう`); untuk niat pribadi pakai `つもりです`."
+    "explain": "Pola 「～でしょう」 menyatakan dugaan/perkiraan tentang hal di luar kendali penuh (cuaca, ujian, orang lain), sehingga janggal dipakai untuk rencana keputusan diri sendiri (`わたしは ... 起きるでしょう`); untuk niat pribadi pakai `つもりです`.",
+    "quickAnswer": "「わたしは あした 6時に 起きるでしょう」 janggal: rencana diri sendiri pakai つもりです.",
+    "optionExplains": [
+      "Kalimat ini benar: rencana pribadi pembicara (わたしは) menggunakan pola つもりです (Bab 31).",
+      "Kalimat ini benar: dugaan cuaca di luar kendali manusia menggunakan でしょう.",
+      "Benar (kalimat yang SALAH)! Rencana bangun sendiri besok tidak wajar ditebak dengan でしょう seolah di luar kendali diri.",
+      "Kalimat ini benar: memperkirakan tingkat kesulitan ujian memakai でしょう."
+    ]
   },
   {
     "id": "b32-80",
@@ -2637,7 +3190,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena alasannya 「縮[ちぢ]みますから」 (karena bisa menyusut), saran yang tepat adalah jangan mencucinya dengan air: 「洗[あら]わない ほうが いいですよ」."
+    "explain": "Karena alasannya 「縮[ちぢ]みますから」 (karena bisa menyusut), saran yang tepat adalah jangan mencucinya dengan air: 「洗[あら]わない ほうが いいですよ」.",
+    "quickAnswer": "Alasan 'bisa menyusut' (縮みます) → 洗わない ほうがいいですよ (jangan dicuci air).",
+    "optionExplains": [
+      "洗[あら]った berarti 'sebaiknya dicuci dengan air', bertentangan dengan peringatan bahwa sweter akan menyusut.",
+      "着[き]た berarti 'sebaiknya dipakai', tidak nyambung dengan larangan mencuci pakai air.",
+      "買[か]った berarti 'sebaiknya dibeli', tidak sesuai dengan saran perawatan dari penjaga toko.",
+      "Benar! Karena alasan 縮[ちぢ]みますから ('karena menyusut'), sarannya adalah jangan dicuci air: 「洗[あら]わない ほうが いいですよ」."
+    ]
   },
   {
     "id": "b32-81",
@@ -2670,7 +3230,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Schmidt berkata: 「ええ、きのうから 少[すこ]し 胃[い]が 痛[いた]いんです。熱[ねつ]も あるんですが……。」 (Ya, sejak kemarin lambung saya agak sakit, dan ada demam juga)."
+    "explain": "Schmidt berkata: 「ええ、きのうから 少[すこ]し 胃[い]が 痛[いた]いんです。熱[ねつ]も あるんですが……。」 (Ya, sejak kemarin lambung saya agak sakit, dan ada demam juga).",
+    "quickAnswer": "Dalam Kaiwa Bab 32, Schmidt mengeluh lambungnya agak sakit dan demam.",
+    "optionExplains": [
+      "Benar! Schmidt berkata: 「きのうから 少[すこ]し 胃[い]が 痛[いた]いんです。熱[ねつ]も あるんですが……。」",
+      "Bukan kaki terkilir atau luka bakar; keluhannya di lambung dan demam.",
+      "Schmidt tidak bercerita soal batuk karena kehujanan kemarin sore.",
+      "Dalam dialog tidak disebutkan sakit gigi akibat makan kue."
+    ]
   },
   {
     "id": "b32-82",
@@ -2703,7 +3270,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Karina menanggapi dengan ungkapan empati khas Bab 32: 「それは いけませんね」 ('Wah, gawat/tidak enak sekali ya') lalu menyarankan segera ke rumah sakit."
+    "explain": "Karina menanggapi dengan ungkapan empati khas Bab 32: 「それは いけませんね」 ('Wah, gawat/tidak enak sekali ya') lalu menyarankan segera ke rumah sakit.",
+    "quickAnswer": "Respons empati Karina: 「それは いけませんね」 (Wah, gawat/tidak enak sekali ya).",
+    "optionExplains": [
+      "「それは いいですね」 ('wah bagus ya') sangat tidak pantas untuk menanggapi orang sakit.",
+      "Benar! Karina merespons dengan ungkapan empati Bab 32 「それは いけませんね」 lalu menyarankan ke rumah sakit.",
+      "「お 世話[せわ]に なりました」 adalah ucapan terima kasih atas bantuan sebelumnya, bukan simpati orang sakit.",
+      "「こちらこそ」 berarti 'saya juga / sama-sama', tidak nyambung di konteks ini."
+    ]
   },
   {
     "id": "b32-83",
@@ -2736,7 +3310,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Nasihat tegas Karina menggunakan pola inti Bab 32 `V-た + ほうが いいですよ`: 「すぐ 病院[びょういん]へ 行[い]った ほうが いいですよ」."
+    "explain": "Nasihat tegas Karina menggunakan pola inti Bab 32 `V-た + ほうが いいですよ`: 「すぐ 病院[びょういん]へ 行[い]った ほうが いいですよ」.",
+    "quickAnswer": "Nasihat pertama Karina: 「すぐ 病院へ 行った ほうがいいですよ」.",
+    "optionExplains": [
+      "行[い]く (bentuk kamus) salah bentuk sebelum ほうが いいですよ.",
+      "行[い]かない ('sebaiknya jangan pergi') bertolak belakang dengan saran Karina agar segera berobat.",
+      "Benar! Karina memakai pola V-た + ほうが いいですよ: 「すぐ 病院[びょういん]へ 行[い]った ほうが いいですよ」.",
+      "来[き]た ('datang') tidak sesuai dengan arah menuju rumah sakit (へ 行[い]った)."
+    ]
   },
   {
     "id": "b32-84",
@@ -2769,7 +3350,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Schmidt menjelaskan: 「今週[こんしゅう]は 仕事[しごと]が 忙[いそが]しくて……。」 dan 「会議[かいぎ]の 準備[じゅんび]が まだ 終[お]わっていないんです。」 (persiapan rapat belum selesai)."
+    "explain": "Schmidt menjelaskan: 「今週[こんしゅう]は 仕事[しごと]が 忙[いそが]しくて……。」 dan 「会議[かいぎ]の 準備[じゅんび]が まだ 終[お]わっていないんです。」 (persiapan rapat belum selesai).",
+    "quickAnswer": "Schmidt ragu karena minggu ini sibuk dan persiapan rapatnya belum selesai.",
+    "optionExplains": [
+      "Dalam dialog tidak disebutkan masalah tidak punya asuransi kesehatan.",
+      "Bukan karena rumah sakit di dekat kantor sedang tutup.",
+      "Schmidt tidak mengatakan baru minum obat dari temannya.",
+      "Benar! Schmidt beralasan minggu ini sibuk dan 「会議[かいぎ]の 準備[じゅんび]が まだ 終[お]わっていないんです」."
+    ]
   },
   {
     "id": "b32-85",
@@ -2801,7 +3389,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam Kaiwa Bab 32, Karina menduga penyebab sakit Schmidt adalah terlalu banyak stres: 「もしかしたら、ストレスが 多[おお]いかも しれませんよ」."
+    "explain": "Dalam Kaiwa Bab 32, Karina menduga penyebab sakit Schmidt adalah terlalu banyak stres: 「もしかしたら、ストレスが 多[おお]いかも しれませんよ」.",
+    "quickAnswer": "Dugaan Karina (kosakata Ed. 2): 「もしかしたら、ストレスが 多いかもしれませんよ」.",
+    "optionExplains": [
+      "Benar! Dalam Kaiwa Bab 32 Ed. 2, Karina menduga penyebab sakit lambung Schmidt adalah stres (ストレス).",
+      "インフルエンザ (influenza) tidak disebut Karina sebagai dugaan penyebab sakit lambung Schmidt di dialog.",
+      "残業[ざんぎょう] muncul di kalimat larangan lembur setelahnya, bukan di kalimat 「もしかしたら、～が 多[おお]い…」.",
+      "やけど (luka bakar) tidak ada kaitannya dengan dialog Kaiwa Bab 32."
+    ]
   },
   {
     "id": "b32-86",
@@ -2834,7 +3429,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Karina menasihati: 「今夜[こんや]は 遅[おそ]くまで 残業[ざんぎょう]しない ほうが いいですよ」 (Malam ini sebaiknya jangan lembur sampai larut ya)."
+    "explain": "Karina menasihati: 「今夜[こんや]は 遅[おそ]くまで 残業[ざんぎょう]しない ほうが いいですよ」 (Malam ini sebaiknya jangan lembur sampai larut ya).",
+    "quickAnswer": "Nasihat Karina: 「今夜は 遅くまで 残業しない ほうがいいですよ」.",
+    "optionExplains": [
+      "残業[ざんぎょう]した berarti 'sebaiknya lembur', berlawanan dengan pesan Karina.",
+      "Benar! Karina menyarankan 「遅[おそ]くまで 残業[ざんぎょう]しない ほうが いいですよ」 agar Schmidt pulang cepat.",
+      "運転[うんてん]しない ('jangan menyetir') bukan kalimat nasihat Karina dalam Kaiwa Bab 32.",
+      "運動[うんどう]しない ('jangan olahraga') bukan yang diucapkan Karina terkait pekerjaan malam itu."
+    ]
   },
   {
     "id": "b32-87",
@@ -2867,7 +3469,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Setelah dinasihati Karina, Schmidt memutuskan pulang lebih awal sekitar pukul 5: 「今日[きょう]は 5時[じ]ごろ 帰[かえ]ることに します」."
+    "explain": "Setelah dinasihati Karina, Schmidt memutuskan pulang lebih awal sekitar pukul 5: 「今日[きょう]は 5時[じ]ごろ 帰[かえ]ることに します」.",
+    "quickAnswer": "Keputusan akhir Schmidt: 「今日は 5時ごろ 帰ることに します」.",
+    "optionExplains": [
+      "残業[ざんぎょう]する ('memutuskan lembur') bertentangan dengan penerimaan Schmidt atas saran Karina.",
+      "寝[ね]る ('tidur jam 5') tidak masuk akal diucapkan saat masih berada di kantor.",
+      "Benar! Schmidt setuju pulang lebih awal: 「今日[きょう]は 5時[じ]ごろ 帰[かえ]ることに します」.",
+      "出[で]かける ('pergi keluar') bukan keputusan Schmidt di akhir dialog."
+    ]
   },
   {
     "id": "b32-88",
@@ -2900,7 +3509,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Karina membuka percakapan dengan penuh perhatian: 「シュミットさん、元気[げんき]が ありませんね。どうしたんですか。」"
+    "explain": "Karina membuka percakapan dengan penuh perhatian: 「シュミットさん、元気[げんき]が ありませんね。どうしたんですか。」",
+    "quickAnswer": "Pembuka Karina: 「シュミットさん、元気が ありませんね。どうしたんですか。」",
+    "optionExplains": [
+      "Karina tidak membuka dialog dengan menanyakan apakah persiapan rapat sudah selesai.",
+      "Karina tidak menanyakan apa yang dimakan Schmidt kemarin.",
+      "「お 先[さき]に 失礼[しつれい]します」 adalah salam pamit pulang lebih dulu, bukan sapaan menanyakan kondisi.",
+      "Benar! Karina menyapa dengan perhatian: 「元気[げんき]が ありませんね。どうしたんですか。」"
+    ]
   },
   {
     "id": "b32-89",
@@ -2933,7 +3549,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "Karina berkata: 「早[はや]く 帰[かえ]って、ゆっくり 休[やす]んで ください。」 (Pulanglah lebih cepat, lalu istirahatlah dengan tenang)."
+    "explain": "Karina berkata: 「早[はや]く 帰[かえ]って、ゆっくり 休[やす]んで ください。」 (Pulanglah lebih cepat, lalu istirahatlah dengan tenang).",
+    "quickAnswer": "Permintaan Karina: 「早く 帰って、ゆっくり 休んで ください。」",
+    "optionExplains": [
+      "Benar! Sesuai naskah Kaiwa Bab 32, Karina meminta: 「早[はや]く 帰[かえ]って、ゆっくり 休[やす]んで ください。」",
+      "Karina justru menyuruh segera ke rumah sakit, bukan melarang ke rumah sakit.",
+      "Karina tidak menyuruh Schmidt masuk kantor jam 5 pagi besok.",
+      "Karina tidak meminta ditunjukkan materi rapat pada kalimat itu."
+    ]
   },
   {
     "id": "b32-90",
@@ -2966,7 +3589,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Schmidt awalnya berat meninggalkan persiapan rapat yang belum selesai, namun akhirnya menerima saran Karina dan memutuskan pulang sekitar jam 5 sore."
+    "explain": "Schmidt awalnya berat meninggalkan persiapan rapat yang belum selesai, namun akhirnya menerima saran Karina dan memutuskan pulang sekitar jam 5 sore.",
+    "quickAnswer": "Schmidt sempat ragu karena persiapan rapat belum selesai, lalu putuskan pulang jam 5.",
+    "optionExplains": [
+      "Salah: Schmidt akhirnya menerima saran Karina, bukan menolak dan lembur sampai tengah malam.",
+      "Benar! Awalnya Schmidt ragu karena persiapan rapat belum beres, namun akhirnya memutuskan pulang sekitar pukul 5.",
+      "Salah: Karina tidak mengajak Schmidt makan malam bersama sepulang dari rumah sakit.",
+      "Salah: Schmidt sakit lambung dan demam, bukan cedera kaki."
+    ]
   },
   {
     "id": "b32-91",
@@ -2999,7 +3629,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "成功 dibaca せいこう (perhatikan bunyi vokal panjang せい dan こう, tanpa tenten pada こう)."
+    "explain": "成功 dibaca せいこう (perhatikan bunyi vokal panjang せい dan こう, tanpa tenten pada こう).",
+    "quickAnswer": "成功 dibaca せいこう (seikou, vokal panjang せい dan こう tanpa tenten).",
+    "optionExplains": [
+      "せこう salah karena menghilangkan vokal panjang い pada 成 (せい).",
+      "せいごう salah memberi tenten pada 功 (tetap こう, bukan ごう).",
+      "Benar! 成功 dibaca せいこう (成 = せい, 功 = こう).",
+      "じょうこう salah membaca 成 dengan じょう (bukan せい)."
+    ]
   },
   {
     "id": "b32-92",
@@ -3032,7 +3669,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "失敗 dibaca しっぱい. Bunyi つ pada 失 (しつ) mengalami asimilasi menjadi っ dan 敗 (はい) berubah menjadi ぱい."
+    "explain": "失敗 dibaca しっぱい. Bunyi つ pada 失 (しつ) mengalami asimilasi menjadi っ dan 敗 (はい) berubah menjadi ぱい.",
+    "quickAnswer": "失敗 dibaca しっぱい (shippai, しつ+はい meluluh jadi っ+ぱい).",
+    "optionExplains": [
+      "しつはい salah karena tidak melakukan asimilasi bunyi っ dan han-dakuten ぱ.",
+      "しつばい salah karena memakai dakuten ば dan tidak memakai konsonan ganda っ.",
+      "しっばい salah memakai dakuten ば alih-alih han-dakuten ぱ.",
+      "Benar! 失敗 dibaca しっぱい (つ meluluh menjadi っ dan は berubah menjadi ぱ)."
+    ]
   },
   {
     "id": "b32-93",
@@ -3065,7 +3709,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "合格 dibaca ごうかく (suku pertama memakai tenten dan vokal panjang ごう, suku kedua かく tanpa tenten)."
+    "explain": "合格 dibaca ごうかく (suku pertama memakai tenten dan vokal panjang ごう, suku kedua かく tanpa tenten).",
+    "quickAnswer": "合格 dibaca ごうかく (goukaku, ごう panjang + かく tanpa tenten).",
+    "optionExplains": [
+      "Benar! 合格 dibaca ごうかく (合 = ごう, 格 = かく).",
+      "ごかく salah karena menghilangkan vokal panjang う pada 合 (ごう).",
+      "こうかく salah karena 合 dibaca ごう dengan tenten, bukan こう.",
+      "ごうがく salah memberi tenten pada 格 (tetap かく, bukan がく)."
+    ]
   },
   {
     "id": "b32-94",
@@ -3098,7 +3749,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "曇ります dibaca くもります (berasal dari 雲[くも]/awan, berarti langit menjadi mendung/berawan)."
+    "explain": "曇ります dibaca くもります (berasal dari 雲[くも]/awan, berarti langit menjadi mendung/berawan).",
+    "quickAnswer": "曇ります dibaca くもります (kumorimasu = menjadi mendung).",
+    "optionExplains": [
+      "はれます adalah bacaan untuk 晴[は]れます ('menjadi cerah'), bukan 曇ります.",
+      "Benar! 曇ります dibaca くもります (berakar dari 雲[くも] = awan).",
+      "ふきます adalah bacaan untuk 吹[ふ]きます ('angin bertiup'), bukan 曇ります.",
+      "つづきます adalah bacaan untuk 続[つづ]きます ('berlanjut'), bukan 曇ります."
+    ]
   },
   {
     "id": "b32-95",
@@ -3131,7 +3789,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "冷やします dibaca ひやします (transitif: mendinginkan/mengompres), berbeda dengan kata sifat 冷[つめ]たい (dingin)."
+    "explain": "冷やします dibaca ひやします (transitif: mendinginkan/mengompres), berbeda dengan kata sifat 冷[つめ]たい (dingin).",
+    "quickAnswer": "冷やします dibaca ひやします (hiyashimasu = mendinginkan/mengompres).",
+    "optionExplains": [
+      "つめやします salah mencampur bacaan kata sifat 冷[つめ]たい ke kata kerja 冷やします.",
+      "さめやします salah memakai bacaan 冷[さ]めます ('menjadi dingin/suam'), bukan 冷やします.",
+      "Benar! 冷やします dibaca ひやします (transitif: mendinginkan dengan es/air dingin).",
+      "れいやします salah memakai on-yomi れい pada kata kerja kun-yomi ひやします."
+    ]
   },
   {
     "id": "b32-96",
@@ -3164,7 +3829,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "太陽 dibaca たいよう (太 memakai bacaan たい tanpa tenten, dan 陽 dibaca よう dengan vokal panjang)."
+    "explain": "太陽 dibaca たいよう (太 memakai bacaan たい tanpa tenten, dan 陽 dibaca よう dengan vokal panjang).",
+    "quickAnswer": "太陽 dibaca たいよう (taiyou, 太=たい tanpa tenten + 陽=よう panjang).",
+    "optionExplains": [
+      "だいよう salah karena 太 pada 太陽 dibaca たい tanpa tenten, bukan だい.",
+      "たいよ salah karena menghilangkan vokal panjang う pada 陽 (よう).",
+      "だいやう salah memberi tenten pada 太 dan salah ejaan vokal panjang よう.",
+      "Benar! 太陽 dibaca たいよう (太 = たい, 陽 = よう)."
+    ]
   },
   {
     "id": "b32-97",
@@ -3197,7 +3869,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 0,
-    "explain": "夕方 dibaca ゆうがた (dengan vokal panjang ゆう dan rendaku がた, bukan ゆうかた)."
+    "explain": "夕方 dibaca ゆうがた (dengan vokal panjang ゆう dan rendaku がた, bukan ゆうかた).",
+    "quickAnswer": "夕方 dibaca ゆうがた (yuugata, ゆう panjang + rendaku がた).",
+    "optionExplains": [
+      "Benar! 夕方 dibaca ゆうがた (夕 = ゆう, 方 mengalami rendaku menjadi がた).",
+      "ゆうかた salah karena 方 pada kata ini mengalami rendaku menjadi がた, bukan かた.",
+      "ゆがた salah karena menghilangkan vokal panjang う pada 夕 (ゆう).",
+      "せきほう salah menggunakan on-yomi kedua kanji alih-alih bacaan baku ゆうがた."
+    ]
   },
   {
     "id": "b32-98",
@@ -3230,7 +3909,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 1,
-    "explain": "Kanji 胃 dibaca い (on'yomi tunggal), artinya lambung. Dalam Kaiwa Bab 32 Schmidt mengeluh 「胃[い]が 痛[いた]いんです」."
+    "explain": "Kanji 胃 dibaca い (on'yomi tunggal), artinya lambung. Dalam Kaiwa Bab 32 Schmidt mengeluh 「胃[い]が 痛[いた]いんです」.",
+    "quickAnswer": "胃 dibaca い (i = lambung).",
+    "optionExplains": [
+      "おなか adalah bacaan untuk お腹[なか] ('perut'), bukan kanji 胃.",
+      "Benar! Kanji 胃 dibaca い (on-yomi tunggal) yang berarti lambung.",
+      "ねつ adalah bacaan untuk 熱[ねつ] ('demam'), bukan 胃.",
+      "はら adalah bacaan kun-yomi untuk 腹[はら] ('perut'), bukan 胃."
+    ]
   },
   {
     "id": "b32-99",
@@ -3263,7 +3949,14 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 2,
-    "explain": "Meski memberi saran untuk kebiasaan sekarang atau masa depan, saran positif Bab 32 wajib memakai **Bentuk Lampau (`V-た`)** sebelum `ほうが いいです`, bukan bentuk kamus `食べる`."
+    "explain": "Meski memberi saran untuk kebiasaan sekarang atau masa depan, saran positif Bab 32 wajib memakai **Bentuk Lampau (`V-た`)** sebelum `ほうが いいです`, bukan bentuk kamus `食べる`.",
+    "quickAnswer": "Saran positif Bab 32 wajib V-た + ほうがいいです → 食べたほうがいいです.",
+    "optionExplains": [
+      "食[た]べる ほうが いいです salah karena memakai bentuk kamus, padahal saran positif wajib V-た.",
+      "食[た]べて ほうが いいです salah karena bentuk て tidak bisa mendahului ほうが いいです.",
+      "Benar! 「毎日[まいにち] 野菜[やさい]を 食[た]べた ほうが いいです」 memakai V-た yang tepat untuk saran positif.",
+      "食[た]べました ほうが いいです salah karena memakai bentuk sopan lampau ます sebelum ほうが いいです."
+    ]
   },
   {
     "id": "b32-100",
@@ -3296,6 +3989,13 @@ window.MNN_N4_BANK[32] = [
       }
     ],
     "answer": 3,
-    "explain": "Kaidah emas Bab 32: Kata Benda dan Kata Sifat な positif non-lampau **membuang `だ`** sebelum `でしょう` dan `かもしれません`. Jadi bukan `病気だかもしれません` ataupun `雨なかもしれません`, melainkan 「雨[あめ]かも しれません」."
+    "explain": "Kaidah emas Bab 32: Kata Benda dan Kata Sifat な positif non-lampau **membuang `だ`** sebelum `でしょう` dan `かもしれません`. Jadi bukan `病気だかもしれません` ataupun `雨なかもしれません`, melainkan 「雨[あめ]かも しれません」.",
+    "quickAnswer": "KB/KS-な non-lampau buang だ sebelum でしょう/かもしれません → 雨かもしれません.",
+    "optionExplains": [
+      "簡単[かんたん]だでしょう salah karena KS-な non-lampau wajib membuang だ sebelum でしょう.",
+      "病気[びょうき]だかも しれません salah karena KB non-lampau wajib membuang だ sebelum かも しれません.",
+      "雨[あめ]な かもしれません salah karena partikel な tidak dipakai di depan かも しれません.",
+      "Benar! 「雨[あめ]かも しれません」 membuang だ dengan tepat sebelum かも しれません."
+    ]
   }
 ];

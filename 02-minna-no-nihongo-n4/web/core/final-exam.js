@@ -42,16 +42,23 @@ export function shuffleOptionsAndRemapAnswer(question) {
   if (question.answer < 0 || question.answer >= question.options.length) {
     return question;
   }
+  const hasExplains =
+    Array.isArray(question.optionExplains) && question.optionExplains.length === question.options.length;
   const tagged = question.options.map((opt, idx) => ({
     opt,
+    exp: hasExplains ? question.optionExplains[idx] : null,
     isCorrect: idx === question.answer
   }));
   const mixed = shuffleCopy(tagged);
-  return {
+  const out = {
     ...question,
     options: mixed.map((item) => item.opt),
     answer: mixed.findIndex((item) => item.isCorrect)
   };
+  if (hasExplains) {
+    out.optionExplains = mixed.map((item) => item.exp);
+  }
+  return out;
 }
 
 /**

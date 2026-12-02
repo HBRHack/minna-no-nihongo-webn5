@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#141923">
+  <title>404 — Halaman Tidak Ditemukan · Minna no Nihongo II (N4)</title>
+  <script src="./core/theme-boot.js?v=20261202-n4-v13"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #10141c;
+      --surface: #171d27;
+      --border: #2b3444;
+      --ink: #eef2f8;
+      --muted: #a4afc0;
+      --accent: #6f9dff;
+      --accent-soft: rgba(111, 157, 255, 0.14);
+      --accent-border: rgba(111, 157, 255, 0.42);
+    }
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --border: #d7deea;
+      --ink: #1a2230;
+      --muted: #5c697d;
+      --accent: #2f63d6;
+      --accent-soft: rgba(47, 99, 214, 0.1);
+      --accent-border: rgba(47, 99, 214, 0.38);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 15% 10%, var(--accent-soft), transparent 42%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      width: 100%;
+      max-width: 640px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .code {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(26px, 5vw, 36px);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .jp {
+      display: block;
+      margin-top: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+    .hint {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: color-mix(in srgb, var(--surface) 82%, var(--accent) 18%);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      background: transparent;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+    a:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    a:active { transform: translateY(1px); }
+    a.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b1020;
+    }
+    a.primary:hover { background: var(--accent); filter: brightness(1.06); }
+    footer { margin-top: 20px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <main>
+    <span class="code">404 · NOT FOUND</span>
+    <h1>
+      Halaman tidak ditemukan
+      <span class="jp">ページが見つかりません</span>
+    </h1>
+    <p>Alamat yang Anda buka bukan bagian dari Studio JLPT N4 (Bab 26–50), atau folder tersebut memang tidak boleh diakses langsung.</p>
+    <p>Semua materi ada di dalam aplikasi utama:</p>
+    <div class="hint">💡 Gunakan tombol di bawah untuk kembali. Jika ini terjadi setelah pembaruan, cukup muat ulang halaman sekali — aplikasi akan menyinkronkan versi terbaru otomatis.</div>
+    <nav aria-label="Navigasi pemulihan 404">
+      <a class="primary" href="./#/">← Peta Bab 26–50</a>
+      <a href="./mobile/#/kotoba/26">📱 Mode Mobile</a>
+      <a href="https://minna-no-nihongo-n5.netlify.app" rel="noopener noreferrer">📚 Web N5</a>
+    </nav>
+    <footer>Minna no Nihongo II · Edisi 2 (第2版) · JLPT N4</footer>
+  </main>
+</body>
+</html>

@@ -32,7 +32,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "診[み]ます (mimasu) bermakna memeriksa pasien secara medis oleh dokter, berbeda kanjinya dengan 見[み]ます (melihat biasa)."
+    "explain": "診[み]ます (mimasu) bermakna memeriksa pasien secara medis oleh dokter, berbeda kanjinya dengan 見[み]ます (melihat biasa).",
+    "quickAnswer": "診[み]ます (mimasu) berarti memeriksa kondisi pasien secara medis oleh dokter.",
+    "optionExplains": [
+      "Salah: 拾[ひろ]います berarti memungut/menemukan barang yang jatuh, tidak cocok untuk pemeriksaan dokter.",
+      "Benar: 診[み]て もらいます berarti diperiksa secara medis oleh dokter.",
+      "Salah: 出[だ]します berarti mengeluarkan/membuang/mengirim, bukan memeriksa pasien.",
+      "Salah: 燃[も]えます (terbakar) adalah kata kerja intransitif dan tidak masuk akal dipakai dengan 医者[いしゃ]に ～てもらいます."
+    ]
   },
   {
     "id": "b26-02",
@@ -64,7 +71,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "財布[さいふ] (saifu) berarti dompet. Pada Edisi 2 Minna no Nihongo, kosakata ini dipindahkan ke Bab 26."
+    "explain": "財布[さいふ] (saifu) berarti dompet. Pada Edisi 2 Minna no Nihongo, kosakata ini dipindahkan ke Bab 26.",
+    "quickAnswer": "財布[さいふ] (saifu) berarti dompet; cocok dengan konteks hilang di stasiun dan sedang dicari.",
+    "optionExplains": [
+      "Salah: 瓶[びん] berarti botol kaca, tidak sesuai konteks barang berharga yang hilang lalu dicari.",
+      "Salah: 缶[かん] berarti kaleng minuman/makanan, bukan barang yang dicari karena hilang di stasiun.",
+      "Salah: お 湯[ゆ] berarti air panas, tidak bisa dihilangkan (なくします) di stasiun.",
+      "Benar: 財布[さいふ] berarti dompet yang hilang di stasiun dan sedang dicari."
+    ]
   },
   {
     "id": "b26-03",
@@ -97,7 +111,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "時間[じかん]に 遅[おく]れます (jikan ni okuremasu) berarti terlambat dari waktu atau janji yang ditentukan."
+    "explain": "時間[じかん]に 遅[おく]れます (jikan ni okuremasu) berarti terlambat dari waktu atau janji yang ditentukan.",
+    "quickAnswer": "時間[じかん]に 遅[おく]れます berarti terlambat dari waktu/jadwal yang ditentukan.",
+    "optionExplains": [
+      "Benar: 会議[かいぎ]の 時間[じかん]に 遅[おく]れました berarti terlambat menghadiri rapat karena kereta berhenti.",
+      "Salah: 片付[かたづ]きました berarti sudah beres/rapi, tidak berpasangan dengan 時間[じかん]に.",
+      "Salah: 拾[ひろ]いました berarti memungut, membutuhkan objek (を) bukan waktu.",
+      "Salah: 燃[も]えました berarti terbakar, tidak cocok dengan konteks jadwal rapat."
+    ]
   },
   {
     "id": "b26-04",
@@ -130,7 +151,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "時間[じかん]に 間[ま]に 合[あ]います (jikan ni maniaimasu) berarti sempat atau tepat waktu, lawan kata dari 遅[おく]れます."
+    "explain": "時間[じかん]に 間[ま]に 合[あ]います (jikan ni maniaimasu) berarti sempat atau tepat waktu, lawan kata dari 遅[おく]れます.",
+    "quickAnswer": "時間[じかん]に 間[ま]に 合[あ]います berarti sempat atau tepat waktu sesuai jadwal.",
+    "optionExplains": [
+      "Salah: 遅[おく]れました berarti terlambat, bertentangan dengan alasan sudah naik taksi agar cepat.",
+      "Salah: 探[さが]しました berarti mencari (memakai partikel を), bukan tepat waktu.",
+      "Benar: 飛行機[ひこうき]の 時間[じかん]に 間[ま]に 合[あ]いました berarti sempat mengejar jadwal pesawat.",
+      "Salah: 連絡[れんらく]しました berarti menghubungi (instansi/orang), bukan tepat waktu untuk jadwal."
+    ]
   },
   {
     "id": "b26-05",
@@ -163,7 +191,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "拾[ひろ]います (hiroimasu) berarti memungut atau menemukan barang yang terjatuh/tergeletak."
+    "explain": "拾[ひろ]います (hiroimasu) berarti memungut atau menemukan barang yang terjatuh/tergeletak.",
+    "quickAnswer": "拾[ひろ]います (hiroimasu) berarti memungut atau menemukan barang yang jatuh.",
+    "optionExplains": [
+      "Salah: 出[だ]しました berarti mengeluarkan atau membuang (misalnya sampah/surat).",
+      "Salah: やりました berarti melakukan/mengerjakan, tidak tepat untuk kunci yang jatuh.",
+      "Benar: 拾[ひろ]いました berarti memungut/menemukan kunci di bawah bangku taman.",
+      "Salah: 診[み]ました berarti memeriksa pasien secara medis, bukan memungut kunci."
+    ]
   },
   {
     "id": "b26-06",
@@ -196,7 +231,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "連絡[れんらく]します (renrakushimasu) berarti menghubungi seseorang atau instansi."
+    "explain": "連絡[れんらく]します (renrakushimasu) berarti menghubungi seseorang atau instansi.",
+    "quickAnswer": "連絡[れんらく]します (renrakushimasu) berarti menghubungi seseorang atau instansi.",
+    "optionExplains": [
+      "Benar: 会社[かいしゃ]へ 連絡[れんらく]して ください berarti tolong hubungi perusahaan setelah tiba.",
+      "Salah: 片付[かたづ]いて adalah bentuk intransitif (menjadi rapi), tidak tepat untuk meminta seseorang menghubungi.",
+      "Salah: 遅[おく]れて berarti terlambat, bertentangan dengan perintah すぐ (segera).",
+      "Salah: 燃[も]えて berarti terbakar, sama sekali tidak sesuai konteks komunikasi ke perusahaan."
+    ]
   },
   {
     "id": "b26-07",
@@ -229,7 +271,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "荷物[にもつ]が 片付[かたづ]きます (nimotsu ga katazukimasu) adalah kata kerja intransitif yang berarti barang sudah beres/rapi."
+    "explain": "荷物[にもつ]が 片付[かたづ]きます (nimotsu ga katazukimasu) adalah kata kerja intransitif yang berarti barang sudah beres/rapi.",
+    "quickAnswer": "荷物[にもつ]が 片付[かたづ]きます adalah kata kerja intransitif yang berarti barang sudah beres/rapi.",
+    "optionExplains": [
+      "Salah: 出[だ]しました adalah kata kerja transitif (mengeluarkan), subjeknya seharusnya orang bukan 荷物.",
+      "Salah: 探[さが]しました berarti mencari, tidak cocok untuk menanyakan apakah barang pindahan sudah beres.",
+      "Salah: 間[ま]に 合[あ]いました berarti sempat/tepat waktu, biasanya berpasangan dengan 時間[じかん]に.",
+      "Benar: 片付[かたづ]きました (intransitif) tepat untuk menyatakan barang-barang pindahan sudah beres/rapi."
+    ]
   },
   {
     "id": "b26-08",
@@ -261,7 +310,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "申[もう]し 込[こ]みます (moushikomimasu) berarti mendaftar atau mengajukan permohonan."
+    "explain": "申[もう]し 込[こ]みます (moushikomimasu) berarti mendaftar atau mengajukan permohonan.",
+    "quickAnswer": "申[もう]し 込[こ]みます (moushikomimasu) berarti mendaftar atau mengajukan permohonan.",
+    "optionExplains": [
+      "Salah: 拾[ひろ]います berarti memungut barang jatuh, bukan mendaftar kegiatan.",
+      "Benar: 受付[うけつけ]で 申[もう]し 込[こ]みます berarti mendaftar kegiatan relawan di resepsionis.",
+      "Salah: 片付[かたづ]きます berarti beres/tertata rapi, bukan mendaftar di resepsionis.",
+      "Salah: 遅[おく]れます berarti terlambat, tidak sesuai dengan maksud ingin ikut serta."
+    ]
   },
   {
     "id": "b26-09",
@@ -293,7 +349,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "フリーマーケット (furiimaaketto) adalah pasar loak / flea market, kosakata baru Edisi 2 Bab 26."
+    "explain": "フリーマーケット (furiimaaketto) adalah pasar loak / flea market, kosakata baru Edisi 2 Bab 26.",
+    "quickAnswer": "フリーマーケット berarti pasar loak (flea market), tempat menjual barang/baju bekas.",
+    "optionExplains": [
+      "Benar: フリーマーケット adalah pasar loak tempat menjual pakaian yang tidak terpakai.",
+      "Salah: 運動会[うんどうかい] adalah festival olahraga sekolah, bukan tempat berjualan baju bekas.",
+      "Salah: 盆踊[ぼんおど]り adalah tarian tradisional musim panas, bukan pasar loak.",
+      "Salah: 国会議事堂[こっかいぎじどう] adalah Gedung Parlemen Jepang, bukan acara di taman."
+    ]
   },
   {
     "id": "b26-10",
@@ -325,7 +388,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "国会議事堂[こっかいぎじどう] (kokkaigijidou) adalah Gedung Parlemen Jepang (National Diet Building), kosakata baru Edisi 2 Bab 26."
+    "explain": "国会議事堂[こっかいぎじどう] (kokkaigijidou) adalah Gedung Parlemen Jepang (National Diet Building), kosakata baru Edisi 2 Bab 26.",
+    "quickAnswer": "国会議事堂[こっかいぎじどう] adalah Gedung Parlemen Jepang (gedung politik di Tokyo).",
+    "optionExplains": [
+      "Salah: ごみ 置[お]き 場[ば] berarti tempat pembuangan sampah, bukan gedung politik.",
+      "Salah: 宇宙[うちゅう]ステーション adalah stasiun luar angkasa, tidak berada di Tokyo.",
+      "Benar: 国会議事堂[こっかいぎじどう] adalah Gedung Parlemen yang menjadi pusat politik Jepang.",
+      "Salah: ガス会社[がいしゃ] berarti perusahaan gas, bukan gedung lembaga politik negara."
+    ]
   },
   {
     "id": "b26-11",
@@ -357,7 +427,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "平日[へいじつ] (heijitsu) berarti hari kerja biasa (Senin sampai Jumat), lawan dari akhir pekan/hari libur. Kosakata baru Edisi 2 Bab 26."
+    "explain": "平日[へいじつ] (heijitsu) berarti hari kerja biasa (Senin sampai Jumat), lawan dari akhir pekan/hari libur. Kosakata baru Edisi 2 Bab 26.",
+    "quickAnswer": "平日[へいじつ] berarti hari kerja biasa (Senin–Jumat), lawan dari akhir pekan/libur.",
+    "optionExplains": [
+      "Salah: 今度[こんど] berarti kali ini / lain kali, bukan lawan kata dari 土日[どにち] (Sabtu-Minggu).",
+      "Benar: 平日[へいじつ] berarti hari kerja biasa (Senin–Jumat) yang lebih lengang dibanding akhir pekan.",
+      "Salah: 場所[ばしょ] berarti tempat/lokasi, bukan keterangan hari.",
+      "Salah: 宇宙[うちゅう] berarti luar angkasa, tidak nyambung dengan konteks hari kerja."
+    ]
   },
   {
     "id": "b26-12",
@@ -389,7 +466,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "燃[も]えるごみ (moeru gomi) adalah sampah yang dapat dibakar. Kosakata khusus Edisi 2 Bab 26."
+    "explain": "燃[も]えるごみ (moeru gomi) adalah sampah yang dapat dibakar. Kosakata khusus Edisi 2 Bab 26.",
+    "quickAnswer": "燃[も]えるごみ adalah sampah yang bisa dibakar, seperti kertas dan sisa dapur.",
+    "optionExplains": [
+      "Salah: 瓶[びん] adalah botol kaca, termasuk sampah yang tidak bisa dibakar.",
+      "Salah: 缶[かん] adalah kaleng, termasuk sampah tidak bisa dibakar/daur ulang.",
+      "Salah: 置[お]き 場[ば] berarti tempat meletakkan (bukan jenis sampah seperti kertas/sisa dapur).",
+      "Benar: 燃[も]えるごみ mencakup kertas (紙[かみ]) dan sampah organik dapur (生[なま]ごみ)."
+    ]
   },
   {
     "id": "b26-13",
@@ -422,7 +506,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "気分[きぶん]が 悪[わる]い (kibun ga warui) berarti merasa tidak enak badan atau suasana hati buruk."
+    "explain": "気分[きぶん]が 悪[わる]い (kibun ga warui) berarti merasa tidak enak badan atau suasana hati buruk.",
+    "quickAnswer": "気分[きぶん]が 悪[わる]い berarti merasa tidak enak badan atau pusing/mual.",
+    "optionExplains": [
+      "Salah: 気分[きぶん]が いい berarti merasa segar/enak badan, bertentangan dengan kepala sakit.",
+      "Salah: 怖[こわ]い berarti takut/menakutkan, tidak tepat untuk menyatakan kondisi sakit kepala.",
+      "Salah: ずいぶん adalah kata keterangan (sangat/cukup), tidak bisa menjadi predikat んです sendiri.",
+      "Benar: 気分[きぶん]が 悪[わる]い tepat untuk menggambarkan kondisi tidak enak badan akibat sakit kepala."
+    ]
   },
   {
     "id": "b26-14",
@@ -455,7 +546,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "気分[きぶん]が いい (kibun ga ii) berarti merasa enak badan / suasana hati baik dan segar."
+    "explain": "気分[きぶん]が いい (kibun ga ii) berarti merasa enak badan / suasana hati baik dan segar.",
+    "quickAnswer": "気分[きぶん]が いい berarti merasa segar/enak badan (suasana hati atau fisik baik).",
+    "optionExplains": [
+      "Salah: 気分[きぶん]が 悪[わる]い berarti tidak enak badan, bertentangan dengan angin yang sejuk nyaman.",
+      "Benar: 気分[きぶん]が いい cocok dengan situasi berjalan di tepi laut dengan angin yang nyaman.",
+      "Salah: 怖[こわ]い berarti menakutkan, tidak cocok dengan rasa nyaman (気持[きも]ちいい).",
+      "Salah: 遅[おく]れる berarti terlambat, tidak sesuai konteks perasaan setelah jalan-jalan."
+    ]
   },
   {
     "id": "b26-15",
@@ -488,7 +586,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "怖[こわ]い (kowai) adalah kata sifat-い yang berarti takut atau menakutkan/menyeramkan."
+    "explain": "怖[こわ]い (kowai) adalah kata sifat-い yang berarti takut atau menakutkan/menyeramkan.",
+    "quickAnswer": "怖[こわ]い (kowai) adalah kata sifat-い yang berarti takut atau menakutkan.",
+    "optionExplains": [
+      "Salah: 平日[へいじつ] adalah kata benda (hari kerja), bukan sifat untuk gempa bumi.",
+      "Salah: 直接[ちょくせつ] adalah keterangan (secara langsung), bukan kata sifat untuk gempa.",
+      "Benar: 怖[こわ]い berarti menakutkan, tepat untuk menggambarkan gempa bumi (地震[じしん]).",
+      "Salah: 今度[こんど] berarti kali ini / lain kali, bukan kata sifat."
+    ]
   },
   {
     "id": "b26-16",
@@ -521,7 +626,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "運動会[うんどうかい] (undoukai) adalah festival olahraga atau lomba atletik sekolah."
+    "explain": "運動会[うんどうかい] (undoukai) adalah festival olahraga atau lomba atletik sekolah.",
+    "quickAnswer": "運動会[うんどうかい] adalah festival olahraga sekolah (ada lomba lari dan menari bersama).",
+    "optionExplains": [
+      "Benar: 運動会[うんどうかい] adalah acara lomba/festival olahraga di sekolah dasar.",
+      "Salah: フリーマーケット adalah pasar loak jual-beli barang bekas, bukan lomba lari di SD.",
+      "Salah: ボランティア berarti kegiatan relawan, bukan acara olahraga rutin sekolah.",
+      "Salah: 大阪弁[おおさかべん] berarti dialek Osaka, bukan nama acara."
+    ]
   },
   {
     "id": "b26-17",
@@ -554,7 +666,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "盆踊[ぼんおど]り (bon'odori) adalah tarian tradisional Bon pada festival musim panas di Jepang."
+    "explain": "盆踊[ぼんおど]り (bon'odori) adalah tarian tradisional Bon pada festival musim panas di Jepang.",
+    "quickAnswer": "盆踊[ぼんおど]り adalah tarian tradisional Bon yang ditarikan saat festival musim panas.",
+    "optionExplains": [
+      "Salah: 運動会[うんどうかい] adalah festival olahraga, tidak dipasangkan dengan 踊[おど]りました dengan yukata di malam hari.",
+      "Benar: 盆踊[ぼんおど]り adalah tarian Bon pada festival musim panas sambil memakai yukata.",
+      "Salah: 宇宙船[うちゅうせん] berarti pesawat ruang angkasa, bukan tarian.",
+      "Salah: ガス会社[がいしゃ] berarti perusahaan gas, tidak bisa ditarikan (踊[おど]ります)."
+    ]
   },
   {
     "id": "b26-18",
@@ -587,7 +706,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "場所[ばしょ] (basho) berarti tempat atau lokasi."
+    "explain": "場所[ばしょ] (basho) berarti tempat atau lokasi.",
+    "quickAnswer": "場所[ばしょ] (basho) berarti tempat atau lokasi; cocok dengan kata tanya どこ.",
+    "optionExplains": [
+      "Benar: 場所[ばしょ] berarti lokasi/tempat pesta, serasi dengan pertanyaan どこに なりましたか.",
+      "Salah: 財布[さいふ] berarti dompet, tidak dijawab dengan lokasi どこ.",
+      "Salah: 平日[へいじつ] berarti hari kerja, pertanyaan waktunya seharusnya いつ bukan どこ.",
+      "Salah: お 湯[ゆ] berarti air panas, bukan lokasi pesta."
+    ]
   },
   {
     "id": "b26-19",
@@ -620,7 +746,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "ボランティア (borantia) berarti relawan / kegiatan sukarelawan."
+    "explain": "ボランティア (borantia) berarti relawan / kegiatan sukarelawan.",
+    "quickAnswer": "ボランティア (borantia) berarti kegiatan sukarelawan / menjadi relawan.",
+    "optionExplains": [
+      "Salah: フリーマーケット berarti pasar loak, biasanya dengan フリマ bukan kegiatan mengajar sukarela.",
+      "Salah: ガス berarti gas, tidak bermakna kegiatan mengajar di kelas bahasa.",
+      "Salah: ごみ berarti sampah, tidak bermakna kegiatan sukarela.",
+      "Benar: ボランティア を して います berarti menjadi relawan di kelas bahasa Jepang lingkungan."
+    ]
   },
   {
     "id": "b26-20",
@@ -653,7 +786,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Akhiran ～弁[べん] (~ben) dipakai setelah nama daerah untuk menyatakan dialek daerah tersebut, misalnya 大阪弁[おおさかべん] (dialek Osaka)."
+    "explain": "Akhiran ～弁[べん] (~ben) dipakai setelah nama daerah untuk menyatakan dialek daerah tersebut, misalnya 大阪弁[おおさかべん] (dialek Osaka).",
+    "quickAnswer": "Akhiran ～弁[べん] setelah nama daerah menyatakan dialek daerah itu (大阪弁[おおさかべん]).",
+    "optionExplains": [
+      "Salah: 大阪[おおさか]会社[がいしゃ] bukan kata yang wajar untuk menyebut kemampuan bahasa/dialek.",
+      "Salah: ～様[さま] adalah sapaan hormat untuk nama orang/pelanggan, bukan nama daerah untuk bahasa.",
+      "Benar: 大阪弁[おおさかべん] berarti dialek Osaka (～弁 = dialek daerah).",
+      "Salah: 大阪[おおさか] 置[お]き 場[ば] berarti tempat menaruh di Osaka, tidak bermakna dialek."
+    ]
   },
   {
     "id": "b26-21",
@@ -686,7 +826,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "置[お]き 場[ば] (okiba) berarti tempat meletakkan/menaruh; ごみ 置[お]き 場[ば] adalah tempat pembuangan sampah."
+    "explain": "置[お]き 場[ば] (okiba) berarti tempat meletakkan/menaruh; ごみ 置[お]き 場[ば] adalah tempat pembuangan sampah.",
+    "quickAnswer": "ごみ 置[お]き 場[ば] berarti tempat pembuangan/penampungan sampah.",
+    "optionExplains": [
+      "Benar: 置[お]き 場[ば] bergabung dengan ごみ menjadi ごみ 置[お]き 場[ば] (tempat buang sampah).",
+      "Salah: 運動会[うんどうかい] berarti festival olahraga, tidak membentuk gabungan kata tempat sampah.",
+      "Salah: 宇宙[うちゅう] berarti luar angkasa, tidak cocok digabung dengan ごみ.",
+      "Salah: 平日[へいじつ] berarti hari kerja, tidak menempel setelah ごみ sebagai lokasi (へ)."
+    ]
   },
   {
     "id": "b26-22",
@@ -719,7 +866,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "横[よこ] (yoko) berarti samping atau sebelah."
+    "explain": "横[よこ] (yoko) berarti samping atau sebelah.",
+    "quickAnswer": "横[よこ] (yoko) berarti samping/sebelah (入口[いりぐち]の 横[よこ] = di samping pintu masuk).",
+    "optionExplains": [
+      "Salah: 瓶[びん] berarti botol kaca, bukan kata penunjuk posisi parkir.",
+      "Salah: 今度[こんど] berarti kali ini/lain kali, bukan kata lokasi.",
+      "Benar: 入口[いりぐち]の 横[よこ] に 止[と]めて ください berarti parkir di samping pintu masuk.",
+      "Salah: ガス berarti gas, bukan lokasi untuk memarkir sepeda."
+    ]
   },
   {
     "id": "b26-23",
@@ -752,7 +906,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "缶[かん] (kan) berarti kaleng, sedangkan 瓶[びん] (bin) berarti botol kaca."
+    "explain": "缶[かん] (kan) berarti kaleng, sedangkan 瓶[びん] (bin) berarti botol kaca.",
+    "quickAnswer": "缶[かん] (kaleng) dan 瓶[びん] (botol kaca) adalah contoh sampah tak terbakar (燃[も]えないごみ).",
+    "optionExplains": [
+      "Salah: 財布[さいふ] (dompet) dan 場所[ばしょ] (tempat) bukan wadah jus/kaca.",
+      "Benar: ジュースの 缶[かん] (kaleng jus) dan ガラスの 瓶[びん] (botol kaca) tepat untuk konteks sampah.",
+      "Salah: ガス (gas) dan お 湯[ゆ] (air panas) bukan benda padat untuk jus/kaca.",
+      "Salah: 横[よこ] (samping) dan 置[お]き 場[ば] (tempat menaruh) adalah kata posisi, bukan sampah."
+    ]
   },
   {
     "id": "b26-24",
@@ -785,7 +946,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "お 湯[ゆ] (oyu) berarti air panas (berbeda dengan 水[みず] yang berarti air dingin/biasa)."
+    "explain": "お 湯[ゆ] (oyu) berarti air panas (berbeda dengan 水[みず] yang berarti air dingin/biasa).",
+    "quickAnswer": "お 湯[ゆ]を 沸[わ]かします berarti mendidihkan/memasak air panas.",
+    "optionExplains": [
+      "Salah: ごみ (sampah) tidak dididihkan (沸[わ]かします) untuk menyeduh teh.",
+      "Salah: ガス (gas) adalah bahan bakar pemanas, bukan cairan yang dididihkan.",
+      "Salah: 缶[かん] (kaleng) bukan isi yang dididihkan untuk menyeduh teh.",
+      "Benar: お 湯[ゆ] を 沸[わ]かして ください berarti tolong didihkan air panas untuk teh."
+    ]
   },
   {
     "id": "b26-25",
@@ -818,7 +986,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "ガス (gasu) + 会社[がいしゃ] (gaisha) membentuk ガス会社[がいしゃ] yang berarti perusahaan gas."
+    "explain": "ガス (gasu) + 会社[がいしゃ] (gaisha) membentuk ガス会社[がいしゃ] yang berarti perusahaan gas.",
+    "quickAnswer": "ガス会社[がいしゃ] berarti perusahaan gas yang menangani gangguan suplai air panas gas.",
+    "optionExplains": [
+      "Benar: Jika air panas tidak keluar, instansi yang dihubungi adalah ガス会社[がいしゃ] (perusahaan gas).",
+      "Salah: 宇宙船[うちゅうせん] adalah pesawat ruang angkasa, bukan penyedia layanan rumah tangga.",
+      "Salah: 運動会[うんどうかい] adalah festival olahraga, bukan instansi yang bisa ditelepon untuk air panas.",
+      "Salah: フリーマーケット adalah pasar loak, bukan pihak yang memperbaiki pemanas air."
+    ]
   },
   {
     "id": "b26-26",
@@ -851,7 +1026,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "今度[こんど] (kondo) berarti kali ini (yang paling dekat mendatang) atau lain kali."
+    "explain": "今度[こんど] (kondo) berarti kali ini (yang paling dekat mendatang) atau lain kali.",
+    "quickAnswer": "今度[こんど]の + waktu berarti hari yang akan datang terdekat ('hari Minggu kali ini/mendatang').",
+    "optionExplains": [
+      "Salah: ずいぶん berarti sangat/cukup (tingkat), tidak bisa menerangkan hari dengan の.",
+      "Salah: 直接[ちょくせつ] berarti secara langsung, tidak dipakai sebagai 今度[こんど]nya hari Minggu.",
+      "Benar: 今度[こんど]の 日曜[にちよう]日[び] berarti hari Minggu mendatang / kali ini.",
+      "Salah: いつでも berarti kapan saja, tidak dirangkai dengan の 日曜[にちよう]日[び]."
+    ]
   },
   {
     "id": "b26-27",
@@ -884,7 +1066,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "ずいぶん (zuibun) berarti sangat atau cukup (menyatakan tingkat yang melebihi perkiraan pembicara)."
+    "explain": "ずいぶん (zuibun) berarti sangat atau cukup (menyatakan tingkat yang melebihi perkiraan pembicara).",
+    "quickAnswer": "ずいぶん (zuibun) berarti cukup/sangat (melebihi perkiraan pembicara).",
+    "optionExplains": [
+      "Salah: 直接[ちょくせつ] berarti secara langsung, tidak menerangkan tingkat luas ruangan.",
+      "Benar: ずいぶん 広[ひろ]い berarti jauh lebih luas dari perkiraan (思[おも]ったより).",
+      "Salah: 今度[こんど] berarti kali ini/lain kali, merupakan keterangan waktu bukan derajat.",
+      "Salah: どこでも berarti di mana saja, tidak cocok menerangkan kata sifat 広[ひろ]い."
+    ]
   },
   {
     "id": "b26-28",
@@ -917,7 +1106,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "直接[ちょくせつ] (chokusetsu) berarti secara langsung, dipakai langsung sebagai kata keterangan sebelum kata kerja."
+    "explain": "直接[ちょくせつ] (chokusetsu) berarti secara langsung, dipakai langsung sebagai kata keterangan sebelum kata kerja.",
+    "quickAnswer": "直接[ちょくせつ] (chokusetsu) berarti secara langsung (tanpa perantara), dipakai langsung sebelum KK.",
+    "optionExplains": [
+      "Salah: ずいぶん berarti sangat/cukup, bukan lawan kata dari 'lewat telepon'.",
+      "Salah: 今度[こんど] berarti kali ini/lain kali, sudah ada keterangan waktu あした.",
+      "Salah: こんな berarti 'seperti ini' dan wajib diikuti kata benda, bukan langsung 話[はな]します.",
+      "Benar: 直接[ちょくせつ] 話[はな]します berarti berbicara secara langsung (bertatap muka)."
+    ]
   },
   {
     "id": "b26-29",
@@ -950,7 +1146,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "あんな～ (anna ~) dipakai untuk menunjuk hal 'seperti itu' yang jauh dari pembicara maupun lawan bicara."
+    "explain": "あんな～ (anna ~) dipakai untuk menunjuk hal 'seperti itu' yang jauh dari pembicara maupun lawan bicara.",
+    "quickAnswer": "あんな + KB dipakai menunjuk hal 'seperti itu' yang jauh dari pembicara & lawan bicara.",
+    "optionExplains": [
+      "Salah: こんな dipakai untuk hal dekat pembicara ('seperti ini'), sedangkan rumah di sini jauh (遠[とお]く).",
+      "Salah: そんな dipakai untuk hal dekat lawan bicara, bukan jauh dari keduanya.",
+      "Benar: あんな cocok karena rumah yang dilihat berada jauh (遠[とお]くの 家[いえ]) dari kedua penutur.",
+      "Salah: どんな adalah kata tanya ('yang seperti apa'), padahal kalimat ini bukan pertanyaan."
+    ]
   },
   {
     "id": "b26-30",
@@ -983,7 +1186,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "こんな～ (konna ~) berarti '～ seperti ini' untuk benda/hal yang dekat dengan pembicara."
+    "explain": "こんな～ (konna ~) berarti '～ seperti ini' untuk benda/hal yang dekat dengan pembicara.",
+    "quickAnswer": "こんな + KB menunjuk hal 'seperti ini' yang dekat/dipegang oleh pembicara.",
+    "optionExplains": [
+      "Benar: こんな 辞書[じしょ] cocok karena buku/kamus tersebut sedang dipegang pembicara sendiri.",
+      "Salah: そんな dipakai untuk benda dekat lawan bicara atau baru disebutkan lawan bicara.",
+      "Salah: あんな dipakai untuk benda yang jauh dari pembicara maupun lawan bicara.",
+      "Salah: いつでも berarti kapan saja, bukan kata tunjuk sebelum kata benda 辞書[じしょ]."
+    ]
   },
   {
     "id": "b26-31",
@@ -1016,7 +1226,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "そんな～ (sonna ~) berarti '～ seperti itu' untuk benda/hal yang dekat dengan lawan bicara atau baru saja disebutkan lawan bicara."
+    "explain": "そんな～ (sonna ~) berarti '～ seperti itu' untuk benda/hal yang dekat dengan lawan bicara atau baru saja disebutkan lawan bicara.",
+    "quickAnswer": "そんな + KB menunjuk hal 'seperti itu' yang berada pada/dekat lawan bicara.",
+    "optionExplains": [
+      "Salah: こんな dipakai untuk benda dekat pembicara, sedangkan tas itu milik lawan bicara (相手[あいて]の かばん).",
+      "Benar: そんな かばん tepat karena menunjuk tas milik lawan bicara yang sedang dilihat pembicara.",
+      "Salah: あんな dipakai untuk benda yang jauh dari kedua pihak.",
+      "Salah: だれでも berarti siapa saja, tidak menerangkan kata benda かばん."
+    ]
   },
   {
     "id": "b26-32",
@@ -1048,7 +1265,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "宇宙船[うちゅうせん] (uchuusen) berarti pesawat ruang angkasa (宇宙 = luar angkasa + 船 = kapal/pesawat)."
+    "explain": "宇宙船[うちゅうせん] (uchuusen) berarti pesawat ruang angkasa (宇宙 = luar angkasa + 船 = kapal/pesawat).",
+    "quickAnswer": "宇宙船[うちゅうせん] berarti pesawat ruang angkasa untuk pergi ke bulan.",
+    "optionExplains": [
+      "Salah: ガス会社[がいしゃ] adalah perusahaan gas, bukan kendaraan yang dinaiki ke bulan.",
+      "Salah: 国会議事堂[こっかいぎじどう] adalah Gedung Parlemen, bukan alat transportasi luar angkasa.",
+      "Salah: ごみ 置[お]き 場[ば] adalah tempat pembuangan sampah, tidak bisa dinaiki.",
+      "Benar: 宇宙船[うちゅうせん] (pesawat luar angkasa) tepat untuk naik ke bulan (月[つき]へ 行[い]く)."
+    ]
   },
   {
     "id": "b26-33",
@@ -1080,7 +1304,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "宇宙[うちゅう]ステーション (uchuu suteeshon) berarti stasiun luar angkasa."
+    "explain": "宇宙[うちゅう]ステーション (uchuu suteeshon) berarti stasiun luar angkasa.",
+    "quickAnswer": "宇宙[うちゅう]ステーション adalah stasiun luar angkasa tempat ilmuwan melakukan eksperimen.",
+    "optionExplains": [
+      "Benar: 国際[こくさい] 宇宙[うちゅう]ステーション berarti Stasiun Luar Angkasa Internasional (ISS).",
+      "Salah: フリーマーケット adalah pasar loak, bukan fasilitas eksperimen ilmuwan internasional.",
+      "Salah: 運動会[うんどうかい] adalah festival olahraga sekolah, bukan tempat eksperimen sains.",
+      "Salah: ボランティア berarti relawan, bukan tempat (で) eksperimen luar angkasa."
+    ]
   },
   {
     "id": "b26-34",
@@ -1113,7 +1344,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "～様[さま] (~sama) adalah sapaan sangat hormat (lebih sopan dari ～さん), lazim digunakan pada alamat surat, pelanggan, atau tamu."
+    "explain": "～様[さま] (~sama) adalah sapaan sangat hormat (lebih sopan dari ～さん), lazim digunakan pada alamat surat, pelanggan, atau tamu.",
+    "quickAnswer": "～様[さま] (~sama) adalah sapaan sangat hormat yang wajib dipakai di alamat amplop surat.",
+    "optionExplains": [
+      "Salah: ～弁[べん] adalah akhiran untuk dialek daerah (seperti 大阪弁[おおさかべん]), bukan sapaan nama orang.",
+      "Salah: 会社[がいしゃ] berarti perusahaan, tidak ditempelkan sebagai sapaan penerima surat pribadi.",
+      "Benar: ～様[さま] adalah gelar kehormatan resmi pada amplop surat penerima.",
+      "Salah: 横[よこ] berarti samping/sebelah, bukan sapaan nama orang."
+    ]
   },
   {
     "id": "b26-35",
@@ -1146,7 +1384,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "やります / やる (yarimasu / yaru) bermakna melakukan atau mengerjakan (versi lebih kolokial dari します untuk olahraga, acara, atau pekerjaan)."
+    "explain": "やります / やる (yarimasu / yaru) bermakna melakukan atau mengerjakan (versi lebih kolokial dari します untuk olahraga, acara, atau pekerjaan).",
+    "quickAnswer": "やります / やる adalah padanan kasual dari します untuk bermain/melakukan olahraga atau acara.",
+    "optionExplains": [
+      "Salah: 拾[ひろ]う berarti memungut, tidak dipakai untuk bermain sepak bola.",
+      "Benar: サッカーを やる berarti bermain sepak bola (padanan kolokial dari サッカーを する).",
+      "Salah: 燃[も]える berarti terbakar (intransitif), tidak memakai partikel を.",
+      "Salah: 片付[かたづ]く berarti beres/rapi (intransitif), tidak cocok untuk objek サッカー."
+    ]
   },
   {
     "id": "b26-36",
@@ -1179,7 +1424,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Di depan んです, kata kerja wajib memakai Bentuk Biasa (普通形), sehingga 行[い]きます menjadi 行[い]くんです."
+    "explain": "Di depan んです, kata kerja wajib memakai Bentuk Biasa (普通形), sehingga 行[い]きます menjadi 行[い]くんです.",
+    "quickAnswer": "Di depan んです, kata kerja wajib memakai Bentuk Biasa (普通形): 行[い]きます → 行[い]くんです.",
+    "optionExplains": [
+      "Salah: 行[い]きます adalah bentuk sopan (ます形), tidak boleh langsung sebelum んです.",
+      "Salah: Bentuk て (行[い]って) tidak bisa langsung menyambung ke んです.",
+      "Salah: の tidak boleh digandakan sebelum んです (ん sudah berasal dari の).",
+      "Benar: Bentuk kamus (普通形) 行[い]く langsung disambung ke んです → 行[い]くんです."
+    ]
   },
   {
     "id": "b26-37",
@@ -1212,7 +1464,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk biasa lampau dari あります adalah あった, lalu disambung langsung dengan んです → あったんです."
+    "explain": "Bentuk biasa lampau dari あります adalah あった, lalu disambung langsung dengan んです → あったんです.",
+    "quickAnswer": "Bentuk biasa lampau dari あります adalah あった → 熱[ねつ]が あったんです.",
+    "optionExplains": [
+      "Benar: あった adalah bentuk biasa lampau あります, cocok untuk alasan kemarin demam.",
+      "Salah: ありました adalah bentuk sopan lampau, tidak boleh dipakai sebelum んです.",
+      "Salah: ある adalah bentuk non-lampau, kurang tepat untuk alasan kemarin (きのう).",
+      "Salah: あらない bukan bentuk negatif yang benar untuk あります (yang benar adalah ない)."
+    ]
   },
   {
     "id": "b26-38",
@@ -1245,7 +1504,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk biasa negatif non-lampau dari 飲[の]みます adalah 飲[の]まない, disambung ke んです menjadi 飲[の]まないんです."
+    "explain": "Bentuk biasa negatif non-lampau dari 飲[の]みます adalah 飲[の]まない, disambung ke んです menjadi 飲[の]まないんです.",
+    "quickAnswer": "Bentuk biasa negatif dari 飲[の]みます adalah 飲[の]まない → 飲[の]まないんです.",
+    "optionExplains": [
+      "Salah: 飲[の]みません adalah bentuk sopan, tidak boleh disambung sebelum んです.",
+      "Benar: 飲[の]まない adalah bentuk biasa negatif non-lampau yang tepat di depan んです.",
+      "Salah: 飲[の]まなかった adalah bentuk lampau, padahal konteksnya sekarang sedang menyetir (今[いま]).",
+      "Salah: Kata kerja tidak memakai ～じゃ ない untuk membentuk negatif."
+    ]
   },
   {
     "id": "b26-39",
@@ -1278,7 +1544,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa negatif lampau dari 寝[ね]ます adalah 寝[ね]なかった, disambung menjadi 寝[ね]なかったんです."
+    "explain": "Bentuk biasa negatif lampau dari 寝[ね]ます adalah 寝[ね]なかった, disambung menjadi 寝[ね]なかったんです.",
+    "quickAnswer": "Bentuk biasa negatif lampau dari 寝[ね]ます adalah 寝[ね]なかった → 寝[ね]なかったんです.",
+    "optionExplains": [
+      "Salah: 寝[ね]ませんでした adalah bentuk sopan, tidak bisa langsung sebelum んです.",
+      "Salah: 寝[ね]ない adalah non-lampau, padahal waktunya tadi malam (ゆうべ).",
+      "Benar: 寝[ね]なかった adalah bentuk biasa negatif lampau yang menyambung ke んです.",
+      "Salah: Kata kerja tidak menggunakan bentuk ～た + じゃ ない."
+    ]
   },
   {
     "id": "b26-40",
@@ -1311,7 +1584,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa dari 探[さが]して います adalah 探[さが]して いる, lalu langsung disambung dengan んです."
+    "explain": "Bentuk biasa dari 探[さが]して います adalah 探[さが]して いる, lalu langsung disambung dengan んです.",
+    "quickAnswer": "Bentuk biasa dari ～て います adalah ～て いる → 探[さが]して いるんです.",
+    "optionExplains": [
+      "Salah: 探[さが]して います adalah bentuk sopan, tidak boleh dipakai di depan んです.",
+      "Salah: Bentuk て (探[さが]して いて) tidak menyambung langsung ke んです.",
+      "Salah: Kata kerja tidak memakai partikel な sebelum んです.",
+      "Benar: 探[さが]して いる adalah bentuk biasa yang tepat sebelum んです."
+    ]
   },
   {
     "id": "b26-41",
@@ -1344,7 +1624,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "負[ま]けます (kalah) dalam bentuk biasa lampau menjadi 負[ま]けた, disambung langsung ke んです → 負[ま]けたんです."
+    "explain": "負[ま]けます (kalah) dalam bentuk biasa lampau menjadi 負[ま]けた, disambung langsung ke んです → 負[ま]けたんです.",
+    "quickAnswer": "Bentuk biasa lampau 負[ま]けます adalah 負[ま]けた → 負[ま]けたんです.",
+    "optionExplains": [
+      "Benar: 負[ま]けた adalah bentuk biasa lampau dari 負[ま]けます untuk kejadian kemarin (きのう).",
+      "Salah: 負[ま]けました adalah bentuk sopan, tidak boleh sebelum んです.",
+      "Salah: 負[ま]ける adalah bentuk non-lampau/akan datang, tidak cocok dengan きのう.",
+      "Salah: Kata kerja bentuk た tidak boleh ditambah な sebelum んです."
+    ]
   },
   {
     "id": "b26-42",
@@ -1377,7 +1664,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk ～たい berkonjugasi seperti kata sifat-い, sehingga langsung disambung ke んです tanpa な atau です: 行[い]きたいんです."
+    "explain": "Bentuk ～たい berkonjugasi seperti kata sifat-い, sehingga langsung disambung ke んです tanpa な atau です: 行[い]きたいんです.",
+    "quickAnswer": "～たい berkonjugasi seperti KS-い, langsung disambung ke んです: 行[い]きたいんです.",
+    "optionExplains": [
+      "Salah: 行[い]きたいです adalah bentuk sopan, です tidak dipakai sebelum んです.",
+      "Salah: Bentuk ～たい bersifat seperti KS-い, sehingga tidak perlu menambah な sebelum んです.",
+      "Benar: 行[い]きたい langsung disambung ke んです tanpa な maupun です.",
+      "Salah: 行[い]くたい salah konjugasi; ～たい disambung ke akar ます (行[い]き + たい)."
+    ]
   },
   {
     "id": "b26-43",
@@ -1410,7 +1704,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "あります menjadi bentuk kamus ある di depan んです → 用事[ようじ]が あるんです."
+    "explain": "あります menjadi bentuk kamus ある di depan んです → 用事[ようじ]が あるんです.",
+    "quickAnswer": "Bentuk kamus dari あります adalah ある → 用事[ようじ]が あるんです.",
+    "optionExplains": [
+      "Salah: あります adalah bentuk sopan (ます形), tidak boleh sebelum んです.",
+      "Benar: ある adalah bentuk biasa non-lampau yang langsung menyambung ke んです.",
+      "Salah: Kata kerja ある tidak memakai な sebelum んです.",
+      "Salah: あり (bentuk akar ます) tidak dapat menyambung ke んです."
+    ]
   },
   {
     "id": "b26-44",
@@ -1443,7 +1744,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-い langsung disambung ke んです tanpa tambahan な atau です: 痛[いた]いんです."
+    "explain": "Kata sifat-い langsung disambung ke んです tanpa tambahan な atau です: 痛[いた]いんです.",
+    "quickAnswer": "Kata sifat-い langsung disambung ke んです tanpa な atau です: 痛[いた]いんです.",
+    "optionExplains": [
+      "Salah: 痛[いた]いです adalah bentuk sopan, です tidak boleh ada di depan んです.",
+      "Salah: Kata sifat-い tidak menambahkan な sebelum んです (な hanya untuk KS-な/KB).",
+      "Salah: 痛[いた]く adalah bentuk kata keterangan/penghubung, bukan bentuk biasa akhir.",
+      "Benar: Kata sifat-い 痛[いた]い langsung disambung ke んです."
+    ]
   },
   {
     "id": "b26-45",
@@ -1476,7 +1784,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk biasa negatif dari kata sifat-い 安[やす]い adalah 安[やす]くない, langsung diikuti んです → 安[やす]くないんです."
+    "explain": "Bentuk biasa negatif dari kata sifat-い 安[やす]い adalah 安[やす]くない, langsung diikuti んです → 安[やす]くないんです.",
+    "quickAnswer": "Negatif bentuk biasa KS-い berakhiran ～くない → 安[やす]くないんです.",
+    "optionExplains": [
+      "Benar: 安[やす]くない adalah bentuk biasa negatif KS-い yang langsung menyambung ke んです.",
+      "Salah: 安[やす]くないです memakai です (bentuk sopan), tidak boleh di depan んです.",
+      "Salah: KS-い tidak dinegatifkan dengan じゃ ない (itu khusus KS-な dan KB).",
+      "Salah: Akhiran ～ない dari KS-い tidak boleh ditambah な sebelum んです."
+    ]
   },
   {
     "id": "b26-46",
@@ -1509,7 +1824,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa lampau kata sifat-い 忙[いそが]しい adalah 忙[いそが]しかった → 忙[いそが]しかったんです."
+    "explain": "Bentuk biasa lampau kata sifat-い 忙[いそが]しい adalah 忙[いそが]しかった → 忙[いそが]しかったんです.",
+    "quickAnswer": "Lampau bentuk biasa KS-い mengubah い menjadi かった → 忙[いそが]しかったんです.",
+    "optionExplains": [
+      "Salah: KS-い tidak membentuk lampau dengan ～だった, melainkan ～かった.",
+      "Salah: 忙[いそが]しかったです adalah bentuk sopan, tidak dipakai sebelum んです.",
+      "Benar: 忙[いそが]しかった adalah bentuk biasa lampau KS-い yang tepat sebelum んです.",
+      "Salah: 忙[いそが]しだった membuang い dan salah memakai だった."
+    ]
   },
   {
     "id": "b26-47",
@@ -1542,7 +1864,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "いい berkonjugasi dari akar よい: negatif lampau bentuk biasa adalah よくなかった → よくなかったんです."
+    "explain": "いい berkonjugasi dari akar よい: negatif lampau bentuk biasa adalah よくなかった → よくなかったんです.",
+    "quickAnswer": "いい berasal dari よい, sehingga negatif lampau bentuk biasanya よくなかった → よくなかったんです.",
+    "optionExplains": [
+      "Salah: KS-い いい tidak memakai じゃ なかった untuk membentuk negatif lampau.",
+      "Benar: よくなかった adalah bentuk biasa negatif lampau dari いい/よい.",
+      "Salah: いくなかった salah akar kata; konjugasi negatif いい wajib memakai akar よ (よく).",
+      "Salah: Bentuk lampau よかった tidak bisa digabung dengan じゃ ない."
+    ]
   },
   {
     "id": "b26-48",
@@ -1575,7 +1904,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "怖[こわ]い (kowai) adalah kata sifat-い, sehingga langsung disambung ke んです: 怖[こわ]いんです."
+    "explain": "怖[こわ]い (kowai) adalah kata sifat-い, sehingga langsung disambung ke んです: 怖[こわ]いんです.",
+    "quickAnswer": "怖[こわ]い adalah kata sifat-い, sehingga langsung disambung ke んです: 怖[こわ]いんです.",
+    "optionExplains": [
+      "Salah: 怖[こわ]い adalah KS-い, bukan KS-な, jadi tidak memakai な.",
+      "Salah: 怖[こわ]いです adalah bentuk sopan, tidak boleh dipakai sebelum んです.",
+      "Salah: Kata sifat-い tidak pernah ditempeli だ.",
+      "Benar: 怖[こわ]い langsung disambung ke んです tanpa な maupun だ."
+    ]
   },
   {
     "id": "b26-49",
@@ -1608,7 +1944,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な bentuk positif non-lampau wajib mengubah だ menjadi な di depan んです → 好[す]きなんです."
+    "explain": "Kata sifat-な bentuk positif non-lampau wajib mengubah だ menjadi な di depan んです → 好[す]きなんです.",
+    "quickAnswer": "KS-な positif non-lampau wajib mengubah だ menjadi な di depan んです: 好[す]きなんです.",
+    "optionExplains": [
+      "Benar: 好[す]きな menyisipkan な untuk menyambung KS-な ke んです.",
+      "Salah: だ pada KS-な wajib berubah menjadi な sebelum んです, tidak boleh 好[す]きだんです.",
+      "Salah: KS-な tidak boleh disambung langsung tanpa な (harus 好[す]きな + んです).",
+      "Salah: Bentuk sopan 好[す]きです tidak boleh ditempatkan sebelum んです."
+    ]
   },
   {
     "id": "b26-50",
@@ -1641,7 +1984,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "暇[ひま] (hima) adalah kata sifat-な, jadi sebelum んです wajib menjadi 暇[ひま]なんです."
+    "explain": "暇[ひま] (hima) adalah kata sifat-な, jadi sebelum んです wajib menjadi 暇[ひま]なんです.",
+    "quickAnswer": "暇[ひま] adalah KS-な, jadi di depan んです wajib memakai な → 暇[ひま]なんです.",
+    "optionExplains": [
+      "Salah: だ tidak boleh dipakai di depan んです; harus diubah ke な.",
+      "Salah: Tanpa な, 暇[ひま]んです tidak gramatikal untuk KS-な positif non-lampau.",
+      "Benar: 暇[ひま]な + んですから membentuk 暇[ひま]なんですから yang tepat.",
+      "Salah: です tidak boleh muncul sebelum んです."
+    ]
   },
   {
     "id": "b26-51",
@@ -1674,7 +2024,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif KS-な memakai じゃない (tanpa な tambahan) sebelum んです → 上手[じょうず]じゃないんです."
+    "explain": "Bentuk negatif KS-な memakai じゃない (tanpa な tambahan) sebelum んです → 上手[じょうず]じゃないんです.",
+    "quickAnswer": "Negatif KS-な di depan んです memakai じゃない tanpa な: 上手[じょうず]じゃないんです.",
+    "optionExplains": [
+      "Salah: Bentuk negatif じゃない berkonjugasi seperti KS-い sehingga tidak ditambah な.",
+      "Benar: 上手[じょうず]じゃない langsung disambung ke んです.",
+      "Salah: KS-な tidak memakai akhiran ～くない untuk negatif.",
+      "Salah: Tidak boleh menyisipkan な di antara KS-な dan じゃない."
+    ]
   },
   {
     "id": "b26-52",
@@ -1707,7 +2064,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa lampau KS-な memakai だった langsung sebelum んです (tanpa な) → 静[しず]かだったんです."
+    "explain": "Bentuk biasa lampau KS-な memakai だった langsung sebelum んです (tanpa な) → 静[しず]かだったんです.",
+    "quickAnswer": "Lampau bentuk biasa KS-な memakai だった langsung sebelum んです: 静[しず]かだったんです.",
+    "optionExplains": [
+      "Salah: Tidak boleh menyisipkan な sebelum だった pada bentuk lampau KS-な.",
+      "Salah: KS-な tidak membentuk lampau dengan ～かった (itu aturan KS-い).",
+      "Salah: 静[しず]かでした adalah bentuk sopan, tidak boleh sebelum んです.",
+      "Benar: 静[しず]かだった adalah bentuk biasa lampau KS-な sebelum んです."
+    ]
   },
   {
     "id": "b26-53",
@@ -1740,7 +2104,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk biasa negatif lampau KS-な adalah じゃなかった → 元気[げんき]じゃなかったんです."
+    "explain": "Bentuk biasa negatif lampau KS-な adalah じゃなかった → 元気[げんき]じゃなかったんです.",
+    "quickAnswer": "Negatif lampau bentuk biasa KS-な adalah じゃなかった → 元気[げんき]じゃなかったんです.",
+    "optionExplains": [
+      "Benar: 元気[げんき]じゃなかった adalah bentuk biasa negatif lampau KS-な yang menyambung ke んです.",
+      "Salah: KS-な tidak memakai ～くなかった.",
+      "Salah: Tidak ada sisipan な sebelum じゃなかった.",
+      "Salah: じゃありませんでした adalah bentuk sopan, tidak dipakai sebelum んです."
+    ]
   },
   {
     "id": "b26-54",
@@ -1773,7 +2144,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "きれい adalah kata sifat-な (meski berakhiran い), jadi sebelum んです wajib memakai な → きれいなんです."
+    "explain": "きれい adalah kata sifat-な (meski berakhiran い), jadi sebelum んです wajib memakai な → きれいなんです.",
+    "quickAnswer": "きれい adalah KS-な (meski berakhiran い), jadi sebelum んです wajib memakai な → きれいなんです.",
+    "optionExplains": [
+      "Salah: Karena きれい adalah KS-な, menyambung langsung tanpa な (きれいんです) salah.",
+      "Salah: だ harus berubah menjadi な di depan んです.",
+      "Benar: きれいな menyisipkan な karena きれい termasuk kata sifat-な.",
+      "Salah: Bentuk sopan きれいです tidak boleh diletakkan sebelum んです."
+    ]
   },
   {
     "id": "b26-55",
@@ -1806,7 +2184,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda (positif non-lampau) di depan んです wajib menyisipkan な (pengganti だ) → 休[やす]みなんです."
+    "explain": "Kata benda (positif non-lampau) di depan んです wajib menyisipkan な (pengganti だ) → 休[やす]みなんです.",
+    "quickAnswer": "Kata Benda positif non-lampau wajib menyisipkan な di depan んです → 休[やす]みなんです.",
+    "optionExplains": [
+      "Salah: Kata benda tidak memakai だ di depan んです, melainkan な.",
+      "Benar: 休[やす]みな menyisipkan な sebelum んです untuk kata benda.",
+      "Salah: Kata benda positif non-lampau tidak boleh langsung tanpa な sebelum んです.",
+      "Salah: です tidak boleh muncul sebelum んです."
+    ]
   },
   {
     "id": "b26-56",
@@ -1839,7 +2224,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk Kata Benda positif non-lampau sebelum んです, wajib menyisipkan な (pengganti だ) → 病気[びょうき]なんです."
+    "explain": "Untuk Kata Benda positif non-lampau sebelum んです, wajib menyisipkan な (pengganti だ) → 病気[びょうき]なんです.",
+    "quickAnswer": "Kata Benda + んです wajib menyisipkan な: 病気[びょうき]なんです.",
+    "optionExplains": [
+      "Salah: 病気[びょうき]だんです salah karena だ harus diubah menjadi な.",
+      "Salah: 病気[びょうき]んです kurang partikel な untuk kata benda positif non-lampau.",
+      "Salah: 病気[びょうき]ですんです salah karena bentuk sopan です tidak boleh di depan んです.",
+      "Benar: 病気[びょうき]なんです menyisipkan な dengan benar di antara KB dan んです."
+    ]
   },
   {
     "id": "b26-57",
@@ -1871,7 +2263,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata benda negatif non-lampau di depan んです memakai じゃない tanpa な → 平日[へいじつ]じゃないんです."
+    "explain": "Kata benda negatif non-lampau di depan んです memakai じゃない tanpa な → 平日[へいじつ]じゃないんです.",
+    "quickAnswer": "Negatif non-lampau Kata Benda di depan んです memakai じゃない tanpa な.",
+    "optionExplains": [
+      "Benar: 平日[へいじつ] じゃないんです memakai bentuk biasa negatif じゃない untuk kata benda.",
+      "Salah: Tidak boleh menambahkan な setelah じゃない.",
+      "Salah: くない hanya untuk kata sifat-い, bukan kata benda.",
+      "Salah: Tidak ada sisipan な sebelum じゃない pada kata benda."
+    ]
   },
   {
     "id": "b26-58",
@@ -1904,7 +2303,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda lampau memakai bentuk biasa だった sebelum んです → 雨[あめ]だったんです."
+    "explain": "Kata benda lampau memakai bentuk biasa だった sebelum んです → 雨[あめ]だったんです.",
+    "quickAnswer": "Kata Benda lampau memakai bentuk biasa だった sebelum んです → 雨[あめ]だったんです.",
+    "optionExplains": [
+      "Salah: Tidak boleh menyisipkan な sebelum だった.",
+      "Salah: 雨[あめ]でした adalah bentuk sopan, tidak boleh di depan んです.",
+      "Benar: 雨[あめ]だった adalah bentuk biasa lampau kata benda sebelum んです.",
+      "Salah: Kata benda tidak memakai akhiran lampau ～かった."
+    ]
   },
   {
     "id": "b26-59",
@@ -1937,7 +2343,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda bentuk biasa negatif lampau adalah じゃなかった → 雨[あめ]じゃなかったんです."
+    "explain": "Kata benda bentuk biasa negatif lampau adalah じゃなかった → 雨[あめ]じゃなかったんです.",
+    "quickAnswer": "Negatif lampau Kata Benda bentuk biasa adalah じゃなかった → 雨[あめ]じゃなかったんです.",
+    "optionExplains": [
+      "Salah: Tidak boleh menambahkan な sebelum じゃなかった.",
+      "Benar: 雨[あめ]じゃなかった adalah bentuk biasa negatif lampau kata benda sebelum んです.",
+      "Salah: じゃありませんでした adalah bentuk sopan, tidak boleh di depan んです.",
+      "Salah: Kata benda tidak memakai konjugasi ～くなかった."
+    ]
   },
   {
     "id": "b26-60",
@@ -1970,7 +2383,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "医者[いしゃ] adalah kata benda, sehingga positif non-lampau sebelum んです wajib memakai な → 医者[いしゃ]なんです."
+    "explain": "医者[いしゃ] adalah kata benda, sehingga positif non-lampau sebelum んです wajib memakai な → 医者[いしゃ]なんです.",
+    "quickAnswer": "Kata Benda positif non-lampau wajib memakai な sebelum んです → 医者[いしゃ]なんです.",
+    "optionExplains": [
+      "Salah: Tanpa な (医者[いしゃ]んです) salah untuk kata benda positif non-lampau.",
+      "Salah: だ tidak boleh dipakai langsung sebelum んです.",
+      "Salah: です tidak boleh muncul di depan んです.",
+      "Benar: 医者[いしゃ]な menyisipkan な sehingga menjadi 医者[いしゃ]なんです."
+    ]
   },
   {
     "id": "b26-61",
@@ -2003,7 +2423,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "どうして～んですか dipakai untuk menanyakan alasan atas situasi yang terlihat/terjadi, lalu dijawab dengan ～んです."
+    "explain": "どうして～んですか dipakai untuk menanyakan alasan atas situasi yang terlihat/terjadi, lalu dijawab dengan ～んです.",
+    "quickAnswer": "どうして～んですか dipakai menanyakan alasan atau sebab atas suatu kejadian/situasi.",
+    "optionExplains": [
+      "Benar: どうして 遅[おく]れたんですか menanyakan alasan keterlambatan ('Kenapa terlambat?').",
+      "Salah: どこで menanyakan tempat, tidak sesuai dengan jawaban alasan bus tak kunjung datang.",
+      "Salah: だれが menanyakan subjek pelaku ('siapa'), tidak cocok dengan jawaban alasan.",
+      "Salah: いくつ menanyakan jumlah/umur, tidak cocok dengan konteks alasan keterlambatan."
+    ]
   },
   {
     "id": "b26-62",
@@ -2036,7 +2463,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menanyakan lokasi aktivitas pembelian yang sudah tampak hasilnya, gunakan どこで + V-た + んですか."
+    "explain": "Untuk menanyakan lokasi aktivitas pembelian yang sudah tampak hasilnya, gunakan どこで + V-た + んですか.",
+    "quickAnswer": "どこで + V-た + んですか dipakai menanyakan tempat terjadinya sesuatu yang tampak.",
+    "optionExplains": [
+      "Salah: いつ menanyakan waktu ('kapan'), kurang tepat jika fokusnya adalah lokasi toko.",
+      "Salah: どうして menanyakan alasan ('kenapa'), bukan lokasi pembelian.",
+      "Benar: どこで その 靴[くつ]を 買[か]ったんですか tepat menanyakan 'di mana beli sepatu itu?'.",
+      "Salah: どんな berarti 'yang seperti apa', wajib diikuti kata benda bukan その 靴[くつ]を."
+    ]
   },
   {
     "id": "b26-63",
@@ -2069,7 +2503,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "どう したんですか (Dou shita n desu ka) adalah ungkapan baku Bab 26 untuk menanyakan 'Ada apa / Terjadi apa?' saat melihat kejanggalan."
+    "explain": "どう したんですか (Dou shita n desu ka) adalah ungkapan baku Bab 26 untuk menanyakan 'Ada apa / Terjadi apa?' saat melihat kejanggalan.",
+    "quickAnswer": "どう したんですか adalah ungkapan baku untuk bertanya 'Ada apa / Kenapa?' saat melihat masalah.",
+    "optionExplains": [
+      "Salah: どう するんですか berarti 'mau diapakan / mau berbuat apa?', bukan 'ada apa terjadi padamu?'.",
+      "Benar: どう したんですか dipakai saat melihat lawan bicara terluka atau tampak bermasalah.",
+      "Salah: どこへ 行[い]くんですか berarti 'mau pergi ke mana?', tidak menanyakan kondisi luka.",
+      "Salah: いくら だったんですか berarti 'harganya berapa?', tidak nyambung dengan situasi terluka."
+    ]
   },
   {
     "id": "b26-64",
@@ -2102,7 +2543,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "どのくらい menanyakan durasi/berapa lama, sesuai dengan jawaban 2年[にねん] (2 tahun)."
+    "explain": "どのくらい menanyakan durasi/berapa lama, sesuai dengan jawaban 2年[にねん] (2 tahun).",
+    "quickAnswer": "どのくらい menanyakan durasi lama waktu, serasi dengan jawaban 2年[にねん].",
+    "optionExplains": [
+      "Salah: どこから berarti 'dari mana', tidak dijawab dengan durasi 2 tahun.",
+      "Salah: だれと berarti 'dengan siapa', tidak sesuai jawaban durasi 2 tahun.",
+      "Salah: どうして berarti 'kenapa', tidak menanyakan lama belajar.",
+      "Benar: どのくらい menanyakan berapa lama (durasi), cocok dengan jawaban 2年[にねん]."
+    ]
   },
   {
     "id": "b26-65",
@@ -2135,7 +2583,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "～んですか dipakai untuk mengonfirmasi pemahaman atau meminta penjelasan atas hal yang baru dilihat/didengar pembicara."
+    "explain": "～んですか dipakai untuk mengonfirmasi pemahaman atau meminta penjelasan atas hal yang baru dilihat/didengar pembicara.",
+    "quickAnswer": "～んですか dipakai untuk mengonfirmasi pemahaman atau menanyakan maksud dari hal yang tampak.",
+    "optionExplains": [
+      "Benar: Penanya melihat lawan bicara membawa payung lalu memastikan maksudnya dengan ～んですか.",
+      "Salah: ～んですか tidak bermakna melarang (larangan memakai ～ては いけません).",
+      "Salah: Kalimat ini tidak meminta pinjaman payung (tidak memakai 貸[か]して).",
+      "Salah: Tidak ada kata tanya harga いくら dalam kalimat."
+    ]
   },
   {
     "id": "b26-66",
@@ -2168,7 +2623,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena pertanyaan berbentuk lampau (行[い]かなかったんですか), alasan yang tepat memakai bentuk biasa lampau KS-い: 悪[わる]かったんです."
+    "explain": "Karena pertanyaan berbentuk lampau (行[い]かなかったんですか), alasan yang tepat memakai bentuk biasa lampau KS-い: 悪[わる]かったんです.",
+    "quickAnswer": "Alasan untuk pertanyaan lampau memakai bentuk biasa lampau KS-い: 悪[わる]かったんです.",
+    "optionExplains": [
+      "Salah: KS-い 悪[わる]い tidak pernah ditempeli だ sebelum んです.",
+      "Benar: 気分[きぶん]が 悪[わる]かったんです memakai bentuk biasa lampau KS-い yang benar.",
+      "Salah: KS-い tidak memakai な sebelum んです.",
+      "Salah: Bentuk sopan です tidak boleh muncul di depan んです."
+    ]
   },
   {
     "id": "b26-67",
@@ -2201,7 +2663,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola permintaan sangat sopan Bab 26 adalah ～んですが、V-て いただけませんか ('Sebenarnya..., sudikah Anda...')."
+    "explain": "Pola permintaan sangat sopan Bab 26 adalah ～んですが、V-て いただけませんか ('Sebenarnya..., sudikah Anda...').",
+    "quickAnswer": "V-て いただけませんか adalah pola permintaan sangat sopan ('sudikah Anda menolong...').",
+    "optionExplains": [
+      "Salah: あげません berarti 'tidak memberi/membantu', tidak membentuk kalimat permintaan sopan.",
+      "Salah: くれませんでした adalah bentuk lampau negatif ('tidak memberi saya'), bukan permohonan.",
+      "Benar: 見[み]て いただけませんか meminta tolong dengan sangat sopan agar lawan bicara memeriksa laporan.",
+      "Salah: もらいます adalah kalimat berita ('saya menerima'), bukan kalimat tanya permintaan."
+    ]
   },
   {
     "id": "b26-68",
@@ -2234,7 +2703,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "～んですが digunakan sebagai pengantar lunak (memaparkan situasi) sebelum mengajukan permintaan sopan ～て いただけませんか."
+    "explain": "～んですが digunakan sebagai pengantar lunak (memaparkan situasi) sebelum mengajukan permintaan sopan ～て いただけませんか.",
+    "quickAnswer": "～んですが menjadi pengantar lunak sebelum menyampaikan permintaan sopan ～て いただけませんか.",
+    "optionExplains": [
+      "Benar: わからないんですが memaparkan situasi dengan lembut sebelum meminta tolong.",
+      "Salah: んですか mengakhiri kalimat tanya, tidak menyambung ke permintaan dalam satu kalimat.",
+      "Salah: んですから bernuansa menuntut alasan ('karena... maka...'), terlalu keras untuk meminta tolong.",
+      "Salah: んだから terlalu kasual/memaksa untuk disandingkan dengan いただけませんか."
+    ]
   },
   {
     "id": "b26-69",
@@ -2267,7 +2743,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Sebelum いただけませんか, kata kerja wajib diubah ke bentuk て (V-て): 消[け]します → 消[け]して いただけませんか."
+    "explain": "Sebelum いただけませんか, kata kerja wajib diubah ke bentuk て (V-て): 消[け]します → 消[け]して いただけませんか.",
+    "quickAnswer": "Sebelum いただけませんか, kata kerja wajib diubah ke bentuk て: 消[け]して いただけませんか.",
+    "optionExplains": [
+      "Salah: Bentuk sopan 消[け]します tidak dapat langsung diikuti いただけませんか.",
+      "Salah: Bentuk kamus 消[け]す tidak dapat menyambung ke いただけませんか.",
+      "Salah: Bentuk lampau 消[け]した tidak dapat menyambung ke いただけませんか.",
+      "Benar: Bentuk て (消[け]して) wajib dipakai sebelum いただけませんか."
+    ]
   },
   {
     "id": "b26-70",
@@ -2299,7 +2782,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Saat meminta seseorang melakukan sesuatu untuk kita secara sopan, gunakan V-て いただけませんか (bukan あげませんか yang artinya menawarkan bantuan)."
+    "explain": "Saat meminta seseorang melakukan sesuatu untuk kita secara sopan, gunakan V-て いただけませんか (bukan あげませんか yang artinya menawarkan bantuan).",
+    "quickAnswer": "Meminta bantuan orang lain secara sangat sopan memakai V-て いただけませんか.",
+    "optionExplains": [
+      "Salah: ～て あげませんか tidak lazim untuk meminta bantuan (あげます berarti kita yang memberi).",
+      "Benar: 教[おし]えて いただけませんか berarti 'bisakah Anda mengajari saya?'.",
+      "Salah: 教[おし]えたら いいですか berarti 'sebaiknya saya mengajari?', terbalik pelakunya.",
+      "Salah: 教[おし]える んですか hanya bertanya apakah lawan bicara akan mengajar, bukan meminta tolong."
+    ]
   },
   {
     "id": "b26-71",
@@ -2332,7 +2822,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "写真[しゃしん]を 撮[と]りたいんですが (latar belakang ingin berfoto) + 押[お]して いただけませんか (permintaan sopan agar lawan bicara menekan tombol)."
+    "explain": "写真[しゃしん]を 撮[と]りたいんですが (latar belakang ingin berfoto) + 押[お]して いただけませんか (permintaan sopan agar lawan bicara menekan tombol).",
+    "quickAnswer": "～たいんですが、V-て いただけませんか = 'Saya ingin ..., bisakah Anda tolong ...?'",
+    "optionExplains": [
+      "Salah: Tidak ada arti 'memfoto Anda'; 写真[しゃしん]を 撮[と]りたい berarti ingin mengambil foto.",
+      "Salah: 押[お]して いただけませんか berarti 'tolong tekan tombolnya', bukan meminjam tombol.",
+      "Benar: Tepat menerjemahkan latar belakang (ingin berfoto) dan permintaan sopan (tolong tekan tombol).",
+      "Salah: Kalimat bukan menanyakan lokasi tombol (tidak ada kata tanya どこ)."
+    ]
   },
   {
     "id": "b26-72",
@@ -2365,7 +2862,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk meminta saran 'sebaiknya bagaimana', gunakan pola Kata Tanya + V-たら いいですか → どう したら いいですか."
+    "explain": "Untuk meminta saran 'sebaiknya bagaimana', gunakan pola Kata Tanya + V-たら いいですか → どう したら いいですか.",
+    "quickAnswer": "Untuk meminta saran 'sebaiknya bagaimana', gunakan どう したら いいですか.",
+    "optionExplains": [
+      "Benar: どう したら いいですか berarti 'sebaiknya saya berbuat bagaimana?'.",
+      "Salah: どう します tidak lengkap dan belum berbentuk saran たら いいですか.",
+      "Salah: どう して berarti 'kenapa', bukan meminta saran tindakan.",
+      "Salah: どう するか adalah pertanyaan tak langsung ('mau bagaimana'), bukan pola saran たら いいですか."
+    ]
   },
   {
     "id": "b26-73",
@@ -2397,7 +2901,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk たら dari 行[い]きます adalah 行[い]ったら (bukan 行[い]くたら), sehingga menjadi 持[も]って 行[い]ったら いいですか."
+    "explain": "Bentuk たら dari 行[い]きます adalah 行[い]ったら (bukan 行[い]くたら), sehingga menjadi 持[も]って 行[い]ったら いいですか.",
+    "quickAnswer": "Bentuk たら dari 行[い]きます adalah 行[い]ったら → 持[も]って 行[い]ったら いいですか.",
+    "optionExplains": [
+      "Salah: Bentuk なら bukan pola standar meminta instruksi N4 dan tidak menempel setelah 行[い]く seperti itu di Bab 26.",
+      "Salah: 行[い]くたら salah konjugasi; たら dibentuk dari bentuk た (行[い]った + ら).",
+      "Salah: Bentuk て (行[い]って) tidak disambung langsung ke いいですか untuk meminta saran tujuan.",
+      "Benar: 持[も]って 行[い]ったら いいですか memakai bentuk たら yang benar (行[い]った + ら)."
+    ]
   },
   {
     "id": "b26-74",
@@ -2430,7 +2941,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam Bab 26, pola meminta instruksi/saran memakai bentuk たら + いいですか: 乗[の]ります → 乗[の]ったら いいですか."
+    "explain": "Dalam Bab 26, pola meminta instruksi/saran memakai bentuk たら + いいですか: 乗[の]ります → 乗[の]ったら いいですか.",
+    "quickAnswer": "Pola meminta saran Bab 26 memakai bentuk たら + いいですか: 乗[の]ったら いいですか.",
+    "optionExplains": [
+      "Salah: 乗[の]れば (bentuk syarat ば) bukan pola yang diajarkan pada Bab 26 untuk いいですか.",
+      "Benar: 乗[の]ったら いいですか adalah pola baku Bab 26 untuk bertanya 'sebaiknya naik yang mana?'.",
+      "Salah: 乗[の]りますか bukan bagian sebelum いいですか.",
+      "Salah: 乗[の]って いいですか berarti meminta izin ('bolehkah saya naik?'), bukan meminta saran."
+    ]
   },
   {
     "id": "b26-75",
@@ -2462,7 +2980,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "申[もう]し 込[こ]みます (Golongan I berakhiran み) berubah menjadi んだら → 申[もう]し 込[こ]んだら いいですか."
+    "explain": "申[もう]し 込[こ]みます (Golongan I berakhiran み) berubah menjadi んだら → 申[もう]し 込[こ]んだら いいですか.",
+    "quickAnswer": "Kata kerja Golongan I berakhiran み berubah menjadi んだら: 申[もう]し 込[こ]んだら.",
+    "optionExplains": [
+      "Benar: 申[もう]し 込[こ]みます → bentuk た adalah 申[もう]し 込[こ]んだ → 申[もう]し 込[こ]んだら.",
+      "Salah: 申[もう]し 込[こ]みたら salah konjugasi Golongan I berakhiran み (seharusnya んだ, bukan みた).",
+      "Salah: 申[もう]し 込[こ]むたら salah karena たら tidak ditempel pada bentuk kamus.",
+      "Salah: 申[もう]し 込[こ]んで いいですか berarti meminta izin, bukan meminta saran ke siapa harus mendaftar."
+    ]
   },
   {
     "id": "b26-76",
@@ -2494,7 +3019,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menanyakan waktu terbaik dalam meminta saran, gunakan いつ + V-たら いいですか (kapan sebaiknya pergi)."
+    "explain": "Untuk menanyakan waktu terbaik dalam meminta saran, gunakan いつ + V-たら いいですか (kapan sebaiknya pergi).",
+    "quickAnswer": "Untuk meminta saran waktu terbaik, gunakan kata tanya いつ + V-たら いいですか.",
+    "optionExplains": [
+      "Salah: だれに ('kepada siapa') tidak cocok dengan kata kerja 見学[けんがく]しに 行[い]ったら.",
+      "Salah: 何[なに]を ('apa') tidak cocok karena 国会議事堂[こっかいぎじどう]を sudah menjadi objek.",
+      "Benar: いつ 行[い]ったら いいですか berarti 'sebaiknya pergi kapan ya?'.",
+      "Salah: どうして berarti 'kenapa', tidak wajar dipakai meminta saran pada V-たら いいですか."
+    ]
   },
   {
     "id": "b26-77",
@@ -2527,7 +3059,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "いつでも (itsudemo) berarti 'kapan saja', cocok untuk menjawab pertanyaan いつ."
+    "explain": "いつでも (itsudemo) berarti 'kapan saja', cocok untuk menjawab pertanyaan いつ.",
+    "quickAnswer": "いつでも berarti 'kapan saja', tepat untuk menjawab pertanyaan waktu いつ.",
+    "optionExplains": [
+      "Salah: どこでも berarti 'di mana saja', tidak menjawab pertanyaan いつ (kapan).",
+      "Salah: だれでも berarti 'siapa saja', tidak menjawab pertanyaan waktu.",
+      "Salah: 何[なん]でも berarti 'apa saja', tidak sesuai untuk jadwal menghubungi.",
+      "Benar: いつでも いいですよ menjawab 'kapan saja boleh kok' atas pertanyaan いつ."
+    ]
   },
   {
     "id": "b26-78",
@@ -2560,7 +3099,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "だれでも (daredemo) berarti 'siapa saja' (diikuti predikat positif, bukan negatif seperti だれも～ません)."
+    "explain": "だれでも (daredemo) berarti 'siapa saja' (diikuti predikat positif, bukan negatif seperti だれも～ません).",
+    "quickAnswer": "だれでも berarti 'siapa saja' (diikuti predikat positif seperti 参加[さんか]できる).",
+    "optionExplains": [
+      "Benar: だれでも 参加[さんか]する ことが できます berarti 'siapa saja boleh/bisa ikut serta'.",
+      "Salah: いつでも berarti 'kapan saja', kurang tepat jika subjek kegiatannya adalah peserta orang.",
+      "Salah: どこでも berarti 'di mana saja', padahal lokasinya sudah jelas この 公園[こうえん]の.",
+      "Salah: 何[なん]でも berarti 'apa saja' (benda/hal), tidak tepat untuk peserta manusia."
+    ]
   },
   {
     "id": "b26-79",
@@ -2593,7 +3139,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "どこでも (dokodemo) berarti 'di mana saja'. Partikel で sudah terserap di dalam でも."
+    "explain": "どこでも (dokodemo) berarti 'di mana saja'. Partikel で sudah terserap di dalam でも.",
+    "quickAnswer": "どこでも berarti 'di mana saja' (partikel で sudah menyatu di dalam でも).",
+    "optionExplains": [
+      "Salah: いつでも berarti 'kapan saja', tidak cocok diletakkan setelah 日本[にほん]の ~.",
+      "Benar: 日本[にほん]の どこでも berarti 'di mana saja di Jepang' untuk menarik uang.",
+      "Salah: だれでも berarti 'siapa saja', tidak nyambung setelah 日本[にほん]の.",
+      "Salah: 何[なん]でも berarti 'apa saja', tidak sesuai konteks tempat menarik uang."
+    ]
   },
   {
     "id": "b26-80",
@@ -2626,7 +3179,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "何[なん]でも (nandemo) berarti 'apa saja' (baca: nan-demo, bukan nani-demo)."
+    "explain": "何[なん]でも (nandemo) berarti 'apa saja' (baca: nan-demo, bukan nani-demo).",
+    "quickAnswer": "何[なん]でも berarti 'apa saja' (dibaca nandemo), cocok dengan kata kerja 聞[き]いて (bertanya).",
+    "optionExplains": [
+      "Salah: いつでも berarti 'kapan saja', tidak langsung menjadi objek hal yang ditanyakan.",
+      "Salah: どこでも berarti 'di mana saja', tidak cocok untuk hal yang ditanyakan.",
+      "Benar: 何[なん]でも 聞[き]いて ください berarti 'silakan tanyakan apa saja'.",
+      "Salah: だれでも berarti 'siapa saja', tidak cocok sebagai hal yang ditanyakan."
+    ]
   },
   {
     "id": "b26-81",
@@ -2659,7 +3219,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam Kaiwa Bab 26, Miller menjawab 「はい、だいたい 片付[かたづ]きました」 (Ya, hampir semuanya sudah beres)."
+    "explain": "Dalam Kaiwa Bab 26, Miller menjawab 「はい、だいたい 片付[かたづ]きました」 (Ya, hampir semuanya sudah beres).",
+    "quickAnswer": "Dalam Kaiwa Bab 26, Miller menjawab 「はい、だいたい 片付[かたづ]きました」 (Ya, hampir beres).",
+    "optionExplains": [
+      "Salah: ぜんぜん dipakai untuk kalimat negatif ('sama sekali tidak'), bertentangan dengan はい.",
+      "Benar: Sesuai naskah Kaiwa Bab 26, Miller menjawab sudah hampir beres (だいたい).",
+      "Salah: あまり dipakai dengan kalimat negatif ('tidak terlalu'), tidak cocok dengan はい.",
+      "Salah: 直接[ちょくせつ] berarti 'secara langsung', tidak nyambung dengan 片付[かたづ]きました."
+    ]
   },
   {
     "id": "b26-82",
@@ -2692,7 +3259,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Judul Kaiwa Bab 26 adalah 「ごみは どこに 出[だ]したら いいですか」."
+    "explain": "Judul Kaiwa Bab 26 adalah 「ごみは どこに 出[だ]したら いいですか」.",
+    "quickAnswer": "Judul dan pertanyaan kunci Kaiwa Bab 26 adalah 「ごみは どこに 出[だ]したら いいですか」.",
+    "optionExplains": [
+      "Benar: Pertanyaan kunci Miller kepada pengelola adalah ke mana sebaiknya membuang sampah (どこに 出[だ]したら).",
+      "Salah: 拾[ひろ]ったら berarti 'kalau memungut', bukan membuang sampah.",
+      "Salah: だれに 見[み]せたら berarti 'kepada siapa memperlihatkan', tidak sesuai isi dialog.",
+      "Salah: いつ 買[か]ったら berarti 'kapan membeli', tidak berkaitan dengan aturan sampah."
+    ]
   },
   {
     "id": "b26-83",
@@ -2724,7 +3298,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Pengelola menjelaskan: 「燃[も]える ごみは 月曜日[げつようび]と 水曜日[すいようび]と 金曜日[きんようび]の 朝[あさ]、ごみ 置[お]き 場[ば]へ 出[だ]して ください」."
+    "explain": "Pengelola menjelaskan: 「燃[も]える ごみは 月曜日[げつようび]と 水曜日[すいようび]と 金曜日[きんようび]の 朝[あさ]、ごみ 置[お]き 場[ば]へ 出[だ]して ください」.",
+    "quickAnswer": "Di Kaiwa Bab 26, jadwal 燃[も]える ごみ adalah Senin, Rabu, dan Jumat pagi.",
+    "optionExplains": [
+      "Salah: Selasa dan Kamis pagi bukan jadwal yang disebutkan pengelola di Kaiwa Bab 26.",
+      "Salah: Sampah di Jepang dibuang pagi hari, bukan Sabtu-Minggu malam.",
+      "Salah: Sampah bakar tidak dibuang setiap sore dalam dialog Bab 26.",
+      "Benar: Pengelola menyebut 月曜日[げつようび]と 水曜日[すいようび]と 金曜日[きんようび]の 朝[あさ]."
+    ]
   },
   {
     "id": "b26-84",
@@ -2757,7 +3338,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam Kaiwa Bab 26, Pengelola menjawab 「駐車場[ちゅうしゃじょう]の 横[よこ]です」 (Di sebelah tempat parkir)."
+    "explain": "Dalam Kaiwa Bab 26, Pengelola menjawab 「駐車場[ちゅうしゃじょう]の 横[よこ]です」 (Di sebelah tempat parkir).",
+    "quickAnswer": "Pengelola menjelaskan lokasi tempat sampah ada di sebelah tempat parkir (駐車場[ちゅうしゃじょう]の 横[よこ]).",
+    "optionExplains": [
+      "Salah: Depan stasiun (駅[えき]の 前[まえ]) bukan lokasi tempat sampah apartemen.",
+      "Salah: Di dalam taman (公園[こうえん]の 中[なか]) bukan jawaban pengelola.",
+      "Benar: Sesuai Kaiwa Bab 26, tempat pembuangan sampah berada di 駐車場[ちゅうしゃじょう]の 横[よこ].",
+      "Salah: Di atap apartemen (屋上[おくじょう]) tidak disebutkan dalam dialog."
+    ]
   },
   {
     "id": "b26-85",
@@ -2790,7 +3378,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Botol kaca (瓶[びん]) dan kaleng (缶[かん]) termasuk 燃[も]えない ごみ (sampah yang tidak bisa dibakar) yang jadwalnya hari Sabtu."
+    "explain": "Botol kaca (瓶[びん]) dan kaleng (缶[かん]) termasuk 燃[も]えない ごみ (sampah yang tidak bisa dibakar) yang jadwalnya hari Sabtu.",
+    "quickAnswer": "Botol kaca (瓶[びん]) dan kaleng (缶[かん]) termasuk 燃[も]えない ごみ (sampah tak bisa dibakar).",
+    "optionExplains": [
+      "Benar: 瓶[びん] dan 缶[かん] adalah contoh 燃[も]えない ごみ yang dibuang hari Sabtu.",
+      "Salah: 燃[も]える berarti bisa dibakar, sedangkan kaca dan kaleng tidak bisa dibakar.",
+      "Salah: 片付[かたづ]く berarti menjadi rapi/beres, bukan jenis sampah.",
+      "Salah: 遅[おく]れる berarti terlambat, tidak menerangkan jenis sampah."
+    ]
   },
   {
     "id": "b26-86",
@@ -2823,7 +3418,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Miller menyampaikan masalah 「お 湯[ゆ]が 出[で]ないんですが……」 (Air panasnya tidak keluar...)."
+    "explain": "Miller menyampaikan masalah 「お 湯[ゆ]が 出[で]ないんですが……」 (Air panasnya tidak keluar...).",
+    "quickAnswer": "Dalam Kaiwa Bab 26, Miller melapor bahwa air panas (お 湯[ゆ]) tidak keluar.",
+    "optionExplains": [
+      "Salah: Listrik (電気[でんき]) bukan masalah yang dilaporkan Miller di Bab 26.",
+      "Salah: Sampah (ごみ) dibahas soal jadwal buangnya, bukan tidak keluar.",
+      "Benar: Miller mengatakan 「お 湯[ゆ]が 出[で]ないんですが……」 kepada pengelola.",
+      "Salah: Dompet (財布[さいふ]) tidak hilang dalam cerita Kaiwa Bab 26."
+    ]
   },
   {
     "id": "b26-87",
@@ -2856,7 +3458,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "Pengelola menyarankan: 「ガス会社[がいしゃ]に 連絡[れんらく]したら、すぐ 来[き]て くれますよ」."
+    "explain": "Pengelola menyarankan: 「ガス会社[がいしゃ]に 連絡[れんらく]したら、すぐ 来[き]て くれますよ」.",
+    "quickAnswer": "Pengelola menyarankan menghubungi perusahaan gas (ガス会社[がいしゃ]) agar teknisi segera datang.",
+    "optionExplains": [
+      "Salah: Rumah sakit (病院[びょういん]) tidak menangani kerusakan air panas apartemen.",
+      "Benar: Pengelola menyarankan menghubungi ガス会社[がいしゃ] untuk perbaikan air panas.",
+      "Salah: Gedung Parlemen (国会議事堂[こっかいぎじどう]) tidak berkaitan dengan layanan gas apartemen.",
+      "Salah: Pasar loak (フリーマーケット) bukan instansi perbaikan fasilitas."
+    ]
   },
   {
     "id": "b26-88",
@@ -2889,7 +3498,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Miller menggunakan pola inti Bab 26: 「まだ 電話[でんわ]が ないんですが、すみませんが、連絡[れんらく]して いただけませんか」."
+    "explain": "Miller menggunakan pola inti Bab 26: 「まだ 電話[でんわ]が ないんですが、すみませんが、連絡[れんらく]して いただけませんか」.",
+    "quickAnswer": "Karena belum punya telepon, Miller meminta tolong dengan sopan memakai 連絡[れんらく]して いただけませんか.",
+    "optionExplains": [
+      "Salah: ～て くださいませんか kurang lembut dibanding pola target Bab 26 yang dipakai Miller.",
+      "Salah: 連絡[れんらく]したら いいですか berarti bertanya apakah dirinya sebaiknya menelepon.",
+      "Salah: 連絡[れんらく]する んですか berarti bertanya apakah pengelola berniat menelepon.",
+      "Benar: Miller menggunakan pola sopan Bab 26: 連絡[れんらく]して いただけませんか."
+    ]
   },
   {
     "id": "b26-89",
@@ -2922,7 +3538,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "Setelah orang lain bersedia membantu suatu urusan, ungkapan sopan standar adalah 「すみません。よろしく お 願[ねが]いします」."
+    "explain": "Setelah orang lain bersedia membantu suatu urusan, ungkapan sopan standar adalah 「すみません。よろしく お 願[ねが]いします」.",
+    "quickAnswer": "Setelah seseorang bersedia membantu, ucapkan 「すみません。よろしく お 願[ねが]いします。」",
+    "optionExplains": [
+      "Benar: Miller mengucapkan maaf merepotkan dan mohon bantuannya (よろしく お 願[ねが]いします).",
+      "Salah: どういたしまして berarti 'sama-sama', diucapkan oleh pihak yang membantu bukan yang dibantu.",
+      "Salah: お 先[さき]に 失礼[しつれい]します adalah salam saat pulang duluan dari tempat kerja/kelas.",
+      "Salah: ごちそうさまでした adalah ucapan terima kasih setelah makan/minum."
+    ]
   },
   {
     "id": "b26-90",
@@ -2955,7 +3578,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Miller menjelaskan 「まだ 電話[でんわ]が ないんですが……」 (Saya belum punya telepon) karena baru saja pindah apartemen."
+    "explain": "Miller menjelaskan 「まだ 電話[でんわ]が ないんですが……」 (Saya belum punya telepon) karena baru saja pindah apartemen.",
+    "quickAnswer": "Miller belum menelepon perusahaan gas sendiri karena belum memiliki telepon (まだ 電話[でんわ]が ない).",
+    "optionExplains": [
+      "Salah: Bukan karena lupa nomor, Miller memang belum memasang/memiliki telepon.",
+      "Salah: Miller dalam kondisi sehat saat pindahan, tidak sedang sakit.",
+      "Benar: Miller berkata 「まだ 電話[でんわ]が ないんですが……」 karena baru pindah.",
+      "Salah: Miller cukup lancar berbahasa Jepang dan sedang bercakap-cakap dengan pengelola."
+    ]
   },
   {
     "id": "b26-91",
@@ -2987,7 +3617,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "国会議事堂 dibaca こっかいぎじどう (kokkaigijidou) dengan bunyi konsonan ganda っ pada こっかい."
+    "explain": "国会議事堂 dibaca こっかいぎじどう (kokkaigijidou) dengan bunyi konsonan ganda っ pada こっかい.",
+    "quickAnswer": "国会議事堂 dibaca こっかいぎじどう (dengan konsonan ganda っ pada こっかい).",
+    "optionExplains": [
+      "Salah: Kurang bunyi ganda っ pada こっかい (tertulis こくかい).",
+      "Benar: 国会議事堂 dibaca tepat sebagai こっかいぎじどう.",
+      "Salah: 議事堂 dibaca ぎじどう (pakai dakuten ぎ dan どう), bukan きじとう.",
+      "Salah: 国 dibaca on-yomi こっ pada gabungan kata ini, bukan kun-yomi くに."
+    ]
   },
   {
     "id": "b26-92",
@@ -3019,7 +3656,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "平日 dibaca へいじつ (heijitsu), bukan へいにち."
+    "explain": "平日 dibaca へいじつ (heijitsu), bukan へいにち.",
+    "quickAnswer": "平日 dibaca へいじつ (heijitsu), berarti hari kerja biasa Senin–Jumat.",
+    "optionExplains": [
+      "Salah: 日 pada kata 平日 dibaca じつ, bukan にち.",
+      "Salah: 平 tidak dibaca ひら dan 日 tidak dibaca ひ pada gabungan kata ini.",
+      "Salah: 平 dibaca へい tanpa dakuten, bukan べい.",
+      "Benar: 平日 dibaca tepat sebagai へいじつ."
+    ]
   },
   {
     "id": "b26-93",
@@ -3051,7 +3695,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 0,
-    "explain": "財布 dibaca さいふ (saifu) tanpa dakuten pada さ maupun ふ."
+    "explain": "財布 dibaca さいふ (saifu) tanpa dakuten pada さ maupun ふ.",
+    "quickAnswer": "財布 dibaca さいふ (saifu) tanpa dakuten pada さ maupun ふ.",
+    "optionExplains": [
+      "Benar: Cara baca yang benar untuk 財布 (dompet) adalah さいふ.",
+      "Salah: 財 dibaca さい tanpa dakuten, bukan ざい.",
+      "Salah: 布 pada kata ini dibaca ふ, bukan ぶ.",
+      "Salah: Kedua suku kata ざい dan ぶ salah memakai dakuten."
+    ]
   },
   {
     "id": "b26-94",
@@ -3083,7 +3734,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "燃える dibaca もえる (moeru = terbakar/bisa dibakar), sehingga 燃えるごみ dibaca もえるごみ."
+    "explain": "燃える dibaca もえる (moeru = terbakar/bisa dibakar), sehingga 燃えるごみ dibaca もえるごみ.",
+    "quickAnswer": "燃える dibaca もえる (moeru = terbakar), sehingga 燃えるごみ dibaca もえるごみ.",
+    "optionExplains": [
+      "Salah: 燃 dibaca も pada 燃える, bukan た.",
+      "Salah: 燃 dibaca も, bukan ね.",
+      "Benar: 燃えるごみ dibaca tepat sebagai もえるごみ.",
+      "Salah: はえる adalah bacaan kata lain (生える = tumbuh), bukan 燃える."
+    ]
   },
   {
     "id": "b26-95",
@@ -3116,7 +3774,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "連絡します dibaca れんらくします (renrakushimasu)."
+    "explain": "連絡します dibaca れんらくします (renrakushimasu).",
+    "quickAnswer": "連絡します dibaca れんらくします (renrakushimasu).",
+    "optionExplains": [
+      "Salah: 絡 dibaca らく, bukan がく.",
+      "Salah: 絡 dibaca らく, bukan かく.",
+      "Salah: 連 dibaca on-yomi れん pada kata ini, bukan kun-yomi つれ.",
+      "Benar: 連絡します dibaca tepat sebagai れんらくします."
+    ]
   },
   {
     "id": "b26-96",
@@ -3149,7 +3814,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "片付きます dibaca かたづきます (katazukimasu) memakai huruf づ (bukan つ)."
+    "explain": "片付きます dibaca かたづきます (katazukimasu) memakai huruf づ (bukan つ).",
+    "quickAnswer": "片付きます dibaca かたづきます (katazukimasu) memakai huruf づ.",
+    "optionExplains": [
+      "Salah: Huruf 付 mengalami rendaku sehingga dibaca づ, bukan つ.",
+      "Benar: 片付きます dibaca tepat sebagai かたづきます.",
+      "Salah: 片 dibaca かた (kun-yomi) pada kata ini, bukan へん.",
+      "Salah: 片 dibaca かた tanpa dakuten, bukan かだ."
+    ]
   },
   {
     "id": "b26-97",
@@ -3181,7 +3853,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "申し込みます dibaca もうしこみます (moushikomimasu) dengan vokal panjang もう dan こ tanpa dakuten."
+    "explain": "申し込みます dibaca もうしこみます (moushikomimasu) dengan vokal panjang もう dan こ tanpa dakuten.",
+    "quickAnswer": "申し込みます dibaca もうしこみます (vokal panjang もう dan こ tanpa dakuten).",
+    "optionExplains": [
+      "Salah: 込 dibaca こ tanpa dakuten, bukan ご.",
+      "Salah: Vokal 申 wajib panjang もう, bukan pendek も.",
+      "Salah: 申 pada kata ini dibaca kun-yomi もう, bukan on-yomi しん.",
+      "Benar: 申し込みます dibaca tepat sebagai もうしこみます."
+    ]
   },
   {
     "id": "b26-98",
@@ -3214,7 +3893,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 1,
-    "explain": "診[み]ます khusus digunakan untuk pemeriksaan medis oleh dokter (berbeda dengan 見[み]ます = melihat biasa)."
+    "explain": "診[み]ます khusus digunakan untuk pemeriksaan medis oleh dokter (berbeda dengan 見[み]ます = melihat biasa).",
+    "quickAnswer": "診[み]ます khusus dipakai untuk dokter memeriksa pasien/kondisi medis.",
+    "optionExplains": [
+      "Salah: 見[み]ます berarti melihat biasa, bukan memeriksa secara medis.",
+      "Benar: 診[み]ます adalah kanji khusus untuk pemeriksaan dokter.",
+      "Salah: 観[み]ます dipakai untuk menonton/mengamati (misalnya pemandangan/film).",
+      "Salah: 看[み]ます dipakai untuk merawat/menjaga orang sakit (看病), bukan memeriksa tenggorokan."
+    ]
   },
   {
     "id": "b26-99",
@@ -3247,7 +3933,14 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 2,
-    "explain": "Baik 遅[おく]れます (terlambat) maupun 間[ま]に 合[あ]います (sempat) selalu berpasangan dengan partikel に untuk target waktu/janji (時間[じかん]に)."
+    "explain": "Baik 遅[おく]れます (terlambat) maupun 間[ま]に 合[あ]います (sempat) selalu berpasangan dengan partikel に untuk target waktu/janji (時間[じかん]に).",
+    "quickAnswer": "Target waktu dengan 遅[おく]れます dan 間[ま]に 合[あ]います wajib memakai partikel に (時間[じかん]に).",
+    "optionExplains": [
+      "Salah: Partikel を tidak dipakai karena 間[ま]に 合[あ]います bukan kata kerja transitif berobjek.",
+      "Salah: Partikel で menandai tempat aksi atau alat, bukan target jadwal waktu.",
+      "Benar: 時間[じかん]に 間[ま]に 合[あ]います memakai partikel に untuk target jadwal.",
+      "Salah: Partikel が menandai subjek, sedangkan 時間[じかん] di sini adalah titik target waktu."
+    ]
   },
   {
     "id": "b26-100",
@@ -3280,6 +3973,13 @@ window.MNN_N4_BANK[26] = [
       }
     ],
     "answer": 3,
-    "explain": "Dua aturan inti Bab 26: (1) Kata Benda positif non-lampau + んです wajib memakai な (話[はなし]なんです); (2) 直接[ちょくせつ] dipakai langsung sebagai keterangan tanpa partikel に/で/を."
+    "explain": "Dua aturan inti Bab 26: (1) Kata Benda positif non-lampau + んです wajib memakai な (話[はなし]なんです); (2) 直接[ちょくせつ] dipakai langsung sebagai keterangan tanpa partikel に/で/を.",
+    "quickAnswer": "KB positif non-lampau + んです wajib memakai な (話[はなし]なんです), dan 直接[ちょくせつ] tanpa partikel.",
+    "optionExplains": [
+      "Salah: 直接[ちょくせつ] adalah keterangan cara, tidak boleh diikuti partikel を.",
+      "Salah: 話[はなし]だんですから salah; だ wajib berubah menjadi な sebelum んです.",
+      "Salah: 話[はなし]んですから kurang な sebelum んです, dan 直接[ちょくせつ] tidak memakai で.",
+      "Benar: Memakai 話[はなし]なんですから (KB+な+んです) dan 直接[ちょくせつ] tanpa partikel."
+    ]
   }
 ];

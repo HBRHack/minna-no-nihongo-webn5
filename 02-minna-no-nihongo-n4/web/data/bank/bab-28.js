@@ -32,7 +32,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "売[う]れます (uremasu) adalah kata kerja intransitif Golongan II yang berarti laku atau terjual (パンが 売[う]れます), berbeda dari 売[う]ります yang berarti menjual (transitif)."
+    "explain": "売[う]れます (uremasu) adalah kata kerja intransitif Golongan II yang berarti laku atau terjual (パンが 売[う]れます), berbeda dari 売[う]ります yang berarti menjual (transitif).",
+    "quickAnswer": "売[う]れます adalah kata kerja intransitif (Gol. II) yang berarti laku atau terjual.",
+    "optionExplains": [
+      "Benar: パンは よく 売[う]れます berarti roti toko ini laku/terjual laris.",
+      "Salah: 'Dibuat dengan cepat' berkaitan dengan 作[つく]ります, bukan arti dari 売[う]れます.",
+      "Salah: 'Dibeli dengan murah' memakai 安[やす]く 買[か]われます, bukan 売[う]れます.",
+      "Salah: 'Disimpan di lemari' menggunakan しまっておきます, bukan 売[う]れます."
+    ]
   },
   {
     "id": "b28-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "踊[おど]ります (odorimasu) berarti menari. Kalimat lengkapnya: 'Di pesta saya menari bersama semua orang mengikuti musik.'"
+    "explain": "踊[おど]ります (odorimasu) berarti menari. Kalimat lengkapnya: 'Di pesta saya menari bersama semua orang mengikuti musik.'",
+    "quickAnswer": "踊[おど]ります (odorimasu) berarti menari, cocok dengan konteks pesta dan musik.",
+    "optionExplains": [
+      "Salah: 選[えら]びました berarti memilih, tidak cocok dengan aktivitas mengikuti musik di pesta.",
+      "Salah: 通[かよ]いました berarti pulang-pergi rutin (ke sekolah/kerja), bukan menari di pesta.",
+      "Benar: みんなと 踊[おど]りました berarti menari bersama semua orang mengikuti musik.",
+      "Salah: かみました berarti mengunyah atau menggigit, tidak cocok dengan musik di pesta."
+    ]
   },
   {
     "id": "b28-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Kolokasi alami untuk permen karet adalah ガムを かみます (mengunyah permen karet). Dalam bentuk ながら menjadi かみながら."
+    "explain": "Kolokasi alami untuk permen karet adalah ガムを かみます (mengunyah permen karet). Dalam bentuk ながら menjadi かみながら.",
+    "quickAnswer": "Kolokasi alami permen karet adalah ガムを かみます ('mengunyah permen karet').",
+    "optionExplains": [
+      "Benar: かみながら berasal dari かみます (mengunyah): dilarang ikut kelas sambil mengunyah permen karet.",
+      "Salah: 通[かよ]います berarti pulang-pergi rutin, tidak bisa mengambil objek ガムを.",
+      "Salah: 売[う]れます adalah kata kerja intransitif ('laku'), tidak mengambil objek ガムを.",
+      "Salah: 飲[の]みます berarti minum/menelan, tidak cocok untuk permen karet yang dikunyah."
+    ]
   },
   {
     "id": "b28-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "選[えら]びます (erabimasu) berarti memilih. Contoh: きれいな 花[はな]を 選[えら]びました (memilih bunga yang indah)."
+    "explain": "選[えら]びます (erabimasu) berarti memilih. Contoh: きれいな 花[はな]を 選[えら]びました (memilih bunga yang indah).",
+    "quickAnswer": "選[えら]びます (erabimasu) berarti memilih (mis. memilih bunga indah).",
+    "optionExplains": [
+      "Salah: 踊[おど]りました berarti menari, bukan memilih bunga untuk ulang tahun ibu.",
+      "Benar: きれいな 花[はな]を 選[えら]びました berarti memilih bunga yang indah.",
+      "Salah: 売[う]れました berarti laku/terjual (intransitif), tidak memakai partikel を.",
+      "Salah: メモしました berarti mencatat, tidak bermakna memilih bunga."
+    ]
   },
   {
     "id": "b28-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "通[かよ]います (pulang-pergi rutin ke tempat tertentu seperti kampus, kantor, atau kursus) menggunakan partikel tujuan に atau へ (大学[だいがく]に 通[かよ]います)."
+    "explain": "通[かよ]います (pulang-pergi rutin ke tempat tertentu seperti kampus, kantor, atau kursus) menggunakan partikel tujuan に atau へ (大学[だいがく]に 通[かよ]います).",
+    "quickAnswer": "通[かよ]います (pulang-pergi rutin ke kampus/kantor) menggunakan partikel tujuan に atau へ.",
+    "optionExplains": [
+      "Salah: Partikel が menandai subjek atau objek potensial, bukan tujuan perjalanan rutin.",
+      "Salah: 通[かよ]います bukan kata kerja lintasan seperti 歩[ある]きます, sehingga tidak memakai を.",
+      "Salah: Partikel と berarti 'bersama' atau 'dengan', tidak menandai kampus tujuan.",
+      "Benar: 大学[だいがく]に 通[かよ]っています memakai に untuk menandai tempat tujuan rutin."
+    ]
   },
   {
     "id": "b28-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "メモします (memoshimasu) adalah kata kerja Golongan III yang berarti mencatat hal penting (di buku catatan/memo)."
+    "explain": "メモします (memoshimasu) adalah kata kerja Golongan III yang berarti mencatat hal penting (di buku catatan/memo).",
+    "quickAnswer": "メモします (memoshimasu) berarti mencatat hal penting di buku catatan.",
+    "optionExplains": [
+      "Salah: かみます berarti mengunyah/menggigit, tidak cocok dengan buku catatan.",
+      "Salah: 踊[おど]ります berarti menari, tidak memakai objek 大切[たいせつ]な ことを.",
+      "Benar: ノートに メモします berarti mencatat hal penting ke buku catatan agar tidak lupa.",
+      "Salah: 売[う]れます berarti laku/terjual (intransitif), tidak memakai partikel を."
+    ]
   },
   {
     "id": "b28-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "まじめ (majime) adalah kata sifat-な yang berarti serius, rajin, dan sungguh-sungguh dalam bekerja atau belajar."
+    "explain": "まじめ (majime) adalah kata sifat-な yang berarti serius, rajin, dan sungguh-sungguh dalam bekerja atau belajar.",
+    "quickAnswer": "まじめ［な］ adalah kata sifat-な yang berarti serius, tekun, dan rajin.",
+    "optionExplains": [
+      "Salah: ちょうど いい berarti pas/tepat (ukuran/waktu), bukan sifat orang yang tidak pernah telat.",
+      "Benar: まじめな 人[ひと] berarti orang yang serius dan tekun dalam bekerja.",
+      "Salah: 無理[むり]な berarti mustahil/berlebihan, bertentangan dengan pujian bekerja rajin.",
+      "Salah: しばらく adalah kata keterangan ('sebentar'), tidak menerangkan kata benda 人[ひと] dengan な."
+    ]
   },
   {
     "id": "b28-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "熱心[ねっしん]な (nesshin na) berarti antusias atau bersungguh-sungguh. Ketika menerangkan kata kerja, kata sifat-な diikuti partikel に (熱心[ねっしん]に 勉強[べんきょう]する)."
+    "explain": "熱心[ねっしん]な (nesshin na) berarti antusias atau bersungguh-sungguh. Ketika menerangkan kata kerja, kata sifat-な diikuti partikel に (熱心[ねっしん]に 勉強[べんきょう]する).",
+    "quickAnswer": "熱心[ねっしん]に berarti dengan antusias atau bersungguh-sungguh.",
+    "optionExplains": [
+      "Salah: 'Dengan santai' (ゆっくり/のんびり) berlawanan arti dengan 熱心[ねっしん]に.",
+      "Salah: 'Dengan terpaksa' bukan arti dari 熱心[ねっしん]に (yang bermakna penuh semangat/tekun).",
+      "Salah: 'Dengan pelan-pelan' adalah arti dari ゆっくり, bukan 熱心[ねっしん]に.",
+      "Benar: 熱心[ねっしん]に 勉強[べんきょう]しています berarti belajar dengan antusias/sungguh-sungguh."
+    ]
   },
   {
     "id": "b28-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "優[やさ]しい (yasashii) adalah kata sifat-い yang berarti baik hati, ramah, dan lembut kepada orang lain."
+    "explain": "優[やさ]しい (yasashii) adalah kata sifat-い yang berarti baik hati, ramah, dan lembut kepada orang lain.",
+    "quickAnswer": "優[やさ]しい (yasashii) adalah kata sifat-い yang berarti baik hati, ramah, dan lembut.",
+    "optionExplains": [
+      "Salah: 熱心[ねっしん] adalah KS-な (memerlukan な sebelum 方[かた]) dan berarti tekun/antusias.",
+      "Benar: 優[やさ]しい 方[かた] berarti orang yang baik hati dan lembut (serasi dengan 親切[しんせつ]).",
+      "Salah: まじめ adalah KS-な (perlu な di depan 方[かた]) dan berarti serius/tekun, bukan lembut.",
+      "Salah: 偉[えら]い berarti hebat/terpuji atas pencapaian atau tokoh besar, kurang tepat berpasangan dengan 親切."
+    ]
   },
   {
     "id": "b28-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "偉[えら]い (erai) berarti hebat, terpuji, atau berjasa. Sering dipakai untuk memuji ketekunan seseorang atau tokoh besar yang dihormati."
+    "explain": "偉[えら]い (erai) berarti hebat, terpuji, atau berjasa. Sering dipakai untuk memuji ketekunan seseorang atau tokoh besar yang dihormati.",
+    "quickAnswer": "偉[えら]い (erai) dipakai untuk memuji usaha/ketekunan seseorang ('hebat / terpuji').",
+    "optionExplains": [
+      "Benar: 偉[えら]いですね memuji lawan bicara yang hebat/terpuji karena kuliah sambil bekerja.",
+      "Salah: 'Terlalu mahal' adalah arti dari 高[たか]すぎる, bukan 偉[えら]い.",
+      "Salah: 'Sangat melelahkan' berkaitan dengan 大変[たいへん] atau 疲[つか]れる, bukan pujian 偉[えら]い.",
+      "Salah: 'Sangat aneh' adalah arti dari 変[へん]だ / おかしい, berlawanan dengan pujian 偉[えら]い."
+    ]
   },
   {
     "id": "b28-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "ちょうど いい (choudo ii) berarti pas sekali atau tepat (untuk ukuran, suhu, waktu, atau harga)."
+    "explain": "ちょうど いい (choudo ii) berarti pas sekali atau tepat (untuk ukuran, suhu, waktu, atau harga).",
+    "quickAnswer": "ちょうど いい berarti pas sekali atau tepat (ukuran sepatu tidak kebesaran/kekecilan).",
+    "optionExplains": [
+      "Salah: 無理[むり] berarti mustahil/memaksakan diri, tidak cocok untuk ukuran yang pas.",
+      "Salah: たいてい adalah keterangan ('biasanya'), bukan predikat sifat ukuran sepatu.",
+      "Salah: しばらく berarti sebentar, bukan deskripsi ukuran sepatu.",
+      "Benar: サイズが ちょうど いいです berarti ukurannya pas sekali."
+    ]
   },
   {
     "id": "b28-12",
@@ -394,7 +471,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "美容院[びよういん] (biyouin) berarti salon kecantikan / tempat potong rambut. Hati-hati jangan tertukar dengan 病院[びょういん] (byouin = rumah sakit)!"
+    "explain": "美容院[びよういん] (biyouin) berarti salon kecantikan / tempat potong rambut. Hati-hati jangan tertukar dengan 病院[びょういん] (byouin = rumah sakit)!",
+    "quickAnswer": "美容院[びよういん] (biyouin) berarti salon kecantikan / tempat potong rambut.",
+    "optionExplains": [
+      "Benar: 髪[かみ]を 切[き]りに 美容院[びよういん]へ 行[い]きます berarti pergi ke salon untuk potong rambut.",
+      "Salah: 番組[ばんぐみ] berarti acara TV/radio, bukan tempat memotong rambut.",
+      "Salah: 出張[しゅっちょう] berarti perjalanan dinas luar kota, bukan tempat di depan stasiun untuk potong rambut.",
+      "Salah: 病院[びょういん] (byouin) berarti rumah sakit untuk berobat, bukan salon potong rambut."
+    ]
   },
   {
     "id": "b28-13",
@@ -427,7 +511,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "習慣[しゅうかん] (shuukan) berarti kebiasaan atau adat istiadat dalam masyarakat maupun rutinitas pribadi."
+    "explain": "習慣[しゅうかん] (shuukan) berarti kebiasaan atau adat istiadat dalam masyarakat maupun rutinitas pribadi.",
+    "quickAnswer": "習慣[しゅうかん] (shuukan) berarti kebiasaan atau adat istiadat dalam masyarakat.",
+    "optionExplains": [
+      "Salah: 給料[きゅうりょう] berarti gaji, bukan adat melepas sepatu saat masuk rumah.",
+      "Salah: 値段[ねだん] berarti harga barang, tidak relevan dengan budaya melepas sepatu.",
+      "Benar: 靴[くつ]を 脱[ぬ]ぐ 習慣[しゅうかん] berarti kebiasaan/adat melepas sepatu saat masuk rumah di Jepang.",
+      "Salah: 品物[しなもの] berarti barang dagangan, bukan kebiasaan budaya."
+    ]
   },
   {
     "id": "b28-14",
@@ -460,7 +551,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "経験[けいけん] (keiken) berarti pengalaman. Kalimat ini berarti: 'Pengalaman bekerja di luar negeri sangat bermanfaat.'"
+    "explain": "経験[けいけん] (keiken) berarti pengalaman. Kalimat ini berarti: 'Pengalaman bekerja di luar negeri sangat bermanfaat.'",
+    "quickAnswer": "経験[けいけん] (keiken) berarti pengalaman (mis. pengalaman bekerja di luar negeri).",
+    "optionExplains": [
+      "Benar: 外国[がいこく]で 働[はたら]いた 経験[けいけん] berarti pengalaman bekerja di luar negeri.",
+      "Salah: 人気[にんき] berarti popularitas, bukan hal yang didapat langsung untuk berguna setelah kerja.",
+      "Salah: 力[ちから] berarti tenaga/kekuatan, tidak tepat diterangkan dengan 'pernah bekerja di luar negeri'.",
+      "Salah: 味[あじ] berarti rasa makanan, tidak nyambung dengan pengalaman kerja."
+    ]
   },
   {
     "id": "b28-15",
@@ -493,7 +591,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "力[ちから] (chikara) berarti kekuatan atau tenaga. Contoh: 力[ちから]が 強[つよ]い (tenaganya kuat), 力[ちから]が 要[い]る (membutuhkan tenaga)."
+    "explain": "力[ちから] (chikara) berarti kekuatan atau tenaga. Contoh: 力[ちから]が 強[つよ]い (tenaganya kuat), 力[ちから]が 要[い]る (membutuhkan tenaga).",
+    "quickAnswer": "力[ちから] (chikara) berarti tenaga atau kekuatan (力[ちから]が 要[い]ります = butuh tenaga).",
+    "optionExplains": [
+      "Salah: 'Bentuk' adalah arti dari 形[かたち], bukan 力[ちから].",
+      "Salah: 'Popularitas' adalah arti dari 人気[にんき].",
+      "Benar: 力[ちから] berarti tenaga atau kekuatan (karena barang bawaannya berat).",
+      "Salah: 'Warna' adalah arti dari 色[いろ]."
+    ]
   },
   {
     "id": "b28-16",
@@ -526,7 +631,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "人気[にんき]が あります (ninki ga arimasu) berarti populer atau digemari banyak orang."
+    "explain": "人気[にんき]が あります (ninki ga arimasu) berarti populer atau digemari banyak orang.",
+    "quickAnswer": "人気[にんき]が あります adalah kolokasi baku yang berarti populer/digemari.",
+    "optionExplains": [
+      "Salah: 出張[しゅっちょう] berarti perjalanan dinas, tidak cocok untuk penyanyi di kalangan anak muda.",
+      "Salah: 値段[ねだん] berarti harga, bukan hal yang dimiliki penyanyi di kalangan pemuda.",
+      "Benar: 若[わか]い 人[ひと]の 間[あいだ]で 人気[にんき]が あります berarti populer di kalangan anak muda.",
+      "Salah: 習慣[しゅうかん] berarti kebiasaan, tidak cocok dengan konteks popularitas penyanyi."
+    ]
   },
   {
     "id": "b28-17",
@@ -559,7 +671,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "形[かたち] (katachi) berarti bentuk atau desain fisik suatu benda. Pasangan yang sering muncul bersamanya adalah 色[いろ] (warna)."
+    "explain": "形[かたち] (katachi) berarti bentuk atau desain fisik suatu benda. Pasangan yang sering muncul bersamanya adalah 色[いろ] (warna).",
+    "quickAnswer": "形[かたち] (katachi) berarti bentuk atau desain fisik suatu benda.",
+    "optionExplains": [
+      "Salah: 味[あじ] berarti rasa makanan, bukan ciri fisik tas.",
+      "Salah: 会話[かいわ] berarti percakapan, tidak dimiliki oleh sebuah tas.",
+      "Benar: 色[いろ]も きれいだし、形[かたち]も すてき berarti warnanya indah dan bentuk/desainnya juga bagus.",
+      "Salah: ボーナス berarti bonus kerja, bukan bagian dari desain tas."
+    ]
   },
   {
     "id": "b28-18",
@@ -592,7 +711,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "味[あじ] (aji) berarti rasa makanan atau minuman. 味[あじ]が いい = rasanya enak."
+    "explain": "味[あじ] (aji) berarti rasa makanan atau minuman. 味[あじ]が いい = rasanya enak.",
+    "quickAnswer": "味[あじ] (aji) berarti rasa makanan atau minuman (味[あじ]が いい = rasanya enak).",
+    "optionExplains": [
+      "Salah: 力[ちから] berarti tenaga, tidak dipakai untuk menilai kelezatan kedai ramen.",
+      "Benar: 値段[ねだん]も 安[やす]いし、味[あじ]も いい berarti harganya murah dan rasanya juga enak.",
+      "Salah: 経験[けいけん] berarti pengalaman, tidak cocok sebagai pasangan harga di kedai ramen.",
+      "Salah: 番組[ばんぐみ] berarti acara TV, tidak nyambung dengan kedai ramen."
+    ]
   },
   {
     "id": "b28-19",
@@ -625,7 +751,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "品物[しなもの] (shinamono) berarti barang dagangan atau produk yang dijual di toko/department store."
+    "explain": "品物[しなもの] (shinamono) berarti barang dagangan atau produk yang dijual di toko/department store.",
+    "quickAnswer": "品物[しなもの] (shinamono) berarti barang dagangan atau produk yang dijual di toko.",
+    "optionExplains": [
+      "Benar: 品物[しなもの]が 多[おお]くて berarti barang dagangannya banyak di department store tersebut.",
+      "Salah: 習慣[しゅうかん] berarti kebiasaan, bukan barang yang dipilih saat belanja di mal.",
+      "Salah: 出張[しゅっちょう] berarti dinas luar kota, bukan benda yang dipilih untuk dibeli.",
+      "Salah: 歌手[かしゅ] berarti penyanyi, bukan barang dagangan di department store."
+    ]
   },
   {
     "id": "b28-20",
@@ -658,7 +791,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "値段[ねだん] (nedan) berarti harga barang. 値段[ねだん]が 安[やす]い (harganya murah), 値段[ねだん]が ちょうど いい (harganya pas)."
+    "explain": "値段[ねだん] (nedan) berarti harga barang. 値段[ねだん]が 安[やす]い (harganya murah), 値段[ねだん]が ちょうど いい (harganya pas).",
+    "quickAnswer": "値段[ねだん] (nedan) berarti harga suatu barang.",
+    "optionExplains": [
+      "Salah: 'Berat' adalah arti dari 重[おも]さ (dari 重[おも]い), bukan 値段[ねだん].",
+      "Salah: 'Kualitas' adalah arti dari 質[しつ] / 品質[ひんしつ].",
+      "Salah: 'Merek' adalah arti dari ブランド / メーカー.",
+      "Benar: 値段[ねだん] berarti harga (harganya pas)."
+    ]
   },
   {
     "id": "b28-21",
@@ -691,7 +831,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "給料[きゅうりょう] (kyuuryou) berarti gaji bulanan. 給料[きゅうりょう]が いい berarti gajinya bagus/tinggi."
+    "explain": "給料[きゅうりょう] (kyuuryou) berarti gaji bulanan. 給料[きゅうりょう]が いい berarti gajinya bagus/tinggi.",
+    "quickAnswer": "給料[きゅうりょう] (kyuuryou) berarti gaji bulanan di perusahaan.",
+    "optionExplains": [
+      "Salah: 小説[しょうせつ] berarti novel, bukan hal yang dinilai dari sebuah perusahaan tempat bekerja.",
+      "Salah: 品物[しなもの] berarti barang dagangan, kurang relevan dibandingkan gaji saat menilai pekerjaan perusahaan.",
+      "Benar: 仕事[しごと]も おもしろいし、給料[きゅうりょう]も いい berarti pekerjaannya menarik dan gajinya juga bagus.",
+      "Salah: 美容院[びよういん] berarti salon kecantikan, bukan komponen kompensasi kerja."
+    ]
   },
   {
     "id": "b28-22",
@@ -724,7 +871,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "ボーナス (boonasu) berarti bonus. Di Jepang, perusahaan lazim memberikan bonus dua kali setahun (musim panas dan musim dingin): ボーナスが 出[で]ます."
+    "explain": "ボーナス (boonasu) berarti bonus. Di Jepang, perusahaan lazim memberikan bonus dua kali setahun (musim panas dan musim dingin): ボーナスが 出[で]ます.",
+    "quickAnswer": "ボーナス (boonasu) berarti bonus kerja yang keluar di musim panas dan musim dingin.",
+    "optionExplains": [
+      "Salah: ゲーム berarti permainan/gim, tidak 'keluar (出[で]ます)' untuk biaya liburan.",
+      "Salah: ドラマ berarti serial drama TV, bukan tunjangan dana untuk liburan.",
+      "Salah: ガム berarti permen karet, bukan alasan bisa pergi berwisata.",
+      "Benar: ボーナスが 出[で]るので berarti karena bonus kerja cair/keluar di musim panas dan dingin."
+    ]
   },
   {
     "id": "b28-23",
@@ -756,7 +910,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "ゲーム (geemu) adalah kosakata baru yang ditambahkan pada Minna no Nihongo Edisi 2 Bab 28, berarti permainan atau gim (テレビゲーム = video game)."
+    "explain": "ゲーム (geemu) adalah kosakata baru yang ditambahkan pada Minna no Nihongo Edisi 2 Bab 28, berarti permainan atau gim (テレビゲーム = video game).",
+    "quickAnswer": "ゲーム (geemu) berarti permainan atau gim (テレビゲーム = video game).",
+    "optionExplains": [
+      "Salah: ガム berarti permen karet, tidak digabung menjadi テレビガム.",
+      "Benar: テレビゲームばかり しています berarti terus-terusan bermain video game di kamar.",
+      "Salah: メモ berarti catatan, tidak membentuk kata テレビメモ.",
+      "Salah: ボーナス berarti bonus, tidak dilakukan anak laki-laki di kamar setiap hari."
+    ]
   },
   {
     "id": "b28-24",
@@ -789,7 +950,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "番組[ばんぐみ] (bangumi) berarti program atau acara TV/radio (ニュースの 番組[ばんぐみ] = acara berita)."
+    "explain": "番組[ばんぐみ] (bangumi) berarti program atau acara TV/radio (ニュースの 番組[ばんぐみ] = acara berita).",
+    "quickAnswer": "番組[ばんぐみ] (bangumi) berarti acara atau program TV/radio.",
+    "optionExplains": [
+      "Salah: 品物[しなもの] berarti barang dagangan, tidak berkolokasi dengan ニュースの ~ を 見[み]る.",
+      "Salah: 小説[しょうせつ] berarti novel (dibaca 読[よ]みます), bukan ditonton sebagai acara berita.",
+      "Salah: 習慣[しゅうかん] berarti kebiasaan, tidak cocok setelah ニュースの ~.",
+      "Benar: ニュースの 番組[ばんぐみ]を 見[み]ています berarti menonton acara berita setiap malam."
+    ]
   },
   {
     "id": "b28-25",
@@ -822,7 +990,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "歌手[かしゅ] (kashu) berarti penyanyi (terdiri dari kanji 歌 'lagu' + 手 'pelaku/tangan ahli')."
+    "explain": "歌手[かしゅ] (kashu) berarti penyanyi (terdiri dari kanji 歌 'lagu' + 手 'pelaku/tangan ahli').",
+    "quickAnswer": "歌手[かしゅ] (kashu) berarti penyanyi (kanji 歌 'lagu' + 手 'pelaku').",
+    "optionExplains": [
+      "Salah: 娘[むすめ]さん berarti anak perempuan orang lain, tidak spesifik ke profesi bernyanyi dan menari.",
+      "Salah: 息子[むすこ]さん berarti anak laki-laki orang lain, bukan profesi penyanyi.",
+      "Salah: 小説家[しょうせつか] berarti penulis novel, bukan orang yang pandai bernyanyi dan menari.",
+      "Benar: あの 歌手[かしゅ] berarti penyanyi itu yang pandai bernyanyi dan menari."
+    ]
   },
   {
     "id": "b28-26",
@@ -855,7 +1030,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "小説[しょうせつ] (novel) ditambah akhiran ～家[か] (ahli/pelaku profesi) menjadi 小説家[しょうせつか] (novelis / penulis novel)."
+    "explain": "小説[しょうせつ] (novel) ditambah akhiran ～家[か] (ahli/pelaku profesi) menjadi 小説家[しょうせつか] (novelis / penulis novel).",
+    "quickAnswer": "小説[しょうせつ] (novel) + akhiran profesi ～家[か] membentuk 小説家[しょうせつか] (novelis).",
+    "optionExplains": [
+      "Salah: 美容院[びよういん] adalah salon kecantikan, bukan profesi penulis novel.",
+      "Salah: 歌手[かしゅ] adalah penyanyi, bukan orang yang pekerjaannya menulis novel.",
+      "Benar: 小説家[しょうせつか] adalah penulis novel / novelis.",
+      "Salah: 番組[ばんぐみ] adalah acara TV/radio, bukan nama profesi."
+    ]
   },
   {
     "id": "b28-27",
@@ -887,7 +1069,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Akhiran ～家[か] (~ka) menempel pada nama bidang untuk menyatakan ahli atau profesional di bidang itu, seperti 小説家[しょうせつか] (novelis) dan 音楽家[おんがくか] (musisi)."
+    "explain": "Akhiran ～家[か] (~ka) menempel pada nama bidang untuk menyatakan ahli atau profesional di bidang itu, seperti 小説家[しょうせつか] (novelis) dan 音楽家[おんがくか] (musisi).",
+    "quickAnswer": "Akhiran ～家[か] menempel pada bidang keahlian untuk menyatakan ahli/pelaku profesi bidang itu.",
+    "optionExplains": [
+      "Salah: Jenis mesin elektronik memakai akhiran ～機[き], bukan ～家[か].",
+      "Benar: ～家[か] berarti ahli atau pelaku profesi (seperti musisi, komikus, novelis).",
+      "Salah: Acara TV berseri memakai kata 番組[ばんぐみ] atau ドラマ, bukan ～家[か].",
+      "Salah: Dalam kata majemuk profesi ini, ～家[か] tidak bermakna bangunan rumah tempat tinggal."
+    ]
   },
   {
     "id": "b28-28",
@@ -919,7 +1108,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Akhiran ～機[き] (~ki) berarti mesin atau perangkat mekanis, misalnya 洗濯機[せんたくき] (mesin cuci), 掃除機[そうじき] (penyedot debu), dan 飛行機[ひこうき] (pesawat terbang)."
+    "explain": "Akhiran ～機[き] (~ki) berarti mesin atau perangkat mekanis, misalnya 洗濯機[せんたくき] (mesin cuci), 掃除機[そうじき] (penyedot debu), dan 飛行機[ひこうき] (pesawat terbang).",
+    "quickAnswer": "Akhiran ～機[き] (~ki) berarti mesin atau perangkat mekanis (洗濯機, 掃除機, dll).",
+    "optionExplains": [
+      "Salah: Tempat penjualan memakai akhiran ～場[ば] atau ～店[てん], bukan ～機[き].",
+      "Benar: ～機[き] menyatakan mesin atau perangkat mekanis (mesin cuci, penyedot debu, mesin penjual otomatis).",
+      "Salah: ～機[き] tidak berarti bahan baku pembuat barang.",
+      "Salah: Orang yang bekerja di bidang tertentu memakai akhiran ～家[か] atau ～員[いん], bukan ～機[き]."
+    ]
   },
   {
     "id": "b28-29",
@@ -952,7 +1148,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyebut anak laki-laki sendiri kepada orang lain, gunakan 息子[むすこ] tanpa さん. Bentuk 息子[むすこ]さん hanya digunakan untuk anak laki-laki orang lain."
+    "explain": "Untuk menyebut anak laki-laki sendiri kepada orang lain, gunakan 息子[むすこ] tanpa さん. Bentuk 息子[むすこ]さん hanya digunakan untuk anak laki-laki orang lain.",
+    "quickAnswer": "Untuk menyebut anak laki-laki sendiri kepada orang lain, gunakan 息子[むすこ] tanpa さん.",
+    "optionExplains": [
+      "Salah: 娘[むすめ] berarti anak perempuan, sedangkan soal menanyakan 男[おとこ]の 子[こ] (anak laki-laki).",
+      "Benar: わたしの 息子[むすこ] memakai istilah kerendahan hati untuk anak laki-laki sendiri tanpa さん.",
+      "Salah: 息子[むすこ]さん hanya dipakai untuk menyebut anak laki-laki orang lain, bukan anak sendiri.",
+      "Salah: 娘[むすめ]さん adalah panggilan sopan untuk anak perempuan orang lain."
+    ]
   },
   {
     "id": "b28-30",
@@ -985,7 +1188,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyebut anak perempuan orang lain secara sopan, gunakan 娘[むすめ]さん (musumesan). Sedangkan 娘[むすめ] tanpa さん dipakai untuk anak perempuan sendiri."
+    "explain": "Untuk menyebut anak perempuan orang lain secara sopan, gunakan 娘[むすめ]さん (musumesan). Sedangkan 娘[むすめ] tanpa さん dipakai untuk anak perempuan sendiri.",
+    "quickAnswer": "Untuk menyebut anak perempuan orang lain secara sopan, gunakan 娘[むすめ]さん.",
+    "optionExplains": [
+      "Salah: 息子[むすこ]さん adalah anak laki-laki orang lain, sedangkan soal menyebut 女[おんな]の 子[こ].",
+      "Salah: 息子[むすこ] adalah anak laki-laki sendiri (tanpa さん).",
+      "Salah: 娘[むすめ] tanpa さん dipakai untuk anak perempuan sendiri, bukan anak orang lain (田中[たなか]さん).",
+      "Benar: 田中[たなか]さんの 娘[むすめ]さん memakai さん untuk anak perempuan orang lain."
+    ]
   },
   {
     "id": "b28-31",
@@ -1018,7 +1228,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "会話[かいわ] (kaiwa) berarti percakapan. 日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう] = latihan percakapan bahasa Jepang."
+    "explain": "会話[かいわ] (kaiwa) berarti percakapan. 日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう] = latihan percakapan bahasa Jepang.",
+    "quickAnswer": "会話[かいわ] (kaiwa) berarti percakapan (会話[かいわ]の 練習[れんしゅう] = latihan percakapan).",
+    "optionExplains": [
+      "Salah: 品物[しなもの] berarti barang dagangan, tidak cocok dengan 日本語[にほんご]の ~ の 練習[れんしゅう].",
+      "Salah: 給料[きゅうりょう] berarti gaji, bukan materi yang dilatih dengan teman Jepang.",
+      "Benar: 日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう] berarti latihan percakapan bahasa Jepang.",
+      "Salah: 小説[しょうせつ] berarti novel, kurang tepat jika latihannya bersama teman berbicara."
+    ]
   },
   {
     "id": "b28-32",
@@ -1051,7 +1268,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "しばらく (shibaraku) berarti sebentar atau untuk sementara waktu (しばらく 休[やす]みます = beristirahat sejenak)."
+    "explain": "しばらく (shibaraku) berarti sebentar atau untuk sementara waktu (しばらく 休[やす]みます = beristirahat sejenak).",
+    "quickAnswer": "しばらく berarti sebentar atau untuk sementara waktu (しばらく 休[やす]みましょう).",
+    "optionExplains": [
+      "Salah: 実[じつ]は berarti 'sebenarnya...', dipakai membuka pengakuan fakta baru bukan ajakan istirahat sebentar.",
+      "Salah: それに berarti 'selain itu', merupakan kata hubung antarkalimat bukan keterangan durasi.",
+      "Salah: たいてい berarti 'biasanya', menyatakan kebiasaan bukan istirahat sejenak saat lelah.",
+      "Benar: しばらく 休[やす]みましょう berarti 'mari beristirahat sebentar'."
+    ]
   },
   {
     "id": "b28-33",
@@ -1084,7 +1308,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "たいてい (taitei) berarti biasanya atau pada umumnya, sering dipakai bersama V-ています untuk menjelaskan kebiasaan."
+    "explain": "たいてい (taitei) berarti biasanya atau pada umumnya, sering dipakai bersama V-ています untuk menjelaskan kebiasaan.",
+    "quickAnswer": "たいてい (taitei) berarti biasanya / pada umumnya, cocok untuk kebiasaan hari Minggu.",
+    "optionExplains": [
+      "Salah: しばらく berarti sebentar/sementara waktu, bukan frekuensi kebiasaan tiap Minggu.",
+      "Salah: ちょうど berarti pas/tepat (ukuran atau waktu), bukan keterangan kebiasaan.",
+      "Salah: それで berarti 'oleh karena itu', bukan keterangan frekuensi.",
+      "Benar: たいてい 家[いえ]で ドラマを 見[み]ています berarti biasanya menonton drama di rumah."
+    ]
   },
   {
     "id": "b28-34",
@@ -1116,7 +1347,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "実[じつ]は (jitsu wa) berarti 'sebenarnya...', digunakan saat hendak mengungkapkan fakta atau latar belakang penting yang belum diketahui lawan bicara."
+    "explain": "実[じつ]は (jitsu wa) berarti 'sebenarnya...', digunakan saat hendak mengungkapkan fakta atau latar belakang penting yang belum diketahui lawan bicara.",
+    "quickAnswer": "実[じつ]は ('sebenarnya...') dipakai sebagai pembuka saat mengungkapkan fakta baru ke lawan bicara.",
+    "optionExplains": [
+      "Benar: 実[じつ]は、来月[らいげつ] 大阪[おおさか]へ 引[ひ]っ越[こ]すんです tepat sebagai pembuka pengakuan fakta pindah.",
+      "Salah: たいてい berarti 'biasanya', tidak cocok untuk satu kali rencana pindah bulan depan.",
+      "Salah: ちょうど berarti 'pas/tepat', tidak dipakai membuka pengungkapan rencana pindah.",
+      "Salah: しばらく berarti 'sebentar', tidak berfungsi sebagai pembuka pengakuan fakta."
+    ]
   },
   {
     "id": "b28-35",
@@ -1149,7 +1387,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "出張[しゅっちょう] (shucchou) berarti perjalanan dinas luar kota. Kalimat ini juga muncul di judul Kaiwa Bab 28: 出張[しゅっちょう]も 多[おお]いし."
+    "explain": "出張[しゅっちょう] (shucchou) berarti perjalanan dinas luar kota. Kalimat ini juga muncul di judul Kaiwa Bab 28: 出張[しゅっちょう]も 多[おお]いし.",
+    "quickAnswer": "出張[しゅっちょう] (shucchou) berarti perjalanan dinas luar kota (mis. ke Fukuoka/Sapporo).",
+    "optionExplains": [
+      "Salah: 会話[かいわ] berarti percakapan, tidak berpasangan dengan kota tujuan へ の.",
+      "Salah: 人気[にんき] berarti popularitas, tidak cocok dengan partikel tujuan へ の.",
+      "Salah: 習慣[しゅうかん] berarti kebiasaan, tidak memakai partikel arah kota へ の.",
+      "Benar: 福岡[ふくおか]や 札幌[さっぽろ]へ の 出張[しゅっちょう] berarti perjalanan dinas ke Fukuoka dan Sapporo."
+    ]
   },
   {
     "id": "b28-36",
@@ -1182,7 +1427,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola V1-ながら V2 selalu menggunakan akar bentuk ます (ます形 tanpa ます). 聞[き]きます → 聞[き]きながら (sambil mendengarkan)."
+    "explain": "Pola V1-ながら V2 selalu menggunakan akar bentuk ます (ます形 tanpa ます). 聞[き]きます → 聞[き]きながら (sambil mendengarkan).",
+    "quickAnswer": "Pola V1-ながら V2 memakai akar bentuk ます (tanpa ます): 聞[き]きます → 聞[き]きながら.",
+    "optionExplains": [
+      "Salah: ながら tidak pernah ditempelkan pada bentuk lampau た (聞[き]いた).",
+      "Salah: ながら tidak ditempelkan pada bentuk kamus (聞[き]く).",
+      "Salah: ながら tidak ditempelkan pada bentuk て (聞[き]いて).",
+      "Benar: 聞[き]き (akar ます dari 聞[き]きます) + ながら → 聞[き]きながら."
+    ]
   },
   {
     "id": "b28-37",
@@ -1215,7 +1467,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk kata kerja Golongan II 食[た]べます, buang ます lalu tempelkan ながら → 食[た]べながら (sambil makan)."
+    "explain": "Untuk kata kerja Golongan II 食[た]べます, buang ます lalu tempelkan ながら → 食[た]べながら (sambil makan).",
+    "quickAnswer": "Untuk Gol. II, buang ます lalu tempelkan ながら: 食[た]べます → 食[た]べながら.",
+    "optionExplains": [
+      "Salah: Bentuk て (食[た]べて) tidak boleh diikuti ながら.",
+      "Salah: Bentuk lampau た (食[た]べた) tidak boleh diikuti ながら.",
+      "Benar: 食[た]べ (akar ます) + ながら → 食[た]べながら ('sambil sarapan').",
+      "Salah: Bentuk kamus (食[た]べる) tidak dipakai sebelum ながら."
+    ]
   },
   {
     "id": "b28-38",
@@ -1248,7 +1507,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja Golongan III 運転[うんてん]します dibuang ます-nya menjadi 運転[うんてん]し + ながら → 運転[うんてん]しながら (sambil menyetir)."
+    "explain": "Kata kerja Golongan III 運転[うんてん]します dibuang ます-nya menjadi 運転[うんてん]し + ながら → 運転[うんてん]しながら (sambil menyetir).",
+    "quickAnswer": "Gol. III 運転[うんてん]します membuang ます menjadi 運転[うんてん]し + ながら.",
+    "optionExplains": [
+      "Benar: 運転[うんてん]し (akar ます dari 運転[うんてん]します) + ながら → 運転[うんてん]しながら.",
+      "Salah: Bentuk て (運転[うんてん]して) tidak menyambung ke ながら.",
+      "Salah: 運転[うんてん] adalah kata kerja します; tidak memakai partikel に sebelum ながら.",
+      "Salah: Bentuk kamus 運転[うんてん]する tidak dipakai di depan ながら."
+    ]
   },
   {
     "id": "b28-39",
@@ -1281,7 +1547,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam pola V1-ながら V2, aksi utama (fokus kalimat) selalu berada di V2 (belakang), yaitu 宿題[しゅくだい]を します (mengerjakan PR), sedangkan V1 adalah aksi penyerta."
+    "explain": "Dalam pola V1-ながら V2, aksi utama (fokus kalimat) selalu berada di V2 (belakang), yaitu 宿題[しゅくだい]を します (mengerjakan PR), sedangkan V1 adalah aksi penyerta.",
+    "quickAnswer": "Dalam pola V1-ながら V2, aksi utama/fokus kalimat selalu berada di V2 (belakang).",
+    "optionExplains": [
+      "Salah: V1 (テレビを 見[み]ながら) hanyalah aksi sampingan/penyerta.",
+      "Salah: Kalimat ini jelas menyatakan pelaku melakukan keduanya bersamaan dengan fokus di V2.",
+      "Benar: V2 (宿題[しゅくだい]を します = mengerjakan PR) adalah tindakan utama.",
+      "Salah: Kalimat ini menyebut menonton TV sambil mengerjakan PR, bukan mematikan TV."
+    ]
   },
   {
     "id": "b28-40",
@@ -1314,7 +1587,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena aksi utamanya adalah mengobrol (話[はな]します) dan aksi penyertanya berjalan (歩[ある]きます), kalimat yang tepat adalah 公園[こうえん]を 歩[ある]きながら 話[はな]します."
+    "explain": "Karena aksi utamanya adalah mengobrol (話[はな]します) dan aksi penyertanya berjalan (歩[ある]きます), kalimat yang tepat adalah 公園[こうえん]を 歩[ある]きながら 話[はな]します.",
+    "quickAnswer": "Aksi penyerta ditaruh di V1-ながら (歩[ある]きながら) dan aksi utama di V2 (話[はな]します).",
+    "optionExplains": [
+      "Benar: 公園[こうえん]を 歩[ある]きながら 話[はな]します menempatkan fokus utama (mengobrol) di V2.",
+      "Salah: Bentuk て (歩[ある]いて) tidak boleh langsung diikuti ながら.",
+      "Salah: Bentuk kamus (歩[ある]く) tidak boleh langsung diikuti ながら.",
+      "Salah: Urutan terbalik: menjadikan 'berjalan' sebagai aksi utama dan 'mengobrol' sebagai penyerta."
+    ]
   },
   {
     "id": "b28-41",
@@ -1347,7 +1627,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "～ながら dapat menyatakan dua kegiatan yang dijalani secara paralel dalam satu periode hidup, misalnya 働[はたら]きながら 大学[だいがく]に 通[かよ]っています (kuliah sambil bekerja)."
+    "explain": "～ながら dapat menyatakan dua kegiatan yang dijalani secara paralel dalam satu periode hidup, misalnya 働[はたら]きながら 大学[だいがく]に 通[かよ]っています (kuliah sambil bekerja).",
+    "quickAnswer": "～ながら juga dipakai untuk dua aktivitas paralel di periode sama (働[はたら]きながら 通[かよ]う).",
+    "optionExplains": [
+      "Benar: 働[はたら]き (akar ます) + ながら → 働[はたら]きながら ('sambil bekerja di bank').",
+      "Salah: Bentuk lampau 働[はたら]いた tidak menyambung ke ながら.",
+      "Salah: Bentuk kamus 働[はたら]く tidak menyambung ke ながら.",
+      "Salah: Bentuk て 働[はたら]いて tidak menyambung ke ながら."
+    ]
   },
   {
     "id": "b28-42",
@@ -1380,7 +1667,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Mencatat di buku tulis sambil mendengarkan penjelasan guru: 説明[せつめい]を 聞[き]きながら、ノートに メモします."
+    "explain": "Mencatat di buku tulis sambil mendengarkan penjelasan guru: 説明[せつめい]を 聞[き]きながら、ノートに メモします.",
+    "quickAnswer": "Tindakan yang wajar dilakukan di buku tulis sambil menyimak penjelasan adalah メモします.",
+    "optionExplains": [
+      "Benar: ノートに メモします berarti mencatat di buku tulis sambil mendengarkan guru.",
+      "Salah: 踊[おど]ります berarti menari, tidak dilakukan di buku tulis sambil menyimak penjelasan.",
+      "Salah: 売[う]れます berarti laku/terjual, tidak cocok dengan ノートに.",
+      "Salah: 寝[ね]ます berarti tidur, bertentangan dengan mendengarkan penjelasan guru secara aktif."
+    ]
   },
   {
     "id": "b28-43",
@@ -1413,7 +1707,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Pada pola V1-ながら V2, pelaku (subjek) V1 dan V2 wajib sama, V1 memakai bentuk ます tanpa ます, dan aksi utamanya berada di V2."
+    "explain": "Pada pola V1-ながら V2, pelaku (subjek) V1 dan V2 wajib sama, V1 memakai bentuk ます tanpa ます, dan aksi utamanya berada di V2.",
+    "quickAnswer": "Pada pola V1-ながら V2, pelaku (subjek) V1 dan V2 wajib sama.",
+    "optionExplains": [
+      "Salah: V1 wajib memakai bentuk ます tanpa ます, bukan bentuk kamus (辞書形).",
+      "Salah: Fokus aksi utama selalu berada di V2 (belakang), bukan V1.",
+      "Benar: Subjek V1 dan V2 pada pola ～ながら wajib orang/pelaku yang sama.",
+      "Salah: Jika subjek V1 dan V2 berbeda orang, pola ～ながら tidak boleh digunakan."
+    ]
   },
   {
     "id": "b28-44",
@@ -1446,7 +1747,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Kalimat 「母[はは]が 料理[りょうり]を 作[つく]りながら、わたしは テレビを 見[み]ます」 salah karena subjek V1 (母[はは]) dan subjek V2 (わたし) berbeda. Pola ～ながら hanya boleh dipakai bila kedua aksi dilakukan oleh subjek yang sama."
+    "explain": "Kalimat 「母[はは]が 料理[りょうり]を 作[つく]りながら、わたしは テレビを 見[み]ます」 salah karena subjek V1 (母[はは]) dan subjek V2 (わたし) berbeda. Pola ～ながら hanya boleh dipakai bila kedua aksi dilakukan oleh subjek yang sama.",
+    "quickAnswer": "Pola ～ながら tidak boleh dipakai jika subjek V1 (母[はは]) dan subjek V2 (わたし) berbeda.",
+    "optionExplains": [
+      "Benar (kalimat yang salah): Subjek V1 (母[はは]が) berbeda dengan V2 (わたしは), sehingga melanggar aturan ～ながら.",
+      "Salah (kalimat ini benar): Satu subjek yang sama bercerita sambil melihat foto.",
+      "Salah (kalimat ini benar): Satu subjek yang sama belajar bahasa Jepang sambil kerja paruh waktu.",
+      "Salah (kalimat ini benar): Satu subjek yang sama membaca koran sambil minum kopi."
+    ]
   },
   {
     "id": "b28-45",
@@ -1479,7 +1787,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "食[た]べます → 食[た]べながら. Jangan menambahkan partikel に setelah ながら."
+    "explain": "食[た]べます → 食[た]べながら. Jangan menambahkan partikel に setelah ながら.",
+    "quickAnswer": "食[た]べます → 食[た]べながら (tanpa menambahkan partikel に setelah ながら).",
+    "optionExplains": [
+      "Benar: 食[た]べながら menyambung akar ます langsung dengan ながら.",
+      "Salah: Tidak boleh menambahkan partikel に setelah ながら.",
+      "Salah: Bentuk kamus 食[た]べる tidak boleh dipakai di depan ながら.",
+      "Salah: Bentuk て 食[た]べて tidak boleh dipakai di depan ながら."
+    ]
   },
   {
     "id": "b28-46",
@@ -1512,7 +1827,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "見[み]ます (Golongan II) dibuang ます menjadi 見[み] + ながら → 見[み]ながら. Artinya: 'Jangan naik sepeda sambil melihat ponsel.'"
+    "explain": "見[み]ます (Golongan II) dibuang ます menjadi 見[み] + ながら → 見[み]ながら. Artinya: 'Jangan naik sepeda sambil melihat ponsel.'",
+    "quickAnswer": "見[み]ます (Gol. II) membuang ます menjadi 見[み] + ながら → 見[み]ながら.",
+    "optionExplains": [
+      "Salah: Bentuk kamus 見[み]る tidak menyambung langsung ke ながら.",
+      "Benar: 見[み]ながら adalah bentuk yang tepat ('sambil melihat ponsel').",
+      "Salah: Bentuk て 見[み]て tidak boleh diikuti ながら.",
+      "Salah: 見[み]えながら berasal dari 見[み]えます ('terlihat secara alami'), bukan sengaja melihat ponsel."
+    ]
   },
   {
     "id": "b28-47",
@@ -1545,7 +1867,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "調[しら]べます (Golongan II) → 調[しら]べながら. Artinya: 'Membaca novel sambil mencari kata yang tidak dimengerti di kamus.'"
+    "explain": "調[しら]べます (Golongan II) → 調[しら]べながら. Artinya: 'Membaca novel sambil mencari kata yang tidak dimengerti di kamus.'",
+    "quickAnswer": "調[しら]べます (Gol. II) membuang ます menjadi 調[しら]べ + ながら → 調[しら]べながら.",
+    "optionExplains": [
+      "Salah: 調[しら]べます adalah kata kerja Gol. II (べ), bukan Gol. I berakhiran び.",
+      "Benar: 調[しら]べながら tepat berarti 'sambil mencari/memeriksa di kamus'.",
+      "Salah: Bentuk て 調[しら]べて tidak boleh diikuti ながら.",
+      "Salah: Bentuk kamus 調[しら]べる tidak boleh dipakai sebelum ながら."
+    ]
   },
   {
     "id": "b28-48",
@@ -1578,7 +1907,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Kala lampau pada pola V1-ながら V2 ditunjukkan di kata kerja akhir V2 (歩[ある]きました), sedangkan V1 tetap 見[み]ながら (sambil melihat peta)."
+    "explain": "Kala lampau pada pola V1-ながら V2 ditunjukkan di kata kerja akhir V2 (歩[ある]きました), sedangkan V1 tetap 見[み]ながら (sambil melihat peta).",
+    "quickAnswer": "Kala lampau pada V1-ながら V2 ditunjukkan di V2 akhir (歩[ある]きました), V1 tetap 見[み]ながら.",
+    "optionExplains": [
+      "Salah: ～ながら berarti bersamaan saat berjalan, bukan melihat peta sesudah tiba.",
+      "Salah: Kalimat tidak menyebutkan membeli peta.",
+      "Salah: Pelaku justru membawa dan melihat peta saat berjalan.",
+      "Benar: Meskipun berjalan sambil melihat peta (見[み]ながら 歩[ある]きましたが), akhirnya tersesat."
+    ]
   },
   {
     "id": "b28-49",
@@ -1611,7 +1947,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Dua kegiatan jangka panjang yang dilakukan paralel memakai pola V1-ながら V2-ています: 働[はたら]きながら 小説[しょうせつ]を 書[か]いています (menulis novel sambil bekerja di perusahaan)."
+    "explain": "Dua kegiatan jangka panjang yang dilakukan paralel memakai pola V1-ながら V2-ています: 働[はたら]きながら 小説[しょうせつ]を 書[か]いています (menulis novel sambil bekerja di perusahaan).",
+    "quickAnswer": "Dua kegiatan paralel jangka panjang memakai V1-ながら V2-ています → 書[か]いています.",
+    "optionExplains": [
+      "Salah: 書[か]くし menyambung kalimat alasan dan belum selesai sebagai predikat penutup yang wajar.",
+      "Salah: V2 tidak memakai ながら lagi; ながら hanya di V1.",
+      "Benar: 小説[しょうせつ]を 書[か]いています melengkapi kegiatan paralel jangka panjang di V2.",
+      "Salah: V2 adalah predikat utama akhir kalimat, bukan klausa ながら lagi."
+    ]
   },
   {
     "id": "b28-50",
@@ -1644,7 +1987,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "歌[うた]います → buang ます → 歌[うた]いながら. Kalimatnya berarti: 'Penyanyi itu selalu menari sambil bernyanyi.'"
+    "explain": "歌[うた]います → buang ます → 歌[うた]いながら. Kalimatnya berarti: 'Penyanyi itu selalu menari sambil bernyanyi.'",
+    "quickAnswer": "歌[うた]います (Gol. I) membuang ます menjadi 歌[うた]い + ながら → 歌[うた]いながら.",
+    "optionExplains": [
+      "Salah: Bentuk kamus 歌[うた]う tidak boleh dipakai sebelum ながら.",
+      "Salah: Bentuk て 歌[うた]って tidak boleh diikuti ながら.",
+      "Salah: 歌[うた]え berasal dari bentuk potensial ('bisa bernyanyi'), bukan akar ます yang tepat di sini.",
+      "Benar: 歌[うた]いながら ('sambil bernyanyi') dibentuk tepat dari akar ます 歌[うた]い."
+    ]
   },
   {
     "id": "b28-51",
@@ -1677,7 +2027,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Di Bab 28, V-ています digunakan bersama penanda rutinitas seperti 毎朝[まいあさ] (setiap pagi) untuk menyatakan kebiasaan berulang."
+    "explain": "Di Bab 28, V-ています digunakan bersama penanda rutinitas seperti 毎朝[まいあさ] (setiap pagi) untuk menyatakan kebiasaan berulang.",
+    "quickAnswer": "Di Bab 28, V-ています dipakai bersama penanda rutinitas (毎朝[まいあさ]) untuk kebiasaan berulang.",
+    "optionExplains": [
+      "Salah: しました hanya menyatakan kejadian lampau satu kali, bukan kebiasaan setiap pagi.",
+      "Salah: しそうです berarti 'kelihatannya akan melakukan', tidak cocok dengan 毎朝.",
+      "Benar: 毎朝[まいあさ] ～ ジョギングを しています menyatakan kebiasaan rutin setiap pagi.",
+      "Salah: しながら belum selesai sebagai predikat akhir kalimat."
+    ]
   },
   {
     "id": "b28-52",
@@ -1710,7 +2067,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "通[かよ]います adalah Golongan I berakhiran い (う-verb), sehingga bentuk て-nya adalah 通[かよ]って → 通[かよ]って います (rutin pergi ke kelas memasak)."
+    "explain": "通[かよ]います adalah Golongan I berakhiran い (う-verb), sehingga bentuk て-nya adalah 通[かよ]って → 通[かよ]って います (rutin pergi ke kelas memasak).",
+    "quickAnswer": "通[かよ]います (Gol. I berakhiran い) berubah ke bentuk-て menjadi 通[かよ]って → 通[かよ]って います.",
+    "optionExplains": [
+      "Salah: Gol. I berakhiran い membentuk て dengan って, bukan いて (いて untuk き).",
+      "Benar: 通[かよ]って います menyatakan kebiasaan rutin setiap hari Rabu.",
+      "Salah: Bentuk んで hanya untuk kata kerja berakhiran み/び/に, bukan い.",
+      "Salah: 通[かよ]いながら bukan predikat utama penutup kalimat rutinitas."
+    ]
   },
   {
     "id": "b28-53",
@@ -1743,7 +2107,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Menanyakan kegiatan rutin/kebiasaan memakai たいてい 何[なに]を していますか, dan dijawab pula dengan V-ています (読[よ]んでいます)."
+    "explain": "Menanyakan kegiatan rutin/kebiasaan memakai たいてい 何[なに]を していますか, dan dijawab pula dengan V-ています (読[よ]んでいます).",
+    "quickAnswer": "Menanyakan kebiasaan rutin memakai たいてい 何[なに]を していますか, dijawab dengan V-ています.",
+    "optionExplains": [
+      "Benar: していますか tepat menanyakan aktivitas kebiasaan di hari libur.",
+      "Salah: しますし memakai bentuk sopan di depan し dan tidak membentuk pertanyaan kebiasaan lengkap.",
+      "Salah: しましたか menanyakan kejadian lampau sekali, kurang cocok dengan jawaban 読[よ]んでいます.",
+      "Salah: しながらですか tidak gramatikal untuk menanyakan kebiasaan utama."
+    ]
   },
   {
     "id": "b28-54",
@@ -1775,7 +2146,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "あまり + bentuk negatif (していません) menyatakan bahwa belakangan ini kebiasaan tersebut jarang/tidak sedang dilakukan."
+    "explain": "あまり + bentuk negatif (していません) menyatakan bahwa belakangan ini kebiasaan tersebut jarang/tidak sedang dilakukan.",
+    "quickAnswer": "あまり + bentuk negatif V-ていません menyatakan kebiasaan tersebut jarang/tidak dilakukan belakangan ini.",
+    "optionExplains": [
+      "Salah: していました adalah bentuk positif lampau, bertentangan dengan あまり (tidak terlalu) dan 最近.",
+      "Salah: しています adalah bentuk positif, tidak boleh berpasangan dengan あまり.",
+      "Benar: あまり ゲームを していません memakai bentuk negatif V-ています yang selaras dengan あまり.",
+      "Salah: しました adalah bentuk positif lampau sekali, tidak cocok dengan あまり dan 最近."
+    ]
   },
   {
     "id": "b28-55",
@@ -1808,7 +2186,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Kebiasaan berulang di masa lalu (子[こ]どもの とき、毎日[まいにち]) dinyatakan dengan V-ていました (練習[れんしゅう]していました)."
+    "explain": "Kebiasaan berulang di masa lalu (子[こ]どもの とき、毎日[まいにち]) dinyatakan dengan V-ていました (練習[れんしゅう]していました).",
+    "quickAnswer": "Kebiasaan berulang di masa lalu (子[こ]どもの とき、毎日[まいにち]) memakai V-ていました.",
+    "optionExplains": [
+      "Salah: 練習[れんしゅう]します adalah bentuk non-lampau, tidak sesuai dengan 子[こ]どもの とき (masa kecil).",
+      "Salah: 練習[れんしゅう]しながら bukan predikat utama penutup kalimat.",
+      "Salah: 練習[れんしゅう]しています menyatakan kebiasaan masa kini, bukan masa kanak-kanak.",
+      "Benar: 練習[れんしゅう]していました menyatakan kebiasaan berulang di masa kecil."
+    ]
   },
   {
     "id": "b28-56",
@@ -1841,7 +2226,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Adanya penanda 毎晩[まいばん] (setiap malam) menunjukkan bahwa 見[み]ています menyatakan kebiasaan berulang, bukan sekadar aksi yang sedang berlangsung detik ini."
+    "explain": "Adanya penanda 毎晩[まいばん] (setiap malam) menunjukkan bahwa 見[み]ています menyatakan kebiasaan berulang, bukan sekadar aksi yang sedang berlangsung detik ini.",
+    "quickAnswer": "Penanda 毎晩[まいばん] (setiap malam) menunjukkan V-ています berfungsi menyatakan kebiasaan berulang.",
+    "optionExplains": [
+      "Salah: Perintah sopan menggunakan ～て ください, bukan V-ています.",
+      "Salah: Aksi yang baru selesai sekali biasanya memakai ～た ところです atau lampau biasa.",
+      "Salah: Harapan di masa depan menggunakan ～たいです atau つもりです, bukan 見[み]ています.",
+      "Benar: Bersama 毎晩[まいばん], 見[み]ています menyatakan kebiasaan yang dilakukan berulang-ulang."
+    ]
   },
   {
     "id": "b28-57",
@@ -1873,7 +2265,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Frekuensi rutin seperti 2か月[げつ]に 1回[いっかい] (dua bulan sekali) berpasangan alami dengan V-ています (行[い]っています atau 通[かよ]っています)."
+    "explain": "Frekuensi rutin seperti 2か月[げつ]に 1回[いっかい] (dua bulan sekali) berpasangan alami dengan V-ています (行[い]っています atau 通[かよ]っています).",
+    "quickAnswer": "Frekuensi berkala seperti 2か月[げつ]に 1回[いっかい] berpasangan dengan kebiasaan V-ています (行[い]っています).",
+    "optionExplains": [
+      "Salah: 行[い]くし bukan predikat penutup kalimat untuk menyatakan rutinitas rutin.",
+      "Salah: 行[い]きながら belum selesai dan tidak menyatakan rutinitas berkala.",
+      "Benar: 美容院[びよういん]に 行[い]っています tepat menyatakan rutinitas 2 bulan sekali.",
+      "Salah: 行[い]けました adalah lampau potensial ('dulu bisa pergi'), tidak cocok dengan frekuensi rutin sekarang."
+    ]
   },
   {
     "id": "b28-58",
@@ -1906,7 +2305,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "毎月[まいつき] (setiap bulan) menandakan rutinitas yang sedang terus dijalankan secara berkala, sehingga tepat memakai V-ています (貯[た]めています = rutin menabung)."
+    "explain": "毎月[まいつき] (setiap bulan) menandakan rutinitas yang sedang terus dijalankan secara berkala, sehingga tepat memakai V-ています (貯[た]めています = rutin menabung).",
+    "quickAnswer": "Penanda berkala 毎月[まいつき] (setiap bulan) berpasangan dengan V-ています (貯[た]めています).",
+    "optionExplains": [
+      "Benar: 毎月[まいつき] お 金[かね]を 貯[た]めています menyatakan rutinitas menabung setiap bulan.",
+      "Salah: 貯[た]めるし tidak tepat untuk mengakhiri kalimat pernyataan rutinitas menabung.",
+      "Salah: 貯[た]めながら adalah klausa sampingan, bukan predikat akhir kalimat.",
+      "Salah: 貯[た]めました hanya menyatakan tindakan lampau selesai, bukan rutinitas berkelanjutan."
+    ]
   },
   {
     "id": "b28-59",
@@ -1939,7 +2345,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い langsung disambung ke し dalam Bentuk Biasa tanpa だ: おいしい + し → おいしいし."
+    "explain": "Kata sifat-い langsung disambung ke し dalam Bentuk Biasa tanpa だ: おいしい + し → おいしいし.",
+    "quickAnswer": "Kata sifat-い langsung disambung ke し dalam Bentuk Biasa tanpa だ: おいしいし.",
+    "optionExplains": [
+      "Benar: おいしいし menyambungkan KS-い langsung ke し tanpa だ maupun な.",
+      "Salah: KS-い tidak memakai な di depan し.",
+      "Salah: KS-い tidak pernah ditempeli だ sebelum し.",
+      "Salah: Bentuk て (おいしくて) tidak boleh ditempeli し."
+    ]
   },
   {
     "id": "b28-60",
@@ -1972,7 +2385,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Aturan wajib Bab 28: Kata Sifat-な dan Kata Benda positif non-lampau WAJIB memakai だ sebelum し (まじめ + だ + し → まじめだし)."
+    "explain": "Aturan wajib Bab 28: Kata Sifat-な dan Kata Benda positif non-lampau WAJIB memakai だ sebelum し (まじめ + だ + し → まじめだし).",
+    "quickAnswer": "KS-な positif non-lampau WAJIB memakai だ sebelum し: まじめだし.",
+    "optionExplains": [
+      "Salah: な tidak dipakai sebelum し (berbeda dengan んです yang memakai な).",
+      "Salah: Bentuk て で tidak dipakai sebelum し.",
+      "Salah: KS-な positif non-lampau tidak boleh langsung menempel ke し tanpa だ.",
+      "Benar: まじめだし menyisipkan だ dengan benar di antara KS-な dan し."
+    ]
   },
   {
     "id": "b28-61",
@@ -2005,7 +2425,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata benda positif non-lampau menggunakan Bentuk Biasa dengan だ sebelum し: 日曜日[にちようび]だし."
+    "explain": "Kata benda positif non-lampau menggunakan Bentuk Biasa dengan だ sebelum し: 日曜日[にちようび]だし.",
+    "quickAnswer": "Kata benda positif non-lampau wajib memakai だ sebelum し: 日曜日[にちようび]だし.",
+    "optionExplains": [
+      "Benar: 日曜日[にちようび]だし memakai Bentuk Biasa KB + だ sebelum し.",
+      "Salah: Partikel の tidak dipakai untuk menyambung KB ke し.",
+      "Salah: Kata benda tidak memakai な sebelum し.",
+      "Salah: Kata benda positif non-lampau tidak boleh langsung tanpa だ sebelum し."
+    ]
   },
   {
     "id": "b28-62",
@@ -2038,7 +2465,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja di depan し memakai Bentuk Biasa (辞書形 untuk positif non-lampau): わかります → わかるし."
+    "explain": "Kata kerja di depan し memakai Bentuk Biasa (辞書形 untuk positif non-lampau): わかります → わかるし.",
+    "quickAnswer": "Kata kerja di depan し memakai Bentuk Biasa (辞書形 untuk non-lampau): わかります → わかるし.",
+    "optionExplains": [
+      "Salah: Kata kerja tidak pernah ditempeli だ sebelum し.",
+      "Benar: わかるし menggunakan bentuk kamus (Bentuk Biasa) dari わかります sebelum し.",
+      "Salah: Bentuk て (わかって) tidak dipakai sebelum し.",
+      "Salah: Akar ます (わかり) tidak dapat disambung langsung ke し."
+    ]
   },
   {
     "id": "b28-63",
@@ -2071,7 +2505,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Pada deretan alasan/sifat ～し、～し, partikel penegas も sering menggantikan が atau を untuk menekankan penambahan kelebihan/alasan ('dekat dari stasiun, kamarnya juga luas')."
+    "explain": "Pada deretan alasan/sifat ～し、～し, partikel penegas も sering menggantikan が atau を untuk menekankan penambahan kelebihan/alasan ('dekat dari stasiun, kamarnya juga luas').",
+    "quickAnswer": "Dalam pola ～し、～し, partikel も sering menggantikan が/を untuk memberi nuansa '...juga, ...juga'.",
+    "optionExplains": [
+      "Salah: Partikel で tidak menandai subjek kata sifat 部屋[へや] (luas).",
+      "Salah: Partikel に tidak menandai subjek luas ruangan.",
+      "Salah: 広[ひろ]い adalah kata sifat (bukan KK transitif), sehingga tidak memakai を.",
+      "Benar: 部屋[へや]も 広[ひろ]いし memakai も untuk menekankan kelebihan tambahan selain dekat stasiun."
+    ]
   },
   {
     "id": "b28-64",
@@ -2104,7 +2545,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk Biasa negatif ありません adalah ない, lalu langsung ditambah し → ないし (jangan ditambah だ!)."
+    "explain": "Bentuk Biasa negatif ありません adalah ない, lalu langsung ditambah し → ないし (jangan ditambah だ!).",
+    "quickAnswer": "Bentuk Biasa negatif ありません adalah ない, langsung ditambah し → ないし.",
+    "optionExplains": [
+      "Salah: Bentuk negatif ない berkonjugasi seperti KS-い sehingga tidak pernah ditambah だ.",
+      "Salah: Bentuk なく tidak dipakai sebelum し.",
+      "Salah: あらなし bukan bentuk negatif yang benar untuk あります.",
+      "Benar: ないし langsung menyambungkan bentuk biasa negatif ない ke し."
+    ]
   },
   {
     "id": "b28-65",
@@ -2137,7 +2585,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk Biasa negatif KS-い 高[たか]い adalah 高[たか]くない, lalu langsung diikuti し → 高[たか]くないし."
+    "explain": "Bentuk Biasa negatif KS-い 高[たか]い adalah 高[たか]くない, lalu langsung diikuti し → 高[たか]くないし.",
+    "quickAnswer": "Bentuk Biasa negatif KS-い 高[たか]い adalah 高[たか]くない, lalu langsung diikuti し.",
+    "optionExplains": [
+      "Benar: 高[たか]くないし menyambung bentuk biasa negatif KS-い langsung ke し.",
+      "Salah: KS-い tidak dinegatifkan dengan じゃない (itu untuk KS-な/KB).",
+      "Salah: Bentuk て なくて tidak dipakai sebelum し.",
+      "Salah: Akhiran ない tidak boleh ditambah だ sebelum し."
+    ]
   },
   {
     "id": "b28-66",
@@ -2170,7 +2625,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk Biasa negatif KS-な 便利[べんり] adalah 便利[べんり]じゃない, lalu langsung diikuti し → 便利[べんり]じゃないし."
+    "explain": "Bentuk Biasa negatif KS-な 便利[べんり] adalah 便利[べんり]じゃない, lalu langsung diikuti し → 便利[べんり]じゃないし.",
+    "quickAnswer": "Bentuk Biasa negatif KS-な 便利[べんり] adalah 便利[べんり]じゃない, lalu langsung diikuti し.",
+    "optionExplains": [
+      "Benar: 便利[べんり]じゃないし memakai bentuk biasa negatif KS-な dengan tepat.",
+      "Salah: KS-な tidak memakai akhiran ～くない untuk bentuk negatif.",
+      "Salah: Tidak cocok dengan あまり dan bentuk な tidak dipakai sebelum し.",
+      "Salah: 便利[べんり]だないし adalah konjugasi yang tidak gramatikal."
+    ]
   },
   {
     "id": "b28-67",
@@ -2203,7 +2665,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena konteksnya kemarin (きのう), gunakan Bentuk Biasa lampau あった + し → あったし (ada demam juga, kepala juga sakit)."
+    "explain": "Karena konteksnya kemarin (きのう), gunakan Bentuk Biasa lampau あった + し → あったし (ada demam juga, kepala juga sakit).",
+    "quickAnswer": "Untuk kejadian kemarin (きのう), gunakan Bentuk Biasa lampau dari あります → あったし.",
+    "optionExplains": [
+      "Salah: Bentuk て (あって) tidak menyambung ke し.",
+      "Salah: あるし adalah bentuk non-lampau, tidak sesuai dengan きのう (kemarin).",
+      "Benar: 熱[ねつ]も あったし tepat memakai bentuk lampau biasa あった + し.",
+      "Salah: Akar ます (あり) tidak dapat disambung langsung ke し."
+    ]
   },
   {
     "id": "b28-68",
@@ -2236,7 +2705,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk Biasa lampau untuk KS-な (きれい) adalah きれいだった, lalu diikuti し → きれいだったし."
+    "explain": "Bentuk Biasa lampau untuk KS-な (きれい) adalah きれいだった, lalu diikuti し → きれいだったし.",
+    "quickAnswer": "Bentuk Biasa lampau untuk KS-な (きれい) adalah きれいだった, diikuti し → きれいだったし.",
+    "optionExplains": [
+      "Salah: KS-な tidak membentuk lampau dengan ～かった (きれい adalah KS-な meski berakhiran い).",
+      "Salah: きれいなし tidak menunjukkan kala lampau dan な tidak dipakai sebelum し.",
+      "Benar: きれいだったし memakai bentuk biasa lampau KS-な dengan tepat.",
+      "Salah: きれいだし adalah non-lampau, kurang tepat untuk cerita perjalanan lampau (最高[さいこう]でした)."
+    ]
   },
   {
     "id": "b28-69",
@@ -2269,7 +2745,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola ～し、～し digunakan untuk mendaftar beberapa sifat/alasan yang searah. Kalimat 「優[やさ]しいし、熱心[ねっしん]だし」 konsisten positif (ramah dan antusias → populer), sedangkan kalimat lain kontradiktif."
+    "explain": "Pola ～し、～し digunakan untuk mendaftar beberapa sifat/alasan yang searah. Kalimat 「優[やさ]しいし、熱心[ねっしん]だし」 konsisten positif (ramah dan antusias → populer), sedangkan kalimat lain kontradiktif.",
+    "quickAnswer": "Pola ～し、～し mendaftar alasan/sifat yang searah (sama-sama positif atau sama-sama negatif).",
+    "optionExplains": [
+      "Salah: 'Warnanya indah' (positif) dan 'harganya kemahalan' (negatif) bertolak belakang arahnya.",
+      "Benar: 'Ramah' dan 'antusias' sama-sama alasan positif yang konsisten mendukung 'populer'.",
+      "Salah: 'Gaji bagus' (positif) dan 'tidak ada bonus' (negatif) saling bertentangan.",
+      "Salah: 'Sedang turun hujan' dan 'cuaca cerah' saling kontradiktif."
+    ]
   },
   {
     "id": "b28-70",
@@ -2302,7 +2785,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena sudah jam 11 malam dan besok juga harus bangun pagi, ajakan yang logis adalah そろそろ 帰[かえ]りましょう (mari segera pulang)."
+    "explain": "Karena sudah jam 11 malam dan besok juga harus bangun pagi, ajakan yang logis adalah そろそろ 帰[かえ]りましょう (mari segera pulang).",
+    "quickAnswer": "Karena sudah jam 11 malam dan besok pagi-pagi, kesimpulan ajakan yang logis adalah 帰[かえ]りましょう.",
+    "optionExplains": [
+      "Salah: Jam 11 malam bukan waktu untuk mengajak membuat sarapan.",
+      "Benar: そろそろ 帰[かえ]りましょう ('mari segera pulang') logis karena sudah larut dan besok harus bangun pagi.",
+      "Salah: Jam 11 malam tidak wajar mengajak berangkat dinas luar kota mendadak.",
+      "Salah: Mengajak menonton film jam 11 malam bertentangan dengan alasan besok harus pagi-pagi."
+    ]
   },
   {
     "id": "b28-71",
@@ -2335,7 +2825,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat menjawab pertanyaan alasan (どうして), kalimat boleh diakhiri dengan ～し (多[おお]いし) yang menyiratkan 'dekat dari rumah, barangnya banyak, dan alasan lain juga'."
+    "explain": "Saat menjawab pertanyaan alasan (どうして), kalimat boleh diakhiri dengan ～し (多[おお]いし) yang menyiratkan 'dekat dari rumah, barangnya banyak, dan alasan lain juga'.",
+    "quickAnswer": "Saat menjawab alasan, kalimat boleh diakhiri ～し (多[おお]いし) untuk menyiratkan alasan lain.",
+    "optionExplains": [
+      "Salah: Bentuk て (多[おお]くて) tidak dapat diikuti し.",
+      "Salah: KS-い 多[おお]い tidak boleh ditempeli だ sebelum し.",
+      "Salah: ながら hanya menempel pada akar kata kerja, bukan kata sifat 多[おお]い.",
+      "Benar: 品物[しなもの]も 多[おお]いし menutup daftar alasan dengan wajar di akhir jawaban."
+    ]
   },
   {
     "id": "b28-72",
@@ -2368,7 +2865,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk kamus potensial 書[か]ける (bisa menulis) langsung ditambah し → 書[か]けるし (bahasa Jepang bisa bicara, kanji juga bisa tulis)."
+    "explain": "Bentuk kamus potensial 書[か]ける (bisa menulis) langsung ditambah し → 書[か]けるし (bahasa Jepang bisa bicara, kanji juga bisa tulis).",
+    "quickAnswer": "Bentuk kamus potensial 書[か]ける (bisa menulis) langsung disambung ke し → 書[か]けるし.",
+    "optionExplains": [
+      "Benar: 漢字[かんじ]も 書[か]けるし memakai bentuk kamus potensial sebelum し.",
+      "Salah: Bentuk て (書[か]けて) tidak boleh diikuti し.",
+      "Salah: Kata kerja (termasuk potensial) tidak memakai だ sebelum し.",
+      "Salah: Akar ます (書[か]け) tanpa る tidak dapat disambung langsung ke し."
+    ]
   },
   {
     "id": "b28-73",
@@ -2401,7 +2905,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "それに berarti 'selain itu / lagi pula', digunakan untuk menambahkan poin atau informasi lain yang searah dengan kalimat pertama."
+    "explain": "それに berarti 'selain itu / lagi pula', digunakan untuk menambahkan poin atau informasi lain yang searah dengan kalimat pertama.",
+    "quickAnswer": "それに berarti 'selain itu / lagi pula', menambah poin yang searah (enak, selain itu murah).",
+    "optionExplains": [
+      "Benar: それに menambahkan kelebihan kedua (harganya juga murah) yang searah dengan rasa enak.",
+      "Salah: しばらく berarti sebentar/sementara waktu, bukan penghubung antarkalimat.",
+      "Salah: それで berarti 'oleh karena itu', padahal harga murah bukan akibat dari rasa enak.",
+      "Salah: でも berarti 'tetapi' (berlawanan), padahal rasa enak dan harga murah sama-sama positif."
+    ]
   },
   {
     "id": "b28-74",
@@ -2434,7 +2945,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "それで berarti 'oleh karena itu / jadi / makanya', digunakan untuk menyambungkan sebab di kalimat pertama dengan akibat nyata di kalimat kedua."
+    "explain": "それで berarti 'oleh karena itu / jadi / makanya', digunakan untuk menyambungkan sebab di kalimat pertama dengan akibat nyata di kalimat kedua.",
+    "quickAnswer": "それで berarti 'oleh karena itu / makanya', menghubungkan sebab (kereta berhenti) dan akibat (telat).",
+    "optionExplains": [
+      "Salah: たいてい berarti 'biasanya', bukan kata hubung sebab-akibat.",
+      "Benar: それで tepat menghubungkan sebab (kecelakaan kereta) dengan akibat (terlambat rapat).",
+      "Salah: それに hanya menambah informasi searah, bukan menyatakan akibat dari kalimat pertama.",
+      "Salah: ちょうど berarti 'pas/tepat', bukan penghubung sebab-akibat."
+    ]
   },
   {
     "id": "b28-75",
@@ -2467,7 +2985,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "Kalimat kedua menambah poin positif ketiga (休[やす]みも 多[おお]い = liburnya juga banyak) yang searah dengan gaji dan bonus bagus, maka gunakan それに."
+    "explain": "Kalimat kedua menambah poin positif ketiga (休[やす]みも 多[おお]い = liburnya juga banyak) yang searah dengan gaji dan bonus bagus, maka gunakan それに.",
+    "quickAnswer": "Kalimat kedua menambah kelebihan ketiga yang searah (libur juga banyak), jadi gunakan それに.",
+    "optionExplains": [
+      "Salah: それで menyatakan akibat, padahal banyak libur bukan akibat dari gaji dan bonus bagus.",
+      "Salah: けれども berarti 'tetapi', tidak cocok untuk menambah hal positif ketiga.",
+      "Salah: 実[じつ]は berarti 'sebenarnya...', bukan penghubung penambah poin ketiga.",
+      "Benar: それに menambahkan poin positif ketiga setelah daftar ～し、～し."
+    ]
   },
   {
     "id": "b28-76",
@@ -2500,7 +3025,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Rutin ke perpustakaan adalah akibat dari adanya ujian bahasa Inggris bulan depan, sehingga penghubung sebab-akibat yang tepat adalah それで."
+    "explain": "Rutin ke perpustakaan adalah akibat dari adanya ujian bahasa Inggris bulan depan, sehingga penghubung sebab-akibat yang tepat adalah それで.",
+    "quickAnswer": "Rutin ke perpustakaan adalah akibat dari adanya ujian bulan depan, jadi gunakan それで.",
+    "optionExplains": [
+      "Salah: しばらく berarti sebentar, tidak menyatakan hubungan sebab-akibat.",
+      "Salah: しかし berarti 'namun/tetapi' (berlawanan), tidak sesuai dengan sebab ujian → rajin ke perpus.",
+      "Benar: それで ('oleh karena itu / jadi') menyatakan akibat rutin pergi ke perpustakaan.",
+      "Salah: それに hanya menambah fakta searah, tidak menonjolkan hubungan sebab-akibat."
+    ]
   },
   {
     "id": "b28-77",
@@ -2533,7 +3065,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "それに juga dipakai untuk menambah poin negatif searah: 'Hari ini kepala sakit. Selain itu (lagi pula), sedikit demam juga.'"
+    "explain": "それに juga dipakai untuk menambah poin negatif searah: 'Hari ini kepala sakit. Selain itu (lagi pula), sedikit demam juga.'",
+    "quickAnswer": "それに juga dipakai menambah poin negatif searah ('kepala sakit, selain itu sedikit demam juga').",
+    "optionExplains": [
+      "Benar: それに menambahkan gejala kedua (demam) yang searah dengan sakit kepala.",
+      "Salah: それから berarti 'setelah itu / lalu' (urutan waktu/daftar kegiatan), kurang pas dibanding それに untuk gejala bersamaan.",
+      "Salah: それで berarti 'oleh karena itu', padahal demam bukan akibat langsung kalimat pertama di sini.",
+      "Salah: たいてい berarti 'biasanya', tidak cocok dengan gejala penyakit 今日[きょう]は."
+    ]
   },
   {
     "id": "b28-78",
@@ -2566,7 +3105,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Kalimat kedua menyatakan konsekuensi/hasil ('oleh karena itu, laris terjual di kalangan mahasiswa'), jadi wajib memakai それで."
+    "explain": "Kalimat kedua menyatakan konsekuensi/hasil ('oleh karena itu, laris terjual di kalangan mahasiswa'), jadi wajib memakai それで.",
+    "quickAnswer": "Kalimat kedua menyatakan konsekuensi ('oleh karena itu laris terjual'), jadi pakai それで.",
+    "optionExplains": [
+      "Salah: でも berarti 'tetapi' (kontras), bertentangan dengan alasan positif → laris.",
+      "Benar: それで menyimpulkan akibat nyata ('laris terjual') dari keunggulan produk sebelumnya.",
+      "Salah: それに berarti 'selain itu', bukan penyimpulan akibat dari daftar alasan.",
+      "Salah: 実[じつ]は berarti 'sebenarnya...', tidak menyimpulkan sebab-akibat."
+    ]
   },
   {
     "id": "b28-79",
@@ -2599,7 +3145,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "それに = 'selain itu / lagi pula' (menambah poin searah), sedangkan それで = 'oleh karena itu / makanya' (menyatakan akibat dari sebab sebelumnya)."
+    "explain": "それに = 'selain itu / lagi pula' (menambah poin searah), sedangkan それで = 'oleh karena itu / makanya' (menyatakan akibat dari sebab sebelumnya).",
+    "quickAnswer": "それに menambah info searah ('selain itu'), sedangkan それで menyatakan akibat ('oleh karena itu').",
+    "optionExplains": [
+      "Salah: Keduanya berbeda fungsi (penambahan searah vs sebab-akibat) dan tidak bisa saling menggantikan sembarangan.",
+      "Salah: Fungsinya terbalik: それで yang menyatakan akibat, bukan それに (dan tidak menyatakan hal berlawanan).",
+      "Salah: Baik それに maupun それで bebas dipakai untuk masa lampau, kini, maupun masa depan.",
+      "Benar: それに menambah informasi searah, sedangkan それで menyatakan akibat dari alasan sebelumnya."
+    ]
   },
   {
     "id": "b28-80",
@@ -2632,7 +3185,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "それで menghubungkan sebab dengan akibat faktual yang terjadi ('lembur sampai malam → makanya tadi pagi kesiangan'). Penambahan sifat searah (部屋[へや]／歌手[かしゅ]) butuh それに, dan それで tidak dipakai untuk kalimat perintah."
+    "explain": "それで menghubungkan sebab dengan akibat faktual yang terjadi ('lembur sampai malam → makanya tadi pagi kesiangan'). Penambahan sifat searah (部屋[へや]／歌手[かしゅ]) butuh それに, dan それで tidak dipakai untuk kalimat perintah.",
+    "quickAnswer": "それで menghubungkan sebab dengan akibat faktual yang terjadi (lembur → kesiangan).",
+    "optionExplains": [
+      "Salah: Terang dan luas adalah penambahan sifat searah yang seharusnya memakai それに, bukan それで.",
+      "Benar: Lembur sampai malam menyebabkan pagi harinya kesiangan (hubungan sebab-akibat yang natural untuk それで).",
+      "Salah: それで tidak dipakai untuk kalimat perintah keras seperti 行[い]け.",
+      "Salah: Pandai bernyanyi dan baik hati adalah penambahan dua sifat searah (butuh それに)."
+    ]
   },
   {
     "id": "b28-81",
@@ -2665,7 +3225,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "小川[おがわ]さん membuka pembicaraan dengan sopan: ミラーさん、ちょっと お 願[ねが]いが あるんですが ('Pak Miller, saya ada sedikit permintaan...')."
+    "explain": "小川[おがわ]さん membuka pembicaraan dengan sopan: ミラーさん、ちょっと お 願[ねが]いが あるんですが ('Pak Miller, saya ada sedikit permintaan...').",
+    "quickAnswer": "Ogawa membuka percakapan permintaan tolong dengan 「ちょっと お 願[ねが]いが あるんですが」.",
+    "optionExplains": [
+      "Salah: Meminta langsung tanpa pembuka terlalu mendadak dan bukan isi naskah Kaiwa Bab 28.",
+      "Salah: Ogawa tidak memulai dialog dengan menanyakan kapan dinas Miller berakhir.",
+      "Benar: Sesuai Kaiwa Bab 28, Ogawa membuka dengan sopan: 「ミラーさん、ちょっと お 願[ねが]いが あるんですが。」",
+      "Salah: Ogawa tidak menyuruh Miller membelikan teh."
+    ]
   },
   {
     "id": "b28-82",
@@ -2697,7 +3264,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam Kaiwa Bab 28, Ibu Ogawa mengatakan: 実[じつ]は 8月[はちがつ]に オーストラリアへ ホームステイに 行[い]くんです (Sebenarnya bulan Agustus saya akan pergi homestay ke Australia)."
+    "explain": "Dalam Kaiwa Bab 28, Ibu Ogawa mengatakan: 実[じつ]は 8月[はちがつ]に オーストラリアへ ホームステイに 行[い]くんです (Sebenarnya bulan Agustus saya akan pergi homestay ke Australia).",
+    "quickAnswer": "Di Kaiwa Bab 28, Ibu Ogawa berencana homestay ke Australia (オーストラリア) pada bulan Agustus.",
+    "optionExplains": [
+      "Salah: Amerika bukan negara tujuan homestay Ogawa di Kaiwa Bab 28.",
+      "Benar: Ogawa berkata akan pergi homestay ke オーストラリア bulan Agustus.",
+      "Salah: Kanada tidak disebutkan sebagai tujuan homestay Ogawa.",
+      "Salah: Inggris bukan negara tujuan homestay Ogawa dalam dialog ini."
+    ]
   },
   {
     "id": "b28-83",
@@ -2730,7 +3304,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Ibu Ogawa berkata: それで、出発[しゅっぱつ]する 前[まえ]に、ミラーさんに 英語[えいご]を 教[おし]えて いただけないかと 思[おも]って…… (ingin diajari bahasa Inggris sebelum berangkat)."
+    "explain": "Ibu Ogawa berkata: それで、出発[しゅっぱつ]する 前[まえ]に、ミラーさんに 英語[えいご]を 教[おし]えて いただけないかと 思[おも]って…… (ingin diajari bahasa Inggris sebelum berangkat).",
+    "quickAnswer": "Sebelum berangkat, Ogawa ingin meminta Miller mengajarinya bahasa Inggris (英語[えいご]を 教[おし]えて ほしい).",
+    "optionExplains": [
+      "Benar: Ogawa ingin belajar bahasa Inggris dari Miller sebelum berangkat ke Australia.",
+      "Salah: Ogawa tidak meminta diantar ke bandara.",
+      "Salah: Ogawa sudah punya rencana homestay, bukan meminta Miller mencarikan tempat homestay.",
+      "Salah: Ogawa tidak mengajak Miller ikut pergi ke Australia."
+    ]
   },
   {
     "id": "b28-84",
@@ -2763,7 +3344,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Ibu Ogawa menyebut: ミラーさんは 大学[だいがく]で 英語[えいご]を 勉強[べんきょう]したし、仕事[しごと]も 忙[いそが]しいし、無理[むり]だとは 思[おも]うんですけど……."
+    "explain": "Ibu Ogawa menyebut: ミラーさんは 大学[だいがく]で 英語[えいご]を 勉強[べんきょう]したし、仕事[しごと]も 忙[いそが]しいし、無理[むり]だとは 思[おも]うんですけど…….",
+    "quickAnswer": "Ogawa meminta Miller karena tahu Miller dulu belajar bahasa Inggris di universitas.",
+    "optionExplains": [
+      "Salah: Miller bukan novelis (dia pegawai perusahaan IMC).",
+      "Salah: Miller berasal dari Amerika, bukan pernah tinggal di Australia.",
+      "Benar: Ogawa berkata 「ミラーさんは 大学[だいがく]で 英語[えいご]を 勉強[べんきょう]したし……」.",
+      "Salah: Ogawa justru sadar bahwa pekerjaan Miller sibuk (仕事[しごと]も 忙[いそが]しいし)."
+    ]
   },
   {
     "id": "b28-85",
@@ -2796,7 +3384,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Pak Miller menjelaskan alasannya dengan pola ～し、～し: 出張[しゅっちょう]も 多[おお]いし、試験[しけん]も あるし、ちょっと 時間[じかん]が……."
+    "explain": "Pak Miller menjelaskan alasannya dengan pola ～し、～し: 出張[しゅっちょう]も 多[おお]いし、試験[しけん]も あるし、ちょっと 時間[じかん]が…….",
+    "quickAnswer": "Sesuai judul Kaiwa Bab 28, Miller sibuk banyak dinas (出張) dan juga ada ujian (試験).",
+    "optionExplains": [
+      "Salah: Bukan Miller yang pulang ke negaranya pada bulan Agustus.",
+      "Benar: Miller beralasan 「出張[しゅっちょう]も 多[おお]いし、試験[しけん]も あるし」.",
+      "Salah: Miller tidak sedang sakit dalam dialog ini.",
+      "Salah: Bahasa Inggris adalah bahasa ibu/studi Miller, bukan tidak mahir."
+    ]
   },
   {
     "id": "b28-86",
@@ -2829,7 +3424,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Di Jepang, menolak secara halus dilakukan dengan menyebut alasan lewat ～し、～し lalu menggantungkan kalimat dengan ちょっと 時間[じかん]が…… (waktunya agak...)."
+    "explain": "Di Jepang, menolak secara halus dilakukan dengan menyebut alasan lewat ～し、～し lalu menggantungkan kalimat dengan ちょっと 時間[じかん]が…… (waktunya agak...).",
+    "quickAnswer": "Menolak halus ala Jepang dilakukan dengan menggantungkan kalimat: 「ちょっと 時間[じかん]が……」.",
+    "optionExplains": [
+      "Salah: Menyuruh belajar sendiri terdengar ketus dan tidak sesuai dialog.",
+      "Benar: Miller menolak dengan halus menggunakan penutup menggantung 「ちょっと 時間[じかん]が……」.",
+      "Salah: 「ぜったい 無理[むり]です」 terlalu keras dan tidak sopan dalam percakapan rekan.",
+      "Salah: Mengatakan 'tidak ingin mengajar' tidak sopan dan bukan bagian dialog."
+    ]
   },
   {
     "id": "b28-87",
@@ -2862,7 +3464,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Ibu Ogawa mengusulkan: 仕事[しごと]が 休[やす]みの 日[ひ]に、お 茶[ちゃ]でも 飲[の]みながら、日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう]を して いただけませんか."
+    "explain": "Ibu Ogawa mengusulkan: 仕事[しごと]が 休[やす]みの 日[ひ]に、お 茶[ちゃ]でも 飲[の]みながら、日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう]を して いただけませんか.",
+    "quickAnswer": "Setelah ditolak, Ogawa mengusulkan latihan percakapan bahasa Jepang sambil minum teh di hari libur.",
+    "optionExplains": [
+      "Salah: Tidak ada usulan bekerja di restoran dalam Kaiwa Bab 28.",
+      "Benar: Ogawa mengusulkan 「お 茶[ちゃ]でも 飲[の]みながら、日本語[にほんご]の 会話[かいわ]の 練習[れんしゅう]」.",
+      "Salah: Tidak ada rencana mengikuti ujian bahasa Inggris sambil menonton film.",
+      "Salah: Tidak ada usulan lari di taman sambil berlatih pelafalan."
+    ]
   },
   {
     "id": "b28-88",
@@ -2895,7 +3504,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "お 茶[ちゃ]でも 飲[の]みながら memakai でも untuk menyebut contoh ringan agar tawaran terasa santai dan tidak membebani ('sambil minum teh atau semacamnya')."
+    "explain": "お 茶[ちゃ]でも 飲[の]みながら memakai でも untuk menyebut contoh ringan agar tawaran terasa santai dan tidak membebani ('sambil minum teh atau semacamnya').",
+    "quickAnswer": "Partikel でも pada お 茶[ちゃ]でも menyebut contoh ringan agar ajakan terasa santai dan tidak membebani.",
+    "optionExplains": [
+      "Salah: でも di sini bukan berarti menolak minum teh.",
+      "Benar: でも memberi nuansa santai ('minum teh atau semacamnya') agar lawan bicara tidak merasa terbebani.",
+      "Salah: Justru sebaliknya, boleh teh, kopi, atau minuman lain — tidak wajib hanya teh.",
+      "Salah: でも di sini bukan bermakna konsesif 'meskipun tidak ada teh'."
+    ]
   },
   {
     "id": "b28-89",
@@ -2928,7 +3544,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "それなら…… berarti 'kalau begitu / kalau itu sih...'. Pak Miller tertarik karena latihan percakapan bahasa Jepang juga membantunya menghadapi ujian."
+    "explain": "それなら…… berarti 'kalau begitu / kalau itu sih...'. Pak Miller tertarik karena latihan percakapan bahasa Jepang juga membantunya menghadapi ujian.",
+    "quickAnswer": "それなら…… berarti 'kalau itu sih / kalau begitu...', diucapkan Miller saat tertarik dengan usul baru.",
+    "optionExplains": [
+      "Salah: それで berarti 'oleh karena itu', bukan respons tertarik atas syarat usulan baru.",
+      "Salah: しばらく berarti 'sebentar', tidak sesuai sebagai reaksi atas tawaran.",
+      "Salah: それに berarti 'selain itu', tidak bermakna 'kalau hal itu sih...'.",
+      "Benar: Miller menjawab 「それなら……」 ('Kalau itu sih [saya mau]...')."
+    ]
   },
   {
     "id": "b28-90",
@@ -2961,7 +3584,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "Setelah permintaan belajar bahasa Inggrisnya ditolak halus karena Pak Miller sibuk dinas dan ujian, Ibu Ogawa mengusulkan latihan percakapan bahasa Jepang sambil minum teh di hari libur."
+    "explain": "Setelah permintaan belajar bahasa Inggrisnya ditolak halus karena Pak Miller sibuk dinas dan ujian, Ibu Ogawa mengusulkan latihan percakapan bahasa Jepang sambil minum teh di hari libur.",
+    "quickAnswer": "Alur Kaiwa Bab 28: setelah permintaan bahasa Inggris ditolak halus, Ogawa mengusulkan latihan percakapan bahasa Jepang.",
+    "optionExplains": [
+      "Benar: Sesuai alur dialog, Ogawa beralih mengusulkan latihan percakapan bahasa Jepang.",
+      "Salah: Yang berangkat bulan Agustus ke Australia adalah Ibu Ogawa, bukan Miller.",
+      "Salah: Ogawa tidak pernah melarang Miller mengikuti ujian.",
+      "Salah: Miller awalnya menolak secara halus permintaan mengajar bahasa Inggris karena sibuk."
+    ]
   },
   {
     "id": "b28-91",
@@ -2994,7 +3624,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "通[かよ]います dibaca かよいます (pulang-pergi rutin). Jangan tertukar dengan 通[とお]ります (melewati jalan)."
+    "explain": "通[かよ]います dibaca かよいます (pulang-pergi rutin). Jangan tertukar dengan 通[とお]ります (melewati jalan).",
+    "quickAnswer": "通[かよ]います dibaca かよいます (pulang-pergi rutin), berbeda dengan 通[とお]ります (melewati).",
+    "optionExplains": [
+      "Salah: とおいます salah; kata kerja 'melewati' adalah とおります (pakai り, bukan い) dan artinya berbeda.",
+      "Salah: すすみます adalah bacaan dari 進[すす]みます (maju), bukan 通[かよ]います.",
+      "Benar: 通[かよ]います dibaca tepat sebagai かよいます.",
+      "Salah: つういます tidak ada; on-yomi つう dipakai dalam kata majemuk seperti 通勤[つうきん], bukan 通います."
+    ]
   },
   {
     "id": "b28-92",
@@ -3027,7 +3664,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 0,
-    "explain": "熱心[ねっしん] dibaca ねっしん (dengan konsonan ganda っ): 熱 (ねつ→ねっ) + 心 (しん) = antusias / bersungguh-sungguh."
+    "explain": "熱心[ねっしん] dibaca ねっしん (dengan konsonan ganda っ): 熱 (ねつ→ねっ) + 心 (しん) = antusias / bersungguh-sungguh.",
+    "quickAnswer": "熱心[ねっしん] dibaca ねっしん (dengan bunyi ganda っ), berarti antusias/tekun.",
+    "optionExplains": [
+      "Benar: 熱心[ねっしん] dibaca tepat sebagai ねっしん.",
+      "Salah: 熱 pada gabungan ini memakai on-yomi ねっ, bukan kun-yomi あつ.",
+      "Salah: 心 pada gabungan ini memakai on-yomi しん, bukan kun-yomi こころ.",
+      "Salah: 心 dibaca しん, bukan しゅん."
+    ]
   },
   {
     "id": "b28-93",
@@ -3059,7 +3703,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "美容院[びよういん] (bi-yo-u-in, 4 mora) = salon kecantikan/potong rambut; 病院[びょういん] (byo-u-in, 3 mora) = rumah sakit. Jangan sampai tertukar!"
+    "explain": "美容院[びよういん] (bi-yo-u-in, 4 mora) = salon kecantikan/potong rambut; 病院[びょういん] (byo-u-in, 3 mora) = rumah sakit. Jangan sampai tertukar!",
+    "quickAnswer": "美容院[びよういん] (4 mora: bi-yo-u-in) = salon; 病院[びょういん] (3 mora: byo-u-in) = rumah sakit.",
+    "optionExplains": [
+      "Salah: Terbalik panjang/kecilnya huruf よ antara salon dan rumah sakit.",
+      "Salah: Terbalik arti katanya; びよういん adalah salon, bukan rumah sakit.",
+      "Salah: 美 dibaca び, bukan み.",
+      "Benar: 美容院＝びよういん (salon) dan 病院＝びょういん (rumah sakit)."
+    ]
   },
   {
     "id": "b28-94",
@@ -3092,7 +3743,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "習慣[しゅうかん] dibaca しゅうかん (dengan vokal panjang う). Bunyinya sama dengan 週間[しゅうかん] (minggu), jadi selalu perhatikan kanjinya!"
+    "explain": "習慣[しゅうかん] dibaca しゅうかん (dengan vokal panjang う). Bunyinya sama dengan 週間[しゅうかん] (minggu), jadi selalu perhatikan kanjinya!",
+    "quickAnswer": "習慣[しゅうかん] dibaca しゅうかん (vokal panjang しゅう), berarti kebiasaan/adat.",
+    "optionExplains": [
+      "Salah: 習 pada gabungan ini memakai on-yomi しゅう, bukan kun-yomi ならい.",
+      "Benar: 習慣 dibaca tepat sebagai しゅうかん.",
+      "Salah: Vokal 習 wajib panjang しゅう, bukan pendek しゅ.",
+      "Salah: 慣 pada 習慣 dibaca かん tanpa dakuten, bukan げん."
+    ]
   },
   {
     "id": "b28-95",
@@ -3125,7 +3783,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "経験[けいけん] dibaca けいけん (keiken) yang berarti pengalaman. Perhatikan い pada けい dan tidak ada tenten pada けん."
+    "explain": "経験[けいけん] dibaca けいけん (keiken) yang berarti pengalaman. Perhatikan い pada けい dan tidak ada tenten pada けん.",
+    "quickAnswer": "経験[けいけん] dibaca けいけん (keiken), berarti pengalaman.",
+    "optionExplains": [
+      "Salah: 験 dibaca けん tanpa dakuten, bukan げん.",
+      "Salah: 経 pada 経験 dibaca けい, bukan きょう.",
+      "Benar: 経験 dibaca tepat sebagai けいけん.",
+      "Salah: Vokal 経 wajib panjang けい, bukan pendek け."
+    ]
   },
   {
     "id": "b28-96",
@@ -3158,7 +3823,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "値段[ねだん] dibaca ねだん (nedan = harga). Ini adalah bacaan campuran (yutou-yomi): kun'yomi ね + on'yomi だん."
+    "explain": "値段[ねだん] dibaca ねだん (nedan = harga). Ini adalah bacaan campuran (yutou-yomi): kun'yomi ね + on'yomi だん.",
+    "quickAnswer": "値段[ねだん] dibaca ねだん (nedan = harga), bacaan campuran kun'yomi ね + on'yomi だん.",
+    "optionExplains": [
+      "Salah: 段 dibaca だん dengan dakuten, bukan たん.",
+      "Salah: 値 pada 値段 dibaca ね, bukan あたい.",
+      "Benar: 値段 dibaca tepat sebagai ねだん.",
+      "Salah: 値 pada 値段 dibaca kun-yomi ね, bukan on-yomi ち."
+    ]
   },
   {
     "id": "b28-97",
@@ -3191,7 +3863,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 3,
-    "explain": "息子[むすこ] adalah jukujikun yang dibaca むすこ (anak laki-laki), bukan いきこ atau そくし. Sedangkan 娘[むすめ] dibaca むすめ (anak perempuan)."
+    "explain": "息子[むすこ] adalah jukujikun yang dibaca むすこ (anak laki-laki), bukan いきこ atau そくし. Sedangkan 娘[むすめ] dibaca むすめ (anak perempuan).",
+    "quickAnswer": "息子[むすこ] adalah jukujikun (bacaan khusus) yang dibaca むすこ (anak laki-laki).",
+    "optionExplains": [
+      "Salah: いきこ salah menggabungkan kun-yomi 息 (いき) dan 子 (こ) secara harfiah.",
+      "Salah: むすめ adalah bacaan untuk 娘 (anak perempuan), bukan 息子.",
+      "Salah: そくし salah menggabungkan on-yomi; 息子 memakai bacaan khusus むすこ.",
+      "Benar: 息子 dibaca tepat sebagai むすこ."
+    ]
   },
   {
     "id": "b28-98",
@@ -3224,7 +3903,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena subjeknya adalah barang (ケーキは), kata kerja yang benar adalah intransitif 売[う]れます ('terjual sekitar 100 buah setiap hari'), bukan 売[う]ります (menjual)."
+    "explain": "Karena subjeknya adalah barang (ケーキは), kata kerja yang benar adalah intransitif 売[う]れます ('terjual sekitar 100 buah setiap hari'), bukan 売[う]ります (menjual).",
+    "quickAnswer": "Karena subjeknya barang (ケーキは), gunakan kata kerja intransitif 売[う]れます ('terjual').",
+    "optionExplains": [
+      "Salah: 選[えら]びます ('memilih') butuh subjek orang dan objek を.",
+      "Salah: 買[か]います ('membeli') butuh subjek pembeli dan objek を.",
+      "Benar: 売[う]れます (intransitif) tepat untuk subjek ケーキは ('kue terjual sekitar 100 buah').",
+      "Salah: 売[う]ります ('menjual') adalah transitif; subjeknya harus penjual dengan objek ケーキを."
+    ]
   },
   {
     "id": "b28-99",
@@ -3257,7 +3943,14 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "KS-な positif non-lampau wajib memakai だ sebelum し (まじめだし), sedangkan KS-い langsung diikuti し tanpa だ (優[やさ]しいし)."
+    "explain": "KS-な positif non-lampau wajib memakai だ sebelum し (まじめだし), sedangkan KS-い langsung diikuti し tanpa だ (優[やさ]しいし).",
+    "quickAnswer": "KS-な positif non-lampau wajib memakai だ sebelum し (まじめだし), sedangkan KS-い langsung + し.",
+    "optionExplains": [
+      "Salah: まじめなし salah karena KS-な di depan し memakai だ, bukan な.",
+      "Benar: まじめだし (KS-な + だ + し) dan 優[やさ]しいし (KS-い + し) 100% tepat.",
+      "Salah: まじめし kurang だ, dan KS-い 優[やさ]しい tidak boleh ditempeli だ.",
+      "Salah: Bentuk て (まじめで / 優[やさ]しくて) tidak boleh disambung dengan し."
+    ]
   },
   {
     "id": "b28-100",
@@ -3290,6 +3983,13 @@ window.MNN_N4_BANK[28] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena fokus utamanya adalah kuliah di universitas (大学[だいがく]に 通[かよ]っています), aktivitas itu harus berada di V2, sedangkan 働[はたら]きながら (bentuk ます tanpa ます + ながら) berada di V1."
+    "explain": "Karena fokus utamanya adalah kuliah di universitas (大学[だいがく]に 通[かよ]っています), aktivitas itu harus berada di V2, sedangkan 働[はたら]きながら (bentuk ます tanpa ます + ながら) berada di V1.",
+    "quickAnswer": "Fokus utama ('kuliah di universitas') wajib di V2; aktivitas penyerta ('bekerja') di V1-ながら.",
+    "optionExplains": [
+      "Salah: Urutan terbalik; kalimat ini menjadikan bekerja sebagai fokus utama dan kuliah sebagai sampingan.",
+      "Benar: 働[はたら]きながら 大学[だいがく]に 通[かよ]っています menempatkan fokus kuliah di V2.",
+      "Salah: Bentuk て (働[はたら]いて) tidak boleh dipakai di depan ながら.",
+      "Salah: Bentuk kamus (働[はたら]く) tidak boleh dipakai di depan ながら."
+    ]
   }
 ];

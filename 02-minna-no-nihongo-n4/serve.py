@@ -43,6 +43,30 @@ class NoCacheHandler(http.server.SimpleHTTPRequestHandler):
             return
         super().do_GET()
 
+    def list_directory(self, path):  # noqa: ANN001 - signature mengikuti stdlib
+        """Jangan pernah membuka listing folder (mis. /data/ atau /core/)."""
+        self.send_error(404, "Halaman tidak ditemukan")
+        return None
+
+    def send_error(self, code, message=None, explain=None) -> None:  # noqa: ANN001
+        """Ganti halaman error bawaan (khusus 404) dengan 404.html milik situs."""
+        if code == 404:
+            page = ROOT / "404.html"
+            if page.is_file():
+                try:
+                    body = page.read_bytes()
+                except OSError:
+                    body = None
+                if body is not None:
+                    self.send_response(404)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Length", str(len(body)))
+                    self.end_headers()
+                    if self.command != "HEAD":
+                        self.wfile.write(body)
+                    return
+        super().send_error(code, message, explain)
+
     def end_headers(self) -> None:
         self.send_header("Cache-Control", "no-store, no-cache, must-revalidate, max-age=0")
         self.send_header("Pragma", "no-cache")

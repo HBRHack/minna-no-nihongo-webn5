@@ -30,7 +30,14 @@
       }
     ],
     "answer": 0,
-    "explain": "褒[ほ]めます (Golongan II) berarti 'memuji'. Karena mendapat nilai 100, bentuk pasifnya adalah 「褒[ほ]められました」 (dipuji)."
+    "explain": "褒[ほ]めます (Golongan II) berarti 'memuji'. Karena mendapat nilai 100, bentuk pasifnya adalah 「褒[ほ]められました」 (dipuji).",
+    "quickAnswer": "Mendapat nilai 100 membuat murid dipuji guru → 「褒[ほ]められました」 (pasif dari 褒[ほ]めます).",
+    "optionExplains": [
+      "Benar: 褒[ほ]めます (Gol. II) berarti memuji; pasifnya 褒[ほ]められました berarti 'dipuji oleh guru'.",
+      "Salah konteks: 叱[しか]られました berarti dimarahi, bertolak belakang dengan mendapat nilai 100.",
+      "Salah arti: 踏[ふ]まれました berarti diinjak/terinjak, tidak sesuai dengan konteks nilai ujian.",
+      "Salah arti: 壊[こわ]されました berarti dirusak (untuk benda), tidak cocok dengan subjek orang dipuji."
+    ]
   },
   {
     "id": "b37-02",
@@ -63,7 +70,14 @@
       }
     ],
     "answer": 1,
-    "explain": "叱[しか]ります (Golongan I) berarti 'memarahi, menegur keras'. Pasifnya adalah 「叱[しか]られました」."
+    "explain": "叱[しか]ります (Golongan I) berarti 'memarahi, menegur keras'. Pasifnya adalah 「叱[しか]られました」.",
+    "quickAnswer": "Lupa mengerjakan PR membuat dimarahi guru → 「叱[しか]られました」 (pasif dari 叱[しか]ります).",
+    "optionExplains": [
+      "Salah konteks: 誘[さそ]われました berarti diajak, tidak cocok dengan keterangan 厳[きび]しく (dengan keras) karena lupa PR.",
+      "Benar: 叱[しか]ります (Gol. I) berarti memarahi/menegur keras; pasifnya 叱[しか]られました berarti dimarahi.",
+      "Salah konteks: 褒[ほ]められました berarti dipuji, berlawanan dengan situasi melupakan PR.",
+      "Salah arti: 招待[しょうたい]されました berarti diundang ke acara resmi, bukan dimarahi karena lupa PR."
+    ]
   },
   {
     "id": "b37-03",
@@ -96,7 +110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "誘[さそ]います (Golongan I) berarti 'mengajak, mengundang' (misalnya menonton film atau makan bersama)."
+    "explain": "誘[さそ]います (Golongan I) berarti 'mengajak, mengundang' (misalnya menonton film atau makan bersama).",
+    "quickAnswer": "Mengajak seseorang menonton film memakai 「映画[えいが]に 誘[さそ]いました」.",
+    "optionExplains": [
+      "Salah arti: 頼[たの]みました berarti meminta tolong, tidak berpasangan dengan 「映画[えいが]に」 untuk mengajak.",
+      "Salah arti: 起[お]こしました berarti membangunkan (orang tidur), tidak cocok dengan konteks ajakan film.",
+      "Benar: 誘[さそ]います (Gol. I) berarti mengajak/mengundang seseorang untuk pergi bersama (映画[えいが]に 誘[さそ]う).",
+      "Salah arti: 踏[ふ]みました berarti menginjak, tidak nyambung dengan mengajak Sato ke bioskop."
+    ]
   },
   {
     "id": "b37-04",
@@ -129,7 +150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "起[お]こします adalah kata kerja transitif Golongan I ('membangunkan'). Bentuk pasifnya adalah 「起[お]こされました」 ('dibangunkan')."
+    "explain": "起[お]こします adalah kata kerja transitif Golongan I ('membangunkan'). Bentuk pasifnya adalah 「起[お]こされました」 ('dibangunkan').",
+    "quickAnswer": "Bentuk pasif Gol. I 「起[お]こします」 (membangunkan) adalah 「起[お]こされました」 (dibangunkan).",
+    "optionExplains": [
+      "Salah kata dasar: 起[お]きられました berasal dari 起[お]きます (bangun sendiri, intransitif), bukan 起[お]こします (membangunkan).",
+      "Salah konjugasi: Kata kerja berakhiran -こします mengubah す→さ, bukan こ→か (起[お]かされました salah).",
+      "Salah konjugasi: Akhiran -します menjadi -されます, bukan -られます (起[お]こられました salah).",
+      "Benar: Transitif 起[お]こします (su → sa + れます) menjadi 起[お]こされました ('dibangunkan oleh ibu jam 7')."
+    ]
   },
   {
     "id": "b37-05",
@@ -162,7 +190,14 @@
       }
     ],
     "answer": 0,
-    "explain": "招待[しょうたい]します (Golongan III) berarti 'mengundang' (ke pesta, upacara pernikahan, atau acara khusus). Pasifnya 「招待[しょうたい]されます」."
+    "explain": "招待[しょうたい]します (Golongan III) berarti 'mengundang' (ke pesta, upacara pernikahan, atau acara khusus). Pasifnya 「招待[しょうたい]されます」.",
+    "quickAnswer": "Diundang ke pesta pernikahan resmi memakai pasif 「招待[しょうたい]されます」.",
+    "optionExplains": [
+      "Benar: 招待[しょうたい]します berarti mengundang ke acara/pesta resmi; bentuk pasifnya 招待[しょうたい]されます ('diundang').",
+      "Salah arti: 注意[ちゅうい]されます berarti ditegur/diperingatkan, tidak sesuai dengan konteks pernikahan teman.",
+      "Salah arti: 翻訳[ほんやく]されます berarti diterjemahkan (teks/buku), tidak cocok untuk acara pernikahan.",
+      "Salah arti: 設計[せっけい]されます berarti dirancang/didesain (bangunan), bukan diundang ke pesta."
+    ]
   },
   {
     "id": "b37-06",
@@ -195,7 +230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "頼[たの]みます (Golongan I) berarti 'meminta tolong, memohon'. Bentuk pasifnya adalah 「頼[たの]まれました」 ('dimintai tolong oleh manajer')."
+    "explain": "頼[たの]みます (Golongan I) berarti 'meminta tolong, memohon'. Bentuk pasifnya adalah 「頼[たの]まれました」 ('dimintai tolong oleh manajer').",
+    "quickAnswer": "Pasif Gol. I 「頼[たの]みます」 (mi → ma + れます) adalah 「頼[たの]まれました」 (dimintai tolong).",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I tidak menempelkan られます pada stem-ます (頼[たの]みられました salah).",
+      "Benar: Golongan I akhiran -みます berubah menjadi -まれます → 頼[たの]まれました ('dimintai tolong oleh manajer').",
+      "Salah bentuk: 「頼[たの]まされました」 adalah kausatif-pasif ('dipaksa'), bukan bentuk pasif biasa Bab 37.",
+      "Salah suara/peran: 頼[たの]みました adalah bentuk aktif; padahal pelaku pemberi tugas ditandai 「部長[ぶちょう]に」."
+    ]
   },
   {
     "id": "b37-07",
@@ -228,7 +270,14 @@
       }
     ],
     "answer": 2,
-    "explain": "注意[ちゅうい]します (Golongan III) berarti 'memperingatkan, menegur'. Bentuk pasifnya 「注意[ちゅうい]されました」."
+    "explain": "注意[ちゅうい]します (Golongan III) berarti 'memperingatkan, menegur'. Bentuk pasifnya 「注意[ちゅうい]されました」.",
+    "quickAnswer": "Ditegur petugas karena berisik di perpustakaan memakai pasif 「注意[ちゅうい]されました」.",
+    "optionExplains": [
+      "Salah arti: 発明[はつめい]されました berarti diciptakan/ditemukan (teknologi), bukan ditegur petugas.",
+      "Salah arti: 輸出[ゆしゅつ]されました berarti diekspor (barang), tidak nyambung dengan situasi perpustakaan.",
+      "Benar: 注意[ちゅうい]します berarti memperingatkan/menegur; pasifnya 注意[ちゅうい]されました berarti ditegur petugas.",
+      "Salah arti: 発見[はっけん]されました berarti ditemukan (sesuatu yang sudah ada), bukan ditegur saat berisik."
+    ]
   },
   {
     "id": "b37-08",
@@ -261,7 +310,14 @@
       }
     ],
     "answer": 3,
-    "explain": "盗[と]ります / 取[と]ります (Golongan I) berarti 'mencuri, mengambil'. Bentuk pasifnya 「盗[と]られました」."
+    "explain": "盗[と]ります / 取[と]ります (Golongan I) berarti 'mencuri, mengambil'. Bentuk pasifnya 「盗[と]られました」.",
+    "quickAnswer": "Dompet dicuri di dalam kereta memakai pasif dirugikan 「盗[と]られました」.",
+    "optionExplains": [
+      "Salah arti: 踏[ふ]まれました berarti terinjak/diinjak; pencurian dompet memakai 盗[と]られます.",
+      "Salah arti: 褒[ほ]められました berarti dipuji, bertolak belakang dengan kehilangan dompet di kereta.",
+      "Salah arti: 汚[よご]されました berarti dikotori, tidak bermakna dompet dicuri.",
+      "Benar: 盗[と]ります (ri → ra + れます) menjadi 盗[と]られました ('dicuri') untuk kejadian kecopetan."
+    ]
   },
   {
     "id": "b37-09",
@@ -294,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "踏[ふ]みます (Golongan I) berarti 'menginjak'. Dalam kalimat pasif dirugikan: 「足[あし]を 踏[ふ]まれました」 (kaki saya terinjak/diinjak)."
+    "explain": "踏[ふ]みます (Golongan I) berarti 'menginjak'. Dalam kalimat pasif dirugikan: 「足[あし]を 踏[ふ]まれました」 (kaki saya terinjak/diinjak).",
+    "quickAnswer": "Kaki terinjak orang di bus penuh sesak memakai pasif dirugikan 「踏[ふ]まれました」.",
+    "optionExplains": [
+      "Benar: 踏[ふ]みます (mi → ma + れます) menjadi 踏[ふ]まれました; pola 「足[あし]を 踏[ふ]まれました」 menyatakan kaki terinjak.",
+      "Salah arti: 起[お]こされました berarti dibangunkan, tidak cocok dengan 「足[あし]を」 di bus yang penuh.",
+      "Salah arti: 誘[さそ]われました berarti diajak, tidak masuk akal berpasangan dengan 「足[あし]を」.",
+      "Salah arti: 頼[たの]まれました berarti dimintai tolong, bukan kaki terinjak."
+    ]
   },
   {
     "id": "b37-10",
@@ -327,7 +390,14 @@
       }
     ],
     "answer": 1,
-    "explain": "壊[こわ]します (transitif, Golongan I) berarti 'merusak, menghancurkan'. Pasifnya adalah 「壊[こわ]されました」."
+    "explain": "壊[こわ]します (transitif, Golongan I) berarti 'merusak, menghancurkan'. Pasifnya adalah 「壊[こわ]されました」.",
+    "quickAnswer": "Kamera dirusak adik memakai pasif dirugikan 「壊[こわ]されました」.",
+    "optionExplains": [
+      "Salah arti: 汚[よご]されました berarti dikotori, sedangkan kalimat berfokus pada rusaknya kamera berharga.",
+      "Benar: 壊[こわ]します (shi → sa + れます) menjadi 壊[こわ]されました ('dirusak') dalam pola pasif dirugikan.",
+      "Salah arti: 踏[ふ]まれました berarti terinjak (biasanya kaki); merusak barang memakai 壊[こわ]されます.",
+      "Salah arti: 叱[しか]られました berarti dimarahi; tidak masuk akal memarahi objek kamera dengan を."
+    ]
   },
   {
     "id": "b37-11",
@@ -360,7 +430,14 @@
       }
     ],
     "answer": 2,
-    "explain": "汚[よご]します (transitif, Golongan I) berarti 'mengotori'. Bentuk pasifnya 「汚[よご]されました」."
+    "explain": "汚[よご]します (transitif, Golongan I) berarti 'mengotori'. Bentuk pasifnya 「汚[よご]されました」.",
+    "quickAnswer": "Kemeja putih dikotori anjing memakai pasif dirugikan 「汚[よご]されました」.",
+    "optionExplains": [
+      "Salah arti: 壊[こわ]されました berarti dirusak/dipecahkan (untuk mesin/benda keras), kurang tepat untuk kemeja putih.",
+      "Salah arti: 盗[と]られました berarti dicuri, tidak lazim dilakukan anjing terhadap kemeja baru.",
+      "Benar: 汚[よご]します (shi → sa + れます) menjadi 汚[よご]されました ('dikotori') oleh anjing.",
+      "Salah arti: 注意[ちゅうい]されました berarti ditegur, tidak cocok dengan subjek pelaku anjing dan objek kemeja."
+    ]
   },
   {
     "id": "b37-12",
@@ -393,7 +470,14 @@
       }
     ],
     "answer": 3,
-    "explain": "行[おこな]います (Golongan I) berarti 'menyelenggarakan, melaksanakan'. Karena berakhiran -います, bentuk pasifnya menjadi 「行[おこな]われます」."
+    "explain": "行[おこな]います (Golongan I) berarti 'menyelenggarakan, melaksanakan'. Karena berakhiran -います, bentuk pasifnya menjadi 「行[おこな]われます」.",
+    "quickAnswer": "Olimpiade diselenggarakan setiap 4 tahun sekali memakai pasif fakta 「行[おこな]われます」.",
+    "optionExplains": [
+      "Salah arti: 発明[はつめい]されます berarti diciptakan (alat/teknologi), bukan penyelenggaraan acara Olimpiade.",
+      "Salah arti: 翻訳[ほんやく]されます berarti diterjemahkan (teks/buku), tidak cocok untuk acara olahraga.",
+      "Salah arti: 輸入[ゆにゅう]されます berarti diimpor (barang dagang), bukan penyelenggaraan Olimpiade.",
+      "Benar: 行[おこな]います (i → wa + れます) menjadi 行[おこな]われます ('diselenggarakan') untuk acara resmi."
+    ]
   },
   {
     "id": "b37-13",
@@ -426,7 +510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "輸出[ゆしゅつ]します berarti 'mengekspor' (mengirim barang ke luar negeri, dipasangkan dengan partikel へ). Kebalikannya adalah 輸入[ゆにゅう]します (mengimpor)."
+    "explain": "輸出[ゆしゅつ]します berarti 'mengekspor' (mengirim barang ke luar negeri, dipasangkan dengan partikel へ). Kebalikannya adalah 輸入[ゆにゅう]します (mengimpor).",
+    "quickAnswer": "Mobil Jepang diekspor ke seluruh dunia (～へ) → 「輸出[ゆしゅつ]されて います」.",
+    "optionExplains": [
+      "Benar: 輸出[ゆしゅつ]します berarti mengekspor (mengirim ke luar negeri), cocok dengan arah 「世界中[せかいじゅう]へ」.",
+      "Salah arah/arti: 輸入[ゆにゅう]されて berarti diimpor (masuk dari luar negeri, memakai から), berlawanan dengan へ.",
+      "Salah arti: 翻訳[ほんやく]されて berarti diterjemahkan, tidak masuk akal untuk objek mobil.",
+      "Salah arti: 設計[せっけい]されて berarti dirancang, tidak sesuai dengan tujuan pengiriman 「世界中[せかいじゅう]へ」."
+    ]
   },
   {
     "id": "b37-14",
@@ -459,7 +550,14 @@
       }
     ],
     "answer": 1,
-    "explain": "輸入[ゆにゅう]します berarti 'mengimpor' (membeli/memasukkan barang dari luar negeri, biasa berpasangan dengan から)."
+    "explain": "輸入[ゆにゅう]します berarti 'mengimpor' (membeli/memasukkan barang dari luar negeri, biasa berpasangan dengan から).",
+    "quickAnswer": "Mengimpor minyak bumi dari luar negeri (外国[がいこく]から) → 「輸入[ゆにゅう]して います」.",
+    "optionExplains": [
+      "Salah arah/arti: 輸出[ゆしゅつ]して berarti mengekspor keluar negeri, bertentangan dengan sumber 「外国[がいこく]から」.",
+      "Benar: 輸入[ゆにゅう]します berarti mengimpor/memasukkan barang dari luar negeri (Jepang mengimpor minyak dari luar negeri).",
+      "Salah arti: 発見[はっけん]して berarti menemukan sesuatu di alam/sejarah, bukan perdagangan lintas negara.",
+      "Salah arti: 招待[しょうたい]して berarti mengundang orang ke acara, tidak cocok dengan objek minyak bumi."
+    ]
   },
   {
     "id": "b37-15",
@@ -492,7 +590,14 @@
       }
     ],
     "answer": 2,
-    "explain": "翻訳[ほんやく]します berarti 'menerjemahkan' (karya tulis, buku, komik, dokumen)."
+    "explain": "翻訳[ほんやく]します berarti 'menerjemahkan' (karya tulis, buku, komik, dokumen).",
+    "quickAnswer": "Manga Jepang diterjemahkan ke berbagai bahasa → 「翻訳[ほんやく]されて います」.",
+    "optionExplains": [
+      "Salah arti: 設計[せっけい]されて berarti dirancang/didesain (bangunan/mesin), bukan menerjemahkan komik ke bahasa lain.",
+      "Salah arti: 発明[はつめい]されて berarti diciptakan sebagai temuan teknologi, tidak cocok dengan 「いろいろな 言葉[ことば]に」.",
+      "Benar: 翻訳[ほんやく]します berarti menerjemahkan karya tulis/komik; pasifnya 翻訳[ほんやく]されて います.",
+      "Salah arti: 輸入[ゆにゅう]されて berarti diimpor, tidak menjelaskan perubahan ke berbagai bahasa (言葉[ことば]に)."
+    ]
   },
   {
     "id": "b37-16",
@@ -525,7 +630,14 @@
       }
     ],
     "answer": 3,
-    "explain": "発明[はつめい]します dipakai untuk menciptakan/menemukan alat atau teknologi yang sebelumnya belum ada (seperti telepon, pesawat, komputer)."
+    "explain": "発明[はつめい]します dipakai untuk menciptakan/menemukan alat atau teknologi yang sebelumnya belum ada (seperti telepon, pesawat, komputer).",
+    "quickAnswer": "Bell menciptakan teknologi baru (telepon) tahun 1876 → 「発明[はつめい]されました」.",
+    "optionExplains": [
+      "Salah nuansa: 発見[はっけん] berarti menemukan hal yang sudah ada di alam/sejarah, sedangkan telepon adalah ciptaan baru.",
+      "Salah arti: 翻訳[ほんやく]されました berarti diterjemahkan, tidak masuk akal untuk penemuan telepon.",
+      "Salah arti: 招待[しょうたい]されました berarti diundang, tidak cocok dengan subjek benda telepon.",
+      "Benar: 発明[はつめい]します dipakai untuk menciptakan alat/teknologi baru yang sebelumnya belum ada."
+    ]
   },
   {
     "id": "b37-17",
@@ -558,7 +670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "発見[はっけん]します dipakai untuk menemukan sesuatu yang sebenarnya sudah ada di alam atau sejarah (misalnya bintang baru, kota kuno, bakteri)."
+    "explain": "発見[はっけん]します dipakai untuk menemukan sesuatu yang sebenarnya sudah ada di alam atau sejarah (misalnya bintang baru, kota kuno, bakteri).",
+    "quickAnswer": "Menemukan kota kuno yang sudah ada di sejarah/alam memakai 「発見[はっけん]されました」.",
+    "optionExplains": [
+      "Benar: 発見[はっけん]します dipakai untuk penemuan sesuatu yang sudah eksis sebelumnya (kota kuno, planet, dsb.).",
+      "Salah nuansa: 発明[はつめい] berarti menciptakan teknologi baru, bukan menemukan kota kuno bersejarah.",
+      "Salah konteks: 設計[せっけい]されました berarti dirancang, kurang tepat untuk ilmuwan (科学者) menemukan kota tua.",
+      "Salah arti: 翻訳[ほんやく]されました berarti diterjemahkan, tidak cocok dengan subjek kota tua."
+    ]
   },
   {
     "id": "b37-18",
@@ -591,7 +710,14 @@
       }
     ],
     "answer": 1,
-    "explain": "設計[せっけい]します berarti 'merancang, mendesain' (bangunan, jembatan, bandara, mesin). Pasifnya 「設計[せっけい]されました」."
+    "explain": "設計[せっけい]します berarti 'merancang, mendesain' (bangunan, jembatan, bandara, mesin). Pasifnya 「設計[せっけい]されました」.",
+    "quickAnswer": "Museum seni dirancang oleh arsitek terkenal → 「設計[せっけい]されました」.",
+    "optionExplains": [
+      "Salah arti: 発見[はっけん]されました berarti ditemukan, tidak cocok dengan pelaku arsitek (建築家) terhadap gedung.",
+      "Benar: 設計[せっけい]します berarti merancang/mendesain bangunan; berpasangan erat dengan 建築家[けんちくか].",
+      "Salah arti: 発明[はつめい]されました berarti menemukan teknologi baru, bukan merancang gedung museum.",
+      "Salah arti: 輸出[ゆしゅつ]されました berarti diekspor, tidak masuk akal untuk bangunan museum."
+    ]
   },
   {
     "id": "b37-19",
@@ -623,7 +749,14 @@
       }
     ],
     "answer": 2,
-    "explain": "埋[う]め 立[た]てます (Golongan II, kosakata baru Edisi 2 Bab 37) berarti 'menguruk / mereklamasi (laut/danau)' untuk membuat daratan."
+    "explain": "埋[う]め 立[た]てます (Golongan II, kosakata baru Edisi 2 Bab 37) berarti 'menguruk / mereklamasi (laut/danau)' untuk membuat daratan.",
+    "quickAnswer": "Menguruk/mereklamasi laut untuk membuat pulau baru (Ed. 2) → 「埋[う]め 立[た]てて」.",
+    "optionExplains": [
+      "Salah arti: 行[おこな]って berarti menyelenggarakan acara, tidak bisa mengambil objek 「海[うみ]を」.",
+      "Salah arti: 踏[ふ]んで berarti menginjak, tidak bermakna mereklamasi laut untuk membangun pulau.",
+      "Benar: 埋[う]め 立[た]てます (Gol. II, Ed. 2) berarti menguruk/mereklamasi laut untuk membentuk daratan baru.",
+      "Salah arti: 壊[こわ]して berarti merusak/menghancurkan, bukan menguruk laut menjadi pulau."
+    ]
   },
   {
     "id": "b37-20",
@@ -656,7 +789,14 @@
       }
     ],
     "answer": 3,
-    "explain": "造[つく]ります (Golongan I) memakai kanji 造 untuk pembuatan skala besar seperti kapal, bandara, pulau buatan, atau minuman fermentasi."
+    "explain": "造[つく]ります (Golongan I) memakai kanji 造 untuk pembuatan skala besar seperti kapal, bandara, pulau buatan, atau minuman fermentasi.",
+    "quickAnswer": "Pembuatan struktur berskala besar seperti kapal memakai 「造[つく]られました」.",
+    "optionExplains": [
+      "Salah arti: 書[か]かれました berarti ditulis (buku/surat), tidak cocok dengan subjek kapal besar.",
+      "Salah arti: 踏[ふ]まれました berarti diinjak, tidak sesuai dengan konteks pembuatan kapal di pabrik Kobe.",
+      "Salah arti: 誘[さそ]われました berarti diajak, hanya untuk orang dan tidak cocok dengan pabrik kapal.",
+      "Benar: 造[つく]ります (pasif: 造[つく]られました) dipakai untuk membangun benda skala besar seperti kapal atau pulau buatan."
+    ]
   },
   {
     "id": "b37-21",
@@ -689,7 +829,14 @@
       }
     ],
     "answer": 0,
-    "explain": "米[こめ] berarti 'beras' (bahan baku utama sake Jepang)."
+    "explain": "米[こめ] berarti 'beras' (bahan baku utama sake Jepang).",
+    "quickAnswer": "Sake Jepang dibuat dari beras yang enak → 「米[こめ]」.",
+    "optionExplains": [
+      "Benar: 米[こめ] berarti beras, yang merupakan bahan baku utama pembuatan sake Jepang.",
+      "Salah bahan: 麦[むぎ] berarti gandum/jelai, bahan utama bir atau roti, bukan sake beras.",
+      "Salah bahan: 石油[せきゆ] berarti minyak bumi, bukan bahan minuman sake.",
+      "Salah arti: 漫画[まんが] berarti komik, tidak masuk akal sebagai bahan baku minuman."
+    ]
   },
   {
     "id": "b37-22",
@@ -722,7 +869,14 @@
       }
     ],
     "answer": 1,
-    "explain": "麦[むぎ] berarti 'gandum, jelai' (bahan dasar pembuatan roti dan bir)."
+    "explain": "麦[むぎ] berarti 'gandum, jelai' (bahan dasar pembuatan roti dan bir).",
+    "quickAnswer": "Roti dan bir terutama dibuat dari gandum/jelai → 「麦[むぎ]」.",
+    "optionExplains": [
+      "Salah bahan: 石油[せきゆ] berarti minyak bumi, bukan bahan pangan roti dan bir.",
+      "Benar: 麦[むぎ] berarti gandum/jelai yang merupakan bahan dasar roti dan bir.",
+      "Salah arti: 空港[くうこう] berarti bandara, bukan bahan pembuatan makanan/minuman.",
+      "Salah arti: 泥棒[どろぼう] berarti pencuri, tidak ada hubungannya dengan bahan roti dan bir."
+    ]
   },
   {
     "id": "b37-23",
@@ -755,7 +909,14 @@
       }
     ],
     "answer": 2,
-    "explain": "石油[せきゆ] berarti 'minyak bumi', yang menjadi bahan baku utama pembuatan plastik."
+    "explain": "石油[せきゆ] berarti 'minyak bumi', yang menjadi bahan baku utama pembuatan plastik.",
+    "quickAnswer": "Plastik umumnya dibuat dari minyak bumi → 「石油[せきゆ]」.",
+    "optionExplains": [
+      "Salah bahan: 麦[むぎ] berarti gandum/jelai, bukan bahan baku utama pembuatan plastik.",
+      "Salah bahan: 米[こめ] berarti beras, bukan bahan industri plastik pada umumnya.",
+      "Benar: 石油[せきゆ] berarti minyak bumi, bahan baku utama pembuatan plastik.",
+      "Salah arti: 人工島[じんこうとう] berarti pulau buatan, bukan material pembuat plastik."
+    ]
   },
   {
     "id": "b37-24",
@@ -788,7 +949,14 @@
       }
     ],
     "answer": 3,
-    "explain": "原料[げんりょう] berarti 'bahan baku' (terutama bahan yang diolah secara kimiawi atau fermentasi sehingga berubah wujud)."
+    "explain": "原料[げんりょう] berarti 'bahan baku' (terutama bahan yang diolah secara kimiawi atau fermentasi sehingga berubah wujud).",
+    "quickAnswer": "Anggur adalah bahan baku (yang diolah/difermentasi) untuk wine → 「原料[げんりょう]」.",
+    "optionExplains": [
+      "Salah arti: 漫画[まんが] berarti komik, bukan istilah untuk bahan baku wine.",
+      "Salah arti: 空港[くうこう] berarti bandara, tidak nyambung dengan buah anggur pada wine.",
+      "Salah arti: 建築家[けんちくか] berarti arsitek, bukan bahan baku minuman.",
+      "Benar: 原料[げんりょう] berarti bahan baku (yang diolah hingga berubah wujud, seperti anggur menjadi wine)."
+    ]
   },
   {
     "id": "b37-25",
@@ -821,7 +989,14 @@
       }
     ],
     "answer": 0,
-    "explain": "デート berarti 'berkencan / kencan'. Sering dipasangkan dengan 「誘[さそ]います」 (mengajak kencan)."
+    "explain": "デート berarti 'berkencan / kencan'. Sering dipasangkan dengan 「誘[さそ]います」 (mengajak kencan).",
+    "quickAnswer": "Mengajak pacar berkencan di hari Minggu → 「デートに 誘[さそ]おう」.",
+    "optionExplains": [
+      "Benar: デート berarti kencan, berpasangan alami dengan 「彼女[かのじょ]を デートに 誘[さそ]います」.",
+      "Salah arti: レポート berarti laporan tertulis, tidak cocok sebagai tujuan mengajak pacar.",
+      "Salah arti: デザイン berarti desain, tidak lazim sebagai ajakan Minggu bersama pacar.",
+      "Salah arti: コピー berarti salinan/fotokopi, tidak masuk akal untuk konteks mengajak pacar."
+    ]
   },
   {
     "id": "b37-26",
@@ -854,7 +1029,14 @@
       }
     ],
     "answer": 1,
-    "explain": "泥棒[どろぼう] berarti 'pencuri, maling'. Di sini digunakan dalam pola pasif dirugikan 「泥棒[どろぼう]に 入[はい]られて」 (kemasukan pencuri)."
+    "explain": "泥棒[どろぼう] berarti 'pencuri, maling'. Di sini digunakan dalam pola pasif dirugikan 「泥棒[どろぼう]に 入[はい]られて」 (kemasukan pencuri).",
+    "quickAnswer": "Rumah kemasukan pencuri dan uang dicuri → 「泥棒[どろぼう]に 入[はい]られて」.",
+    "optionExplains": [
+      "Salah arti: 建築家[けんちくか] berarti arsitek, tidak mencuri uang pada malam hari.",
+      "Benar: 泥棒[どろぼう] berarti pencuri/maling; pola 泥棒[どろぼう]に 入[はい]られました berarti kemalingan.",
+      "Salah arti: 科学者[かがくしゃ] berarti ilmuwan, tidak sesuai konteks pencurian uang.",
+      "Salah arti: 警官[けいかん] berarti polisi, justru pihak yang menindak kejahatan, bukan pencuri."
+    ]
   },
   {
     "id": "b37-27",
@@ -887,7 +1069,14 @@
       }
     ],
     "answer": 2,
-    "explain": "警官[けいかん] berarti 'petugas polisi' (yang menegur atau memarahi pelanggar aturan lalu lintas)."
+    "explain": "警官[けいかん] berarti 'petugas polisi' (yang menegur atau memarahi pelanggar aturan lalu lintas).",
+    "quickAnswer": "Berboncengan berdua di sepeda ditegur oleh petugas polisi → 「警官[けいかん]に 叱[しか]られました」.",
+    "optionExplains": [
+      "Salah arti: 泥棒[どろぼう] berarti pencuri, tidak memarahi pelanggar aturan lalu lintas sepeda.",
+      "Salah arti: 科学者[かがくしゃ] berarti ilmuwan, tidak bertugas menegur pelanggar lalu lintas.",
+      "Benar: 警官[けいかん] berarti petugas polisi yang menegur pengendara yang melanggar aturan.",
+      "Salah arti: 建築家[けんちくか] berarti arsitek, bukan penegak aturan lalu lintas di jalan."
+    ]
   },
   {
     "id": "b37-28",
@@ -920,7 +1109,14 @@
       }
     ],
     "answer": 3,
-    "explain": "建築家[けんちくか] berarti 'arsitek' (perancang bangunan). Selalu berpasangan dengan 「設計[せっけい]します」."
+    "explain": "建築家[けんちくか] berarti 'arsitek' (perancang bangunan). Selalu berpasangan dengan 「設計[せっけい]します」.",
+    "quickAnswer": "Hotel yang indah dirancang oleh arsitek terkenal → 「建築家[けんちくか]によって 設計[せっけい]されました」.",
+    "optionExplains": [
+      "Salah profesi: 科学者[かがくしゃ] adalah ilmuwan, bukan perancang bangunan hotel.",
+      "Salah profesi: 警官[けいかん] adalah petugas polisi, tidak merancang gedung hotel.",
+      "Salah arti: 泥棒[どろぼう] adalah pencuri, bukan perancang bangunan.",
+      "Benar: 建築家[けんちくか] berarti arsitek yang merancang (設計[せっけい]する) gedung hotel."
+    ]
   },
   {
     "id": "b37-29",
@@ -953,7 +1149,14 @@
       }
     ],
     "answer": 0,
-    "explain": "科学者[かがくしゃ] berarti 'ilmuwan'. Sering berpasangan dengan kata kerja 「発見[はっけん]します」 atau 「発明[はつめい]します」."
+    "explain": "科学者[かがくしゃ] berarti 'ilmuwan'. Sering berpasangan dengan kata kerja 「発見[はっけん]します」 atau 「発明[はつめい]します」.",
+    "quickAnswer": "Obat baru dikembangkan dan ditemukan oleh ilmuwan Jepang → 「科学者[かがくしゃ]」.",
+    "optionExplains": [
+      "Benar: 科学者[かがくしゃ] berarti ilmuwan/peneliti yang mengembangkan dan menemukan obat baru.",
+      "Salah profesi: 建築家[けんちくか] berarti arsitek (perancang gedung), bukan penemu obat medis.",
+      "Salah profesi: 警官[けいかん] berarti petugas polisi, tidak mengembangkan obat baru.",
+      "Salah arti: 泥棒[どろぼう] berarti pencuri, tidak ada hubungannya dengan riset obat."
+    ]
   },
   {
     "id": "b37-30",
@@ -986,7 +1189,14 @@
       }
     ],
     "answer": 1,
-    "explain": "漫画[まんが] berarti 'komik' (salah satu produk budaya Jepang yang banyak diterjemahkan dan dibaca di seluruh dunia)."
+    "explain": "漫画[まんが] berarti 'komik' (salah satu produk budaya Jepang yang banyak diterjemahkan dan dibaca di seluruh dunia).",
+    "quickAnswer": "Karya bacaan Jepang yang mendunia bagi anak muda maupun beragam kalangan adalah 「漫画[まんが]」 (komik).",
+    "optionExplains": [
+      "Salah arti: 原料[げんりょう] berarti bahan baku, bukan sesuatu yang dibaca (読[よ]まれて います).",
+      "Benar: 漫画[まんが] berarti komik, sesuai dengan kata kerja 「読[よ]まれて います」 (dibaca di dunia).",
+      "Salah arti: 石油[せきゆ] berarti minyak bumi, bukan bahan bacaan.",
+      "Salah arti: 人工島[じんこうとう] berarti pulau buatan, tidak cocok dengan kata kerja membaca."
+    ]
   },
   {
     "id": "b37-31",
@@ -1019,7 +1229,14 @@
       }
     ],
     "answer": 2,
-    "explain": "世界中[せかいじゅう] dibentuk dari 世界 (dunia) + 中[じゅう] (di seluruh), berarti 'di seluruh dunia'."
+    "explain": "世界中[せかいじゅう] dibentuk dari 世界 (dunia) + 中[じゅう] (di seluruh), berarti 'di seluruh dunia'.",
+    "quickAnswer": "Anime populer di seluruh dunia memakai 「世界中[せかいじゅう]で」.",
+    "optionExplains": [
+      "Salah konteks: 人工島[じんこうとう] berarti pulau buatan, terlalu sempit dan bukan ungkapan popularitas global.",
+      "Salah konteks: 空港[くうこう] berarti bandara, tidak sesuai konteks popularitas anime secara luas.",
+      "Benar: 世界中[せかいじゅう] berarti di seluruh dunia (世界 + 中[じゅう]), cocok untuk popularitas anime.",
+      "Salah arti: 原料[げんりょう] berarti bahan baku, bukan nama wilayah/tempat."
+    ]
   },
   {
     "id": "b37-32",
@@ -1052,7 +1269,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Akhiran 「～中[じゅう]」 dibaca じゅう ketika berarti 'di seluruh (area/waktu)', misalnya 「日本中[にほんじゅう]」 (di seluruh Jepang), bukan ちゅう."
+    "explain": "Akhiran 「～中[じゅう]」 dibaca じゅう ketika berarti 'di seluruh (area/waktu)', misalnya 「日本中[にほんじゅう]」 (di seluruh Jepang), bukan ちゅう.",
+    "quickAnswer": "Akhiran 「～中」 berarti 'di seluruh area' dibaca じゅう → 「日本中[にほんじゅう]」.",
+    "optionExplains": [
+      "Salah bacaan: 中 pada akhiran 'di seluruh...' tidak dibaca なか.",
+      "Salah bacaan: ちゅう berarti 'sedang berlangsung', sedangkan 'di seluruh wilayah' dibaca じゅう.",
+      "Salah partikel ganda: Sudah ada partikel に setelah celah, sehingga tambahan で menjadi ganda tidak gramatikal.",
+      "Benar: 日本中[にほんじゅう] (dibaca nihonjuu) berarti di seluruh Jepang, menyambung tepat ke partikel に."
+    ]
   },
   {
     "id": "b37-33",
@@ -1084,7 +1308,14 @@
       }
     ],
     "answer": 0,
-    "explain": "空港[くうこう] berarti 'bandara' (muncul dalam dialog Edisi 2 Bab 37 tentang Bandara Kansai)."
+    "explain": "空港[くうこう] berarti 'bandara' (muncul dalam dialog Edisi 2 Bab 37 tentang Bandara Kansai).",
+    "quickAnswer": "Tempat naik pesawat ke luar negeri adalah bandara → 「空港[くうこう]」 (muncul di Kaiwa Ed. 2 Bab 37).",
+    "optionExplains": [
+      "Benar: 空港[くうこう] berarti bandara, tempat penumpang naik pesawat untuk pergi ke luar negeri.",
+      "Salah tempat: 工場[こうじょう] berarti pabrik, bukan tempat keberangkatan pesawat.",
+      "Salah tempat: 美術館[びじゅつかん] berarti museum seni, bukan terminal pesawat.",
+      "Salah tempat: 図書館[としょかん] berarti perpustakaan, bukan tempat naik pesawat."
+    ]
   },
   {
     "id": "b37-34",
@@ -1116,7 +1347,14 @@
       }
     ],
     "answer": 1,
-    "explain": "人工島[じんこうとう] (人工 = buatan manusia + 島 = pulau) berarti 'pulau buatan' yang dibuat dengan mereklamasi laut."
+    "explain": "人工島[じんこうとう] (人工 = buatan manusia + 島 = pulau) berarti 'pulau buatan' yang dibuat dengan mereklamasi laut.",
+    "quickAnswer": "Pulau yang dibuat dengan menguruk laut disebut pulau buatan → 「人工島[じんこうとう]」 (Ed. 2).",
+    "optionExplains": [
+      "Salah arti: 自然島 berarti pulau alami, kebalikan dari pulau hasil reklamasi laut.",
+      "Benar: 人工島[じんこうとう] berarti pulau buatan manusia (人工 = buatan + 島 = pulau).",
+      "Salah istilah: 工業島 tidak dipakai di kosakata Bab 37 untuk definisi pulau reklamasi.",
+      "Salah istilah: 観光島 berarti pulau wisata, tidak mendefinisikan pulau hasil pengurukan laut."
+    ]
   },
   {
     "id": "b37-35",
@@ -1149,7 +1387,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「よかったですね」 digunakan untuk ikut merasa lega dan bersyukur atas kabar baik yang dialami lawan bicara."
+    "explain": "「よかったですね」 digunakan untuk ikut merasa lega dan bersyukur atas kabar baik yang dialami lawan bicara.",
+    "quickAnswer": "Merespons kabar baik (dompet hilang sudah ketemu) memakai 「よかったですね」.",
+    "optionExplains": [
+      "Salah nuansa: ざんねんですね ('sayang sekali') dipakai untuk kabar buruk/kecewa, padahal dompetnya sudah ditemukan.",
+      "Salah nuansa: たいへんですね ('berat sekali ya') untuk simpati atas kesulitan, bukan kabar lega.",
+      "Benar: よかったですね ('syukurlah ya!') dipakai untuk ikut senang dan lega atas kabar baik lawan bicara.",
+      "Salah fungsi: すみません dipakai untuk meminta maaf atau memanggil, bukan merespons kabar baik teman."
+    ]
   },
   {
     "id": "b37-36",
@@ -1182,7 +1427,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Golongan I mengubah vokal -i sebelum ます menjadi -a + れます: 「書[か]きます」 (ki -> ka) → 「書[か]かれます」."
+    "explain": "Golongan I mengubah vokal -i sebelum ます menjadi -a + れます: 「書[か]きます」 (ki -> ka) → 「書[か]かれます」.",
+    "quickAnswer": "Pasif Gol. I 「書[か]きます」: ubah vokal ki → ka + れます = 「書[か]かれます」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I tidak menempelkan られます langsung pada stem-ます (書[か]きられます salah).",
+      "Salah bentuk: 書[か]けます adalah bentuk potensial ('bisa menulis'), bukan bentuk pasif.",
+      "Salah bentuk: 書[か]かせます adalah bentuk kausatif ('menyuruh menulis'), bukan pasif.",
+      "Benar: Golongan I mengubah bunyi -i menjadi -a lalu + れます → 書[か]きます menjadi 書[か]かれます."
+    ]
   },
   {
     "id": "b37-37",
@@ -1215,7 +1467,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「踏[ふ]みます」 adalah Golongan I: mi → ma + れます = 「踏[ふ]まれます」."
+    "explain": "「踏[ふ]みます」 adalah Golongan I: mi → ma + れます = 「踏[ふ]まれます」.",
+    "quickAnswer": "Pasif Gol. I 「踏[ふ]みます」: mi → ma + れます = 「踏[ふ]まれます」.",
+    "optionExplains": [
+      "Benar: Golongan I akhiran -みます berubah menjadi -まれます → 踏[ふ]まれます ('diinjak').",
+      "Salah konjugasi: Stem-ます + られます hanya untuk Golongan II, bukan Golongan I seperti 踏[ふ]みます.",
+      "Salah bentuk: 踏[ふ]められます tidak baku (mencampur potensial 踏める dengan られる).",
+      "Salah bentuk: 踏[ふ]みれます bukan bentuk pasif yang valid dalam bahasa Jepang."
+    ]
   },
   {
     "id": "b37-38",
@@ -1248,7 +1507,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「叱[しか]ります」 (Golongan I): ri → ra + れます = 「叱[しか]られます」."
+    "explain": "「叱[しか]ります」 (Golongan I): ri → ra + れます = 「叱[しか]られます」.",
+    "quickAnswer": "Pasif Gol. I 「叱[しか]ります」: ri → ra + れます = 「叱[しか]られます」.",
+    "optionExplains": [
+      "Salah konjugasi: Tidak boleh memakai stem-ます + られます pada Golongan I (叱[しか]りられます salah).",
+      "Benar: Golongan I akhiran -ります berubah menjadi -られます → 叱[しか]られます ('dimarahi').",
+      "Salah bentuk: 叱[しか]れます adalah bentuk potensial ('bisa memarahi'), bukan bentuk pasif.",
+      "Salah bentuk: 叱[しか]らせます adalah bentuk kausatif ('membuat/menyuruh memarahi'), bukan pasif."
+    ]
   },
   {
     "id": "b37-39",
@@ -1281,7 +1547,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「頼[たの]みます」 (Golongan I): mi → ma + れます = 「頼[たの]まれます」."
+    "explain": "「頼[たの]みます」 (Golongan I): mi → ma + れます = 「頼[たの]まれます」.",
+    "quickAnswer": "Pasif Gol. I 「頼[たの]みます」: mi → ma + れます = 「頼[たの]まれます」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I tidak menempelkan られます pada stem 頼[たの]み.",
+      "Salah bentuk: 頼[たの]めます adalah bentuk potensial ('bisa meminta tolong'), bukan bentuk pasif.",
+      "Benar: Golongan I akhiran -みます berubah menjadi -まれます → 頼[たの]まれます ('dimintai tolong').",
+      "Salah konjugasi: Vokal i berubah ke vokal a (ma), bukan vokal o (頼[たの]もれます salah)."
+    ]
   },
   {
     "id": "b37-40",
@@ -1314,7 +1587,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「壊[こわ]します」 (Golongan I): shi → sa + れます = 「壊[こわ]されます」."
+    "explain": "「壊[こわ]します」 (Golongan I): shi → sa + れます = 「壊[こわ]されます」.",
+    "quickAnswer": "Pasif Gol. I 「壊[こわ]します」: shi → sa + れます = 「壊[こわ]されます」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I tidak memakai pola stem-ます + られます (壊[こわ]しられます salah).",
+      "Salah bentuk: 壊[こわ]せます adalah bentuk potensial ('bisa merusak'), bukan bentuk pasif.",
+      "Salah konjugasi: Pengubahan tidak berangkat dari bentuk kamus す + られます.",
+      "Benar: Golongan I akhiran -します berubah menjadi -されます → 壊[こわ]されます ('dirusak')."
+    ]
   },
   {
     "id": "b37-41",
@@ -1347,7 +1627,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「汚[よご]します」 (Golongan I): shi → sa + れます = 「汚[よご]されます」."
+    "explain": "「汚[よご]します」 (Golongan I): shi → sa + れます = 「汚[よご]されます」.",
+    "quickAnswer": "Pasif Gol. I 「汚[よご]します」: shi → sa + れます = 「汚[よご]されます」.",
+    "optionExplains": [
+      "Benar: Golongan I akhiran -します berubah menjadi -されます → 汚[よご]されます ('dikotori').",
+      "Salah konjugasi: Stem-ます + られます hanya untuk Golongan II, bukan Golongan I 汚[よご]します.",
+      "Salah bentuk: 汚[よご]せます adalah bentuk potensial ('bisa mengotori'), bukan bentuk pasif.",
+      "Salah bentuk: 「汚[よご]せられます」 adalah bentuk yang salah (campuran potensial/pasif)."
+    ]
   },
   {
     "id": "b37-42",
@@ -1380,7 +1667,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja Golongan I yang berakhiran 「-います」 (tanpa konsonan sebelum i) berubah menjadi 「-われます」 (bukan -あれます): 「誘[さそ]います」 → 「誘[さそ]われます」."
+    "explain": "Kata kerja Golongan I yang berakhiran 「-います」 (tanpa konsonan sebelum i) berubah menjadi 「-われます」 (bukan -あれます): 「誘[さそ]います」 → 「誘[さそ]われます」.",
+    "quickAnswer": "Gol. I akhiran -います wajib berubah menjadi -わ + れます → 「誘[さそ]われます」.",
+    "optionExplains": [
+      "Salah konjugasi: Akhiran -います tidak pernah berubah menjadi -あれます, melainkan -われます.",
+      "Benar: Aturan khusus Golongan I berakhiran -います adalah i → wa + れます → 誘[さそ]われます.",
+      "Salah konjugasi: Golongan I tidak menempelkan られます pada stem 誘[さそ]い.",
+      "Salah bentuk: 誘[さそ]えます adalah bentuk potensial ('bisa mengajak'), bukan pasif."
+    ]
   },
   {
     "id": "b37-43",
@@ -1413,7 +1707,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Sama seperti 「買[か]います → 買[か]われます」, kata kerja 「行[おこな]います」 berubah menjadi 「行[おこな]われます」 (i → wa + れます)."
+    "explain": "Sama seperti 「買[か]います → 買[か]われます」, kata kerja 「行[おこな]います」 berubah menjadi 「行[おこな]われます」 (i → wa + れます).",
+    "quickAnswer": "Gol. I akhiran -います 「行[おこな]います」 berubah menjadi -われます → 「行[おこな]われます」.",
+    "optionExplains": [
+      "Salah konjugasi: Tidak boleh menjadi 行[おこな]あれます; vokal -います wajib memakai わ.",
+      "Salah konjugasi: Stem-ます + られます tidak berlaku untuk kata kerja Golongan I.",
+      "Benar: Seperti 買[か]います → 買[か]われます, akhiran -います berubah menjadi -われます → 行[おこな]われます.",
+      "Salah bentuk: 行[おこな]えます adalah bentuk potensial ('bisa melaksanakan'), bukan pasif."
+    ]
   },
   {
     "id": "b37-44",
@@ -1446,7 +1747,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「使[つか]います」 (Golongan I berakhiran -います) → 「使[つか]われます」 (dipakai / digunakan). Jangan tertukar dengan bentuk potensial 「使[つか]えます」 (bisa memakai)."
+    "explain": "「使[つか]います」 (Golongan I berakhiran -います) → 「使[つか]われます」 (dipakai / digunakan). Jangan tertukar dengan bentuk potensial 「使[つか]えます」 (bisa memakai).",
+    "quickAnswer": "Pasif Gol. I 「使[つか]います」 adalah 「使[つか]われます」 (digunakan), bukan potensial 「使[つか]えます」.",
+    "optionExplains": [
+      "Salah konjugasi: Akhiran -います tidak berubah menjadi -あれます, wajib -われます.",
+      "Salah konjugasi: Golongan I tidak menambahkan られます ke stem 使[つか]い.",
+      "Salah bentuk: 使[つか]えます adalah bentuk potensial ('bisa memakai'), bukan bentuk pasif ('dipakai').",
+      "Benar: Golongan I akhiran -います berubah menjadi -われます → 使[つか]われます ('digunakan')."
+    ]
   },
   {
     "id": "b37-45",
@@ -1479,7 +1787,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「盗[と]ります」 (Golongan I) berakhiran り, sehingga ri → ra + れます = 「盗[と]られます」."
+    "explain": "「盗[と]ります」 (Golongan I) berakhiran り, sehingga ri → ra + れます = 「盗[と]られます」.",
+    "quickAnswer": "Pasif Gol. I 「盗[と]ります」: ri → ra + れます = 「盗[と]られます」.",
+    "optionExplains": [
+      "Benar: Golongan I akhiran -ります berubah menjadi -られます → 盗[と]られます ('dicuri').",
+      "Salah konjugasi: Golongan I tidak menempelkan られます pada stem 盗[と]り.",
+      "Salah bentuk: 盗[と]れます adalah bentuk potensial ('bisa mencuri/mengambil'), bukan pasif.",
+      "Salah konjugasi: Bunyi -り berubah menjadi -ら, tidak perlu menyelipkan わ."
+    ]
   },
   {
     "id": "b37-46",
@@ -1512,7 +1827,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Semua kata kerja Golongan II cukup mengganti ます dengan られます: 「褒[ほ]めます」 → 「褒[ほ]められます」."
+    "explain": "Semua kata kerja Golongan II cukup mengganti ます dengan られます: 「褒[ほ]めます」 → 「褒[ほ]められます」.",
+    "quickAnswer": "Pasif Gol. II 「褒[ほ]めます」: ganti ます dengan られます → 「褒[ほ]められます」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan II tidak mengubah vokal e menjadi a (褒[ほ]まられます salah).",
+      "Benar: Semua kata kerja Golongan II membentuk pasif dengan mengganti ます menjadi られます → 褒[ほ]められます.",
+      "Salah bentuk: 褒[ほ]めれます adalah bentuk potensial ら抜き tidak baku, bukan pasif.",
+      "Salah kata: 褒[ほ]まります bukan konjugasi baku untuk kata kerja transitif 褒[ほ]めます."
+    ]
   },
   {
     "id": "b37-47",
@@ -1544,7 +1866,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「埋[う]め 立[た]てます」 adalah Golongan II, sehingga bentuk pasifnya adalah 「埋[う]め 立[た]てられます」 (direklamasi / diuruk)."
+    "explain": "「埋[う]め 立[た]てます」 adalah Golongan II, sehingga bentuk pasifnya adalah 「埋[う]め 立[た]てられます」 (direklamasi / diuruk).",
+    "quickAnswer": "Pasif Gol. II 「埋[う]め 立[た]てます」: ganti ます dengan られます → 「埋[う]め 立[た]てられます」.",
+    "optionExplains": [
+      "Salah konjugasi: Kata kerja Golongan II tidak mengubah vokal e menjadi a.",
+      "Salah bentuk: 埋[う]め 立[た]てれます adalah bentuk ら抜き (potensial non-baku), bukan pasif.",
+      "Benar: Golongan II mengganti ます dengan られます → 埋[う]め 立[た]てられます ('direklamasi').",
+      "Salah bentuk: 埋[う]め 立[た]てさせます adalah bentuk kausatif ('menyuruh mereklamasi'), bukan pasif."
+    ]
   },
   {
     "id": "b37-48",
@@ -1577,7 +1906,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「見[み]ます」 termasuk Golongan II: ganti ます menjadi られます → 「見[み]られます」 ('dilihat / ketahuan')."
+    "explain": "「見[み]ます」 termasuk Golongan II: ganti ます menjadi られます → 「見[み]られます」 ('dilihat / ketahuan').",
+    "quickAnswer": "Pasif Gol. II 「見[み]ます」: ganti ます dengan られます → 「見[み]られます」.",
+    "optionExplains": [
+      "Salah bentuk: 見[み]れます adalah bentuk potensial kasual (ら抜き), bukan pasif baku.",
+      "Salah konjugasi: Golongan II tidak menyisipkan わ (見[み]われます salah).",
+      "Salah konjugasi: Golongan II tidak mengubah stem み menjadi ま (見[み]まられます salah).",
+      "Benar: 見[み]ます adalah Golongan II sehingga bentuk pasifnya menjadi 見[み]られます ('dilihat/ketahuan')."
+    ]
   },
   {
     "id": "b37-49",
@@ -1610,7 +1946,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk Golongan III, 「します」 selalu berubah menjadi 「されます」. Jadi 「招待[しょうたい]します」 → 「招待[しょうたい]されます」."
+    "explain": "Untuk Golongan III, 「します」 selalu berubah menjadi 「されます」. Jadi 「招待[しょうたい]します」 → 「招待[しょうたい]されます」.",
+    "quickAnswer": "Pasif Gol. III ～します selalu menjadi ～されます → 「招待[しょうたい]されます」.",
+    "optionExplains": [
+      "Salah konjugasi: します tidak membentuk pasif dengan menempelkan られます pada し.",
+      "Salah konjugasi: Tidak pernah berubah menjadi せられます pada bentuk pasif modern.",
+      "Benar: Golongan III します selalu berubah menjadi されます → 招待[しょうたい]されます ('diundang').",
+      "Salah konjugasi: Pasif します tidak berasal dari bentuk kamus す + られます."
+    ]
   },
   {
     "id": "b37-50",
@@ -1643,7 +1986,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pada Golongan III, 「来[き]ます」 berubah bunyi menjadi 「来[こ]られます」 (koraremasu), bukan kiraremasu."
+    "explain": "Pada Golongan III, 「来[き]ます」 berubah bunyi menjadi 「来[こ]られます」 (koraremasu), bukan kiraremasu.",
+    "quickAnswer": "Pasif Gol. III 「来[き]ます」 dibaca 「来[こ]られます」 (koraremasu).",
+    "optionExplains": [
+      "Salah bacaan: Pada bentuk pasif, kanji 来 tidak dibaca き (きられます berasal dari 着[き]ます atau 切[き]ります).",
+      "Salah bacaan: Bunyi く dipakai untuk bentuk kamus 来[く]る, bukan bentuk pasif.",
+      "Salah bacaan: Kanji 来 tidak pernah dibaca か pada konjugasi pasif.",
+      "Benar: Golongan III 来[き]ます memiliki bacaan khusus bentuk pasif: 来[こ]られます (koraremasu)."
+    ]
   },
   {
     "id": "b37-51",
@@ -1676,7 +2026,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Semua bentuk pasif (「読[よ]まれます」) berperilaku seperti Golongan II, sehingga bentuk-て adalah 「読[よ]まれて」 (dibaca secara luas hingga kini)."
+    "explain": "Semua bentuk pasif (「読[よ]まれます」) berperilaku seperti Golongan II, sehingga bentuk-て adalah 「読[よ]まれて」 (dibaca secara luas hingga kini).",
+    "quickAnswer": "Semua kata kerja pasif bersifat Gol. II, jadi bentuk-て dari 「読[よ]まれます」 adalah 「読[よ]まれて」.",
+    "optionExplains": [
+      "Benar: Karena bentuk pasif berperilaku sebagai Golongan II, stem 読[よ]まれ langsung ditambah て → 読[よ]まれて.",
+      "Salah konjugasi: Golongan II tidak mengalami perubahan っ seperti Golongan I.",
+      "Salah suara: 読[よ]んで adalah bentuk-て aktif ('membaca'), tidak cocok dengan subjek buku (小説).",
+      "Salah konjugasi: Golongan II tidak pernah menyisipkan っ sebelum て (読[よ]まれって salah)."
+    ]
   },
   {
     "id": "b37-52",
@@ -1709,7 +2066,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena 「使[つか]われます」 menjadi kata kerja Golongan II, bentuk negatifnya cukup melepas ます dan menggantinya dengan ない: 「使[つか]われない」."
+    "explain": "Karena 「使[つか]われます」 menjadi kata kerja Golongan II, bentuk negatifnya cukup melepas ます dan menggantinya dengan ない: 「使[つか]われない」.",
+    "quickAnswer": "Bentuk pasif bersifat Gol. II, jadi bentuk ない dari 「使[つか]われます」 adalah 「使[つか]われない」.",
+    "optionExplains": [
+      "Salah konjugasi: Tidak perlu menambahkan られ lagi di atas bentuk yang sudah pasif (使[つか]わられ salah).",
+      "Benar: Pasif 使[つか]われます bersifat Golongan II; lepas ます dan ganti ない menjadi 使[つか]われない.",
+      "Salah bentuk: 使[つか]わ adalah pangkal negatif aktif (使[つか]わない = tidak memakai), bukan pasif.",
+      "Salah bentuk: 使[つか]え(ない) adalah negatif potensial ('tidak bisa memakai'), bukan pasif ('tidak dipakai')."
+    ]
   },
   {
     "id": "b37-53",
@@ -1742,7 +2106,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dalam pola pasif langsung 「〈Penerima〉 は 〈Pelaku〉 に 〈V-受身〉」, pelaku aksi (Ibu) ditandai oleh partikel 「に」."
+    "explain": "Dalam pola pasif langsung 「〈Penerima〉 は 〈Pelaku〉 に 〈V-受身〉」, pelaku aksi (Ibu) ditandai oleh partikel 「に」.",
+    "quickAnswer": "Dalam pasif langsung, pelaku aksi (母) ditandai partikel 「に」 → 「母[はは]に 褒[ほ]められました」.",
+    "optionExplains": [
+      "Salah partikel: を menandai objek penderita aktif, bukan pelaku pemberi aksi dalam kalimat pasif.",
+      "Benar: Pola pasif langsung 〈Penerima〉 は 〈Pelaku〉 に 〈V-pasif〉 menandai pelaku (母) dengan partikel に.",
+      "Salah partikel: で menandai tempat/alat/cara, bukan pelaku orang dalam kalimat pasif langsung.",
+      "Salah partikel: が menandai subjek utama kalimat, sedangkan subjek sudah diwakili 「わたしは」."
+    ]
   },
   {
     "id": "b37-54",
@@ -1775,7 +2146,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Subjek kalimat adalah 「カリナさんは」 dan pelaku adalah 「先生[せんせい]に」, sehingga kata kerjanya wajib bentuk pasif 「褒[ほ]められました」."
+    "explain": "Subjek kalimat adalah 「カリナさんは」 dan pelaku adalah 「先生[せんせい]に」, sehingga kata kerjanya wajib bentuk pasif 「褒[ほ]められました」.",
+    "quickAnswer": "Subjek Karina dipuji oleh guru seni (先生[せんせい]に) memakai pasif 「褒[ほ]められました」.",
+    "optionExplains": [
+      "Salah suara/peran: 褒[ほ]めました aktif berarti Karina yang memuji guru, bertentangan dengan penanda pelaku 「先生[せんせい]に」.",
+      "Salah bentuk: 褒[ほ]めさせました adalah kausatif ('menyuruh memuji'), bukan makna 'dipuji'.",
+      "Benar: Dengan subjek penerima 「カリナさんは」 dan pelaku 「先生[せんせい]に」, predikatnya pasif 褒[ほ]められました.",
+      "Salah jenis kalimat: Kalimat diakhiri tanda titik (。), bukan kalimat tanya (か)."
+    ]
   },
   {
     "id": "b37-55",
@@ -1808,7 +2186,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Miller adalah penerima permintaan (ミラーさんは), dan manajer adalah pemberi permintaan (部長[ぶちょう]に), sehingga digunakan bentuk pasif 「頼[たの]まれました」."
+    "explain": "Miller adalah penerima permintaan (ミラーさんは), dan manajer adalah pemberi permintaan (部長[ぶちょう]に), sehingga digunakan bentuk pasif 「頼[たの]まれました」.",
+    "quickAnswer": "Miller dimintai tolong oleh manajer (部長[ぶちょう]に) → pasif 「頼[たの]まれました」.",
+    "optionExplains": [
+      "Salah suara/peran: 頼[たの]みました adalah bentuk aktif ('meminta'), tidak cocok dengan pelaku 「部長[ぶちょう]に」.",
+      "Salah konjugasi: Golongan I 頼[たの]みます tidak berubah menjadi 頼[たの]みられました.",
+      "Salah bentuk: 頼[たの]まされました adalah kausatif-pasif ('terpaksa meminta'), bukan pasif biasa.",
+      "Benar: Miller (penerima) + 部長[ぶちょう]に (pelaku) menuntut bentuk pasif 頼[たの]まれました ('dimintai')."
+    ]
   },
   {
     "id": "b37-56",
@@ -1841,7 +2226,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena pelakunya adalah 「警官[けいかん]に」 (oleh polisi) dan predikatnya pasif 「注意[ちゅうい]されました」 (ditegur/diperingatkan), subjek 「～は」 adalah penerima aksi, yaitu 「わたし」."
+    "explain": "Karena pelakunya adalah 「警官[けいかん]に」 (oleh polisi) dan predikatnya pasif 「注意[ちゅうい]されました」 (ditegur/diperingatkan), subjek 「～は」 adalah penerima aksi, yaitu 「わたし」.",
+    "quickAnswer": "Penerima teguran dari polisi (警官[けいかん]に 注意[ちゅうい]されました) adalah orang → 「わたし」.",
+    "optionExplains": [
+      "Benar: わたしは tepat menjadi subjek penerima teguran dari polisi (警官[けいかん]に 注意[ちゅうい]されました).",
+      "Salah logika: Polisi tidak mungkin ditegur oleh polisi dalam konteks diminta menunjukkan paspor sendiri.",
+      "Salah logika: Kepolisian sebagai institusi tidak ditegur oleh petugas polisi untuk menunjukkan paspor.",
+      "Salah arti: 法律[ほうりつ] berarti hukum/undang-undang, bukan orang yang diminta menunjukkan paspor."
+    ]
   },
   {
     "id": "b37-57",
@@ -1874,7 +2266,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「パーティーに 招待[しょうたい]されました」 berarti 'diundang ke pesta' (pasif langsung dari 招待[しょうたい]します)."
+    "explain": "「パーティーに 招待[しょうたい]されました」 berarti 'diundang ke pesta' (pasif langsung dari 招待[しょうたい]します).",
+    "quickAnswer": "Gupta diundang ke pesta oleh teman (友[とも]だちに) → pasif 「招待[しょうたい]されました」.",
+    "optionExplains": [
+      "Salah suara/peran: 招待[しょうたい]しました bentuk aktif tidak cocok dengan pelaku 「友[とも]だちに」 sebagai pengundang.",
+      "Benar: Pasif langsung 「招待[しょうたい]されました」 berarti diundang ke acara resmi/pesta oleh temannya.",
+      "Salah suara/peran: 誘[さそ]いました adalah bentuk aktif ('mengajak'), padahal Gupta pihak yang diundang.",
+      "Salah arti: 起[お]こされました berarti dibangunkan (dari tidur), tidak nyambung dengan pesta akhir pekan."
+    ]
   },
   {
     "id": "b37-58",
@@ -1907,7 +2306,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「誘[さそ]われました」 adalah bentuk pasif dari 「誘[さそ]います」 (mengajak/mengundang). Watt-san diajak oleh perusahaan Jepang."
+    "explain": "「誘[さそ]われました」 adalah bentuk pasif dari 「誘[さそ]います」 (mengajak/mengundang). Watt-san diajak oleh perusahaan Jepang.",
+    "quickAnswer": "Watt diajak/direkrut oleh perusahaan Jepang → pasif 「誘[さそ]われました」.",
+    "optionExplains": [
+      "Salah suara/peran: 誘[さそ]いました adalah aktif ('mengajak'), tidak cocok dengan pelaku 「会社[かいしゃ]に」.",
+      "Salah suara/peran: 頼[たの]みました adalah aktif ('meminta'), bukan pihak perusahaan yang merekrut Watt.",
+      "Benar: Pasif 誘[さそ]われました ('diajak/diundang') tepat dengan perusahaan sebagai pelaku perekrutan.",
+      "Salah konteks: 叱[しか]られました berarti dimarahi, tidak cocok dengan konteks sebagai guru bahasa Inggris."
+    ]
   },
   {
     "id": "b37-59",
@@ -1940,7 +2346,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena terlambat (遅刻[ちこく]したので), akibat yang tepat adalah dimarahi oleh atasan: 「課長[かちょう]に 叱[しか]られました」."
+    "explain": "Karena terlambat (遅刻[ちこく]したので), akibat yang tepat adalah dimarahi oleh atasan: 「課長[かちょう]に 叱[しか]られました」.",
+    "quickAnswer": "Karena terlambat (遅刻[ちこく]したので), akibatnya dimarahi kepala seksi → 「叱[しか]られました」.",
+    "optionExplains": [
+      "Salah konteks: 褒[ほ]められました berarti dipuji, berlawanan dengan sebab terlambat bekerja.",
+      "Salah konteks: 招待[しょうたい]されました berarti diundang ke pesta, tidak logis sebagai akibat terlambat.",
+      "Salah konteks: 誘[さそ]われました berarti diajak, tidak cocok setelah alasan keterlambatan.",
+      "Benar: Dimarahi oleh kepala seksi (課長[かちょう]に 叱[しか]られました) adalah akibat logis karena terlambat."
+    ]
   },
   {
     "id": "b37-60",
@@ -1973,7 +2386,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Dalam pola pasif dirugikan (迷惑の受身): 「〈Korban〉 は 〈Pelaku〉 に 〈Objek〉 を 〈V-受身〉」. Objek milik korban tetap memakai partikel 「を」!"
+    "explain": "Dalam pola pasif dirugikan (迷惑の受身): 「〈Korban〉 は 〈Pelaku〉 に 〈Objek〉 を 〈V-受身〉」. Objek milik korban tetap memakai partikel 「を」!",
+    "quickAnswer": "Pada pola 迷惑の受身, objek milik korban (パソコン) tetap memakai partikel 「を」.",
+    "optionExplains": [
+      "Benar: Struktur 迷惑の受身 adalah 〈Korban〉 は 〈Pelaku〉 に 〈Milik〉 を 〈V-pasif〉 → パソコンを 壊[こわ]されて.",
+      "Salah partikel: が mengubah komputer menjadi subjek utama, padahal subjek korbannya sudah 「わたしは」.",
+      "Salah partikel: に sudah menandai pelaku (妹[いもうと]に); objek benda yang dirusak tetap memakai を.",
+      "Salah partikel: で menandai tempat atau alat, bukan objek milik korban yang dirusak."
+    ]
   },
   {
     "id": "b37-61",
@@ -2006,7 +2426,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Ungkapan 'kehujanan' dalam bahasa Jepang memakai kalimat pasif dirugikan: 「雨[あめ]に 降[ふ]られました」 (memakai partikel 「に」)."
+    "explain": "Ungkapan 'kehujanan' dalam bahasa Jepang memakai kalimat pasif dirugikan: 「雨[あめ]に 降[ふ]られました」 (memakai partikel 「に」).",
+    "quickAnswer": "Ungkapan 'kehujanan' memakai pasif dirugikan dengan partikel 「に」 → 「雨[あめ]に 降[ふ]られて」.",
+    "optionExplains": [
+      "Salah partikel: 「雨[あめ]が 降[ふ]る」 adalah kalimat aktif netral, sedangkan kalimat pasif dirugikan memakai に.",
+      "Benar: Kejadian alam yang merugikan (kehujanan) memakai pelaku/sumber + に + V-pasif → 雨[あめ]に 降[ふ]られて.",
+      "Salah partikel: 雨[あめ] bukan objek yang dikenai aksi oleh pembicara sehingga tidak memakai を.",
+      "Salah partikel: で berarti sebab/alat/tempat, bukan penanda 'pelaku' hujan dalam kalimat pasif."
+    ]
   },
   {
     "id": "b37-62",
@@ -2039,7 +2466,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Struktur 迷惑の受身 untuk bagian tubuh adalah 「〈Pelaku〉 に 足[あし]を 踏[ふ]まれました」 (bagian tubuh ditandai を, bukan に atau が)."
+    "explain": "Struktur 迷惑の受身 untuk bagian tubuh adalah 「〈Pelaku〉 に 足[あし]を 踏[ふ]まれました」 (bagian tubuh ditandai を, bukan に atau が).",
+    "quickAnswer": "Pola pasif dirugikan bagian tubuh: 「〈Pelaku〉 に 足[あし]を 踏[ふ]まれました」.",
+    "optionExplains": [
+      "Salah partikel & suara: Kaki tidak menginjak (aktif), dan objek milik korban harus memakai を + pasif.",
+      "Salah partikel: Bagian tubuh yang diinjak ditandai を, sedangkan に sudah menandai pelaku (隣[となり]の 人[ひと]に).",
+      "Benar: Struktur 迷惑の受身 yang tepat adalah 「隣[となり]の 人[ひと]に 足[あし]を 踏[ふ]まれました」.",
+      "Salah suara: 踏[ふ]みました adalah aktif ('menginjak'), bertentangan dengan pelaku 「隣[となり]の 人[ひと]に」."
+    ]
   },
   {
     "id": "b37-63",
@@ -2072,7 +2506,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan rasa kecewa karena makanan kita dimakan orang lain, gunakan bentuk pasif Golongan II: 「兄[あに]に 食[た]べられました」."
+    "explain": "Untuk menyatakan rasa kecewa karena makanan kita dimakan orang lain, gunakan bentuk pasif Golongan II: 「兄[あに]に 食[た]べられました」.",
+    "quickAnswer": "Kue dimakan kakak (kecewa/dirugikan) memakai pasif Gol. II → 「食[た]べられました」.",
+    "optionExplains": [
+      "Salah suara/peran: 食[た]べました aktif tidak cocok dengan pelaku 「兄[あに]に」 (oleh kakak).",
+      "Salah bentuk: 食[た]べさせました adalah kausatif ('menyuruh makan'), bukan dirugikan karena dimakan kakak.",
+      "Salah bentuk: 食[た]べれました adalah bentuk ら抜き tidak baku dan bermakna potensial, bukan pasif.",
+      "Benar: Pasif Golongan II 食[た]べられました mengungkapkan rasa kecewa karena kue kita dimakan kakak."
+    ]
   },
   {
     "id": "b37-64",
@@ -2105,7 +2546,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「読[よ]みます」 (Golongan I) menjadi 「読[よ]まれて」 dalam bentuk pasif-て. Dipadukan dengan しまって menegaskan rasa tidak senang."
+    "explain": "「読[よ]みます」 (Golongan I) menjadi 「読[よ]まれて」 dalam bentuk pasif-て. Dipadukan dengan しまって menegaskan rasa tidak senang.",
+    "quickAnswer": "Buku harian dibaca adik (dirugikan + ～てしまいました) → pasif-て 「読[よ]まれて」.",
+    "optionExplains": [
+      "Benar: 読[よ]みます (Gol. I) bentuk pasif-て-nya adalah 読[よ]まれて, menyatakan rasa kesal karena privasi dibaca adik.",
+      "Salah suara: 読[よ]んで adalah bentuk-て aktif, tidak cocok dengan pelaku 「弟[おとうと]に」.",
+      "Salah konjugasi: Golongan I 読[よ]みます tidak pernah membentuk pasif 読[よ]みられて.",
+      "Salah bentuk: 読[よ]ませて adalah kausatif ('membiarkan/menyuruh membaca'), berlawanan dengan rasa marah."
+    ]
   },
   {
     "id": "b37-65",
@@ -2138,7 +2586,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「泣[な]きます」 (Golongan I) → 「泣[な]かれます」 → 「泣[な]かれて」. Dalam bahasa Jepang, kata kerja intransitif bisa menjadi 迷惑の受身 ketika aksi orang lain mengganggu kita."
+    "explain": "「泣[な]きます」 (Golongan I) → 「泣[な]かれます」 → 「泣[な]かれて」. Dalam bahasa Jepang, kata kerja intransitif bisa menjadi 迷惑の受身 ketika aksi orang lain mengganggu kita.",
+    "quickAnswer": "Intransitif 「泣[な]きます」 dapat dibuat pasif dirugikan (迷惑の受身) → 「泣[な]かれて」.",
+    "optionExplains": [
+      "Salah suara: 泣[な]いて adalah aktif ('menangis'), tidak bisa dipasangkan dengan pelaku 「赤[あか]ちゃんに」 sebagai gangguan.",
+      "Benar: Golongan I 泣[な]きます → 泣[な]かれます → bentuk-て 泣[な]かれて ('terganggu oleh tangisan bayi').",
+      "Salah konjugasi: Golongan I 泣[な]きます tidak berubah menjadi 泣[な]きられて.",
+      "Salah bentuk: 泣[な]かされて adalah kausatif-pasif ('dipaksa menangis'), bukan pasif dirugikan."
+    ]
   },
   {
     "id": "b37-66",
@@ -2171,7 +2626,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「来[き]ます」 (Golongan III) dalam bentuk pasif adalah 「来[こ]られます」 → 「来[こ]られて」. Artinya 'kedatangan (orang) sehingga merasa terganggu/repot'."
+    "explain": "「来[き]ます」 (Golongan III) dalam bentuk pasif adalah 「来[こ]られます」 → 「来[こ]られて」. Artinya 'kedatangan (orang) sehingga merasa terganggu/repot'.",
+    "quickAnswer": "Pasif Gol. III 「来[き]ます」 (kedatangan tamu saat sibuk) adalah 「来[こ]られて」.",
+    "optionExplains": [
+      "Salah bacaan: Bentuk pasif 来[き]ます tidak dibaca きられて.",
+      "Salah bacaan: Bentuk pasif 来[き]ます tidak memakai bunyi く (来[く]られて salah).",
+      "Benar: Pasif Golongan III 来[き]ます adalah 来[こ]られます → bentuk-て 来[こ]られて ('kedatangan tamu hingga repot').",
+      "Salah suara: 来[き]て adalah aktif ('datang'), tidak menyatakan nuansa terganggu oleh pelaku 「友[とも]だちに」."
+    ]
   },
   {
     "id": "b37-67",
@@ -2204,7 +2666,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「かばんを 盗[と]られました」 adalah kalimat pasif dirugikan (迷惑の受身) untuk mengungkapkan barang milik kita dicuri."
+    "explain": "「かばんを 盗[と]られました」 adalah kalimat pasif dirugikan (迷惑の受身) untuk mengungkapkan barang milik kita dicuri.",
+    "quickAnswer": "Tas dicuri saat perjalanan memakai pasif dirugikan 「盗[と]られました」.",
+    "optionExplains": [
+      "Salah suara: 盗[と]りました adalah aktif ('saya mencuri tas'), berlawanan dengan maksud kalimat.",
+      "Salah konjugasi: Golongan I 盗[と]ります tidak berubah menjadi 盗[と]りられました.",
+      "Salah bentuk: 盗[と]らされました adalah kausatif-pasif ('dipaksa mencuri'), salah makna.",
+      "Benar: Pasif dirugikan 「かばんを 盗[と]られました」 berarti tas saya dicuri orang."
+    ]
   },
   {
     "id": "b37-68",
@@ -2237,7 +2706,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena ada penanda objek 「ノートを」 dengan nuansa dirugikan (～てしまいました), maka digunakan bentuk pasif transitif 「汚[よご]されて」."
+    "explain": "Karena ada penanda objek 「ノートを」 dengan nuansa dirugikan (～てしまいました), maka digunakan bentuk pasif transitif 「汚[よご]されて」.",
+    "quickAnswer": "Catatan penting jadi terkotori kopi (dirugikan) → pasif transitif 「汚[よご]されて」.",
+    "optionExplains": [
+      "Benar: Karena ada objek partikel を (ノートを) dan penyesalan ～てしまいました, dipakai pasif transitif 汚[よご]されて.",
+      "Salah suara/nuansa: 汚[よご]して adalah aktif ('saya mengotori'), kurang tepat dibanding pasif ketidaksengajaan/kerugian di sini.",
+      "Salah transitivitas: 汚[よご]れて adalah intransitif ('menjadi kotor') yang berpartikel が, tidak cocok dengan 「ノートを」.",
+      "Salah konjugasi: Golongan I 汚[よご]します tidak membentuk 汚[よご]しられて."
+    ]
   },
   {
     "id": "b37-69",
@@ -2270,7 +2746,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Ketika subjeknya adalah benda/karya dan pelaku pencipta/penulisnya (紫式部) disebutkan, wajib memakai 「によって」, bukan 「に」."
+    "explain": "Ketika subjeknya adalah benda/karya dan pelaku pencipta/penulisnya (紫式部) disebutkan, wajib memakai 「によって」, bukan 「に」.",
+    "quickAnswer": "Pelaku pencipta karya sastra (紫式部) dalam kalimat pasif wajib memakai 「によって」.",
+    "optionExplains": [
+      "Salah partikel: Untuk pencipta karya seni/sastra/bangunan dengan subjek benda, tidak memakai に.",
+      "Benar: Karya sastra 『源氏物語』 ditulis oleh penciptanya sehingga wajib memakai penanda 「によって」.",
+      "Salah partikel: で dipakai untuk alat, tempat, atau bahan baku terlihat, bukan penulis novel.",
+      "Salah partikel: から dipakai untuk bahan baku yang berubah wujud atau asal pengiriman, bukan pencipta karya."
+    ]
   },
   {
     "id": "b37-70",
@@ -2303,7 +2786,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Penemu alat/teknologi (発明[はつめい]されました) ditandai dengan 「によって」 meskipun posisinya di awal kalimat."
+    "explain": "Penemu alat/teknologi (発明[はつめい]されました) ditandai dengan 「によって」 meskipun posisinya di awal kalimat.",
+    "quickAnswer": "Penemu teknologi (ライト兄弟) dalam kalimat pasif ditandai dengan 「によって」.",
+    "optionExplains": [
+      "Salah partikel: Penemu teknologi/alat dalam pasif fakta umum tidak ditandai dengan に.",
+      "Salah partikel: を menandai objek, bukan penemu pesawat dalam kalimat pasif.",
+      "Benar: Pencipta/penemu teknologi (Wright Bersaudara) selalu ditandai 「によって」 meski berada di awal kalimat.",
+      "Salah partikel: へ menyatakan arah tujuan, tidak pernah menandai penemu."
+    ]
   },
   {
     "id": "b37-71",
@@ -2336,7 +2826,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Subjek kalimat adalah benda/acara (国際会議), sehingga predikatnya berbentuk pasif fakta umum: 「行[おこな]われます」 (akan dilaksanakan)."
+    "explain": "Subjek kalimat adalah benda/acara (国際会議), sehingga predikatnya berbentuk pasif fakta umum: 「行[おこな]われます」 (akan dilaksanakan).",
+    "quickAnswer": "Subjek acara (国際会議) memakai predikat pasif fakta umum 「行[おこな]われます」.",
+    "optionExplains": [
+      "Salah suara: 行[おこな]います adalah aktif yang memerlukan pelaku manusia, tidak cocok untuk subjek konferensi.",
+      "Salah bentuk: 行[おこな]えます adalah bentuk potensial ('bisa menyelenggarakan'), bukan pasif acara.",
+      "Salah konjugasi: Golongan I berakhiran -います berubah menjadi -われます, bukan -あれます.",
+      "Benar: Untuk acara/kegiatan sebagai subjek kalimat, digunakan pasif fakta umum 行[おこな]われます."
+    ]
   },
   {
     "id": "b37-72",
@@ -2369,7 +2866,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「辞書は ～で 使[つか]われて います」 menyatakan fakta umum bahwa kamus ini digunakan secara luas (subjek benda memakai pasif)."
+    "explain": "「辞書は ～で 使[つか]われて います」 menyatakan fakta umum bahwa kamus ini digunakan secara luas (subjek benda memakai pasif).",
+    "quickAnswer": "Subjek benda (kamus kanji) yang dipakai secara luas memakai pasif 「使[つか]われて います」.",
+    "optionExplains": [
+      "Benar: Subjek benda 「この 漢字[かんじ] 辞典[じてん]は」 memakai pasif berlanjut 使[つか]われて います ('digunakan').",
+      "Salah suara: 使[つか]って います adalah aktif ('sedang memakai'), tidak logis jika subjeknya kamus.",
+      "Salah bentuk: 使[つか]えて います adalah bentuk potensial, bukan fakta pasif 'digunakan di sekolah-sekolah'.",
+      "Salah konjugasi: Golongan I 使[つか]います menjadi 使[つか]われます, bukan 使[つか]あれて."
+    ]
   },
   {
     "id": "b37-73",
@@ -2402,7 +2906,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena subjeknya adalah benda (日本の自動車) dan tujuannya ke luar negeri (～へ), digunakan bentuk pasif 「輸出[ゆしゅつ]されて います」 ('diekspor')."
+    "explain": "Karena subjeknya adalah benda (日本の自動車) dan tujuannya ke luar negeri (～へ), digunakan bentuk pasif 「輸出[ゆしゅつ]されて います」 ('diekspor').",
+    "quickAnswer": "Mobil Jepang diekspor ke Asia dan Amerika (～へ) → 「輸出[ゆしゅつ]されて います」.",
+    "optionExplains": [
+      "Salah suara: 輸出[ゆしゅつ]して います adalah aktif, padahal subjeknya benda 「日本[にほん]の 自動車[じどうしゃ]は」.",
+      "Benar: Subjek produk industri (mobil) memakai bentuk pasif 輸出[ゆしゅつ]されて います ('diekspor ke...').",
+      "Salah arah/arti: 輸入[ゆにゅう]されて berarti diimpor (masuk ke dalam negeri), bertentangan dengan 「アジアや アメリカへ」.",
+      "Salah arti: 翻訳[ほんやく]されて berarti diterjemahkan, tidak cocok dengan subjek mobil."
+    ]
   },
   {
     "id": "b37-74",
@@ -2435,7 +2946,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Novel sebagai subjek benda membutuhkan bentuk pasif: 「翻訳[ほんやく]されました」 ('diterjemahkan')."
+    "explain": "Novel sebagai subjek benda membutuhkan bentuk pasif: 「翻訳[ほんやく]されました」 ('diterjemahkan').",
+    "quickAnswer": "Novel Botchan juga diterjemahkan ke bahasa asing → pasif 「翻訳[ほんやく]されました」.",
+    "optionExplains": [
+      "Salah suara: 翻訳[ほんやく]しました aktif tidak cocok dengan subjek novel 『坊ちゃん』.",
+      "Salah arti: 発見[はっけん]されました berarti ditemukan, tidak cocok dengan tujuan 「外国語[がいこくご]にも」.",
+      "Benar: Subjek buku/novel memakai bentuk pasif 翻訳[ほんやく]されました ('telah diterjemahkan ke bahasa asing').",
+      "Salah arti: 設計[せっけい]されました berarti dirancang (gedung/mesin), bukan diterjemahkan ke bahasa asing."
+    ]
   },
   {
     "id": "b37-75",
@@ -2468,7 +2986,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menanyakan pencipta, penulis, penemu, atau perancang bangunan/karya dalam kalimat pasif, digunakan 「だれによって」."
+    "explain": "Untuk menanyakan pencipta, penulis, penemu, atau perancang bangunan/karya dalam kalimat pasif, digunakan 「だれによって」.",
+    "quickAnswer": "Menanyakan siapa perancang jembatan memakai kata tanya 「だれによって」.",
+    "optionExplains": [
+      "Salah partikel: だれに tidak dipakai untuk menanyakan perancang bangunan atau pencipta karya.",
+      "Salah partikel: だれの menanyakan kepemilikan ('milik siapa'), bukan pelaku perancang pasif.",
+      "Salah partikel: だれで menanyakan jumlah/alat/cara kelompok, bukan perancang dalam pola pasif pencipta.",
+      "Benar: Untuk menanyakan siapa pencipta/perancang dalam kalimat pasif Bab 37, dipakai 「だれによって」."
+    ]
   },
   {
     "id": "b37-76",
@@ -2501,7 +3026,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena gandum mengalami proses fermentasi sehingga wujudnya berubah total menjadi cairan bir, wajib memakai partikel 「から」."
+    "explain": "Karena gandum mengalami proses fermentasi sehingga wujudnya berubah total menjadi cairan bir, wajib memakai partikel 「から」.",
+    "quickAnswer": "Bir dibuat dari gandum (mengalami fermentasi/ubah wujud total) → partikel 「から」.",
+    "optionExplains": [
+      "Benar: Karena gandum difermentasi dan berubah wujud menjadi cairan bir, bahan baku memakai partikel 「から」.",
+      "Salah partikel: で dipakai hanya jika wujud fisik bahan dasarnya masih tampak jelas pada produk akhir.",
+      "Salah partikel: に tidak dipakai untuk menandai bahan baku dalam 「～から/で 作[つく]られます」.",
+      "Salah partikel: を menandai objek langsung kata kerja aktif, bukan bahan baku dalam pasif 作[つく]られます."
+    ]
   },
   {
     "id": "b37-77",
@@ -2534,7 +3066,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Meja dan kursi masih menampakkan wujud/serat kayunya secara fisik, sehingga memakai partikel 「で」."
+    "explain": "Meja dan kursi masih menampakkan wujud/serat kayunya secara fisik, sehingga memakai partikel 「で」.",
+    "quickAnswer": "Meja dan kursi masih menampakkan wujud kayunya → partikel bahan 「で」.",
+    "optionExplains": [
+      "Salah partikel: から dipakai jika bahan baku mengalami perubahan wujud kimia/fermentasi hingga tak terlihat lagi.",
+      "Benar: Wujud dan serat kayu masih tampak jelas pada meja dan kursi, sehingga memakai partikel 「で」.",
+      "Salah partikel: によって dipakai untuk pencipta/perancang karya, bukan bahan pembuat meja.",
+      "Salah partikel: へ menandai arah tujuan, bukan bahan baku."
+    ]
   },
   {
     "id": "b37-78",
@@ -2567,7 +3106,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Berbeda dengan meja kayu (木で作られます), kertas diolah dari bubur kayu sehingga wujud kayunya tidak lagi tampak. Oleh karena itu kertas memakai 「から」!"
+    "explain": "Berbeda dengan meja kayu (木で作られます), kertas diolah dari bubur kayu sehingga wujud kayunya tidak lagi tampak. Oleh karena itu kertas memakai 「から」!",
+    "quickAnswer": "Kertas diolah dari bubur kayu hingga wujud kayunya tak tampak → partikel 「から」.",
+    "optionExplains": [
+      "Salah partikel: Pada selembar kertas, bentuk fisik batang kayu sudah tidak tampak sehingga tidak memakai で.",
+      "Salah partikel: に bukan penanda bahan baku pembuat suatu produk.",
+      "Benar: Karena kayu diproses menjadi bubur kertas dan berubah total wujudnya, kertas memakai partikel 「から」.",
+      "Salah partikel: を menandai objek aktif, bukan bahan baku pada pola 「～から 作[つく]られます」."
+    ]
   },
   {
     "id": "b37-79",
@@ -2600,7 +3146,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Susu cair diolah dan berubah sifat serta wujudnya menjadi keju atau mentega, maka digunakan 「から」."
+    "explain": "Susu cair diolah dan berubah sifat serta wujudnya menjadi keju atau mentega, maka digunakan 「から」.",
+    "quickAnswer": "Susu berubah wujud dan sifat menjadi keju/mentega → partikel bahan 「から」.",
+    "optionExplains": [
+      "Salah partikel: Susu cair tidak lagi tampak sebagai cairan pada keju/mentega, sehingga bukan で.",
+      "Salah partikel: を tidak digunakan untuk menandai bahan dasar pembuatan dalam kalimat pasif.",
+      "Salah partikel: によって hanya untuk pelaku pencipta/penemu, bukan bahan baku makanan.",
+      "Benar: Susu diolah menjadi keju dan mentega dengan perubahan wujud total, maka wajib memakai 「から」."
+    ]
   },
   {
     "id": "b37-80",
@@ -2633,7 +3186,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kayu dan kertas penyusun rumah masih terlihat wujud aslinya sebagai material konstruksi, sehingga digunakan partikel 「で」."
+    "explain": "Kayu dan kertas penyusun rumah masih terlihat wujud aslinya sebagai material konstruksi, sehingga digunakan partikel 「で」.",
+    "quickAnswer": "Rumah tradisional masih menampakkan material kayu dan kertasnya → partikel 「で」.",
+    "optionExplains": [
+      "Benar: Kayu dan kertas pada rumah tradisional tetap terlihat wujud fisiknya sebagai material bangun, jadi memakai 「で」.",
+      "Salah partikel: から dipakai bila bahan mengalami perubahan kimiawi/fisik total seperti kertas dari kayu atau sake dari beras.",
+      "Salah partikel: によって menandai arsitek/pembuatnya, bukan bahan konstruksi rumah.",
+      "Salah partikel: に bukan partikel penanda bahan material bangunan."
+    ]
   },
   {
     "id": "b37-81",
@@ -2665,7 +3225,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dalam Kaiwa Bab 37 Edisi 2, Miller menunjuk bangunan besar yang baru dilihatnya: 「あれが 新[あたら]しい 空港[くうこう]ですか。」 ('Oh, itu bandara barunya ya?')."
+    "explain": "Dalam Kaiwa Bab 37 Edisi 2, Miller menunjuk bangunan besar yang baru dilihatnya: 「あれが 新[あたら]しい 空港[くうこう]ですか。」 ('Oh, itu bandara barunya ya?').",
+    "quickAnswer": "Di Kaiwa Bab 37 (Ed. 2), Miller menunjuk bangunan besar dan bertanya tentang 「空港[くうこう]」 (bandara).",
+    "optionExplains": [
+      "Salah isi dialog: Miller tidak menunjuk stasiun kereta dalam Kaiwa Bab 37.",
+      "Benar: Sesuai dialog Edisi 2 Bab 37, Miller bertanya: 「あっ、あれが 新[あたら]しい 空港[くうこう]ですか。」",
+      "Salah isi dialog: Museum seni tidak dibicarakan oleh Miller dan Sato di Bab 37.",
+      "Salah isi dialog: Perpustakaan bukan objek yang ditunjuk dalam Kaiwa Bab 37."
+    ]
   },
   {
     "id": "b37-82",
@@ -2697,7 +3264,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Sato menjelaskan: 「あの 空港[くうこう]は 海[うみ]を 埋[う]め 立[た]てて 造[つく]られました。」 ('Bandara itu dibangun dengan cara menguruk/mereklamasi laut')."
+    "explain": "Sato menjelaskan: 「あの 空港[くうこう]は 海[うみ]を 埋[う]め 立[た]てて 造[つく]られました。」 ('Bandara itu dibangun dengan cara menguruk/mereklamasi laut').",
+    "quickAnswer": "Sato menjelaskan bandara dibangun dengan menguruk/mereklamasi laut → 「埋[う]め 立[た]てて」.",
+    "optionExplains": [
+      "Salah arti: 泳[およ]いで berarti berenang, tidak mungkin membangun bandara dengan berenang di laut.",
+      "Salah arti: 渡[わた]って berarti menyeberang, bukan cara membangun daratan bandara di laut.",
+      "Benar: Sesuai Kaiwa Bab 37 Ed. 2, Sato menjawab: 「海[うみ]を 埋[う]め 立[た]てて 造[つく]られました。」",
+      "Salah kutipan: 使[つか]って berarti menggunakan, bukan kata kerja reklamasi yang dipakai Sato."
+    ]
   },
   {
     "id": "b37-83",
@@ -2729,7 +3303,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Sebelum 「んですか」, kata kerja wajib berbentuk biasa. Bentuk biasa lampau pasif dari 造ります adalah 「造[つく]られた」."
+    "explain": "Sebelum 「んですか」, kata kerja wajib berbentuk biasa. Bentuk biasa lampau pasif dari 造ります adalah 「造[つく]られた」.",
+    "quickAnswer": "Sebelum 「んですか」 memakai bentuk biasa pasif lampau → 「造[つく]られた」.",
+    "optionExplains": [
+      "Salah suara: 造[つく]った adalah aktif ('membangun'), padahal pembicaraan tentang bandara yang dibangun (pasif).",
+      "Salah bentuk: 造[つく]れる adalah potensial aktif ('bisa membangun'), tidak sesuai fakta selesainya bandara.",
+      "Salah sambungan: 造[つく]られたら adalah bentuk pengandaian ('jika dibangun'), tidak bisa langsung diikuti んですか.",
+      "Benar: Sebelum んですか wajib bentuk biasa; bentuk biasa lampau pasif dari 造ります adalah 造[つく]られた."
+    ]
   },
   {
     "id": "b37-84",
@@ -2761,7 +3342,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sato berkata: 「そうすれば、夜[よる]も 飛行機[ひこうき]が 飛[と]べますし、みんなが 音[おと]で 困[こま]りませんからね。」 (Malam hari pesawat tetap bisa terbang dan warga tidak terganggu kebisingan)."
+    "explain": "Sato berkata: 「そうすれば、夜[よる]も 飛行機[ひこうき]が 飛[と]べますし、みんなが 音[おと]で 困[こま]りませんからね。」 (Malam hari pesawat tetap bisa terbang dan warga tidak terganggu kebisingan).",
+    "quickAnswer": "Alasan bandara dibangun di atas laut: pesawat bisa terbang malam dan warga tidak terganggu suara.",
+    "optionExplains": [
+      "Benar: Sato menjelaskan keuntungannya: 「夜[よる]も 飛行機[ひこうき]が 飛[と]べますし、みんなが 音[おと]で 困[こま]りませんからね。」",
+      "Salah fakta dialog: Pembangkit listrik air laut tidak dibahas dalam Kaiwa Bab 37.",
+      "Salah fakta dialog: Tidak ada pembahasan kapal dan kereta gratis di dialog Bab 37.",
+      "Salah fakta dialog: Ekspor ikan bukan alasan pembangunan bandara di atas laut."
+    ]
   },
   {
     "id": "b37-85",
@@ -2793,7 +3381,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Miller bertanya: 「だれに よって 設計[せっけい]されたんですか。」 ('Oleh siapa bandara itu dirancang?')."
+    "explain": "Miller bertanya: 「だれに よって 設計[せっけい]されたんですか。」 ('Oleh siapa bandara itu dirancang?').",
+    "quickAnswer": "Menanyakan perancang bandara di Kaiwa Bab 37: 「だれに よって 設計[せっけい]されたんですか」.",
+    "optionExplains": [
+      "Salah partikel: Perancang bangunan dalam kalimat pasif tidak memakai 「だれに」.",
+      "Benar: Miller bertanya 「だれに よって 設計[せっけい]されたんですか」 untuk menanyakan arsitek bandara.",
+      "Salah partikel: 「だれで」 tidak menandai arsitek/pencipta dalam kalimat pasif.",
+      "Salah partikel: 「だれが」 dipakai pada kalimat aktif (Siapa yang merancang?), bukan pasif 設計された."
+    ]
   },
   {
     "id": "b37-86",
@@ -2825,7 +3420,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Sato menjawab: 「有名[ゆうめい]な イタリアの 建築家[けんちくか]によって 設計[せっけい]されました。」 (Dirancang oleh arsitek terkenal dari Italia)."
+    "explain": "Sato menjawab: 「有名[ゆうめい]な イタリアの 建築家[けんちくか]によって 設計[せっけい]されました。」 (Dirancang oleh arsitek terkenal dari Italia).",
+    "quickAnswer": "Di Kaiwa Bab 37, bandara tersebut dirancang oleh arsitek terkenal asal Italia (イタリア).",
+    "optionExplains": [
+      "Salah fakta dialog: Bukan arsitek dari Prancis yang disebutkan Sato dalam Kaiwa Bab 37.",
+      "Salah fakta dialog: Amerika bukan negara asal arsitek dalam dialog Bandara Kansai Bab 37.",
+      "Benar: Sato menjawab: 「有名[ゆうめい]な イタリアの 建築家[けんちくか]によって 設計[せっけい]されました。」",
+      "Salah fakta dialog: Jerman tidak disebut sebagai asal arsitek bandara di Kaiwa Bab 37."
+    ]
   },
   {
     "id": "b37-87",
@@ -2857,7 +3459,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Miller berkata: 「今[いま]、世界中[せかいじゅう]から たくさんの 人[ひと]が 利用[りよう]していますね。」 ('Sekarang banyak orang dari seluruh dunia memanfaatkannya ya')."
+    "explain": "Miller berkata: 「今[いま]、世界中[せかいじゅう]から たくさんの 人[ひと]が 利用[りよう]していますね。」 ('Sekarang banyak orang dari seluruh dunia memanfaatkannya ya').",
+    "quickAnswer": "Miller berkomentar bahwa banyak orang dari seluruh dunia (世界中[せかいじゅう]) memakai bandara itu.",
+    "optionExplains": [
+      "Salah fakta dialog: 近所[きんじょ] (lingkungan sekitar) terlalu sempit untuk bandara internasional di dialog.",
+      "Salah fakta dialog: Bandara tidak hanya dipakai orang dari Tokyo saja.",
+      "Salah fakta dialog: Bukan hanya penduduk kota sebelah, melainkan pengunjung internasional.",
+      "Benar: Miller berkata 「今[いま]、世界中[せかいじゅう]から たくさんの 人[ひと]が 利用[りよう]していますね。」"
+    ]
   },
   {
     "id": "b37-88",
@@ -2889,7 +3498,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sato menjelaskan di akhir dialog: 「あそこに 置[お]いて ある 案内[あんない]板[ばん]も、外国[がいこく]人[じん]に わかりやすいために 新[あたら]しく 作[つく]られたんですよ。」"
+    "explain": "Sato menjelaskan di akhir dialog: 「あそこに 置[お]いて ある 案内[あんない]板[ばん]も、外国[がいこく]人[じん]に わかりやすいために 新[あたら]しく 作[つく]られたんですよ。」",
+    "quickAnswer": "Papan petunjuk baru dibuat agar mudah dipahami orang asing → 「外国人[がいこくじん]に わかりやすいために」.",
+    "optionExplains": [
+      "Benar: Sesuai akhir Kaiwa Bab 37, papan petunjuk baru dibuat agar mudah dipahami oleh orang asing.",
+      "Salah fakta dialog: Tidak ada cerita papan lama rusak akibat badai di Kaiwa Bab 37.",
+      "Salah fakta dialog: Papan petunjuk tidak dibuat untuk menulis bahasa Italia saja.",
+      "Salah fakta dialog: Tidak dibahas alasan mematikan lampu pada malam hari."
+    ]
   },
   {
     "id": "b37-89",
@@ -2921,7 +3537,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Sesuai dialog Bab 37: bandara baru itu dibangun dengan mereklamasi laut dan dirancang oleh arsitek terkenal asal Italia, serta beroperasi sampai malam untuk melayani orang dari seluruh dunia."
+    "explain": "Sesuai dialog Bab 37: bandara baru itu dibangun dengan mereklamasi laut dan dirancang oleh arsitek terkenal asal Italia, serta beroperasi sampai malam untuk melayani orang dari seluruh dunia.",
+    "quickAnswer": "Pernyataan sesuai Kaiwa Bab 37: bandara dibangun dengan reklamasi laut dan dirancang arsitek Italia.",
+    "optionExplains": [
+      "Salah fakta: Mereka melihat bandara baru di atas laut, bukan bangunan stasiun tua.",
+      "Benar: Isi dialog menyatakan bandara dibangun dengan mereklamasi laut dan dirancang oleh arsitek Italia.",
+      "Salah fakta: Justru karena di atas laut, pesawat BISA terbang malam hari tanpa mengganggu warga.",
+      "Salah fakta: Bandara itu digunakan oleh banyak orang dari seluruh dunia, bukan hanya orang Jepang."
+    ]
   },
   {
     "id": "b37-90",
@@ -2953,7 +3576,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena berada jauh di atas laut reklamasi, warga tidak terganggu suara bising pesawat (飛行機[ひこうき]の 音[おと]) yang lepas landas dan mendarat pada malam hari."
+    "explain": "Karena berada jauh di atas laut reklamasi, warga tidak terganggu suara bising pesawat (飛行機[ひこうき]の 音[おと]) yang lepas landas dan mendarat pada malam hari.",
+    "quickAnswer": "「音[おと]で 困[こま]りません」 merujuk pada suara bising pesawat → 「飛行機[ひこうき]の 音[おと]」.",
+    "optionExplains": [
+      "Salah konteks: Bukan suara ombak laut yang dikhawatirkan mengganggu warga pada malam hari.",
+      "Salah konteks: Sato membahas operasional penerbangan malam, bukan suara mesin konstruksi.",
+      "Benar: Keuntungan bandara lepas pantai adalah warga tidak terganggu suara pesawat (飛行機[ひこうき]の 音[おと]) saat malam.",
+      "Salah konteks: Pengumuman informasi bandara bukan masalah kebisingan yang dibahas Sato."
+    ]
   },
   {
     "id": "b37-91",
@@ -2986,7 +3616,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「翻訳」 dibaca ほんやく (翻 = ほん, 訳 = やく). Perhatikan bahwa bunyi ん diikuti や tetap terpisah menjadi hon'yaku, bukan honyaku (ほにゃく)."
+    "explain": "「翻訳」 dibaca ほんやく (翻 = ほん, 訳 = やく). Perhatikan bahwa bunyi ん diikuti や tetap terpisah menjadi hon'yaku, bukan honyaku (ほにゃく).",
+    "quickAnswer": "「翻訳」 (terjemahan) dibaca 「ほんやく」 (hon'yaku, bukan honyaku).",
+    "optionExplains": [
+      "Salah bacaan: ん + や pada 翻訳 tetap terpisah sebagai ほん-やく, tidak melebur menjadi ほにゃく.",
+      "Salah dakuten: 翻 dibaca ほん tanpa tenten, bukan ぼん.",
+      "Salah bacaan: 訳 dalam 翻訳 dibaca やく, bukan えき (えき dipakai misalnya pada 駅 'stasiun').",
+      "Benar: 「翻訳」 dibaca ほんやく (翻 = ほん, 訳 = やく)."
+    ]
   },
   {
     "id": "b37-92",
@@ -3019,7 +3656,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「発明」 dibaca はつめい (発 = はつ, 明 = めい, tanpa sokuon っ sebelum ま行)."
+    "explain": "「発明」 dibaca はつめい (発 = はつ, 明 = めい, tanpa sokuon っ sebelum ま行).",
+    "quickAnswer": "「発明」 (ciptaan teknologi) dibaca 「はつめい」 (tanpa konsonan ganda っ).",
+    "optionExplains": [
+      "Benar: 「発明」 dibaca はつめい (発 = はつ, 明 = めい; tidak berubah menjadi っ sebelum ま行).",
+      "Salah sokuon: つ pada 発 tidak berubah menjadi っ di depan huruf ま行 (めい).",
+      "Salah bacaan: 明 pada 発明 dibaca めい, bukan みょう.",
+      "Salah bacaan: 発 tidak boleh menghilangkan bunyi つ menjadi はめい."
+    ]
   },
   {
     "id": "b37-93",
@@ -3052,7 +3696,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「発見」 dibaca はっけん (つ pada 発 berasimilasi menjadi っ di depan か行, berbeda dengan はつめい)."
+    "explain": "「発見」 dibaca はっけん (つ pada 発 berasimilasi menjadi っ di depan か行, berbeda dengan はつめい).",
+    "quickAnswer": "「発見」 (penemuan) dibaca 「はっけん」 (つ berubah menjadi っ sebelum か行).",
+    "optionExplains": [
+      "Salah sokuon: Sebelum 見 (けん, baris か), 発 berubah menjadi はっ, bukan はつ.",
+      "Benar: 「発見」 dibaca はっけん karena bunyi つ pada 発 berasimilasi menjadi っ sebelum けん.",
+      "Salah sokuon & dakuten: 発 harus menjadi はっ, dan 見 dibaca けん tanpa tenten (bukan げん).",
+      "Salah dakuten: 見 pada 発見 dibaca けん tanpa tenten, bukan げん."
+    ]
   },
   {
     "id": "b37-94",
@@ -3085,7 +3736,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「設計」 dibaca せっけい (設 berubah menjadi せっ sebelum 計 = けい)."
+    "explain": "「設計」 dibaca せっけい (設 berubah menjadi せっ sebelum 計 = けい).",
+    "quickAnswer": "「設計」 (rancangan/desain) dibaca 「せっけい」.",
+    "optionExplains": [
+      "Salah sokuon: つ pada 設 berasimilasi menjadi っ di depan けい, bukan せつけい.",
+      "Salah panjang vokal: 計 dibaca けい dengan vokal panjang, bukan け pendek.",
+      "Benar: 「設計」 dibaca せっけい (設 = せっ, 計 = けい).",
+      "Salah dakuten: 設 dibaca せっ tanpa tenten, bukan ぜっ."
+    ]
   },
   {
     "id": "b37-95",
@@ -3118,7 +3776,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「建築家」 dibaca けんちくか (建 = けん, 築 = ちく, 家 = か)."
+    "explain": "「建築家」 dibaca けんちくか (建 = けん, 築 = ちく, 家 = か).",
+    "quickAnswer": "「建築家」 (arsitek) dibaca 「けんちくか」.",
+    "optionExplains": [
+      "Salah dakuten: 築 dibaca ちく tanpa tenten, bukan じく.",
+      "Salah dakuten: 建 dibaca けん tanpa tenten, bukan げん.",
+      "Salah bacaan: Akhiran profesi 家 dibaca か (on'yomi), bukan や.",
+      "Benar: 「建築家」 dibaca けんちくか (建 = けん, 築 = ちく, 家 = か)."
+    ]
   },
   {
     "id": "b37-96",
@@ -3150,7 +3815,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「人工島」 dibaca dengan on'yomi: じんこうとう (人 = じん, 工 = こう, 島 = とう)."
+    "explain": "「人工島」 dibaca dengan on'yomi: じんこうとう (人 = じん, 工 = こう, 島 = とう).",
+    "quickAnswer": "「人工島」 (pulau buatan, Ed. 2) dibaca on'yomi: 「じんこうとう」.",
+    "optionExplains": [
+      "Benar: 「人工島」 memakai bacaan on'yomi seluruhnya: じんこうとう (人 = じん, 工 = こう, 島 = とう).",
+      "Salah bacaan: Dalam gabungan kata ini 人 dibaca じん (bukan にん) dan 島 dibaca とう (bukan しま).",
+      "Salah panjang vokal: 工 dibaca こう panjang, bukan く pendek.",
+      "Salah bacaan: 島 pada kata majemuk 人工島 dibaca on'yomi とう, bukan kun'yomi しま."
+    ]
   },
   {
     "id": "b37-97",
@@ -3183,7 +3855,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Aturan wajib Golongan I berakhiran vokal -います (seperti 買[か]います, 誘[さそ]います, 行[おこな]います) adalah berubah ke わ + れます (「買[か]われます」, 「誘[さそ]われます」, 「行[おこな]われます」)."
+    "explain": "Aturan wajib Golongan I berakhiran vokal -います (seperti 買[か]います, 誘[さそ]います, 行[おこな]います) adalah berubah ke わ + れます (「買[か]われます」, 「誘[さそ]われます」, 「行[おこな]われます」).",
+    "quickAnswer": "Gol. I berakhiran -います wajib berubah menjadi -わ + れます → 「誘[さそ]われます／行[おこな]われます」.",
+    "optionExplains": [
+      "Salah konjugasi: Akhiran -います tidak pernah memakai vokal あ (あれます salah); harus わ.",
+      "Benar: Aturan baku Golongan I -います adalah berubah ke -われます (誘[さそ]われます, 行[おこな]われます).",
+      "Salah konjugasi: Golongan I tidak menempelkan られます pada stem -い.",
+      "Salah konjugasi: Akhiran -えられます tidak terbentuk dari kata kerja -います untuk bentuk pasif."
+    ]
   },
   {
     "id": "b37-98",
@@ -3216,7 +3895,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dalam kalimat pasif dirugikan atau pasif langsung dengan subjek orang (「わたしは 弟[おとうと]に パソコンを 壊[こわ]されました」), pelaku wajib memakai 「に」, BUKAN 「によって」. Partikel 「によって」 hanya untuk pencipta/penemu/perancang karya."
+    "explain": "Dalam kalimat pasif dirugikan atau pasif langsung dengan subjek orang (「わたしは 弟[おとうと]に パソコンを 壊[こわ]されました」), pelaku wajib memakai 「に」, BUKAN 「によって」. Partikel 「によって」 hanya untuk pencipta/penemu/perancang karya.",
+    "quickAnswer": "Pelaku pasif dirugikan oleh orang (弟[おとうと]) wajib memakai 「に」, jadi memakai 「によって」 SALAH.",
+    "optionExplains": [
+      "Salah pilihan (kalimat benar): Pasif langsung subjek orang memakai pelaku + に (先生[せんせい]に) sudah benar.",
+      "Salah pilihan (kalimat benar): Pencipta karya tulis (作家[さっか]) memakai によって sudah tepat.",
+      "Benar (kalimat yang SALAH): Subjek korban manusia + pelaku orang (弟) wajib memakai 「弟[おとうと]に」, bukan 「によって」.",
+      "Salah pilihan (kalimat benar): Penemu teknologi (ベル) memakai によって sudah sesuai aturan Bab 37."
+    ]
   },
   {
     "id": "b37-99",
@@ -3249,7 +3935,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan rasa dirugikan akibat ulah orang lain, bahasa Jepang memakai pola 「〈Korban〉 は 〈Pelaku〉 に 〈Objek〉 を 〈V-受身〉」: 「わたしは 弟[おとうと]に パソコンを 壊[こわ]されました」."
+    "explain": "Untuk menyatakan rasa dirugikan akibat ulah orang lain, bahasa Jepang memakai pola 「〈Korban〉 は 〈Pelaku〉 に 〈Objek〉 を 〈V-受身〉」: 「わたしは 弟[おとうと]に パソコンを 壊[こわ]されました」.",
+    "quickAnswer": "Pola baku 迷惑の受身: 「わたしは 弟[おとうと]に パソコンを 壊[こわ]されました」.",
+    "optionExplains": [
+      "Salah nuansa/pola: Menjadikan benda sebagai subjek dengan によって tidak mengungkapkan nuansa pribadi dirugikan.",
+      "Salah partikel: Pelaku harus ditandai に (bukan を), dan objek barang harus ditandai を (bukan に).",
+      "Salah peran: Susunan ini berarti adik yang menjadi korban dan dirugikan oleh saya, terbalik maknanya.",
+      "Benar: Pola 迷惑の受身 yang tepat menempatkan korban di 「わたしは」, pelaku di 「弟[おとうと]に」, dan barang di 「パソコンを」."
+    ]
   },
   {
     "id": "b37-100",
@@ -3282,6 +3975,13 @@
       }
     ],
     "answer": 0,
-    "explain": "Aturan Bab 37: 「から」 menandai bahan baku yang berubah sifat/wujudnya (gandum → bir, beras → sake, kayu → kertas), sedangkan 「で」 menandai bahan yang wujud fisiknya masih terlihat langsung pada benda jadi (kayu → meja)."
+    "explain": "Aturan Bab 37: 「から」 menandai bahan baku yang berubah sifat/wujudnya (gandum → bir, beras → sake, kayu → kertas), sedangkan 「で」 menandai bahan yang wujud fisiknya masih terlihat langsung pada benda jadi (kayu → meja).",
+    "quickAnswer": "「から」 untuk bahan yang berubah wujud/kimia (bir dari gandum); 「で」 jika wujud bahan masih tampak (meja kayu).",
+    "optionExplains": [
+      "Benar: Kriteria Bab 37 adalah perubahan wujud: berubah total (fermentasi/kimia) memakai から, masih tampak memakai で.",
+      "Salah aturan: Keduanya tidak dibedakan berdasar benda cair vs kayu (kertas dari kayu juga memakai から).",
+      "Salah aturan: Penentu から vs で adalah terlihat tidaknya bahan asli pada produk akhir, bukan mesin vs tangan.",
+      "Salah aturan: Keduanya tidak dapat dipertukarkan sesuka hati; memakai で untuk bir atau から untuk meja kayu salah."
+    ]
   }
 ]

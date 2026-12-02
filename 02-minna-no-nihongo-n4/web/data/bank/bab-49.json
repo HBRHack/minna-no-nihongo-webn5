@@ -30,7 +30,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いらっしゃいます adalah bentuk 尊敬語[そんけいご] (bahasa hormat) dari います (berada/ada), 行[い]きます (pergi), dan 来[き]ます (datang)."
+    "explain": "いらっしゃいます adalah bentuk 尊敬語[そんけいご] (bahasa hormat) dari います (berada/ada), 行[い]きます (pergi), dan 来[き]ます (datang).",
+    "quickAnswer": "Sonkeigo untuk 'ada/berada' atasan adalah 「いらっしゃいます」.",
+    "optionExplains": [
+      "Benar: いらっしゃいます adalah bentuk 尊敬語 dari います ('ada/berada') untuk subjek atasan (社長).",
+      "Salah: おっしゃいます adalah bentuk 尊敬語 dari 言います ('berkata'), tidak bermakna berada di ruangan.",
+      "Salah: なさいます adalah bentuk 尊敬語 dari します ('melakukan').",
+      "Salah: ご存じです adalah bentuk 尊敬語 dari 知っています ('mengetahui')."
+    ]
   },
   {
     "id": "b49-02",
@@ -63,7 +70,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk tindakan 'datang' (来[き]ます) yang dilakukan oleh guru/atasan, gunakan kata kerja Sonkeigo いらっしゃいます."
+    "explain": "Untuk tindakan 'datang' (来[き]ます) yang dilakukan oleh guru/atasan, gunakan kata kerja Sonkeigo いらっしゃいます.",
+    "quickAnswer": "Sonkeigo untuk 'datang' atau 'pergi' guru/atasan adalah 「いらっしゃいます」.",
+    "optionExplains": [
+      "Salah: 召し上がります adalah Sonkeigo untuk 食べます/飲みます ('makan/minum').",
+      "Benar: いらっしゃいます adalah Sonkeigo untuk 来ます ('datang') maupun 行きます/います.",
+      "Salah: ご覧になります adalah Sonkeigo untuk 見ます ('melihat').",
+      "Salah: くださいます adalah Sonkeigo untuk くれます ('memberi kepada saya')."
+    ]
   },
   {
     "id": "b49-03",
@@ -96,7 +110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "召[め]し 上[あ]がります adalah bentuk 尊敬語[そんけいご] dari 食[た]べます (makan) dan 飲[の]みます (minum)."
+    "explain": "召[め]し 上[あ]がります adalah bentuk 尊敬語[そんけいご] dari 食[た]べます (makan) dan 飲[の]みます (minum).",
+    "quickAnswer": "Sonkeigo untuk makan dan minum adalah 「召し上がります」.",
+    "optionExplains": [
+      "Salah: おっしゃいます berarti 'berkata' (hormat untuk 言います).",
+      "Salah: なさいます berarti 'melakukan' (hormat untuk します).",
+      "Benar: 召し上がります adalah bentuk 尊敬語 dari 食べます ('makan') dan 飲みます ('minum').",
+      "Salah: 過ごします berarti 'menghabiskan (waktu)', bukan bentuk hormat untuk makan."
+    ]
   },
   {
     "id": "b49-04",
@@ -129,7 +150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "召[め]し 上[あ]がります dipakai untuk menanyakan atau menyebut tindakan makan maupun minum lawan bicara atau tamu secara hormat."
+    "explain": "召[め]し 上[あ]がります dipakai untuk menanyakan atau menyebut tindakan makan maupun minum lawan bicara atau tamu secara hormat.",
+    "quickAnswer": "Menanyakan minuman tamu secara hormat memakai 「召し上がりますか」.",
+    "optionExplains": [
+      "Salah: ご覧になります berarti 'melihat/menonton', bukan minum.",
+      "Salah: ご存じです berarti 'mengetahui', tidak cocok untuk memilih teh atau kopi.",
+      "Salah: いらっしゃいます berarti 'ada/pergi/datang', bukan minum.",
+      "Benar: 召し上がります mencakup makan dan minum secara hormat untuk tamu."
+    ]
   },
   {
     "id": "b49-05",
@@ -162,7 +190,14 @@
       }
     ],
     "answer": 0,
-    "explain": "おっしゃいます adalah bentuk 尊敬語[そんけいご] dari 言[い]います (berkata). Bentuk lampau sopannya adalah おっしゃいました."
+    "explain": "おっしゃいます adalah bentuk 尊敬語[そんけいご] dari 言[い]います (berkata). Bentuk lampau sopannya adalah おっしゃいました.",
+    "quickAnswer": "Sonkeigo untuk 'berkata' (言います) adalah 「おっしゃいます」.",
+    "optionExplains": [
+      "Benar: おっしゃいます (lampau: おっしゃいました) adalah Sonkeigo dari 言います ('berkata').",
+      "Salah: なさい berasal dari なさいます ('melakukan'), bukan berpasangan dengan 何と ('berkata apa').",
+      "Salah: いらっしゃい berasal dari いらっしゃいます ('ada/pergi/datang').",
+      "Salah: ください berasal dari くださいます ('memberi'), tidak cocok dengan 何と."
+    ]
   },
   {
     "id": "b49-06",
@@ -195,7 +230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「～と おっしゃいました」 berarti '(beliau) mengatakan bahwa ～', bentuk hormat dari 「～と 言[い]いました」."
+    "explain": "「～と おっしゃいました」 berarti '(beliau) mengatakan bahwa ～', bentuk hormat dari 「～と 言[い]いました」.",
+    "quickAnswer": "Mengutip ucapan atasan secara hormat: 「～と おっしゃいました」.",
+    "optionExplains": [
+      "Salah: ご存じでした berarti 'mengetahui', tidak mengutip kalimat langsung 「～」と.",
+      "Benar: ～と おっしゃいました adalah bentuk Sonkeigo dari ～と 言いました.",
+      "Salah: 召し上がりました berarti 'makan/minum'.",
+      "Salah: 勤めました berarti 'bekerja di perusahaan', bukan 'berkata'."
+    ]
   },
   {
     "id": "b49-07",
@@ -228,7 +270,14 @@
       }
     ],
     "answer": 2,
-    "explain": "なさいます adalah bentuk 尊敬語[そんけいご] dari します (melakukan). Untuk hobi/aktivitas atasan seperti ゴルフ, dipakai ゴルフを なさいます."
+    "explain": "なさいます adalah bentuk 尊敬語[そんけいご] dari します (melakukan). Untuk hobi/aktivitas atasan seperti ゴルフ, dipakai ゴルフを なさいます.",
+    "quickAnswer": "Sonkeigo untuk 'melakukan' (します) adalah 「なさいます」.",
+    "optionExplains": [
+      "Salah: いらっしゃいます berarti 'ada/pergi/datang', tidak mengambil objek ゴルフを.",
+      "Salah: おっしゃいます berarti 'berkata', tidak cocok dengan ゴルフを.",
+      "Benar: なさいます adalah Sonkeigo dari します → ゴルフを なさいます.",
+      "Salah: ご覧になります berarti 'melihat/menonton', bukan bermain golf."
+    ]
   },
   {
     "id": "b49-08",
@@ -261,7 +310,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「どう なさいますか」 adalah bentuk hormat dari 「どう しますか」 (bagaimana rencana Anda melakukannya / akan berbuat apa)."
+    "explain": "「どう なさいますか」 adalah bentuk hormat dari 「どう しますか」 (bagaimana rencana Anda melakukannya / akan berbuat apa).",
+    "quickAnswer": "「どう なさいますか」 = bentuk hormat dari 「どう しますか」.",
+    "optionExplains": [
+      "Salah: ご存じですか berarti 'apakah tahu?', kurang sesuai dengan kata tanya どう ('bagaimana melakukan').",
+      "Salah: 召し上がります berarti 'makan/minum', tidak cocok untuk persiapan rapat.",
+      "Salah: 寄ります berarti 'mampir', bukan bentuk hormat rencana tindakan.",
+      "Benar: どう なさいますか menanyakan rencana/tindakan atasan secara hormat."
+    ]
   },
   {
     "id": "b49-09",
@@ -294,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ご 覧[らん]に なります adalah bentuk 尊敬語[そんけいご] dari 見[み]ます (melihat/membaca secara sepintas)."
+    "explain": "ご 覧[らん]に なります adalah bentuk 尊敬語[そんけいご] dari 見[み]ます (melihat/membaca secara sepintas).",
+    "quickAnswer": "Sonkeigo untuk 'melihat/membaca' (見ます) adalah 「ご覧になります」.",
+    "optionExplains": [
+      "Benar: ご覧になりました adalah bentuk lampau Sonkeigo dari 見ました ('sudah melihat brosur').",
+      "Salah: ご存じでした berarti 'mengetahui', tidak cocok dengan もう パンフレットを.",
+      "Salah: おっしゃいました berarti 'berkata'.",
+      "Salah: いらっしゃいました berarti 'ada/pergi/datang' (intransitif, tidak memakai を)."
+    ]
   },
   {
     "id": "b49-10",
@@ -327,7 +390,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk menggantikan テレビを 見[み]ました pada atasan atau guru, digunakan ご 覧[らん]に なりました."
+    "explain": "Untuk menggantikan テレビを 見[み]ました pada atasan atau guru, digunakan ご 覧[らん]に なりました.",
+    "quickAnswer": "Menonton acara TV untuk guru secara hormat memakai 「ご覧になりました」.",
+    "optionExplains": [
+      "Salah: 召し上がりました berarti 'makan/minum', bukan menonton TV.",
+      "Benar: ご覧になりました adalah Sonkeigo dari 見ました untuk acara berita TV.",
+      "Salah: なさいました berarti 'melakukan', kurang spesifik untuk menonton berita.",
+      "Salah: お勤めでした berarti 'bekerja di perusahaan'."
+    ]
   },
   {
     "id": "b49-11",
@@ -360,7 +430,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ご 存[ぞん]じです adalah bentuk 尊敬語[そんけいご] dari 知[し]っています (mengetahui/kenal). Diikuti partikel を atau が."
+    "explain": "ご 存[ぞん]じです adalah bentuk 尊敬語[そんけいご] dari 知[し]っています (mengetahui/kenal). Diikuti partikel を atau が.",
+    "quickAnswer": "Sonkeigo untuk 'mengetahui' (知っています) adalah 「ご存じです」.",
+    "optionExplains": [
+      "Salah: おっしゃいます berarti 'berkata'.",
+      "Salah: なさいます berarti 'melakukan'.",
+      "Benar: ご存じですか adalah bentuk 尊敬語 dari 知っていますか ('apakah mengetahui alamat rumah guru?').",
+      "Salah: いらっしゃいます berarti 'ada/pergi/datang' (intransitif, tidak mengambil objek 住所を)."
+    ]
   },
   {
     "id": "b49-12",
@@ -393,7 +470,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ご 存[ぞん]じです berpola seperti kata benda + です, sehingga bentuk negatifnya adalah ご 存[ぞん]じでは ありません (bukan ×ご存じません)."
+    "explain": "ご 存[ぞん]じです berpola seperti kata benda + です, sehingga bentuk negatifnya adalah ご 存[ぞん]じでは ありません (bukan ×ご存じません).",
+    "quickAnswer": "Negatif 「ご存じです」 adalah 「ご存じでは ありません」 (bukan ご存じません).",
+    "optionExplains": [
+      "Salah: ご存じません adalah bentuk yang salah (ご存じ bukan verba berakhiran -ます).",
+      "Salah: Tidak ada bentuk ご存じていません.",
+      "Salah: お知りになりません tidak dipakai sebagai bentuk hormat 知っています.",
+      "Benar: ご存じ diperlakukan seperti kata benda + です → negatifnya ご存じでは ありません."
+    ]
   },
   {
     "id": "b49-13",
@@ -426,7 +510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "勤[つと]めます (Golongan II) berarti bekerja/berdinas di suatu instansi atau perusahaan, dan selalu memakai partikel に (銀行[ぎんこう]に 勤[つと]めて います)."
+    "explain": "勤[つと]めます (Golongan II) berarti bekerja/berdinas di suatu instansi atau perusahaan, dan selalu memakai partikel に (銀行[ぎんこう]に 勤[つと]めて います).",
+    "quickAnswer": "「会社/銀行に 勤めて います」 = bekerja di instansi/perusahaan.",
+    "optionExplains": [
+      "Benar: 勤めて (dari 勤めます, Gol. II) dipakai dengan に untuk menyatakan bekerja di bank.",
+      "Salah: 過ごして berarti 'menghabiskan (waktu)', bukan bekerja di bank.",
+      "Salah: 掛けて berarti 'duduk (di kursi)', bukan bekerja.",
+      "Salah: 寄って berarti 'mampir sejenak'."
+    ]
   },
   {
     "id": "b49-14",
@@ -459,7 +550,14 @@
       }
     ],
     "answer": 1,
-    "explain": "お 勤[つと]めに なって います adalah bentuk hormat dari 勤[つと]めて います (sedang bekerja di suatu perusahaan)."
+    "explain": "お 勤[つと]めに なって います adalah bentuk hormat dari 勤[つと]めて います (sedang bekerja di suatu perusahaan).",
+    "quickAnswer": "Bentuk hormat 'sedang bekerja di mana?': 「どちらに お勤めに なって いますか」.",
+    "optionExplains": [
+      "Salah: 休んでいます berarti sedang beristirahat/libur, tidak memakai bentuk biasa untuk lawan bicara.",
+      "Benar: お勤めに なっています adalah Sonkeigo dari 勤めています ('sedang bekerja di').",
+      "Salah: 掛けています berarti sedang duduk atau menelepon/memasang.",
+      "Salah: 受けています berarti sedang menerima/mengikuti (ujian/suntikan)."
+    ]
   },
   {
     "id": "b49-15",
@@ -492,7 +590,14 @@
       }
     ],
     "answer": 2,
-    "explain": "休[やす]みます pada Bab 49 juga dipakai dalam arti 'beristirahat / tidur' (sering muncul dalam bentuk hormat お 休[やす]みに なります / お 休[やす]み ください)."
+    "explain": "休[やす]みます pada Bab 49 juga dipakai dalam arti 'beristirahat / tidur' (sering muncul dalam bentuk hormat お 休[やす]みに なります / お 休[やす]み ください).",
+    "quickAnswer": "「休みます」 = beristirahat / tidur (santai di rumah).",
+    "optionExplains": [
+      "Salah: 勤めます berarti bekerja di kantor, berlawanan konteks dengan istirahat setelah lembur.",
+      "Salah: 挨拶します berarti memberi salam.",
+      "Benar: 休みます berarti beristirahat di rumah dengan tenang.",
+      "Salah: 寄ります berarti mampir sejenak."
+    ]
   },
   {
     "id": "b49-16",
@@ -525,7 +630,14 @@
       }
     ],
     "answer": 3,
-    "explain": "椅子[いす]に 掛[か]けます berarti 'duduk di kursi'. Dalam bahasa sopan untuk mempersilakan tamu, digunakan 「どうぞ お 掛[か]け ください」."
+    "explain": "椅子[いす]に 掛[か]けます berarti 'duduk di kursi'. Dalam bahasa sopan untuk mempersilakan tamu, digunakan 「どうぞ お 掛[か]け ください」.",
+    "quickAnswer": "「お 掛け ください」 = silakan duduk (dari 椅子に 掛けます).",
+    "optionExplains": [
+      "Salah: 過ごし berasal dari 過ごします ('menghabiskan waktu').",
+      "Salah: 寄り berasal dari 寄ります ('mampir').",
+      "Salah: 勤め berasal dari 勤めます ('bekerja di').",
+      "Benar: 掛け (dari 椅子に 掛けます) dalam pola お+Vます+ください → お掛けください ('silakan duduk')."
+    ]
   },
   {
     "id": "b49-17",
@@ -558,7 +670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "過[す]ごします (bentuk kamus: 過[す]ごす) berarti 'menghabiskan waktu/hari/liburan' di suatu tempat atau dengan cara tertentu."
+    "explain": "過[す]ごします (bentuk kamus: 過[す]ごす) berarti 'menghabiskan waktu/hari/liburan' di suatu tempat atau dengan cara tertentu.",
+    "quickAnswer": "「過ごします」 = menghabiskan waktu/liburan dengan cara tertentu.",
+    "optionExplains": [
+      "Benar: 過ごす (bentuk kamus dari 過ごします) berarti menghabiskan liburan musim panas dengan tenang.",
+      "Salah: 勤める berarti bekerja di instansi.",
+      "Salah: 掛ける berarti duduk di kursi atau menelepon.",
+      "Salah: 寄る berarti mampir sejenak."
+    ]
   },
   {
     "id": "b49-18",
@@ -591,7 +710,14 @@
       }
     ],
     "answer": 1,
-    "explain": "寄[よ]ります (Golongan I) berarti 'mampir sejenak' di sela-sela perjalanan, memakai partikel に (銀行[ぎんこう]に 寄[よ]ります)."
+    "explain": "寄[よ]ります (Golongan I) berarti 'mampir sejenak' di sela-sela perjalanan, memakai partikel に (銀行[ぎんこう]に 寄[よ]ります).",
+    "quickAnswer": "「銀行に 寄ります」 = mampir sejenak ke bank di tengah perjalanan.",
+    "optionExplains": [
+      "Salah: 掛けます berarti duduk di kursi.",
+      "Benar: 寄ります (Gol. I) berarti mampir sejenak ke bank dalam perjalanan ke stasiun.",
+      "Salah: 過ごします berarti menghabiskan waktu.",
+      "Salah: 勤めます berarti bekerja di perusahaan/bank secara tetap."
+    ]
   },
   {
     "id": "b49-19",
@@ -624,7 +750,14 @@
       }
     ],
     "answer": 2,
-    "explain": "挨拶[あいさつ] (～を します) berarti 'memberi salam / menyapa'. Di Jepang, sapaan pagi sangat penting di tempat kerja."
+    "explain": "挨拶[あいさつ] (～を します) berarti 'memberi salam / menyapa'. Di Jepang, sapaan pagi sangat penting di tempat kerja.",
+    "quickAnswer": "「挨拶を します」 = memberi salam / menyapa.",
+    "optionExplains": [
+      "Salah: 貿易 berarti perdagangan internasional.",
+      "Salah: 受賞 berarti menerima penghargaan.",
+      "Benar: 挨拶 berarti salam sapaan yang diucapkan kepada atasan dan rekan kerja.",
+      "Salah: 会場 berarti tempat acara."
+    ]
   },
   {
     "id": "b49-20",
@@ -657,7 +790,14 @@
       }
     ],
     "answer": 3,
-    "explain": "灰皿[はいざら] berarti 'asbak' (gabungan 灰[はい] 'abu' + 皿[さら] 'piring', mengalami rendaku menjadi ざら)."
+    "explain": "灰皿[はいざら] berarti 'asbak' (gabungan 灰[はい] 'abu' + 皿[さら] 'piring', mengalami rendaku menjadi ざら).",
+    "quickAnswer": "「灰皿」 = asbak (di ruang merokok).",
+    "optionExplains": [
+      "Salah: 旅館 adalah penginapan tradisional Jepang.",
+      "Salah: 作品 berarti karya seni/sastra.",
+      "Salah: 講師 berarti dosen/instruktur seminar.",
+      "Benar: 灰皿 adalah asbak yang dicari di ruang merokok (喫煙室)."
+    ]
   },
   {
     "id": "b49-21",
@@ -690,7 +830,14 @@
       }
     ],
     "answer": 0,
-    "explain": "旅館[りょかん] adalah penginapan bergaya tradisional Jepang yang umumnya memiliki kamar tatami, futon, dan pemandian air panas."
+    "explain": "旅館[りょかん] adalah penginapan bergaya tradisional Jepang yang umumnya memiliki kamar tatami, futon, dan pemandian air panas.",
+    "quickAnswer": "「旅館」 = penginapan tradisional Jepang (tatami & onsen).",
+    "optionExplains": [
+      "Benar: 旅館 adalah penginapan tradisional Jepang dengan kamar tatami dan pemandian air panas.",
+      "Salah: 会場 berarti gedung/tempat acara.",
+      "Salah: 貿易 berarti perdagangan internasional.",
+      "Salah: 灰皿 adalah asbak."
+    ]
   },
   {
     "id": "b49-22",
@@ -723,7 +870,14 @@
       }
     ],
     "answer": 1,
-    "explain": "会場[かいじょう] berarti 'tempat acara / lokasi pertemuan/lomba'."
+    "explain": "会場[かいじょう] berarti 'tempat acara / lokasi pertemuan/lomba'.",
+    "quickAnswer": "「会場」 = tempat berlangsungnya acara / lomba.",
+    "optionExplains": [
+      "Salah: バス停 adalah halte bus.",
+      "Benar: 大会の 会場 berarti lokasi berlangsungnya lomba pidato.",
+      "Salah: 作家 berarti pengarang/penulis.",
+      "Salah: 旅館 adalah penginapan tradisional."
+    ]
   },
   {
     "id": "b49-23",
@@ -756,7 +910,14 @@
       }
     ],
     "answer": 2,
-    "explain": "バス 停[てい] adalah kependekan dari バス停留所[ていりゅうじょ] yang berarti 'halte bus'."
+    "explain": "バス 停[てい] adalah kependekan dari バス停留所[ていりゅうじょ] yang berarti 'halte bus'.",
+    "quickAnswer": "「バス停」 = halte bus (tempat menunggu bus).",
+    "optionExplains": [
+      "Salah: 会場 berarti tempat acara.",
+      "Salah: 貿易 berarti perdagangan internasional.",
+      "Benar: バス停 berarti halte bus tempat menunggu bus sambil memakai payung.",
+      "Salah: 灰皿 adalah asbak."
+    ]
   },
   {
     "id": "b49-24",
@@ -789,7 +950,14 @@
       }
     ],
     "answer": 3,
-    "explain": "貿易[ぼうえき] berarti 'perdagangan internasional (ekspor-impor antarnegara)'."
+    "explain": "貿易[ぼうえき] berarti 'perdagangan internasional (ekspor-impor antarnegara)'.",
+    "quickAnswer": "「貿易」 = perdagangan internasional antarnegara (ekspor-impor).",
+    "optionExplains": [
+      "Salah: 挨拶 berarti salam sapaan.",
+      "Salah: 作品 berarti karya seni/sastra.",
+      "Salah: 受賞 berarti penerimaan penghargaan.",
+      "Benar: 貿易 berarti perdagangan internasional antara Jepang dan Indonesia."
+    ]
   },
   {
     "id": "b49-25",
@@ -822,7 +990,14 @@
       }
     ],
     "answer": 0,
-    "explain": "～様[さま] adalah gelar panggilan hormat (lebih sopan daripada ～さん), dipakai untuk pelanggan (お 客[きゃく] 様[さま]), surat resmi, dan tamu."
+    "explain": "～様[さま] adalah gelar panggilan hormat (lebih sopan daripada ～さん), dipakai untuk pelanggan (お 客[きゃく] 様[さま]), surat resmi, dan tamu.",
+    "quickAnswer": "「～様」 = gelar panggilan sangat sopan (お客様 = pelanggan terhormat).",
+    "optionExplains": [
+      "Benar: 様 adalah akhiran hormat yang lebih sopan dari さん → お客様.",
+      "Salah: 停 adalah akhiran kata 'halte/berhenti' (seperti バス停).",
+      "Salah: 師 adalah akhiran profesi/guru (seperti 講師/医師).",
+      "Salah: 家 adalah akhiran profesi/ahli (seperti 作家/小説家)."
+    ]
   },
   {
     "id": "b49-26",
@@ -855,7 +1030,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「N の 帰[かえ]りに」 berarti 'saat perjalanan pulang dari N' (seperti 会社[かいしゃ]の 帰[かえ]りに / 学校[がっこう]の 帰[かえ]りに)."
+    "explain": "「N の 帰[かえ]りに」 berarti 'saat perjalanan pulang dari N' (seperti 会社[かいしゃ]の 帰[かえ]りに / 学校[がっこう]の 帰[かえ]りに).",
+    "quickAnswer": "「N の 帰りに」 = dalam perjalanan pulang dari N.",
+    "optionExplains": [
+      "Salah: たまに berarti sesekali, tidak disambung dengan 会社の.",
+      "Benar: 会社の 帰りに berarti dalam perjalanan pulang dari kantor lalu mampir ke toko buku.",
+      "Salah: ちっとも selalu berpasangan dengan kalimat negatif ('sama sekali tidak').",
+      "Salah: 世界的に berarti secara mendunia."
+    ]
   },
   {
     "id": "b49-27",
@@ -888,7 +1070,14 @@
       }
     ],
     "answer": 2,
-    "explain": "たまに berarti 'sesekali / kadang-kadang sekali' (frekuensinya lebih jarang daripada ときどき)."
+    "explain": "たまに berarti 'sesekali / kadang-kadang sekali' (frekuensinya lebih jarang daripada ときどき).",
+    "quickAnswer": "「たまに」 = sesekali / sekali-sekali (lebih jarang dari ときどき).",
+    "optionExplains": [
+      "Salah: ちっとも harus diikuti kata kerja negatif, sedangkan kalimat ini positif (食べます).",
+      "Salah: 遠慮なく berarti tanpa sungkan-sungkan.",
+      "Benar: たまに berarti sesekali makan di restoran ketika sibuk.",
+      "Salah: 世界的に berarti secara mendunia."
+    ]
   },
   {
     "id": "b49-28",
@@ -921,7 +1110,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ちっとも selalu diikuti kalimat negatif (～ません / ～ない) dan berarti 'sama sekali tidak / sedikit pun tidak'."
+    "explain": "ちっとも selalu diikuti kalimat negatif (～ません / ～ない) dan berarti 'sama sekali tidak / sedikit pun tidak'.",
+    "quickAnswer": "「ちっとも + V-ません/ない」 = sama sekali tidak ~.",
+    "optionExplains": [
+      "Salah: たまに berarti sesekali (umumnya kalimat positif).",
+      "Salah: 遠慮なく berarti jangan sungkan-sungkan.",
+      "Salah: ゆっくり berarti pelan-pelan/santai, tidak sesuai konteks demam tak kunjung turun.",
+      "Benar: ちっとも berpasangan dengan bentuk negatif 下がりません ('sama sekali tidak turun')."
+    ]
   },
   {
     "id": "b49-29",
@@ -954,7 +1150,14 @@
       }
     ],
     "answer": 0,
-    "explain": "遠慮[えんりょ]なく berasal dari 遠慮[えんりょ] (segan/sungkan) + なく (tanpa), berarti 'jangan sungkan-sungkan / silakan ambil sesuka hati'."
+    "explain": "遠慮[えんりょ]なく berasal dari 遠慮[えんりょ] (segan/sungkan) + なく (tanpa), berarti 'jangan sungkan-sungkan / silakan ambil sesuka hati'.",
+    "quickAnswer": "「遠慮なく」 = tanpa sungkan-sungkan / silakan ambil leluasa.",
+    "optionExplains": [
+      "Benar: 遠慮なく 召し上がってください berarti silakan dinikmati tanpa sungkan-sungkan.",
+      "Salah: ちっとも berpasangan dengan kalimat negatif ('sama sekali tidak').",
+      "Salah: たまに berarti sesekali.",
+      "Salah: 帰りに berarti dalam perjalanan pulang."
+    ]
   },
   {
     "id": "b49-30",
@@ -987,7 +1190,14 @@
       }
     ],
     "answer": 1,
-    "explain": "講師[こうし] berarti 'dosen, instruktur, atau pengajar seminar/kursus'."
+    "explain": "講師[こうし] berarti 'dosen, instruktur, atau pengajar seminar/kursus'.",
+    "quickAnswer": "「講師」 = dosen / instruktur / pembicara seminar.",
+    "optionExplains": [
+      "Salah: 作家 berarti pengarang/penulis karya sastra.",
+      "Benar: セミナーの 講師 berarti instruktur/pembicara seminar bahasa Jepang.",
+      "Salah: 受賞 berarti menerima penghargaan.",
+      "Salah: 作品 berarti karya seni/tulisan."
+    ]
   },
   {
     "id": "b49-31",
@@ -1020,7 +1230,14 @@
       }
     ],
     "answer": 2,
-    "explain": "作家[さっか] berarti 'pengarang atau penulis novel/karya sastra'."
+    "explain": "作家[さっか] berarti 'pengarang atau penulis novel/karya sastra'.",
+    "quickAnswer": "「作家」 = pengarang / penulis novel atau karya sastra.",
+    "optionExplains": [
+      "Salah: 講師 berarti instruktur/pembicara seminar.",
+      "Salah: 会場 berarti tempat berlangsungnya acara.",
+      "Benar: 小説の 作家 berarti pengarang/penulis novel populer di Jepang.",
+      "Salah: 貿易 berarti perdagangan internasional."
+    ]
   },
   {
     "id": "b49-32",
@@ -1053,7 +1270,14 @@
       }
     ],
     "answer": 3,
-    "explain": "作品[さくひん] berarti 'karya', baik karya tulis (novel, puisi), karya seni lukis, maupun film."
+    "explain": "作品[さくひん] berarti 'karya', baik karya tulis (novel, puisi), karya seni lukis, maupun film.",
+    "quickAnswer": "「作品」 = karya (seni lukis, sastra, film).",
+    "optionExplains": [
+      "Salah: 挨拶 berarti salam sapaan.",
+      "Salah: 灰皿 adalah asbak.",
+      "Salah: 旅館 adalah penginapan tradisional Jepang.",
+      "Benar: 画家の 作品 berarti karya lukisan dari pelukis tersebut di museum."
+    ]
   },
   {
     "id": "b49-33",
@@ -1086,7 +1310,14 @@
       }
     ],
     "answer": 0,
-    "explain": "受賞[じゅしょう]します berarti 'menerima penghargaan/hadiah'. Kanji 受[じゅ] (menerima) + 賞[しょう] (penghargaan)."
+    "explain": "受賞[じゅしょう]します berarti 'menerima penghargaan/hadiah'. Kanji 受[じゅ] (menerima) + 賞[しょう] (penghargaan).",
+    "quickAnswer": "「賞を 受賞します」 = menerima penghargaan.",
+    "optionExplains": [
+      "Benar: 受賞しました berarti menerima penghargaan terbaik di festival film internasional.",
+      "Salah: 挨拶 berarti memberi salam, tidak berpasangan dengan 賞を.",
+      "Salah: 貿易 berarti perdagangan.",
+      "Salah: 遠慮 berarti sikap sungkan/menahan diri."
+    ]
   },
   {
     "id": "b49-34",
@@ -1119,7 +1350,14 @@
       }
     ],
     "answer": 1,
-    "explain": "世界的[せかいてき]に berarti 'secara mendunia / secara global'."
+    "explain": "世界的[せかいてき]に berarti 'secara mendunia / secara global'.",
+    "quickAnswer": "「世界的に」 = secara mendunia / di seluruh dunia.",
+    "optionExplains": [
+      "Salah: ちっとも berpasangan dengan kalimat negatif ('sama sekali tidak').",
+      "Benar: 世界的に 有名に なりました berarti menjadi terkenal di seluruh dunia.",
+      "Salah: たまに berarti sesekali.",
+      "Salah: 遠慮なく berarti tanpa sungkan."
+    ]
   },
   {
     "id": "b49-35",
@@ -1152,7 +1390,14 @@
       }
     ],
     "answer": 2,
-    "explain": "失礼[しつれい] いたします adalah bentuk yang lebih sopan dari 失礼[しつれい]します, dipakai saat masuk ruangan, menutup telepon, atau berpamitan."
+    "explain": "失礼[しつれい] いたします adalah bentuk yang lebih sopan dari 失礼[しつれい]します, dipakai saat masuk ruangan, menutup telepon, atau berpamitan.",
+    "quickAnswer": "Pamit lebih sopan dari 失礼します: 「お 先に 失礼 いたします」.",
+    "optionExplains": [
+      "Salah: いらっしゃいます adalah Sonkeigo untuk orang lain, bukan pamit diri sendiri.",
+      "Salah: ご存じです adalah Sonkeigo 'mengetahui'.",
+      "Benar: お先に 失礼 いたします adalah ungkapan pamit yang sangat sopan dari Bab 49.",
+      "Salah: おっしゃいます adalah Sonkeigo 'berkata'."
+    ]
   },
   {
     "id": "b49-36",
@@ -1185,7 +1430,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena masih ada di ruangan (まだ 部屋[へや]に います), bentuk positif hormatnya adalah いらっしゃいます."
+    "explain": "Karena masih ada di ruangan (まだ 部屋[へや]に います), bentuk positif hormatnya adalah いらっしゃいます.",
+    "quickAnswer": "Sonkeigo positif 'masih berada di ruangan': 「いらっしゃいます」.",
+    "optionExplains": [
+      "Salah: いらっしゃいません berarti 'tidak ada', bertentangan dengan いいえ、まだ 部屋に.",
+      "Salah: なさっています berarti 'sedang melakukan' (butuh objek を), bukan berada di ruangan.",
+      "Salah: おっしゃっています berarti 'sedang mengatakan'.",
+      "Benar: まだ 部屋に いらっしゃいます berarti beliau masih berada di ruangan."
+    ]
   },
   {
     "id": "b49-37",
@@ -1218,7 +1470,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いらっしゃる termasuk kata kerja khusus Bab 49 yang bentuk ます-nya berakhiran ～しゃいます (bukan ×しゃります), dan bentuk negatifnya adalah いらっしゃいません."
+    "explain": "いらっしゃる termasuk kata kerja khusus Bab 49 yang bentuk ます-nya berakhiran ～しゃいます (bukan ×しゃります), dan bentuk negatifnya adalah いらっしゃいません.",
+    "quickAnswer": "Kata kerja khusus: いらっしゃいます / negatif いらっしゃいません (bukan ×しゃります).",
+    "optionExplains": [
+      "Benar: Pasangan tanya-jawab Sonkeigo 'ada' yang benar adalah いらっしゃいます / いらっしゃいません.",
+      "Salah: Tidak ada bentuk ×いらっしゃります (akhiran baku adalah -しゃいます).",
+      "Salah: Tidak ada ungkapan ×おいりになります untuk 'berada'.",
+      "Salah: ご存じです berarti 'mengetahui', tidak cocok dengan 研究室に."
+    ]
   },
   {
     "id": "b49-38",
@@ -1251,7 +1510,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Sebelum 「と 思[おも]います」 wajib memakai bentuk biasa (kamus). Bentuk kamus dari いらっしゃいます adalah いらっしゃる."
+    "explain": "Sebelum 「と 思[おも]います」 wajib memakai bentuk biasa (kamus). Bentuk kamus dari いらっしゃいます adalah いらっしゃる.",
+    "quickAnswer": "Bentuk kamus dari いらっしゃいます sebelum 「と 思います」 adalah 「いらっしゃる」.",
+    "optionExplains": [
+      "Salah: Bentuk-て (いらっしゃって) tidak bisa langsung sebelum と 思いますか.",
+      "Salah: Bentuk sopan いらっしゃいます tidak dipakai sebelum と 思います (wajib bentuk biasa).",
+      "Salah: いらっしゃい adalah bentuk perintah/akar, bukan bentuk biasa kamus.",
+      "Benar: Bentuk biasa kamus いらっしゃる + と 思いますか."
+    ]
   },
   {
     "id": "b49-39",
@@ -1284,7 +1550,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bentuk lampau Sonkeigo dari 食[た]べました adalah 召[め]し 上[あ]がりました."
+    "explain": "Bentuk lampau Sonkeigo dari 食[た]べました adalah 召[め]し 上[あ]がりました.",
+    "quickAnswer": "Sonkeigo lampau dari 'makan': 「召し 上がりましたか」.",
+    "optionExplains": [
+      "Salah: お食べくださいました berarti '(atasan) memakan untuk saya', tidak masuk akal.",
+      "Benar: Menanyakan apakah tamu/lawan bicara sudah makan memakai 召し 上がりましたか.",
+      "Salah: ご覧になりました berarti 'sudah melihat/menonton', bukan makan.",
+      "Salah: おっしゃいました berarti 'berkata'."
+    ]
   },
   {
     "id": "b49-40",
@@ -1317,7 +1590,14 @@
       }
     ],
     "answer": 2,
-    "explain": "召[め]し 上[あ]がります adalah kata kerja Golongan I (召[め]し 上[あ]がる), sehingga bentuk ～て-nya adalah 召[め]し 上[あ]がって います."
+    "explain": "召[め]し 上[あ]がります adalah kata kerja Golongan I (召[め]し 上[あ]がる), sehingga bentuk ～て-nya adalah 召[め]し 上[あ]がって います.",
+    "quickAnswer": "「召し 上がります」 (Gol. I) → bentuk sedang berlangsung 「召し 上がって います」.",
+    "optionExplains": [
+      "Salah: Bentuk-て dari 召し上がる bukan ×上がりて (mengikuti pola Gol. I -る → -って).",
+      "Salah: ご覧になっています berarti sedang melihat, tidak cocok dengan コーヒーを.",
+      "Benar: 召し上がる (Gol. I) → 召し 上がって います ('sedang minum kopi').",
+      "Salah: なさっています berarti 'sedang melakukan', tidak alami untuk minum kopi."
+    ]
   },
   {
     "id": "b49-41",
@@ -1350,7 +1630,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena 「先[さき]ほど」 (tadi) merujuk ke waktu lampau dan menerangkan kata benda 「こと」, dipakai bentuk た biasa: おっしゃった."
+    "explain": "Karena 「先[さき]ほど」 (tadi) merujuk ke waktu lampau dan menerangkan kata benda 「こと」, dipakai bentuk た biasa: おっしゃった.",
+    "quickAnswer": "Bentuk lampau biasa dari 「おっしゃいます」 sebelum kata benda adalah 「おっしゃった」.",
+    "optionExplains": [
+      "Salah: Tidak ada bentuk ×おっしゃります (baku: おっしゃいます / kamus: おっしゃる).",
+      "Salah: Bentuk-て (おっしゃって) tidak bisa langsung menerangkan kata benda こと.",
+      "Benar: Penanda lampau 先ほど + pewatas こと memakai bentuk-た biasa → おっしゃった.",
+      "Salah: Bentuk kamus おっしゃる merujuk non-lampau, kurang tepat untuk 先ほど ('tadi')."
+    ]
   },
   {
     "id": "b49-42",
@@ -1383,7 +1670,14 @@
       }
     ],
     "answer": 3,
-    "explain": "おっしゃる berkonjugasi Golongan I dengan perubahan ～る → ～って, sehingga bentuk ～て-nya adalah おっしゃって いました."
+    "explain": "おっしゃる berkonjugasi Golongan I dengan perubahan ～る → ～って, sehingga bentuk ～て-nya adalah おっしゃって いました.",
+    "quickAnswer": "Bentuk-て dari 「おっしゃる」 adalah 「おっしゃって」 (konjugasi Gol. I).",
+    "optionExplains": [
+      "Salah: Tidak ada bentuk ×おっしゃりて.",
+      "Salah: Konsonan ganda っ wajib ada → おっしゃって, bukan おっしゃて.",
+      "Salah: Perubahan Gol. I untuk おっしゃる adalah -って, bukan -いて.",
+      "Benar: おっしゃる → おっしゃって いました ('sedang mengatakan apa?')."
+    ]
   },
   {
     "id": "b49-43",
@@ -1416,7 +1710,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「どう なさいましたか」 adalah bentuk hormat dari 「どう しましたか」 (Ada apa dengan Anda?)."
+    "explain": "「どう なさいましたか」 adalah bentuk hormat dari 「どう しましたか」 (Ada apa dengan Anda?).",
+    "quickAnswer": "「どう なさいましたか」 = bentuk hormat dari 「どう しましたか」 (ada apa?).",
+    "optionExplains": [
+      "Benar: Bentuk-ます dari なさいます adalah なさい → どう なさいましたか.",
+      "Salah: Tidak ada bentuk akar ×なさり (baku: なさい).",
+      "Salah: なされ adalah akar bentuk pasif/perintah, bukan bentuk-ます.",
+      "Salah: どう いらっしゃいましたか tidak bermakna 'ada apa/kenapa'."
+    ]
   },
   {
     "id": "b49-44",
@@ -1449,7 +1750,14 @@
       }
     ],
     "answer": 1,
-    "explain": "なさいます (bentuk kamus: なさる) memiliki bentuk ～て yaitu なさって, sehingga bentuk sedang berlangsungnya adalah なさって います."
+    "explain": "なさいます (bentuk kamus: なさる) memiliki bentuk ～て yaitu なさって, sehingga bentuk sedang berlangsungnya adalah なさって います.",
+    "quickAnswer": "Bentuk-て dari 「なさる」 adalah 「なさって」 → なさって います.",
+    "optionExplains": [
+      "Salah: Tidak ada bentuk ×なさりて.",
+      "Benar: なさる (Gol. I khusus) menjadi なさって + います ('sedang bekerja/melakukan').",
+      "Salah: なさいまして adalah bentuk halus lampau/sambung, tidak diikuti います.",
+      "Salah: Kata kerja 1 suku kata します dilarang memakai ×おしになって."
+    ]
   },
   {
     "id": "b49-45",
@@ -1482,7 +1790,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata kerja golongan III 「旅行[りょこう]します」 ditinggikan menjadi 「旅行[りょこう] なさいます」 (atau 「ご 旅行[りょこう]に なります」 / 「旅行[りょこう]されます」). Sebelum 「んですか」, dipakai bentuk kamus なさる."
+    "explain": "Kata kerja golongan III 「旅行[りょこう]します」 ditinggikan menjadi 「旅行[りょこう] なさいます」 (atau 「ご 旅行[りょこう]に なります」 / 「旅行[りょこう]されます」). Sebelum 「んですか」, dipakai bentuk kamus なさる.",
+    "quickAnswer": "「旅行します」 ditinggikan dengan 「旅行 なさいます」 (kamus: なさる + んですか).",
+    "optionExplains": [
+      "Salah: Bentuk akar なさい tidak bisa langsung disambung ke んですか.",
+      "Salah: Kata kerja N+します tidak boleh memakai ×お～になる.",
+      "Benar: Bentuk kamus dari なさいます adalah なさる → 旅行 なさるんですか.",
+      "Salah: ご存じ berarti 'mengetahui', tidak cocok dengan 旅行."
+    ]
   },
   {
     "id": "b49-46",
@@ -1515,7 +1830,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja 「見[み]ます」 tidak boleh memakai ×お見になります; wajib memakai kata kerja khusus ご 覧[らん]に なります (atau bentuk pasif 見[み]られます)."
+    "explain": "Kata kerja 「見[み]ます」 tidak boleh memakai ×お見になります; wajib memakai kata kerja khusus ご 覧[らん]に なります (atau bentuk pasif 見[み]られます).",
+    "quickAnswer": "Sonkeigo 'melihat/membaca': wajib 「ご覧に なりました」 (dilarang ×お見に).",
+    "optionExplains": [
+      "Salah: Pantangan 1 suku kata: ×お見になりました tidak gramatikal untuk 見ます.",
+      "Salah: ご存じ tidak disambung dengan になりました (baku: ご存じですか).",
+      "Salah: 召し上がりました berarti 'makan/minum', bukan membaca koran.",
+      "Benar: Bentuk khusus Sonkeigo dari 見ました adalah ご覧に なりました."
+    ]
   },
   {
     "id": "b49-47",
@@ -1548,7 +1870,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk mempersilakan tamu melihat sesuatu, dipakai 「ご 覧[らん]に なって ください」 atau 「ご 覧[らん] ください」 (bukan ×お見ください)."
+    "explain": "Untuk mempersilakan tamu melihat sesuatu, dipakai 「ご 覧[らん]に なって ください」 atau 「ご 覧[らん] ください」 (bukan ×お見ください).",
+    "quickAnswer": "Mempersilakan melihat secara sopan: 「ご覧に なって ください」.",
+    "optionExplains": [
+      "Benar: ご覧に なって ください (atau ご覧ください) adalah ungkapan baku mempersilakan melihat.",
+      "Salah: Kata kerja 見ます dilarang memakai ×お見ください.",
+      "Salah: ご存じください bukan ungkapan mempersilakan melihat foto.",
+      "Salah: おっしゃってください berarti 'silakan katakan'."
+    ]
   },
   {
     "id": "b49-48",
@@ -1581,7 +1910,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena ご 存[ぞん]じ bertingkah seperti kata benda, ketika menerangkan kata benda di belakangnya (方[かた]) digunakan partikel の: 「ご 存[ぞん]じの 方[かた]」."
+    "explain": "Karena ご 存[ぞん]じ bertingkah seperti kata benda, ketika menerangkan kata benda di belakangnya (方[かた]) digunakan partikel の: 「ご 存[ぞん]じの 方[かた]」.",
+    "quickAnswer": "「ご存じ」 bertingkah seperti kata benda → sebelum 「方」 pakai の: 「ご存じの 方」.",
+    "optionExplains": [
+      "Salah: ご存じだ adalah predikat, tidak bisa langsung menerangkan kata benda 方.",
+      "Benar: ご存じ memakai partikel の untuk menerangkan nomina → ご存じの 方.",
+      "Salah: Tidak ada bentuk kata kerja ×ご存じる.",
+      "Salah: 知っています dalam Sonkeigo tidak memakai ×お知りになる."
+    ]
   },
   {
     "id": "b49-49",
@@ -1614,7 +1950,14 @@
       }
     ],
     "answer": 2,
-    "explain": "くださいます adalah bentuk 尊敬語[そんけいご] dari くれます (memberi/berbuat untuk saya). 「教[おし]えて くださいました」 berarti '(guru) berkenan mengajarkan'."
+    "explain": "くださいます adalah bentuk 尊敬語[そんけいご] dari くれます (memberi/berbuat untuk saya). 「教[おし]えて くださいました」 berarti '(guru) berkenan mengajarkan'.",
+    "quickAnswer": "Sonkeigo dari 「くれます」 adalah 「くださいます」 → 教えて くださいました.",
+    "optionExplains": [
+      "Salah: いらし bukan konjugasi baku (baku: いらっしゃい) dan tidak bermakna memberi.",
+      "Salah: 教えて なさり tidak bermakna 'mengajarkan kepada saya'.",
+      "Benar: くださいます (lampau: くださいました) = guru berkenan mengajarkan kepada saya.",
+      "Salah: おっしゃい berasal dari おっしゃいます ('berkata')."
+    ]
   },
   {
     "id": "b49-50",
@@ -1647,7 +1990,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Saat atasan memberikan barang kepada kita, kata kerja くれました ditinggikan menjadi くださいました."
+    "explain": "Saat atasan memberikan barang kepada kita, kata kerja くれました ditinggikan menjadi くださいました.",
+    "quickAnswer": "Atasan memberi sesuatu kepada pembicara: 「くださいました」.",
+    "optionExplains": [
+      "Salah: ご覧になりました berarti 'melihat', bukan memberi.",
+      "Salah: 召し上がりました berarti 'makan/minum'.",
+      "Salah: なさいました berarti 'melakukan', tidak menandai arah pemberian ke saya.",
+      "Benar: Bentuk hormat dari くれました (atasan memberi kepada saya) adalah くださいました."
+    ]
   },
   {
     "id": "b49-51",
@@ -1680,7 +2030,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola 「お + V-ます(tanpa ます) + に なります」 untuk kata kerja 帰[かえ]ります menjadi お 帰[かえ]りに なります (lampau: お 帰[かえ]りに なりました). Jangan tertukar dengan ×お帰りします (Kenjougo!)."
+    "explain": "Pola 「お + V-ます(tanpa ます) + に なります」 untuk kata kerja 帰[かえ]ります menjadi お 帰[かえ]りに なります (lampau: お 帰[かえ]りに なりました). Jangan tertukar dengan ×お帰りします (Kenjougo!).",
+    "quickAnswer": "Rumus Sonkeigo: 「お + V-ます(tanpa ます) + に なります」 → お帰りに なりました.",
+    "optionExplains": [
+      "Benar: Rumus 尊敬語 untuk 帰ります adalah お + 帰り + に なりました.",
+      "Salah: お帰りしました adalah bentuk 謙譲語 (merendah), bukan Sonkeigo untuk atasan.",
+      "Salah: Kata kerja asli Jepang memakai awalan お, bukan ご (×ご帰りに salah).",
+      "Salah: お帰りくださいました berarti 'pulang demi saya', tidak cocok untuk menanyakan pulang kantor."
+    ]
   },
   {
     "id": "b49-52",
@@ -1713,7 +2070,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dari 読[よ]みます, hilangkan ます menjadi 読[よ]み, lalu masuk pola 「お + 読[よ]み + に なりました」."
+    "explain": "Dari 読[よ]みます, hilangkan ます menjadi 読[よ]み, lalu masuk pola 「お + 読[よ]み + に なりました」.",
+    "quickAnswer": "「読みました」 → pola Sonkeigo 「お + 読み + に なりました」.",
+    "optionExplains": [
+      "Salah: お読みしました adalah pola 謙譲語 (merendah untuk aksi diri sendiri).",
+      "Benar: Hilangkan ます dari 読みます → お 読みに なりましたか.",
+      "Salah: Pola memakai akar V-ます (読み), bukan bentuk kamus (読む).",
+      "Salah: お読みください adalah perintah sopan ('silakan baca'), tidak cocok dengan もう ～か."
+    ]
   },
   {
     "id": "b49-53",
@@ -1746,7 +2110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "出[で]かけます adalah kata kerja asli Jepang Golongan II (3 suku kata), sehingga memakai awalan お: 「お 出[で]かけに なりました」."
+    "explain": "出[で]かけます adalah kata kerja asli Jepang Golongan II (3 suku kata), sehingga memakai awalan お: 「お 出[で]かけに なりました」.",
+    "quickAnswer": "「出かけました」 → kata kerja Jepang asli memakai お: 「お 出かけに なりました」.",
+    "optionExplains": [
+      "Salah: お出かけしました adalah bentuk Kenjougo (merendah), tidak dipakai untuk istri orang lain.",
+      "Salah: 出かけます adalah kata kerja asli Jepang (Wago), memakai お, bukan ご.",
+      "Benar: Pola Sonkeigo yang tepat untuk 出かけます adalah お 出かけに なりました.",
+      "Salah: Hilang partikel に なりました pada ×お出かけました."
+    ]
   },
   {
     "id": "b49-54",
@@ -1779,7 +2150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena 寝[ね]ます hanya punya 1 suku kata (×お寝になります dilarang), maka untuk menanyakan apakah atasan/pasangan lawan bicara sudah tidur dipakai お 休[やす]みに なりましたか."
+    "explain": "Karena 寝[ね]ます hanya punya 1 suku kata (×お寝になります dilarang), maka untuk menanyakan apakah atasan/pasangan lawan bicara sudah tidur dipakai お 休[やす]みに なりましたか.",
+    "quickAnswer": "Pantangan ×お寝になります: gunakan 「お 休みに なりました」.",
+    "optionExplains": [
+      "Salah: 寝ます (1 suku kata) terlarang memakai pola ×お寝になります.",
+      "Salah: お休みしました adalah bentuk Kenjougo untuk diri sendiri, bukan menanyakan suami orang lain.",
+      "Salah: 休み adalah kata asli Jepang sehingga memakai お, bukan ご.",
+      "Benar: Bentuk sopan untuk tidur/beristirahat atasan atau pasangan adalah お 休みに なりましたか."
+    ]
   },
   {
     "id": "b49-55",
@@ -1812,7 +2190,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「お 待[ま]ちです」 (serupa dengan お 勤[つと]めです di Kaiwa Bab 49) merupakan bentuk singkat sopan dari 「お 待[ま]ちに なって います」 yang berasal dari V-ます tanpa ます (待[ま]ち)."
+    "explain": "「お 待[ま]ちです」 (serupa dengan お 勤[つと]めです di Kaiwa Bab 49) merupakan bentuk singkat sopan dari 「お 待[ま]ちに なって います」 yang berasal dari V-ます tanpa ます (待[ま]ち).",
+    "quickAnswer": "Bentuk singkat sopan 「お + V-ます(akar) + です」 → お 待ちです.",
+    "optionExplains": [
+      "Benar: お + akar V-ます (待ち) + です = お待ちです ('sedang menunggu').",
+      "Salah: Bentuk kamus 待つ tidak dipakai dalam pola お + V-ます + です.",
+      "Salah: Bentuk lengkap 待ちます tidak disisipkan setelah prefiks お.",
+      "Salah: Bentuk-て (待って) tidak masuk ke pola お～です."
+    ]
   },
   {
     "id": "b49-56",
@@ -1845,7 +2230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dari 疲[つか]れます, akar kata V-ます-nya adalah 疲[つか]れ. Sebelum でしょう, dipakai bentuk biasa lampau 「お 疲[つか]れに なった」."
+    "explain": "Dari 疲[つか]れます, akar kata V-ます-nya adalah 疲[つか]れ. Sebelum でしょう, dipakai bentuk biasa lampau 「お 疲[つか]れに なった」.",
+    "quickAnswer": "「お + 疲れ + に なった」 + でしょう (hilang に itu salah!).",
+    "optionExplains": [
+      "Salah: Pola wajib memakai partikel に sebelum なった (×お疲れになった tanpa に salah).",
+      "Benar: Akar 疲れます (疲れ) + お～に なった + でしょう → お疲れに なったでしょう.",
+      "Salah: Tidak ada gabungan pasif ×お疲れされた.",
+      "Salah: Kata kerja asli Jepang memakai お, bukan ご (×ご疲れに salah)."
+    ]
   },
   {
     "id": "b49-57",
@@ -1878,7 +2270,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dari 決[き]めます (memutuskan), menjadi 「お 決[き]めに なりましたか」 (Apakah Anda sudah memutuskan pesanan?)."
+    "explain": "Dari 決[き]めます (memutuskan), menjadi 「お 決[き]めに なりましたか」 (Apakah Anda sudah memutuskan pesanan?).",
+    "quickAnswer": "「決めました」 → pola Sonkeigo 「お + 決め + に なりました」.",
+    "optionExplains": [
+      "Salah: お決めしました adalah bentuk Kenjougo, tidak dipakai untuk tamu (お客様).",
+      "Salah: Yang dipakai adalah bentuk transitif 決め (memutuskan pesanan), bukan 決まる.",
+      "Benar: Dari 決めます → お 決めに なりましたか ('Apakah sudah memilih/memutuskan?').",
+      "Salah: 決めます adalah kata kerja asli Jepang sehingga memakai お, bukan ご."
+    ]
   },
   {
     "id": "b49-58",
@@ -1911,7 +2310,14 @@
       }
     ],
     "answer": 3,
-    "explain": "掛[か]けます (duduk) dalam pola produktif Sonkeigo menjadi 「お 掛[か]けに なりました」."
+    "explain": "掛[か]けます (duduk) dalam pola produktif Sonkeigo menjadi 「お 掛[か]けに なりました」.",
+    "quickAnswer": "「掛けました」 → 「お + 掛け + に なりました」 (duduk).",
+    "optionExplains": [
+      "Salah: お掛けしました adalah pola Kenjougo untuk aksi diri sendiri.",
+      "Salah: Kata kerja asli Jepang memakai お, bukan ご (×ご掛けに salah).",
+      "Salah: お掛けくださいました berarti 'berkenan duduk demi saya', tidak alami di sini.",
+      "Benar: 椅子に 掛けます dalam pola Sonkeigo menjadi お 掛けに なりました."
+    ]
   },
   {
     "id": "b49-59",
@@ -1944,7 +2350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Saat menerangkan kata benda 「もの」, kata kerja 「お 忘[わす]れに なりました」 diubah menjadi bentuk た biasa: 「お 忘[わす]れに なった」."
+    "explain": "Saat menerangkan kata benda 「もの」, kata kerja 「お 忘[わす]れに なりました」 diubah menjadi bentuk た biasa: 「お 忘[わす]れに なった」.",
+    "quickAnswer": "Pewatas kata benda 「もの」 memakai bentuk-た biasa: 「お 忘れに なった もの」.",
+    "optionExplains": [
+      "Benar: お忘れになりました diubah ke bentuk-た biasa sebelum もの → お 忘れに なった.",
+      "Salah: お忘れした adalah bentuk Kenjougo, bukan Sonkeigo untuk menanyakan milik orang lain.",
+      "Salah: お忘れた adalah penggabungan prefiks お yang salah tanpa ～になった.",
+      "Salah: 忘れます memakai お, bukan ご (×ご忘れに salah)."
+    ]
   },
   {
     "id": "b49-60",
@@ -1977,7 +2390,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bentuk 尊敬語[そんけいご] tipe ketiga memakai pola yang sama dengan bentuk pasif (受身形[うけみけい]). Golongan I 行[い]きます → 行[い]かれます."
+    "explain": "Bentuk 尊敬語[そんけいご] tipe ketiga memakai pola yang sama dengan bentuk pasif (受身形[うけみけい]). Golongan I 行[い]きます → 行[い]かれます.",
+    "quickAnswer": "Sonkeigo pasif Gol. I 「行きます」 (-i → -a + れます) = 「行かれます」.",
+    "optionExplains": [
+      "Salah: Gol. I tidak disambung dari bentuk-ます + られます (×行きられます salah).",
+      "Benar: Gol. I 行きます (-ki) → -ka + れます = 行かれます.",
+      "Salah: 行け adalah bentuk potensial, tidak ditambah られます (×行けられます salah).",
+      "Salah: ×行っられます adalah konjugasi yang tidak gramatikal."
+    ]
   },
   {
     "id": "b49-61",
@@ -2010,7 +2430,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata kerja Golongan III 来[き]ます menjadi 来[こ]られます dalam bentuk pasif/Sonkeigo (ingat vokal き berubah menjadi こ)."
+    "explain": "Kata kerja Golongan III 来[き]ます menjadi 来[こ]られます dalam bentuk pasif/Sonkeigo (ingat vokal き berubah menjadi こ).",
+    "quickAnswer": "Sonkeigo pasif Gol. III 「来ます」 dibaca 「来[こ]られます」 (kora-).",
+    "optionExplains": [
+      "Salah: Bacaan き pada 来[き]られます keliru (harus こ).",
+      "Salah: Bacaan か pada 来[か]れます keliru (harus こ).",
+      "Benar: 来ます dalam bentuk pasif/Sonkeigo dibaca 来[こ]られます.",
+      "Salah: Bacaan く pada 来[く]られます adalah bacaan bentuk kamus, bukan pasif."
+    ]
   },
   {
     "id": "b49-62",
@@ -2043,7 +2470,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja Golongan III します memiliki bentuk pasif/Sonkeigo されます (bentuk kamus: される). Jadi 出張[しゅっちょう]します menjadi 出張[しゅっちょう]される."
+    "explain": "Kata kerja Golongan III します memiliki bentuk pasif/Sonkeigo されます (bentuk kamus: される). Jadi 出張[しゅっちょう]します menjadi 出張[しゅっちょう]される.",
+    "quickAnswer": "Sonkeigo pasif Gol. III 「します」 = 「されます」 (kamus: される).",
+    "optionExplains": [
+      "Salah: Tidak ada bentuk ×しられる untuk します.",
+      "Salah: せられる bukan bentuk baku pasif します di tingkat N4.",
+      "Salah: Tidak ada bentuk ×すられる.",
+      "Benar: します → pasif/Sonkeigo されます → bentuk kamus される sebelum そうです."
+    ]
   },
   {
     "id": "b49-63",
@@ -2076,7 +2510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Golongan I 作[つく]ります → 作[つく]られます. Hati-hati tertukar dengan bentuk potensial 作[つく]れます ('bisa membuat')!"
+    "explain": "Golongan I 作[つく]ります → 作[つく]られます. Hati-hati tertukar dengan bentuk potensial 作[つく]れます ('bisa membuat')!",
+    "quickAnswer": "Sonkeigo pasif Gol. I 「作ります」 (-ri → -ra + れます) = 「作られます」.",
+    "optionExplains": [
+      "Benar: 作ります (Gol. I) → 作られます (bahasa hormat 'membuat').",
+      "Salah: Gol. I tidak membentuk pasif dari bentuk-ます (×作りられます salah).",
+      "Salah: 作らされます adalah bentuk kausatif-pasif ('dipaksa membuat'), bukan Sonkeigo.",
+      "Salah: 作れます adalah bentuk potensial ('bisa membuat'), bukan Sonkeigo."
+    ]
   },
   {
     "id": "b49-64",
@@ -2109,7 +2550,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Golongan I 書[か]きます dalam bentuk Sonkeigo pasif lampau menjadi 書[か]かれた (作家[さっか]が 書[か]かれた 作品[さくひん] = karya yang ditulis oleh sang penulis)."
+    "explain": "Golongan I 書[か]きます dalam bentuk Sonkeigo pasif lampau menjadi 書[か]かれた (作家[さっか]が 書[か]かれた 作品[さくひん] = karya yang ditulis oleh sang penulis).",
+    "quickAnswer": "Sonkeigo pasif lampau 「書きます」 (-ki → -ka + れた) = 「書かれた」.",
+    "optionExplains": [
+      "Salah: Gol. I tidak memakai akar-ます + られた (×書きられた salah).",
+      "Benar: 書きます → bentuk-た biasa Sonkeigo pasif menjadi 書かれた 作品.",
+      "Salah: 書けた adalah bentuk lampau potensial ('bisa menulis'), bukan Sonkeigo.",
+      "Salah: 書かした adalah bentuk kausatif informal, bukan Sonkeigo."
+    ]
   },
   {
     "id": "b49-65",
@@ -2142,7 +2590,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Walau 「見ます」 dilarang memakai ×お見になります, bentuk pasif Sonkeigo-nya (見[み]られます) tetap boleh dipakai secara gramatikal."
+    "explain": "Walau 「見ます」 dilarang memakai ×お見になります, bentuk pasif Sonkeigo-nya (見[み]られます) tetap boleh dipakai secara gramatikal.",
+    "quickAnswer": "Sonkeigo pasif 「見ます」 (Gol. II) = 「見られます」 (sah walau ×お見に terlarang).",
+    "optionExplains": [
+      "Salah: 見れ adalah potensial pendek (ら抜き言葉), bukan bentuk hormat baku.",
+      "Salah: 見させられ adalah bentuk kausatif-pasif ('dipaksa melihat').",
+      "Benar: 見ます (Gol. II) → 見られます ('apakah Anda sudah menonton?').",
+      "Salah: Gabungan ganda ×お見になられ salah secara tata bahasa dan melanggar pantangan 1 suku kata."
+    ]
   },
   {
     "id": "b49-66",
@@ -2175,7 +2630,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Golongan I 寄[よ]ります → 寄[よ]られます (り berubah ke baris あ menjadi ら + れます)."
+    "explain": "Golongan I 寄[よ]ります → 寄[よ]られます (り berubah ke baris あ menjadi ら + れます).",
+    "quickAnswer": "Sonkeigo pasif Gol. I 「寄ります」 (-ri → -ra + れます) = 「寄られます」.",
+    "optionExplains": [
+      "Salah: Gol. I tidak memakai bentuk-ます + られます (×寄りられます salah).",
+      "Salah: 寄れます adalah bentuk potensial ('bisa mampir'), bukan Sonkeigo.",
+      "Salah: 寄らされます adalah kausatif-pasif ('dipaksa mampir').",
+      "Benar: 寄ります (Gol. I) → 寄られます ('mampir' — hormat)."
+    ]
   },
   {
     "id": "b49-67",
@@ -2208,7 +2670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Golongan I 戻[もど]ります → bentuk kamus Sonkeigo pasif: 戻[もど]られる."
+    "explain": "Golongan I 戻[もど]ります → bentuk kamus Sonkeigo pasif: 戻[もど]られる.",
+    "quickAnswer": "Sonkeigo pasif Gol. I 「戻ります」 → bentuk kamus 「戻られる」.",
+    "optionExplains": [
+      "Benar: 戻ります (-ri → -ra + れる) → bentuk kamus 戻られる sebelum んでしょうか.",
+      "Salah: ×戻りられる adalah konjugasi yang salah untuk Gol. I.",
+      "Salah: 戻れる adalah bentuk potensial ('bisa kembali'), bukan Sonkeigo.",
+      "Salah: 戻らせる adalah bentuk kausatif ('menyuruh kembali')."
+    ]
   },
   {
     "id": "b49-68",
@@ -2241,7 +2710,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Meminta tamu/atasan melakukan sesuatu dengan sopan memakai pola 「お + V-ます(tanpa ます) + ください」: 「お 待[ま]ち ください」."
+    "explain": "Meminta tamu/atasan melakukan sesuatu dengan sopan memakai pola 「お + V-ます(tanpa ます) + ください」: 「お 待[ま]ち ください」.",
+    "quickAnswer": "Mempersilakan/meminta menunggu sopan: 「お + 待ち + ください」.",
+    "optionExplains": [
+      "Salah: お待ちします adalah bentuk Kenjougo ('saya akan menunggu Anda'), terbalik subjeknya.",
+      "Benar: Mempersilakan tamu menunggu memakai お + V-ます + ください → お 待ち ください.",
+      "Salah: 待たれます memakai verba asli Jepang sehingga memakai お, bukan ご.",
+      "Salah: Tidak ada pola pasif + ください (×待たれてください salah)."
+    ]
   },
   {
     "id": "b49-69",
@@ -2274,7 +2750,14 @@
       }
     ],
     "answer": 2,
-    "explain": "入[はい]ります adalah kata kerja asli Jepang sehingga memakai awalan お: 「お 入[はい]り ください」 (Silakan masuk)."
+    "explain": "入[はい]ります adalah kata kerja asli Jepang sehingga memakai awalan お: 「お 入[はい]り ください」 (Silakan masuk).",
+    "quickAnswer": "Mempersilakan masuk: 「お + 入り + ください」 (verba asli Jepang pakai お).",
+    "optionExplains": [
+      "Salah: 入ります adalah kata kerja asli Jepang sehingga memakai お, bukan ご.",
+      "Salah: Pola memakai akar V-ます (入り), bukan bentuk kamus (入る).",
+      "Benar: Silakan masuk = どうぞ お 入り ください.",
+      "Salah: お入りします adalah pola Kenjougo ('saya masuk'), bukan mempersilakan tamu."
+    ]
   },
   {
     "id": "b49-70",
@@ -2307,7 +2790,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata benda serapan Tiongkok (漢語[かんご]) seperti 確認[かくにん]します memakai awalan ご menjadi 「ご 確認[かくにん] ください」 (Mohon diperiksa/konfirmasi)."
+    "explain": "Kata benda serapan Tiongkok (漢語[かんご]) seperti 確認[かくにん]します memakai awalan ご menjadi 「ご 確認[かくにん] ください」 (Mohon diperiksa/konfirmasi).",
+    "quickAnswer": "Kata benda Kango 「確認」 memakai ご: 「ご + 確認 + ください」.",
+    "optionExplains": [
+      "Salah: 確認 adalah kata serapan Tiongkok (漢語), sehingga memakai ご, bukan お.",
+      "Salah: ご確認します adalah bentuk Kenjougo ('saya yang memeriksa'), bukan meminta lawan bicara.",
+      "Salah: Urutan prefiks salah (お/ご harus sebelum 確認, bukan setelahnya).",
+      "Benar: Mohon periksa kembali = もう一度 ご 確認 ください."
+    ]
   },
   {
     "id": "b49-71",
@@ -2340,7 +2830,14 @@
       }
     ],
     "answer": 0,
-    "explain": "注意[ちゅうい]します (hati-hati/waspada) adalah kata kerja Kango (N+します), sehingga bentuk sopannya adalah 「ご 注意[ちゅうい] ください」."
+    "explain": "注意[ちゅうい]します (hati-hati/waspada) adalah kata kerja Kango (N+します), sehingga bentuk sopannya adalah 「ご 注意[ちゅうい] ください」.",
+    "quickAnswer": "Kata benda Kango 「注意」 memakai ご: 「ご + 注意 + ください」.",
+    "optionExplains": [
+      "Benar: 注意 adalah Kango sehingga memakai ご → 足元に ご 注意 ください.",
+      "Salah: Kango 注意 tidak memakai awalan お (×お注意 salah).",
+      "Salah: ご注意します adalah bentuk Kenjougo untuk diri sendiri, bukan imbauan ke tamu.",
+      "Salah: Pola 注意になります bukan bentuk hormat sopan untuk mengimbau tamu."
+    ]
   },
   {
     "id": "b49-72",
@@ -2373,7 +2870,14 @@
       }
     ],
     "answer": 1,
-    "explain": "取[と]ります menjadi 「お 取[と]り ください」 (Silakan ambil bebas)."
+    "explain": "取[と]ります menjadi 「お 取[と]り ください」 (Silakan ambil bebas).",
+    "quickAnswer": "Mempersilakan mengambil: 「お + 取り + ください」 (verba asli Jepang pakai お).",
+    "optionExplains": [
+      "Salah: 取ります adalah kata kerja asli Jepang sehingga memakai お, bukan ご.",
+      "Benar: Silakan ambil bebas = ご自由に お 取り ください.",
+      "Salah: Pola membutuhkan akar V-ます (取り), bukan bentuk kamus (取る).",
+      "Salah: お取りします adalah Kenjougo ('saya mengambilkan untuk Anda')."
+    ]
   },
   {
     "id": "b49-73",
@@ -2406,7 +2910,14 @@
       }
     ],
     "answer": 2,
-    "explain": "連絡[れんらく] adalah kata benda Kango, sehingga memakai ご: 「ご 連絡[れんらく] ください」 (Silakan hubungi kami)."
+    "explain": "連絡[れんらく] adalah kata benda Kango, sehingga memakai ご: 「ご 連絡[れんらく] ください」 (Silakan hubungi kami).",
+    "quickAnswer": "Kata benda Kango 「連絡」 memakai ご: 「ご + 連絡 + ください」.",
+    "optionExplains": [
+      "Salah: 連絡 adalah kata benda Kango sehingga wajib memakai ご, bukan お.",
+      "Salah: ご連絡します berarti 'saya akan menghubungi Anda' (Kenjougo), bukan meminta tamu menghubungi.",
+      "Benar: Silakan hubungi resepsionis = 受付まで ご 連絡 ください.",
+      "Salah: Kata benda + します tidak memakai pola ～になってください."
+    ]
   },
   {
     "id": "b49-74",
@@ -2439,7 +2950,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pantangan Bab 49: kata kerja 1 suku kata seperti 見[み]ます TIDAK boleh memakai ×お見になります. Gunakan bentuk khusus ご 覧[らん]に なります (perhatikan awalan ご, bukan お)."
+    "explain": "Pantangan Bab 49: kata kerja 1 suku kata seperti 見[み]ます TIDAK boleh memakai ×お見になります. Gunakan bentuk khusus ご 覧[らん]に なります (perhatikan awalan ご, bukan お).",
+    "quickAnswer": "Pantangan 「見ます」: dilarang ×お見になります → wajib 「ご覧に なりましたか」.",
+    "optionExplains": [
+      "Salah: Kata kerja 1 suku kata 見ます dilarang memakai ×お見になります.",
+      "Salah: Tidak ada bentuk ×ご見になります.",
+      "Salah: 覧 adalah bacaan Kango (らん) yang wajib memakai awalan ご, bukan お (×お覧 salah).",
+      "Benar: Bentuk Sonkeigo khusus dari 見ました adalah ご覧に なりましたか (pakai ご)."
+    ]
   },
   {
     "id": "b49-75",
@@ -2472,7 +2990,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pantangan Bab 49: ×お寝になります tidak ada dalam bahasa Jepang! Gunakan お 休[やす]みに なりましたか (atau bentuk pasif 寝[ね]られましたか)."
+    "explain": "Pantangan Bab 49: ×お寝になります tidak ada dalam bahasa Jepang! Gunakan お 休[やす]みに なりましたか (atau bentuk pasif 寝[ね]られましたか).",
+    "quickAnswer": "Pantangan 「寝ます」: dilarang ×お寝になります → wajib 「お 休みに なりましたか」.",
+    "optionExplains": [
+      "Benar: Pengganti Sonkeigo untuk 寝ました adalah お 休みに なりましたか.",
+      "Salah: Kata kerja 1 suku kata 寝ます dilarang keras memakai ×お寝になります.",
+      "Salah: Tidak ada bentuk ×ご寝になります.",
+      "Salah: Konjugasi ×寝さりました tidak ada dalam bahasa Jepang."
+    ]
   },
   {
     "id": "b49-76",
@@ -2505,7 +3030,14 @@
       }
     ],
     "answer": 1,
-    "explain": "来[き]ます hanya punya 1 suku kata pada akar ます-nya (き), sehingga ×お来になります dilarang keras! Pakailah いらっしゃいます atau 来[こ]られます."
+    "explain": "来[き]ます hanya punya 1 suku kata pada akar ます-nya (き), sehingga ×お来になります dilarang keras! Pakailah いらっしゃいます atau 来[こ]られます.",
+    "quickAnswer": "Pantangan 「来ます」 (1 suku kata): bentuk salah adalah 「お 来に なります」.",
+    "optionExplains": [
+      "Salah: いらっしゃいます adalah Sonkeigo khusus yang sah untuk 来ます (bukan bentuk salah yang dicari).",
+      "Benar: 来ます hanya 1 suku kata (き) sehingga ×お来になります dilarang dan tidak gramatikal.",
+      "Salah: 来られます adalah Sonkeigo pasif yang sah untuk 来ます (bukan bentuk salah yang dicari).",
+      "Salah: お越しになります adalah bentuk hormat sopan yang sah untuk 'datang' (bukan bentuk yang salah)."
+    ]
   },
   {
     "id": "b49-77",
@@ -2538,7 +3070,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata kerja gabungan ～します (seperti 散歩[さんぽ]します, 勉強[べんきょう]します) tidak memakai ×お～になります. Ubah します menjadi なさいます (atau されます)."
+    "explain": "Kata kerja gabungan ～します (seperti 散歩[さんぽ]します, 勉強[べんきょう]します) tidak memakai ×お～になります. Ubah します menjadi なさいます (atau されます).",
+    "quickAnswer": "Verba gabungan 「N+します」 (散歩します) memakai 「散歩 なさいます」 (bukan ×お散歩に).",
+    "optionExplains": [
+      "Salah: Kata kerja N+します tidak memakai pola ×お～になります.",
+      "Salah: お散歩いたします adalah bahasa merendah (Kenjougo), tidak boleh untuk subjek 先生.",
+      "Benar: 散歩します ditinggikan dengan mengubah します → なさいます (散歩 なさいます).",
+      "Salah: 散歩くださいます berarti 'berjalan-jalan demi saya', salah makna."
+    ]
   },
   {
     "id": "b49-78",
@@ -2571,7 +3110,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pantangan terbesar 尊敬語[そんけいご]: DILARANG memakai Sonkeigo (いらっしゃいます / 行かれます) untuk tindakan diri sendiri (私[わたし])! Untuk diri sendiri, pakai bentuk sopan biasa 行[い]きます (atau bahasa merendah 参[まい]ります)."
+    "explain": "Pantangan terbesar 尊敬語[そんけいご]: DILARANG memakai Sonkeigo (いらっしゃいます / 行かれます) untuk tindakan diri sendiri (私[わたし])! Untuk diri sendiri, pakai bentuk sopan biasa 行[い]きます (atau bahasa merendah 参[まい]ります).",
+    "quickAnswer": "Subjek 「私」 dilarang memakai Sonkeigo! Gunakan 「行きます」 (bukan いらっしゃいます).",
+    "optionExplains": [
+      "Salah: いらっしゃいます adalah Sonkeigo dan terlarang untuk subjek diri sendiri (私).",
+      "Salah: 行かれます adalah Sonkeigo pasif untuk orang lain/atasan, bukan untuk 私.",
+      "Salah: お行きになります adalah Sonkeigo yang terlarang untuk aksi diri sendiri.",
+      "Benar: Untuk tindakan diri sendiri (私), pakai bentuk sopan biasa 行きます (atau Kenjougo 参ります)."
+    ]
   },
   {
     "id": "b49-79",
@@ -2604,7 +3150,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk tindakan makan diri sendiri (私[わたし]), jangan pernah memakai 召[め]し 上[あ]がりました atau ×お召し上がりになりました (double keigo + salah subjek). Gunakan 食[た]べました."
+    "explain": "Untuk tindakan makan diri sendiri (私[わたし]), jangan pernah memakai 召[め]し 上[あ]がりました atau ×お召し上がりになりました (double keigo + salah subjek). Gunakan 食[た]べました.",
+    "quickAnswer": "Subjek 「私」 tidak boleh memakai Sonkeigo 「召し上がりました」 → pakai 「食べました」.",
+    "optionExplains": [
+      "Benar: Karena subjeknya 私 (diri sendiri), wajib memakai 食べました (atau Kenjougo いただきました).",
+      "Salah: 召し上がりました adalah Sonkeigo yang dilarang untuk tindakan diri sendiri.",
+      "Salah: ×お召し上がりになりました adalah double keigo yang salah sekaligus salah subjek.",
+      "Salah: お食べになりました adalah Sonkeigo dan juga terlarang untuk aksi diri sendiri."
+    ]
   },
   {
     "id": "b49-80",
@@ -2637,7 +3190,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kalimat ke-2 benar: subjeknya atasan (課長[かちょう]) dan memakai お 休[やす]みに なりました. Opsi 1 salah subjek (わたし), opsi 3 memakai ×お見に, opsi 4 memakai ×ご存じません (seharusnya ご存[ぞん]じでは ありません)."
+    "explain": "Kalimat ke-2 benar: subjeknya atasan (課長[かちょう]) dan memakai お 休[やす]みに なりました. Opsi 1 salah subjek (わたし), opsi 3 memakai ×お見に, opsi 4 memakai ×ご存じません (seharusnya ご存[ぞん]じでは ありません).",
+    "quickAnswer": "Subjek atasan 「課長」 memakai 「お休みに なりました」 benar.",
+    "optionExplains": [
+      "Salah: Subjek 私 tidak boleh memakai Sonkeigo お読みになりました.",
+      "Benar: 課長 adalah atasan sehingga お休みに なりました ('sudah tidur/istirahat') tepat.",
+      "Salah: 見ます dilarang memakai ×お見になって (wajib ご覧になって).",
+      "Salah: Negatif dari ご存じです adalah ご存じでは ありません, bukan ×ご存じません."
+    ]
   },
   {
     "id": "b49-81",
@@ -2669,7 +3229,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Di awal Kaiwa Bab 49, Pak Miller menyapa Pak Matsumoto dan bertanya tempat kerjanya sekarang dengan sopan: 「今[いま] どちらに お 勤[つと]めですか。」"
+    "explain": "Di awal Kaiwa Bab 49, Pak Miller menyapa Pak Matsumoto dan bertanya tempat kerjanya sekarang dengan sopan: 「今[いま] どちらに お 勤[つと]めですか。」",
+    "quickAnswer": "Kaiwa Bab 49: Miller bertanya tempat kerja Matsumoto dengan 「どちらに お 勤めですか」.",
+    "optionExplains": [
+      "Salah: お休みですか menanyakan apakah libur/tidur, tidak cocok dengan jawaban tempat kerja.",
+      "Salah: お伝えですか tidak sesuai konteks menanyakan perusahaan tempat bekerja.",
+      "Benar: Dalam Kaiwa Bab 49, Miller bertanya: 「今 どちらに お 勤めですか」.",
+      "Salah: お掛けですか berarti duduk atau menelepon."
+    ]
   },
   {
     "id": "b49-82",
@@ -2701,7 +3268,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pak Matsumoto berkomentar: 「ミラーさんは 相変[あいか]わらず お 忙[いそが]しそうですね。」 (Pak Miller seperti biasa kelihatannya sibuk sekali ya)."
+    "explain": "Pak Matsumoto berkomentar: 「ミラーさんは 相変[あいか]わらず お 忙[いそが]しそうですね。」 (Pak Miller seperti biasa kelihatannya sibuk sekali ya).",
+    "quickAnswer": "Kaiwa Bab 49: komentar Matsumoto kepada Miller: 「相変わらず お 忙しそうですね」.",
+    "optionExplains": [
+      "Salah: Dalam dialog bukan お静か (tenang), melainkan sibuk.",
+      "Salah: お暇 (senggang) bertentangan dengan isi Kaiwa Bab 49.",
+      "Salah: Bukan お楽しそうですね.",
+      "Benar: Matsumoto berkata: 「ミラーさんは 相変わらず お 忙しそうですね」."
+    ]
   },
   {
     "id": "b49-83",
@@ -2733,7 +3307,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pak Miller bertanya kepada seniornya menggunakan Sonkeigo: 「～のを ご 存[ぞん]じですか。」 (Apakah Bapak tahu bahwa ～?)."
+    "explain": "Pak Miller bertanya kepada seniornya menggunakan Sonkeigo: 「～のを ご 存[ぞん]じですか。」 (Apakah Bapak tahu bahwa ～?).",
+    "quickAnswer": "Kaiwa Bab 49: Miller bertanya sopan apakah tahu: 「～のを ご 存じですか」.",
+    "optionExplains": [
+      "Benar: Miller bertanya kepada Matsumoto: 「うちの 部長が 大阪へ 転勤したのを ご 存じですか」.",
+      "Salah: ご覧になります berarti melihat/menonton, tidak cocok dengan fakta kabar mutasi.",
+      "Salah: おっしゃいます berarti berkata.",
+      "Salah: なさいました berarti melakukan."
+    ]
   },
   {
     "id": "b49-84",
@@ -2765,7 +3346,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di Kaiwa Bab 49, ketika menjawab pertanyaan 「ご 存[ぞん]じですか」, Pak Matsumoto memakai 「知[し]りませんでした」 karena tidak boleh memakai Sonkeigo untuk diri sendiri."
+    "explain": "Di Kaiwa Bab 49, ketika menjawab pertanyaan 「ご 存[ぞん]じですか」, Pak Matsumoto memakai 「知[し]りませんでした」 karena tidak boleh memakai Sonkeigo untuk diri sendiri.",
+    "quickAnswer": "Menjawab 「ご存じですか」 untuk diri sendiri: 「いいえ、知りませんでした」.",
+    "optionExplains": [
+      "Salah: ご存じではありませんでした adalah Sonkeigo, tidak boleh dipakai untuk diri sendiri.",
+      "Benar: Untuk menjawab tentang diri sendiri, Matsumoto memakai 知りませんでした.",
+      "Salah: おっしゃいませんでした berarti 'tidak berkata'.",
+      "Salah: いらっしゃいませんでした berarti 'tidak ada/tidak pergi'."
+    ]
   },
   {
     "id": "b49-85",
@@ -2797,7 +3385,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kontras penting di Kaiwa Bab 49: untuk dirinya sendiri yang pergi ke Osaka, Pak Miller memakai kata merendah 参[まい]ります, lalu untuk Pak Matsumoto ia memakai いらっしゃるんですか."
+    "explain": "Kontras penting di Kaiwa Bab 49: untuk dirinya sendiri yang pergi ke Osaka, Pak Miller memakai kata merendah 参[まい]ります, lalu untuk Pak Matsumoto ia memakai いらっしゃるんですか.",
+    "quickAnswer": "Di Kaiwa Bab 49, Miller merendah untuk perjalanannya sendiri ke Osaka: 「参ります」.",
+    "optionExplains": [
+      "Salah: いらっしゃいます adalah Sonkeigo dan terlarang untuk aksi diri sendiri.",
+      "Salah: 行かれます adalah Sonkeigo pasif untuk orang lain, bukan diri sendiri.",
+      "Benar: Miller memakai kata merendah (Kenjougo) 参ります untuk perjalanannya sendiri ke Osaka.",
+      "Salah: お越しになります adalah Sonkeigo untuk tamu/lawan bicara."
+    ]
   },
   {
     "id": "b49-86",
@@ -2829,7 +3424,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pak Miller menanyakan tujuan pergi Pak Matsumoto dengan bentuk kamus dari いらっしゃいます: 「今[いま] どちらへ いらっしゃるんですか。」"
+    "explain": "Pak Miller menanyakan tujuan pergi Pak Matsumoto dengan bentuk kamus dari いらっしゃいます: 「今[いま] どちらへ いらっしゃるんですか。」",
+    "quickAnswer": "Bertanya tujuan pergi lawan bicara secara hormat: 「どちらへ いらっしゃるんですか」.",
+    "optionExplains": [
+      "Salah: 参る adalah Kenjougo untuk diri sendiri, tidak boleh dipakai untuk lawan bicara (松本さん).",
+      "Salah: おっしゃる berarti berkata, tidak cocok dengan どちらへ ('ke mana').",
+      "Salah: なさる berarti melakukan.",
+      "Benar: Bentuk kamus Sonkeigo 'pergi' untuk松本さん adalah いらっしゃる → いらっしゃるんですか."
+    ]
   },
   {
     "id": "b49-87",
@@ -2861,7 +3463,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sesuai judul Kaiwa Bab 49, Pak Matsumoto menitip salam: 「部長[ぶちょう]に よろしく お 伝[つた]え ください。」 (Tolong sampaikan salam hormat saya kepada Pak Kepala Bagian)."
+    "explain": "Sesuai judul Kaiwa Bab 49, Pak Matsumoto menitip salam: 「部長[ぶちょう]に よろしく お 伝[つた]え ください。」 (Tolong sampaikan salam hormat saya kepada Pak Kepala Bagian).",
+    "quickAnswer": "Titipan salam sopan (judul Kaiwa Bab 49): 「部長に よろしく お 伝え ください」.",
+    "optionExplains": [
+      "Benar: Matsumoto menitipkan salam untuk kepala bagian: 「部長に よろしく お 伝え ください」.",
+      "Salah: 失礼いたします dipakai untuk berpamitan, bukan menitip salam ke pihak ketiga.",
+      "Salah: お休みください berarti 'silakan istirahat/tidur'.",
+      "Salah: ご存じください bukan ungkapan menitip salam."
+    ]
   },
   {
     "id": "b49-88",
@@ -2893,7 +3502,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di penutup dialog, Pak Miller berkata: 「気[き]をつけて いらっしゃって ください。」 (Hati-hati di jalan, Pak)."
+    "explain": "Di penutup dialog, Pak Miller berkata: 「気[き]をつけて いらっしゃって ください。」 (Hati-hati di jalan, Pak).",
+    "quickAnswer": "Ucapan sopan 'hati-hati di jalan' di Kaiwa Bab 49: 「気をつけて いらっしゃって ください」.",
+    "optionExplains": [
+      "Salah: 行ってください memakai verba biasa, kurang hormat dibanding ucapan asli di Kaiwa Bab 49.",
+      "Benar: Di penutup dialog, Miller berkata: 「気をつけて いらっしゃって ください」.",
+      "Salah: 参ってください memakai Kenjougo yang terlarang ditujukan kepada lawan bicara.",
+      "Salah: なさってください berarti 'silakan lakukan'."
+    ]
   },
   {
     "id": "b49-89",
@@ -2925,7 +3541,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pak Matsumoto menjawab: 「先月[せんげつ]から 京都[きょうと]の 会社[かいしゃ]に 勤[つと]めています。」 (Sedangkan kepala bagian Pak Miller yang pindah ke Osaka)."
+    "explain": "Pak Matsumoto menjawab: 「先月[せんげつ]から 京都[きょうと]の 会社[かいしゃ]に 勤[つと]めています。」 (Sedangkan kepala bagian Pak Miller yang pindah ke Osaka).",
+    "quickAnswer": "Dalam Kaiwa Bab 49, sejak bulan lalu Matsumoto bekerja di 「京都の 会社」.",
+    "optionExplains": [
+      "Salah: Bukan perusahaan Tokyo.",
+      "Salah: Osaka adalah kota tujuan mutasi kepala bagian Miller, bukan tempat kerja Matsumoto.",
+      "Benar: Matsumoto menjawab: 「先月から 京都の 会社に 勤めています」.",
+      "Salah: Kobe tidak disebut sebagai tempat kerja Matsumoto."
+    ]
   },
   {
     "id": "b49-90",
@@ -2957,7 +3580,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pak Miller memberi tahu bahwa kepala bagiannya (うちの 部長[ぶちょう]) yang pindah tugas ke Osaka, dan Pak Matsumoto menitip salam untuk beliau."
+    "explain": "Pak Miller memberi tahu bahwa kepala bagiannya (うちの 部長[ぶちょう]) yang pindah tugas ke Osaka, dan Pak Matsumoto menitip salam untuk beliau.",
+    "quickAnswer": "Yang dimutasi ke Osaka dalam Kaiwa Bab 49 adalah 「ミラーさんの 会社の 部長」.",
+    "optionExplains": [
+      "Salah: Matsumoto bekerja di Kyoto sejak bulan lalu, bukan dimutasi ke Osaka.",
+      "Salah: Miller hanya rutin ke Osaka sebulan sekali, bukan yang pindah tugas.",
+      "Salah: Tidak ada cerita direktur mitra bisnis pindah ke Osaka.",
+      "Benar: Miller menyebut 「うちの 部長が 大阪へ 転勤したのを ご存じですか」."
+    ]
   },
   {
     "id": "b49-91",
@@ -2990,7 +3620,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「召し上がります」 dibaca めしあがります (kun'yomi 召 = め; artinya makan/minum dalam ragam 尊敬語[そんけいご])."
+    "explain": "「召し上がります」 dibaca めしあがります (kun'yomi 召 = め; artinya makan/minum dalam ragam 尊敬語[そんけいご]).",
+    "quickAnswer": "「召し上がります」 dibaca めしあがります (kun'yomi 召 = め).",
+    "optionExplains": [
+      "Benar: 召し上がります dibaca めしあがります ('makan/minum' ragam Sonkeigo).",
+      "Salah: しょう adalah on'yomi kanji 召 (seperti 召喚), bukan untuk 召し上がります.",
+      "Salah: もし tidak ada dalam bacaan kanji 召.",
+      "Salah: みし bukan bacaan kanji 召."
+    ]
   },
   {
     "id": "b49-92",
@@ -3023,7 +3660,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「ご覧になります」 dibaca ごらんに なります (on'yomi 覧 = ラン). Waspadai bentuk kanji 覧 yang mirip dengan 覚 atau 見."
+    "explain": "「ご覧になります」 dibaca ごらんに なります (on'yomi 覧 = ラン). Waspadai bentuk kanji 覧 yang mirip dengan 覚 atau 見.",
+    "quickAnswer": "「ご覧になります」 dibaca ごらんに なります (覧 = らん).",
+    "optionExplains": [
+      "Salah: けん adalah bacaan untuk 見/検, bukan kanji 覧.",
+      "Benar: ご覧になります dibaca ごらんに なります ('melihat' ragam Sonkeigo).",
+      "Salah: かん adalah bacaan untuk 観/感, bukan 覧.",
+      "Salah: しん adalah bacaan untuk 親/新, bukan 覧."
+    ]
   },
   {
     "id": "b49-93",
@@ -3056,7 +3700,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「ご存じです」 dibaca ごぞんじです (ada tenten pada ぞ dan じ; jangan tertukar dengan ごそんじ atau ごぞんち)."
+    "explain": "「ご存じです」 dibaca ごぞんじです (ada tenten pada ぞ dan じ; jangan tertukar dengan ごそんじ atau ごぞんち).",
+    "quickAnswer": "「ご存じです」 dibaca ごぞんじです (ada tenten pada ぞ dan じ).",
+    "optionExplains": [
+      "Salah: 存 memakai tenten ぞ (bukan そ).",
+      "Salah: Suku kata terakhir memakai tenten じ (bukan ち).",
+      "Benar: ご存じです dibaca ごぞんじです (dengan ぞ dan じ).",
+      "Salah: 存 dibaca ぞん, bukan ざん."
+    ]
   },
   {
     "id": "b49-94",
@@ -3089,7 +3740,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「勤めます」 dibaca つとめます (勤 = つと, bekerja di kantor/perusahaan). Beda dengan 働[はたら]きます (bekerja secara umum) dan 動[うご]きます (bergerak)."
+    "explain": "「勤めます」 dibaca つとめます (勤 = つと, bekerja di kantor/perusahaan). Beda dengan 働[はたら]きます (bekerja secara umum) dan 動[うご]きます (bergerak).",
+    "quickAnswer": "「勤めます」 dibaca つとめます (bekerja di perusahaan/instansi).",
+    "optionExplains": [
+      "Salah: はたらきます adalah bacaan untuk 働きます ('bekerja' umum).",
+      "Salah: うごきます adalah bacaan untuk 動きます ('bergerak').",
+      "Salah: とめます adalah bacaan untuk 止めます ('menghentikan').",
+      "Benar: 勤めます dibaca つとめます (kun'yomi 勤 = つと)."
+    ]
   },
   {
     "id": "b49-95",
@@ -3122,7 +3780,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「過ごします」 dibaca すごします (過 = す, menghabiskan waktu). Perhatikan okurigana 「ごします」 vs 「ぎます」 pada 過[す]ぎます (lewat/melampaui)."
+    "explain": "「過ごします」 dibaca すごします (過 = す, menghabiskan waktu). Perhatikan okurigana 「ごします」 vs 「ぎます」 pada 過[す]ぎます (lewat/melampaui).",
+    "quickAnswer": "「過ごします」 dibaca すごします (beda okurigana dari 過ぎます = すぎます).",
+    "optionExplains": [
+      "Benar: 過ごします dibaca すごします ('menghabiskan waktu').",
+      "Salah: すぎます adalah bacaan untuk 過ぎます ('lewat/melampaui'), beda okurigana.",
+      "Salah: か adalah on'yomi kanji 過 (seperti 過去), bukan kata kerja 過ごします.",
+      "Salah: とおします adalah bacaan untuk 通します."
+    ]
   },
   {
     "id": "b49-96",
@@ -3155,7 +3820,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「寄ります」 dibaca よります (kun'yomi 寄 = よ, artinya mampir). Jangan tertukar dengan on'yomi-nya yaitu キ."
+    "explain": "「寄ります」 dibaca よります (kun'yomi 寄 = よ, artinya mampir). Jangan tertukar dengan on'yomi-nya yaitu キ.",
+    "quickAnswer": "「寄ります」 dibaca よります ('mampir sejenak').",
+    "optionExplains": [
+      "Salah: とまります adalah bacaan untuk 止まります ('berhenti') atau 泊まります ('menginap').",
+      "Benar: 寄ります dibaca よります (kun'yomi 寄 = よ).",
+      "Salah: き adalah on'yomi kanji 寄 (seperti 寄付), bukan kun'yomi 寄ります.",
+      "Salah: おきます adalah bacaan untuk 置きます atau 起きます."
+    ]
   },
   {
     "id": "b49-97",
@@ -3188,7 +3860,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「お客様」 dibaca おきゃくさま (客 = きゃく dengan ゃ kecil, dan 様 = さま)."
+    "explain": "「お客様」 dibaca おきゃくさま (客 = きゃく dengan ゃ kecil, dan 様 = さま).",
+    "quickAnswer": "「お客様」 dibaca おきゃくさま (きゃ kecil + さま).",
+    "optionExplains": [
+      "Salah: よう adalah on'yomi kanji 様 (seperti 様子), bukan akhiran panggilan さま.",
+      "Salah: 客 dibaca きゃく dengan ゃ kecil, bukan きやく.",
+      "Salah: 様 dalam お客様 dibaca さま (bukan さん).",
+      "Benar: お客様 dibaca おきゃくさま."
+    ]
   },
   {
     "id": "b49-98",
@@ -3221,7 +3900,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「講師」 dibaca こうし (講 = こう, 師 = し) dan 「受賞」 dibaca じゅしょう (受 = じゅ pendek, 賞 = しょう panjang)."
+    "explain": "「講師」 dibaca こうし (講 = こう, 師 = し) dan 「受賞」 dibaca じゅしょう (受 = じゅ pendek, 賞 = しょう panjang).",
+    "quickAnswer": "「講師」 = こうし; 「受賞」 = じゅしょう.",
+    "optionExplains": [
+      "Benar: 講師 dibaca こうし (こう panjang) dan 受賞 dibaca じゅしょう (じゅ pendek, しょう panjang).",
+      "Salah: 講 bervokal panjang こう dan 賞 bervokal panjang しょう (bukan こ/じゅしょ).",
+      "Salah: 講 dibaca こう (bukan きょう) dan 受 dibaca じゅ dengan tenten (bukan しゅ).",
+      "Salah: 師 dibaca し tanpa tenten (bukan じ) dan 受 bervokal pendek じゅ (bukan じゅう)."
+    ]
   },
   {
     "id": "b49-99",
@@ -3254,7 +3940,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「伝え」 dari kata kerja 伝[つた]えます dibaca つたえ (kun'yomi 伝 = つた; sedangkan on'yomi-nya デン seperti pada 伝言[でんごん])."
+    "explain": "「伝え」 dari kata kerja 伝[つた]えます dibaca つたえ (kun'yomi 伝 = つた; sedangkan on'yomi-nya デン seperti pada 伝言[でんごん]).",
+    "quickAnswer": "「伝え」 (dari 伝えます) dibaca つたえ (kun'yomi 伝 = つた).",
+    "optionExplains": [
+      "Salah: てつだ adalah bacaan dari 手伝います ('membantu'), beda kanji.",
+      "Benar: 伝え dalam お伝えください dibaca つたえ ('menyampaikan').",
+      "Salah: でん adalah on'yomi kanji 伝 (seperti 伝言), bukan kata kerja 伝えます.",
+      "Salah: つかえ adalah bacaan untuk 仕えます atau 使えます."
+    ]
   },
   {
     "id": "b49-100",
@@ -3287,6 +3980,13 @@
       }
     ],
     "answer": 2,
-    "explain": "Kalimat ke-3 benar: memakai 伝[つた] dengan pola 「よろしく お 伝[つた]え ください」 dan bentuk hormat pasif 「帰[かえ]られましたか」. Opsi 1 salah subjek (わたし), opsi 2 memakai ×お寝になり, opsi 4 memakai ×お見になり."
+    "explain": "Kalimat ke-3 benar: memakai 伝[つた] dengan pola 「よろしく お 伝[つた]え ください」 dan bentuk hormat pasif 「帰[かえ]られましたか」. Opsi 1 salah subjek (わたし), opsi 2 memakai ×お寝になり, opsi 4 memakai ×お見になり.",
+    "quickAnswer": "「よろしく お 伝え ください」 & 「帰られましたか」 benar; hindari 私+Sonkeigo / ×お寝に / ×お見に.",
+    "optionExplains": [
+      "Salah: Subjek 私は dilarang keras memakai Sonkeigo (お伝えになりました).",
+      "Salah: Kata kerja 1 suku kata 寝ます dilarang memakai ×お寝になりました (wajib お休みになりました).",
+      "Benar: 伝え dibaca つたえ dalam お伝えください, dan 帰られましたか adalah Sonkeigo pasif yang tepat untuk 先生.",
+      "Salah: Kata kerja 1 suku kata 見ます dilarang memakai ×お見になりました (wajib ご覧になりました)."
+    ]
   }
 ]

@@ -92,10 +92,13 @@ for (let bab = BAB_RANGE.MIN; bab <= BAB_RANGE.MAX; bab++) {
       problems.push(`${where}: kombinasi ed/legacyOnly tidak valid`);
     }
 
-    for (const field of ["prompt", "sub", "explain", "badge"]) {
+    for (const field of ["prompt", "sub", "quickAnswer", "explain", "badge"]) {
       if (typeof q[field] !== "string" || !q[field].trim()) {
         problems.push(`${where}: field ${field} kosong/tidak valid`);
       }
+    }
+    if (!Array.isArray(q.optionExplains) || q.optionExplains.length !== 4 || q.optionExplains.some((x) => typeof x !== "string" || !x.trim())) {
+      problems.push(`${where}: optionExplains wajib array 4 string non-kosong`);
     }
     if (q.promptRomaji !== undefined && typeof q.promptRomaji !== "string") {
       problems.push(`${where}: promptRomaji (opsional) harus string`);

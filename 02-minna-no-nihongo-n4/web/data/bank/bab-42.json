@@ -30,7 +30,14 @@
       }
     ],
     "answer": 0,
-    "explain": "包[つつ]みます (Golongan I) berarti 'membungkus' barang atau hadiah dengan kertas maupun kain."
+    "explain": "包[つつ]みます (Golongan I) berarti 'membungkus' barang atau hadiah dengan kertas maupun kain.",
+    "quickAnswer": "Membungkus hadiah dengan kertas (紙で プレゼントを) memakai kata kerja 包みます.",
+    "optionExplains": [
+      "Benar: 包[つつ]みます (Golongan I) berarti membungkus hadiah atau barang dengan kertas maupun kain.",
+      "Salah: 沸[わ]かします berarti merebus/mendidihkan air, tidak cocok untuk hadiah dan kertas.",
+      "Salah: 混[ま]ぜます berarti mencampur/mengaduk bahan, bukan membungkus hadiah.",
+      "Salah: 並[なら]びます berarti berbaris atau mengantre (intransitif, tanpa partikel を)."
+    ]
   },
   {
     "id": "b42-02",
@@ -63,7 +70,14 @@
       }
     ],
     "answer": 1,
-    "explain": "包[つつ]みます berakhiran -み (Golongan I), sehingga bentuk-て menjadi 包[つつ]んで."
+    "explain": "包[つつ]みます berakhiran -み (Golongan I), sehingga bentuk-て menjadi 包[つつ]んで.",
+    "quickAnswer": "包みます berakhiran -み (Golongan I) → bentuk-て menjadi 包んで.",
+    "optionExplains": [
+      "Salah: 混[ま]ぜて berasal dari 混[ま]ぜます (mencampur), bukan membungkus kotak bekal.",
+      "Benar: 包[つつ]みます (akar 包む) berubah menjadi bentuk-て 包[つつ]んで untuk membungkus dengan kain furoshiki.",
+      "Salah: 並[なら]んで berasal dari 並[なら]びます (mengantre/berbaris), tidak cocok dengan partikel を dan furoshiki.",
+      "Salah: 沸[わ]かして berarti merebus air, bukan membungkus kotak makan."
+    ]
   },
   {
     "id": "b42-03",
@@ -96,7 +110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "沸[わ]かします (Golongan I, transitif) digunakan untuk menyatakan tindakan mendidihkan atau merebus air (お 湯[ゆ]を 沸[わ]かします)."
+    "explain": "沸[わ]かします (Golongan I, transitif) digunakan untuk menyatakan tindakan mendidihkan atau merebus air (お 湯[ゆ]を 沸[わ]かします).",
+    "quickAnswer": "Mendidihkan air panas (お湯を) memakai kata kerja transitif 沸かします.",
+    "optionExplains": [
+      "Salah: 包[つつ]みます berarti membungkus barang, tidak berpasangan dengan お湯[ゆ]を.",
+      "Salah: 混[ま]ぜます berarti mencampur, padahal kalimat ini langkah awal mendidihkan air untuk menyeduh teh.",
+      "Benar: 沸[わ]かします (Golongan I, transitif) dipakai untuk mendidihkan atau merebus air (お湯[ゆ]を 沸[わ]かします).",
+      "Salah: 計算[けいさん]します berarti menghitung angka/biaya."
+    ]
   },
   {
     "id": "b42-04",
@@ -129,7 +150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "沸[わ]かします → bentuk-て adalah 沸[わ]かして, sehingga 沸[わ]かして います berarti 'sedang merebus air'."
+    "explain": "沸[わ]かします → bentuk-て adalah 沸[わ]かして, sehingga 沸[わ]かして います berarti 'sedang merebus air'.",
+    "quickAnswer": "Sedang merebus air di kompor memakai bentuk-て 沸かして います.",
+    "optionExplains": [
+      "Salah: 並[なら]んで berarti mengantre/berbaris.",
+      "Salah: 包[つつ]んで berarti membungkus.",
+      "Salah: 計算[けいさん]して berarti menghitung.",
+      "Benar: 沸[わ]かします berubah menjadi 沸[わ]かして います untuk menyatakan sedang mendidihkan air."
+    ]
   },
   {
     "id": "b42-05",
@@ -162,7 +190,14 @@
       }
     ],
     "answer": 1,
-    "explain": "混[ま]ぜます (Golongan II) berarti 'mencampur' atau 'mengaduk' beberapa bahan menjadi satu."
+    "explain": "混[ま]ぜます (Golongan II) berarti 'mencampur' atau 'mengaduk' beberapa bahan menjadi satu.",
+    "quickAnswer": "Mengaduk gula dan susu dalam kopi memakai kata kerja 混ぜます.",
+    "optionExplains": [
+      "Salah: 沸[わ]かします berarti mendidihkan air, bukan mengaduk kopi dengan sendok.",
+      "Benar: 混[ま]ぜます (Golongan II) berarti mencampur atau mengaduk bahan dengan sendok.",
+      "Salah: 包[つつ]みます berarti membungkus.",
+      "Salah: 出[で]ます berarti keluar/cair (seperti ボーナスが 出[で]ます), tidak memakai partikel を."
+    ]
   },
   {
     "id": "b42-06",
@@ -195,7 +230,14 @@
       }
     ],
     "answer": 2,
-    "explain": "混[ま]ぜます termasuk Golongan II, sehingga bentuk-て adalah 混[ま]ぜて ('mengaduk/mencampur')."
+    "explain": "混[ま]ぜます termasuk Golongan II, sehingga bentuk-て adalah 混[ま]ぜて ('mengaduk/mencampur').",
+    "quickAnswer": "混ぜます (Golongan II) dalam bentuk-て menjadi 混ぜて ('mencampur').",
+    "optionExplains": [
+      "Salah: 並[なら]べて berarti menata/menjajarkan, kurang tepat untuk membuat salad dalam mangkuk dengan saus.",
+      "Salah: 沸[わ]かして berarti mendidihkan air, bukan mencampur sayur dan saus salad.",
+      "Benar: 混[ま]ぜます termasuk Golongan II sehingga bentuk-て adalah 混[ま]ぜて (mencampur sayur dan saus).",
+      "Salah: 包[つつ]んで berarti membungkus."
+    ]
   },
   {
     "id": "b42-07",
@@ -228,7 +270,14 @@
       }
     ],
     "answer": 3,
-    "explain": "計算[けいさん]します (Golongan III) berarti menghitung biaya, angka, atau penjumlahan (berbeda dari 数[かぞ]えます di Bab 40 yang menghitung jumlah benda satu per satu)."
+    "explain": "計算[けいさん]します (Golongan III) berarti menghitung biaya, angka, atau penjumlahan (berbeda dari 数[かぞ]えます di Bab 40 yang menghitung jumlah benda satu per satu).",
+    "quickAnswer": "Menghitung total harga belanja bulan ini memakai 計算して みました.",
+    "optionExplains": [
+      "Salah: 包[つつ]んで berarti membungkus, tidak cocok dengan objek harga barang (値段[ねだん]).",
+      "Salah: 並[なら]んで berarti mengantre.",
+      "Salah: 沸[わ]かして berarti mendidihkan air.",
+      "Benar: 計算[けいさん]します (bentuk-て: 計算[けいさん]して) berarti menghitung angka, harga, atau total biaya."
+    ]
   },
   {
     "id": "b42-08",
@@ -261,7 +310,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Menghitung total biaya dengan sempoa (そろばん) atau kalkulator (電卓[でんたく]) memakai 計算[けいさん]します."
+    "explain": "Menghitung total biaya dengan sempoa (そろばん) atau kalkulator (電卓[でんたく]) memakai 計算[けいさん]します.",
+    "quickAnswer": "Menghitung biaya dengan sempoa/kalkulator memakai 計算します.",
+    "optionExplains": [
+      "Benar: 計算[けいさん]します berarti menghitung biaya/angka menggunakan alat hitung seperti そろばん atau 電卓[でんたく].",
+      "Salah: 混[ま]ぜます berarti mencampur bahan.",
+      "Salah: 包[つつ]みます berarti membungkus.",
+      "Salah: 沸[わ]かします berarti mendidihkan air."
+    ]
   },
   {
     "id": "b42-09",
@@ -294,7 +350,14 @@
       }
     ],
     "answer": 2,
-    "explain": "並[なら]びます (Golongan I) berarti berbaris atau mengantre; bentuk-て adalah 並[なら]んで."
+    "explain": "並[なら]びます (Golongan I) berarti berbaris atau mengantre; bentuk-て adalah 並[なら]んで.",
+    "quickAnswer": "Mengantre di depan toko ramen (人が ～ います) memakai 並んで います.",
+    "optionExplains": [
+      "Salah: 混[ま]ぜて berarti mencampur (transitif), tidak cocok dengan subjek 人[ひと]が di depan toko.",
+      "Salah: 包[つつ]んで berarti membungkus.",
+      "Benar: 並[なら]びます (bentuk-て: 並[なら]んで) berarti mengantre atau berbaris.",
+      "Salah: 計算[けいさん]して berarti menghitung."
+    ]
   },
   {
     "id": "b42-10",
@@ -327,7 +390,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Mengantre di depan kasir (レジの前[まえ]) dalam bentuk lampau sopan adalah 並[なら]びました."
+    "explain": "Mengantre di depan kasir (レジの前[まえ]) dalam bentuk lampau sopan adalah 並[なら]びました.",
+    "quickAnswer": "Mengantre 15 menit di depan kasir (レジの前で) → bentuk lampau 並びました.",
+    "optionExplains": [
+      "Salah: 包[つつ]みました berarti membungkus, tidak cocok dengan durasi berdiri di depan kasir.",
+      "Salah: 沸[わ]かしました berarti mendidihkan air.",
+      "Salah: 出[で]ました berarti keluar/muncul.",
+      "Benar: 並[なら]びました adalah bentuk lampau dari 並[なら]びます ('mengantre selama 15 menit di depan kasir')."
+    ]
   },
   {
     "id": "b42-11",
@@ -360,7 +430,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Dalam bahasa Jepang, uang bonus yang cair atau diberikan kantor dinyatakan dengan frasa ボーナスが 出[で]ます."
+    "explain": "Dalam bahasa Jepang, uang bonus yang cair atau diberikan kantor dinyatakan dengan frasa ボーナスが 出[で]ます.",
+    "quickAnswer": "Pencairan bonus kantor memakai ungkapan baku 「ボーナスが 出ます」.",
+    "optionExplains": [
+      "Benar: Frasa baku untuk bonus yang keluar/cair dalam bahasa Jepang adalah ボーナスが 出[で]ます.",
+      "Salah: 並[なら]びます berarti berbaris/mengantre, tidak dipakai untuk bonus.",
+      "Salah: 沸[わ]きます berarti air mendidih (intransitif), bukan untuk gaji/bonus.",
+      "Salah: 包[つつ]みます berarti membungkus (transitif, butuh partikel を)."
+    ]
   },
   {
     "id": "b42-12",
@@ -393,7 +470,14 @@
       }
     ],
     "answer": 1,
-    "explain": "厚[あつ]い berarti 'tebal' (untuk buku, kertas, dinding, pakaian). Lawan katanya adalah 薄[うす]い (tipis)."
+    "explain": "厚[あつ]い berarti 'tebal' (untuk buku, kertas, dinding, pakaian). Lawan katanya adalah 薄[うす]い (tipis).",
+    "quickAnswer": "Buku setebal 800 halaman memakai kata sifat-い 厚い ('tebal').",
+    "optionExplains": [
+      "Salah: 薄[うす]い berarti tipis, bertentangan dengan jumlah 800 halaman.",
+      "Benar: 厚[あつ]い berarti tebal (dipakai untuk buku, kertas, dinding, atau pakaian).",
+      "Salah: 軽[かる]い berarti ringan, bukan kata yang menggambarkan 800 halaman secara visual ketebalan.",
+      "Salah: 細[ほそ]い berarti ramping/tipis diameternya (seperti tali/pensil), bukan tebal buku."
+    ]
   },
   {
     "id": "b42-13",
@@ -426,7 +510,14 @@
       }
     ],
     "answer": 3,
-    "explain": "薄[うす]い berarti 'tipis' (untuk benda seperti buku/kertas) atau 'encer/hambar' (untuk rasa minuman)."
+    "explain": "薄[うす]い berarti 'tipis' (untuk benda seperti buku/kertas) atau 'encer/hambar' (untuk rasa minuman).",
+    "quickAnswer": "Buku catatan berhalaman sedikit memakai kata sifat-い 薄い ('tipis').",
+    "optionExplains": [
+      "Salah: 厚[あつ]い berarti tebal, berlawanan dengan ページが 少[すく]なくて dan mudah dibawa di tas.",
+      "Salah: 丈夫[じょうぶ] berarti kuat/awet (KS-な), bukan antonim halaman sedikit.",
+      "Salah: 重[おも]い berarti berat, bertentangan dengan mudah dibawa ke mana-mana.",
+      "Benar: 薄[うす]い berarti tipis, cocok untuk buku catatan yang halamannya sedikit dan ringan dibawa."
+    ]
   },
   {
     "id": "b42-14",
@@ -459,7 +550,14 @@
       }
     ],
     "answer": 0,
-    "explain": "弁護士[べんごし] berarti 'pengacara' atau ahli pembela hukum."
+    "explain": "弁護士[べんごし] berarti 'pengacara' atau ahli pembela hukum.",
+    "quickAnswer": "Belajar hukum untuk menolong orang → profesi 弁護士 (pengacara).",
+    "optionExplains": [
+      "Benar: 弁護士[べんごし] berarti pengacara/ahli hukum, sesuai dengan belajar 法律[ほうりつ] (hukum).",
+      "Salah: 音楽家[おんがくか] berarti musisi, tidak relevan dengan belajar ilmu hukum.",
+      "Salah: 運転手[うんてんしゅ] berarti sopir/pengemudi.",
+      "Salah: 研究者[けんきゅうしゃ] berarti peneliti secara umum, bukan profesi khusus hukum yang membela orang."
+    ]
   },
   {
     "id": "b42-15",
@@ -492,7 +590,14 @@
       }
     ],
     "answer": 0,
-    "explain": "音楽家[おんがくか] berarti 'musisi' (gabungan 音楽[おんがく] + akhiran profesi 家[か])."
+    "explain": "音楽家[おんがくか] berarti 'musisi' (gabungan 音楽[おんがく] + akhiran profesi 家[か]).",
+    "quickAnswer": "Mahir biola dan menggelar konser dunia → profesi 音楽家 (musisi).",
+    "optionExplains": [
+      "Benar: 音楽家[おんがくか] berarti musisi, tepat dengan konteks bermain biola dan konser keliling dunia.",
+      "Salah: 弁護士[べんごし] berarti pengacara (profesi bidang hukum).",
+      "Salah: 建築家[けんちくか] berarti arsitek (perancang bangunan).",
+      "Salah: 小説家[しょうせつか] berarti novelis (penulis novel)."
+    ]
   },
   {
     "id": "b42-16",
@@ -525,7 +630,14 @@
       }
     ],
     "answer": 2,
-    "explain": "道具[どうぐ] berarti alat, perkakas, atau perlengkapan untuk melakukan suatu pekerjaan atau kegiatan."
+    "explain": "道具[どうぐ] berarti alat, perkakas, atau perlengkapan untuk melakukan suatu pekerjaan atau kegiatan.",
+    "quickAnswer": "Memperbaiki meja kayu membutuhkan berbagai alat/perkakas (道具).",
+    "optionExplains": [
+      "Salah: 法律[ほうりつ] berarti hukum/undang-undang, tidak dipakai memperbaiki meja kayu.",
+      "Salah: 目的[もくてき] berarti tujuan, bukan benda perkakas yang dibutuhkan.",
+      "Benar: 道具[どうぐ] berarti alat atau perkakas yang diperlukan untuk memperbaiki meja.",
+      "Salah: 平和[へいわ] berarti perdamaian."
+    ]
   },
   {
     "id": "b42-17",
@@ -558,7 +670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "目的[もくてき] berarti 'tujuan' atau sasaran yang ingin dicapai."
+    "explain": "目的[もくてき] berarti 'tujuan' atau sasaran yang ingin dicapai.",
+    "quickAnswer": "Menanyakan alasan/sasaran datang ke Jepang memakai kata 目的 (tujuan).",
+    "optionExplains": [
+      "Benar: 目的[もくてき] berarti tujuan; 日本[にほん]へ 来[き]た 目的[もくてき] menanyakan tujuan datang ke Jepang.",
+      "Salah: 道具[どうぐ] berarti alat/perkakas, tidak nyambung dengan jawaban belajar ekonomi.",
+      "Salah: 情報[じょうほう] berarti informasi.",
+      "Salah: ごちそう berarti hidangan mewah."
+    ]
   },
   {
     "id": "b42-18",
@@ -591,7 +710,14 @@
       }
     ],
     "answer": 2,
-    "explain": "法律[ほうりつ] berarti 'hukum' atau 'undang-undang'. Ungkapan 法律[ほうりつ]を 守[まも]ります berarti 'mematuhi hukum'."
+    "explain": "法律[ほうりつ] berarti 'hukum' atau 'undang-undang'. Ungkapan 法律[ほうりつ]を 守[まも]ります berarti 'mematuhi hukum'.",
+    "quickAnswer": "Saat mengemudi harus mematuhi peraturan/hukum lalu lintas (法律).",
+    "optionExplains": [
+      "Salah: 道具[どうぐ] berarti perkakas, tidak berpasangan dengan 守[まも]ります (mematuhi).",
+      "Salah: そろばん berarti sempoa.",
+      "Benar: 法律[ほうりつ] berarti hukum/undang-undang; 法律[ほうりつ]を 守[まも]ります berarti mematuhi hukum.",
+      "Salah: 風呂敷[ふろしき] berarti kain pembungkus barang."
+    ]
   },
   {
     "id": "b42-19",
@@ -624,7 +750,14 @@
       }
     ],
     "answer": 1,
-    "explain": "平和[へいわ] berarti 'perdamaian' atau 'damai'. Dapat dipakai sebagai kata benda (平和[へいわ]のために) maupun kata sifat-な (平和[へいわ]な 社会[しゃかい])."
+    "explain": "平和[へいわ] berarti 'perdamaian' atau 'damai'. Dapat dipakai sebagai kata benda (平和[へいわ]のために) maupun kata sifat-な (平和[へいわ]な 社会[しゃかい]).",
+    "quickAnswer": "Berharap perang hilang dan semua hidup damai → kata 平和 (perdamaian).",
+    "optionExplains": [
+      "Salah: 丈夫[じょうぶ] berarti kuat/kokoh (benda/tubuh), tidak cocok dengan hilangnya perang.",
+      "Benar: 平和[へいわ] berarti damai/perdamaian; 平和[へいわ]に 暮[く]らせる berarti dapat hidup dengan damai.",
+      "Salah: 安全[あんぜん] berarti aman (bebas bahaya kecelakaan), kurang pas dibanding antonim perang (戦争[せんそう]).",
+      "Salah: 目的[もくてき] berarti tujuan."
+    ]
   },
   {
     "id": "b42-20",
@@ -657,7 +790,14 @@
       }
     ],
     "answer": 3,
-    "explain": "風呂敷[ふろしき] adalah kain persegi tradisional Jepang yang dipakai untuk membungkus dan membawa barang."
+    "explain": "風呂敷[ふろしき] adalah kain persegi tradisional Jepang yang dipakai untuk membungkus dan membawa barang.",
+    "quickAnswer": "Kain persegi tradisional Jepang untuk membungkus kotak/buku adalah 風呂敷.",
+    "optionExplains": [
+      "Salah: そろばん adalah sempoa (alat hitung kayu).",
+      "Salah: 体温計[たいおんけい] adalah termometer pengukur suhu badan.",
+      "Salah: カップラーメン adalah mi instan cup.",
+      "Benar: 風呂敷[ふろしき] adalah kain persegi tradisional Jepang untuk membungkus dan membawa barang."
+    ]
   },
   {
     "id": "b42-21",
@@ -690,7 +830,14 @@
       }
     ],
     "answer": 1,
-    "explain": "そろばん adalah sempoa tradisional Jepang yang digunakan untuk menghitung angka sebelum adanya kalkulator elektronik."
+    "explain": "そろばん adalah sempoa tradisional Jepang yang digunakan untuk menghitung angka sebelum adanya kalkulator elektronik.",
+    "quickAnswer": "Alat hitung kayu tradisional sebelum kalkulator adalah そろばん (sempoa).",
+    "optionExplains": [
+      "Salah: 風呂敷[ふろしき] adalah kain pembungkus barang, bukan alat hitung.",
+      "Benar: そろばん adalah sempoa kayu tradisional yang dipakai berhitung (計算[けいさん]しました).",
+      "Salah: レジ adalah mesin kasir modern, bukan alat hitung kayu tradisional.",
+      "Salah: ローン berarti cicilan/kredit bank."
+    ]
   },
   {
     "id": "b42-22",
@@ -723,7 +870,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ごちそう berarti 'hidangan lezat / jamuan mewah' yang biasanya disajikan pada acara spesial atau untuk tamu."
+    "explain": "ごちそう berarti 'hidangan lezat / jamuan mewah' yang biasanya disajikan pada acara spesial atau untuk tamu.",
+    "quickAnswer": "Hidangan lezat spesial untuk ulang tahun nenek disebut ごちそう.",
+    "optionExplains": [
+      "Benar: ごちそう berarti hidangan mewah atau jamuan lezat untuk acara istimewa.",
+      "Salah: ボーナス berarti uang bonus kerja, tidak 'dimasak/dibuat' (作[つく]って) untuk ulang tahun.",
+      "Salah: 道具[どうぐ] berarti perkakas.",
+      "Salah: 情報[じょうほう] berarti informasi."
+    ]
   },
   {
     "id": "b42-23",
@@ -756,7 +910,14 @@
       }
     ],
     "answer": 3,
-    "explain": "丈夫[じょうぶ]［な］ berarti 'kuat, kokoh, awet' (untuk benda seperti tas/sepatu maupun kesehatan tubuh)."
+    "explain": "丈夫[じょうぶ]［な］ berarti 'kuat, kokoh, awet' (untuk benda seperti tas/sepatu maupun kesehatan tubuh).",
+    "quickAnswer": "Tas kulit yang tidak sobek walau diisi laptop berat memakai 丈夫 ('kuat/kokoh').",
+    "optionExplains": [
+      "Salah: 薄[うす]い berarti tipis, bertentangan dengan kuat menahan laptop berat.",
+      "Salah: 厚[あつ]い berarti tebal (KS-い), tetapi di sini menekankan kekuatan bahan agar tidak sobek (破[やぶ]れません).",
+      "Salah: 平和[へいわ] berarti damai, tidak dipakai untuk kualitas tas.",
+      "Benar: 丈夫[じょうぶ]［な］ berarti kuat, kokoh, dan tahan lama."
+    ]
   },
   {
     "id": "b42-24",
@@ -789,7 +950,14 @@
       }
     ],
     "answer": 2,
-    "explain": "体温計[たいおんけい] terdiri dari 体温[たいおん] (suhu badan) + 計[けい] (alat ukur) = termometer badan."
+    "explain": "体温計[たいおんけい] terdiri dari 体温[たいおん] (suhu badan) + 計[けい] (alat ukur) = termometer badan.",
+    "quickAnswer": "Alat untuk mengukur demam (熱を 測ります) adalah 体温計 (termometer badan).",
+    "optionExplains": [
+      "Salah: そろばん adalah sempoa untuk berhitung.",
+      "Salah: 風呂敷[ふろしき] adalah kain pembungkus.",
+      "Benar: 体温計[たいおんけい] berarti termometer badan (体温=suhu badan + 計=alat ukur).",
+      "Salah: 時計[とけい] adalah jam penunjuk waktu, bukan pengukur suhu tubuh."
+    ]
   },
   {
     "id": "b42-25",
@@ -822,7 +990,14 @@
       }
     ],
     "answer": 0,
-    "explain": "結婚式[けっこんしき] berarti 'upacara pernikahan' (結婚[けっこん] = menikah + 式[しき] = upacara)."
+    "explain": "結婚式[けっこんしき] berarti 'upacara pernikahan' (結婚[けっこん] = menikah + 式[しき] = upacara).",
+    "quickAnswer": "Upacara pernikahan kakak di hotel memakai kata benda 結婚式.",
+    "optionExplains": [
+      "Benar: 結婚式[けっこんしき] berarti upacara pernikahan (sesuai kata 兄[あに] dan hotel).",
+      "Salah: 入学式[にゅうがくしき] berarti upacara penerimaan siswa/mahasiswa baru.",
+      "Salah: 卒業式[そつぎょうしき] berarti upacara kelulusan/wisuda.",
+      "Salah: 運動会[うんどうかい] berarti festival olahraga sekolah."
+    ]
   },
   {
     "id": "b42-26",
@@ -855,7 +1030,14 @@
       }
     ],
     "answer": 3,
-    "explain": "～料[りょう] ditempelkan di belakang kata benda untuk menyatakan tarif atau biaya, seperti 送料[そうりょう] (ongkos kirim), 入場料[にゅうじょうりょう] (tiket masuk), atau 使用料[しようりょう] (biaya pemakaian)."
+    "explain": "～料[りょう] ditempelkan di belakang kata benda untuk menyatakan tarif atau biaya, seperti 送料[そうりょう] (ongkos kirim), 入場料[にゅうじょうりょう] (tiket masuk), atau 使用料[しようりょう] (biaya pemakaian).",
+    "quickAnswer": "Akhiran yang menyatakan tarif atau biaya ('ongkos/biaya ~') adalah ～料.",
+    "optionExplains": [
+      "Salah: ～用[よう] menyatakan peruntukan ('khusus untuk ~'), bukan biaya.",
+      "Salah: ～式[しき] berarti upacara atau gaya/model.",
+      "Salah: ～的[てき] membentuk kata sifat-な ('bersifat ~').",
+      "Benar: ～料[りょう] menyatakan biaya atau tarif, seperti 送料[そうりょう] dan 使用料[しようりょう]."
+    ]
   },
   {
     "id": "b42-27",
@@ -888,7 +1070,14 @@
       }
     ],
     "answer": 2,
-    "explain": "～用[よう] berarti 'khusus digunakan untuk ～', sehingga 子供用[こどもよう] berarti 'khusus untuk anak-anak'."
+    "explain": "～用[よう] berarti 'khusus digunakan untuk ～', sehingga 子供用[こどもよう] berarti 'khusus untuk anak-anak'.",
+    "quickAnswer": "Sepeda kecil khusus untuk anak-anak memakai akhiran ～用 → 子供用.",
+    "optionExplains": [
+      "Salah: 子供料[こどもりょう] salah karena ～料[りょう] berarti tarif/biaya, bukan peruntukan benda.",
+      "Salah: 子供式[こどもしき] tidak lazim untuk menyebut sepeda khusus anak.",
+      "Benar: ～用[よう] berarti 'khusus untuk ~', sehingga 子供用[こどもよう] berarti khusus anak-anak.",
+      "Salah: 子供的[こどもてき] berarti 'bersifat kekanak-kanakan', bukan peruntukan produk."
+    ]
   },
   {
     "id": "b42-28",
@@ -921,7 +1110,14 @@
       }
     ],
     "answer": 1,
-    "explain": "入場料[にゅうじょうりょう] berarti 'biaya masuk' (memakai ～料[りょう]), sedangkan ～用[よう] berarti 'khusus untuk ～'."
+    "explain": "入場料[にゅうじょうりょう] berarti 'biaya masuk' (memakai ～料[りょう]), sedangkan ～用[よう] berarti 'khusus untuk ～'.",
+    "quickAnswer": "Biaya masuk museum (～が 半額に なります) memakai 入場料 (pakai ～料).",
+    "optionExplains": [
+      "Salah: 入場用[にゅうじょうよう] memakai ～用[よう] ('khusus untuk masuk'), bukan tarif tiket yang bisa didiskon setengah harga.",
+      "Benar: 入場料[にゅうじょうりょう] berarti biaya/tiket masuk yang menjadi setengah harga dengan kartu mahasiswa.",
+      "Salah: 入館用[にゅうかんよう] memakai ～用[よう] (peruntukan), bukan kata biaya.",
+      "Salah: 見学用[けんがくよう] berarti khusus untuk kunjungan pengamatan, bukan biaya masuk."
+    ]
   },
   {
     "id": "b42-29",
@@ -954,7 +1150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "どうやって menanyakan cara, metode, atau langkah melakukan sesuatu ('bagaimana caranya membeli?')."
+    "explain": "どうやって menanyakan cara, metode, atau langkah melakukan sesuatu ('bagaimana caranya membeli?').",
+    "quickAnswer": "Menanyakan cara/metode melakukan sesuatu ('bagaimana caranya?') memakai どうやって.",
+    "optionExplains": [
+      "Salah: どのくらい menanyakan perkiraan jumlah, durasi, atau harga.",
+      "Salah: どちらへ menanyakan arah tujuan ('ke mana').",
+      "Salah: いつごろ menanyakan perkiraan waktu ('kapan sekitar').",
+      "Benar: どうやって menanyakan cara atau langkah melakukan sesuatu ('bagaimana cara membelinya?')."
+    ]
   },
   {
     "id": "b42-30",
@@ -987,7 +1190,14 @@
       }
     ],
     "answer": 2,
-    "explain": "どのくらい (atau どのぐらい) menanyakan perkiraan lama waktu, jumlah, atau biaya ('kira-kira seberapa lama/banyak')."
+    "explain": "どのくらい (atau どのぐらい) menanyakan perkiraan lama waktu, jumlah, atau biaya ('kira-kira seberapa lama/banyak').",
+    "quickAnswer": "Menanyakan perkiraan durasi waktu (時間が ～ かかりますか) memakai どのくらい.",
+    "optionExplains": [
+      "Salah: どうやって menanyakan cara/metode, bukan lama waktu perjalanan.",
+      "Salah: なぜ menanyakan alasan ('mengapa').",
+      "Benar: どのくらい menanyakan perkiraan lama waktu, jumlah, atau biaya.",
+      "Salah: どんなに berarti 'seberapa pun / betapa ~nya', bukan kata tanya durasi."
+    ]
   },
   {
     "id": "b42-31",
@@ -1020,7 +1230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ローン (loan) berarti pinjaman kredit atau cicilan bank untuk membeli barang mahal seperti rumah atau mobil."
+    "explain": "ローン (loan) berarti pinjaman kredit atau cicilan bank untuk membeli barang mahal seperti rumah atau mobil.",
+    "quickAnswer": "Pinjaman/cicilan bank 25 tahun untuk beli rumah disebut ローン (loan).",
+    "optionExplains": [
+      "Salah: レジ adalah meja kasir toko.",
+      "Benar: ローン (loan) berarti pinjaman kredit atau cicilan bank untuk membeli rumah/mobil.",
+      "Salah: ボーナス adalah uang bonus kerja yang diterima karyawan, bukan yang dibayar 25 tahun ke bank.",
+      "Salah: カップラーメン adalah mi instan cup."
+    ]
   },
   {
     "id": "b42-32",
@@ -1053,7 +1270,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Membayar secara angsuran atau kredit bulanan dinyatakan dengan ローン (cicilan)."
+    "explain": "Membayar secara angsuran atau kredit bulanan dinyatakan dengan ローン (cicilan).",
+    "quickAnswer": "Membeli mobil dengan angsuran bulanan bank memakai kata ローン.",
+    "optionExplains": [
+      "Benar: ローン berarti cicilan/kredit bank yang dibayar rutin tiap bulan.",
+      "Salah: ごちそう berarti jamuan makanan lezat.",
+      "Salah: 目的[もくてき] berarti tujuan.",
+      "Salah: そろばん adalah sempoa."
+    ]
   },
   {
     "id": "b42-33",
@@ -1085,7 +1309,14 @@
       }
     ],
     "answer": 2,
-    "explain": "カップラーメン adalah kosakata Edisi 2 Bab 42 yang berarti 'mi instan dalam kemasan gelas (cup)'."
+    "explain": "カップラーメン adalah kosakata Edisi 2 Bab 42 yang berarti 'mi instan dalam kemasan gelas (cup)'.",
+    "quickAnswer": "Makanan praktis diseduh air mendidih 3 menit adalah カップラーメン (Edisi 2).",
+    "optionExplains": [
+      "Salah: レジ adalah mesin/meja kasir.",
+      "Salah: ローン adalah kredit/cicilan bank.",
+      "Benar: カップラーメン (kosakata Ed. 2 Bab 42) adalah mi instan cup yang siap dimakan setelah diseduh 3 menit.",
+      "Salah: ごちそう berarti hidangan mewah, bukan makanan instan 3 menit."
+    ]
   },
   {
     "id": "b42-34",
@@ -1117,7 +1348,14 @@
       }
     ],
     "answer": 1,
-    "explain": "カップラーメン (mi instan cup) menjadi contoh praktis dalam Minna no Nihongo Edisi 2 Bab 42 untuk kalimat bertema cara membuat dengan air panas (お 湯[ゆ]を 沸[わ]かして…)."
+    "explain": "カップラーメン (mi instan cup) menjadi contoh praktis dalam Minna no Nihongo Edisi 2 Bab 42 untuk kalimat bertema cara membuat dengan air panas (お 湯[ゆ]を 沸[わ]かして…).",
+    "quickAnswer": "Makanan instan dari konbini saat lembur malam adalah カップラーメン.",
+    "optionExplains": [
+      "Salah: 風呂敷[ふろしき] adalah kain pembungkus, bukan makanan.",
+      "Benar: カップラーメン adalah makanan praktis di konbini yang cocok dimakan saat lapar setelah lembur.",
+      "Salah: 体温計[たいおんけい] adalah termometer badan.",
+      "Salah: そろばん adalah sempoa."
+    ]
   },
   {
     "id": "b42-35",
@@ -1150,7 +1388,14 @@
       }
     ],
     "answer": 0,
-    "explain": "レジ (dari register) berarti meja kasir tempat membayar belanjaan di toko atau supermarket."
+    "explain": "レジ (dari register) berarti meja kasir tempat membayar belanjaan di toko atau supermarket.",
+    "quickAnswer": "Tempat membayar belanjaan di konbini adalah レジ (kasir).",
+    "optionExplains": [
+      "Benar: レジ (register) berarti meja/konter kasir tempat membayar belanjaan.",
+      "Salah: ローン berarti cicilan/pinjaman bank.",
+      "Salah: ボーナス berarti uang bonus karyawan.",
+      "Salah: 道具[どうぐ] berarti alat/perkakas."
+    ]
   },
   {
     "id": "b42-36",
@@ -1183,7 +1428,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan tujuan dari tindakan kemauan (働[はたら]く), pola yang tepat adalah V-辞書形 + ために ('demi/untuk bekerja di perusahaan Jepang')."
+    "explain": "Untuk menyatakan tujuan dari tindakan kemauan (働[はたら]く), pola yang tepat adalah V-辞書形 + ために ('demi/untuk bekerja di perusahaan Jepang').",
+    "quickAnswer": "Tujuan dari aksi kemauan (働く) dengan aksi persiapan (勉強) memakai V-辞書形 + ために.",
+    "optionExplains": [
+      "Salah: のに dipakai sebelum predikat kegunaan/evaluasi/biaya (使[つか]います・便利です・かかります), bukan aksi belajar.",
+      "Salah: ように dipakai untuk verba non-kemauan/potensial/negatif, sedangkan 働[はたら]く adalah aksi kemauan.",
+      "Salah: ことに dipakai dalam pola ことにします/なります, bukan menyatakan tujuan 'demi bekerja'.",
+      "Benar: Kata kerja kemauan dalam bentuk kamus (働[はたら]く) memakai ために untuk menyatakan tujuan."
+    ]
   },
   {
     "id": "b42-37",
@@ -1216,7 +1468,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Sebelum ために, kata kerja selalu berbentuk Kamus (辞書形), bukan bentuk-ます, bentuk-た, ataupun bentuk-て: 開[ひら]く ために."
+    "explain": "Sebelum ために, kata kerja selalu berbentuk Kamus (辞書形), bukan bentuk-ます, bentuk-た, ataupun bentuk-て: 開[ひら]く ために.",
+    "quickAnswer": "Sebelum ために, kata kerja selalu berbentuk kamus (辞書形) → 開く ために.",
+    "optionExplains": [
+      "Salah: 開[ひら]いた adalah bentuk lampau (た形); 「V-た ために」 bermakna 'gara-gara sudah terjadi', bukan tujuan.",
+      "Benar: Pola tujuan Bab 42 mewajibkan kata kerja bentuk kamus: 開[ひら]く ために ('untuk membuka restoran').",
+      "Salah: Bentuk sopan ます (開[ひら]きます) tidak bisa langsung menyambung ke ために.",
+      "Salah: Bentuk-て (開[ひら]いて) tidak boleh dipakai di depan ために."
+    ]
   },
   {
     "id": "b42-38",
@@ -1249,7 +1508,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pola tujuan Bab 42 menuntut kata kerja bentuk kamus: 入[はい]る ために ('untuk masuk ke universitas')."
+    "explain": "Pola tujuan Bab 42 menuntut kata kerja bentuk kamus: 入[はい]る ために ('untuk masuk ke universitas').",
+    "quickAnswer": "Pola tujuan Bab 42 menuntut bentuk kamus sebelum ために → 入る ために.",
+    "optionExplains": [
+      "Salah: Bentuk-て 入[はい]って tidak bisa disambungkan dengan ために.",
+      "Salah: Bentuk-た 入[はい]った memberi arti sebab lampau, bukan tujuan masuk universitas.",
+      "Salah: Bentuk sambung ます (入[はい]り) tidak gramatikal di depan ために.",
+      "Benar: Bentuk kamus 入[はい]る langsung bertemu ために untuk menyatakan tujuan."
+    ]
   },
   {
     "id": "b42-39",
@@ -1282,7 +1548,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja langsung menempel ke ために dalam bentuk kamus tanpa partikel の: 守[まも]る ために (の hanya dipakai sesudah kata benda!)."
+    "explain": "Kata kerja langsung menempel ke ために dalam bentuk kamus tanpa partikel の: 守[まも]る ために (の hanya dipakai sesudah kata benda!).",
+    "quickAnswer": "Kata kerja bentuk kamus menempel langsung ke ために tanpa の → 守る ために.",
+    "optionExplains": [
+      "Benar: Bentuk kamus 守[まも]る langsung disambung ke ために tanpa partikel の.",
+      "Salah: Akar kata kerja 守[まも]り tidak bisa menempel ke ために.",
+      "Salah: Bentuk lampau 守[まも]った tidak menyatakan tujuan.",
+      "Salah: 守[まも]るの ために salah menyisipkan の (partikel の hanya untuk kata benda)."
+    ]
   },
   {
     "id": "b42-40",
@@ -1315,7 +1588,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena 撮[と]ります adalah kata kerja aksi kemauan, bentuk sambung ke ために adalah bentuk kamus 撮[と]る."
+    "explain": "Karena 撮[と]ります adalah kata kerja aksi kemauan, bentuk sambung ke ために adalah bentuk kamus 撮[と]る.",
+    "quickAnswer": "Untuk memotret (bentuk kamus 撮る) + ために → 撮る ために.",
+    "optionExplains": [
+      "Salah: Akar 撮[と]り tidak bisa langsung diikuti ために.",
+      "Salah: Bentuk-て 撮[と]って tidak gramatikal sebelum ために.",
+      "Benar: Kata kerja aksi kemauan 撮[と]ります memakai bentuk kamus 撮[と]る sebelum ために.",
+      "Salah: Bentuk lampau 撮[と]った berarti 'gara-gara sudah memotret', salah makna tujuan."
+    ]
   },
   {
     "id": "b42-41",
@@ -1348,7 +1628,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Meskipun tindakan di masa depan, sebelum ために tetap memakai bentuk kamus なる ('untuk menjadi')."
+    "explain": "Meskipun tindakan di masa depan, sebelum ために tetap memakai bentuk kamus なる ('untuk menjadi').",
+    "quickAnswer": "Untuk menjadi pengacara (bentuk kamus なる) + ために → なる ために.",
+    "optionExplains": [
+      "Salah: Bentuk-て なって tidak dapat menyambung ke ために.",
+      "Salah: Bentuk lampau なった salah arti ('gara-gara sudah menjadi'), bukan tujuan masa depan.",
+      "Benar: Sebelum ために selalu digunakan bentuk kamus なる ('demi menjadi pengacara').",
+      "Salah: Bentuk sopan なります tidak dipakai di depan kata penghubung ために."
+    ]
   },
   {
     "id": "b42-42",
@@ -1381,7 +1668,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja Golongan III します dalam bentuk kamus adalah する → 準備[じゅんび]を する ために."
+    "explain": "Kata kerja Golongan III します dalam bentuk kamus adalah する → 準備[じゅんび]を する ために.",
+    "quickAnswer": "Golongan III します dalam bentuk kamus adalah する → 準備を する ために.",
+    "optionExplains": [
+      "Salah: Bentuk-て して tidak bisa menempel pada ために.",
+      "Salah: Bentuk lampau した menyatakan alasan kejadian lalu, bukan tujuan.",
+      "Salah: Bentuk sopan します tidak boleh muncul sebelum ために.",
+      "Benar: Kata kerja Golongan III berbentuk kamus する di depan ために."
+    ]
   },
   {
     "id": "b42-43",
@@ -1414,7 +1708,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja bentuk kamus 買[か]う langsung disambung ke ために tanpa partikel の atau akhiran lain."
+    "explain": "Kata kerja bentuk kamus 買[か]う langsung disambung ke ために tanpa partikel の atau akhiran lain.",
+    "quickAnswer": "Kata kerja kemauan langsung bentuk kamus 買う + ために (tanpa の).",
+    "optionExplains": [
+      "Benar: Bentuk kamus 買[か]う langsung menyambung ke ために untuk menyatakan tujuan membeli tiket.",
+      "Salah: Bentuk-て 買[か]って tidak gramatikal sebelum ために.",
+      "Salah: Bentuk lampau 買[か]った berarti 'karena sudah membeli', bertentangan dengan mengantre dari jam 6.",
+      "Salah: 買[か]うの ために salah menambahkan の sesudah kata kerja."
+    ]
   },
   {
     "id": "b42-44",
@@ -1447,7 +1748,14 @@
       }
     ],
     "answer": 1,
-    "explain": "V-辞書形 (買[か]う) langsung bertemu ために tanpa の. Bentuk 「買[か]った ために」 bermakna 'gara-gara sudah membeli', bukan tujuan!"
+    "explain": "V-辞書形 (買[か]う) langsung bertemu ために tanpa の. Bentuk 「買[か]った ために」 bermakna 'gara-gara sudah membeli', bukan tujuan!",
+    "quickAnswer": "Kalimat tujuan benar: 新しい 家を 買う ために、お金を 貯めています.",
+    "optionExplains": [
+      "Salah: Menyisipkan の setelah kata kerja (買[か]うの ために) salah tata bahasa; の hanya untuk kata benda.",
+      "Benar: Bentuk kamus 買[か]う langsung bertemu ために tanpa partikel tambahan.",
+      "Salah: 買[か]った ために berarti 'gara-gara sudah membeli rumah', bukan tujuan menabung.",
+      "Salah: Bentuk-て (買[か]って ために) tidak gramatikal."
+    ]
   },
   {
     "id": "b42-45",
@@ -1480,7 +1788,14 @@
       }
     ],
     "answer": 3,
-    "explain": "出席[しゅっせき]する (Golongan III, bentuk kamus) langsung menyambung ke ために ('demi menghadiri')."
+    "explain": "出席[しゅっせき]する (Golongan III, bentuk kamus) langsung menyambung ke ために ('demi menghadiri').",
+    "quickAnswer": "Golongan III 出席します → bentuk kamus 出席する + ために.",
+    "optionExplains": [
+      "Salah: 出席[しゅっせき]した (lampau) berarti sebab sudah menghadiri, bukan tujuan membeli jas.",
+      "Salah: Bentuk-て 出席[しゅっせき]して tidak bisa diikuti ために.",
+      "Salah: 出席[しゅっせき]するの salah menyisipkan の setelah kata kerja.",
+      "Benar: Bentuk kamus 出席[しゅっせき]する langsung menyambung ke ために ('untuk menghadiri')."
+    ]
   },
   {
     "id": "b42-46",
@@ -1513,7 +1828,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Jika di depan ために adalah Kata Benda (家族[かぞく]), wajib menyisipkan partikel の: 家族[かぞく]のために ('demi keluarga')."
+    "explain": "Jika di depan ために adalah Kata Benda (家族[かぞく]), wajib menyisipkan partikel の: 家族[かぞく]のために ('demi keluarga').",
+    "quickAnswer": "Kata Benda + ために wajib disisipkan partikel の → 家族のために.",
+    "optionExplains": [
+      "Benar: Di depan ために, kata benda (家族[かぞく]) wajib memakai partikel の → 家族[かぞく]のために.",
+      "Salah: Menempelkan ために langsung ke kata benda tanpa の salah tata bahasa.",
+      "Salah: のに tidak dipakai setelah kata benda untuk menyatakan 'demi keluarga' bersama kata kerja bekerja keras.",
+      "Salah: ように tidak dipakai untuk menyambung kata benda 家族[かぞく] berarti 'demi'."
+    ]
   },
   {
     "id": "b42-47",
@@ -1546,7 +1868,14 @@
       }
     ],
     "answer": 1,
-    "explain": "平和[へいわ] berfungsi sebagai Kata Benda ('perdamaian'), sehingga wajib memakai partikel の sebelum ために → 平和[へいわ]のために."
+    "explain": "平和[へいわ] berfungsi sebagai Kata Benda ('perdamaian'), sehingga wajib memakai partikel の sebelum ために → 平和[へいわ]のために.",
+    "quickAnswer": "Kata benda 平和 + ために wajib memakai partikel の → 平和のために.",
+    "optionExplains": [
+      "Salah: Meski 平和[へいわ] bisa menjadi KS-な, di pola 'demi perdamaian' ia berfungsi sebagai Kata Benda sehingga bukan なために.",
+      "Benar: Kata Benda + のために → 世界[せかい]の 平和[へいわ]のために ('demi perdamaian dunia').",
+      "Salah: Tanpa partikel の, 平和[へいわ] tidak bisa langsung disambung ke ために.",
+      "Salah: のに tidak bermakna 'demi' setelah kata benda 平和[へいわ]."
+    ]
   },
   {
     "id": "b42-48",
@@ -1579,7 +1908,14 @@
       }
     ],
     "answer": 2,
-    "explain": "将来[しょうらい] (masa depan) adalah Kata Benda, maka sambungannya adalah 将来[しょうらい]のために ('demi masa depan')."
+    "explain": "将来[しょうらい] (masa depan) adalah Kata Benda, maka sambungannya adalah 将来[しょうらい]のために ('demi masa depan').",
+    "quickAnswer": "Kata benda 将来 (masa depan) + ために wajib memakai の → 将来のために.",
+    "optionExplains": [
+      "Salah: ように dipakai sesudah kata kerja (non-kemauan), bukan setelah kata benda 将来[しょうらい].",
+      "Salah: Kata benda 将来[しょうらい] tidak boleh langsung ditempeli ために tanpa の.",
+      "Benar: Kata Benda + のために → 将来[しょうらい]のために ('demi masa depan diri sendiri').",
+      "Salah: のに tidak dipakai untuk tujuan pribadi dengan rencana belajar (習[なら]う つもりです)."
+    ]
   },
   {
     "id": "b42-49",
@@ -1612,7 +1948,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Ungkapan baku untuk 'demi kesehatan' adalah 健康[けんこう]のために (N + の + ために)."
+    "explain": "Ungkapan baku untuk 'demi kesehatan' adalah 健康[けんこう]のために (N + の + ために).",
+    "quickAnswer": "Kata benda 健康 (kesehatan) + ために wajib memakai の → 健康のために.",
+    "optionExplains": [
+      "Benar: Ungkapan baku 'demi kesehatan' adalah kata benda 健康[けんこう] + のために.",
+      "Salah: Tanpa の, 健康[けんこう] tidak dapat langsung bergabung dengan ために.",
+      "Salah: のに tidak berarti 'demi' setelah kata benda 健康[けんこう].",
+      "Salah: 健康[けんこう] tidak memakai な di depan ために."
+    ]
   },
   {
     "id": "b42-50",
@@ -1645,7 +1988,14 @@
       }
     ],
     "answer": 1,
-    "explain": "旅行[りょこう] adalah kata benda, sehingga harus memakai のために: 夏休[なつやす]みの 旅行[りょこう]のために."
+    "explain": "旅行[りょこう] adalah kata benda, sehingga harus memakai のために: 夏休[なつやす]みの 旅行[りょこう]のために.",
+    "quickAnswer": "Kata benda 旅行 (perjalanan) + ために wajib pakai の → 旅行のために.",
+    "optionExplains": [
+      "Salah: Tanpa partikel の, kata benda 旅行[りょこう] tidak bisa langsung diikuti ために.",
+      "Benar: 夏休[なつやす]みの 旅行[りょこう]のために memakai N + のために ('demi liburan musim panas').",
+      "Salah: ののに tidak ada dalam pola tata bahasa Bab 42.",
+      "Salah: ように tidak menyambung ke kata benda untuk makna tujuan."
+    ]
   },
   {
     "id": "b42-51",
@@ -1678,7 +2028,14 @@
       }
     ],
     "answer": 2,
-    "explain": "試験[しけん] (ujian) adalah kata benda sehingga wajib mendapat partikel の sebelum ために → 試験[しけん]のために."
+    "explain": "試験[しけん] (ujian) adalah kata benda sehingga wajib mendapat partikel の sebelum ために → 試験[しけん]のために.",
+    "quickAnswer": "Kata benda 試験 (ujian) + ために wajib memakai の → 試験のために.",
+    "optionExplains": [
+      "Salah: Kata benda 試験[しけん] memerlukan partikel の sebelum ために.",
+      "Salah: のに tidak cocok dengan klausa belakang 復習[ふくしゅう]しています (aksi kemauan).",
+      "Benar: Kata benda 試験[しけん] disambung memakai のために ('demi ujian bulan depan').",
+      "Salah: ことに tidak bermakna tujuan setelah kata benda."
+    ]
   },
   {
     "id": "b42-52",
@@ -1711,7 +2068,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata benda 社会[しゃかい] wajib disambung dengan のために ('demi masyarakat')."
+    "explain": "Kata benda 社会[しゃかい] wajib disambung dengan のために ('demi masyarakat').",
+    "quickAnswer": "Kata benda 社会 ('masyarakat') + のために → 社会の ために.",
+    "optionExplains": [
+      "Salah: 社会[しゃかい]ために salah karena menghilangkan partikel wajib の.",
+      "Salah: 社会[しゃかい]ののに salah karena のに hanya untuk kata kerja dan predikat evaluasi/biaya.",
+      "Salah: 社会[しゃかい]ように tidak gramatikal untuk kata benda berarti 'demi'.",
+      "Benar: Kata benda 社会[しゃかい] memakai のために ('melakukan penelitian demi masyarakat')."
+    ]
   },
   {
     "id": "b42-53",
@@ -1744,7 +2108,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pola kegunaan alat Bab 42 memakai bentuk kamus: V-辞書形 + のに 使[つか]います (切[き]る のに 使[つか]います = dipakai untuk memotong)."
+    "explain": "Pola kegunaan alat Bab 42 memakai bentuk kamus: V-辞書形 + のに 使[つか]います (切[き]る のに 使[つか]います = dipakai untuk memotong).",
+    "quickAnswer": "Pola kegunaan alat Bab 42: V-辞書形 + のに 使います → 切る のに 使います.",
+    "optionExplains": [
+      "Salah: Bentuk-て 切[き]って tidak bisa dipakai sebelum のに.",
+      "Benar: Sebelum 「のに 使[つか]います」, kata kerja wajib berbentuk kamus (切[き]る のに 使[つか]います).",
+      "Salah: Bentuk lampau 切[き]った salah makna waktu dan tidak dipakai untuk fungsi alat umum.",
+      "Salah: Bentuk sopan 切[き]ります tidak boleh masuk di depan penghubung のに."
+    ]
   },
   {
     "id": "b42-54",
@@ -1777,7 +2148,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Jika predikat belakang menyatakan kegunaan alat seperti 使[つか]います, wajib memakai V-辞書形 + のに (bukan ために)."
+    "explain": "Jika predikat belakang menyatakan kegunaan alat seperti 使[つか]います, wajib memakai V-辞書形 + のに (bukan ために).",
+    "quickAnswer": "Predikat kegunaan benda (使います) wajib memakai V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために berpasangan dengan aksi kemauan orang, bukan menjelaskan kegunaan benda (使[つか]います).",
+      "Salah: ように tidak dipakai untuk fungsi/kegunaan benda dengan 使[つか]います.",
+      "Benar: Dengan predikat kegunaan 使[つか]います, dipakai pola V-辞書形 + のに (包[つつ]む のに 使[つか]います).",
+      "Salah: ことに tidak menyatakan fungsi alat."
+    ]
   },
   {
     "id": "b42-55",
@@ -1810,7 +2188,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Predikat penilaian kelayakan seperti 便利[べんり]です berpasangan dengan V-辞書形 + のに ('praktis untuk mencari kanji')."
+    "explain": "Predikat penilaian kelayakan seperti 便利[べんり]です berpasangan dengan V-辞書形 + のに ('praktis untuk mencari kanji').",
+    "quickAnswer": "Predikat penilaian fungsi (便利です) berpasangan dengan V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために tidak dipakai di depan kata sifat penilaian seperti 便利[べんり]です.",
+      "Salah: ように tidak menyatakan kelayakan/kemudahan fungsi untuk suatu tujuan.",
+      "Salah: のが menjadi subjek ('mencari kanji itu praktis'), sedangkan subjek kalimat ini sudah この アプリは.",
+      "Benar: Penilaian fungsi 便利[べんり]です wajib memakai V-辞書形 + のに ('praktis untuk mencari kanji')."
+    ]
   },
   {
     "id": "b42-56",
@@ -1843,7 +2228,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sebelum のに, kata kerja wajib berbentuk kamus (辞書形): 泊[と]まる のに 便利[べんり]です ('praktis untuk menginap')."
+    "explain": "Sebelum のに, kata kerja wajib berbentuk kamus (辞書形): 泊[と]まる のに 便利[べんり]です ('praktis untuk menginap').",
+    "quickAnswer": "Sebelum のに 便利です, kata kerja berbentuk kamus → 泊まる のに 便利です.",
+    "optionExplains": [
+      "Benar: Pola kegunaan 「V-辞書形 + のに 便利[べんり]です」 memakai bentuk kamus 泊[と]まる.",
+      "Salah: Bentuk-て 泊[と]まって tidak bisa diletakkan sebelum のに.",
+      "Salah: Bentuk lampau 泊[と]まった tidak dipakai dalam pola fungsi umum のに 便利[べんり]です.",
+      "Salah: Akar 泊[と]まり tidak dapat menempel pada のに."
+    ]
   },
   {
     "id": "b42-57",
@@ -1876,7 +2268,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Predikat 役[やく]に 立[た]ちます ('berguna / bermanfaat') termasuk kelompok penilaian fungsi yang memakai V-辞書形 + のに."
+    "explain": "Predikat 役[やく]に 立[た]ちます ('berguna / bermanfaat') termasuk kelompok penilaian fungsi yang memakai V-辞書形 + のに.",
+    "quickAnswer": "Predikat manfaat 役に 立ちます berpasangan dengan V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために tidak berpasangan dengan predikat evaluasi manfaat 役[やく]に 立[た]ちます.",
+      "Salah: ように tidak menyatakan kegunaan suatu benda/buku.",
+      "Benar: Evaluasi manfaat 「役[やく]に 立[た]ちます」 wajib memakai V-辞書形 + のに.",
+      "Salah: ことで berarti 'dengan cara ~', bukan pola penilaian fungsi standar Bab 42."
+    ]
   },
   {
     "id": "b42-58",
@@ -1909,7 +2308,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Hanya 役[やく]に 立[た]ちます ('berguna') yang merupakan predikat evaluasi fungsi yang cocok dengan ～のに. Tiga kata kerja aksi lainnya berpasangan dengan ～ために."
+    "explain": "Hanya 役[やく]に 立[た]ちます ('berguna') yang merupakan predikat evaluasi fungsi yang cocok dengan ～のに. Tiga kata kerja aksi lainnya berpasangan dengan ～ために.",
+    "quickAnswer": "Klausa depan memakai ～のに → pilih predikat evaluasi manfaat 役に 立ちます.",
+    "optionExplains": [
+      "Benar: 役[やく]に 立[た]ちます ('berguna') adalah predikat penilaian fungsi yang berpasangan dengan V-辞書形 + のに.",
+      "Salah: 貯金[ちょきん]します adalah kata kerja aksi kemauan, yang menuntut ために (bukan のに).",
+      "Salah: 勉強[べんきょう]します adalah aksi kemauan sehingga harus memakai ために.",
+      "Salah: 約束[やくそく]します adalah aksi kemauan, tidak berpasangan dengan 探[さが]すのに."
+    ]
   },
   {
     "id": "b42-59",
@@ -1942,7 +2348,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Menyatakan waktu atau biaya yang dibutuhkan untuk melakukan kegiatan memakai pola V-辞書形 + のに ～かかります."
+    "explain": "Menyatakan waktu atau biaya yang dibutuhkan untuk melakukan kegiatan memakai pola V-辞書形 + のに ～かかります.",
+    "quickAnswer": "Menyatakan durasi waktu yang dibutuhkan untuk ～のに → kata kerja かかります.",
+    "optionExplains": [
+      "Salah: 使[つか]います berpasangan dengan objek uang/alat berpartikel を, bukan durasi 'waktu dibutuhkan'.",
+      "Salah: 働[はたら]きます berarti bekerja, tidak cocok dengan pola durasi 1時間[じかん] + ～のに.",
+      "Salah: 払[はら]います berarti membayar uang, bukan menghabiskan waktu.",
+      "Benar: Pola 「V-辞書形 + のに [durasi] かかります」 berarti membutuhkan waktu 1 jam untuk pulang-pergi."
+    ]
   },
   {
     "id": "b42-60",
@@ -1975,7 +2388,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena predikatnya adalah かかります (membutuhkan biaya), wajib menggunakan V-辞書形 + のに (買[か]う のに), bukan ために."
+    "explain": "Karena predikatnya adalah かかります (membutuhkan biaya), wajib menggunakan V-辞書形 + のに (買[か]う のに), bukan ために.",
+    "quickAnswer": "Predikat biaya (12万円ぐらい かかります) wajib memakai V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために tidak dipakai sebelum predikat kebutuhan biaya/waktu かかります.",
+      "Benar: Jika predikatnya かかります (butuh uang/waktu), penghubungnya wajib V-辞書形 + のに.",
+      "Salah: ように tidak menyatakan biaya yang dibutuhkan.",
+      "Salah: ことに tidak dipakai sebelum かかります."
+    ]
   },
   {
     "id": "b42-61",
@@ -2008,7 +2428,14 @@
       }
     ],
     "answer": 3,
-    "explain": "要[い]ります ('diperlukan/butuh', partikel が) berpasangan dengan V-辞書形 + のに untuk menyatakan syarat barang/dokumen yang dibutuhkan."
+    "explain": "要[い]ります ('diperlukan/butuh', partikel が) berpasangan dengan V-辞書形 + のに untuk menyatakan syarat barang/dokumen yang dibutuhkan.",
+    "quickAnswer": "Syarat dokumen yang diperlukan untuk ～のに memakai kata kerja 要ります.",
+    "optionExplains": [
+      "Salah: 使[つか]います membutuhkan partikel を pada objek yang dipakai, sedangkan di sini memakai が.",
+      "Salah: 便利[べんり]です berarti praktis, kurang tepat untuk syarat wajib paspor dan pasfoto.",
+      "Salah: いいです berarti bagus/cocok, bukan berarti diperlukan.",
+      "Benar: 要[い]ります ('diperlukan', partikel が) berpasangan dengan V-辞書形 + のに untuk menyatakan syarat."
+    ]
   },
   {
     "id": "b42-62",
@@ -2041,7 +2468,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Di depan のに 要[い]ります, kata kerja memakai bentuk kamus: 作[つく]る のに 要[い]ります ('untuk membuat rekening, diperlukan kartu identitas')."
+    "explain": "Di depan のに 要[い]ります, kata kerja memakai bentuk kamus: 作[つく]る のに 要[い]ります ('untuk membuat rekening, diperlukan kartu identitas').",
+    "quickAnswer": "Sebelum のに 要ります, kata kerja memakai bentuk kamus → 作る のに 要ります.",
+    "optionExplains": [
+      "Salah: Bentuk-て 作[つく]って tidak bisa disambungkan dengan のに.",
+      "Salah: Bentuk lampau 作[つく]った tidak dipakai untuk aturan umum di depan のに 要[い]ります.",
+      "Benar: Bentuk kamus 作[つく]る wajib dipakai sebelum のに 要[い]ります.",
+      "Salah: Bentuk sopan 作[つく]ります tidak bisa masuk sebelum のに."
+    ]
   },
   {
     "id": "b42-63",
@@ -2074,7 +2508,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Predikat penilaian いいです ('bagus/cocok untuk...') berpasangan dengan V-辞書形 + のに."
+    "explain": "Predikat penilaian いいです ('bagus/cocok untuk...') berpasangan dengan V-辞書形 + のに.",
+    "quickAnswer": "Predikat penilaian kelayakan (いいです) berpasangan dengan V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために tidak dipasangkan dengan kata sifat evaluasi いいです.",
+      "Benar: Kata sifat penilaian seperti いいです ('cocok/bagus untuk berjalan santai') memakai V-辞書形 + のに.",
+      "Salah: ように tidak bermakna evaluasi kelayakan tempat untuk V.",
+      "Salah: ことが menjadikan frasa subjek, tidak cocok setelah koma menerangkan jalan (道[みち]は)."
+    ]
   },
   {
     "id": "b42-64",
@@ -2107,7 +2548,14 @@
       }
     ],
     "answer": 0,
-    "explain": "沸[わ]かします adalah kata kerja Golongan I dengan bentuk kamus 沸[わ]かす → 沸[わ]かす のに 5分[ふん]ぐらい かかります."
+    "explain": "沸[わ]かします adalah kata kerja Golongan I dengan bentuk kamus 沸[わ]かす → 沸[わ]かす のに 5分[ふん]ぐらい かかります.",
+    "quickAnswer": "Bentuk kamus Golongan I 沸かします adalah 沸かす → 沸かす のに かかります.",
+    "optionExplains": [
+      "Benar: Bentuk kamus 沸[わ]かす wajib dipakai sebelum のに 5分[ふん]ぐらい かかります.",
+      "Salah: Bentuk-て 沸[わ]かして tidak bisa bergabung dengan のに.",
+      "Salah: Bentuk lampau 沸[わ]かした salah dipakai sebelum のに かかります.",
+      "Salah: Akar 沸[わ]かし tidak bisa langsung menempel ke のに."
+    ]
   },
   {
     "id": "b42-65",
@@ -2140,7 +2588,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan durasi waktu yang dihabiskan (時間[じかん]が かかります), wajib memakai V-辞書形 + のに."
+    "explain": "Untuk menyatakan durasi waktu yang dihabiskan (時間[じかん]が かかります), wajib memakai V-辞書形 + のに.",
+    "quickAnswer": "Sebelum 「時間が かかります」, penghubung setelah V-辞書形 adalah のに.",
+    "optionExplains": [
+      "Salah: ために tidak berpasangan dengan predikat butuh waktu (時間[じかん]が かかります).",
+      "Salah: ように menyatakan tujuan kondisi non-kemauan, bukan durasi waktu.",
+      "Benar: Pola durasi waktu yang dihabiskan wajib memakai V-辞書形 + のに (取[と]る のに 時間[じかん]が かかります).",
+      "Salah: のを menjadikan klausa objek, bukan keterangan kebutuhan waktu."
+    ]
   },
   {
     "id": "b42-66",
@@ -2173,7 +2628,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Jika di depan adalah Kata Benda (旅行[りょこう]), langsung pakai に (TANPA の): 旅行[りょこう]に 使[つか]います. Partikel の hanya dipakai sesudah kata kerja (行[い]くのに 使[つか]います)."
+    "explain": "Jika di depan adalah Kata Benda (旅行[りょこう]), langsung pakai に (TANPA の): 旅行[りょこう]に 使[つか]います. Partikel の hanya dipakai sesudah kata kerja (行[い]くのに 使[つか]います).",
+    "quickAnswer": "Kata Benda (旅行) sebelum 使います langsung memakai に (tanpa の).",
+    "optionExplains": [
+      "Salah: のに hanya dipakai setelah Kata Kerja; jika setelah Kata Benda menjadi 旅行[りょこう]のに yang salah.",
+      "Benar: Setelah Kata Benda (旅行[りょこう]), langsung pakai に tanpa の → 旅行[りょこう]に 使[つか]う.",
+      "Salah: のために berarti 'demi liburan', kurang tepat dengan kata kerja memakai uang (使[つか]う) yang menuntut に.",
+      "Salah: で menyatakan lokasi/alat, bukan tujuan alokasi penggunaan uang."
+    ]
   },
   {
     "id": "b42-67",
@@ -2206,7 +2668,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena 料理[りょうり] adalah kata benda, langsung sambungkan dengan に (TANPA の): 料理[りょうり]に 使[つか]います."
+    "explain": "Karena 料理[りょうり] adalah kata benda, langsung sambungkan dengan に (TANPA の): 料理[りょうり]に 使[つか]います.",
+    "quickAnswer": "Kata Benda (料理) + 使います cukup memakai partikel に tanpa の.",
+    "optionExplains": [
+      "Benar: Kata benda 料理[りょうり] langsung disambung partikel に sebelum 使[つか]います (tanpa の).",
+      "Salah: のに hanya dipakai setelah kata kerja (misal 作[つく]るのに), bukan setelah kata benda.",
+      "Salah: のために menyatakan tujuan pribadi, bukan fungsi alat (使[つか]います).",
+      "Salah: Partikel を menjadikan 料理[りょうり] objek langsung, padahal objek yang dipakai sudah alatnya (道具[どうぐ]は)."
+    ]
   },
   {
     "id": "b42-68",
@@ -2239,7 +2708,14 @@
       }
     ],
     "answer": 3,
-    "explain": "買[か]い物[もの] adalah kata benda, sehingga tidak memerlukan の: 買[か]い物[もの]に 便利[べんり]です ('praktis untuk berbelanja')."
+    "explain": "買[か]い物[もの] adalah kata benda, sehingga tidak memerlukan の: 買[か]い物[もの]に 便利[べんり]です ('praktis untuk berbelanja').",
+    "quickAnswer": "Kata Benda (買い物) + 便利です memakai partikel に saja (tanpa の).",
+    "optionExplains": [
+      "Salah: のに tidak boleh mengikuti kata benda 買[か]い物[もの] (の hanya untuk memnominalkan kata kerja).",
+      "Salah: のために tidak dipasangkan dengan kata sifat evaluasi 便利[べんり]です.",
+      "Salah: ため tidak dipakai untuk evaluasi kegunaan sepeda.",
+      "Benar: Setelah kata benda 買[か]い物[もの], langsung memakai に → 買[か]い物[もの]に 便利[べんり]です."
+    ]
   },
   {
     "id": "b42-69",
@@ -2272,7 +2748,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata benda 準備[じゅんび] langsung diikuti に sebelum かかります → 準備[じゅんび]に お金[かね]が かかりました (jangan ditambah の menjadi 準備のに!)."
+    "explain": "Kata benda 準備[じゅんび] langsung diikuti に sebelum かかります → 準備[じゅんび]に お金[かね]が かかりました (jangan ditambah の menjadi 準備のに!).",
+    "quickAnswer": "Kata Benda (準備) + かかります memakai に tanpa の → 準備に かかりました.",
+    "optionExplains": [
+      "Salah: 準備[じゅんび]のに salah karena kata benda tidak perlu disisipi の sebelum に.",
+      "Benar: Kata benda 準備[じゅんび] langsung memakai に di depan お金[かね]が かかりました.",
+      "Salah: のために tidak berpasangan dengan かかります (butuh biaya).",
+      "Salah: が menandai subjek biaya (お金[かね]が), bukan pos keperluannya."
+    ]
   },
   {
     "id": "b42-70",
@@ -2305,7 +2788,14 @@
       }
     ],
     "answer": 0,
-    "explain": "引[ひ]っ越[こ]し adalah kata benda, sehingga sebelum 要[い]ります cukup memakai partikel に tanpa の (引[ひ]っ越[こ]しに トラックが 要[い]る)."
+    "explain": "引[ひ]っ越[こ]し adalah kata benda, sehingga sebelum 要[い]ります cukup memakai partikel に tanpa の (引[ひ]っ越[こ]しに トラックが 要[い]る).",
+    "quickAnswer": "Kata Benda (引っ越し) + 要ります memakai partikel に tanpa の.",
+    "optionExplains": [
+      "Benar: Kata benda 引[ひ]っ越[こ]し langsung diikuti に sebelum トラックが 要[い]る.",
+      "Salah: 引[ひ]っ越[こ]しのに salah karena partikel の tidak dipakai setelah kata benda di depan に.",
+      "Salah: のために tidak dipakai bersama predikat kebutuhan barang 要[い]る.",
+      "Salah: では menyatakan tempat atau batas ruang lingkup, bukan keperluan 'untuk pindahan'."
+    ]
   },
   {
     "id": "b42-71",
@@ -2338,7 +2828,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Jumlah + は (200万円[まんえん]は) menyatakan batas minimal yang dibutuhkan ('paling tidak / minimal butuh 2 juta yen')."
+    "explain": "Jumlah + は (200万円[まんえん]は) menyatakan batas minimal yang dibutuhkan ('paling tidak / minimal butuh 2 juta yen').",
+    "quickAnswer": "Batas minimal biaya (少なくとも 200万円 ～ かかります) memakai partikel は.",
+    "optionExplains": [
+      "Salah: Partikel を tidak dipakai bersama kata kerja intransitif かかります.",
+      "Salah: Partikel が tidak menyatakan penekanan batas minimal bersama 少[すく]なくとも.",
+      "Salah: Jumlah + も berarti 'sebanyak/sampai ~' (kaget banyak), bertentangan dengan kata 'paling tidak' (少[すく]なくとも).",
+      "Benar: Jumlah + は (200万円[まんえん]は) menyatakan batas minimal yang dibutuhkan ('paling tidak 2 juta yen')."
+    ]
   },
   {
     "id": "b42-72",
@@ -2371,7 +2868,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Frasa どんなに 急[いそ]いでも ('seberapa pun buru-burunya') menandai batas minimum waktu, sehingga memakai 15分[ふん]は かかります ('paling tidak butuh 15 menit')."
+    "explain": "Frasa どんなに 急[いそ]いでも ('seberapa pun buru-burunya') menandai batas minimum waktu, sehingga memakai 15分[ふん]は かかります ('paling tidak butuh 15 menit').",
+    "quickAnswer": "どんなに 急いでも (secepat apa pun) → batas minimal waktu 15分は かかります.",
+    "optionExplains": [
+      "Salah: に menandai tujuan keperluan, bukan penanda jumlah durasi minimal.",
+      "Salah: しか wajib diikuti bentuk negatif (かかりません) untuk arti 'hanya'.",
+      "Benar: Jumlah + は menyatakan batas minimum ('paling sedikit butuh 15 menit').",
+      "Salah: を tidak berpasangan dengan かかります."
+    ]
   },
   {
     "id": "b42-73",
@@ -2404,7 +2908,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Jumlah + も (3時間[じかん]も) menekankan bahwa pembicara merasa jumlah waktu/uang tersebut sangat banyak atau melebihi perkiraan ('sampai 3 jam lho!')."
+    "explain": "Jumlah + も (3時間[じかん]も) menekankan bahwa pembicara merasa jumlah waktu/uang tersebut sangat banyak atau melebihi perkiraan ('sampai 3 jam lho!').",
+    "quickAnswer": "Kaget karena macet sampai makan waktu 3 jam → 3時間も (jumlah terasa banyak).",
+    "optionExplains": [
+      "Benar: Jumlah + も (3時間[じかん]も) mengekspresikan rasa terkejut karena durasinya terasa sangat lama.",
+      "Salah: Jumlah + は menyatakan batas minimal ('setidaknya'), kurang sesuai dengan nuansa kaget karena macet parah.",
+      "Salah: しか wajib berpasangan dengan predikat negatif dan bermakna 'cuma sedikit'.",
+      "Salah: で berarti 'dengan/dalam batas', tidak mengekspresikan keterkejutan skala."
+    ]
   },
   {
     "id": "b42-74",
@@ -2437,7 +2948,14 @@
       }
     ],
     "answer": 3,
-    "explain": "10年[ねん]も berarti 'selama/sampai 10 tahun' — menekankan kekaguman atas skala waktu yang sangat lama."
+    "explain": "10年[ねん]も berarti 'selama/sampai 10 tahun' — menekankan kekaguman atas skala waktu yang sangat lama.",
+    "quickAnswer": "Penekanan skala waktu lama 10 tahun (すごいですね) memakai 10年も.",
+    "optionExplains": [
+      "Salah: は menyatakan batas minimal, tidak menonjolkan rasa kagum atas betapa lamanya 10 tahun itu.",
+      "Salah: を tidak dipakai bersama 長[なが]い 時間[じかん]が かかった.",
+      "Salah: しか selalu berpasangan dengan bentuk negatif dan bermakna 'hanya sebentar/sedikit'.",
+      "Benar: Jumlah + も (10年[ねん]も) menekankan bahwa 10 tahun tersebut sangat lama."
+    ]
   },
   {
     "id": "b42-75",
@@ -2470,7 +2988,14 @@
       }
     ],
     "answer": 2,
-    "explain": "8万円[まんえん]も かかりました mengekspresikan keterkejutan pembicara karena biaya perbaikan mencapai 80 ribu yen (jauh lebih mahal dari perkiraan)."
+    "explain": "8万円[まんえん]も かかりました mengekspresikan keterkejutan pembicara karena biaya perbaikan mencapai 80 ribu yen (jauh lebih mahal dari perkiraan).",
+    "quickAnswer": "Terkejut biaya mahal di atas perkiraan memakai partikel も → 8万円も かかりました.",
+    "optionExplains": [
+      "Salah: 8万円[まんえん]は かかりません berarti 'tidak sampai 80 ribu yen' (justru murah).",
+      "Salah: 8万円[まんえん]しか かかりませんでした berarti 'hanya habis 80 ribu yen' (terasa murah/sedikit).",
+      "Benar: 8万円[まんえん]も かかりました menekankan rasa kaget karena biayanya mahal sekali.",
+      "Salah: 8万円[まんえん]は かかります menyatakan batas minimal ('setidaknya 80 ribu yen'), bukan rasa kaget."
+    ]
   },
   {
     "id": "b42-76",
@@ -2503,7 +3028,14 @@
       }
     ],
     "answer": 1,
-    "explain": "話[はな]せる adalah kata kerja potensial (bukan aksi kemauan langsung), sehingga tidak boleh memakai ために melainkan wajib memakai ように (Bab 36)."
+    "explain": "話[はな]せる adalah kata kerja potensial (bukan aksi kemauan langsung), sehingga tidak boleh memakai ために melainkan wajib memakai ように (Bab 36).",
+    "quickAnswer": "Kata kerja potensial (話せる = bisa bicara) wajib memakai ように (bukan ために).",
+    "optionExplains": [
+      "Salah: ために hanya boleh dipakai dengan kata kerja kemauan, bukan bentuk potensial 話[はな]せる.",
+      "Benar: Bentuk potensial 話[はな]せる bersifat non-kemauan langsung, sehingga wajib memakai ように (Bab 36).",
+      "Salah: のに menyatakan fungsi alat/biaya/evaluasi, tidak cocok dengan aksi berlatih setiap hari.",
+      "Salah: ことに tidak bermakna tujuan 'agar bisa berbicara'."
+    ]
   },
   {
     "id": "b42-77",
@@ -2536,7 +3068,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif 「V-ない」 untuk tujuan agar suatu kondisi tidak terjadi (遅[おく]れない = agar tidak terlambat) memakai ように, bukan ために."
+    "explain": "Bentuk negatif 「V-ない」 untuk tujuan agar suatu kondisi tidak terjadi (遅[おく]れない = agar tidak terlambat) memakai ように, bukan ために.",
+    "quickAnswer": "Bentuk negatif tujuan (遅れない = agar tidak terlambat) memakai ように.",
+    "optionExplains": [
+      "Salah: ために tidak dipakai sesudah bentuk negatif V-ない untuk makna 'agar tidak ~'.",
+      "Salah: のに dipakai untuk fungsi/biaya/evaluasi dengan bentuk kamus positif, bukan bentuk negatif.",
+      "Benar: Agar suatu hal tidak terjadi (V-ない = 遅[おく]れない), selalu memakai ように.",
+      "Salah: ことに tidak menyatakan tujuan."
+    ]
   },
   {
     "id": "b42-78",
@@ -2569,7 +3108,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Predikat di belakang adalah ガソリン代[だい]が かかります (membutuhkan biaya), sehingga wajib memakai V-辞書形 + のに."
+    "explain": "Predikat di belakang adalah ガソリン代[だい]が かかります (membutuhkan biaya), sehingga wajib memakai V-辞書形 + のに.",
+    "quickAnswer": "Predikat biaya (ガソリン代が かかります) wajib memakai V-辞書形 + のに.",
+    "optionExplains": [
+      "Salah: ために tidak berpasangan dengan predikat かかります (memakan biaya).",
+      "Benar: Untuk menyatakan biaya yang dibutuhkan melakukan V, wajib memakai V-辞書形 + のに.",
+      "Salah: ように tidak dipakai di depan かかります.",
+      "Salah: ので berarti 'karena', bukan menyatakan pos pengeluaran biaya."
+    ]
   },
   {
     "id": "b42-79",
@@ -2602,7 +3148,14 @@
       }
     ],
     "answer": 2,
-    "explain": "体[からだ]が 丈夫[じょうぶ]に なる adalah proses perubahan keadaan (non-kemauan langsung dengan partikel が), sehingga wajib memakai ように, bukan ために."
+    "explain": "体[からだ]が 丈夫[じょうぶ]に なる adalah proses perubahan keadaan (non-kemauan langsung dengan partikel が), sehingga wajib memakai ように, bukan ために.",
+    "quickAnswer": "Perubahan keadaan non-kemauan (体が 丈夫に なる) wajib memakai ように.",
+    "optionExplains": [
+      "Salah: ために terlarang untuk proses alami/perubahan keadaan yang bukan aksi kemauan langsung (～が 丈夫[じょうぶ]に なる).",
+      "Salah: のに tidak dipakai untuk tujuan minum susu setiap pagi.",
+      "Benar: Karena subjeknya 体[からだ]が dan kata kerjanya perubahan non-kemauan (なる), wajib memakai ように.",
+      "Salah: からに tidak gramatikal untuk menyatakan tujuan."
+    ]
   },
   {
     "id": "b42-80",
@@ -2635,7 +3188,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Opsi 1 benar karena 買[か]う adalah aksi kemauan untuk target menabung (貯金[ちょきん]して います). Tiga opsi lainnya salah: かかります dan 便利です wajib memakai のに, sedangkan わかる (non-kemauan) wajib memakai ように."
+    "explain": "Opsi 1 benar karena 買[か]う adalah aksi kemauan untuk target menabung (貯金[ちょきん]して います). Tiga opsi lainnya salah: かかります dan 便利です wajib memakai のに, sedangkan わかる (non-kemauan) wajib memakai ように.",
+    "quickAnswer": "Aksi kemauan 買う + ために + 貯金しています adalah kalimat tujuan yang benar.",
+    "optionExplains": [
+      "Benar: 買[か]う adalah kata kerja kemauan yang tepat berpasangan dengan ために dan aksi menabung (貯金[ちょきん]).",
+      "Salah: Predikat butuh waktu かかります wajib memakai のに, bukan ために.",
+      "Salah: Kata kerja non-kemauan わかる wajib memakai ように, bukan ために.",
+      "Salah: Kata sifat evaluasi 便利[べんり]です wajib memakai のに, bukan ために."
+    ]
   },
   {
     "id": "b42-81",
@@ -2667,7 +3227,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Dalam Kaiwa Bab 42, Pak Suzuki membuka percakapan dengan menanyakan rencana pemakaian bonus: 「もうすぐ ボーナスが 出[で]ますね。」"
+    "explain": "Dalam Kaiwa Bab 42, Pak Suzuki membuka percakapan dengan menanyakan rencana pemakaian bonus: 「もうすぐ ボーナスが 出[で]ますね。」",
+    "quickAnswer": "Kaiwa Bab 42 dibuka Pak Suzuki dengan 「もうすぐ ボーナスが 出ますね」.",
+    "optionExplains": [
+      "Benar: Dalam Kaiwa Bab 42, Pak Suzuki menanyakan rencana pemakaian bonus (ボーナスが 出[で]ますね).",
+      "Salah: ローン (cicilan) tidak berpasangan dengan 出[で]ます (cair/keluar dari kantor).",
+      "Salah: ごちそう berarti hidangan mewah, tidak sesuai dengan konteks percakapan pembagian bonus.",
+      "Salah: お祝[いわ]い berarti ucapan/hadiah selamat."
+    ]
   },
   {
     "id": "b42-82",
@@ -2699,7 +3266,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pak Miller menjelaskan bahwa separuh bonusnya dipakai untuk membayar cicilan mobil: 「車[くるま]の ローンを 払[はら]うのに 使[つか]います。」"
+    "explain": "Pak Miller menjelaskan bahwa separuh bonusnya dipakai untuk membayar cicilan mobil: 「車[くるま]の ローンを 払[はら]うのに 使[つか]います。」",
+    "quickAnswer": "Di Kaiwa Bab 42, separuh bonus Pak Miller dipakai membayar cicilan mobil (ローン).",
+    "optionExplains": [
+      "Salah: 使用料[しようりょう] berarti biaya pemakaian fasilitas, bukan angsuran mobil.",
+      "Salah: 道具[どうぐ] berarti perkakas/peralatan, tidak dibayar dengan kata kerja 払[はら]うのに.",
+      "Benar: Pak Miller mengatakan separuh bonusnya dipakai membayar cicilan mobil (車[くるま]の ローンを 払[はら]うのに).",
+      "Salah: 入館料[にゅうかんりょう] berarti tiket masuk gedung/museum."
+    ]
   },
   {
     "id": "b42-83",
@@ -2731,7 +3305,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Setelah kata benda 旅行[りょこう] + の, kata yang tepat untuk menyambung dengan rencana menabung (貯金[ちょきん]しようと 思[おも]っています) adalah ために."
+    "explain": "Setelah kata benda 旅行[りょこう] + の, kata yang tepat untuk menyambung dengan rencana menabung (貯金[ちょきん]しようと 思[おも]っています) adalah ために.",
+    "quickAnswer": "Sesudah kata benda 旅行の + rencana menabung memakai ために.",
+    "optionExplains": [
+      "Salah: のに tidak menerima partikel の di depannya (旅行[りょこう]ののに salah) dan tidak berpasangan dengan 貯金[ちょきん]しよう.",
+      "Benar: Pola N + のために (旅行[りょこう]のために 貯金[ちょきん]しよう) tepat untuk tujuan menabung.",
+      "Salah: ように tidak disambung dengan kata benda 旅行[りょこう]の.",
+      "Salah: ことに tidak cocok setelah 旅行[りょこう]の untuk makna 'demi liburan'."
+    ]
   },
   {
     "id": "b42-84",
@@ -2763,7 +3344,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Ketika Pak Suzuki bertanya ke mana ia mau pergi, Pak Miller menjawab: 「北海道[ほっかいどう]へ スキーを しに 行[い]きたいです。」"
+    "explain": "Ketika Pak Suzuki bertanya ke mana ia mau pergi, Pak Miller menjawab: 「北海道[ほっかいどう]へ スキーを しに 行[い]きたいです。」",
+    "quickAnswer": "Tujuan liburan Pak Miller ke Hokkaido di Kaiwa Bab 42 adalah bermain ski (スキー).",
+    "optionExplains": [
+      "Salah: Pak Miller tidak pergi ke Hokkaido untuk menghadiri pernikahan teman.",
+      "Salah: Tujuan utamanya di dialog bukan pergi makan ramen.",
+      "Salah: Pak Miller tidak pergi belajar hukum ke Hokkaido.",
+      "Benar: Di Kaiwa Bab 42, Pak Miller menjawab ingin pergi bermain ski ke Hokkaido (スキーを しに 行[い]きたいです)."
+    ]
   },
   {
     "id": "b42-85",
@@ -2795,7 +3383,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena predikat pertanyaan di belakang adalah かかります (biaya), wajib memakai V-辞書形 + のに: 「ホテルを 予約[よやく]するのに いくらぐらい かかりますか。」"
+    "explain": "Karena predikat pertanyaan di belakang adalah かかります (biaya), wajib memakai V-辞書形 + のに: 「ホテルを 予約[よやく]するのに いくらぐらい かかりますか。」",
+    "quickAnswer": "Sebelum predikat biaya かかります (いくらぐらい かかりますか) wajib memakai のに.",
+    "optionExplains": [
+      "Salah: ために tidak berpasangan dengan pertanyaan biaya かかりますか.",
+      "Salah: ように tidak dipakai untuk menanyakan biaya pemesanan hotel.",
+      "Benar: Pola biaya 「V-辞書形 + のに いくらぐらい かかりますか」 wajib memakai のに.",
+      "Salah: ことに tidak bermakna biaya yang dibutuhkan."
+    ]
   },
   {
     "id": "b42-86",
@@ -2827,7 +3422,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pak Suzuki memakai penanda batas minimal (数量 + は): 「3泊[ぱく]で 5万円[まんえん]は かかりますよ」 ('paling tidak butuh 50 ribu yen lho')."
+    "explain": "Pak Suzuki memakai penanda batas minimal (数量 + は): 「3泊[ぱく]で 5万円[まんえん]は かかりますよ」 ('paling tidak butuh 50 ribu yen lho').",
+    "quickAnswer": "Batas minimal biaya hotel 3 malam (5万円は かかりますよ) memakai partikel は.",
+    "optionExplains": [
+      "Benar: Pak Suzuki memakai jumlah + は (5万円[まんえん]は) untuk batas minimal ('setidaknya butuh 50 ribu yen').",
+      "Salah: を tidak dipakai dengan kata kerja intransitif かかります.",
+      "Salah: が tidak menyatakan batas minimal jumlah biaya.",
+      "Salah: しか harus berpasangan dengan bentuk negatif (かかりません) untuk arti 'hanya'."
+    ]
   },
   {
     "id": "b42-87",
@@ -2859,7 +3461,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Saat ditanya 「道具[どうぐ]は もう 買[か]いましたか」, Pak Miller menjawab: 「いいえ、これから 買[か]います。」"
+    "explain": "Saat ditanya 「道具[どうぐ]は もう 買[か]いましたか」, Pak Miller menjawab: 「いいえ、これから 買[か]います。」",
+    "quickAnswer": "Dalam Kaiwa Bab 42, Pak Miller belum membeli perlengkapan ski dan baru akan membeli.",
+    "optionExplains": [
+      "Salah: Pak Miller belum membelinya minggu lalu.",
+      "Salah: Ia tidak memutuskan menyewa di hotel; ia justru mencari perlengkapan di katalog.",
+      "Salah: Tidak ada rencana diberi oleh Pak Suzuki.",
+      "Benar: Pak Miller menjawab belum membeli dan baru akan membeli sekarang (いいえ、これから 買[か]います)."
+    ]
   },
   {
     "id": "b42-88",
@@ -2891,7 +3500,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pak Miller memuji katalognya menggunakan pola Bab 42: 「安[やす]い 道具[どうぐ]を 探[さが]すのに とても 役[やく]に 立[た]ちますよ。」"
+    "explain": "Pak Miller memuji katalognya menggunakan pola Bab 42: 「安[やす]い 道具[どうぐ]を 探[さが]すのに とても 役[やく]に 立[た]ちますよ。」",
+    "quickAnswer": "Manfaat katalog perlengkapan ski di Kaiwa Bab 42: 探すのに とても 役に 立ちますよ.",
+    "optionExplains": [
+      "Salah: お金[かね]が かかります berarti membutuhkan biaya, tidak sesuai konteks memuji katalog.",
+      "Benar: Pak Miller berkata katalog itu sangat berguna untuk mencari perlengkapan murah (役[やく]に 立[た]ちますよ).",
+      "Salah: 貯金[ちょきん]できます berarti bisa menabung, tidak berpasangan dengan 探[さが]すのに.",
+      "Salah: 心配[しんぱい]します berarti khawatir."
+    ]
   },
   {
     "id": "b42-89",
@@ -2923,7 +3539,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pak Suzuki menutup dialog dengan kombinasi Bab 42 dan Bab 36: 「健康[けんこう]のために けがを しないように 気[き]をつけて 楽[たの]しんで くださいね。」"
+    "explain": "Pak Suzuki menutup dialog dengan kombinasi Bab 42 dan Bab 36: 「健康[けんこう]のために けがを しないように 気[き]をつけて 楽[たの]しんで くださいね。」",
+    "quickAnswer": "Harapan 'agar tidak cedera' (negatif) memakai pola ように → けがを しないように.",
+    "optionExplains": [
+      "Benar: Pak Suzuki berpesan agar tidak cedera memakai bentuk negatif + ように (けがを しないように).",
+      "Salah: けがを するために berarti 'demi terluka', maknanya terbalik dan tata bahasanya tidak tepat.",
+      "Salah: けがを するのに berarti 'untuk terluka', salah makna.",
+      "Salah: けがを しないために salah karena bentuk negatif tujuan wajib memakai ように, bukan ために."
+    ]
   },
   {
     "id": "b42-90",
@@ -2955,7 +3578,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Sesuai dialog, setengah bonus untuk membayar cicilan mobil (車[くるま]の ローン) dan sisanya ditabung demi liburan ke Hokkaido (旅行[りょこう]のために 貯金[ちょきん])."
+    "explain": "Sesuai dialog, setengah bonus untuk membayar cicilan mobil (車[くるま]の ローン) dan sisanya ditabung demi liburan ke Hokkaido (旅行[りょこう]のために 貯金[ちょきん]).",
+    "quickAnswer": "Ringkasan tepat: separuh bonus untuk cicilan mobil (ローン), sisanya ditabung liburan.",
+    "optionExplains": [
+      "Salah: Pak Miller tidak memakai seluruh bonus hanya untuk membeli peralatan ski.",
+      "Salah: Pak Miller tidak memesan hotel bersama Pak Suzuki dalam dialog.",
+      "Salah: Pak Miller belum membeli peralatan ski sebelum bonus cair.",
+      "Benar: Sesuai dialog, separuh bonus untuk membayar cicilan mobil dan sisanya ditabung untuk liburan."
+    ]
   },
   {
     "id": "b42-91",
@@ -2988,7 +3618,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kanji 「包」 pada kata kerja 包[つつ]みます dibaca つつ (kun'yomi), yang berarti 'membungkus'."
+    "explain": "Kanji 「包」 pada kata kerja 包[つつ]みます dibaca つつ (kun'yomi), yang berarti 'membungkus'.",
+    "quickAnswer": "「包みます」 dibaca つつみます (kun'yomi dari 包 = つつ).",
+    "optionExplains": [
+      "Salah: まぜます adalah bacaan untuk 混[ま]ぜます (mencampur).",
+      "Benar: 包[つつ]みます dibaca つつみます (membungkus).",
+      "Salah: わかします adalah bacaan untuk 沸[わ]かします (mendidihkan).",
+      "Salah: ならびます adalah bacaan untuk 並[なら]びます (mengantre)."
+    ]
   },
   {
     "id": "b42-92",
@@ -3021,7 +3658,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kanji 「沸」 pada kata kerja 沸[わ]かします dibaca わ (kun'yomi), artinya merebus atau mendidihkan air."
+    "explain": "Kanji 「沸」 pada kata kerja 沸[わ]かします dibaca わ (kun'yomi), artinya merebus atau mendidihkan air.",
+    "quickAnswer": "「沸かします」 dibaca わかします (kun'yomi dari 沸 = わ).",
+    "optionExplains": [
+      "Salah: ふかします (mengukus) bukan bacaan untuk kanji 沸.",
+      "Salah: つづきます adalah bacaan untuk 続[つづ]きます (berlanjut).",
+      "Benar: 沸[わ]かします dibaca わかします (merebus/mendidihkan air).",
+      "Salah: さがします adalah bacaan untuk 探[さが]します (mencari)."
+    ]
   },
   {
     "id": "b42-93",
@@ -3054,7 +3698,14 @@
       }
     ],
     "answer": 3,
-    "explain": "混ぜます dibaca まぜます (mencampur), sedangkan 並びます dibaca ならびます (mengantre/berbaris)."
+    "explain": "混ぜます dibaca まぜます (mencampur), sedangkan 並びます dibaca ならびます (mengantre/berbaris).",
+    "quickAnswer": "「混ぜます」 dibaca まぜます dan 「並びます」 dibaca ならびます.",
+    "optionExplains": [
+      "Salah: こんぜます dan へいびます keliru mencampur on'yomi (コン/ヘイ) ke kata kerja ber-okurigana.",
+      "Salah: つつみます / わかします adalah bacaan untuk 包みます / 沸かします.",
+      "Salah: あつみます bukan bacaan kanji 並.",
+      "Benar: 混[ま]ぜます dibaca まぜます dan 並[なら]びます dibaca ならびます."
+    ]
   },
   {
     "id": "b42-94",
@@ -3087,7 +3738,14 @@
       }
     ],
     "answer": 0,
-    "explain": "厚い dibaca あつい ('tebal') dan 薄[うす]い dibaca うすい ('tipis/encer')."
+    "explain": "厚い dibaca あつい ('tebal') dan 薄[うす]い dibaca うすい ('tipis/encer').",
+    "quickAnswer": "「厚い」 dibaca あつい ('tebal') dan 「薄い」 dibaca うすい ('tipis').",
+    "optionExplains": [
+      "Benar: 厚[あつ]い dibaca あつい dan 薄[うす]い dibaca うすい.",
+      "Salah: こうい dan はくい keliru menempelkan on'yomi (コウ/ハク) dengan okurigana い.",
+      "Salah: こい adalah bacaan untuk 濃[こ]い ('pekat'), bukan 薄[うす]い.",
+      "Salah: ふとい / ほそい adalah bacaan untuk 太[ふと]い / 細[ほそ]い ('gemuk / ramping')."
+    ]
   },
   {
     "id": "b42-95",
@@ -3120,7 +3778,14 @@
       }
     ],
     "answer": 2,
-    "explain": "目的[もくてき] dibaca もくてき (目 = もく, 的 = てき tanpa tenten), yang berarti 'tujuan'."
+    "explain": "目的[もくてき] dibaca もくてき (目 = もく, 的 = てき tanpa tenten), yang berarti 'tujuan'.",
+    "quickAnswer": "「目的」 dibaca もくてき (on'yomi: 目=もく, 的=てき).",
+    "optionExplains": [
+      "Salah: めまと keliru menggunakan kun'yomi め/まと dalam kata majemuk on'yomi.",
+      "Salah: もくでき salah memberi tenten pada てき menjadi でき.",
+      "Benar: 目的[もくてき] dibaca もくてき (tanpa tenten pada て).",
+      "Salah: もくまと keliru mencampur on'yomi もく dengan kun'yomi まと."
+    ]
   },
   {
     "id": "b42-96",
@@ -3153,7 +3818,14 @@
       }
     ],
     "answer": 1,
-    "explain": "法律[ほうりつ] dibaca ほうりつ ('hukum', memakai vokal panjang ほう dan 律 = りつ), dan 平和[へいわ] dibaca へいわ ('perdamaian', 和 = わ)."
+    "explain": "法律[ほうりつ] dibaca ほうりつ ('hukum', memakai vokal panjang ほう dan 律 = りつ), dan 平和[へいわ] dibaca へいわ ('perdamaian', 和 = わ).",
+    "quickAnswer": "「法律」 dibaca ほうりつ dan 「平和」 dibaca へいわ.",
+    "optionExplains": [
+      "Salah: ほうりゅう salah membaca kanji 律 sebagai りゅう (seharusnya りつ); へいか salah membaca 和.",
+      "Benar: 法律[ほうりつ] dibaca ほうりつ (hukum) dan 平和[へいわ] dibaca へいわ (perdamaian).",
+      "Salah: ほりつ kehilangan vokal panjang う pada ほう, dan ひらわ salah memakai kun'yomi ひら.",
+      "Salah: へいか salah membaca kanji 和 sebagai か (seharusnya わ)."
+    ]
   },
   {
     "id": "b42-97",
@@ -3186,7 +3858,14 @@
       }
     ],
     "answer": 2,
-    "explain": "道具[どうぐ] dibaca どうぐ (道 = どう, 具 = ぐ dengan tenten), yang berarti 'alat' atau 'perkakas'."
+    "explain": "道具[どうぐ] dibaca どうぐ (道 = どう, 具 = ぐ dengan tenten), yang berarti 'alat' atau 'perkakas'.",
+    "quickAnswer": "「道具」 dibaca どうぐ (on'yomi: 道=どう, 具=ぐ dengan tenten).",
+    "optionExplains": [
+      "Salah: みちぐ keliru memakai kun'yomi みち untuk 道 dalam kata majemuk.",
+      "Salah: どうく lupa memberi tenten pada ぐ.",
+      "Benar: 道具[どうぐ] dibaca どうぐ ('alat/perkakas').",
+      "Salah: とうぐ lupa tenten pada kata awal どう."
+    ]
   },
   {
     "id": "b42-98",
@@ -3219,7 +3898,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「買[か]う」 adalah kata kerja kemauan murni sehingga benar memakai 「ために」. Sebaliknya 「忘[わす]れない」 (negatif), 「話[はな]せる」 (potensial), dan 「治[なお]る」 (non-kemauan) semuanya wajib memakai 「ように」, bukan 「ために」."
+    "explain": "「買[か]う」 adalah kata kerja kemauan murni sehingga benar memakai 「ために」. Sebaliknya 「忘[わす]れない」 (negatif), 「話[はな]せる」 (potensial), dan 「治[なお]る」 (non-kemauan) semuanya wajib memakai 「ように」, bukan 「ために」.",
+    "quickAnswer": "ために hanya untuk kata kerja kemauan (買う ために), bukan negatif/potensial/non-kemauan.",
+    "optionExplains": [
+      "Salah: 忘[わす]れない adalah bentuk negatif, sehingga wajib memakai ように (bukan ために).",
+      "Salah: 話[はな]せる adalah bentuk potensial ('bisa bicara'), wajib memakai ように.",
+      "Salah: 風邪[かぜ]が 治[なお]る adalah proses penyembuhan non-kemauan, wajib memakai ように.",
+      "Benar: 買[か]う adalah kata kerja kemauan murni yang tepat dipasangkan dengan ために dan menabung."
+    ]
   },
   {
     "id": "b42-99",
@@ -3252,7 +3938,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「勉強[べんきょう]に 役[やく]に 立[た]ちます」 benar karena Kata Benda + に (tanpa の). Tiga opsi lain salah: 「引[ひ]っ越[こ]し」 (N) tidak boleh pakai のに; 「家族[かぞく]」 (N) wajib memakai のために; dan 「沸[わ]かす」 (V) wajib memakai のに."
+    "explain": "「勉強[べんきょう]に 役[やく]に 立[た]ちます」 benar karena Kata Benda + に (tanpa の). Tiga opsi lain salah: 「引[ひ]っ越[こ]し」 (N) tidak boleh pakai のに; 「家族[かぞく]」 (N) wajib memakai のために; dan 「沸[わ]かす」 (V) wajib memakai のに.",
+    "quickAnswer": "Kata Benda + に tanpa の (勉強に 役に立ちます) adalah satu-satunya kalimat yang benar.",
+    "optionExplains": [
+      "Salah: 引[ひ]っ越[こ]し adalah Kata Benda sehingga tidak boleh disisipi の menjadi 引[ひ]っ越[こ]しのに.",
+      "Benar: Kata Benda 勉強[べんきょう] langsung diikuti に (tanpa の) sebelum 役[やく]に 立[た]ちます.",
+      "Salah: Kata Benda 家族[かぞく] wajib memakai の sebelum ために (家族[かぞく]のために).",
+      "Salah: Kata Kerja 沸[わ]かす wajib memakai の sebelum に (沸[わ]かすのに 使[つか]います)."
+    ]
   },
   {
     "id": "b42-100",
@@ -3285,6 +3978,13 @@
       }
     ],
     "answer": 0,
-    "explain": "Predikat 「使[つか]います」, 「かかります」, dan 「便利[べんり]です」 wajib memakai 「V-辞書形 + のに」, sedangkan aksi kemauan seperti 「切符[きっぷ]を 買[か]いました」 wajib memakai 「V-辞書形 + ために」."
+    "explain": "Predikat 「使[つか]います」, 「かかります」, dan 「便利[べんり]です」 wajib memakai 「V-辞書形 + のに」, sedangkan aksi kemauan seperti 「切符[きっぷ]を 買[か]いました」 wajib memakai 「V-辞書形 + ために」.",
+    "quickAnswer": "Predikat alat/fungsi 使います wajib memakai V-辞書形 + のに (混ぜるのに 使います).",
+    "optionExplains": [
+      "Benar: Predikat kegunaan alat 使[つか]います tepat berpasangan dengan V-辞書形 + のに (混[ま]ぜるのに).",
+      "Salah: Predikat durasi かかります wajib memakai のに, bukan ために.",
+      "Salah: Predikat evaluasi fungsi 便利[べんり]です wajib memakai のに, bukan ために.",
+      "Salah: Aksi kemauan membeli tiket (切符[きっぷ]を 買[か]いました) untuk tujuan pergi wajib memakai ために, bukan のに."
+    ]
   }
 ]

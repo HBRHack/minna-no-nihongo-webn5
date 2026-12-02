@@ -32,7 +32,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "始[はじ]まります (Golongan I, intransitif) dipasangkan dengan partikel が untuk menyatakan acara atau upacara dimulai: 「式[しき]が 始[はじ]まります」."
+    "explain": "始[はじ]まります (Golongan I, intransitif) dipasangkan dengan partikel が untuk menyatakan acara atau upacara dimulai: 「式[しき]が 始[はじ]まります」.",
+    "quickAnswer": "「式が始まります」: 始まります (intransitif) berpasangan dengan が.",
+    "optionExplains": [
+      "始[はじ]めます adalah transitif ('memulai'), sehingga butuh objek berpartikel を, bukan が.",
+      "Benar! 始[はじ]まります adalah kata kerja intransitif Bab 31 yang cocok dengan 卒業式[そつぎょうしき]が ('upacara dimulai').",
+      "続[つづ]けます berarti 'melanjutkan' (transitif dengan を), tidak cocok dengan partikel が maupun konteks mulai acara.",
+      "見[み]つけます berarti 'menemukan' (transitif dengan を), tidak sesuai untuk upacara yang dimulai pukul 1."
+    ]
   },
   {
     "id": "b31-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "続[つづ]けます (Golongan II, transitif) memakai partikel を dan berarti melanjutkan suatu kegiatan secara berkesinambungan."
+    "explain": "続[つづ]けます (Golongan II, transitif) memakai partikel を dan berarti melanjutkan suatu kegiatan secara berkesinambungan.",
+    "quickAnswer": "「練習を続ける」: 続けます (transitif) berarti melanjutkan latihan dengan を.",
+    "optionExplains": [
+      "残[のこ]る berarti 'tinggal / tersisa' (intransitif dengan に/が), tidak cocok dengan 練習[れんしゅう]を.",
+      "始[はじ]まる berarti 'dimulai' (intransitif), bukan 'melanjutkan' dan tidak memakai objek を.",
+      "集[あつ]まる berarti 'berkumpul' (intransitif), tidak sesuai dengan objek latihan piano.",
+      "Benar! 続[つづ]ける adalah bentuk kamus kata kerja transitif 続[つづ]けます ('melanjutkan') sebelum つもりです."
+    ]
   },
   {
     "id": "b31-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "見[み]つけます (Golongan II, transitif) berarti menemukan sesuatu yang dicari seperti tempat tinggal, pekerjaan, atau barang yang hilang."
+    "explain": "見[み]つけます (Golongan II, transitif) berarti menemukan sesuatu yang dicari seperti tempat tinggal, pekerjaan, atau barang yang hilang.",
+    "quickAnswer": "「アパートを見つけました」: 見つけます berarti menemukan apartemen yang dicari.",
+    "optionExplains": [
+      "Benar! 見[み]つけます berarti 'menemukan' sesuatu yang dicari (apartemen murah dan tenang di dekat stasiun).",
+      "受[う]けました berarti 'mengikuti/menempuh' (ujian) atau 'menerima', bukan menemukan tempat tinggal.",
+      "閉[と]じました berarti 'menutup' (mata atau buku), tidak bermakna menemukan apartemen.",
+      "集[あつ]まりました adalah intransitif 'berkumpul', tidak berpasangan dengan partikel を."
+    ]
   },
   {
     "id": "b31-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Kolokasi resmi di Bab 31 adalah 「試験[しけん]を 受[う]けます」, yang berarti mengikuti atau menempuh ujian."
+    "explain": "Kolokasi resmi di Bab 31 adalah 「試験[しけん]を 受[う]けます」, yang berarti mengikuti atau menempuh ujian.",
+    "quickAnswer": "Kolokasi resmi: 「試験を受ける」 (mengikuti/menempuh ujian) sebelum 予定です.",
+    "optionExplains": [
+      "入[い]れる berarti 'memasukkan', bukan kolokasi untuk menempuh ujian.",
+      "出[だ]す berarti 'mengeluarkan/mengumpulkan', misalnya mengumpulkan PR, bukan mengikuti ujian.",
+      "Benar! Kolokasi Bab 31 adalah 「試験[しけん]を 受[う]ける」 ('menempuh ujian'), dalam bentuk kamus sebelum 予定[よてい]です.",
+      "閉[と]じる berarti 'menutup' (mata/buku), tidak cocok dengan objek ujian JLPT."
+    ]
   },
   {
     "id": "b31-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "入学[にゅうがく]します berarti masuk sekolah atau universitas dan berpasangan dengan partikel に: 「大学[だいがく]に 入学[にゅうがく]します」."
+    "explain": "入学[にゅうがく]します berarti masuk sekolah atau universitas dan berpasangan dengan partikel に: 「大学[だいがく]に 入学[にゅうがく]します」.",
+    "quickAnswer": "「大学に入学します」: 入学します (masuk sekolah/kampus) memakai partikel に.",
+    "optionExplains": [
+      "卒業[そつぎょう]します berarti 'lulus', pasangannya wajib partikel を (大学[だいがく]を), bukan に.",
+      "Benar! 入学[にゅうがく]します berarti 'masuk sekolah/universitas' dan selalu berpasangan dengan partikel に.",
+      "休憩[きゅうけい]します berarti 'beristirahat', tidak cocok dengan konteks masuk universitas di Tokyo.",
+      "残[のこ]ります berarti 'tinggal/tersisa', bukan tindakan mendaftar dan masuk universitas."
+    ]
   },
   {
     "id": "b31-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "卒業[そつぎょう]します berarti lulus dari lembaga pendidikan dan selalu memakai partikel を: 「大学院[だいがくいん]を 卒業[そつぎょう]します」."
+    "explain": "卒業[そつぎょう]します berarti lulus dari lembaga pendidikan dan selalu memakai partikel を: 「大学院[だいがくいん]を 卒業[そつぎょう]します」.",
+    "quickAnswer": "「大学院を卒業しました」: 卒業します (lulus) selalu memakai partikel を.",
+    "optionExplains": [
+      "Benar! 卒業[そつぎょう]します berarti 'lulus' dan menandai institusi yang ditinggalkan dengan partikel を.",
+      "入学[にゅうがく]しました berarti 'masuk sekolah', harus memakai partikel に (大学院[だいがくいん]に), bukan を.",
+      "出席[しゅっせき]しました berarti 'menghadiri acara', memakai partikel に dan bukan untuk lulus pascasarjana.",
+      "休憩[きゅうけい]しました berarti 'beristirahat', tidak memakai objek 大学院[だいがくいん]を."
+    ]
   },
   {
     "id": "b31-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "出席[しゅっせき]します berarti menghadiri acara, rapat, atau upacara dan memakai partikel に: 「式[しき]に 出席[しゅっせき]します」."
+    "explain": "出席[しゅっせき]します berarti menghadiri acara, rapat, atau upacara dan memakai partikel に: 「式[しき]に 出席[しゅっせき]します」.",
+    "quickAnswer": "「結婚式に出席します」: 出席します (menghadiri acara) memakai partikel に.",
+    "optionExplains": [
+      "卒業[そつぎょう]します berarti 'lulus', hanya dipakai untuk sekolah/universitas dengan partikel を.",
+      "休憩[きゅうけい]します berarti 'beristirahat', bukan menghadiri upacara pernikahan.",
+      "入学[にゅうがく]します berarti 'masuk sekolah', bukan menghadiri pernikahan teman.",
+      "Benar! 出席[しゅっせき]します berarti 'menghadiri' (rapat/upacara) dan berpasangan dengan partikel に."
+    ]
   },
   {
     "id": "b31-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "休憩[きゅうけい]します berarti beristirahat sejenak di tengah perjalanan, kerja, atau belajar."
+    "explain": "休憩[きゅうけい]します berarti beristirahat sejenak di tengah perjalanan, kerja, atau belajar.",
+    "quickAnswer": "「喫茶店で休憩しましょう」: 休憩します berarti beristirahat sejenak.",
+    "optionExplains": [
+      "出席[しゅっせき]しましょう berarti 'ayo hadir', tidak sesuai setelah berjalan kaki 2 jam.",
+      "卒業[そつぎょう]しましょう berarti 'ayo lulus', tidak masuk akal dilakukan di kedai kopi.",
+      "Benar! 休憩[きゅうけい]しましょう mengajak beristirahat sejenak di kafe karena sudah berjalan 2 jam.",
+      "入学[にゅうがく]しましょう berarti 'ayo masuk sekolah', tidak sesuai konteks beristirahat di kafe."
+    ]
   },
   {
     "id": "b31-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "連休[れんきゅう] berarti hari libur berurutan selama beberapa hari, misalnya saat akhir pekan panjang atau libur bulan Mei di Jepang."
+    "explain": "連休[れんきゅう] berarti hari libur berurutan selama beberapa hari, misalnya saat akhir pekan panjang atau libur bulan Mei di Jepang.",
+    "quickAnswer": "連休 (れんきゅう) = libur beruntun / libur panjang beberapa hari.",
+    "optionExplains": [
+      "作文[さくぶん] berarti 'karangan/esai', bukan periode liburan bulan Mei.",
+      "Benar! 連休[れんきゅう] berarti hari libur berturut-turut (seperti Golden Week bulan Mei) untuk berlibur ke onsen.",
+      "本社[ほんしゃ] berarti 'kantor pusat', bukan waktu liburan keluarga.",
+      "教会[きょうかい] berarti 'gereja', kata benda tempat yang tidak cocok dengan konteks liburan bulan Mei."
+    ]
   },
   {
     "id": "b31-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "作文[さくぶん] berarti karangan atau esai tertulis dan sering dipasangkan dengan 書[か]きます."
+    "explain": "作文[さくぶん] berarti karangan atau esai tertulis dan sering dipasangkan dengan 書[か]きます.",
+    "quickAnswer": "作文 (さくぶん) = karangan/esai yang ditulis (作文を書きます).",
+    "optionExplains": [
+      "Benar! 作文[さくぶん] berarti karangan atau esai, sangat pas dengan 「書[か]きました」 tentang kenangan libur musim panas.",
+      "展覧会[てんらんかい] berarti 'pameran', kegiatan melihat karya, bukan sesuatu yang ditulis.",
+      "動物園[どうぶつえん] berarti 'kebun binatang', tempat wisata, bukan benda yang ditulis.",
+      "結婚式[けっこんしき] berarti 'upacara pernikahan', bukan karya tulis dalam bahasa Jepang."
+    ]
   },
   {
     "id": "b31-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "展覧会[てんらんかい] berarti pameran (lukisan, foto, karya seni) yang biasanya diadakan di museum atau galeri."
+    "explain": "展覧会[てんらんかい] berarti pameran (lukisan, foto, karya seni) yang biasanya diadakan di museum atau galeri.",
+    "quickAnswer": "展覧会 (てんらんかい) = pameran seni (lukisan/foto) di museum.",
+    "optionExplains": [
+      "お 葬式[そうしき] berarti 'upacara pemakaman', tidak diadakan untuk lukisan Jepang di museum seni.",
+      "支店[してん] berarti 'kantor cabang', tidak bermakna acara pameran lukisan.",
+      "温泉[おんせん] berarti 'pemandian air panas', bukan acara di museum seni kota.",
+      "Benar! 展覧会[てんらんかい] berarti pameran (seperti pameran lukisan Jepang di 美術館[びじゅつかん])."
+    ]
   },
   {
     "id": "b31-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "結婚式[けっこんしき] terdiri dari 結婚[けっこん] (menikah) dan 式[しき] (upacara), sehingga berarti upacara pernikahan."
+    "explain": "結婚式[けっこんしき] terdiri dari 結婚[けっこん] (menikah) dan 式[しき] (upacara), sehingga berarti upacara pernikahan.",
+    "quickAnswer": "結婚式 (けっこんしき) = upacara pernikahan (結婚 menikah + 式 upacara).",
+    "optionExplains": [
+      "Upacara pemakaman dalam bahasa Jepang adalah お 葬式[そうしき], bukan 結婚式[けっこんしき].",
+      "Upacara kelulusan adalah 卒業式[そつぎょうしき], berbeda kanjinya dengan 結婚[けっこん].",
+      "Benar! 結婚式[けっこんしき] menggabungkan 結婚[けっこん] (menikah) dan 式[しき] (upacara) = upacara pernikahan.",
+      "Pameran karya seni adalah 展覧会[てんらんかい], bukan 結婚式[けっこんしき]."
+    ]
   },
   {
     "id": "b31-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "お 葬式[そうしき] berarti upacara pemakaman. Awalan お dipakai sebagai bentuk kesopanan yang lazim dalam percakapan."
+    "explain": "お 葬式[そうしき] berarti upacara pemakaman. Awalan お dipakai sebagai bentuk kesopanan yang lazim dalam percakapan.",
+    "quickAnswer": "お葬式 (おそうしき) = upacara pemakaman.",
+    "optionExplains": [
+      "展覧会[てんらんかい] berarti 'pameran seni', tidak sesuai dengan konteks ayah direktur yang wafat.",
+      "Benar! お 葬式[そうしき] berarti upacara pemakaman (awalan お memberi nuansa sopan).",
+      "動物園[どうぶつえん] berarti 'kebun binatang', tidak nyambung dengan konteks kalimat.",
+      "連休[れんきゅう] berarti 'libur beruntun', tidak sesuai dengan kata お 父[とう]さんの ～."
+    ]
   },
   {
     "id": "b31-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "式[しき] berarti upacara atau seremoni resmi, seperti 入学[にゅうがく]の 式[しき] (upacara penerimaan siswa baru)."
+    "explain": "式[しき] berarti upacara atau seremoni resmi, seperti 入学[にゅうがく]の 式[しき] (upacara penerimaan siswa baru).",
+    "quickAnswer": "式 (しき) = upacara/seremoni, misalnya 入学の式.",
+    "optionExplains": [
+      "Benar! 式[しき] berarti upacara resmi (入学[にゅうがく]の 式[しき] = upacara masuk sekolah di gimnasium).",
+      "村[むら] berarti 'desa', tidak bisa 'dimulai' di gimnasium pukul 9 pagi.",
+      "空[そら] berarti 'langit', bukan acara seremoni penerimaan siswa.",
+      "方[ほう] berarti 'arah/sisi', bukan kata benda untuk upacara."
+    ]
   },
   {
     "id": "b31-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "本社[ほんしゃ] berarti kantor pusat perusahaan, sedangkan lawannya adalah 支店[してん] yang berarti kantor cabang."
+    "explain": "本社[ほんしゃ] berarti kantor pusat perusahaan, sedangkan lawannya adalah 支店[してん] yang berarti kantor cabang.",
+    "quickAnswer": "Antonim 本社 (kantor pusat) adalah 支店 (kantor cabang).",
+    "optionExplains": [
+      "大学院[だいがくいん] berarti 'sekolah pascasarjana', bukan lawan kata kantor pusat perusahaan.",
+      "映画館[えいがかん] berarti 'bioskop', tidak berlawanan makna dengan 本社[ほんしゃ].",
+      "教会[きょうかい] berarti 'gereja', bukan istilah struktur cabang perusahaan.",
+      "Benar! 支店[してん] ('kantor cabang') adalah lawan kata dari 本社[ほんしゃ] ('kantor pusat')."
+    ]
   },
   {
     "id": "b31-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "支店[してん] adalah kantor cabang sebuah perusahaan atau bank di luar kantor pusat (本社[ほんしゃ])."
+    "explain": "支店[してん] adalah kantor cabang sebuah perusahaan atau bank di luar kantor pusat (本社[ほんしゃ]).",
+    "quickAnswer": "支店 (してん) = kantor cabang di daerah di luar 本社 (kantor pusat).",
+    "optionExplains": [
+      "温泉[おんせん] berarti 'pemandian air panas', bukan unit kantor perusahaan di Fukuoka.",
+      "作文[さくぶん] berarti 'karangan/esai', tidak sesuai untuk fasilitas kantor perusahaan.",
+      "Benar! 支店[してん] berarti kantor cabang, pasangan alami dari 本社[ほんしゃ] (kantor pusat di Tokyo).",
+      "自然[しぜん] berarti 'alam', bukan cabang perusahaan."
+    ]
   },
   {
     "id": "b31-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "教会[きょうかい] berarti gereja, salah satu kata benda tempat pada Bab 31."
+    "explain": "教会[きょうかい] berarti gereja, salah satu kata benda tempat pada Bab 31.",
+    "quickAnswer": "教会 (きょうかい) = gereja (bangunan putih yang dibangun 100 tahun lalu).",
+    "optionExplains": [
+      "都会[とかい] berarti 'kota besar', bukan sebuah bangunan putih tunggal yang dibangun 100 tahun lalu.",
+      "Benar! 教会[きょうかい] berarti gereja, cocok dengan gambaran bangunan putih berusia 100 tahun.",
+      "連休[れんきゅう] berarti 'libur beruntun', bukan kata benda bangunan.",
+      "休憩[きゅうけい] berarti 'istirahat', bukan nama tempat ibadah."
+    ]
   },
   {
     "id": "b31-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "大学院[だいがくいん] berarti sekolah pascasarjana (program S2/S3) untuk melanjutkan penelitian setelah lulus dari 大学[だいがく]."
+    "explain": "大学院[だいがくいん] berarti sekolah pascasarjana (program S2/S3) untuk melanjutkan penelitian setelah lulus dari 大学[だいがく].",
+    "quickAnswer": "大学院 (だいがくいん) = sekolah pascasarjana (S2/S3) setelah lulus 大学.",
+    "optionExplains": [
+      "Benar! 大学院[だいがくいん] adalah program pascasarjana untuk melakukan penelitian lanjutan setelah lulus S1.",
+      "動物園[どうぶつえん] berarti 'kebun binatang', bukan jenjang pendidikan riset setelah universitas.",
+      "映画館[えいがかん] berarti 'bioskop', bukan tempat melanjutkan studi penelitian.",
+      "支店[してん] berarti 'kantor cabang', bukan lembaga pendidikan tinggi."
+    ]
   },
   {
     "id": "b31-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "動物園[どうぶつえん] berarti kebun binatang, gabungan 動物[どうぶつ] (hewan) dan 園[えん] (taman)."
+    "explain": "動物園[どうぶつえん] berarti kebun binatang, gabungan 動物[どうぶつ] (hewan) dan 園[えん] (taman).",
+    "quickAnswer": "動物園 (どうぶつえん) = kebun binatang (tempat melihat panda dan gajah).",
+    "optionExplains": [
+      "展覧会[てんらんかい] adalah 'pameran seni', bukan tempat melihat panda dan gajah hidup.",
+      "本社[ほんしゃ] adalah 'kantor pusat perusahaan', bukan tempat wisata satwa di Ueno.",
+      "お 葬式[そうしき] adalah 'upacara pemakaman', jelas tidak sesuai konteks kalimat.",
+      "Benar! 動物園[どうぶつえん] berarti kebun binatang (seperti Kebun Binatang Ueno untuk melihat panda dan gajah)."
+    ]
   },
   {
     "id": "b31-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "温泉[おんせん] berarti sumber atau pemandian air panas alami yang sangat populer di Jepang."
+    "explain": "温泉[おんせん] berarti sumber atau pemandian air panas alami yang sangat populer di Jepang.",
+    "quickAnswer": "温泉 (おんせん) = pemandian air panas alami yang menghangatkan tubuh.",
+    "optionExplains": [
+      "作文[さくぶん] berarti 'karangan', tidak bisa dimasuki untuk menghangatkan tubuh saat musim dingin.",
+      "インターネット berarti 'internet', bukan tempat berendam air panas.",
+      "Benar! 温泉[おんせん] berarti pemandian air panas alami; 「温泉[おんせん]に 入[はい]る」 = berendam di onsen.",
+      "映画館[えいがかん] berarti 'gedung bioskop', bukan pemandian air panas."
+    ]
   },
   {
     "id": "b31-21",
@@ -692,7 +832,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "お 客[きゃく]さん berarti tamu atau pelanggan. Dalam situasi bisnis maupun di rumah, kata ini dipakai dengan sopan."
+    "explain": "お 客[きゃく]さん berarti tamu atau pelanggan. Dalam situasi bisnis maupun di rumah, kata ini dipakai dengan sopan.",
+    "quickAnswer": "お客さん (おきゃくさん) = tamu atau pelanggan (cocok dengan いらっしゃいます).",
+    "optionExplains": [
+      "お 葬式[そうしき] adalah acara pemakaman, tidak memakai verba hormat いらっしゃいます untuk orang datang.",
+      "Benar! お 客[きゃく]さん berarti tamu/pelanggan penting yang berkunjung ke perusahaan pukul 3 sore.",
+      "展覧会[てんらんかい] berarti 'pameran', bukan subjek orang yang datang berkunjung.",
+      "連休[れんきゅう] berarti 'libur panjang', bukan subjek orang penting."
+    ]
   },
   {
     "id": "b31-22",
@@ -725,7 +872,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "だれか berarti 'seseorang' (orang tertentu yang belum diketahui), berbeda dengan だれも (tidak seorang pun / semua orang) dan だれでも (siapa saja)."
+    "explain": "だれか berarti 'seseorang' (orang tertentu yang belum diketahui), berbeda dengan だれも (tidak seorang pun / semua orang) dan だれでも (siapa saja).",
+    "quickAnswer": "だれか = seseorang (dalam kalimat tanya afirmatif: 'apakah ada seseorang?').",
+    "optionExplains": [
+      "Benar! だれか berarti 'seseorang' untuk menanyakan apakah ada orang di ruang rapat karena lampunya menyala.",
+      "だれも dipakai dengan bentuk negatif ('tidak seorang pun') atau kalimat afirmatif yang berarti 'semua orang', bukan menanyakan keberadaan seseorang.",
+      "だれでも berarti 'siapa saja', tidak cocok untuk menanyakan siapa/apakah ada orang di ruang rapat.",
+      "だれと berarti 'dengan siapa', tidak lengkap secara tata bahasa di posisi subjek sebelum いますか."
+    ]
   },
   {
     "id": "b31-23",
@@ -758,7 +912,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "「N の 方[ほう]へ」 menunjukkan arah atau kawasan sebelah N secara umum, misalnya 「駅[えき]の 方[ほう]へ」 (ke arah stasiun)."
+    "explain": "「N の 方[ほう]へ」 menunjukkan arah atau kawasan sebelah N secara umum, misalnya 「駅[えき]の 方[ほう]へ」 (ke arah stasiun).",
+    "quickAnswer": "「Nの方へ」 = ke arah N (駅の東口の方へ = ke arah pintu timur stasiun).",
+    "optionExplains": [
+      "の 連休[れんきゅう]へ berarti 'ke liburan panjang', tidak bermakna penunjuk arah jalan.",
+      "の 支店[してん]へ berarti 'ke kantor cabang', tidak nyambung setelah 東口[ひがしぐち] (pintu timur stasiun).",
+      "の 村[むら]へ berarti 'ke desa', tidak cocok digabung dengan pintu keluar timur stasiun.",
+      "Benar! 「N の 方[ほう]へ」 menyatakan arah kawasan sebelah N ('berjalan ke arah pintu timur stasiun')."
+    ]
   },
   {
     "id": "b31-24",
@@ -791,7 +952,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "ずっと berarti 'terus-menerus' atau dalam kalimat perbandingan berarti 'jauh lebih ~' (menegaskan selisih yang besar)."
+    "explain": "ずっと berarti 'terus-menerus' atau dalam kalimat perbandingan berarti 'jauh lebih ~' (menegaskan selisih yang besar).",
+    "quickAnswer": "ずっと + kata sifat = jauh lebih ~ (dalam perbandingan lebih cepat & praktis).",
+    "optionExplains": [
+      "まだ berarti 'masih / belum', tidak menyatakan tingkat perbandingan jauh lebih cepat.",
+      "もう berarti 'sudah / lagi', tidak dipakai untuk mempertegas selisih perbandingan dengan より.",
+      "Benar! ずっと dalam kalimat perbandingan 「～より ～の ほうが ずっと ～」 berarti 'jauh lebih ~'.",
+      "たぶん berarti 'mungkin', tidak menyatakan perbandingan selisih yang besar."
+    ]
   },
   {
     "id": "b31-25",
@@ -824,7 +992,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "残[のこ]ります (Golongan I) berarti tinggal (tidak ikut pergi) atau tersisa, seperti 「東京[とうきょう]に 残[のこ]ります」."
+    "explain": "残[のこ]ります (Golongan I) berarti tinggal (tidak ikut pergi) atau tersisa, seperti 「東京[とうきょう]に 残[のこ]ります」.",
+    "quickAnswer": "「日本に残るつもりです」: 残ります = tinggal/tetap berada (tidak pulang).",
+    "optionExplains": [
+      "集[あつ]まる berarti 'berkumpul', memerlukan subjek jamak dan bukan berarti tetap tinggal di Jepang.",
+      "Benar! 残[のこ]る (bentuk kamus 残[のこ]ります) berarti tetap tinggal di Jepang selama liburan tanpa pulang ke negara asal.",
+      "閉[と]じる berarti 'menutup' (mata/buku), tidak cocok dengan partikel に dan konteks tinggal.",
+      "始[はじ]まる berarti 'dimulai', tidak bermakna tinggal di Jepang."
+    ]
   },
   {
     "id": "b31-26",
@@ -857,7 +1032,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan frekuensi dalam satu periode waktu, digunakan pola 「月[つき]に ～回[かい]」 dengan partikel に."
+    "explain": "Untuk menyatakan frekuensi dalam satu periode waktu, digunakan pola 「月[つき]に ～回[かい]」 dengan partikel に.",
+    "quickAnswer": "Pola frekuensi: 「Periode + に + Jumlah + 回」 → 月に 4回.",
+    "optionExplains": [
+      "Benar! Partikel に wajib dipakai setelah satuan waktu untuk menyatakan frekuensi per periode: 「月[つき]に 4回[よんかい]」.",
+      "Partikel で menyatakan tempat atau cara, bukan penanda frekuensi dalam periode waktu.",
+      "Partikel を menandai objek langsung, bukan frekuensi berulang per bulan.",
+      "Partikel から berarti 'dari/sejak', bukan 'per bulan'."
+    ]
   },
   {
     "id": "b31-27",
@@ -890,7 +1072,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "普通[ふつう]の dipakai sebelum kata benda untuk menyatakan hal yang biasa atau standar, misalnya 普通[ふつう]の 電車[でんしゃ] (kereta biasa/lokal)."
+    "explain": "普通[ふつう]の dipakai sebelum kata benda untuk menyatakan hal yang biasa atau standar, misalnya 普通[ふつう]の 電車[でんしゃ] (kereta biasa/lokal).",
+    "quickAnswer": "普通の (ふつうの) + KB = biasa/lokal (bukan kereta ekspres 特急).",
+    "optionExplains": [
+      "嫌[いや]な berarti 'tidak disukai/menyebalkan', bukan lawan kata kereta ekspres 特急[とっきゅう].",
+      "美[うつく]しい berarti 'indah', tidak menjelaskan jenis kereta yang berhenti di semua stasiun.",
+      "自由[じゆう]な berarti 'bebas', bukan istilah untuk kereta reguler/biasa.",
+      "Benar! 普通[ふつう]の 電車[でんしゃ] berarti kereta biasa/lokal yang berhenti di setiap stasiun (kebalikan dari 特急[とっきゅう])."
+    ]
   },
   {
     "id": "b31-28",
@@ -923,7 +1112,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "インターネット (internet) muncul dalam daftar kosakata Bab 31. Pada Edisi 2, percakapan utamanya diubah ke rencana belajar memasak, namun kata ini tetap dipelajari."
+    "explain": "インターネット (internet) muncul dalam daftar kosakata Bab 31. Pada Edisi 2, percakapan utamanya diubah ke rencana belajar memasak, namun kata ini tetap dipelajari.",
+    "quickAnswer": "インターネットで調べます = mencari informasi tempat & tarif lewat internet.",
+    "optionExplains": [
+      "温泉[おんせん] berarti 'pemandian air panas', bukan alat untuk mencari info hotel.",
+      "連休[れんきゅう] berarti 'libur panjang', bukan media pencari lokasi dan tarif hotel.",
+      "Benar! インターネット + で berarti mencari informasi lokasi dan tarif hotel melalui internet.",
+      "作文[さくぶん] berarti 'karangan/esai', bukan sarana mencari hotel perjalanan."
+    ]
   },
   {
     "id": "b31-29",
@@ -956,7 +1152,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "都会[とかい] berarti kota besar atau daerah perkotaan yang ramai, berlawanan nuansanya dengan 村[むら] (desa kecil)."
+    "explain": "都会[とかい] berarti kota besar atau daerah perkotaan yang ramai, berlawanan nuansanya dengan 村[むら] (desa kecil).",
+    "quickAnswer": "都会 (とかい) = kota besar/perkotaan yang ramai dan banyak gedung tinggi.",
+    "optionExplains": [
+      "村[むら] berarti 'desa kecil', kebalikan dari kota ramai ber-gedung tinggi.",
+      "Benar! 都会[とかい] berarti daerah perkotaan/kota besar yang ramai dengan gedung tinggi dan toko.",
+      "空[そら] berarti 'langit', bukan sebutan untuk kota besar.",
+      "自然[しぜん] berarti 'alam', bukan kota yang penuh bangunan dan toko."
+    ]
   },
   {
     "id": "b31-30",
@@ -989,7 +1192,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "映画館[えいがかん] berarti gedung bioskop, tempat menayangkan film."
+    "explain": "映画館[えいがかん] berarti gedung bioskop, tempat menayangkan film.",
+    "quickAnswer": "映画館 (えいがかん) = gedung bioskop (tempat menonton anime).",
+    "optionExplains": [
+      "Benar! 映画館[えいがかん] adalah gedung bioskop di depan stasiun, tempat yang tepat untuk menonton film anime.",
+      "動物園[どうぶつえん] berarti 'kebun binatang', bukan tempat memutar film anime.",
+      "大学院[だいがくいん] berarti 'sekolah pascasarjana', bukan tempat menonton film komersial.",
+      "お 葬式[そうしき] berarti 'upacara pemakaman', bukan gedung hiburan."
+    ]
   },
   {
     "id": "b31-31",
@@ -1022,7 +1232,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "嫌[いや]［な］ adalah kata sifat-な yang berarti tidak suka atau tidak menyenangkan. Saat menerangkan kata benda menjadi 嫌[いや]な 人[ひと]."
+    "explain": "嫌[いや]［な］ adalah kata sifat-な yang berarti tidak suka atau tidak menyenangkan. Saat menerangkan kata benda menjadi 嫌[いや]な 人[ひと].",
+    "quickAnswer": "嫌な (いやな) + KB = yang menyebalkan/tidak disukai (kata sifat-な).",
+    "optionExplains": [
+      "普通[ふつう]の berarti 'biasa', tidak cocok dengan konteks orang pembohong yang tidak ingin dijadikan teman.",
+      "自由[じゆう]な berarti 'bebas', bernuansa positif/netral dan tidak tepat menggambarkan pembohong.",
+      "美[うつく]しい berarti 'indah/cantik', bertolak belakang dengan sifat suka berbohong.",
+      "Benar! 嫌[いや]な (kata sifat-な) berarti tidak menyenangkan/menyebalkan, cocok untuk 'orang yang suka berbohong'."
+    ]
   },
   {
     "id": "b31-32",
@@ -1055,7 +1272,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "閉[と]じます (Golongan II) dipakai untuk menutup mata (目[め]を 閉[と]じます) atau menutup buku."
+    "explain": "閉[と]じます (Golongan II) dipakai untuk menutup mata (目[め]を 閉[と]じます) atau menutup buku.",
+    "quickAnswer": "目を閉じる (めをとじる) = memejamkan/menutup mata (Golongan II → 閉じて).",
+    "optionExplains": [
+      "残[のこ]って berasal dari 残[のこ]ります ('tinggal/tersisa'), tidak berkolokasi dengan 目[め]を.",
+      "集[あつ]まって berasal dari 集[あつ]まります ('berkumpul'), tidak cocok dengan objek 目[め]を.",
+      "Benar! 目[め]を 閉[と]じて berarti 'pejamkan mata' (dari 閉[と]じます, Golongan II) untuk beristirahat saat lelah.",
+      "始[はじ]まって berasal dari 始[はじ]まります ('dimulai'), intransitif dan tidak cocok dengan 目[め]を."
+    ]
   },
   {
     "id": "b31-33",
@@ -1088,7 +1312,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "自由[じゆう]に berasal dari kata sifat-な 自由[じゆう] dan berfungsi sebagai kata keterangan yang berarti 'dengan bebas'. 空[そら] berarti langit, dan 子[こ]どもたち berarti anak-anak."
+    "explain": "自由[じゆう]に berasal dari kata sifat-な 自由[じゆう] dan berfungsi sebagai kata keterangan yang berarti 'dengan bebas'. 空[そら] berarti langit, dan 子[こ]どもたち berarti anak-anak.",
+    "quickAnswer": "自由に (じゆうに) = dengan bebas/leluasa (kata sifat-な + に → adverbia).",
+    "optionExplains": [
+      "普通[ふつう]に berarti 'secara biasa', kurang menggambarkan keceriaan anak bermain di taman luas.",
+      "Benar! 自由[じゆう]に adalah bentuk keterangan dari 自由[じゆう]な yang berarti 'bermain dengan bebas/leluasa'.",
+      "嫌[いや]に berarti 'secara menyebalkan', tidak sesuai dengan suasana taman di bawah langit biru.",
+      "十分[じゅうぶん]に berarti 'dengan cukup', biasanya untuk persiapan/istirahat, bukan cara anak bermain bebas."
+    ]
   },
   {
     "id": "b31-34",
@@ -1121,7 +1352,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "集[あつ]まります (Golongan I, intransitif) berarti berkumpul, sehingga subjeknya memakai が. 世界中[せかいじゅう] berarti di seluruh dunia."
+    "explain": "集[あつ]まります (Golongan I, intransitif) berarti berkumpul, sehingga subjeknya memakai が. 世界中[せかいじゅう] berarti di seluruh dunia.",
+    "quickAnswer": "「研究者が集まります」: 集まります (intransitif) = berkumpul dengan partikel が.",
+    "optionExplains": [
+      "Benar! 集[あつ]まります adalah intransitif ('berkumpul'), cocok dengan subjek 研究者[けんきゅうしゃ]が dari seluruh dunia.",
+      "残[のこ]ります berarti 'tinggal/tersisa', tidak sesuai dengan datangnya peneliti dari seluruh dunia ke konferensi.",
+      "続[つづ]けます berarti 'melanjutkan' (transitif), butuh objek を dan bukan subjek peneliti berkumpul.",
+      "見[み]つけます berarti 'menemukan' (transitif), tidak sesuai dengan partikel が dan konteks konferensi."
+    ]
   },
   {
     "id": "b31-35",
@@ -1154,7 +1392,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "「N に 気[き]が つきます」 berarti menyadari atau tersadar akan sesuatu (seperti keindahan alam = 美[うつく]しい 自然[しぜん]の 素晴[すば]らしさ). Jangan tertukar dengan 気[き]を つけます (berhati-hati)."
+    "explain": "「N に 気[き]が つきます」 berarti menyadari atau tersadar akan sesuatu (seperti keindahan alam = 美[うつく]しい 自然[しぜん]の 素晴[すば]らしさ). Jangan tertukar dengan 気[き]を つけます (berhati-hati).",
+    "quickAnswer": "「Nに気がつきます」 = menyadari/tersadar akan N (bukan 気をつけます).",
+    "optionExplains": [
+      "気[き]を つけました berarti 'berhati-hati' dan memakai partikel に untuk objek kewaspadaan (seperti mobil), bukan menyadari keindahan alam.",
+      "気[き]に なりました berarti 'menjadi kepikiran/khawatir' atau 'ingin tahu', tidak tepat untuk tersadar akan indahnya alam.",
+      "気[き]に 入[い]りました berarti 'menyukai/cocok di hati' dan berpartikel が (～が 気に入りました), bukan に.",
+      "Benar! 「N に 気[き]が つきました」 berarti 'baru menyadari/tersadar akan (keindahan alam yang luar biasa)'."
+    ]
   },
   {
     "id": "b31-36",
@@ -1187,7 +1432,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Pada kata kerja Golongan I, bunyi vokal -i sebelum ます diubah menjadi deret -o lalu ditambah う: き → こう, sehingga 書[か]きます menjadi 書[か]こう."
+    "explain": "Pada kata kerja Golongan I, bunyi vokal -i sebelum ます diubah menjadi deret -o lalu ditambah う: き → こう, sehingga 書[か]きます menjadi 書[か]こう.",
+    "quickAnswer": "書きます (Gol. I, き) → 書こう (vokal -i ke -o + う).",
+    "optionExplains": [
+      "書[か]けよう salah karena memakai vokal -e + よう (pola potensial/salah konjugasi Golongan II).",
+      "書[か]くよう bukan Bentuk Maksud; Bentuk Kamus + よう menyatakan tujuan/upaya ('agar menulis').",
+      "Benar! Pada Golongan I 書[か]きます, bunyi き berubah ke deret -o (こ) lalu ditambah う menjadi 書[か]こう.",
+      "書[か]きよう salah menempelkan よう langsung pada bentuk ます-stem き."
+    ]
   },
   {
     "id": "b31-37",
@@ -1220,7 +1472,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "飲[の]みます adalah Golongan I berakhiran み, sehingga み berubah menjadi も + う → 飲[の]もう (bentuk santai dari 飲[の]みましょう)."
+    "explain": "飲[の]みます adalah Golongan I berakhiran み, sehingga み berubah menjadi も + う → 飲[の]もう (bentuk santai dari 飲[の]みましょう).",
+    "quickAnswer": "飲みます (Gol. I, み) → 飲もう (み → も + う).",
+    "optionExplains": [
+      "Benar! 飲[の]みます adalah Golongan I berakhiran み, sehingga berubah menjadi も + う → 飲[の]もう.",
+      "飲[の]みよう salah menempelkan よう pada stem bentuk ます; pola itu hanya untuk Golongan II.",
+      "飲[の]めよう memakai vokal -e (め) bukan vokal -o (も), sehingga bukan Bentuk Maksud Golongan I.",
+      "飲[の]むよう bukan Bentuk Maksud; melainkan bentuk kamus + よう ('agar minum')."
+    ]
   },
   {
     "id": "b31-38",
@@ -1253,7 +1512,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Pada kata kerja Golongan I berakhiran い seperti 買[か]います, bunyi い berubah menjadi お lalu ditambah う: 買[か]います → 買[か]おう."
+    "explain": "Pada kata kerja Golongan I berakhiran い seperti 買[か]います, bunyi い berubah menjadi お lalu ditambah う: 買[か]います → 買[か]おう.",
+    "quickAnswer": "買います (Gol. I, い) → 買おう (い → お + う).",
+    "optionExplains": [
+      "買[か]よう salah karena menghilangkan bunyi い tanpa mengubahnya ke お.",
+      "Benar! Pada Golongan I berakhiran い (買[か]います), bunyi い berubah menjadi お + う → 買[か]おう.",
+      "買[か]うおう salah karena menempelkan おう pada bentuk kamus 買[か]う, bukan mengubah stem い.",
+      "買[か]こう adalah Bentuk Maksud dari 書[か]きます/嗅[か]ぎます, bukan 買[か]います (yang berakhiran い)."
+    ]
   },
   {
     "id": "b31-39",
@@ -1286,7 +1552,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "話[はな]します adalah kata kerja Golongan I (bukan kata kerja します Golongan III), sehingga し berubah menjadi そ + う → 話[はな]そう."
+    "explain": "話[はな]します adalah kata kerja Golongan I (bukan kata kerja します Golongan III), sehingga し berubah menjadi そ + う → 話[はな]そう.",
+    "quickAnswer": "話します (Gol. I, し) → 話そう (し → そ + う, bukan しよう).",
+    "optionExplains": [
+      "話[はな]しよう salah mengira 話[はな]します sebagai Golongan III (～します); padahal ini Golongan I.",
+      "話[はな]せよう memakai vokal -e (せ), bukan perubahan ke deret -o yang benar.",
+      "話[はな]すよう adalah bentuk kamus + よう ('agar berbicara'), bukan Bentuk Maksud.",
+      "Benar! 話[はな]します termasuk Golongan I, sehingga し berubah menjadi そ + う → 話[はな]そう."
+    ]
   },
   {
     "id": "b31-40",
@@ -1319,7 +1592,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "待[ま]ちます (Golongan I) berakhiran ち. Dalam deret た・ち・つ・て・と, bunyi ち berubah menjadi と + う → 待[ま]とう."
+    "explain": "待[ま]ちます (Golongan I) berakhiran ち. Dalam deret た・ち・つ・て・と, bunyi ち berubah menjadi と + う → 待[ま]とう.",
+    "quickAnswer": "待ちます (Gol. I, ち) → 待とう (ち → と + う).",
+    "optionExplains": [
+      "Benar! 待[ま]ちます adalah Golongan I berakhiran ち, sehingga ち berubah menjadi と + う → 待[ま]とう.",
+      "待[ま]ちよう salah menempelkan よう pada stem ち (cara Golongan II).",
+      "待[ま]つよう adalah bentuk kamus + よう ('agar menunggu'), bukan Bentuk Maksud.",
+      "待[ま]てよう salah memakai vokal -e (て) alih-alih deret -o (と)."
+    ]
   },
   {
     "id": "b31-41",
@@ -1352,7 +1632,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "急[いそ]ぎます adalah Golongan I berakhiran ぎ, sehingga ぎ berubah menjadi ご + う → 急[いそ]ごう."
+    "explain": "急[いそ]ぎます adalah Golongan I berakhiran ぎ, sehingga ぎ berubah menjadi ご + う → 急[いそ]ごう.",
+    "quickAnswer": "急ぎます (Gol. I, ぎ) → 急ごう (ぎ → ご + う).",
+    "optionExplains": [
+      "急[いそ]ぎよう salah karena menempelkan よう ke stem ぎ tanpa mengubah ke deret -o.",
+      "急[いそ]ぐよう adalah bentuk kamus + よう, bukan konjugasi Bentuk Maksud.",
+      "Benar! 急[いそ]ぎます adalah Golongan I berakhiran ぎ, sehingga ぎ berubah menjadi ご + う → 急[いそ]ごう.",
+      "急[いそ]げよう salah memakai vokal -e (げ) alih-alih ご + う."
+    ]
   },
   {
     "id": "b31-42",
@@ -1385,7 +1672,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Meskipun berakhiran -ります, 帰[かえ]ります adalah pengecualian Golongan I, sehingga bentuk maksudnya adalah 帰[かえ]ろう (bukan 帰[かえ]よう)."
+    "explain": "Meskipun berakhiran -ります, 帰[かえ]ります adalah pengecualian Golongan I, sehingga bentuk maksudnya adalah 帰[かえ]ろう (bukan 帰[かえ]よう).",
+    "quickAnswer": "帰ります (pengecualian Gol. I, り) → 帰ろう (り → ろ + う).",
+    "optionExplains": [
+      "帰[かえ]よう salah mengira 帰[かえ]ります sebagai Golongan II; akhiran -ります pada kata ini termasuk Golongan I.",
+      "Benar! 帰[かえ]ります adalah pengecualian Golongan I, sehingga り berubah menjadi ろ + う → 帰[かえ]ろう.",
+      "帰[かえ]りよう salah karena hanya mengganti ます dengan よう pada stem り.",
+      "帰[かえ]れよう salah memakai vokal -e (れ) alih-alih ろ + う."
+    ]
   },
   {
     "id": "b31-43",
@@ -1418,7 +1712,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk kata kerja Golongan II, cukup buang ます dan tambahkan よう: 食[た]べます → 食[た]べよう."
+    "explain": "Untuk kata kerja Golongan II, cukup buang ます dan tambahkan よう: 食[た]べます → 食[た]べよう.",
+    "quickAnswer": "食べます (Gol. II) → 食べよう (buang ます + よう).",
+    "optionExplains": [
+      "食[た]ぼう salah mengonjugasikan kata kerja Golongan II dengan aturan Golongan I.",
+      "食[た]べろう salah menambahkan ろう; akhiran -ろう hanya muncul pada Golongan I berakhiran り.",
+      "食[た]べるよう salah menempelkan よう pada bentuk kamus 食[た]べる, bukan stem 食[た]べ.",
+      "Benar! Untuk Golongan II 食[た]べます, cukup ganti ます dengan よう → 食[た]べよう."
+    ]
   },
   {
     "id": "b31-44",
@@ -1451,7 +1752,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "見[み]ます adalah kata kerja Golongan II, sehingga ます diganti menjadi よう → 見[み]よう."
+    "explain": "見[み]ます adalah kata kerja Golongan II, sehingga ます diganti menjadi よう → 見[み]よう.",
+    "quickAnswer": "見ます (Gol. II) → 見よう (buang ます + よう).",
+    "optionExplains": [
+      "Benar! 見[み]ます termasuk Golongan II (khusus 1 suku kata), sehingga Bentuk Maksudnya 見[み]よう.",
+      "見[み]ろう salah menambahkan ろう karena 見[み]ます bukan Golongan I berakhiran り.",
+      "見[み]おう salah mengonjugasikan 見[み]ます dengan pola Golongan I.",
+      "見[み]るよう salah menempelkan よう pada bentuk kamus 見[み]る."
+    ]
   },
   {
     "id": "b31-45",
@@ -1484,7 +1792,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "続[つづ]けます memiliki vokal -e sebelum ます sehingga termasuk Golongan II: 続[つづ]けます → 続[つづ]けよう."
+    "explain": "続[つづ]けます memiliki vokal -e sebelum ます sehingga termasuk Golongan II: 続[つづ]けます → 続[つづ]けよう.",
+    "quickAnswer": "続けます (Gol. II, vokal -e) → 続けよう (buang ます + よう).",
+    "optionExplains": [
+      "続[つづ]こう salah menerapkan aturan Golongan I; kata ini memiliki vokal -e (け) sebelum ます (Golongan II).",
+      "続[つづ]けろう salah menyisipkan ろ sebelum う pada kata kerja Golongan II.",
+      "Benar! 続[つづ]けます adalah Golongan II, sehingga cukup ganti ます dengan よう → 続[つづ]けよう.",
+      "続[つづ]けるよう salah menempelkan よう pada bentuk kamus 続[つづ]ける."
+    ]
   },
   {
     "id": "b31-46",
@@ -1517,7 +1832,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja Golongan III berakhiran します selalu berubah menjadi しよう: 勉強[べんきょう]します → 勉強[べんきょう]しよう."
+    "explain": "Kata kerja Golongan III berakhiran します selalu berubah menjadi しよう: 勉強[べんきょう]します → 勉強[べんきょう]しよう.",
+    "quickAnswer": "勉強します (Gol. III) → 勉強しよう (します → しよう).",
+    "optionExplains": [
+      "勉強[べんきょう]そう salah mengubah します dengan pola Golongan I (し → そ + う).",
+      "Benar! Semua kata kerja Golongan III berakhiran します berubah menjadi しよう → 勉強[べんきょう]しよう.",
+      "勉強[べんきょう]するしよう salah menggabungkan bentuk kamus する dan しよう sekaligus.",
+      "勉強[べんきょう]せよう memakai bentuk usang/salah konjugasi alih-alih しよう."
+    ]
   },
   {
     "id": "b31-47",
@@ -1550,7 +1872,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "来[き]ます adalah kata kerja tak beraturan Golongan III. Bentuk maksudnya bukan きよう maupun くよう, melainkan 来[こ]よう (koyou)."
+    "explain": "来[き]ます adalah kata kerja tak beraturan Golongan III. Bentuk maksudnya bukan きよう maupun くよう, melainkan 来[こ]よう (koyou).",
+    "quickAnswer": "来ます (Gol. III tak beraturan) → 来よう (こよう, bukan きよう).",
+    "optionExplains": [
+      "来[き]よう salah membaca kanji 来 dengan き; bunyinya berubah menjadi こ pada Bentuk Maksud.",
+      "来[く]よう salah memakai vokal く (yang hanya dipakai pada bentuk kamus 来[く]る).",
+      "来[こ]ろう salah menyisipkan ろ; konjugasi yang benar langsung こ + よう.",
+      "Benar! 来[き]ます (Golongan III) berubah bunyi secara tak beraturan menjadi 来[こ]よう (koyou)."
+    ]
   },
   {
     "id": "b31-48",
@@ -1583,7 +1912,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola 「V-意向形 + と 思[おも]っています」 menyatakan niat atau rencana yang sudah dipikirkan pembicara sejak beberapa waktu lalu."
+    "explain": "Pola 「V-意向形 + と 思[おも]っています」 menyatakan niat atau rencana yang sudah dipikirkan pembicara sejak beberapa waktu lalu.",
+    "quickAnswer": "Pola niat yang sudah dipikirkan: V-意向形 + と思っています → 行こう.",
+    "optionExplains": [
+      "行[い]く (bentuk kamus) + と 思[おも]っています berarti dugaan bahwa seseorang akan pergi, bukan niat diri sendiri.",
+      "Benar! 「V-意向形 + と 思[おも]っています」 memakai Bentuk Maksud 行[い]こう untuk rencana yang sudah dipikirkan.",
+      "行[い]った (bentuk lampau) tidak cocok menyatakan rencana masuk pascasarjana tahun depan.",
+      "行[い]き (stem ます) tidak bisa langsung disambung ke と 思[おも]っています."
+    ]
   },
   {
     "id": "b31-49",
@@ -1616,7 +1952,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "入[はい]ります adalah pengecualian Golongan I (sama seperti 帰[かえ]ります), sehingga Bentuk Maksudnya adalah 入[はい]ろう → 「入[はい]ろうと 思[おも]っています」."
+    "explain": "入[はい]ります adalah pengecualian Golongan I (sama seperti 帰[かえ]ります), sehingga Bentuk Maksudnya adalah 入[はい]ろう → 「入[はい]ろうと 思[おも]っています」.",
+    "quickAnswer": "入ります (pengecualian Gol. I) → 入ろう + と思っています.",
+    "optionExplains": [
+      "Benar! 入[はい]ります adalah pengecualian Golongan I, sehingga Bentuk Maksudnya 入[はい]ろう sebelum と 思[おも]っています.",
+      "入[はい]る (bentuk kamus) sebelum と 思[おも]っています bermakna dugaan, bukan niat/rencana.",
+      "入[はい]よう salah menganggap 入[はい]ります sebagai Golongan II.",
+      "入[はい]った (bentuk lampau) tidak menyatakan rencana liburan musim panas mendatang."
+    ]
   },
   {
     "id": "b31-50",
@@ -1649,7 +1992,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "出[で]かけます adalah Golongan II, sehingga Bentuk Maksudnya adalah 出[で]かけよう → 「出[で]かけようと 思[おも]っています」."
+    "explain": "出[で]かけます adalah Golongan II, sehingga Bentuk Maksudnya adalah 出[で]かけよう → 「出[で]かけようと 思[おも]っています」.",
+    "quickAnswer": "出かけます (Gol. II) → 出かけよう + と思っています.",
+    "optionExplains": [
+      "出[で]かけろう salah menambahkan ろう pada kata kerja Golongan II.",
+      "出[で]かこう salah menerapkan aturan Golongan I pada kata kerja bervokal -e.",
+      "Benar! 出[で]かけます adalah Golongan II, sehingga Bentuk Maksudnya 出[で]かけよう sebelum と 思[おも]っています.",
+      "出[で]かける (bentuk kamus) sebelum と 思[おも]っています bermakna perkiraan, bukan niat pribadi."
+    ]
   },
   {
     "id": "b31-51",
@@ -1682,7 +2032,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "休[やす]みます adalah Golongan I berakhiran み, sehingga Bentuk Maksudnya menjadi 休[やす]もう → 「休[やす]もうと 思[おも]っています」."
+    "explain": "休[やす]みます adalah Golongan I berakhiran み, sehingga Bentuk Maksudnya menjadi 休[やす]もう → 「休[やす]もうと 思[おも]っています」.",
+    "quickAnswer": "休みます (Gol. I, み) → 休もう + と思っています.",
+    "optionExplains": [
+      "休[やす]む (bentuk kamus) menyatakan dugaan, bukan rencana beristirahat di rumah.",
+      "休[やす]みよう salah memakai pola Golongan II pada kata kerja Golongan I 休[やす]みます.",
+      "休[やす]んだ (bentuk lampau) bertentangan dengan konteks hari Minggu yang akan datang.",
+      "Benar! 休[やす]みます (Golongan I, み) berubah menjadi 休[やす]もう sebelum と 思[おも]っています."
+    ]
   },
   {
     "id": "b31-52",
@@ -1715,7 +2072,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "見[み]つけます adalah kata kerja Golongan II, sehingga Bentuk Maksudnya adalah 見[み]つけよう."
+    "explain": "見[み]つけます adalah kata kerja Golongan II, sehingga Bentuk Maksudnya adalah 見[み]つけよう.",
+    "quickAnswer": "見つけます (Gol. II) → 見つけよう + と思っています.",
+    "optionExplains": [
+      "見[み]つけろう salah menambahkan ろう pada kata kerja Golongan II.",
+      "Benar! 見[み]つけます (Golongan II) menjadi 見[み]つけよう sebelum と 思[おも]っています untuk niat mencari kerja.",
+      "見[み]つこう salah mengonjugasikan kata kerja Golongan II dengan pola Golongan I.",
+      "見[み]つける (bentuk kamus) sebelum と 思[おも]っています tidak menyatakan niat tegas pembicara."
+    ]
   },
   {
     "id": "b31-53",
@@ -1748,7 +2112,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "続[つづ]けます (Golongan II) diubah menjadi 続[つづ]けよう sebelum と 思[おも]っています."
+    "explain": "続[つづ]けます (Golongan II) diubah menjadi 続[つづ]けよう sebelum と 思[おも]っています.",
+    "quickAnswer": "続けます (Gol. II) → 続けよう + と思っています.",
+    "optionExplains": [
+      "Benar! 続[つづ]けます adalah Golongan II, sehingga menjadi 続[つづ]けよう sebelum と 思[おも]っています.",
+      "続[つづ]こう salah menganggap 続[つづ]けます sebagai Golongan I.",
+      "続[つづ]ける (bentuk kamus) sebelum と 思[おも]っています menyatakan dugaan, bukan niat.",
+      "続[つづ]けた (bentuk lampau) tidak cocok dengan rencana masa depan setelah pulang ke tanah air."
+    ]
   },
   {
     "id": "b31-54",
@@ -1781,7 +2152,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "「V-意向形 + と 思[おも]います」 digunakan untuk niat atau keputusan spontan yang baru muncul saat berbicara, sedangkan 「～と 思[おも]っています」 untuk niat yang sudah dipikirkan sebelumnya."
+    "explain": "「V-意向形 + と 思[おも]います」 digunakan untuk niat atau keputusan spontan yang baru muncul saat berbicara, sedangkan 「～と 思[おも]っています」 untuk niat yang sudah dipikirkan sebelumnya.",
+    "quickAnswer": "Keputusan spontan saat berbicara: V-意向形 + と思います → 食べようと思います.",
+    "optionExplains": [
+      "食[た]べる 予定[よてい]でした ('tadinya dijadwalkan makan') menyatakan jadwal masa lalu, bukan keputusan spontan.",
+      "食[た]べようと 思[おも]って いません bentuk negatifnya tidak lazim dan bertentangan dengan memilih kari.",
+      "Benar! 「V-意向形 + と 思[おも]います」 dipakai untuk keputusan spontan yang baru muncul saat berbicara.",
+      "食[た]べた つもりです berarti 'merasa seolah-olah sudah makan', tidak masuk akal untuk memesan makan siang."
+    ]
   },
   {
     "id": "b31-55",
@@ -1814,7 +2192,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan rencana atau niat orang ketiga (seperti 山田[やまだ]さん), wajib memakai 「～ようと 思[おも]っています」, bukan 「～ようと 思[おも]います」."
+    "explain": "Untuk menyatakan rencana atau niat orang ketiga (seperti 山田[やまだ]さん), wajib memakai 「～ようと 思[おも]っています」, bukan 「～ようと 思[おも]います」.",
+    "quickAnswer": "Niat/rencana orang ketiga (山田さん): wajib ～ようと思っています.",
+    "optionExplains": [
+      "思[おも]います hanya dipakai untuk pembicara sendiri ('saya'), tidak bisa langsung untuk niat orang ketiga (山田[やまだ]さん).",
+      "思[おも]いましたか adalah kalimat tanya lampau tanpa subjek yang sesuai konteks pernyataan tentang Yamada.",
+      "思[おも]いません tidak gramatikal untuk menyatakan ketidakniatan dalam pola 意向形 + と 思[おも]いません.",
+      "Benar! Untuk menyatakan rencana/niat orang ketiga seperti 山田[やまだ]さん, wajib memakai 「～と 思[おも]っています」."
+    ]
   },
   {
     "id": "b31-56",
@@ -1847,7 +2232,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam kalimat tanya 「どこへ 行[い]こうと 思[おも]っていますか」, kata kerja sebelum と 思[おも]っています tetap wajib memakai Bentuk Maksud positif (行[い]こう)."
+    "explain": "Dalam kalimat tanya 「どこへ 行[い]こうと 思[おも]っていますか」, kata kerja sebelum と 思[おも]っています tetap wajib memakai Bentuk Maksud positif (行[い]こう).",
+    "quickAnswer": "Menanyakan rencana lawan bicara: V-意向形 + と思っていますか → 行こう.",
+    "optionExplains": [
+      "行[い]く (bentuk kamus) + と 思[おも]っていますか menanyakan perkiraan/pendapat, bukan rencana liburan.",
+      "Benar! Pola pertanyaan rencana adalah 「どこへ 行[い]こうと 思[おも]っていますか」 memakai Bentuk Maksud 行[い]こう.",
+      "行[い]った (bentuk lampau) tidak sesuai dengan liburan panjang yang akan datang (今度[こんど]の 連休[れんきゅう]).",
+      "行[い]かない tidak berpasangan dengan と 思[おも]っています untuk menyatakan niat rencana."
+    ]
   },
   {
     "id": "b31-57",
@@ -1880,7 +2272,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "買[か]います (Golongan I berakhiran い) berubah menjadi 買[か]おう sebelum と 思[おも]っています."
+    "explain": "買[か]います (Golongan I berakhiran い) berubah menjadi 買[か]おう sebelum と 思[おも]っています.",
+    "quickAnswer": "買います (Gol. I, い) → 買おう + と思っています.",
+    "optionExplains": [
+      "Benar! 買[か]います (Golongan I, い) berubah menjadi 買[か]おう sebelum と 思[おも]っています.",
+      "買[か]う (bentuk kamus) sebelum と 思[おも]っています bermakna dugaan, bukan niat membeli PC baru.",
+      "買[か]よう salah karena menghilangkan bunyi い tanpa mengubahnya ke お.",
+      "買[か]った (bentuk lampau) tidak cocok dengan rencana setelah bonus keluar (出[で]たら)."
+    ]
   },
   {
     "id": "b31-58",
@@ -1913,7 +2312,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Jika memakai bentuk kamus (書[か]くと 思[おも]っています), artinya berubah menjadi dugaan bahwa seseorang akan menulis. Untuk menyatakan rencana/niat, gunakan Bentuk Maksud: 書[か]こうと 思[おも]っています."
+    "explain": "Jika memakai bentuk kamus (書[か]くと 思[おも]っています), artinya berubah menjadi dugaan bahwa seseorang akan menulis. Untuk menyatakan rencana/niat, gunakan Bentuk Maksud: 書[か]こうと 思[おも]っています.",
+    "quickAnswer": "Niat menulis besok: 書こう + と思っています (bukan bentuk kamus 書く).",
+    "optionExplains": [
+      "書[か]く + と 思[おも]っています bermakna dugaan ('saya kira akan menulis'), bukan niat sendiri.",
+      "書[か]いた (bentuk lampau) salah waktu karena kalimat merujuk besok (あした).",
+      "Benar! Untuk menyatakan niat sendiri menulis esok hari, gunakan Bentuk Maksud 書[か]こう + と 思[おも]っています.",
+      "書[か]かない tidak dipakai bersama と 思[おも]っています untuk niat negatif (pakai つもりです)."
+    ]
   },
   {
     "id": "b31-59",
@@ -1946,7 +2352,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "来[き]ます menjadi 来[こ]よう (koyou) dalam Bentuk Maksud, sehingga menjadi 「また 来[こ]ようと 思[おも]っています」."
+    "explain": "来[き]ます menjadi 来[こ]よう (koyou) dalam Bentuk Maksud, sehingga menjadi 「また 来[こ]ようと 思[おも]っています」.",
+    "quickAnswer": "来ます (Gol. III tak beraturan) → 来よう (こよう) + と思っています.",
+    "optionExplains": [
+      "来[き]よう salah baca (き seharusnya menjadi こ pada Bentuk Maksud 来[き]ます).",
+      "来[く]よう salah baca (く hanya untuk bentuk kamus 来[く]る, bukan Bentuk Maksud).",
+      "来[く]る (bentuk kamus) sebelum と 思[おも]っています bermakna dugaan, bukan niat pribadi.",
+      "Benar! 来[き]ます berubah menjadi 来[こ]よう (koyou) sebelum と 思[おも]っています untuk niat datang kembali."
+    ]
   },
   {
     "id": "b31-60",
@@ -1979,7 +2392,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk Maksud tidak memiliki bentuk negatif. Untuk menyatakan niat untuk TIDAK melakukan sesuatu, Bab 31 menggunakan pola 「V-ない形 + つもりです」."
+    "explain": "Bentuk Maksud tidak memiliki bentuk negatif. Untuk menyatakan niat untuk TIDAK melakukan sesuatu, Bab 31 menggunakan pola 「V-ない形 + つもりです」.",
+    "quickAnswer": "Niat TIDAK melakukan: V-ない形 + つもりです (bukan -ないようと思います).",
+    "optionExplains": [
+      "出[で]かけないよう tidak ada dalam tata bahasa sebagai Bentuk Maksud negatif.",
+      "Benar! Karena Bentuk Maksud tidak punya bentuk negatif, niat tidak pergi dinyatakan dengan 「V-ない + つもりです」.",
+      "出[で]かけようと 思[おも]いません tidak lazim dan salah struktur untuk menyatakan niat tidak melakukan.",
+      "出[で]かけません つもりです salah menyambung bentuk sopan ます dengan つもりです (wajib bentuk biasa ない)."
+    ]
   },
   {
     "id": "b31-61",
@@ -2012,7 +2432,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola 「V-辞書形 + つもりです」 menyatakan niat tegas pembicara. Bentuk yang disambung adalah Bentuk Kamus (入学[にゅうがく]する), bukan Bentuk Maksud atau ます."
+    "explain": "Pola 「V-辞書形 + つもりです」 menyatakan niat tegas pembicara. Bentuk yang disambung adalah Bentuk Kamus (入学[にゅうがく]する), bukan Bentuk Maksud atau ます.",
+    "quickAnswer": "Pola tekad pribadi: V-辞書形 (bentuk kamus) + つもりです → 入学する.",
+    "optionExplains": [
+      "Benar! Sebelum つもりです wajib memakai Bentuk Kamus (入学[にゅうがく]する) untuk menyatakan tekad/niat masa depan.",
+      "入学[にゅうがく]しよう adalah Bentuk Maksud, yang berpasangan dengan と 思[おも]っています, bukan つもりです.",
+      "入学[にゅうがく]して adalah bentuk て, tidak bisa langsung disambung ke つもりです.",
+      "入学[にゅうがく]します adalah bentuk sopan ます; sebelum つもりです harus bentuk biasa (kamus)."
+    ]
   },
   {
     "id": "b31-62",
@@ -2045,7 +2472,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum つもりです untuk rencana masa depan wajib memakai Bentuk Kamus (持[も]つ). Jika memakai bentuk た (持ったつもり), artinya berubah menjadi 'menganggap seolah-olah sudah punya'."
+    "explain": "Sebelum つもりです untuk rencana masa depan wajib memakai Bentuk Kamus (持[も]つ). Jika memakai bentuk た (持ったつもり), artinya berubah menjadi 'menganggap seolah-olah sudah punya'.",
+    "quickAnswer": "V-辞書形 + つもりです: 持つつもりです (berniat memiliki di masa depan).",
+    "optionExplains": [
+      "持[も]ち (stem ます) tidak dapat disambung langsung ke つもりです.",
+      "持[も]って (bentuk て) tidak gramatikal sebelum つもりです.",
+      "Benar! Sebelum つもりです untuk rencana masa depan wajib Bentuk Kamus: 「レストランを 持[も]つ つもりです」.",
+      "持[も]った (bentuk lampau) + つもりです berarti 'menganggap seolah-olah sudah punya', bukan rencana usia 30 tahun."
+    ]
   },
   {
     "id": "b31-63",
@@ -2078,7 +2512,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyatakan niat tidak melakukan suatu tindakan, gunakan 「V-ない形 + つもりです」: 買[か]わない つもりです."
+    "explain": "Untuk menyatakan niat tidak melakukan suatu tindakan, gunakan 「V-ない形 + つもりです」: 買[か]わない つもりです.",
+    "quickAnswer": "Niat TIDAK membeli: V-ない形 + つもりです → 買わない つもりです.",
+    "optionExplains": [
+      "買[か]いません adalah bentuk sopan; sebelum つもりです wajib memakai bentuk biasa 買[か]わない.",
+      "Benar! Pola tekad negatif adalah 「V-ない形 + つもりです」 → 買[か]わない つもりです.",
+      "買[か]わなかった (negatif lampau) tidak cocok dengan tekad untuk tahun ini yang sedang berjalan.",
+      "買[か]わなくて (bentuk て negatif) tidak bisa menyambung langsung ke つもりです."
+    ]
   },
   {
     "id": "b31-64",
@@ -2111,7 +2552,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk ない dari 飲[の]みます adalah 飲[の]まない, sehingga menjadi 「飲[の]まない つもりです」 (berniat tidak minum)."
+    "explain": "Bentuk ない dari 飲[の]みます adalah 飲[の]まない, sehingga menjadi 「飲[の]まない つもりです」 (berniat tidak minum).",
+    "quickAnswer": "飲まない つもりです (V-ない形 + つもりです = berniat tidak minum).",
+    "optionExplains": [
+      "飲[の]みません adalah bentuk ます negatif, tidak bisa mendahului つもりです.",
+      "飲[の]もう adalah Bentuk Maksud positif ('ayo minum'), bertolak belakang dengan konteks ada ujian pagi.",
+      "飲[の]まなくて adalah bentuk て negatif, tidak bisa disambung langsung ke つもりです.",
+      "Benar! Bentuk ない dari 飲[の]みます adalah 飲[の]まない → 「飲[の]まない つもりです」."
+    ]
   },
   {
     "id": "b31-65",
@@ -2144,7 +2592,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "見[み]ます (Golongan II) bentuk ない-nya adalah 見[み]ない → 「テレビを 見[み]ない つもりです」."
+    "explain": "見[み]ます (Golongan II) bentuk ない-nya adalah 見[み]ない → 「テレビを 見[み]ない つもりです」.",
+    "quickAnswer": "見ない つもりです (Gol. II 見ます → 見ない + つもりです).",
+    "optionExplains": [
+      "Benar! Bentuk ない dari 見[み]ます (Golongan II) adalah 見[み]ない → 「テレビを 見[み]ない つもりです」.",
+      "見[み]ません adalah bentuk sopan; つもりです menuntut bentuk biasa (見[み]ない).",
+      "見[み]なくて adalah bentuk て negatif, tidak dapat langsung diikuti つもりです.",
+      "見[み]よう adalah Bentuk Maksud positif ('akan menonton'), bertentangan dengan konteks menyelesaikan PR dulu."
+    ]
   },
   {
     "id": "b31-66",
@@ -2177,7 +2632,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum 予定[よてい]です, kata kerja wajib memakai Bentuk Kamus (終[お]わる): 「4時[よじ]に 終[お]わる 予定[よてい]です」 (dijadwalkan selesai jam 4)."
+    "explain": "Sebelum 予定[よてい]です, kata kerja wajib memakai Bentuk Kamus (終[お]わる): 「4時[よじ]に 終[お]わる 予定[よてい]です」 (dijadwalkan selesai jam 4).",
+    "quickAnswer": "Pola jadwal tetap: V-辞書形 + 予定です → 終わる 予定です.",
+    "optionExplains": [
+      "終[お]わって (bentuk て) tidak dapat disambung langsung sebelum 予定[よてい]です.",
+      "終[お]わろう (Bentuk Maksud) tidak dipakai sebelum 予定[よてい]です.",
+      "Benar! Sebelum 予定[よてい]です, kata kerja wajib Bentuk Kamus (終[お]わる) untuk jadwal selesai rapat.",
+      "終[お]わった (bentuk lampau) salah karena menyatakan jadwal yang baru akan selesai pukul 4 sore."
+    ]
   },
   {
     "id": "b31-67",
@@ -2210,7 +2672,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyatakan jadwal tetap pada 「予定[よてい]です」, pakai Bentuk Kamus (出張[しゅっちょう]する)."
+    "explain": "Untuk menyatakan jadwal tetap pada 「予定[よてい]です」, pakai Bentuk Kamus (出張[しゅっちょう]する).",
+    "quickAnswer": "Jadwal dinas: V-辞書形 + 予定です → 出張する 予定です.",
+    "optionExplains": [
+      "出張[しゅっちょう]しよう adalah Bentuk Maksud, tidak bisa disambung ke 予定[よてい]です.",
+      "Benar! 「V-辞書形 + 予定[よてい]です」 memakai Bentuk Kamus 出張[しゅっちょう]する untuk jadwal dinas Senin depan.",
+      "出張[しゅっちょう]して adalah bentuk て, tidak dapat langsung diikuti 予定[よてい]です.",
+      "出張[しゅっちょう]します adalah bentuk sopan ます; sebelum 予定[よてい]です harus bentuk kamus."
+    ]
   },
   {
     "id": "b31-68",
@@ -2243,7 +2712,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Jika sebelum 予定[よてい]です berupa Kata Benda (seperti 旅行[りょこう] atau 出張[しゅっちょう]), wajib disambung dengan partikel の: 「旅行[りょこう]の 予定[よてい]です」."
+    "explain": "Jika sebelum 予定[よてい]です berupa Kata Benda (seperti 旅行[りょこう] atau 出張[しゅっちょう]), wajib disambung dengan partikel の: 「旅行[りょこう]の 予定[よてい]です」.",
+    "quickAnswer": "Kata Benda + の + 予定です → 旅行の予定です.",
+    "optionExplains": [
+      "Partikel を tidak bisa menghubungkan kata benda 旅行[りょこう] dengan kata benda 予定[よてい].",
+      "Partikel が menandai subjek, bukan penghubung dua kata benda 旅行[りょこう] dan 予定[よてい].",
+      "Partikel で menyatakan tempat/cara, tidak menghubungkan kata benda ke 予定[よてい]です.",
+      "Benar! Jika sebelum 予定[よてい]です berupa Kata Benda (旅行[りょこう]), wajib dihubungkan dengan partikel の."
+    ]
   },
   {
     "id": "b31-69",
@@ -2276,7 +2752,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata benda 会議[かいぎ] + の + 予定[よてい]です berarti 'terjadwal ada rapat'."
+    "explain": "Kata benda 会議[かいぎ] + の + 予定[よてい]です berarti 'terjadwal ada rapat'.",
+    "quickAnswer": "Kata Benda + の + 予定です → 会議の予定です.",
+    "optionExplains": [
+      "Benar! 会議[かいぎ] (Kata Benda) disambung dengan partikel の sebelum 予定[よてい]です ('terjadwal ada rapat').",
+      "Partikel に menandai waktu/tempat, bukan penghubung kata benda 会議[かいぎ] ke 予定[よてい].",
+      "Partikel を menandai objek kata kerja, tidak menghubungkan dua kata benda.",
+      "Partikel と berarti 'dan/dengan', tidak dipakai untuk pola 「KB の 予定[よてい]です」."
+    ]
   },
   {
     "id": "b31-70",
@@ -2309,7 +2792,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "引[ひ]っ越[こ]し (Kata Benda) disambung dengan の sebelum 予定[よてい]です, sedangkan 引[ひ]っ越[こ]す (V-辞書形) langsung diikuti つもりです."
+    "explain": "引[ひ]っ越[こ]し (Kata Benda) disambung dengan の sebelum 予定[よてい]です, sedangkan 引[ひ]っ越[こ]す (V-辞書形) langsung diikuti つもりです.",
+    "quickAnswer": "KB + の 予定です (引っ越しの予定) vs V-辞書形 + つもりです (引っ越すつもり).",
+    "optionExplains": [
+      "を salah menghubungkan KB 引[ひ]っ越[こ]し ke 予定[よてい] (wajib の), dan 予定[よてい] langsung setelah V-辞書形 bukan fokus perbedaan opsi ini.",
+      "が tidak dipakai menyambung 引[ひ]っ越[こ]し ke 予定[よてい]です.",
+      "Benar! 引[ひ]っ越[こ]し (Kata Benda) memakai の sebelum 予定[よてい]です, sedangkan 引[ひ]っ越[こ]す (V-辞書形) langsung diikuti つもりです.",
+      "だ tidak dipakai menyambung kata benda ke kata benda 予定[よてい] (kopula だ tidak menggantikan の)."
+    ]
   },
   {
     "id": "b31-71",
@@ -2342,7 +2832,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena subjeknya 展覧会[てんらんかい] (hal tak bernyawa / acara), digunakan kata kerja intransitif 始[はじ]まる dalam Bentuk Kamus sebelum 予定[よてい]です."
+    "explain": "Karena subjeknya 展覧会[てんらんかい] (hal tak bernyawa / acara), digunakan kata kerja intransitif 始[はじ]まる dalam Bentuk Kamus sebelum 予定[よてい]です.",
+    "quickAnswer": "Subjek acara (展覧会) + 始まる 予定です (bentuk kamus intransitif).",
+    "optionExplains": [
+      "始[はじ]まって (bentuk て) tidak bisa langsung mendahului 予定[よてい]です.",
+      "Benar! Karena subjeknya acara (展覧会[てんらんかい]), digunakan Bentuk Kamus intransitif 始[はじ]まる sebelum 予定[よてい]です.",
+      "始[はじ]まろう (Bentuk Maksud) tidak dapat digabungkan dengan 予定[よてい]です.",
+      "始[はじ]まりました adalah bentuk lampau sopan, tidak gramatikal sebelum 予定[よてい]です."
+    ]
   },
   {
     "id": "b31-72",
@@ -2375,7 +2872,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "「～予定[よてい]です」 dipakai untuk menyampaikan jadwal resmi yang sudah ditetapkan kalender, perusahaan, atau rencana bersama."
+    "explain": "「～予定[よてい]です」 dipakai untuk menyampaikan jadwal resmi yang sudah ditetapkan kalender, perusahaan, atau rencana bersama.",
+    "quickAnswer": "Jadwal resmi perusahaan yang sudah ditetapkan kalender: ～する 予定です.",
+    "optionExplains": [
+      "～しようと 思[おも]います menyatakan keputusan pribadi yang baru terpikir saat berbicara, bukan jadwal resmi kantor.",
+      "～しない つもりです menyatakan tekad pribadi untuk TIDAK berangkat, bertentangan dengan konteks jadwal dinas.",
+      "～まだ していません salah tata letak dan bermakna 'belum dinas', bukan menyampaikan jadwal yang ditetapkan.",
+      "Benar! 「出張[しゅっちょう]する 予定[よてい]です」 paling tepat untuk menyampaikan jadwal resmi perusahaan yang sudah ditetapkan."
+    ]
   },
   {
     "id": "b31-73",
@@ -2408,7 +2912,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menjawab pertanyaan dengan 「もう ～ましたか」 bahwa tindakan tersebut masih belum terlaksana hingga saat ini, gunakan 「いいえ、まだ V-ていません」."
+    "explain": "Untuk menjawab pertanyaan dengan 「もう ～ましたか」 bahwa tindakan tersebut masih belum terlaksana hingga saat ini, gunakan 「いいえ、まだ V-ていません」.",
+    "quickAnswer": "Menjawab 'sudah ~?' dengan 'belum ~': まだ + V-ていません → 書いていません.",
+    "optionExplains": [
+      "Benar! Pertanyaan 「もう ～ましたか」 dijawab 'belum' dengan 「いいえ、まだ V-ていません」 → 書[か]いて いません.",
+      "書[か]きません berarti 'tidak akan menulis' (kebiasaan/penolakan), tidak cocok dengan まだ ('masih belum').",
+      "書[か]きませんでした berarti 'tidak menulis (di masa lalu)', tidak bisa dipasangkan dengan まだ.",
+      "書[か]いた つもりです berarti 'merasa sudah menulis', bertentangan dengan jawaban 'いいえ、まだ'."
+    ]
   },
   {
     "id": "b31-74",
@@ -2441,7 +2952,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "まだ dipasangkan dengan V-ていません (始[はじ]まって いません) untuk menyatakan suatu peristiwa yang diharapkan belum terjadi."
+    "explain": "まだ dipasangkan dengan V-ていません (始[はじ]まって いません) untuk menyatakan suatu peristiwa yang diharapkan belum terjadi.",
+    "quickAnswer": "「まだ 始まっていません」 = masih belum dimulai (まだ + V-ていません).",
+    "optionExplains": [
+      "始[はじ]まりません berarti 'tidak mulai', tidak sesuai dengan まだ untuk peristiwa yang sedang ditunggu.",
+      "始[はじ]まりませんでした adalah negatif lampau ('tidak dimulai'), tidak berpasangan dengan まだ.",
+      "Benar! Pola 'masih belum dimulai' hingga saat ini adalah 「まだ 始[はじ]まって いません」.",
+      "始[はじ]まっています adalah bentuk positif ('sedang berlangsung/sudah mulai'), bertentangan dengan jawaban いいえ."
+    ]
   },
   {
     "id": "b31-75",
@@ -2474,7 +2992,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "銀行[ぎんこう]が 開[あ]きます (intransitif) dalam pola 'belum buka' menjadi まだ 開[あ]いて いません."
+    "explain": "銀行[ぎんこう]が 開[あ]きます (intransitif) dalam pola 'belum buka' menjadi まだ 開[あ]いて いません.",
+    "quickAnswer": "「まだ 開いていません」 = masih belum buka (開きます intransitif → 開いていません).",
+    "optionExplains": [
+      "開[あ]きませんでした (lampau negatif) tidak cocok dengan kata keterangan まだ untuk kondisi pukul 8:30.",
+      "Benar! 銀行[ぎんこう]が 開[あ]きます (intransitif) dalam pola 'masih belum buka' menjadi まだ 開[あ]いて いません.",
+      "開[あ]いています berarti 'sudah/sedang buka', bertentangan dengan bank yang baru buka pukul 9.",
+      "開[あ]けません berasal dari transitif 開[あ]けます ('membuka') atau bentuk potensial ('tidak bisa membuka'), bukan kondisi bank belum buka."
+    ]
   },
   {
     "id": "b31-76",
@@ -2507,7 +3032,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "「まだ 決[き]めて いません」 berarti 'saya masih belum memutuskannya' — jawaban yang sangat umum ketika ditanya tentang rencana."
+    "explain": "「まだ 決[き]めて いません」 berarti 'saya masih belum memutuskannya' — jawaban yang sangat umum ketika ditanya tentang rencana.",
+    "quickAnswer": "「まだ 決めていません」 = masih belum memutuskan (まだ + V-ていません).",
+    "optionExplains": [
+      "決[き]めません berarti 'tidak memutuskan' (penolakan/kebiasaan), tidak berpasangan dengan まだ.",
+      "決[き]めようと 思[おも]います berarti 'berniat akan memutuskan', tidak pas digabung dengan まだ di sini.",
+      "決[き]めました berarti 'sudah memutuskan', bertolak belakang dengan arti まだ ('masih belum').",
+      "Benar! 「まだ 決[き]めて いません」 adalah ungkapan standar Bab 31 untuk 'masih belum memutuskan'."
+    ]
   },
   {
     "id": "b31-77",
@@ -2540,7 +3072,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "見[み]つけます (Golongan II) menjadi 「まだ 見[み]つけて いません」 untuk menyatakan sampai saat ini masih belum menemukannya."
+    "explain": "見[み]つけます (Golongan II) menjadi 「まだ 見[み]つけて いません」 untuk menyatakan sampai saat ini masih belum menemukannya.",
+    "quickAnswer": "「まだ 見つけていません」 = masih belum menemukan (見つけます → ていません).",
+    "optionExplains": [
+      "Benar! 「いいえ、まだ 見[み]つけて いません」 menyatakan sampai saat ini masih belum menemukan apartemen baru.",
+      "見[み]つけませんでした (lampau negatif) tidak dipakai bersama まだ untuk kondisi belum selesai hingga kini.",
+      "見[み]つけようと 思[おも]います ('akan mencoba menemukan') bukan bentuk jawaban standar untuk 「もう ～ましたか」.",
+      "見[み]つけて います bentuk positif, bertentangan dengan jawaban 'いいえ、まだ'."
+    ]
   },
   {
     "id": "b31-78",
@@ -2573,7 +3112,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "「まだ ～ていません」 digunakan untuk 'masih belum ~'. Kata もう tidak berpasangan dengan ～ていません (sudah belum), dan まだ tidak berpasangan dengan bentuk lampau ～ました."
+    "explain": "「まだ ～ていません」 digunakan untuk 'masih belum ~'. Kata もう tidak berpasangan dengan ～ていません (sudah belum), dan まだ tidak berpasangan dengan bentuk lampau ～ました.",
+    "quickAnswer": "まだ + ～ていません ('masih belum'); もう tidak berpasangan dengan ～ていません.",
+    "optionExplains": [
+      "もう 来[き]て いません salah kombinasi karena 'sudah' (もう) tidak dipasangkan dengan 'belum' (～ていません).",
+      "まだ 来[き]ました salah kombinasi karena まだ tidak dipakai bersama bentuk lampau positif ～ました.",
+      "Benar! 「まだ 到着[とうちゃく]して いません」 memakai kombinasi tepat まだ + V-ていません ('masih belum tiba').",
+      "もう 来[き]ませんでした tidak bermakna 'masih belum datang', melainkan 'sudah tidak datang lagi/tidak datang'."
+    ]
   },
   {
     "id": "b31-79",
@@ -2606,7 +3152,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "まだ + bentuk afirmatif (います) berarti 'masih (ada)', sedangkan まだ + ～ていません (来[き]て いません) berarti 'masih belum (datang)'."
+    "explain": "まだ + bentuk afirmatif (います) berarti 'masih (ada)', sedangkan まだ + ～ていません (来[き]て いません) berarti 'masih belum (datang)'.",
+    "quickAnswer": "まだ + います = 'masih ada'; まだ + ていません = 'masih belum datang'.",
+    "optionExplains": [
+      "Salah terbalik/keliru: まだ います bukan 'sudah pulang' (itu もう 帰[かえ]りました), dan まだ 来[き]て いません bukan 'tidak akan datang'.",
+      "Benar! まだ + afirmatif (います) berarti 'masih ada', sedangkan まだ + ～ていません (来[き]て いません) berarti 'masih belum datang'.",
+      "Salah karena bentuk negatif ～ていません pada kalimat kedua mengubah maknanya menjadi 'belum datang'.",
+      "Salah karena kalimat pertama memakai bentuk positif います ('masih ada'), bukan 'belum datang'."
+    ]
   },
   {
     "id": "b31-80",
@@ -2639,7 +3192,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena masih berstatus mahasiswa dan baru dijadwalkan lulus tahun depan, jawabannya adalah 「まだ 卒業[そつぎょう]して いません」."
+    "explain": "Karena masih berstatus mahasiswa dan baru dijadwalkan lulus tahun depan, jawabannya adalah 「まだ 卒業[そつぎょう]して いません」.",
+    "quickAnswer": "「まだ 卒業していません」 = masih belum lulus (dijadwalkan lulus tahun depan).",
+    "optionExplains": [
+      "卒業[そつぎょう]しません berarti 'tidak akan lulus', bertentangan dengan kalimat kedua bahwa ia dijadwalkan lulus tahun depan.",
+      "卒業[そつぎょう]する つもりです berarti 'berniat lulus', tidak bisa menjawab pertanyaan 「もう 卒業[そつぎょう]しましたか」 dengan いいえ、まだ.",
+      "卒業[そつぎょう]しました berarti 'sudah lulus', bertentangan dengan 'いいえ、まだ' dan jadwal tahun depan.",
+      "Benar! 「まだ 卒業[そつぎょう]して いません」 menyatakan sampai sekarang statusnya masih belum lulus."
+    ]
   },
   {
     "id": "b31-81",
@@ -2671,7 +3231,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Ogawa dimutasi ke Kantor Pusat di Osaka seorang diri (単身赴任), sementara istri dan anaknya tetap tinggal di Tokyo, sehingga ia bercanda menyebut dirinya 'kembali bujangan'."
+    "explain": "Ogawa dimutasi ke Kantor Pusat di Osaka seorang diri (単身赴任), sementara istri dan anaknya tetap tinggal di Tokyo, sehingga ia bercanda menyebut dirinya 'kembali bujangan'.",
+    "quickAnswer": "Ogawa dimutasi ke Kantor Pusat Osaka seorang diri (単身赴任), keluarga di Tokyo.",
+    "optionExplains": [
+      "Benar! Dalam Kaiwa Bab 31 Ed. 2, Ogawa dimutasi ke 本社[ほんしゃ] Osaka sendirian sehingga bercanda 'kembali bujangan'.",
+      "Ogawa tidak berhenti dari perusahaan maupun masuk sekolah masak; ia hanya ingin kursus masak karena tinggal sendiri.",
+      "Kalimat tersebut tidak ada hubungannya dengan menghadiri pernikahan teman pada hari Sabtu.",
+      "Keluarga Ogawa justru tetap tinggal di Tokyo, tidak ikut pindah ke Osaka bersamanya."
+    ]
   },
   {
     "id": "b31-82",
@@ -2703,7 +3270,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Mutasi ke kantor pusat (本社[ほんしゃ]) dianggap promosi/hal baik, sehingga Miller langsung mengucapkan selamat: 「本社[ほんしゃ]ですか。それは おめでとう ございます。」"
+    "explain": "Mutasi ke kantor pusat (本社[ほんしゃ]) dianggap promosi/hal baik, sehingga Miller langsung mengucapkan selamat: 「本社[ほんしゃ]ですか。それは おめでとう ございます。」",
+    "quickAnswer": "Reaksi Miller saat dengar mutasi ke 本社: 「本社ですか。それは おめでとうございます。」",
+    "optionExplains": [
+      "「それは 残念[ざんねん]ですね」 ('sayang sekali') tidak sopan diucapkan untuk promosi/mutasi ke kantor pusat.",
+      "「それは いけませんね」 ('itu gawat/tidak baik') dipakai untuk musibah atau sakit, bukan mutasi ke 本社[ほんしゃ].",
+      "Benar! Mutasi ke kantor pusat (本社[ほんしゃ]) dianggap kabar baik, sehingga Miller langsung mengucapkan selamat.",
+      "Miller tidak langsung menanyakan soal berkemas barang (荷造[にづく]り) pada respons pertamanya."
+    ]
   },
   {
     "id": "b31-83",
@@ -2735,7 +3309,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Ogawa menjelaskan: 「子[こ]どもは 来年[らいねん] 大学[だいがく]の 入学[にゅうがく]試験[しけん]が あるので、東京[とうきょう]に 残[のこ]ると 言[い]っています。」"
+    "explain": "Ogawa menjelaskan: 「子[こ]どもは 来年[らいねん] 大学[だいがく]の 入学[にゅうがく]試験[しけん]が あるので、東京[とうきょう]に 残[のこ]ると 言[い]っています。」",
+    "quickAnswer": "Anak Ogawa tinggal di Tokyo karena tahun depan ada ujian masuk universitas.",
+    "optionExplains": [
+      "Anak Ogawa bukan bekerja di perusahaan Tokyo, melainkan bersiap menghadapi ujian masuk universitas.",
+      "Benar! Ogawa menjelaskan anaknya tetap di Tokyo karena tahun depan ada 入学[にゅうがく]試験[しけん] (ujian masuk universitas).",
+      "Dalam dialog tidak disebutkan alasan tidak suka iklim Osaka.",
+      "Pameran piano tidak pernah disebut dalam Kaiwa Bab 31."
+    ]
   },
   {
     "id": "b31-84",
@@ -2767,7 +3348,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "Ogawa berkata: 「妻[つま]も 今[いま]の 会社[かいしゃ]を 辞[や]めたくないと 言[い]うんです。」 (Istri saya juga bilang tidak mau berhenti dari perusahaannya sekarang)."
+    "explain": "Ogawa berkata: 「妻[つま]も 今[いま]の 会社[かいしゃ]を 辞[や]めたくないと 言[い]うんです。」 (Istri saya juga bilang tidak mau berhenti dari perusahaannya sekarang).",
+    "quickAnswer": "Istri Ogawa tinggal di Tokyo karena tidak mau berhenti dari perusahaannya.",
+    "optionExplains": [
+      "Dalam dialog tidak disebutkan istri Ogawa kuliah di sekolah pascasarjana.",
+      "Istri Ogawa tinggal di Tokyo bukan karena tidak mau belajar masak di Osaka.",
+      "Istri Ogawa bekerja di perusahaan, bukan memiliki toko/penginapan onsen di Tokyo.",
+      "Benar! Ogawa berkata istrinya juga mengatakan tidak ingin berhenti dari perusahaannya sekarang (今[いま]の 会社[かいしゃ]を 辞[や]めたくない)."
+    ]
   },
   {
     "id": "b31-85",
@@ -2799,7 +3387,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam dialog, Ogawa menjawab: 「ええ。月[つき]に 2、3回 週末[しゅうまつ]に 帰[かえ]る つもりです。」 (Saya berniat pulang 2–3 kali sebulan pada akhir pekan)."
+    "explain": "Dalam dialog, Ogawa menjawab: 「ええ。月[つき]に 2、3回 週末[しゅうまつ]に 帰[かえ]る つもりです。」 (Saya berniat pulang 2–3 kali sebulan pada akhir pekan).",
+    "quickAnswer": "Ogawa berniat pulang ke Tokyo 2–3 kali sebulan pada akhir pekan (月に 2、3回).",
+    "optionExplains": [
+      "Benar! Sesuai naskah Kaiwa Bab 31: 「月[つき]に 2、3回 週末[しゅうまつ]に 帰[かえ]る つもりです」.",
+      "Bukan 2 kali setiap minggu (毎週[まいしゅう] 2回[にかい]), melainkan 2–3 kali per bulan.",
+      "Bukan hanya 2–3 kali setahun (年[とし]に 2、3回) saat libur panjang.",
+      "Ogawa tidak berniat menunda pulang sampai upacara kelulusan tahun depan."
+    ]
   },
   {
     "id": "b31-86",
@@ -2831,7 +3426,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Di Edisi 2, judul dan inti dialognya adalah 「料理[りょうり]を 習[なら]おうと 思[おも]っています」 karena Ogawa akan hidup sendiri (ひとり 暮[ぐ]らし)."
+    "explain": "Di Edisi 2, judul dan inti dialognya adalah 「料理[りょうり]を 習[なら]おうと 思[おも]っています」 karena Ogawa akan hidup sendiri (ひとり 暮[ぐ]らし).",
+    "quickAnswer": "Inti Kaiwa Bab 31 Ed. 2: Ogawa akan mulai belajar memasak (料理を習おうと思っています).",
+    "optionExplains": [
+      "インターネットを 始[はじ]めよう bukan rencana akhir Ogawa pada Edisi 2 (topik internet hanya di Edisi 1).",
+      "Ogawa akan tinggal sendiri (ひとり 暮[ぐ]らし), bukan menginap di hotel setiap hari.",
+      "Benar! Dalam Kaiwa Bab 31 Ed. 2, Ogawa berniat mulai belajar memasak mulai Sabtu depan.",
+      "Ogawa ingin belajar memasak, bukan mengajar menulis karangan di Osaka."
+    ]
   },
   {
     "id": "b31-87",
@@ -2863,7 +3465,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "Miller memastikan dengan bertanya: 「じゃ、別々[べつべつ]に 住[す]むんですか。」 (Berarti kalian tinggal terpisah ya?)."
+    "explain": "Miller memastikan dengan bertanya: 「じゃ、別々[べつべつ]に 住[す]むんですか。」 (Berarti kalian tinggal terpisah ya?).",
+    "quickAnswer": "Miller bertanya: 「じゃ、別々に住むんですか。」 (Jadi tinggal terpisah ya?).",
+    "optionExplains": [
+      "いっしょに berarti 'bersama-sama', bertentangan dengan kenyataan anak dan istri tetap di Tokyo.",
+      "Benar! Miller memastikan dengan bertanya 「別々[べつべつ]に 住[す]むんですか」 ('tinggal terpisah ya?').",
+      "自由[じゆう]に berarti 'dengan bebas', tidak sesuai konteks menanyakan tempat tinggal keluarga.",
+      "普通[ふつう]に berarti 'secara biasa', tidak tepat menanyakan kondisi tinggal terpisah."
+    ]
   },
   {
     "id": "b31-88",
@@ -2895,7 +3504,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "習[なら]います adalah Golongan I berakhiran い, sehingga Bentuk Maksudnya adalah 習[なら]おう → 「料理[りょうり]を 習[なら]おうと 思[おも]っています」."
+    "explain": "習[なら]います adalah Golongan I berakhiran い, sehingga Bentuk Maksudnya adalah 習[なら]おう → 「料理[りょうり]を 習[なら]おうと 思[おも]っています」.",
+    "quickAnswer": "習います (Gol. I, い) → 習おう + と思っています (Kaiwa Bab 31).",
+    "optionExplains": [
+      "習[なら]う (bentuk kamus) sebelum と 思[おも]っています menyatakan dugaan, bukan rencana belajar masak.",
+      "習[なら]よう salah mengonjugasikan 習[なら]います dengan aturan Golongan II.",
+      "習[なら]こう salah perubahan bunyi; akhiran い berubah ke お, bukan こ.",
+      "Benar! 習[なら]います (Golongan I, い) berubah menjadi 習[なら]おう → 「料理[りょうり]を 習[なら]おうと 思[おも]っています」."
+    ]
   },
   {
     "id": "b31-89",
@@ -2927,7 +3543,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "Ogawa mendapat mutasi ke Kantor Pusat di Osaka (大阪[おおさか]の 本社[ほんしゃ]), sehingga Miller memberi selamat."
+    "explain": "Ogawa mendapat mutasi ke Kantor Pusat di Osaka (大阪[おおさか]の 本社[ほんしゃ]), sehingga Miller memberi selamat.",
+    "quickAnswer": "Mutasi Ogawa ke 本社 (kantor pusat) di Osaka.",
+    "optionExplains": [
+      "Benar! Ogawa dimutasi ke 大阪[おおさか]の 本社[ほんしゃ], sehingga Miller langsung memberi ucapan selamat.",
+      "支店[してん] berarti kantor cabang; dalam dialog Ogawa dipindah ke kantor pusat (本社[ほんしゃ]), bukan cabang.",
+      "大学院[だいがくいん] berarti sekolah pascasarjana, bukan tujuan mutasi kerja.",
+      "映画館[えいがかん] berarti gedung bioskop, bukan kantor tempat bekerja."
+    ]
   },
   {
     "id": "b31-90",
@@ -2959,7 +3582,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Miller menutup percakapan dengan menyemangati Ogawa: 「そうですか。それも いいですね。頑張[がんば]って ください。」"
+    "explain": "Miller menutup percakapan dengan menyemangati Ogawa: 「そうですか。それも いいですね。頑張[がんば]って ください。」",
+    "quickAnswer": "Penutup Miller: 「そうですか。それも いいですね。頑張ってください。」",
+    "optionExplains": [
+      "「やめた ほうが いいですよ」 ('sebaiknya berhenti saja') tidak sopan dan bertolak belakang dengan dukungan Miller.",
+      "Miller tidak mengatakan akan ikut pergi ke Osaka bersama Ogawa.",
+      "Benar! Miller mendukung dengan hangat: 「そうですか。それも いいですね。頑張[がんば]って ください。」",
+      "Menyuruh mencari di internet bukan dialog penutup Miller pada Edisi 2."
+    ]
   },
   {
     "id": "b31-91",
@@ -2992,7 +3622,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "卒業 dibaca そつぎょう (sotsugyou), dengan 卒 dibaca そつ dan 業 dibaca ぎょう (suara g keras/dakuten)."
+    "explain": "卒業 dibaca そつぎょう (sotsugyou), dengan 卒 dibaca そつ dan 業 dibaca ぎょう (suara g keras/dakuten).",
+    "quickAnswer": "卒業 dibaca そつぎょう (sotsugyou), dengan 業 berbunyi dakuten ぎょう.",
+    "optionExplains": [
+      "そつきょう salah karena bunyi 業 pada 卒業 memakai dakuten (ぎょう), bukan きょう.",
+      "Benar! 卒業 dibaca そつぎょう (卒 = そつ, 業 = ぎょう).",
+      "ぞつぎょう salah karena 卒 dibaca そつ tanpa dakuten.",
+      "しょつぎょう salah membaca 卒 (そつ, bukan しょつ)."
+    ]
   },
   {
     "id": "b31-92",
@@ -3025,7 +3662,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "出席 dibaca しゅっせき (shusseki). Bunyi しゅつ dari kanji 出 mengalami peluluhan menjadi konsonan ganda しゅっ sebelum せき."
+    "explain": "出席 dibaca しゅっせき (shusseki). Bunyi しゅつ dari kanji 出 mengalami peluluhan menjadi konsonan ganda しゅっ sebelum せき.",
+    "quickAnswer": "出席 dibaca しゅっせき (shusseki), bunyi しゅつ meluluh jadi しゅっ.",
+    "optionExplains": [
+      "Benar! 出席 dibaca しゅっせき (しゅつ + せき mengalami asimilasi konsonan ganda っ).",
+      "しゅつせき salah karena tidak meluluhkan つ menjadi っ sebelum せ.",
+      "しゅっせく salah membaca 席 (せき, bukan せく).",
+      "じゅっせき salah karena 出 dibaca しゅ (tanpa dakuten), bukan じゅ."
+    ]
   },
   {
     "id": "b31-93",
@@ -3058,7 +3702,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "休憩 dibaca きゅうけい (kyuukei), dengan vokal panjang きゅう pada 休 dan けい pada 憩."
+    "explain": "休憩 dibaca きゅうけい (kyuukei), dengan vokal panjang きゅう pada 休 dan けい pada 憩.",
+    "quickAnswer": "休憩 dibaca きゅうけい (kyuukei), kedua kanji bervokal panjang.",
+    "optionExplains": [
+      "きゅうかい salah membaca 憩 (けい, bukan かい).",
+      "きゅけい salah karena 休 memiliki vokal panjang きゅう, bukan pendek きゅ.",
+      "くけい salah membaca 休 (きゅう, bukan く).",
+      "Benar! 休憩 dibaca きゅうけい (休 = きゅう, 憩 = けい)."
+    ]
   },
   {
     "id": "b31-94",
@@ -3091,7 +3742,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "展覧会 dibaca てんらんかい (tenrankai): 展 (てん) + 覧 (らん) + 会 (かい, tanpa rendaku)."
+    "explain": "展覧会 dibaca てんらんかい (tenrankai): 展 (てん) + 覧 (らん) + 会 (かい, tanpa rendaku).",
+    "quickAnswer": "展覧会 dibaca てんらんかい (tenrankai, tanpa rendaku pada 会).",
+    "optionExplains": [
+      "てらんかい salah karena menghilangkan ん pada 展 (てん).",
+      "でんらんかい salah karena 展 dibaca てん tanpa dakuten.",
+      "Benar! 展覧会 dibaca てんらんかい: 展 (てん) + 覧 (らん) + 会 (かい).",
+      "てんらんがい salah memberi rendaku がい pada 会 dalam kata 展覧会."
+    ]
   },
   {
     "id": "b31-95",
@@ -3124,7 +3782,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 1,
-    "explain": "結婚式 dibaca けっこんしき (kekkonshiki). Bunyi しき tidak mengalami rendaku pada kata ini."
+    "explain": "結婚式 dibaca けっこんしき (kekkonshiki). Bunyi しき tidak mengalami rendaku pada kata ini.",
+    "quickAnswer": "結婚式 dibaca けっこんしき (kekkonshiki, pakai っ dan tanpa dakuten pada 式).",
+    "optionExplains": [
+      "けこんしき salah karena menghilangkan konsonan ganda っ pada 結 (けっ).",
+      "Benar! 結婚式 dibaca けっこんしき (結 = けっ, 婚 = こん, 式 = しき).",
+      "けっこんじき salah memberi dakuten pada 式 (tetap しき, bukan じき).",
+      "けっごんしき salah memberi dakuten pada 婚 (tetap こん, bukan ごん)."
+    ]
   },
   {
     "id": "b31-96",
@@ -3157,7 +3822,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "残ります dibaca のこります (nokorimasu). Kanji 残 juga muncul dalam kata 残業[ざんぎょう] (lembur) dengan on-yomi ざん."
+    "explain": "残ります dibaca のこります (nokorimasu). Kanji 残 juga muncul dalam kata 残業[ざんぎょう] (lembur) dengan on-yomi ざん.",
+    "quickAnswer": "残ります dibaca のこります (nokorimasu).",
+    "optionExplains": [
+      "のかります salah vokal pada suku kata kedua (こ, bukan か).",
+      "ざんります salah mencampur on-yomi ざん ke kata kerja kun-yomi のこります.",
+      "あがります adalah bacaan untuk 上[あ]がります ('naik'), bukan 残ります.",
+      "Benar! Kun-yomi kata kerja 残ります adalah のこります ('tinggal/tersisa')."
+    ]
   },
   {
     "id": "b31-97",
@@ -3190,7 +3862,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 3,
-    "explain": "自然 dibaca しぜん (shizen), dengan 自 dibaca し (bukan じ seperti pada 自分) dan 然 dibaca ぜん."
+    "explain": "自然 dibaca しぜん (shizen), dengan 自 dibaca し (bukan じ seperti pada 自分) dan 然 dibaca ぜん.",
+    "quickAnswer": "自然 dibaca しぜん (shizen), 自 dibaca し (bukan じ).",
+    "optionExplains": [
+      "じぜん salah karena 自 dalam 自然 dibaca し, berbeda dengan 自分[じぶん].",
+      "しねん salah membaca 然 (ぜん, bukan ねん).",
+      "しせん salah karena 然 memakai dakuten ぜん, bukan せん.",
+      "Benar! 自然 dibaca しぜん (自 = し, 然 = ぜん)."
+    ]
   },
   {
     "id": "b31-98",
@@ -3223,7 +3902,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "都会 dibaca とかい (tokai) yang berarti kota besar / perkotaan. Kanji 都 dibaca と dan 会 dibaca かい."
+    "explain": "都会 dibaca とかい (tokai) yang berarti kota besar / perkotaan. Kanji 都 dibaca と dan 会 dibaca かい.",
+    "quickAnswer": "都会 dibaca とかい (tokai), 都 = と dan 会 = かい.",
+    "optionExplains": [
+      "つかい salah membaca 都 (と, bukan つ; つかい biasanya arti 'utusan/penggunaan').",
+      "どかい salah memberi dakuten pada 都 (tetap と, bukan ど).",
+      "Benar! 都会 dibaca とかい (都 = と, 会 = かい) yang berarti kota besar.",
+      "とえ salah membaca 会 sebagai え (bukan かい)."
+    ]
   },
   {
     "id": "b31-99",
@@ -3256,7 +3942,14 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 2,
-    "explain": "Pasangan partikel yang benar adalah 「大学[だいがく]を 卒業[そつぎょう]します」 (keluar/lulus memakai を), 「大学[だいがく]に 入学[にゅうがく]します」 (masuk memakai に), dan 「式[しき]に 出席[しゅっせき]します」 (hadir memakai に)."
+    "explain": "Pasangan partikel yang benar adalah 「大学[だいがく]を 卒業[そつぎょう]します」 (keluar/lulus memakai を), 「大学[だいがく]に 入学[にゅうがく]します」 (masuk memakai に), dan 「式[しき]に 出席[しゅっせき]します」 (hadir memakai に).",
+    "quickAnswer": "「大学を卒業しました」 benar (卒業 memakai を, 入学/出席 memakai に).",
+    "optionExplains": [
+      "大学[だいがく]に 卒業[そつぎょう]しました salah partikel: 卒業[そつぎょう]します wajib memakai を (keluar dari sekolah).",
+      "大学[だいがく]を 入学[にゅうがく]しました salah partikel: 入学[にゅうがく]します wajib memakai に (masuk ke sekolah).",
+      "Benar! 「大学[だいがく]を 卒業[そつぎょう]しました」 memakai partikel を yang tepat untuk lulus dari universitas.",
+      "結婚式[けっこんしき]を 出席[しゅっせき]しました salah partikel: 出席[しゅっせき]します wajib memakai に (hadir di acara)."
+    ]
   },
   {
     "id": "b31-100",
@@ -3289,6 +3982,13 @@ window.MNN_N4_BANK[31] = [
       }
     ],
     "answer": 0,
-    "explain": "始[はじ]まります adalah intransitif sehingga memakai が (式[しき]が 始[はじ]まります). Jebakan lain: 「間違[まちが]いに 気[き]が つきます」 harus memakai に (bukan を), dan 「人[ひと]が 集[あつ]まります」 memakai intransitif 集まります."
+    "explain": "始[はじ]まります adalah intransitif sehingga memakai が (式[しき]が 始[はじ]まります). Jebakan lain: 「間違[まちが]いに 気[き]が つきます」 harus memakai に (bukan を), dan 「人[ひと]が 集[あつ]まります」 memakai intransitif 集まります.",
+    "quickAnswer": "「入学式が始まります」 benar (intransitif + が; 気がつきます pakai に).",
+    "optionExplains": [
+      "Benar! 始[はじ]まります adalah intransitif sehingga subjek acara 入学式[にゅうがくしき] memakai partikel が.",
+      "入学式[にゅうがくしき]を 始[はじ]まります salah karena 始[はじ]まります intransitif dan tidak boleh memakai を.",
+      "間違[まちが]いを 気[き]が つきました salah partikel: pola yang benar adalah 「間違い に 気[き]が つきました」.",
+      "人[ひと]が 集[あつ]めます salah memadukan partikel が dengan verba transitif 集[あつ]めます (seharusnya intransitif 集[あつ]まります)."
+    ]
   }
 ];

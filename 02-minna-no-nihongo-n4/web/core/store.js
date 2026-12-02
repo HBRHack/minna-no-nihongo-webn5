@@ -150,8 +150,15 @@ export function createEmptyProfile(id, name, userMode = "teman") {
     userMode: userMode === "perbaikan" ? "perbaikan" : "teman",
     chapters: {},
     kanji: {},
+    kanjiWrite: {},
     refs: {},
     dokkai: {},
+    kaiwaQuiz: {},
+    mensetsu: {
+      practicedIds: [],
+      quizBest: null
+    },
+    history: [],
     kotoba: {
       masteredIds: [],
       reviewIds: [],
@@ -170,8 +177,17 @@ function normalizeProfile(raw, fallbackId) {
   const base = createEmptyProfile(raw.id || fallbackId, raw.name, raw.userMode);
   base.chapters = isPlainObject(raw.chapters) ? { ...raw.chapters } : {};
   base.kanji = isPlainObject(raw.kanji) ? { ...raw.kanji } : {};
+  base.kanjiWrite = isPlainObject(raw.kanjiWrite) ? { ...raw.kanjiWrite } : {};
   base.refs = isPlainObject(raw.refs) ? { ...raw.refs } : {};
   base.dokkai = isPlainObject(raw.dokkai) ? { ...raw.dokkai } : {};
+  base.kaiwaQuiz = isPlainObject(raw.kaiwaQuiz) ? { ...raw.kaiwaQuiz } : {};
+  if (isPlainObject(raw.mensetsu)) {
+    base.mensetsu = {
+      practicedIds: Array.isArray(raw.mensetsu.practicedIds) ? [...raw.mensetsu.practicedIds] : [],
+      quizBest: isPlainObject(raw.mensetsu.quizBest) ? { ...raw.mensetsu.quizBest } : null
+    };
+  }
+  base.history = Array.isArray(raw.history) ? raw.history.filter(isPlainObject).slice(0, 200) : [];
   base.wrongBank = isPlainObject(raw.wrongBank) ? { ...raw.wrongBank } : {};
   base.seenBankIds = isPlainObject(raw.seenBankIds) ? { ...raw.seenBankIds } : {};
   base.finalExam = isPlainObject(raw.finalExam) ? { ...raw.finalExam } : null;
@@ -317,6 +333,52 @@ export function upsertBestScore(prev, correct, total) {
     bestPct: prev ? Math.max(prev.bestPct || 0, pct) : pct,
     attempts: (prev && typeof prev.attempts === "number" ? prev.attempts : 0) + 1
   };
+}
+
+/**
+ * Mencatat 1 riwayat sesi belajar ke `profile.history` (maksimal 200 entri terbaru).
+ */
+export function recordProfileHistory(profile, entry) {
+  if (!profile || !entry) return null;
+  if (!Array.isArray(profile.history)) profile.history = [];
+  const total = Math.max(0, Math.floor(Number(entry.total) || 0));
+  const correct = Math.max(0, Math.min(total || Infinity, Math.floor(Number(entry.correct) || 0)));
+  const pct = Number.isFinite(entry.pct)
+    ? Math.max(0, Math.min(100, Math.round(entry.pct)))
+    : total > 0
+    ? Math.round((correct / total) * 100)
+    : 0;
+  const item = {
+    ts: entry.ts || new Date().toISOString(),
+    kind: String(entry.kind || "modul"),
+    scope: String(entry.scope || ""),
+    label: String(entry.label || ""),
+    correct,
+    total,
+    pct
+  };
+  profile.history = [item, ...profile.history].slice(0, 200);
+  return item;
+}
+
+/**
+ * Mencatat progres tulis Kanji N4 per karakter (`mastered` jika kesalahan <= 3).
+ */
+export function recordKanjiWriteProgress(profile, char, mistakes = 0) {
+  if (!profile || !char) return null;
+  if (!isPlainObject(profile.kanjiWrite)) profile.kanjiWrite = {};
+  const m = Math.max(0, Math.floor(Number(mistakes) || 0));
+  const prev = isPlainObject(profile.kanjiWrite[char]) ? profile.kanjiWrite[char] : null;
+  const bestMistakes = prev && typeof prev.bestMistakes === "number" ? Math.min(prev.bestMistakes, m) : m;
+  const mastered = Boolean(prev?.mastered) || m <= 3;
+  const next = {
+    attempts: (prev?.attempts || 0) + 1,
+    bestMistakes,
+    mastered,
+    lastAt: new Date().toISOString()
+  };
+  profile.kanjiWrite[char] = next;
+  return next;
 }
 
 /**

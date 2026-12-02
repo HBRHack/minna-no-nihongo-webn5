@@ -30,7 +30,14 @@
       }
     ],
     "answer": 0,
-    "explain": "育[そだ]てます (Golongan II) berarti membesarkan anak atau merawat/menumbuhkan tanaman."
+    "explain": "育[そだ]てます (Golongan II) berarti membesarkan anak atau merawat/menumbuhkan tanaman.",
+    "quickAnswer": "Merawat/menumbuhkan tanaman bunga di kebun memakai 「育[そだ]てて います」.",
+    "optionExplains": [
+      "Benar: 育[そだ]てます (Gol. II) berarti membesarkan anak atau merawat/menumbuhkan tanaman.",
+      "Salah arti: 運[はこ]んで berarti mengangkut/membawa barang, bukan merawat bunga tumbuh.",
+      "Salah arti: 整理[せいり]して berarti membereskan/menyortir barang atau dokumen.",
+      "Salah arti: 押[お]して berarti menekan atau mendorong (tombol/stempel)."
+    ]
   },
   {
     "id": "b38-02",
@@ -63,7 +70,14 @@
       }
     ],
     "answer": 2,
-    "explain": "運[はこ]びます (Golongan I) berarti mengangkut atau memindahkan barang/benda dari satu tempat ke tempat lain."
+    "explain": "運[はこ]びます (Golongan I) berarti mengangkut atau memindahkan barang/benda dari satu tempat ke tempat lain.",
+    "quickAnswer": "Mengangkut barang berat ke kamar lantai 2 memakai 「運[はこ]びました」.",
+    "optionExplains": [
+      "Salah arti: 育[そだ]てました berarti membesarkan/merawat makhluk hidup, bukan mengangkut barang.",
+      "Salah arti: 似[に]て いました berarti mirip, tidak bisa mengambil objek 「荷物[にもつ]を」.",
+      "Benar: 運[はこ]びます (Gol. I) berarti mengangkut atau memindahkan barang ke tempat lain.",
+      "Salah arti: 亡[な]くなりました berarti meninggal dunia, tidak cocok dengan objek barang."
+    ]
   },
   {
     "id": "b38-03",
@@ -96,7 +110,14 @@
       }
     ],
     "answer": 1,
-    "explain": "亡[な]くなります (Golongan I) adalah bentuk halus/sopan untuk 'meninggal dunia' (lebih halus daripada 死[し]にます)."
+    "explain": "亡[な]くなります (Golongan I) adalah bentuk halus/sopan untuk 'meninggal dunia' (lebih halus daripada 死[し]にます).",
+    "quickAnswer": "Ungkapan sopan untuk 'meninggal dunia' pada Bab 38 adalah 「亡[な]くなりました」.",
+    "optionExplains": [
+      "Salah konteks: 退院[たいいん]しました berarti keluar dari rumah sakit karena sembuh, bukan meninggal.",
+      "Benar: 亡[な]くなります (Gol. I) adalah ungkapan halus/sopan untuk 'meninggal dunia'.",
+      "Salah konteks: 入院[にゅういん]しました berarti masuk rumah sakit (opname), tidak cocok dengan 「90歳[さい]の 祖父[そふ]が 静[しず]かに」.",
+      "Salah logika: 生[う]まれました berarti lahir, bertentangan dengan usia 90 tahun."
+    ]
   },
   {
     "id": "b38-04",
@@ -129,7 +150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "入院[にゅういん]します berarti masuk rumah sakit untuk dirawat (opname), berpasangan dengan partikel に."
+    "explain": "入院[にゅういん]します berarti masuk rumah sakit untuk dirawat (opname), berpasangan dengan partikel に.",
+    "quickAnswer": "Masuk rumah sakit untuk dirawat (opname) adalah 「病院[びょういん]に 入院[にゅういん]する」.",
+    "optionExplains": [
+      "Salah konteks: 退院[たいいん]する berarti keluar dari rumah sakit, berlawanan dengan penyakit yang berat.",
+      "Salah arti: 整理[せいり]する berarti merapikan/menyortir, tidak berpasangan dengan 「病院[びょういん]に」.",
+      "Salah peran/partikel: 世話[せわ]する berarti merawat orang lain, bukan pasien sakit berat masuk RS.",
+      "Benar: 入院[にゅういん]します berarti masuk rumah sakit (opname) dan berpasangan dengan partikel に."
+    ]
   },
   {
     "id": "b38-05",
@@ -162,7 +190,14 @@
       }
     ],
     "answer": 2,
-    "explain": "退院[たいいん]します adalah lawan dari 入院[にゅういん]します, yang berarti keluar dari rumah sakit setelah sembuh."
+    "explain": "退院[たいいん]します adalah lawan dari 入院[にゅういん]します, yang berarti keluar dari rumah sakit setelah sembuh.",
+    "quickAnswer": "Sudah sembuh total sehingga bisa keluar dari rumah sakit → 「退院[たいいん] できます」.",
+    "optionExplains": [
+      "Salah logika: 入院[にゅういん] berarti masuk rumah sakit, bertolak belakang dengan kondisi sudah sembuh total.",
+      "Salah arti: 回覧[かいらん] berarti surat edaran bergilir, bukan keluar dari rumah sakit.",
+      "Benar: 退院[たいいん] berarti keluar dari rumah sakit setelah sembuh, tepat diikuti できます.",
+      "Salah arti: 研究[けんきゅう] berarti penelitian, tidak cocok dengan konteks sembuh dari sakit."
+    ]
   },
   {
     "id": "b38-06",
@@ -195,7 +230,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kolokasi baku Bab 38 untuk menyalakan aliran listrik/daya perangkat adalah 「電源[でんげん]を 入[い]れます」."
+    "explain": "Kolokasi baku Bab 38 untuk menyalakan aliran listrik/daya perangkat adalah 「電源[でんげん]を 入[い]れます」.",
+    "quickAnswer": "Menyalakan daya/sakelar perangkat memakai kolokasi 「電源[でんげん]を 入[い]れます」.",
+    "optionExplains": [
+      "Benar: Kolokasi baku untuk menyalakan aliran listrik/daya perangkat adalah 電源[でんげん]を 入[い]れます.",
+      "Salah kolokasi: 掛[か]けます berpasangan dengan かぎ (mengunci), telepon, atau kacamata, bukan 電源.",
+      "Salah kolokasi: 押[お]します berpasangan dengan はんこ atau ボタン (tombol), bukan 電源 secara baku di Bab 38.",
+      "Salah konteks: 切[き]って berarti mematikan daya, berlawanan dengan persiapan sebelum memakai PC."
+    ]
   },
   {
     "id": "b38-07",
@@ -228,7 +270,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Lawan dari 「電源[でんげん]を 入[い]れます」 adalah 「電源[でんげん]を 切[き]ります」 (mematikan daya/sakelar)."
+    "explain": "Lawan dari 「電源[でんげん]を 入[い]れます」 adalah 「電源[でんげん]を 切[き]ります」 (mematikan daya/sakelar).",
+    "quickAnswer": "Mematikan daya/sakelar TV sebelum tidur memakai 「電源[でんげん]を 切[き]ります」.",
+    "optionExplains": [
+      "Salah konteks: 入[い]れます berarti menyalakan daya, berlawanan dengan situasi sebelum tidur malam.",
+      "Salah kolokasi: 掛[か]けます tidak dipakai untuk mematikan daya listrik.",
+      "Salah arti: 運[はこ]びます berarti mengangkut barang, bukan mematikan daya TV.",
+      "Benar: Kolokasi baku untuk mematikan daya perangkat adalah 電源[でんげん]を 切[き]ります."
+    ]
   },
   {
     "id": "b38-08",
@@ -261,7 +310,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Ungkapan baku untuk mengunci pintu/jendela adalah 「かぎを 掛[か]けます」."
+    "explain": "Ungkapan baku untuk mengunci pintu/jendela adalah 「かぎを 掛[か]けます」.",
+    "quickAnswer": "Mengunci pintu memakai ungkapan baku 「かぎを 掛[か]けます」.",
+    "optionExplains": [
+      "Salah kolokasi: 押[お]して dipakai untuk stempel (はんこ) atau tombol, bukan mengunci pintu.",
+      "Benar: Ungkapan baku Bab 38 untuk mengunci pintu/jendela adalah かぎを 掛[か]けます.",
+      "Salah kolokasi: 入[い]れて dipakai untuk menyalakan daya (電源) atau memasukkan kunci, bukan mengunci pintu.",
+      "Salah kolokasi: 切[き]って dipakai untuk memutus/mematikan daya (電源), bukan mengunci pintu."
+    ]
   },
   {
     "id": "b38-09",
@@ -294,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「気持[きも]ちが いい」 dipakai untuk menyatakan rasa nyaman, sejuk, atau segar secara fisik maupun suasana."
+    "explain": "「気持[きも]ちが いい」 dipakai untuk menyatakan rasa nyaman, sejuk, atau segar secara fisik maupun suasana.",
+    "quickAnswer": "Angin sejuk saat jalan pagi di pantai terasa nyaman/segar → 「気持[きも]ちが いい」.",
+    "optionExplains": [
+      "Benar: 気持[きも]ちが いい menyatakan perasaan nyaman, segar, atau enak secara fisik maupun suasana.",
+      "Salah logika: 気持[きも]ちが 悪[わる]い berarti terasa tidak enak/mual, bertolak belakang dengan angin pagi sejuk.",
+      "Salah arti: おとなしい berarti pendiam/kalem (sifat orang/hewan), bukan kenyamanan suasana.",
+      "Salah arti: 似[に]て いる berarti mirip, tidak cocok dengan kesan sejuknya angin pantai."
+    ]
   },
   {
     "id": "b38-10",
@@ -327,7 +390,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「気持[きも]ちが 悪[わる]い」 berarti terasa tidak enak badan, mual, atau tidak nyaman. Sebelum なります, 悪い berubah menjadi 悪く."
+    "explain": "「気持[きも]ちが 悪[わる]い」 berarti terasa tidak enak badan, mual, atau tidak nyaman. Sebelum なります, 悪い berubah menjadi 悪く.",
+    "quickAnswer": "Membaca buku di bus membuat terasa mual/tidak enak badan → 「気持[きも]ちが 悪[わる]く なりました」.",
+    "optionExplains": [
+      "Salah logika: 気持[きも]ちが よく berarti menjadi nyaman, berlawanan dengan gejala mabuk perjalanan saat membaca di bus.",
+      "Salah arti: おとなしく berarti dengan pendiam/tenang, bukan rasa mual.",
+      "Salah arti: きちんと berarti dengan rapi/tertib, tidak nyambung dengan kondisi fisik setelah membaca di bus.",
+      "Benar: 気持[きも]ちが 悪[わる]い (adverbia: 悪[わる]く) berarti tidak enak badan atau mual sebelum なります."
+    ]
   },
   {
     "id": "b38-11",
@@ -360,7 +430,14 @@
       }
     ],
     "answer": 1,
-    "explain": "大[おお]きな～ diletakkan langsung di depan kata benda (seperti 「大[おお]きな スーパー」) untuk memberi kesan ukuran atau nilai yang besar."
+    "explain": "大[おお]きな～ diletakkan langsung di depan kata benda (seperti 「大[おお]きな スーパー」) untuk memberi kesan ukuran atau nilai yang besar.",
+    "quickAnswer": "Penjelas langsung di depan kata benda 「スーパー」 adalah 「大[おお]きな」.",
+    "optionExplains": [
+      "Salah bentuk: 「大[おお]き」 bukan bentuk kata sifat yang berdiri sendiri sebelum kata benda.",
+      "Benar: 大[おお]きな adalah kata penjelas langsung (連体詞) yang tepat berada di depan kata benda スーパー.",
+      "Salah bentuk: 大[おお]きく adalah bentuk adverbia untuk menerangkan kata kerja/sifat, bukan kata benda.",
+      "Salah bentuk: 「大[おお]きいの」 hanya dipakai bila kata bendanya dihilangkan, bukan di depan スーパー."
+    ]
   },
   {
     "id": "b38-12",
@@ -393,7 +470,14 @@
       }
     ],
     "answer": 2,
-    "explain": "小[ちい]さな～ adalah kata penjelas langsung di depan kata benda (misalnya 「小[ちい]さな 村[むら]」), dan tidak bisa dipakai sebagai predikat di akhir kalimat."
+    "explain": "小[ちい]さな～ adalah kata penjelas langsung di depan kata benda (misalnya 「小[ちい]さな 村[むら]」), dan tidak bisa dipakai sebagai predikat di akhir kalimat.",
+    "quickAnswer": "Penjelas langsung di depan kata benda 「村[むら]」 adalah 「小[ちい]さな」.",
+    "optionExplains": [
+      "Salah bentuk: 「小[ちい]さ」 tidak dapat langsung menerangkan kata benda di belakangnya.",
+      "Salah bentuk: 小[ちい]さく adalah bentuk adverbia untuk kata kerja, bukan untuk kata benda 村[むら].",
+      "Benar: 小[ちい]さな berdiri langsung di depan kata benda (小[ちい]さな 村[むら]) untuk arti desa yang kecil.",
+      "Salah bentuk: 「小[ちい]さいの」 tidak diletakkan langsung di depan kata benda lain."
+    ]
   },
   {
     "id": "b38-13",
@@ -426,7 +510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "赤[あか]ちゃん berarti 'bayi'. Konteks digendong sambil diberi susu mengarah tepat ke 赤[あか]ちゃん."
+    "explain": "赤[あか]ちゃん berarti 'bayi'. Konteks digendong sambil diberi susu mengarah tepat ke 赤[あか]ちゃん.",
+    "quickAnswer": "Yang menangis lalu digendong dan diberi susu adalah bayi → 「赤[あか]ちゃん」.",
+    "optionExplains": [
+      "Benar: 赤[あか]ちゃん berarti bayi, tepat dengan tindakan menggendong (だっこ) dan memberi susu.",
+      "Salah usia: 小学生[しょうがくせい] adalah siswa SD, tidak lagi digendong dan diberi susu botol.",
+      "Salah usia: 中学生[ちゅうがくせい] adalah siswa SMP, tidak sesuai dengan konteks digendong.",
+      "Salah usia: 大人[おとな] berarti orang dewasa, tidak cocok dengan konteks menggendong dan memberi susu."
+    ]
   },
   {
     "id": "b38-14",
@@ -459,7 +550,14 @@
       }
     ],
     "answer": 2,
-    "explain": "小学校[しょうがっこう] berarti Sekolah Dasar (SD), tempat anak mulai belajar di usia sekitar 6–7 tahun."
+    "explain": "小学校[しょうがっこう] berarti Sekolah Dasar (SD), tempat anak mulai belajar di usia sekitar 6–7 tahun.",
+    "quickAnswer": "Jenjang sekolah untuk anak usia 7 tahun (SD) adalah 「小学校[しょうがっこう]」.",
+    "optionExplains": [
+      "Salah jenjang: 中学校[ちゅうがっこう] adalah SMP (sekitar usia 12–15 tahun), bukan usia 7 tahun.",
+      "Salah tempat: 研究室[けんきゅうしつ] adalah ruang penelitian/dosen di universitas.",
+      "Benar: 小学校[しょうがっこう] berarti Sekolah Dasar (SD), tempat anak mulai masuk di usia 6–7 tahun.",
+      "Salah tempat: 海岸[かいがん] berarti pantai/tepi laut, bukan sekolah."
+    ]
   },
   {
     "id": "b38-15",
@@ -492,7 +590,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Setelah lulus SD (小学校[しょうがっこう]), siswa melanjutkan ke SMP yaitu 中学校[ちゅうがっこう]."
+    "explain": "Setelah lulus SD (小学校[しょうがっこう]), siswa melanjutkan ke SMP yaitu 中学校[ちゅうがっこう].",
+    "quickAnswer": "Setelah lulus SD (小学校[しょうがっこう]), jenjang berikutnya adalah SMP → 「中学校[ちゅうがっこう]」.",
+    "optionExplains": [
+      "Salah jenjang: 幼稚園[ようちえん] adalah taman kanak-kanak (TK), jenjang sebelum SD.",
+      "Salah tempat: 研究室[けんきゅうしつ] adalah laboratorium/ruang dosen di universitas.",
+      "Salah tempat: 駅前[えきまえ] berarti area depan stasiun, bukan sekolah lanjutan.",
+      "Benar: 中学校[ちゅうがっこう] berarti SMP, jenjang pendidikan setelah lulus SD."
+    ]
   },
   {
     "id": "b38-16",
@@ -525,7 +630,14 @@
       }
     ],
     "answer": 1,
-    "explain": "駅前[えきまえ] berarti kawasan tepat di depan stasiun."
+    "explain": "駅前[えきまえ] berarti kawasan tepat di depan stasiun.",
+    "quickAnswer": "Kawasan tepat di depan stasiun (駅[えき]を 出[で]て すぐ) adalah 「駅前[えきまえ]」.",
+    "optionExplains": [
+      "Salah tempat: 海岸[かいがん] berarti pantai/pesisir laut, tidak sesuai dengan keluar dari stasiun.",
+      "Benar: 駅前[えきまえ] berarti area di depan stasiun, tempat kafe baru itu dibuka.",
+      "Salah tempat: 研究室[けんきゅうしつ] berarti ruang penelitian/lab di kampus.",
+      "Salah arti: 回覧[かいらん] berarti edaran bergilir, bukan nama lokasi."
+    ]
   },
   {
     "id": "b38-17",
@@ -558,7 +670,14 @@
       }
     ],
     "answer": 3,
-    "explain": "海岸[かいがん] berarti pantai atau tepi laut."
+    "explain": "海岸[かいがん] berarti pantai atau tepi laut.",
+    "quickAnswer": "Tempat pergi bersama keluarga lalu berenang di laut adalah 「海岸[かいがん]」 (pantai).",
+    "optionExplains": [
+      "Salah tempat: 駅前[えきまえ] berarti depan stasiun, bukan tempat berenang di laut.",
+      "Salah tempat: 研究室[けんきゅうしつ] berarti ruang penelitian, bukan tempat berenang saat liburan.",
+      "Salah tempat: 小学校[しょうがっこう] berarti SD, bukan lokasi berenang di laut.",
+      "Benar: 海岸[かいがん] berarti pantai atau tepi laut, sesuai aktivitas berenang di laut."
+    ]
   },
   {
     "id": "b38-18",
@@ -591,7 +710,14 @@
       }
     ],
     "answer": 0,
-    "explain": "嘘[うそ] berarti kebohongan, dan berpasangan dengan kata kerja つきます menjadi 「嘘[うそ]を つきます」 (berbohong)."
+    "explain": "嘘[うそ] berarti kebohongan, dan berpasangan dengan kata kerja つきます menjadi 「嘘[うそ]を つきます」 (berbohong).",
+    "quickAnswer": "Tidak mengatakan hal sebenarnya adalah berbohong → 「嘘[うそ]を ついて しまいました」.",
+    "optionExplains": [
+      "Benar: 嘘[うそ] berarti kebohongan dan berpasangan dengan つきます menjadi 嘘[うそ]を つきます (berbohong).",
+      "Salah arti: 世話[せわ] berarti perawatan/pengurusan, berkolokasi dengan します, bukan つきます.",
+      "Salah arti: はんこ berarti stempel cap pribadi, berkolokasi dengan 押[お]します.",
+      "Salah arti: 書類[しょるい] berarti dokumen/berkas, tidak berkolokasi dengan つきます."
+    ]
   },
   {
     "id": "b38-19",
@@ -624,7 +750,14 @@
       }
     ],
     "answer": 2,
-    "explain": "書類[しょるい] berarti dokumen atau berkas-berkas tertulis."
+    "explain": "書類[しょるい] berarti dokumen atau berkas-berkas tertulis.",
+    "quickAnswer": "Berkas/dokumen yang diperlukan untuk rapat difotokopi dan dibagikan → 「書類[しょるい]」.",
+    "optionExplains": [
+      "Salah arti: 電源[でんげん] berarti sumber daya/tombol power, bukan sesuatu yang difotokopi dan dibagikan.",
+      "Salah arti: 性格[せいかく] berarti sifat/kepribadian seseorang, tidak bisa difotokopi.",
+      "Benar: 書類[しょるい] berarti dokumen atau berkas tertulis yang dibutuhkan dalam rapat.",
+      "Salah arti: 海岸[かいがん] berarti pantai, bukan benda yang difotokopi untuk rapat."
+    ]
   },
   {
     "id": "b38-20",
@@ -657,7 +790,14 @@
       }
     ],
     "answer": 1,
-    "explain": "電源[でんげん] berarti sumber daya listrik atau sakelar/tombol power perangkat."
+    "explain": "電源[でんげん] berarti sumber daya listrik atau sakelar/tombol power perangkat.",
+    "quickAnswer": "Memeriksa stopkontak dan tombol power/daya saat AC mati → 「電源[でんげん]」.",
+    "optionExplains": [
+      "Salah arti: 回覧[かいらん] berarti edaran bergilir, tidak ada hubungannya dengan AC yang tidak menyala.",
+      "Benar: 電源[でんげん] berarti sumber daya/sakelar listrik yang dicek bersama stopkontak saat AC mati.",
+      "Salah arti: はんこ berarti stempel nama, tidak berhubungan dengan perangkat AC.",
+      "Salah arti: 嘘[うそ] berarti kebohongan, bukan komponen kelistrikan AC."
+    ]
   },
   {
     "id": "b38-21",
@@ -690,7 +830,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Akhiran 「～製[せい]」 menempel setelah nama negara atau bahan untuk menyatakan 'buatan ～', seperti 「日本[にほん]製[せい]」 (buatan Jepang)."
+    "explain": "Akhiran 「～製[せい]」 menempel setelah nama negara atau bahan untuk menyatakan 'buatan ～', seperti 「日本[にほん]製[せい]」 (buatan Jepang).",
+    "quickAnswer": "Akhiran 'buatan Jepang' memakai 「～製[せい]」 → 「日本[にほん]製[せい]」.",
+    "optionExplains": [
+      "Salah akhiran: 日本中[にほんじゅう] berarti di seluruh Jepang, bukan 'buatan Jepang'.",
+      "Benar: Akhiran ～製[せい] menempel pada nama negara atau bahan untuk arti 'buatan ～' (日本[にほん]製[せい]).",
+      "Salah akhiran: ～代[だい] berarti biaya/ongkos atau generasi/zaman, bukan asal pembuatan barang.",
+      "Salah akhiran: ～方[かた] menempel pada stem kata kerja untuk arti 'cara melakukan', bukan buatan negara."
+    ]
   },
   {
     "id": "b38-22",
@@ -723,7 +870,14 @@
       }
     ],
     "answer": 3,
-    "explain": "回覧[かいらん] adalah surat edaran atau papan pengumuman yang dibaca bergilir dari satu orang/rumah ke orang/rumah berikutnya."
+    "explain": "回覧[かいらん] adalah surat edaran atau papan pengumuman yang dibaca bergilir dari satu orang/rumah ke orang/rumah berikutnya.",
+    "quickAnswer": "Pengumuman RT/lingkungan yang diedarkan bergilir ke rumah berikutnya adalah 「回覧[かいらん]」.",
+    "optionExplains": [
+      "Salah arti: 電源[でんげん] berarti tombol/sumber daya listrik, tidak diedarkan ke rumah sebelah.",
+      "Salah arti: 性格[せいかく] berarti kepribadian, bukan surat pengumuman yang dibaca bergiliran.",
+      "Salah arti: 海岸[かいがん] berarti pantai, tidak diedarkan dari rumah ke rumah.",
+      "Benar: 回覧[かいらん] adalah surat/papan edaran bergilir yang diteruskan ke rumah berikutnya setelah dibaca."
+    ]
   },
   {
     "id": "b38-23",
@@ -756,7 +910,14 @@
       }
     ],
     "answer": 0,
-    "explain": "研究室[けんきゅうしつ] berarti laboratorium atau ruang penelitian/ruang kerja dosen di universitas."
+    "explain": "研究室[けんきゅうしつ] berarti laboratorium atau ruang penelitian/ruang kerja dosen di universitas.",
+    "quickAnswer": "Tempat menemui dosen untuk memeriksa laporan adalah 「研究室[けんきゅうしつ]」 (ruang dosen/lab).",
+    "optionExplains": [
+      "Benar: 研究室[けんきゅうしつ] berarti ruang penelitian/ruang kerja dosen di universitas.",
+      "Salah tempat: 海岸[かいがん] berarti pantai, bukan ruang konsultasi dosen.",
+      "Salah tempat: 小学校[しょうがっこう] berarti SD, bukan tempat kerja dosen universitas.",
+      "Salah tempat: 駅前[えきまえ] berarti depan stasiun, bukan ruangan pribadi dosen di kampus."
+    ]
   },
   {
     "id": "b38-24",
@@ -789,7 +950,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Adverbia 「きちんと」 berarti dengan rapi, tertib, dan teratur."
+    "explain": "Adverbia 「きちんと」 berarti dengan rapi, tertib, dan teratur.",
+    "quickAnswer": "Meja yang selalu dibereskan dengan rapi dan teratur memakai adverbia 「きちんと」.",
+    "optionExplains": [
+      "Salah arti: たまに berarti sesekali/jarang, bertentangan dengan kata 「いつも」 (selalu).",
+      "Salah arti: そろそろ berarti sebentar lagi/sudah waktunya, tidak menerangkan cara merapikan meja.",
+      "Benar: きちんと berarti dengan rapi, tertib, dan teratur (きちんと 片[かた]づけて あります).",
+      "Salah arti: ずっと berarti terus-menerus atau jauh lebih, kurang tepat menerangkan kerapian penataan."
+    ]
   },
   {
     "id": "b38-25",
@@ -822,7 +990,14 @@
       }
     ],
     "answer": 0,
-    "explain": "整理[せいり]します berarti membereskan, menata, atau menyortir barang/dokumen agar rapi."
+    "explain": "整理[せいり]します berarti membereskan, menata, atau menyortir barang/dokumen agar rapi.",
+    "quickAnswer": "Membereskan/menyortir buku dan pakaian lama sebelum pindah rumah → 「整理[せいり]します」.",
+    "optionExplains": [
+      "Benar: 整理[せいり]します berarti membereskan, menata, atau menyortir barang sebelum pindahan.",
+      "Salah arti: 入院[にゅういん]します berarti masuk rumah sakit, tidak cocok dengan objek buku dan pakaian.",
+      "Salah arti: 退院[たいいん]します berarti keluar dari rumah sakit, tidak nyambung dengan pindahan barang.",
+      "Salah arti: 亡[な]くなります berarti meninggal dunia, tidak bisa mengambil objek dengan を."
+    ]
   },
   {
     "id": "b38-26",
@@ -855,7 +1030,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「はんこ」 adalah stempel nama pribadi yang sering digunakan di Jepang untuk dokumen resmi sebagai pengganti tanda tangan."
+    "explain": "「はんこ」 adalah stempel nama pribadi yang sering digunakan di Jepang untuk dokumen resmi sebagai pengganti tanda tangan.",
+    "quickAnswer": "Stempel nama pribadi pengganti tanda tangan di bank Jepang adalah 「はんこ」.",
+    "optionExplains": [
+      "Salah arti: 電源[でんげん] berarti sumber daya listrik, tidak dipakai untuk membuka rekening.",
+      "Benar: はんこ adalah stempel cap nama pribadi yang lazim dipakai di Jepang sebagai ganti tanda tangan.",
+      "Salah arti: 双子[ふたご] berarti anak kembar, tidak relevan dengan dokumen bank.",
+      "Salah arti: 嘘[うそ] berarti kebohongan, tidak dipakai sebagai syarat pembukaan rekening."
+    ]
   },
   {
     "id": "b38-27",
@@ -888,7 +1070,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kolokasi baku untuk membubuhkan stempel adalah 「はんこを 押[お]します」."
+    "explain": "Kolokasi baku untuk membubuhkan stempel adalah 「はんこを 押[お]します」.",
+    "quickAnswer": "Membubuhkan stempel memakai kolokasi 「はんこを 押[お]します」 (押[お]して ください).",
+    "optionExplains": [
+      "Salah kolokasi: 入[い]れて berpasangan dengan 電源 (menyalakan), bukan mengecap stempel.",
+      "Salah kolokasi: 掛[か]けて berpasangan dengan かぎ (mengunci), bukan stempel pada dokumen.",
+      "Salah kolokasi: 切[き]って dipakai untuk memutus/mematikan daya (電源), bukan mengecap stempel.",
+      "Benar: Kolokasi baku untuk membubuhkan stempel di dokumen adalah はんこを 押[お]します."
+    ]
   },
   {
     "id": "b38-28",
@@ -921,7 +1110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "双子[ふたご] berarti anak kembar."
+    "explain": "双子[ふたご] berarti anak kembar.",
+    "quickAnswer": "Kakak-beradik lahir di hari yang sama dan wajahnya mirip sekali adalah anak kembar → 「双子[ふたご]」.",
+    "optionExplains": [
+      "Salah arti: 性格[せいかく] berarti sifat/karakter, tidak menjelaskan lahir di tanggal sama berwajah mirip.",
+      "Salah arti: 赤[あか]ちゃん berarti bayi, tidak merujuk khusus pada dua bersaudara kembar.",
+      "Benar: 双子[ふたご] berarti anak kembar, cocok dengan lahir pada hari sama dan berwajah persis.",
+      "Salah arti: 大人[おとな] berarti orang dewasa, bukan istilah untuk saudara kembar."
+    ]
   },
   {
     "id": "b38-29",
@@ -954,7 +1150,14 @@
       }
     ],
     "answer": 3,
-    "explain": "姉妹[しまい] berarti saudara perempuan (kakak dan adik perempuan)."
+    "explain": "姉妹[しまい] berarti saudara perempuan (kakak dan adik perempuan).",
+    "quickAnswer": "Kakak perempuan, adik perempuan, dan pembicara (3 bersaudari) disebut 「姉妹[しまい]」.",
+    "optionExplains": [
+      "Salah jumlah/arti: 双子[ふたご] berarti kembar dua, sedangkan di kalimat ada tiga bersaudari (姉, 妹, わたし).",
+      "Salah arti: 両親[りょうしん] berarti kedua orang tua, bukan tiga bersaudari.",
+      "Salah arti: 性格[せいかく] berarti karakter/watak, bukan sebutan hubungan persaudaraan.",
+      "Benar: 姉妹[しまい] berarti saudara perempuan (saudari), sesuai jumlah 3 orang bersama kakak dan adik perempuan."
+    ]
   },
   {
     "id": "b38-30",
@@ -987,7 +1190,14 @@
       }
     ],
     "answer": 0,
-    "explain": "似[に]ます biasanya dipakai dalam bentuk 似[に]て います yang berarti 'mirip' atau 'menyerupai'."
+    "explain": "似[に]ます biasanya dipakai dalam bentuk 似[に]て います yang berarti 'mirip' atau 'menyerupai'.",
+    "quickAnswer": "Mata dan suara saudari itu sangat mirip → 「似[に]て います」.",
+    "optionExplains": [
+      "Benar: 似[に]て います berarti mirip atau menyerupai (mata dan suara mirip).",
+      "Salah arti: 運[はこ]んで います berarti sedang mengangkut, tidak cocok untuk kemiripan mata dan suara.",
+      "Salah arti: 育[そだ]てて います berarti sedang membesarkan/merawat, bukan mirip.",
+      "Salah arti: 押[お]して います berarti sedang menekan/mengecap, tidak masuk akal untuk mata dan suara."
+    ]
   },
   {
     "id": "b38-31",
@@ -1020,7 +1230,14 @@
       }
     ],
     "answer": 2,
-    "explain": "性格[せいかく] berarti watak, sifat, atau kepribadian seseorang."
+    "explain": "性格[せいかく] berarti watak, sifat, atau kepribadian seseorang.",
+    "quickAnswer": "Ceria vs pendiam menunjukkan perbedaan watak/karakter → 「性格[せいかく]」.",
+    "optionExplains": [
+      "Salah arti: 回覧[かいらん] berarti edaran bergilir, bukan sifat seseorang.",
+      "Salah arti: 書類[しょるい] berarti dokumen/berkas, tidak menggambarkan sifat ceria atau pendiam.",
+      "Benar: 性格[せいかく] berarti watak/kepribadian seseorang, cocok dengan perbandingan sifat kakak-adik.",
+      "Salah arti: 電源[でんげん] berarti sumber daya/sakelar listrik, bukan watak manusia."
+    ]
   },
   {
     "id": "b38-32",
@@ -1053,7 +1270,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「おとなしい」 adalah kata sifat-い yang berarti tenang, kalem, pendiam, atau penurut (untuk orang maupun hewan)."
+    "explain": "「おとなしい」 adalah kata sifat-い yang berarti tenang, kalem, pendiam, atau penurut (untuk orang maupun hewan).",
+    "quickAnswer": "Anjing yang jarang menggonggong bersifat tenang/penurut → 「おとなしい」.",
+    "optionExplains": [
+      "Salah konteks: 悪[わる]い berarti buruk/nakal, bertentangan dengan anjing yang tenang dan jarang menggonggong.",
+      "Benar: おとなしい adalah kata sifat-い yang berarti pendiam, kalem, atau penurut untuk orang/hewan.",
+      "Salah arti: 大[おお]きな berarti besar secara ukuran fisik, tidak menerangkan sifat pendiam.",
+      "Salah arti: 小[ちい]さな berarti kecil secara ukuran, bukan watak tidak banyak menggonggong."
+    ]
   },
   {
     "id": "b38-33",
@@ -1086,7 +1310,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「世話[せわ]を します」 berarti merawat, menjaga, atau mengurus (anak, hewan peliharaan, orang sakit, tanaman)."
+    "explain": "「世話[せわ]を します」 berarti merawat, menjaga, atau mengurus (anak, hewan peliharaan, orang sakit, tanaman).",
+    "quickAnswer": "Mengurus/merawat anak kakak saat kakak opname memakai 「世話[せわ]を しました」.",
+    "optionExplains": [
+      "Benar: 世話[せわ]を します berarti merawat, menjaga, atau mengurus anak/hewan/orang.",
+      "Salah arti: 嘘[うそ]を つきました berarti berbohong, tidak cocok dengan menjaga anak kakak yang dirawat di RS.",
+      "Salah arti: はんこを 押[お]しました berarti mengecap stempel, tidak berpasangan dengan 「子[こ]どもの」.",
+      "Salah arti: 電源[でんげん]を 切[き]りました berarti mematikan daya, tidak nyambung dengan menjaga anak."
+    ]
   },
   {
     "id": "b38-34",
@@ -1119,7 +1350,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dalam bahasa Jepang, 'berbohong' memakai kata kerja つきます: 「嘘[うそ]を つきます」."
+    "explain": "Dalam bahasa Jepang, 'berbohong' memakai kata kerja つきます: 「嘘[うそ]を つきます」.",
+    "quickAnswer": "Kolokasi baku untuk 'berbohong' adalah 「嘘[うそ]を つきます」.",
+    "optionExplains": [
+      "Salah kolokasi: 押[お]します berpasangan dengan はんこ atau ボタン, bukan 嘘[うそ].",
+      "Salah kolokasi: 掛[か]けます berpasangan dengan かぎ, 電話, atau めがね, bukan 嘘[うそ].",
+      "Benar: Kata kerja baku untuk berbohong adalah つきます → 嘘[うそ]を つきます.",
+      "Salah kolokasi: 入[い]れます berpasangan dengan 電源 atau sesuatu ke dalam wadah, bukan 嘘[うそ]."
+    ]
   },
   {
     "id": "b38-35",
@@ -1152,7 +1390,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「スイス製[せい]」 berarti buatan Swiss. Akhiran 「～製[せい]」 ditempelkan di belakang nama negara atau bahan."
+    "explain": "「スイス製[せい]」 berarti buatan Swiss. Akhiran 「～製[せい]」 ditempelkan di belakang nama negara atau bahan.",
+    "quickAnswer": "Jam tangan buatan Swiss memakai akhiran 「～製[せい]」 → 「スイス製[せい]」.",
+    "optionExplains": [
+      "Salah arti: スイス中 berarti di seluruh Swiss atau sedang di Swiss, bukan buatan negara tersebut.",
+      "Benar: Akhiran ～製[せい] menempel pada nama negara pembuat barang → スイス製[せい] (buatan Swiss).",
+      "Salah arti: ～代[だい] berarti biaya/ongkos atau generasi, bukan negara pembuat jam.",
+      "Salah arti: ～番[ばん] berarti nomor urut, tidak bermakna 'buatan Swiss'."
+    ]
   },
   {
     "id": "b38-36",
@@ -1185,7 +1430,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Sebelum pembenda 「の」 pada pola 「V-辞書形 + のは (KS)」, kata kerja harus berbentuk kamus (辞書形): 「作[つく]るのは 楽[たの]しいです」."
+    "explain": "Sebelum pembenda 「の」 pada pola 「V-辞書形 + のは (KS)」, kata kerja harus berbentuk kamus (辞書形): 「作[つく]るのは 楽[たの]しいです」.",
+    "quickAnswer": "Sebelum pembenda 「のは」, kata kerja wajib berbentuk kamus → 「作[つく]る」.",
+    "optionExplains": [
+      "Salah bentuk: 作[つく]り adalah stem-ます, tidak boleh langsung ditempelkan ke pembenda のは.",
+      "Salah bentuk: Bentuk-て (作[つく]って) tidak dapat langsung diikuti pembenda のは.",
+      "Salah bentuk: Bentuk sopan ます (作[つく]ります) tidak boleh berada sebelum のは.",
+      "Benar: Pola nominalisasi 「V-辞書形 + のは (KS)」 wajib memakai bentuk kamus 作[つく]る."
+    ]
   },
   {
     "id": "b38-37",
@@ -1218,7 +1470,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「育[そだ]てます」 (Golongan II) diubah menjadi bentuk kamus 「育[そだ]てる」 di depan 「のは」."
+    "explain": "「育[そだ]てます」 (Golongan II) diubah menjadi bentuk kamus 「育[そだ]てる」 di depan 「のは」.",
+    "quickAnswer": "Bentuk kamus Gol. II 「育[そだ]てます」 sebelum 「のは」 adalah 「育[そだ]てる」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan ます tidak boleh digunakan sebelum pembenda のは.",
+      "Salah bentuk: Bentuk-て (育[そだ]てて) tidak dapat langsung disambung ke のは.",
+      "Benar: Golongan II 育[そだ]てます berubah menjadi bentuk kamus 育[そだ]てる sebelum のは.",
+      "Salah bentuk: 育[そだ]て adalah stem-ます, bukan bentuk kamus yang diperlukan sebelum のは."
+    ]
   },
   {
     "id": "b38-38",
@@ -1251,7 +1510,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja Golongan I 「運[はこ]びます」 menjadi bentuk kamus 「運[はこ]ぶ」 sebelum 「のは」."
+    "explain": "Kata kerja Golongan I 「運[はこ]びます」 menjadi bentuk kamus 「運[はこ]ぶ」 sebelum 「のは」.",
+    "quickAnswer": "Bentuk kamus Gol. I 「運[はこ]びます」 sebelum 「のは」 adalah 「運[はこ]ぶ」.",
+    "optionExplains": [
+      "Benar: Golongan I 運[はこ]びます menjadi bentuk kamus 運[はこ]ぶ sebelum pembenda のは.",
+      "Salah bentuk: 運[はこ]び adalah stem-ます, tidak dapat langsung diikuti のは.",
+      "Salah bentuk: Bentuk-て (運[はこ]んで) tidak boleh langsung diikuti pembenda のは.",
+      "Salah bentuk: Bentuk sopan 運[はこ]びます tidak dipakai di depan のは; wajib bentuk biasa."
+    ]
   },
   {
     "id": "b38-39",
@@ -1284,7 +1550,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「読[よ]みます」 berbentuk kamus 「読[よ]む」 sebelum 「のは」, sehingga menjadi 「読[よ]むのは 難[むずか]しいです」."
+    "explain": "「読[よ]みます」 berbentuk kamus 「読[よ]む」 sebelum 「のは」, sehingga menjadi 「読[よ]むのは 難[むずか]しいです」.",
+    "quickAnswer": "Bentuk kamus 「読[よ]みます」 sebelum 「のは」 adalah 「読[よ]む」.",
+    "optionExplains": [
+      "Salah bentuk: 読[よ]み adalah stem-ます, tidak bisa langsung menyambung ke のは.",
+      "Benar: Bentuk kamus 読[よ]む + のは menominalkan kegiatan membaca menjadi topik kalimat.",
+      "Salah bentuk: Bentuk-て (読[よ]んで) tidak bisa langsung diikuti のは.",
+      "Salah bentuk: Bentuk sopan ます (読[よ]みます) tidak boleh berada di depan のは."
+    ]
   },
   {
     "id": "b38-40",
@@ -1317,7 +1590,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja Golongan III 「整理[せいり]します」 memakai bentuk kamus 「整理[せいり]する」 sebelum 「のは」."
+    "explain": "Kata kerja Golongan III 「整理[せいり]します」 memakai bentuk kamus 「整理[せいり]する」 sebelum 「のは」.",
+    "quickAnswer": "Bentuk kamus Gol. III 「整理[せいり]します」 sebelum 「のは」 adalah 「整理[せいり]する」.",
+    "optionExplains": [
+      "Salah bentuk: 整理[せいり]し adalah stem-ます, tidak lengkap untuk menyambung ke のは.",
+      "Salah bentuk: Bentuk-て (整理[せいり]して) tidak bisa langsung diikuti pembenda のは.",
+      "Salah bentuk: Bentuk sopan ます (整理[せいり]します) tidak dipakai sebelum pembenda のは.",
+      "Benar: Golongan III 整理[せいり]します menjadi bentuk kamus 整理[せいり]する sebelum のは."
+    ]
   },
   {
     "id": "b38-41",
@@ -1350,7 +1630,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「起[お]きます」 (Golongan II) menjadi 「起[お]きる」 sebelum 「のは」."
+    "explain": "「起[お]きます」 (Golongan II) menjadi 「起[お]きる」 sebelum 「のは」.",
+    "quickAnswer": "Bentuk kamus Gol. II 「起[お]きます」 sebelum 「のは」 adalah 「起[お]きる」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan 起[お]きます tidak boleh digunakan langsung sebelum のは.",
+      "Salah bentuk: Bentuk-て (起[お]きて) tidak dapat disambung langsung ke のは.",
+      "Benar: Golongan II 起[お]きます berubah menjadi bentuk kamus 起[お]きる sebelum のは.",
+      "Salah bentuk: 起[お]き adalah stem-ます, tidak bisa berdiri sebelum のは."
+    ]
   },
   {
     "id": "b38-42",
@@ -1383,7 +1670,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Menjadikan kegiatan sebagai topik kalimat ('pergi ke stasiun dengan sepeda itu memakan waktu sekitar 15 menit') memakai 「～のは」."
+    "explain": "Menjadikan kegiatan sebagai topik kalimat ('pergi ke stasiun dengan sepeda itu memakan waktu sekitar 15 menit') memakai 「～のは」.",
+    "quickAnswer": "Menjadikan kegiatan sebagai topik ('pergi ke stasiun memakan waktu 15 menit') memakai 「のは」.",
+    "optionExplains": [
+      "Salah partikel: のが dipakai sebelum kata sifat kesukaan/kemampuan (好[す]き, 上手[じょうず], 速[はや]い), bukan topik durasi.",
+      "Salah partikel: のを dipakai sebagai objek kata kerja seperti 忘[わす]れました atau 知[し]っています.",
+      "Salah partikel: のに berarti 'untuk tujuan' atau 'padahal', tidak menandai topik subjek berdurasi.",
+      "Benar: Pembenda + は (～のは) menjadikan klausa kegiatan sebagai topik kalimat di depan 15分[ふん] かかります."
+    ]
   },
   {
     "id": "b38-43",
@@ -1416,7 +1710,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk mengevaluasi aktivitas ('membaca di kamar gelap itu buruk bagi mata'), pakai 「V-辞書形 + のは (KS) です」."
+    "explain": "Untuk mengevaluasi aktivitas ('membaca di kamar gelap itu buruk bagi mata'), pakai 「V-辞書形 + のは (KS) です」.",
+    "quickAnswer": "Mengevaluasi suatu kebiasaan ('membaca di tempat gelap itu buruk bagi mata') memakai 「のは」.",
+    "optionExplains": [
+      "Benar: Pola evaluasi kebiasaan 「V-辞書形 + のは (KS) です」 memakai topik 「のは」.",
+      "Salah partikel: のを dipakai sebagai objek kata kerja (seperti 忘[わす]れる), bukan topik evaluasi.",
+      "Salah partikel: のが dipakai khusus dengan kata sifat perasaan/kemampuan (好[す]き/上手[じょうず]/速[はや]い), bukan 悪[わる]い.",
+      "Salah partikel: のに berarti 'padahal' atau 'untuk', tidak menandai topik evaluasi sifat."
+    ]
   },
   {
     "id": "b38-44",
@@ -1449,7 +1750,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「嘘[うそ]を つきます」 diubah ke bentuk kamus menjadi 「嘘[うそ]を つく」 sebelum 「のは」."
+    "explain": "「嘘[うそ]を つきます」 diubah ke bentuk kamus menjadi 「嘘[うそ]を つく」 sebelum 「のは」.",
+    "quickAnswer": "Bentuk kamus 「つきます」 (berbohong) sebelum 「のは」 adalah 「つく」.",
+    "optionExplains": [
+      "Salah bentuk: つき adalah stem-ます, tidak dapat langsung diikuti oleh のは.",
+      "Benar: Bentuk kamus つく + のは membentuk topik nominal 「嘘[うそ]を つくのは よく ありません」.",
+      "Salah bentuk: Bentuk-て (ついて) tidak bisa langsung menyambung ke pembenda のは.",
+      "Salah bentuk: Bentuk sopan つきます tidak dipakai sebelum のは."
+    ]
   },
   {
     "id": "b38-45",
@@ -1482,7 +1790,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Saat menominalkan larangan/kebiasaan negatif ('tidak sarapan setiap hari itu tidak baik'), pakai bentuk biasa negatif 「V-ない + のは」."
+    "explain": "Saat menominalkan larangan/kebiasaan negatif ('tidak sarapan setiap hari itu tidak baik'), pakai bentuk biasa negatif 「V-ない + のは」.",
+    "quickAnswer": "Menominalkan kebiasaan negatif sebelum 「のは」 wajib memakai bentuk biasa V-ない → 「食[た]べない」.",
+    "optionExplains": [
+      "Benar: Bentuk negatif biasa V-ない (食[た]べない) dapat langsung dinominalkan dengan のは.",
+      "Salah bentuk: Bentuk sopan ません tidak boleh dipakai sebelum pembenda のは.",
+      "Salah bentuk: Bentuk-て negatif (食[た]べなくて) tidak dapat disambung langsung ke のは.",
+      "Salah bentuk: Bentuk sastra ～ず (食[た]べず) tidak digunakan sebelum pembenda のは."
+    ]
   },
   {
     "id": "b38-46",
@@ -1515,7 +1830,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat perasaan dan kemampuan (好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた], 速[はや]い, 遅[おそ]い) wajib memakai partikel 「が」: 「～のが 好[す]きです」."
+    "explain": "Kata sifat perasaan dan kemampuan (好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた], 速[はや]い, 遅[おそ]い) wajib memakai partikel 「が」: 「～のが 好[す]きです」.",
+    "quickAnswer": "Di depan kata sifat perasaan 「好[す]きです」 wajib memakai partikel 「が」 → 「のが」.",
+    "optionExplains": [
+      "Salah partikel: のは menjadikan topik evaluasi umum, bukan objek kesukaan sebelum 好[す]き.",
+      "Salah partikel: のを tidak dipakai sebelum kata sifat 好[す]き (好[す]き mengambil が).",
+      "Salah partikel: のに tidak menyatakan objek yang disukai sebelum 好[す]き.",
+      "Benar: Pola Bab 38 untuk kesukaan/kemampuan (好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた]) wajib memakai 「のが」."
+    ]
   },
   {
     "id": "b38-47",
@@ -1548,7 +1870,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Sebelum 「のが 上手[じょうず]です」, kata kerja 「します」 berbentuk kamus 「する」."
+    "explain": "Sebelum 「のが 上手[じょうず]です」, kata kerja 「します」 berbentuk kamus 「する」.",
+    "quickAnswer": "Bentuk kamus Gol. III 「します」 sebelum 「のが 上手[じょうず]です」 adalah 「する」.",
+    "optionExplains": [
+      "Salah bentuk: し adalah stem-ます, tidak bisa langsung menyambung ke のが.",
+      "Salah bentuk: Bentuk-て (して) tidak dapat diikuti pembenda のが.",
+      "Benar: Golongan III します berubah menjadi bentuk kamus する sebelum のが 上手[じょうず]です.",
+      "Salah bentuk: Bentuk sopan します tidak boleh dipakai di depan のが."
+    ]
   },
   {
     "id": "b38-48",
@@ -1581,7 +1910,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「下手[へた]」 (payah/tidak pandai dalam hal ...) wajib memakai 「のが」."
+    "explain": "「下手[へた]」 (payah/tidak pandai dalam hal ...) wajib memakai 「のが」.",
+    "quickAnswer": "Di depan kata sifat kemampuan 「下手[へた]」 (payah dalam...) wajib memakai 「のが」.",
+    "optionExplains": [
+      "Salah partikel: のを hanya untuk objek kata kerja tertentu seperti 忘[わす]れる/知[し]っている, bukan kata sifat 下手[へた].",
+      "Benar: Kata sifat kemampuan 下手[へた] wajib berpasangan dengan 「のが」 (描[か]くのが 下手[へた]).",
+      "Salah partikel: のは tidak dipakai dalam pola 「～のが 上手[じょうず]／下手[へた]」.",
+      "Salah partikel: のに bukan penanda hal yang tidak dikuasai sebelum 下手[へた]."
+    ]
   },
   {
     "id": "b38-49",
@@ -1614,7 +1950,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan cepat/lambatnya seseorang melakukan tindakan (速[はや]い / 遅[おそ]い), gunakan pola 「V-辞書形 + のが 速[はや]い／遅[おそ]い」."
+    "explain": "Untuk menyatakan cepat/lambatnya seseorang melakukan tindakan (速[はや]い / 遅[おそ]い), gunakan pola 「V-辞書形 + のが 速[はや]い／遅[おそ]い」.",
+    "quickAnswer": "Menyatakan kecepatan melakukan aksi (速[はや]い) memakai pola 「V-辞書形 + のが 速[はや]い」.",
+    "optionExplains": [
+      "Salah partikel: のを tidak dipakai di depan kata sifat 速[はや]いです.",
+      "Salah partikel: Pola Bab 38 untuk cepat/lambat melakukan suatu aksi memakai のが, bukan のは.",
+      "Salah partikel: のに berarti 'untuk' atau 'padahal', bukan predikat kecepatan berlari.",
+      "Benar: Kata sifat kecepatan aksi (速[はや]い/遅[おそ]い) wajib memakai 「のが」 (走[はし]るのが 速[はや]い)."
+    ]
   },
   {
     "id": "b38-50",
@@ -1647,7 +1990,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「書類[しょるい]を 書[か]くのが 遅[おそ]い」 berarti lambat dalam menulis dokumen."
+    "explain": "「書類[しょるい]を 書[か]くのが 遅[おそ]い」 berarti lambat dalam menulis dokumen.",
+    "quickAnswer": "Lambat dalam melakukan aksi (遅[おそ]い) memakai pola 「V-辞書形 + のが 遅[おそ]い」.",
+    "optionExplains": [
+      "Salah partikel: のを tidak dipakai sebelum kata sifat 遅[おそ]いです.",
+      "Salah partikel: のに tidak menandai aktivitas yang lambat dilakukan.",
+      "Benar: Pola 「V-辞書形 + のが 遅[おそ]いです」 menyatakan lambat dalam menulis dokumen.",
+      "Salah sambungan: ので menyatakan alasan ('karena'), tidak cocok sebelum kata sifat 遅[おそ]いです."
+    ]
   },
   {
     "id": "b38-51",
@@ -1680,7 +2030,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「世話[せわ]を します」 memakai bentuk kamus 「する」 sebelum 「のが 上手[じょうず]です」."
+    "explain": "「世話[せわ]を します」 memakai bentuk kamus 「する」 sebelum 「のが 上手[じょうず]です」.",
+    "quickAnswer": "Bentuk kamus 「します」 sebelum 「のが 上手[じょうず]です」 adalah 「する」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan します tidak boleh diletakkan sebelum pembenda のが.",
+      "Benar: Kata kerja Golongan III します menjadi bentuk kamus する sebelum のが 上手[じょうず]です.",
+      "Salah bentuk: Bentuk-て (して) tidak bisa langsung menyambung ke のが.",
+      "Salah bentuk: Bentuk lampau した tidak dipakai pada keahlian umum sebelum のが 上手[じょうず]."
+    ]
   },
   {
     "id": "b38-52",
@@ -1713,7 +2070,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sebelum 「のが 嫌[きら]い」, kata kerja 「歌[うた]います」 (Golongan I) menjadi 「歌[うた]う」."
+    "explain": "Sebelum 「のが 嫌[きら]い」, kata kerja 「歌[うた]います」 (Golongan I) menjadi 「歌[うた]う」.",
+    "quickAnswer": "Bentuk kamus Gol. I 「歌[うた]います」 sebelum 「のが 嫌[きら]い」 adalah 「歌[うた]う」.",
+    "optionExplains": [
+      "Benar: Golongan I 歌[うた]います berubah menjadi bentuk kamus 歌[うた]う sebelum のが 嫌[きら]い.",
+      "Salah bentuk: 歌[うた]い adalah stem-ます, tidak boleh langsung diikuti pembenda のが.",
+      "Salah bentuk: Bentuk-て (歌[うた]って) tidak dapat menyambung ke のが.",
+      "Salah bentuk: Bentuk sopan 歌[うた]います tidak dipakai sebelum pembenda のが."
+    ]
   },
   {
     "id": "b38-53",
@@ -1746,7 +2110,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「打[う]つのが 速[はや]い」 berarti cepat dalam mengetik."
+    "explain": "「打[う]つのが 速[はや]い」 berarti cepat dalam mengetik.",
+    "quickAnswer": "Cepat dalam mengetik memakai pola 「V-辞書形 + のが 速[はや]い」 → 「のが」.",
+    "optionExplains": [
+      "Salah partikel: Pola kecepatan tindakan memakai のが, bukan のは.",
+      "Salah partikel: のを dipakai sebagai objek kata kerja, bukan di depan kata sifat 速[はや]い.",
+      "Benar: Pola 「打[う]つのが 速[はや]いですね」 memakai のが sebelum 速[はや]い.",
+      "Salah partikel: のに tidak dipakai untuk memuji kecepatan seseorang melakukan sesuatu."
+    ]
   },
   {
     "id": "b38-54",
@@ -1779,7 +2150,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「片[かた]づけます」 (Golongan II) berbentuk kamus 「片[かた]づける」 di depan 「のが 好[す]き」."
+    "explain": "「片[かた]づけます」 (Golongan II) berbentuk kamus 「片[かた]づける」 di depan 「のが 好[す]き」.",
+    "quickAnswer": "Bentuk kamus Gol. II 「片[かた]づけます」 sebelum 「のが 好[す]き」 adalah 「片[かた]づける」.",
+    "optionExplains": [
+      "Benar: Golongan II 片[かた]づけます berubah menjadi bentuk kamus 片[かた]づける sebelum のが 好[す]き.",
+      "Salah bentuk: 片[かた]づけ adalah stem-ます, tidak bisa langsung diikuti のが.",
+      "Salah bentuk: Bentuk-て (片[かた]づけて) tidak bisa langsung menyambung ke のが.",
+      "Salah bentuk: Bentuk sopan 片[かた]づけます tidak boleh dipakai sebelum pembenda のが."
+    ]
   },
   {
     "id": "b38-55",
@@ -1812,7 +2190,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Sebelum 「のが 大嫌[だいきら]い」, kata kerja Golongan II 「食[た]べます」 berbentuk kamus 「食[た]べる」."
+    "explain": "Sebelum 「のが 大嫌[だいきら]い」, kata kerja Golongan II 「食[た]べます」 berbentuk kamus 「食[た]べる」.",
+    "quickAnswer": "Bentuk kamus Gol. II 「食[た]べます」 sebelum 「のが 大嫌[だいきら]い」 adalah 「食[た]べる」.",
+    "optionExplains": [
+      "Salah bentuk: 食[た]べ adalah stem-ます, tidak lengkap sebelum pembenda のが.",
+      "Salah bentuk: Bentuk-て (食[た]べて) tidak dapat langsung diikuti のが.",
+      "Salah bentuk: Bentuk sopan 食[た]べます tidak dipakai sebelum のが.",
+      "Benar: Golongan II 食[た]べます menjadi bentuk kamus 食[た]べる sebelum のが 大嫌[だいきら]い."
+    ]
   },
   {
     "id": "b38-56",
@@ -1845,7 +2230,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di depan 「忘[わす]れます」 ('lupa melakukan sesuatu'), pembenda yang dipakai wajib 「のを」."
+    "explain": "Di depan 「忘[わす]れます」 ('lupa melakukan sesuatu'), pembenda yang dipakai wajib 「のを」.",
+    "quickAnswer": "Di depan 「忘[わす]れました」 ('lupa melakukan') pembenda wajib memakai 「のを」.",
+    "optionExplains": [
+      "Salah partikel: 忘[わす]れました mengambil objek langsung dengan を, bukan topik は.",
+      "Benar: Pola Bab 38 「V-辞書形 + のを 忘[わす]れました」 wajib memakai のを.",
+      "Salah partikel: 忘[わす]れます adalah kata kerja transitif sehingga tidak memakai のが.",
+      "Salah partikel: のに berarti 'untuk/padahal', tidak bisa menjadi objek kata kerja 忘[わす]れました."
+    ]
   },
   {
     "id": "b38-57",
@@ -1878,7 +2270,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan 'lupa melakukan tindakan yang seharusnya dilakukan' (belum dilakukan), sebelum 「のを 忘[わす]れました」 memakai bentuk kamus (辞書形): 「押[お]すのを 忘[わす]れました」."
+    "explain": "Untuk menyatakan 'lupa melakukan tindakan yang seharusnya dilakukan' (belum dilakukan), sebelum 「のを 忘[わす]れました」 memakai bentuk kamus (辞書形): 「押[お]すのを 忘[わす]れました」.",
+    "quickAnswer": "Lupa melakukan aksi (belum sempat dilakukan) memakai bentuk kamus + のを 忘[わす]れました → 「押[お]す」.",
+    "optionExplains": [
+      "Benar: Sebelum 「のを 忘[わす]れました」 memakai bentuk kamus 押[お]す untuk tindakan yang terlewat belum dilakukan.",
+      "Salah kala/bentuk: 押[お]した (lampau) tidak dipakai pada pola 'lupa melakukan sesuatu' di N4.",
+      "Salah bentuk: Bentuk-て (押[お]して) tidak dapat menyambung ke のを.",
+      "Salah bentuk: Bentuk sopan 押[お]します tidak boleh diletakkan sebelum pembenda のを."
+    ]
   },
   {
     "id": "b38-58",
@@ -1911,7 +2310,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pola 「V-辞書形 + のを 忘[わす]れないで ください」 berarti 'jangan lupa melakukan V'."
+    "explain": "Pola 「V-辞書形 + のを 忘[わす]れないで ください」 berarti 'jangan lupa melakukan V'.",
+    "quickAnswer": "Larangan 'jangan lupa mematikan daya' memakai V-辞書形 + のを 忘[わす]れないで → 「切[き]る」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk lampau 切[き]った tidak dipakai sebelum 「のを 忘[わす]れないで ください」.",
+      "Salah bentuk: Bentuk-て (切[き]って) tidak dapat langsung diikuti pembenda のを.",
+      "Salah bentuk: Bentuk sopan 切[き]ります tidak boleh diletakkan sebelum のを.",
+      "Benar: Bentuk kamus 切[き]る + のを 忘[わす]れないで ください berarti 'jangan lupa mematikan'."
+    ]
   },
   {
     "id": "b38-59",
@@ -1944,7 +2350,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk menanyakan apakah lawan bicara tahu kabar/fakta suatu kejadian, dipakai 「Bentuk Biasa + のを 知[し]って いますか」."
+    "explain": "Untuk menanyakan apakah lawan bicara tahu kabar/fakta suatu kejadian, dipakai 「Bentuk Biasa + のを 知[し]って いますか」.",
+    "quickAnswer": "Menanyakan apakah tahu suatu kabar memakai 「Bentuk Biasa + のを 知[し]って いますか」.",
+    "optionExplains": [
+      "Salah partikel: 知[し]って います adalah kata kerja transitif, sehingga objeknya memakai を, bukan が.",
+      "Benar: Pola Bab 38 「～のを 知[し]って いますか」 memakai のを sebagai objek dari kata kerja 知[し]って います.",
+      "Salah partikel: のは menandai topik kalimat, bukan objek informasi yang diketahui.",
+      "Salah partikel: のに tidak dipakai sebagai objek kata kerja 知[し]って いますか."
+    ]
   },
   {
     "id": "b38-60",
@@ -1977,7 +2390,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kejadian yang sudah terjadi memakai bentuk biasa lampau (V-た形) sebelum 「のを 知[し]って いますか」."
+    "explain": "Kejadian yang sudah terjadi memakai bentuk biasa lampau (V-た形) sebelum 「のを 知[し]って いますか」.",
+    "quickAnswer": "Kabar peristiwa yang sudah terjadi memakai bentuk biasa lampau (V-た形) → 「生[う]まれた」.",
+    "optionExplains": [
+      "Salah bentuk: 生[う]まれ adalah stem-ます, tidak dapat langsung diikuti pembenda のを.",
+      "Salah bentuk: Bentuk-て (生[う]まれて) tidak bisa langsung menyambung ke のを.",
+      "Benar: Karena bayi kembar sudah lahir, dipakai bentuk biasa lampau 生[う]まれた + のを 知[し]って いますか.",
+      "Salah bentuk: Bentuk sopan 生[う]まれます tidak boleh digunakan sebelum pembenda のを."
+    ]
   },
   {
     "id": "b38-61",
@@ -2010,7 +2430,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena waktunya adalah bulan depan (来月[らいげつ]), dipakai bentuk kamus 「結婚[けっこん]するのを 知[し]って いますか」."
+    "explain": "Karena waktunya adalah bulan depan (来月[らいげつ]), dipakai bentuk kamus 「結婚[けっこん]するのを 知[し]って いますか」.",
+    "quickAnswer": "Rencana masa depan (bulan depan menikah) sebelum 「のを 知[し]って いますか」 memakai bentuk kamus → 「する」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan します tidak boleh dipakai sebelum pembenda のを.",
+      "Salah bentuk: Bentuk-て (して) tidak dapat menyambung langsung ke のを.",
+      "Salah bentuk: し adalah stem-ます, tidak bisa langsung diikuti のを.",
+      "Benar: Untuk rencana yang belum terjadi (来月[らいげつ]), dipakai bentuk kamus 結婚[けっこん]する + のを."
+    ]
   },
   {
     "id": "b38-62",
@@ -2043,7 +2470,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata Benda dan KS-な sebelum pembenda 「の」 wajib berubah menjadi 「な」 (bukan だ atau の): 「性格[せいかく]なのを 知[し]って いますか」."
+    "explain": "Kata Benda dan KS-な sebelum pembenda 「の」 wajib berubah menjadi 「な」 (bukan だ atau の): 「性格[せいかく]なのを 知[し]って いますか」.",
+    "quickAnswer": "Kata benda 「性格[せいかく]」 sebelum pembenda 「の」 wajib memakai 「な」 → 「性格[せいかく]なのを」.",
+    "optionExplains": [
+      "Salah sambungan: Bentuk biasa だ harus berubah menjadi な di depan pembenda の.",
+      "Benar: Kata benda dan kata sifat-な wajib memakai な sebelum pembenda の (性格[せいかく]なのを).",
+      "Salah sambungan: Meski kata benda biasanya pakai の sebelum kata benda lain, di depan pembenda の wajib pakai な.",
+      "Salah sambungan: で adalah bentuk-て dari だ, tidak dipakai langsung di depan pembenda の."
+    ]
   },
   {
     "id": "b38-63",
@@ -2076,7 +2510,14 @@
       }
     ],
     "answer": 2,
-    "explain": "KS-な sebelum pembenda 「の」 harus menggunakan 「な」: 「複雑[ふくざつ]なのを 知[し]って いますか」."
+    "explain": "KS-な sebelum pembenda 「の」 harus menggunakan 「な」: 「複雑[ふくざつ]なのを 知[し]って いますか」.",
+    "quickAnswer": "Kata sifat-な 「複雑[ふくざつ]」 sebelum pembenda 「の」 wajib memakai 「な」 → 「複雑[ふくざつ]なのを」.",
+    "optionExplains": [
+      "Salah sambungan: だ tidak boleh dipakai langsung sebelum pembenda の (wajib berubah ke な).",
+      "Salah sambungan: Kata sifat-な tidak pernah menyambung dengan の di depan pembenda の.",
+      "Benar: Kata sifat-な 複雑[ふくざつ] wajib memakai な di depan pembenda の (複雑[ふくざつ]なのを).",
+      "Salah sambungan: に adalah bentuk keterangan/adverbia dari KS-な, bukan penyambung ke pembenda の."
+    ]
   },
   {
     "id": "b38-64",
@@ -2109,7 +2550,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena tindakan belum sempat dilakukan akibat lupa, sebelum 「のを 忘[わす]れて いました」 tetap memakai bentuk kamus 「出[だ]す」."
+    "explain": "Karena tindakan belum sempat dilakukan akibat lupa, sebelum 「のを 忘[わす]れて いました」 tetap memakai bentuk kamus 「出[だ]す」.",
+    "quickAnswer": "Kelupaan mengirim surat (tindakan terlewat belum dilakukan) memakai bentuk kamus 「出[だ]す」.",
+    "optionExplains": [
+      "Benar: Tindakan yang lupa dilakukan memakai bentuk kamus 出[だ]す + のを 忘[わす]れて いました.",
+      "Salah kala/bentuk: Bentuk lampau 出[だ]した tidak dipakai sebelum 「のを 忘[わす]れて いました」.",
+      "Salah bentuk: Bentuk sopan 出[だ]します tidak boleh berada sebelum pembenda のを.",
+      "Salah bentuk: Bentuk-て (出[だ]して) tidak dapat langsung menyambung ke のを."
+    ]
   },
   {
     "id": "b38-65",
@@ -2142,7 +2590,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「休[やす]み」 adalah kata benda, sehingga sebelum 「のを」 wajib memakai 「な」 menjadi 「休[やす]みなのを」."
+    "explain": "「休[やす]み」 adalah kata benda, sehingga sebelum 「のを」 wajib memakai 「な」 menjadi 「休[やす]みなのを」.",
+    "quickAnswer": "Kata benda 「休[やす]み」 sebelum pembenda 「の」 wajib berubah memakai 「な」 → 「休[やす]みなのを」.",
+    "optionExplains": [
+      "Salah sambungan: だ tidak dipakai langsung di depan pembenda の; harus menjadi な.",
+      "Benar: 休[やす]み adalah kata benda sehingga sebelum pembenda の wajib memakai な (休[やす]みなのを).",
+      "Salah sambungan: Tidak memakai の (休[やす]みのを) di depan pembenda の dalam pola Bab 38 ini.",
+      "Salah sambungan: で tidak dapat menyambung langsung ke pembenda の."
+    ]
   },
   {
     "id": "b38-66",
@@ -2175,7 +2630,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kalimat penegas memakai 「Bentuk Biasa + のは (Kata Benda) です」 untuk menyoroti tempat/waktu/orang/benda secara fokus."
+    "explain": "Kalimat penegas memakai 「Bentuk Biasa + のは (Kata Benda) です」 untuk menyoroti tempat/waktu/orang/benda secara fokus.",
+    "quickAnswer": "Kalimat penegas menyoroti fokus tempat/waktu/benda memakai pola 「Bentuk Biasa + のは N です」.",
+    "optionExplains": [
+      "Salah partikel: Kalimat penegas fokus tidak memakai のが (のが dipakai untuk 好[す]き/上手[じょうず]/速[はや]い).",
+      "Salah partikel: のを menandai objek kata kerja, bukan subjek fokus pada kalimat penegas 「～のは N です」.",
+      "Salah partikel: のに berarti 'padahal/untuk', tidak membentuk kalimat penegas.",
+      "Benar: Pola penegas 「住[す]んで いたのは 海岸[かいがん]の 近[ちか]くの 町[まち]です」 menyoroti tempat tinggal."
+    ]
   },
   {
     "id": "b38-67",
@@ -2208,7 +2670,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola penegas tempat: 「佐藤[さとう]さんが 入院[にゅういん]して いるのは 駅前[えきまえ]の 大[おお]きな 病院[びょういん]です」 ('Tempat Pak Sato dirawat adalah rumah sakit besar di depan stasiun')."
+    "explain": "Pola penegas tempat: 「佐藤[さとう]さんが 入院[にゅういん]して いるのは 駅前[えきまえ]の 大[おお]きな 病院[びょういん]です」 ('Tempat Pak Sato dirawat adalah rumah sakit besar di depan stasiun').",
+    "quickAnswer": "Menegaskan tempat Sato dirawat memakai kalimat penegas 「～のは N です」 → 「のは」.",
+    "optionExplains": [
+      "Benar: Pola penegas 「入院[にゅういん]して いるのは ～病院[びょういん]です」 menyoroti fokus rumah sakit.",
+      "Salah partikel: のが tidak dipakai untuk pola kalimat penegas tempat (～のは N です).",
+      "Salah partikel: のを tidak dapat menjadi topik di depan 「～病院[びょういん]です」.",
+      "Salah sambungan: ので berarti 'karena', mengubah kalimat menjadi alasan yang tak selesai."
+    ]
   },
   {
     "id": "b38-68",
@@ -2241,7 +2710,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena peristiwa terjadi pada tahun 1995 (lampau), klausa penegas memakai bentuk biasa lampau 「行[い]ったのは」."
+    "explain": "Karena peristiwa terjadi pada tahun 1995 (lampau), klausa penegas memakai bentuk biasa lampau 「行[い]ったのは」.",
+    "quickAnswer": "Peristiwa lampau tahun 1995 pada kalimat penegas memakai bentuk biasa lampau → 「行[い]った」.",
+    "optionExplains": [
+      "Salah bentuk: Bentuk sopan 行[い]きます tidak boleh dipakai di depan pembenda のは.",
+      "Salah bentuk: Bentuk-て (行[い]って) tidak dapat langsung diikuti のは.",
+      "Benar: Karena terjadi pada tahun 1995 (lampau), klausa penegas memakai bentuk biasa lampau 行[い]ったのは.",
+      "Salah bentuk: 行[い]き adalah stem-ます, tidak bisa langsung menyambung ke のは."
+    ]
   },
   {
     "id": "b38-69",
@@ -2274,7 +2750,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「の」 pada kalimat penegas juga dapat merujuk ke orang: 「使[つか]って いるのは 鈴木[すずき]さんです」."
+    "explain": "「の」 pada kalimat penegas juga dapat merujuk ke orang: 「使[つか]って いるのは 鈴木[すずき]さんです」.",
+    "quickAnswer": "Menyoroti orang ('yang memakai PC terbaru itu Pak Suzuki') memakai pola penegas 「のは」.",
+    "optionExplains": [
+      "Benar: Pembenda のは dapat menyoroti orang sebagai fokus kalimat: 「使[つか]って いるのは 鈴木[すずき]さんです」.",
+      "Salah partikel: のが tidak dipakai untuk pola penegas identitas orang (～のは N です).",
+      "Salah partikel: のを hanya untuk objek kata kerja, bukan penegas subjek/identitas.",
+      "Salah partikel: のに tidak dipakai untuk pola penegas 「～のは 鈴木[すずき]さんです」."
+    ]
   },
   {
     "id": "b38-70",
@@ -2307,7 +2790,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Menegaskan hari pelaksanaan memakai 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ」."
+    "explain": "Menegaskan hari pelaksanaan memakai 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ」.",
+    "quickAnswer": "Menegaskan hari acara perayaan memakai kalimat penegas 「～のは N です」 → 「のは」.",
+    "optionExplains": [
+      "Salah partikel: Pola kalimat penegas waktu memakai のは, bukan のが.",
+      "Benar: 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ」 menyoroti fokus hari pelaksanaan.",
+      "Salah partikel: のを tidak dapat berfungsi sebagai topik kalimat penegas.",
+      "Salah sambungan: ので berarti 'karena', tidak membentuk kalimat penegas waktu."
+    ]
   },
   {
     "id": "b38-71",
@@ -2340,7 +2830,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Setelah kata sifat-い atau bentuk 「～たい」, pembenda 「のは」 langsung menempel untuk menyoroti benda: 「あげたいのは きれいな 花[はな]です」."
+    "explain": "Setelah kata sifat-い atau bentuk 「～たい」, pembenda 「のは」 langsung menempel untuk menyoroti benda: 「あげたいのは きれいな 花[はな]です」.",
+    "quickAnswer": "Setelah bentuk 「～たい」, pembenda kalimat penegas langsung memakai 「のは」.",
+    "optionExplains": [
+      "Salah partikel: のが tidak digunakan untuk pola kalimat penegas 「～のは きれいな 花[はな]です」.",
+      "Salah partikel: のを menandai objek kata kerja, bukan topik hal yang paling ingin diberikan.",
+      "Benar: Pola 「あげたいのは きれいな 花[はな]です」 memakai のは setelah ～たい untuk menyoroti benda.",
+      "Salah partikel: のに tidak berfungsi menandai fokus benda yang ingin diberikan."
+    ]
   },
   {
     "id": "b38-72",
@@ -2373,7 +2870,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk bertanya fokus lokasi/waktu/orang dalam kalimat penegas, gunakan 「～のは どこ／いつ／だれ ですか」."
+    "explain": "Untuk bertanya fokus lokasi/waktu/orang dalam kalimat penegas, gunakan 「～のは どこ／いつ／だれ ですか」.",
+    "quickAnswer": "Kalimat tanya penegas untuk tempat/waktu/orang memakai 「～のは どこ／いつ／だれ ですか」.",
+    "optionExplains": [
+      "Salah partikel: Kalimat tanya penegas fokus lokasi tidak memakai のが.",
+      "Salah partikel: のを menandai objek kata kerja, tidak cocok sebelum kata tanya どこですか.",
+      "Salah sambungan: ので berarti 'karena', tidak membentuk pertanyaan fokus lokasi.",
+      "Benar: 「初[はじ]めて 会[あ]ったのは どこですか」 memakai のは untuk menanyakan fokus tempat."
+    ]
   },
   {
     "id": "b38-73",
@@ -2406,7 +2910,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di depan kata kerja 「忘[わす]れます」 ('lupa melakukan'), wajib memakai 「の」 (のを 忘[わす]れないで), bukan 「こと」."
+    "explain": "Di depan kata kerja 「忘[わす]れます」 ('lupa melakukan'), wajib memakai 「の」 (のを 忘[わす]れないで), bukan 「こと」.",
+    "quickAnswer": "Sebelum 「忘[わす]れないで ください」 wajib memakai pembenda 「のを」, bukan こと.",
+    "optionExplains": [
+      "Salah pembenda: Kata kerja 忘[わす]れます menolak こと dan wajib memakai の (のを 忘[わす]れないで).",
+      "Benar: Pola 「V-辞書形 + のを 忘[わす]れないで ください」 wajib memakai のを.",
+      "Salah partikel: 忘[わす]れます adalah kata kerja transitif sehingga objeknya memakai を, bukan が.",
+      "Salah pembenda & partikel: Selain bukan こと, partikel untuk 忘[わす]れます juga harus を, bukan が."
+    ]
   },
   {
     "id": "b38-74",
@@ -2439,7 +2950,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Di depan 「知[し]って いますか」 untuk menanyakan pengetahuan atas peristiwa, wajib memakai 「の」: 「できたのを 知[し]って いますか」."
+    "explain": "Di depan 「知[し]って いますか」 untuk menanyakan pengetahuan atas peristiwa, wajib memakai 「の」: 「できたのを 知[し]って いますか」.",
+    "quickAnswer": "Sebelum 「知[し]って いますか」 untuk kabar peristiwa wajib memakai 「のを」, bukan こと.",
+    "optionExplains": [
+      "Benar: Menanyakan pengetahuan atas suatu kabar memakai 「～のを 知[し]って いますか」 (wajib のを).",
+      "Salah pembenda: 「ことを 知[し]って いますか」 tidak alami untuk peristiwa Bab 38; polanya wajib のを.",
+      "Salah partikel: 知[し]って います mengambil objek dengan を, bukan が.",
+      "Salah pembenda & partikel: Tidak memakai こと maupun が sebelum 知[し]って いますか."
+    ]
   },
   {
     "id": "b38-75",
@@ -2472,7 +2990,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pola kemampuan 「V-辞書形 + ことが できます」 wajib menggunakan 「こと」 dan tidak bisa diganti dengan 「の」."
+    "explain": "Pola kemampuan 「V-辞書形 + ことが できます」 wajib menggunakan 「こと」 dan tidak bisa diganti dengan 「の」.",
+    "quickAnswer": "Pola kemampuan 「V-辞書形 + ことが できます」 wajib memakai 「ことが」, bukan の.",
+    "optionExplains": [
+      "Salah pembenda: Pola kemampuan ～できます tidak dapat mengganti こと dengan の (のが できません salah).",
+      "Salah pembenda & partikel: Selain harus こと, kata kerja できます mengambil partikel が, bukan を.",
+      "Salah partikel: Dengan pola dasar できません (kalimat negatif biasa di sini), penanda objek kemampuan adalah が.",
+      "Benar: Pola Bab 18 「V-辞書形 + ことが できます」 wajib memakai ことが."
+    ]
   },
   {
     "id": "b38-76",
@@ -2505,7 +3030,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pada pola 「わたしの 趣味[しゅみ]は V-辞書形 + ことです」 ('Hobi saya adalah...'), wajib memakai 「こと」, bukan 「の」."
+    "explain": "Pada pola 「わたしの 趣味[しゅみ]は V-辞書形 + ことです」 ('Hobi saya adalah...'), wajib memakai 「こと」, bukan 「の」.",
+    "quickAnswer": "Pola hobi 「わたしの 趣味[しゅみ]は V-辞書形 + ことです」 wajib memakai 「ことです」.",
+    "optionExplains": [
+      "Salah pembenda: Untuk mendefinisikan hobi dengan predikat kata benda/nominal, dipakai こと, bukan のです.",
+      "Salah partikel: Di posisi predikat setelah 集[あつ]める, tidak ada kata kerja 忘[わす]れる/知[し]る yang memerlukan の.",
+      "Benar: Pola baku Bab 18 「趣味[しゅみ]は ～ことです」 wajib memakai ことです.",
+      "Salah arti: ものです menyatakan hakikat/kebiasaan umum atau nostalgia, bukan definisi hobi."
+    ]
   },
   {
     "id": "b38-77",
@@ -2538,7 +3070,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat kesukaan/kemampuan (好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた]) wajib berpasangan dengan 「のが」, bukan 「ことが」."
+    "explain": "Kata sifat kesukaan/kemampuan (好[す]き, 嫌[きら]い, 上手[じょうず], 下手[へた]) wajib berpasangan dengan 「のが」, bukan 「ことが」.",
+    "quickAnswer": "Sebelum kata sifat kemampuan 「上手[じょうず]です」 wajib memakai 「のが」, bukan こと.",
+    "optionExplains": [
+      "Salah pembenda: Kata sifat 好[す]き/上手[じょうず]/下手[へた] memakai のが, bukan ことが.",
+      "Salah partikel: 上手[じょうず]です menggunakan partikel が, bukan を.",
+      "Salah pembenda & partikel: Tidak memakai こと maupun partikel を sebelum 上手[じょうず]です.",
+      "Benar: Pola Bab 38 「V-辞書形 + のが 上手[じょうず]です」 wajib menggunakan のが."
+    ]
   },
   {
     "id": "b38-78",
@@ -2571,7 +3110,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di akhir kalimat sebagai predikat (sebelum です), harus memakai 「大[おお]きい」. 「大[おお]きな」 hanya boleh berdiri tepat di depan kata benda."
+    "explain": "Di akhir kalimat sebagai predikat (sebelum です), harus memakai 「大[おお]きい」. 「大[おお]きな」 hanya boleh berdiri tepat di depan kata benda.",
+    "quickAnswer": "Sebagai predikat di akhir kalimat (sebelum です), wajib memakai 「大[おお]きい」, bukan 大[おお]きな.",
+    "optionExplains": [
+      "Salah posisi: 大[おお]きな hanya boleh berdiri langsung di depan kata benda, tidak pernah menjadi predikat sebelum です.",
+      "Benar: Di akhir kalimat sebagai predikat (とても 大[おお]きいですよ), wajib memakai kata sifat-い 大[おお]きい.",
+      "Salah bentuk: 「大[おお]きなな」 adalah bentuk yang tidak ada dalam bahasa Jepang.",
+      "Salah bentuk: 大[おお]きく adalah adverbia untuk kata kerja/negatif (大[おお]きくない), bukan predikat sebelum です."
+    ]
   },
   {
     "id": "b38-79",
@@ -2604,7 +3150,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「小[ちい]さな」 tidak bisa menyambung ke 「ので」 karena bukan kata sifat utuh; sebagai predikat sebelum 「ので」 wajib memakai 「小[ちい]さい」."
+    "explain": "「小[ちい]さな」 tidak bisa menyambung ke 「ので」 karena bukan kata sifat utuh; sebagai predikat sebelum 「ので」 wajib memakai 「小[ちい]さい」.",
+    "quickAnswer": "Sebagai predikat sebelum 「ので」 wajib memakai 「小[ちい]さい」, karena 小[ちい]さな tidak bisa diikuti ので.",
+    "optionExplains": [
+      "Benar: Kata sifat-い utuh 小[ちい]さい dapat langsung menyambung ke 「ので」 (小[ちい]さいので).",
+      "Salah posisi: 小[ちい]さな hanya boleh ditempatkan langsung di depan kata benda, tidak bisa diikuti ので.",
+      "Salah bentuk: 「小[ちい]さ」 tidak dapat berdiri sendiri sebelum ので.",
+      "Salah bentuk: Bentuk adverbia 小[ちい]さく tidak bisa langsung menyambung ke penghubung alasan ので."
+    ]
   },
   {
     "id": "b38-80",
@@ -2637,7 +3190,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「大[おお]きな」 diletakkan langsung di depan kata benda: 「大[おお]きな 貝[かい]」."
+    "explain": "「大[おお]きな」 diletakkan langsung di depan kata benda: 「大[おお]きな 貝[かい]」.",
+    "quickAnswer": "Penjelas langsung di depan kata benda 「貝[かい]」 pada Bab 38 adalah 「大[おお]きな」.",
+    "optionExplains": [
+      "Salah sambungan: Bentuk-て (大[おお]きくて) dipakai untuk menyambung predikat/sifat berurutan, bukan langsung di depan kata benda 貝.",
+      "Salah bentuk: 大[おお]きく adalah adverbia untuk menerangkan kata kerja, bukan kata benda 貝.",
+      "Benar: 大[おお]きな diletakkan langsung di depan kata benda (大[おお]きな 貝[かい]).",
+      "Salah bentuk: Kata sifat-い tidak pernah ditambah だ (大[おお]きいだ salah)."
+    ]
   },
   {
     "id": "b38-81",
@@ -2669,7 +3229,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Dalam Kaiwa Bab 38, Pak Ogawa membuka percakapan dengan memuji: 「カリナさんの 机[つくえ]は いつも きちんと 整理[せいり]して ありますね。」"
+    "explain": "Dalam Kaiwa Bab 38, Pak Ogawa membuka percakapan dengan memuji: 「カリナさんの 机[つくえ]は いつも きちんと 整理[せいり]して ありますね。」",
+    "quickAnswer": "Di Kaiwa Bab 38, Pak Ogawa memuji meja Karina: 「いつも きちんと 整理[せいり]して ありますね」.",
+    "optionExplains": [
+      "Benar: Sesuai dialog pembuka Kaiwa Bab 38, Pak Ogawa memuji meja Karina yang selalu tertata rapi.",
+      "Salah isi dialog: Pak Ogawa tidak mengomentari ukuran meja Karina sebagai meja besar.",
+      "Salah isi dialog: Ia tidak menyebut dokumen berjajar banyak, melainkan memuji kerapiannya.",
+      "Salah isi dialog: Kalimat pembuka Pak Ogawa tidak membicarakan lampu yang selalu menyala."
+    ]
   },
   {
     "id": "b38-82",
@@ -2701,7 +3268,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karina menjawab: 「ええ、わたしは 部屋[へや]や 机[つくえ]を 片[かた]づけるのが 好[す]きなんです。」"
+    "explain": "Karina menjawab: 「ええ、わたしは 部屋[へや]や 机[つくえ]を 片[かた]づけるのが 好[す]きなんです。」",
+    "quickAnswer": "Judul dan jawaban Karina di Kaiwa Bab 38: 「片[かた]づけるのが 好[す]きなんです」.",
+    "optionExplains": [
+      "Salah partikel: Kata sifat 好[す]き wajib memakai のが, bukan のは.",
+      "Salah partikel: 好[す]き menggunakan partikel が, bukan を.",
+      "Salah pembenda: Sebelum 好[す]き wajib memakai のが, bukan ことが.",
+      "Benar: Sesuai judul dan teks Kaiwa Bab 38, Karina menjawab 「片[かた]づけるのが 好[す]きなんです」."
+    ]
   },
   {
     "id": "b38-83",
@@ -2733,7 +3307,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pak Ogawa berkata: 「わたしは 書類[しょるい]を 整理[せいり]するのが 下手[へた]で、よく 大切[たいせつ]な 紙[かみ]を なくすんです。」"
+    "explain": "Pak Ogawa berkata: 「わたしは 書類[しょるい]を 整理[せいり]するのが 下手[へた]で、よく 大切[たいせつ]な 紙[かみ]を なくすんです。」",
+    "quickAnswer": "Alasan Pak Ogawa sering menghilangkan kertas penting: ia payah merapikan dokumen (整理[せいり]するのが 下手[へた]).",
+    "optionExplains": [
+      "Salah fakta dialog: Pak Ogawa tidak mengeluhkan ukuran mejanya kecil.",
+      "Benar: Pak Ogawa mengaku 「書類[しょるい]を 整理[せいり]するのが 下手[へた]で、よく 大切[たいせつ]な 紙[かみ]を なくすんです」.",
+      "Salah fakta dialog: Ia tidak mengatakan pekerjaannya selalu lambat.",
+      "Salah fakta dialog: Ia menyebut dirinya 'payah' (下手), bukan membenci (嫌い) merapikan kamar."
+    ]
   },
   {
     "id": "b38-84",
@@ -2765,7 +3346,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karina menyarankan: 「使[つか]った あとで、すぐ 決[き]めた 場所[ばしょ]に 戻[もど]すのは 大切[たいせつ]ですよ。」"
+    "explain": "Karina menyarankan: 「使[つか]った あとで、すぐ 決[き]めた 場所[ばしょ]に 戻[もど]すのは 大切[たいせつ]ですよ。」",
+    "quickAnswer": "Saran Karina memakai pola evaluasi: 「決[き]めた 場所[ばしょ]に 戻[もど]すのは 大切[たいせつ]ですよ」.",
+    "optionExplains": [
+      "Salah partikel: Evaluasi umum dengan 大切[たいせつ]です memakai topik のは, bukan のが.",
+      "Salah partikel: のを tidak dipakai sebagai topik di depan kata sifat 大切[たいせつ].",
+      "Benar: Karina memberi saran memakai pola 「V-辞書形 + のは (KS)」: 戻[もど]すのは 大切[たいせつ]ですよ.",
+      "Salah bentuk: Saran kebiasaan umum memakai bentuk kamus 戻[もど]す, bukan bentuk lampau 戻[もど]した."
+    ]
   },
   {
     "id": "b38-85",
@@ -2797,7 +3385,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pak Ogawa melihat jam dan berkata: 「……あ、もう 5時[じ]半[はん]ですね。帰[かえ]りましょうか。」"
+    "explain": "Pak Ogawa melihat jam dan berkata: 「……あ、もう 5時[じ]半[はん]ですね。帰[かえ]りましょうか。」",
+    "quickAnswer": "Di Kaiwa Bab 38, Pak Ogawa melihat jam dan menyebut pukul 5.30 (5時[じ]半[はん]) untuk pulang.",
+    "optionExplains": [
+      "Salah fakta dialog: Bukan jam 5 tepat; Pak Ogawa menyebut jam setengah 6.",
+      "Salah fakta dialog: Bukan jam 6 tepat dalam dialog pulang kantor Bab 38.",
+      "Salah fakta dialog: Bukan jam 6.30 dalam Kaiwa Bab 38.",
+      "Benar: Pak Ogawa berkata 「……あ、もう 5時[じ]半[はん]ですね。帰[かえ]りましょうか。」"
+    ]
   },
   {
     "id": "b38-86",
@@ -2829,7 +3424,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karina mengingatkan: 「エアコンの 電源[でんげん]を 切[き]るのを 忘[わす]れないで くださいね。」"
+    "explain": "Karina mengingatkan: 「エアコンの 電源[でんげん]を 切[き]るのを 忘[わす]れないで くださいね。」",
+    "quickAnswer": "Pengingat Karina memakai 「V-辞書形 + のを 忘[わす]れないで」 → 「電源[でんげん]を 切[き]るのを」.",
+    "optionExplains": [
+      "Benar: Karina mengingatkan dengan pola Bab 38: 「電源[でんげん]を 切[き]るのを 忘[わす]れないで くださいね。」",
+      "Salah partikel: Kata kerja 忘[わす]れないで mengambil objek dengan を, bukan が.",
+      "Salah partikel: Di depan 忘[わす]れないで memakai のを, bukan topik のは.",
+      "Salah pembenda: 忘[わす]れる wajib memakai の, tidak memakai こと."
+    ]
   },
   {
     "id": "b38-87",
@@ -2861,7 +3463,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pak Ogawa menjawab: 「ありがとう。かぎを 掛[か]けるのも 忘[わす]れないように します。」"
+    "explain": "Pak Ogawa menjawab: 「ありがとう。かぎを 掛[か]けるのも 忘[わす]れないように します。」",
+    "quickAnswer": "Selain AC, Pak Ogawa membalas tidak akan lupa mengunci pintu → 「かぎを 掛[か]けるの」.",
+    "optionExplains": [
+      "Salah fakta dialog: Pak Ogawa tidak menyebut mengecap stempel saat hendak pulang.",
+      "Salah fakta dialog: Merapikan dokumen sudah dibahas di awal, bukan pengingat saat pulang.",
+      "Benar: Pak Ogawa menjawab 「ありがとう。かぎを 掛[か]けるのも 忘[わす]れないように します。」",
+      "Salah fakta dialog: Surat edaran (回覧) tidak disebutkan pada bagian akhir dialog pulang."
+    ]
   },
   {
     "id": "b38-88",
@@ -2893,7 +3502,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karina menanyakan kabar dengan pola 「～のを 知[し]って いますか」: 「来週[らいしゅう] 部長[ぶちょう]が 退院[たいいん]されるのを 知[し]って いますか。」"
+    "explain": "Karina menanyakan kabar dengan pola 「～のを 知[し]って いますか」: 「来週[らいしゅう] 部長[ぶちょう]が 退院[たいいん]されるのを 知[し]って いますか。」",
+    "quickAnswer": "Menanyakan kabar keluar RS Kepala Bagian memakai 「～のを 知[し]って いますか」 → 「のを」.",
+    "optionExplains": [
+      "Salah pembenda & partikel: Sebelum 知[し]って いますか dalam pola kabar Bab 38 wajib memakai のを, bukan ことは.",
+      "Benar: Karina bertanya 「来週[らいしゅう] 部長[ぶちょう]が 退院[たいいん]されるのを 知[し]って いますか。」",
+      "Salah partikel: 知[し]って います mengambil objek dengan を, bukan が.",
+      "Salah partikel: Pola kalimatnya memakai のを sebagai objek kata kerja 知[し]って いますか, bukan topik のは."
+    ]
   },
   {
     "id": "b38-89",
@@ -2925,7 +3541,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Di akhir dialog, Karina berkata: 「みんなと お 祝[いわ]いに 行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ。」"
+    "explain": "Di akhir dialog, Karina berkata: 「みんなと お 祝[いわ]いに 行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ。」",
+    "quickAnswer": "Acara perayaan keluar RS Kepala Bagian diadakan Jumat minggu depan → 「来週[らいしゅう]の 金曜日[きんようび]」.",
+    "optionExplains": [
+      "Benar: Karina menyebut waktu perayaan di akhir dialog: 「来週[らいしゅう]の 金曜日[きんようび]ですよ。」",
+      "Salah fakta dialog: Bukan Jumat minggu ini, melainkan minggu depan.",
+      "Salah fakta dialog: Hari yang disebut Karina adalah Jumat (金曜日), bukan Senin.",
+      "Salah fakta dialog: Bukan bulan depan, melainkan minggu depan."
+    ]
   },
   {
     "id": "b38-90",
@@ -2957,7 +3580,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kalimat penegas waktu memakai 「のは」: 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ。」"
+    "explain": "Kalimat penegas waktu memakai 「のは」: 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ。」",
+    "quickAnswer": "Kalimat penegas waktu perayaan menutup dialog dengan 「～のは N ですよ」 → 「のは」.",
+    "optionExplains": [
+      "Salah partikel: Kalimat penegas fokus waktu memakai topik のは, bukan のが.",
+      "Salah partikel: のを menandai objek kata kerja, tidak cocok di depan predikat waktu.",
+      "Salah partikel: のに berarti 'padahal/untuk', tidak menandai fokus waktu acara.",
+      "Benar: Karina menegaskan jadwal acara dengan pola 「行[い]くのは 来週[らいしゅう]の 金曜日[きんようび]ですよ。」"
+    ]
   },
   {
     "id": "b38-91",
@@ -2990,7 +3620,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kanji 「育てます」 dibaca そだてます (membesarkan anak atau merawat tanaman)."
+    "explain": "Kanji 「育てます」 dibaca そだてます (membesarkan anak atau merawat tanaman).",
+    "quickAnswer": "Kanji 「育てます」 (membesarkan/merawat) dibaca 「そだてます」.",
+    "optionExplains": [
+      "Salah bacaan: はこびます adalah bacaan untuk 運[はこ]びます (mengangkut), bukan 育てます.",
+      "Salah bacaan: おします adalah bacaan untuk 押[お]します (menekan/mengecap), bukan 育てます.",
+      "Benar: 「育てます」 dibaca そだてます (kun'yomi 育 adalah そだ-てる).",
+      "Salah bacaan: かけます adalah bacaan untuk 掛[か]けます (mengunci/menggantung), bukan 育てます."
+    ]
   },
   {
     "id": "b38-92",
@@ -3023,7 +3660,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「運びます」 dibaca はこびます (mengangkut, membawa barang)."
+    "explain": "「運びます」 dibaca はこびます (mengangkut, membawa barang).",
+    "quickAnswer": "Kanji 「運びます」 (mengangkut) dibaca 「はこびます」.",
+    "optionExplains": [
+      "Salah bacaan: えらびます adalah bacaan untuk 選[えら]びます (memilih), bukan 運びます.",
+      "Benar: 「運びます」 dibaca はこびます (mengangkut/membawa barang).",
+      "Salah bacaan: ならびます adalah bacaan untuk 並[なら]びます (berbaris), bukan 運びます.",
+      "Salah bacaan: あそびます adalah bacaan untuk 遊[あそ]びます (bermain), bukan 運びます."
+    ]
   },
   {
     "id": "b38-93",
@@ -3056,7 +3700,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「退院」 dibaca たいいん (退 = たい tanpa tenten, 院 = いん)."
+    "explain": "「退院」 dibaca たいいん (退 = たい tanpa tenten, 院 = いん).",
+    "quickAnswer": "「退院」 (keluar rumah sakit) dibaca 「たいいん」 (退 tanpa tenten).",
+    "optionExplains": [
+      "Salah arti/kanji: にゅういん adalah bacaan untuk 入院[にゅういん] (masuk rumah sakit), lawan dari 退院.",
+      "Salah dakuten: 退 dibaca たい tanpa tenten, bukan だ.",
+      "Salah vokal: 退 dibaca たい, bukan てい.",
+      "Benar: 「退院」 dibaca たいいん (退 = たい, 院 = いん)."
+    ]
   },
   {
     "id": "b38-94",
@@ -3089,7 +3740,14 @@
       }
     ],
     "answer": 0,
-    "explain": "「書類」 dibaca しょるい (vokal しょ pendek, bukan しょうるい). Jangan tertukar dengan 種類[しゅるい] (jenis)."
+    "explain": "「書類」 dibaca しょるい (vokal しょ pendek, bukan しょうるい). Jangan tertukar dengan 種類[しゅるい] (jenis).",
+    "quickAnswer": "「書類」 (dokumen) dibaca 「しょるい」 (しょ pendek, bukan しょうるい).",
+    "optionExplains": [
+      "Benar: 「書類」 dibaca しょるい (書 = しょ vokal pendek, 類 = るい).",
+      "Salah panjang vokal: 書 dalam 書類 dibaca しょ pendek, tidak dipanjangkan menjadi しょう.",
+      "Salah bacaan: 書 tidak dibaca かい (かい biasanya 回/会/海).",
+      "Salah vokal: Jangan tertukar dengan 種類[しゅるい] (jenis); 書類 dibaca しょるい."
+    ]
   },
   {
     "id": "b38-95",
@@ -3122,7 +3780,14 @@
       }
     ],
     "answer": 1,
-    "explain": "「性格」 dibaca せいかく (性 = せい, 格 = かく). Jangan tertukar dengan 生活[せいかつ] (kehidupan)."
+    "explain": "「性格」 dibaca せいかく (性 = せい, 格 = かく). Jangan tertukar dengan 生活[せいかつ] (kehidupan).",
+    "quickAnswer": "「性格」 (karakter/sifat) dibaca 「せいかく」.",
+    "optionExplains": [
+      "Salah kata: せいり adalah bacaan untuk 整理[せいり] (merapikan/menyortir), bukan 性格.",
+      "Benar: 「性格」 dibaca せいかく (性 = せい, 格 = かく).",
+      "Salah kata: せいかつ adalah bacaan untuk 生活[せいかつ] (kehidupan), bukan 性格.",
+      "Salah bacaan: 格 dalam 性格 dibaca かく, bukan ぎ (せいぎ = 正義 'keadilan')."
+    ]
   },
   {
     "id": "b38-96",
@@ -3155,7 +3820,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「海岸」 dibaca かいがん (海 = かい, 岸 = がん dengan tenten). Jangan tertukar dengan 海外[かいがい] (luar negeri)."
+    "explain": "「海岸」 dibaca かいがん (海 = かい, 岸 = がん dengan tenten). Jangan tertukar dengan 海外[かいがい] (luar negeri).",
+    "quickAnswer": "「海岸」 (pantai) dibaca 「かいがん」 (岸 memakai tenten がん).",
+    "optionExplains": [
+      "Salah dakuten: 岸 dalam 海岸 dibaca がん dengan tenten, bukan かん.",
+      "Salah kata: かいがい adalah bacaan untuk 海外[かいがい] (luar negeri), bukan 海岸.",
+      "Benar: 「海岸」 dibaca かいがん (海 = かい, 岸 = がん).",
+      "Salah dakuten: 海 dibaca かい tanpa tenten, bukan がい."
+    ]
   },
   {
     "id": "b38-97",
@@ -3188,7 +3860,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Di depan 「忘[わす]れました」 dan 「知[し]って いますか」, wajib memakai pembenda 「の」, bukan 「こと」. Kalimat yang benar adalah 「電源[でんげん]を 切[き]るのを 忘[わす]れました」."
+    "explain": "Di depan 「忘[わす]れました」 dan 「知[し]って いますか」, wajib memakai pembenda 「の」, bukan 「こと」. Kalimat yang benar adalah 「電源[でんげん]を 切[き]るのを 忘[わす]れました」.",
+    "quickAnswer": "Kata kerja 「忘[わす]れました」 menolak 「こと」 dan wajib memakai 「の」 → 「切[き]ることを 忘[わす]れました」 SALAH.",
+    "optionExplains": [
+      "Benar (kalimat yang SALAH): Di depan 忘[わす]れました wajib memakai の (切[き]るのを 忘[わす]れました), tidak boleh こと.",
+      "Salah pilihan (kalimat benar): Pola 「V-辞書形 + のが 上手[じょうず]」 sudah tepat memakai のが.",
+      "Salah pilihan (kalimat benar): Di depan 知[し]って いますか wajib memakai のを, sehingga sudah benar.",
+      "Salah pilihan (kalimat benar): Kalimat penegas 「生[う]まれたのは 小[ちい]さな 村[むら]です」 sudah tepat."
+    ]
   },
   {
     "id": "b38-98",
@@ -3221,7 +3900,14 @@
       }
     ],
     "answer": 3,
-    "explain": "「～ことが できます」 dan 「趣味[しゅみ]は ～ことです」 wajib memakai 「こと」, sedangkan 「～のが 好[す]き／上手[じょうず]」 wajib memakai 「の」."
+    "explain": "「～ことが できます」 dan 「趣味[しゅみ]は ～ことです」 wajib memakai 「こと」, sedangkan 「～のが 好[す]き／上手[じょうず]」 wajib memakai 「の」.",
+    "quickAnswer": "「～ことが できます」 dan 「趣味[しゅみ]は ～ことです」 wajib memakai 「こと」, bukan 「の」.",
+    "optionExplains": [
+      "Salah pola: Pada pola hobi 「趣味[しゅみ]は ～ことです」, wajib memakai こと, bukan のです.",
+      "Salah pola: Pola kemampuan 「～ことが できます」 wajib memakai ことが, bukan のが.",
+      "Salah pola: Kata sifat kesukaan 「好[す]き」 wajib memakai のが, bukan ことが.",
+      "Benar: 「新聞[しんぶん]を 読[よ]む ことが できます」 tepat memakai こと pada pola kemampuan できます."
+    ]
   },
   {
     "id": "b38-99",
@@ -3254,7 +3940,14 @@
       }
     ],
     "answer": 2,
-    "explain": "「大[おお]きな」 dan 「小[ちい]さな」 hanya boleh berdiri langsung di depan kata benda (mis. 「小[ちい]さな 島[しま]」), TIDAK pernah menjadi predikat sebelum 「です」. Seharusnya 「とても 小[ちい]さいです」."
+    "explain": "「大[おお]きな」 dan 「小[ちい]さな」 hanya boleh berdiri langsung di depan kata benda (mis. 「小[ちい]さな 島[しま]」), TIDAK pernah menjadi predikat sebelum 「です」. Seharusnya 「とても 小[ちい]さいです」.",
+    "quickAnswer": "「大[おお]きな／小[ちい]さな」 tidak boleh menjadi predikat sebelum です → 「とても 小[ちい]さなです」 SALAH.",
+    "optionExplains": [
+      "Salah pilihan (kalimat benar): 大[おお]きな berada langsung di depan kata benda 病院[びょういん], sudah tepat.",
+      "Salah pilihan (kalimat benar): 小[ちい]さな berada langsung di depan kata benda 島[しま], sudah tepat.",
+      "Benar (kalimat yang SALAH): 小[ちい]さな tidak pernah menjadi predikat sebelum です; harus 「とても 小[ちい]さいです」.",
+      "Salah pilihan (kalimat benar): Di akhir kalimat sebelum です memakai kata sifat-い 大[おお]きい, sudah benar."
+    ]
   },
   {
     "id": "b38-100",
@@ -3287,6 +3980,13 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata Benda (seperti 双子[ふたご]) dan KS-な wajib memakai 「な」 sebelum pembenda 「の」 (bukan だ, bukan の, dan bukan で): 「双子[ふたご]なのを 知[し]って いますか」."
+    "explain": "Kata Benda (seperti 双子[ふたご]) dan KS-な wajib memakai 「な」 sebelum pembenda 「の」 (bukan だ, bukan の, dan bukan で): 「双子[ふたご]なのを 知[し]って いますか」.",
+    "quickAnswer": "Kata benda 「双子[ふたご]」 sebelum pembenda 「の」 wajib memakai 「な」 → 「双子[ふたご]なのを 知[し]って いますか」.",
+    "optionExplains": [
+      "Salah sambungan: Bentuk biasa だ tidak boleh menempel langsung di depan pembenda の (だのを salah).",
+      "Benar: Kata benda 双子[ふたご] wajib memakai 「な」 sebelum pembenda の (双子[ふたご]なのを 知[し]って いますか).",
+      "Salah sambungan: Tidak memakai の (双子[ふたご]のを) di depan pembenda の.",
+      "Salah sambungan: Bentuk-て で tidak bisa langsung mendahului pembenda の."
+    ]
   }
 ]

@@ -32,7 +32,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "答[こた]えます (Golongan II) berarti 'menjawab' dan memakai partikel に pada 「質問[しつもん]に 答[こた]えます」."
+    "explain": "答[こた]えます (Golongan II) berarti 'menjawab' dan memakai partikel に pada 「質問[しつもん]に 答[こた]えます」.",
+    "quickAnswer": "Menjawab pertanyaan guru memakai 「質問[しつもん]に 答[こた]えました」.",
+    "optionExplains": [
+      "Benar: 答[こた]えます (Gol. II) berarti menjawab dan berpasangan dengan partikel に (質問[しつもん]に 答[こた]える).",
+      "Salah arti: 並[なら]びました berarti mengantre/berbaris, tidak cocok dengan pertanyaan guru.",
+      "Salah arti: 伺[うかが]いました berarti berkunjung atau bertanya secara hormat, bukan menjawab pertanyaan.",
+      "Salah arti: 通[とお]りました berarti melewati jalan/tempat dan memakai partikel を, bukan に untuk pertanyaan."
+    ]
   },
   {
     "id": "b39-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "倒[たお]れます (Golongan II, intransitif) berarti roboh atau tumbang, seperti 「ビルが 倒[たお]れます」 atau 「木[き]が 倒[たお]れます」."
+    "explain": "倒[たお]れます (Golongan II, intransitif) berarti roboh atau tumbang, seperti 「ビルが 倒[たお]れます」 atau 「木[き]が 倒[たお]れます」.",
+    "quickAnswer": "Gedung tua roboh akibat gempa besar → intransitif 「倒[たお]れました」.",
+    "optionExplains": [
+      "Salah konteks: 焼[や]けました berarti terbakar (akibat api/kebakaran), kurang tepat untuk akibat gempa di sini.",
+      "Benar: 倒[たお]れます (Gol. II, intransitif) berarti roboh atau tumbang (gedung, pohon).",
+      "Salah arti: 通[とお]りました berarti melewati jalan, tidak cocok dengan subjek bangunan.",
+      "Salah arti: 並[なら]びました berarti berbaris/mengantre, tidak tepat untuk gedung tua saat gempa."
+    ]
   },
   {
     "id": "b39-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "焼[や]けます (Golongan II, intransitif) berarti 'terbakar' (rumah/gedung) atau 'terpanggang' (roti/daging)."
+    "explain": "焼[や]けます (Golongan II, intransitif) berarti 'terbakar' (rumah/gedung) atau 'terpanggang' (roti/daging).",
+    "quickAnswer": "Rumah terbakar akibat kebakaran kemarin → intransitif 「焼[や]けました」.",
+    "optionExplains": [
+      "Salah arti: 倒[たお]れました berarti roboh/tumbang, bukan terbakar akibat 火事[かじ].",
+      "Salah subjek: 死[し]にました berarti meninggal dunia (untuk makhluk hidup), bukan rumah.",
+      "Benar: 焼[や]けます (Gol. II, intransitif) berarti terbakar atau hangus dalam kebakaran.",
+      "Salah arti: 答[こた]えました berarti menjawab, tidak nyambung dengan rumah dan kebakaran."
+    ]
   },
   {
     "id": "b39-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "通[とお]ります (Golongan I) berarti melewati atau melintasi jalan/tempat, berpasangan dengan partikel を: 「道[みち]を 通[とお]ります」."
+    "explain": "通[とお]ります (Golongan I) berarti melewati atau melintasi jalan/tempat, berpasangan dengan partikel を: 「道[みち]を 通[とお]ります」.",
+    "quickAnswer": "Melewati jalan di depan stasiun memakai 「道[みち]を 通[とお]って」.",
+    "optionExplains": [
+      "Salah arti: 並[なら]んで berarti mengantre/berbaris, bukan melintasi jalan setiap pagi.",
+      "Salah arti: ぶつかって berarti bertabrakan, bertentangan dengan perjalanan rutin ke sekolah.",
+      "Salah arti: 答[こた]えて berarti menjawab, tidak berpasangan dengan 「道[みち]を」.",
+      "Benar: 通[とお]ります (bentuk-て: 通[とお]って) berarti melewati jalan/tempat dengan partikel を."
+    ]
   },
   {
     "id": "b39-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "死[し]にます adalah satu-satunya kata kerja Golongan I berakhiran -にます, sehingga bentuk て-nya adalah 「死[し]んで」."
+    "explain": "死[し]にます adalah satu-satunya kata kerja Golongan I berakhiran -にます, sehingga bentuk て-nya adalah 「死[し]んで」.",
+    "quickAnswer": "「死[し]にます」 adalah satu-satunya Gol. I -にます; bentuk-て-nya 「死[し]んで」.",
+    "optionExplains": [
+      "Benar: 死[し]にます (akhiran -にます) berubah menjadi bentuk-て 死[し]んで ('mati/meninggal').",
+      "Salah konjugasi: Golongan I berakhiran -にます tidak pernah membentuk -にて (死[し]にて salah).",
+      "Salah arti: 焼[や]けて berarti terbakar, tidak cocok untuk ikan mas peliharaan (金魚).",
+      "Salah arti: 倒[たお]れて berarti tumbang/roboh, tidak lazim untuk ikan mas mati."
+    ]
   },
   {
     "id": "b39-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "びっくりします berarti terkejut atau kaget terhadap suara, berita, atau kejadian mendadak."
+    "explain": "びっくりします berarti terkejut atau kaget terhadap suara, berita, atau kejadian mendadak.",
+    "quickAnswer": "Kaget karena tiba-tiba dipanggil dari belakang → 「びっくりしました」.",
+    "optionExplains": [
+      "Salah emosi: がっかりしました berarti kecewa, bukan terkejut karena dipanggil mendadak.",
+      "Benar: びっくりします berarti terkejut atau kaget atas suara/kejadian mendadak.",
+      "Salah emosi: 安心[あんしん]しました berarti merasa lega, tidak sesuai dengan dipanggil tiba-tiba.",
+      "Salah arti: 離婚[りこん]しました berarti bercerai, tidak ada hubungannya dengan dipanggil dari belakang."
+    ]
   },
   {
     "id": "b39-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "がっかりします berarti kecewa karena harapan atau rencana tidak berjalan sesuai keinginan."
+    "explain": "がっかりします berarti kecewa karena harapan atau rencana tidak berjalan sesuai keinginan.",
+    "quickAnswer": "Konser yang ditunggu batal membuat kecewa → 「がっかりしました」.",
+    "optionExplains": [
+      "Salah emosi: 安心[あんしん]しました berarti lega, bertentangan dengan batalnya konser yang dinanti.",
+      "Salah nuansa: びっくりしました berarti kaget/terkejut; batalnya acara yang dinanti menimbulkan kecewa.",
+      "Benar: がっかりします berarti kecewa karena harapan/rencana tidak terwujud.",
+      "Salah arti: 早退[そうたい]しました berarti pulang awal dari kantor/sekolah, tidak nyambung."
+    ]
   },
   {
     "id": "b39-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "安心[あんしん]します berarti merasa lega atau tenang setelah kekhawatiran hilang."
+    "explain": "安心[あんしん]します berarti merasa lega atau tenang setelah kekhawatiran hilang.",
+    "quickAnswer": "Diberi tahu dokter sudah tidak apa-apa membuat lega → 「安心[あんしん]しました」.",
+    "optionExplains": [
+      "Salah emosi: がっかりしました berarti kecewa, berlawanan dengan kabar baik dari dokter.",
+      "Salah arti: 遅刻[ちこく]しました berarti datang terlambat, tidak nyambung dengan ucapan dokter.",
+      "Salah arti: けんかしました berarti bertengkar, tidak sesuai dengan konteks kabar baik dokter.",
+      "Benar: 安心[あんしん]します berarti merasa lega dan tenang setelah kekhawatiran hilang."
+    ]
   },
   {
     "id": "b39-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "遅刻[ちこく]します berarti terlambat hadir ke sekolah, kelas, atau tempat kerja."
+    "explain": "遅刻[ちこく]します berarti terlambat hadir ke sekolah, kelas, atau tempat kerja.",
+    "quickAnswer": "Kesiangan lalu terlambat 15 menit ke pelajaran → 「遅刻[ちこく]しました」.",
+    "optionExplains": [
+      "Benar: 遅刻[ちこく]します berarti datang terlambat ke kelas atau tempat kerja.",
+      "Salah arti: 早退[そうたい]しました berarti pulang lebih awal karena izin, kebalikan dari terlambat datang.",
+      "Salah arti: 安心[あんしん]しました berarti merasa lega, tidak cocok dengan kesiangan 15 menit.",
+      "Salah arti: 伺[うかが]いました berarti berkunjung/bertanya hormat, tidak bermakna terlambat."
+    ]
   },
   {
     "id": "b39-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "早退[そうたい]します berarti izin pulang lebih awal sebelum jam kerja atau jam pelajaran berakhir."
+    "explain": "早退[そうたい]します berarti izin pulang lebih awal sebelum jam kerja atau jam pelajaran berakhir.",
+    "quickAnswer": "Demam tinggi sejak siang sehingga izin pulang lebih awal dari kantor → 「早退[そうたい]しました」.",
+    "optionExplains": [
+      "Salah konteks: 遅刻[ちこく]しました berarti terlambat datang, sedangkan demam muncul sejak siang (午後から) di kantor.",
+      "Benar: 早退[そうたい]します berarti izin pulang lebih awal sebelum jam kerja/pelajaran selesai.",
+      "Salah arti: 離婚[りこん]しました berarti bercerai, tidak cocok dengan objek 「会社[かいしゃ]を」.",
+      "Salah arti: ぶつかりました berarti bertabrakan, tidak nyambung dengan pulang lebih awal."
+    ]
   },
   {
     "id": "b39-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "けんかします berarti bertengkar atau berselisih dengan seseorang (memakai partikel と)."
+    "explain": "けんかします berarti bertengkar atau berselisih dengan seseorang (memakai partikel と).",
+    "quickAnswer": "Bertengkar dengan adik kemarin sehingga belum berbicara → 「けんかして」.",
+    "optionExplains": [
+      "Salah emosi: 安心[あんしん]して berarti merasa lega, bertentangan dengan masih belum mau berbicara.",
+      "Salah arti: 離婚[りこん]して berarti bercerai, tidak dipakai untuk perselisihan dengan adik.",
+      "Benar: けんかします (bentuk-て: けんかして) berarti bertengkar dengan seseorang (弟[おとうと]と).",
+      "Salah arti: がっかりして berarti kecewa, tidak berpasangan dengan 「弟[おとうと]と」 untuk konflik."
+    ]
   },
   {
     "id": "b39-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "離婚[りこん]します berarti bercerai (mengakhiri pernikahan secara resmi)."
+    "explain": "離婚[りこん]します berarti bercerai (mengakhiri pernikahan secara resmi).",
+    "quickAnswer": "Terkejut mendengar berita penyanyi terkenal bercerai → 「離婚[りこん]した」.",
+    "optionExplains": [
+      "Salah konteks: 遅刻[ちこく]した (terlambat) jarang menjadi berita mengejutkan tentang penyanyi.",
+      "Salah konteks: 早退[そうたい]した (pulang awal) bukan berita besar yang membuat kaget.",
+      "Salah konteks: 安心[あんしん]した (merasa lega) kurang tepat dengan berita penyanyi di kalimat ini.",
+      "Benar: 離婚[りこん]します berarti bercerai, berita yang membuat kaget saat diketahui dari media."
+    ]
   },
   {
     "id": "b39-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "複雑[ふくざつ]［な］ berarti rumit atau kompleks. Karena merupakan KS-な, bentuk sambung sebab-akibatnya adalah 「複雑[ふくざつ]で」."
+    "explain": "複雑[ふくざつ]［な］ berarti rumit atau kompleks. Karena merupakan KS-な, bentuk sambung sebab-akibatnya adalah 「複雑[ふくざつ]で」.",
+    "quickAnswer": "Pengaturan PC sangat rumit sehingga tidak paham → KS-な 「複雑[ふくざつ]で」.",
+    "optionExplains": [
+      "Benar: 複雑[ふくざつ]［な］ berarti rumit/kompleks; bentuk sambung sebab-akibat KS-な adalah 複雑[ふくざつ]で.",
+      "Salah arti: 邪魔[じゃま]で berarti mengganggu/menghalangi jalan, bukan rumitnya pengaturan PC.",
+      "Salah arti: 汚[きたな]くて berarti kotor, tidak cocok untuk pengaturan perangkat lunak.",
+      "Salah arti: 悲[かな]しくて berarti sedih, tidak menerangkan sifat pengaturan PC."
+    ]
   },
   {
     "id": "b39-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "邪魔[じゃま]［な］ berarti mengganggu atau menghalangi jalan/aktivitas orang lain."
+    "explain": "邪魔[じゃま]［な］ berarti mengganggu atau menghalangi jalan/aktivitas orang lain.",
+    "quickAnswer": "Kotak besar di koridor menghalangi/mengganggu jalan → 「邪魔[じゃま]です」.",
+    "optionExplains": [
+      "Salah arti: 複雑[ふくざつ]です berarti rumit/kompleks, tidak cocok dengan kotak menghalangi koridor.",
+      "Benar: 邪魔[じゃま]［な］ berarti mengganggu atau menghalangi, tepat untuk 「歩[ある]くのに 邪魔[じゃま]です」.",
+      "Salah arti: うれしいです berarti senang/gembira, bertolak belakang dengan terhalangnya jalan.",
+      "Salah arti: 安心[あんしん]です berarti aman/tenang, bukan menghalangi orang lewat."
+    ]
   },
   {
     "id": "b39-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "汚[きたな]い (KS-い) berarti kotor atau berantakan. Lawan katanya adalah きれい［な］."
+    "explain": "汚[きたな]い (KS-い) berarti kotor atau berantakan. Lawan katanya adalah きれい［な］.",
+    "quickAnswer": "Setelah bermain di taman, baju anak menjadi sangat kotor → 「汚[きたな]いです」.",
+    "optionExplains": [
+      "Salah arti: 悲[かな]しいです berarti sedih, bukan kondisi fisik baju setelah bermain di taman.",
+      "Salah arti: 恥[は]ずかしいです berarti malu, tidak cocok untuk kondisi baju anak.",
+      "Benar: 汚[きたな]い (KS-い) berarti kotor, tepat untuk baju anak setelah bermain di taman.",
+      "Salah arti: うれしいです berarti senang, bukan kondisi baju kotor."
+    ]
   },
   {
     "id": "b39-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "うれしい (KS-い) berarti senang atau gembira (emosi bahagia). Bentuk lampaunya adalah うれしかったです."
+    "explain": "うれしい (KS-い) berarti senang atau gembira (emosi bahagia). Bentuk lampaunya adalah うれしかったです.",
+    "quickAnswer": "Mendapat surat panjang dari keluarga di kampung membuat sangat senang → 「うれしかったです」.",
+    "optionExplains": [
+      "Salah emosi: 悲[かな]しかったです berarti sedih, berlawanan dengan menerima kabar dari keluarga.",
+      "Salah emosi: 恥[は]ずかしかったです berarti malu, tidak cocok dengan menerima surat keluarga.",
+      "Salah arti: 汚[きたな]かったです berarti kotor, bukan perasaan penerima surat.",
+      "Benar: うれしい (lampau: うれしかったです) berarti senang/gembira."
+    ]
   },
   {
     "id": "b39-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "悲[かな]しい (KS-い) berarti sedih atau berduka."
+    "explain": "悲[かな]しい (KS-い) berarti sedih atau berduka.",
+    "quickAnswer": "Teman akrab pulang ke negeri jauh membuat sedih → 「悲[かな]しいです」.",
+    "optionExplains": [
+      "Benar: 悲[かな]しい (KS-い) berarti sedih/berduka karena perpisahan dengan teman akrab.",
+      "Salah emosi: うれしいです berarti senang, bertentangan dengan nuansa penyesalan 「帰[かえ]って しまって」.",
+      "Salah emosi: 恥[は]ずかしいです berarti malu, tidak cocok dengan perpisahan sahabat.",
+      "Salah arti: 邪魔[じゃま]です berarti mengganggu/menghalangi, bukan perasaan sedih berpisah."
+    ]
   },
   {
     "id": "b39-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "恥[は]ずかしい (KS-い) berarti malu atau merasa canggung di depan orang lain."
+    "explain": "恥[は]ずかしい (KS-い) berarti malu atau merasa canggung di depan orang lain.",
+    "quickAnswer": "Terjatuh di depan banyak orang membuat sangat malu → 「恥[は]ずかしかったです」.",
+    "optionExplains": [
+      "Salah nuansa: 悲[かな]しかったです berarti sedih; terjatuh di depan umum terutama memicu rasa malu.",
+      "Benar: 恥[は]ずかしい (lampau: 恥[は]ずかしかったです) berarti malu di depan orang banyak.",
+      "Salah arti: 汚[きたな]かったです berarti kotor, bukan emosi saat terjatuh di depan umum.",
+      "Salah arti: 複雑[ふくざつ]でした berarti rumit, tidak menggambarkan rasa malu."
+    ]
   },
   {
     "id": "b39-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "地震[じしん] berarti gempa bumi. Sering dipakai dengan pola 「地震[じしん]で ～」."
+    "explain": "地震[じしん] berarti gempa bumi. Sering dipakai dengan pola 「地震[じしん]で ～」.",
+    "quickAnswer": "Bencana alam yang membuat buku-buku di meja berjatuhan di tengah malam adalah gempa → 「地震[じしん]」.",
+    "optionExplains": [
+      "Salah bencana: 火事[かじ] berarti kebakaran, bukan guncangan yang menjatuhkan buku dari meja.",
+      "Salah bencana: 台風[たいふう] berarti angin topan/badai di luar ruangan, bukan guncangan yang menjatuhkan buku di meja.",
+      "Benar: 地震[じしん] berarti gempa bumi, yang menyebabkan benda di atas meja berjatuhan.",
+      "Salah arti: 事故[じこ] berarti kecelakaan lalu lintas/insiden, bukan gempa di dalam rumah."
+    ]
   },
   {
     "id": "b39-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "台風[たいふう] berarti angin topan atau badai besar yang sering melanda Jepang."
+    "explain": "台風[たいふう] berarti angin topan atau badai besar yang sering melanda Jepang.",
+    "quickAnswer": "Angin topan/badai kuat mendekat membuat pesawat tidak terbang → 「台風[たいふう]」.",
+    "optionExplains": [
+      "Salah bencana: 地震[じしん] berarti gempa bumi yang terjadi mendadak, tidak 'mendekat' (近[ちか]づく).",
+      "Salah bencana: 火事[かじ] berarti kebakaran, tidak bergerak mendekati wilayah sehingga membatalkan penerbangan.",
+      "Salah arti: 事故[じこ] berarti kecelakaan, tidak berkolokasi dengan 「強[つよ]い ～が 近[ちか]づいて いる」.",
+      "Benar: 台風[たいふう] berarti topan/badai yang mendekat dan membatalkan jadwal penerbangan."
+    ]
   },
   {
     "id": "b39-21",
@@ -692,7 +832,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "火事[かじ] berarti kebakaran (kejadian gedung/rumah terbakar)."
+    "explain": "火事[かじ] berarti kebakaran (kejadian gedung/rumah terbakar).",
+    "quickAnswer": "Api rokok menjadi penyebab terjadinya kebakaran di apartemen → 「火事[かじ]」.",
+    "optionExplains": [
+      "Benar: 火事[かじ] berarti kebakaran yang dipicu oleh api rokok.",
+      "Salah bencana: 台風[たいふう] adalah topan/badai alam, tidak disebabkan oleh api rokok.",
+      "Salah bencana: 地震[じしん] adalah gempa bumi, bukan akibat api rokok.",
+      "Salah arti: お見合[みあ]い berarti perjodohan, tidak ada hubungannya dengan api rokok."
+    ]
   },
   {
     "id": "b39-22",
@@ -725,7 +872,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "事故[じこ] berarti kecelakaan (misalnya kecelakaan lalu lintas)."
+    "explain": "事故[じこ] berarti kecelakaan (misalnya kecelakaan lalu lintas).",
+    "quickAnswer": "Kecelakaan besar di jalan tol membuat mobil macet total → 「事故[じこ]」.",
+    "optionExplains": [
+      "Salah arti: お見合[みあ]い berarti pertemuan perjodohan, tidak terjadi di jalan tol.",
+      "Benar: 事故[じこ] berarti kecelakaan (lalu lintas) di jalan tol yang membuat kendaraan berhenti.",
+      "Salah konteks: 地震[じしん] berarti gempa bumi, kurang spesifik dibanding kecelakaan lalu lintas di jalan tol.",
+      "Salah konteks: 火事[かじ] berarti kebakaran, bukan istilah umum tabrakan/insiden lalu lintas di jalan tol."
+    ]
   },
   {
     "id": "b39-23",
@@ -758,7 +912,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "お見合[みあ]い adalah pertemuan perkenalan resmi untuk tujuan pernikahan (perjodohan)."
+    "explain": "お見合[みあ]い adalah pertemuan perkenalan resmi untuk tujuan pernikahan (perjodohan).",
+    "quickAnswer": "Pertemuan perkenalan untuk tujuan pernikahan lewat kerabat adalah 「お見合[みあ]い」 (perjodohan).",
+    "optionExplains": [
+      "Salah arti: 電話代[でんわだい] berarti biaya telepon, tidak berpasangan dengan 「を しました」 lewat perkenalan kerabat.",
+      "Salah arti: フロント berarti resepsionis hotel, bukan aktivitas perkenalan pernikahan.",
+      "Benar: お見合[みあ]い berarti pertemuan perjodohan resmi melalui perkenalan kerabat/perantara.",
+      "Salah arti: せっけん berarti sabun, tidak masuk akal sebagai kegiatan perkenalan kerabat."
+    ]
   },
   {
     "id": "b39-24",
@@ -791,7 +952,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "電話代[でんわだい] berarti biaya atau tagihan telepon (電話 + ～代)."
+    "explain": "電話代[でんわだい] berarti biaya atau tagihan telepon (電話 + ～代).",
+    "quickAnswer": "Sering menelepon lama membuat tagihan telepon bulan ini mahal → 「電話代[でんわだい]」.",
+    "optionExplains": [
+      "Salah konteks: ホテル代[だい] adalah biaya hotel, tidak disebabkan oleh menelepon lama.",
+      "Salah konteks: ガス代[だい] adalah tagihan gas, tidak berhubungan dengan berbicara lewat telepon.",
+      "Salah konteks: タクシー代[だい] adalah ongkos taksi, bukan akibat menelepon pacar tiap hari.",
+      "Benar: 電話代[でんわだい] berarti biaya/tagihan telepon."
+    ]
   },
   {
     "id": "b39-25",
@@ -824,7 +992,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Akhiran ～代[だい] menyatakan biaya atau ongkos untuk suatu barang/layanan (電気代[でんきだい], 部屋代[へやだい], バス代[だい])."
+    "explain": "Akhiran ～代[だい] menyatakan biaya atau ongkos untuk suatu barang/layanan (電気代[でんきだい], 部屋代[へやだい], バス代[だい]).",
+    "quickAnswer": "Akhiran untuk menyatakan 'biaya/ongkos' listrik dan air adalah 「～代[だい]」.",
+    "optionExplains": [
+      "Benar: Akhiran ～代[だい] menempel pada kata benda untuk menyatakan biaya/tagihan (電気代, 水道代).",
+      "Salah akhiran: ～号室[ごうしつ] adalah penanda nomor kamar, bukan tagihan listrik/air.",
+      "Salah akhiran: ～中[じゅう] berarti di seluruh/selama, tidak berarti biaya tagihan.",
+      "Salah akhiran: ～製[せい] berarti buatan (negara/bahan), bukan ongkos tagihan."
+    ]
   },
   {
     "id": "b39-26",
@@ -857,7 +1032,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "フロント berarti meja resepsionis atau front desk di hotel."
+    "explain": "フロント berarti meja resepsionis atau front desk di hotel.",
+    "quickAnswer": "Menitipkan kunci kamar hotel saat keluar dilakukan di resepsionis → 「フロント」.",
+    "optionExplains": [
+      "Salah arti: タオル berarti handuk, bukan tempat menitipkan kunci kamar hotel.",
+      "Benar: フロント berarti meja resepsionis (front desk) di hotel.",
+      "Salah arti: トラック berarti truk, bukan tempat penitipan kunci hotel.",
+      "Salah arti: せっけん berarti sabun, tidak bisa dititipi kunci kamar."
+    ]
   },
   {
     "id": "b39-27",
@@ -890,7 +1072,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "～号室[ごうしつ] dipakai untuk menyebutkan nomor kamar (di hotel, apartemen, atau rumah sakit)."
+    "explain": "～号室[ごうしつ] dipakai untuk menyebutkan nomor kamar (di hotel, apartemen, atau rumah sakit).",
+    "quickAnswer": "Menyebutkan nomor kamar (kamar 302) memakai akhiran 「～号室[ごうしつ]」.",
+    "optionExplains": [
+      "Salah akhiran: ～代[だい] berarti biaya/ongkos, bukan nomor kamar.",
+      "Salah akhiran: ～番[ばん] berarti nomor urut umum, sedangkan nomor kamar spesifik memakai 号室.",
+      "Benar: ～号室[ごうしつ] dipakai khusus untuk menyebutkan nomor kamar hotel/apartemen/RS (302号室).",
+      "Salah akhiran: ～階[かい] berarti lantai gedung (sudah disebut 3階), bukan nomor kamar 302."
+    ]
   },
   {
     "id": "b39-28",
@@ -923,7 +1112,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Ungkapan baku untuk 'berkeringat' dalam bahasa Jepang adalah 「汗[あせ]を かきます」."
+    "explain": "Ungkapan baku untuk 'berkeringat' dalam bahasa Jepang adalah 「汗[あせ]を かきます」.",
+    "quickAnswer": "Ungkapan baku 'berkeringat' dalam bahasa Jepang adalah 「汗[あせ]を かきます」.",
+    "optionExplains": [
+      "Salah kolokasi: 「汗[あせ]を しました」 tidak dipakai dalam bahasa Jepang untuk berkeringat.",
+      "Salah kolokasi: Meski secara harfiah mengeluarkan, kolokasi alami 'berkeringat' adalah かきます, bukan 出します.",
+      "Salah kolokasi: 「汗[あせ]を とりました」 bukan ungkapan baku untuk berkeringat.",
+      "Benar: Ungkapan tetap Bab 39 untuk berkeringat adalah 汗[あせ]を かきます (lampau: かきました)."
+    ]
   },
   {
     "id": "b39-29",
@@ -956,7 +1152,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "タオル berasal dari kata bahasa Inggris 'towel' yang berarti handuk."
+    "explain": "タオル berasal dari kata bahasa Inggris 'towel' yang berarti handuk.",
+    "quickAnswer": "Benda untuk menyeka keringat setelah berolahraga adalah handuk → 「タオル」.",
+    "optionExplains": [
+      "Benar: タオル berarti handuk, tepat untuk menyeka keringat (ふいて ください).",
+      "Salah arti: せっけん berarti sabun, dipakai mencuci tangan/mandi, bukan menyeka keringat.",
+      "Salah arti: フロント berarti resepsionis hotel, bukan alat penyeka keringat.",
+      "Salah arti: トラック berarti truk, tidak masuk akal untuk menyeka keringat."
+    ]
   },
   {
     "id": "b39-30",
@@ -989,7 +1192,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "せっけん berarti sabun (sabun mandi atau sabun cuci tangan)."
+    "explain": "せっけん berarti sabun (sabun mandi atau sabun cuci tangan).",
+    "quickAnswer": "Mencuci tangan dengan sabun sepulang dari luar memakai 「せっけん」.",
+    "optionExplains": [
+      "Salah fungsi: タオル adalah handuk untuk mengeringkan tangan setelah dicuci, bukan bahan pencuci.",
+      "Benar: せっけん berarti sabun (sabun cuci tangan/mandi), tepat dengan 「手[て]を 洗[あら]いましょう」.",
+      "Salah arti: あせ berarti keringat, bukan bahan pembersih tangan.",
+      "Salah arti: トラック berarti truk, tidak ada hubungannya dengan mencuci tangan."
+    ]
   },
   {
     "id": "b39-31",
@@ -1022,7 +1232,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "大勢[おおぜい] hanya digunakan untuk menyatakan jumlah orang yang sangat banyak (「大勢[おおぜい]の 人[ひと]」)."
+    "explain": "大勢[おおぜい] hanya digunakan untuk menyatakan jumlah orang yang sangat banyak (「大勢[おおぜい]の 人[ひと]」).",
+    "quickAnswer": "Menyatakan banyak sekali orang di konser memakai 「大勢[おおぜい]の 人[ひと]」.",
+    "optionExplains": [
+      "Salah arti: 途中[とちゅう] berarti di tengah jalan/pertengahan, tidak menyatakan jumlah banyak orang.",
+      "Salah arti: 複雑[ふくざつ] berarti rumit, tidak cocok menerangkan jumlah penonton konser.",
+      "Benar: 大勢[おおぜい] khusus dipakai untuk jumlah orang yang sangat banyak (大勢[おおぜい]の 人[ひと]).",
+      "Salah arti: 邪魔[じゃま] berarti mengganggu, tidak menyatakan jumlah orang banyak."
+    ]
   },
   {
     "id": "b39-32",
@@ -1055,7 +1272,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「お疲[つか]れさまでした」 adalah salam standar di kantor atau sekolah setelah selesai bekerja/beraktivitas bersama."
+    "explain": "「お疲[つか]れさまでした」 adalah salam standar di kantor atau sekolah setelah selesai bekerja/beraktivitas bersama.",
+    "quickAnswer": "Salam kepada rekan kerja yang pulang setelah selesai bekerja adalah 「お疲[つか]れさまでした」.",
+    "optionExplains": [
+      "Salah situasi: 伺[うかが]います berarti saya akan berkunjung/bertanya (kepada atasan), bukan salam pulang rekan kerja.",
+      "Salah situasi: 遅[おく]れて、すみません berarti maaf saya terlambat, bukan salam saat pulang kerja.",
+      "Salah situasi: 安心[あんしん]しました berarti saya lega, bukan salam perpisahan kerja.",
+      "Benar: お疲[つか]れさまでした adalah salam baku untuk menghargai kerja keras rekan saat pulang kerja."
+    ]
   },
   {
     "id": "b39-33",
@@ -1088,7 +1312,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "伺[うかが]います adalah bentuk merendahkan diri (kenjougo) dari 行[い]きます ('berkunjung') dan 聞[き]きます ('bertanya')."
+    "explain": "伺[うかが]います adalah bentuk merendahkan diri (kenjougo) dari 行[い]きます ('berkunjung') dan 聞[き]きます ('bertanya').",
+    "quickAnswer": "Bentuk rendah hati (kenjougo) untuk 'berkunjung' ke ruang dosen adalah 「伺[うかが]います」.",
+    "optionExplains": [
+      "Benar: 伺[うかが]います adalah bentuk rendah hati dari 行[い]きます ('berkunjung') ke tempat guru/atasan.",
+      "Salah arti: 答[こた]えます berarti menjawab, tidak cocok dengan tujuan 「研究室[けんきゅうしつ]へ」.",
+      "Salah arti: 並[なら]びます berarti mengantre/berbaris, bukan berkunjung ke ruang dosen.",
+      "Salah arti/partikel: 通[とお]ります berarti melewati jalan (memakai を), bukan berkunjung hormat ke ruang dosen."
+    ]
   },
   {
     "id": "b39-34",
@@ -1121,7 +1352,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "ぶつかります (Golongan I) berarti bertabrakan atau menabrak (「Aと Bが ぶつかります」 atau 「Aが Bに ぶつかります」)."
+    "explain": "ぶつかります (Golongan I) berarti bertabrakan atau menabrak (「Aと Bが ぶつかります」 atau 「Aが Bに ぶつかります」).",
+    "quickAnswer": "Bus dan truk bertabrakan di perempatan → 「ぶつかって」.",
+    "optionExplains": [
+      "Salah arti: 並[なら]んで berarti berbaris/mengantre rapi, tidak menyebabkan jalan tak bisa dilewati karena tabrakan.",
+      "Benar: ぶつかります (bentuk-て: ぶつかって) berarti bertabrakan antara bus dan truk.",
+      "Salah arti: 焼[や]けて berarti terbakar, tidak berpasangan dengan 「バスと トラックが」.",
+      "Salah arti: 倒[たお]れて berarti roboh/tumbang, kurang tepat untuk tabrakan dua kendaraan."
+    ]
   },
   {
     "id": "b39-35",
@@ -1154,7 +1392,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "並[なら]びます (Golongan I, intransitif) berarti mengantre atau berbaris rapi (bentuk て: 並[なら]んで)."
+    "explain": "並[なら]びます (Golongan I, intransitif) berarti mengantre atau berbaris rapi (bentuk て: 並[なら]んで).",
+    "quickAnswer": "Banyak pelanggan mengantre di depan kedai ramen terkenal → 「並[なら]んで います」.",
+    "optionExplains": [
+      "Salah arti: 通[とお]って berarti melewati, tidak berpasangan dengan 「店[みせ]の 前[まえ]に」 untuk antrean.",
+      "Salah arti: 答[こた]えて berarti menjawab, tidak masuk akal di depan kedai ramen.",
+      "Benar: 並[なら]びます (bentuk-て: 並[なら]んで) berarti mengantre atau berbaris di depan toko.",
+      "Salah arti: ぶつかって berarti bertabrakan, bertentangan dengan antrean pelanggan ramen."
+    ]
   },
   {
     "id": "b39-36",
@@ -1187,7 +1432,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja 「聞[き]きます」 (Gol I) menjadi bentuk て 「聞[き]いて」 untuk menyatakan sebab dari emosi 「安心[あんしん]しました」."
+    "explain": "Kata kerja 「聞[き]きます」 (Gol I) menjadi bentuk て 「聞[き]いて」 untuk menyatakan sebab dari emosi 「安心[あんしん]しました」.",
+    "quickAnswer": "Sebab-akibat emosi (mendengar berita lalu lega) memakai V-て → 「聞[き]いて」.",
+    "optionExplains": [
+      "Benar: 聞[き]きます (Gol. I) berbentuk-て 聞[き]いて, tepat sebagai penyebab reaksi emosi 安心[あんしん]しました.",
+      "Salah pola/nuansa: Meski ので gramatikal untuk alasan, soal Bab 39 ini melatih pola sebab emosi V-て; selain itu 聞[き]いて lebih alami untuk reaksi spontan.",
+      "Salah konjugasi: Bentuk-て tidak pernah dibentuk dari bentuk lampau た + て (聞[き]いたて salah).",
+      "Salah konjugasi: Golongan I berakhiran -きます berubah menjadi -いて, bukan -きて."
+    ]
   },
   {
     "id": "b39-37",
@@ -1220,7 +1472,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「見[み]ます」 adalah kata kerja Golongan II, sehingga bentuk て-nya cukup mengganti ます menjadi て → 「見[み]て」."
+    "explain": "「見[み]ます」 adalah kata kerja Golongan II, sehingga bentuk て-nya cukup mengganti ます menjadi て → 「見[み]て」.",
+    "quickAnswer": "Bentuk-て Gol. II 「見[み]ます」 untuk sebab kecewa adalah 「見[み]て」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan II 見[み]ます tidak memakai akhiran -んで (見[み]んで salah).",
+      "Benar: Golongan II mengganti ます dengan て → 見[み]て ('melihat nilai buruk lalu kecewa').",
+      "Salah konjugasi: Golongan II tidak memakai konsonan ganda っ (見[み]って salah).",
+      "Salah konjugasi: Bentuk-て dari 見[み]ます adalah 見[み]て, bukan 見[み]いて."
+    ]
   },
   {
     "id": "b39-38",
@@ -1253,7 +1512,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "「もらいます」 (Gol I akhiran -います) berkonjugasi menjadi 「もらって」 untuk menyatakan alasan rasa senang."
+    "explain": "「もらいます」 (Gol I akhiran -います) berkonjugasi menjadi 「もらって」 untuk menyatakan alasan rasa senang.",
+    "quickAnswer": "Bentuk-て Gol. I 「もらいます」 untuk sebab rasa senang adalah 「もらって」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I akhiran -います berubah menjadi -って, bukan -いて (もらいて salah).",
+      "Salah konjugasi: Akhiran -んで hanya untuk -び/-み/-にます, bukan -います.",
+      "Benar: もらいます (Gol. I berakhiran -います) → もらって ('karena mendapat kado, saya senang').",
+      "Salah ejaan: Huruf い luluh menjadi っ, tidak ditulis ganda もらいって."
+    ]
   },
   {
     "id": "b39-39",
@@ -1286,7 +1552,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola 「V-て すみません / すみませんでした」 menyatakan alasan permintaan maaf: 「遅[おく]れて すみませんでした」."
+    "explain": "Pola 「V-て すみません / すみませんでした」 menyatakan alasan permintaan maaf: 「遅[おく]れて すみませんでした」.",
+    "quickAnswer": "Alasan permintaan maaf memakai 「V-て すみませんでした」 → 「遅[おく]れて」.",
+    "optionExplains": [
+      "Salah konjugasi: 遅[おく]れます adalah Golongan II, sehingga tidak menyisipkan っ (遅[おく]れって salah).",
+      "Salah konjugasi: Bentuk-て tidak dibentuk dari bentuk kamus + て (遅[おく]るて salah).",
+      "Salah makna: 遅[おく]れても berarti 'meskipun terlambat', tidak cocok untuk meminta maaf.",
+      "Benar: Pola 「V-て すみませんでした」 memakai bentuk-て Gol. II 遅[おく]れて ('maaf saya terlambat')."
+    ]
   },
   {
     "id": "b39-40",
@@ -1319,7 +1592,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「知[し]ります」 adalah kata kerja Golongan I (akhiran -ります), sehingga bentuk て-nya adalah 「知[し]って」."
+    "explain": "「知[し]ります」 adalah kata kerja Golongan I (akhiran -ります), sehingga bentuk て-nya adalah 「知[し]って」.",
+    "quickAnswer": "Bentuk-て Gol. I 「知[し]ります」 (akhiran -ります) adalah 「知[し]って」.",
+    "optionExplains": [
+      "Benar: 知[し]ります (Gol. I berakhiran -ります) berubah menjadi 知[し]って ('mengetahui lalu terkejut').",
+      "Salah konjugasi: Golongan I tidak menempelkan て langsung ke stem り (知[し]りて salah).",
+      "Salah konjugasi: Akhiran -ります berubah menjadi -って, bukan -んて.",
+      "Salah konjugasi: Akhiran -いて hanya untuk kata kerja berakhiran -きます, bukan -ります."
+    ]
   },
   {
     "id": "b39-41",
@@ -1352,7 +1632,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「来[き]ます」 (Golongan III) memiliki bentuk て 「来[き]て」 (bukan kote atau kute)."
+    "explain": "「来[き]ます」 (Golongan III) memiliki bentuk て 「来[き]て」 (bukan kote atau kute).",
+    "quickAnswer": "Bentuk-て Gol. III 「来[き]ます」 adalah 「来[き]て」 (kite).",
+    "optionExplains": [
+      "Salah bacaan: Bentuk-て dari 来[き]ます dibaca き, bukan く (来[く]て salah).",
+      "Benar: Golongan III 来[き]ます memiliki bentuk-て 来[き]て ('datang ke Jepang lalu senang melihat hal unik').",
+      "Salah bacaan: Bacaan こ dipakai untuk bentuk ない (来[こ]ない), bukan bentuk-て.",
+      "Salah konjugasi: Tidak pernah memakai sokuon っ (来[き]って salah)."
+    ]
   },
   {
     "id": "b39-42",
@@ -1385,7 +1672,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata kerja Golongan III 「～します」 berubah menjadi 「～して」 (「けんかして」)."
+    "explain": "Kata kerja Golongan III 「～します」 berubah menjadi 「～して」 (「けんかして」).",
+    "quickAnswer": "Bentuk-て Gol. III 「けんかします」 adalah 「けんかして」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan III ～します menjadi ～して, bukan ～すて.",
+      "Salah konjugasi: Bentuk-て tidak dibentuk dari bentuk lampau た + て.",
+      "Benar: Semua kata kerja Golongan III ～します berubah menjadi ～して → けんかして.",
+      "Salah konjugasi: Tidak menyisipkan っ pada Golongan III ～します (けんかしって salah)."
+    ]
   },
   {
     "id": "b39-43",
@@ -1418,7 +1712,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「降[ふ]ります」 (Gol I) menjadi 「降[ふ]って」. Klausa belakangnya adalah hasil ketidakmampuan (「できませんでした」), yang cocok dengan pola sebab-akibat 「～て」."
+    "explain": "「降[ふ]ります」 (Gol I) menjadi 「降[ふ]って」. Klausa belakangnya adalah hasil ketidakmampuan (「できませんでした」), yang cocok dengan pola sebab-akibat 「～て」.",
+    "quickAnswer": "Bentuk-て Gol. I 「降[ふ]ります」 untuk sebab tidak bisa bertanding adalah 「降[ふ]って」.",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I berakhiran -ります berubah menjadi -って, bukan -りて.",
+      "Salah konjugasi: Akhiran -んで hanya untuk -び/-み/-にます, bukan 降[ふ]ります.",
+      "Salah konjugasi: Akhiran -いて hanya untuk -きます, bukan 降[ふ]ります.",
+      "Benar: 降[ふ]ります (Gol. I) → 降[ふ]って, menyatakan sebab hasil tak terkendali 「できませんでした」."
+    ]
   },
   {
     "id": "b39-44",
@@ -1451,7 +1752,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena subjeknya benda dengan partikel が (「カメラが」), gunakan intransitif 「壊[こわ]れます」 → 「壊[こわ]れて」."
+    "explain": "Karena subjeknya benda dengan partikel が (「カメラが」), gunakan intransitif 「壊[こわ]れます」 → 「壊[こわ]れて」.",
+    "quickAnswer": "Subjek benda dengan partikel が (カメラが) wajib memakai intransitif 「壊[こわ]れて」.",
+    "optionExplains": [
+      "Benar: 壊[こわ]れます (Gol. II, intransitif) → 壊[こわ]れて, sesuai partikel が pada カメラが.",
+      "Salah transitivitas: 壊[こわ]して berasal dari transitif 壊[こわ]します ('merusak sesuatu dengan を'), tidak cocok dengan カメラが.",
+      "Salah konjugasi: Golongan II 壊[こわ]れます tidak menyisipkan っ (壊[こわ]れって salah).",
+      "Salah konjugasi: Bentuk-て tidak dibentuk dari bentuk kamus + て (壊[こわ]るて salah)."
+    ]
   },
   {
     "id": "b39-45",
@@ -1484,7 +1792,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「電気[でんき]が 消[き]えて」 (lampu padam sehingga tidak bisa membaca buku) memakai intransitif 「消[き]えます」 (Gol II)."
+    "explain": "「電気[でんき]が 消[き]えて」 (lampu padam sehingga tidak bisa membaca buku) memakai intransitif 「消[き]えます」 (Gol II).",
+    "quickAnswer": "Subjek lampu dengan が (電気[でんき]が) memakai intransitif 「消[き]えて」 (padam).",
+    "optionExplains": [
+      "Salah transitivitas: 消[け]して berasal dari transitif 消[け]します ('mematikan dengan を'), tidak cocok dengan 電気[でんき]が.",
+      "Benar: Intransitif 消[き]えます (Gol. II) → 消[き]えて ('lampu padam sehingga tak bisa membaca').",
+      "Salah konjugasi: Golongan II tidak menyisipkan っ sebelum て (消[き]えって salah).",
+      "Salah bacaan/kata: 消[き]いて tidak ada; untuk mendengar dipakai 聞[き]いて."
+    ]
   },
   {
     "id": "b39-46",
@@ -1517,7 +1832,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk ない dari 「来[き]ます」 adalah 「来[こ]ない」, maka sebab-akibat negatifnya menjadi 「来[こ]なくて」 (bukan 来[こ]ないで)."
+    "explain": "Bentuk ない dari 「来[き]ます」 adalah 「来[こ]ない」, maka sebab-akibat negatifnya menjadi 「来[こ]なくて」 (bukan 来[こ]ないで).",
+    "quickAnswer": "Sebab-akibat negatif memakai 「V-なくて」; bentuk ない dari 「来[き]ます」 adalah 「来[こ]なくて」.",
+    "optionExplains": [
+      "Salah bacaan: Bentuk negatif 来[き]ます dibaca こない/こなくて, bukan きなくて.",
+      "Salah bacaan: Bacaan く dipakai di kamus 来[く]る, bukan di bentuk negatif 来[こ]なくて.",
+      "Benar: Bentuk ない Gol. III 来[き]ます adalah 来[こ]ない → sebab-akibat negatif 来[こ]なくて.",
+      "Salah fungsi: ～ないで berarti 'tanpa melakukan' atau permintaan larangan, bukan sebab kekhawatiran."
+    ]
   },
   {
     "id": "b39-47",
@@ -1550,7 +1872,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Sebab-akibat negatif memakai 「V-なくて」 (「わからなくて」), sedangkan 「～ないで」 dipakai untuk 'tanpa melakukan' atau permintaan larangan."
+    "explain": "Sebab-akibat negatif memakai 「V-なくて」 (「わからなくて」), sedangkan 「～ないで」 dipakai untuk 'tanpa melakukan' atau permintaan larangan.",
+    "quickAnswer": "Sebab-akibat negatif ('karena sama sekali tidak mengerti jalan') memakai 「わからなくて」.",
+    "optionExplains": [
+      "Salah konjugasi: Bentuk negatif わかります adalah わからない, tidak pernah menjadi わからいで.",
+      "Salah konjugasi: Bentuk なくて menempel pada pangkal ない (わから), bukan stem ます (わかり).",
+      "Salah fungsi: わからないで berarti 'tanpa mengerti' atau 'jangan mengerti', bukan sebab-akibat.",
+      "Benar: Pola sebab-akibat negatif memakai V-なくて → わからなくて ('karena tidak mengerti, bertanya ke petugas')."
+    ]
   },
   {
     "id": "b39-48",
@@ -1583,7 +1912,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk potensial negatif 「会[あ]えません」 → 「会[あ]えない」 → 「会[あ]えなくて」 ('karena tidak bisa bertemu')."
+    "explain": "Bentuk potensial negatif 「会[あ]えません」 → 「会[あ]えない」 → 「会[あ]えなくて」 ('karena tidak bisa bertemu').",
+    "quickAnswer": "Sebab-akibat negatif dari potensial 「会[あ]えます」 adalah 「会[あ]えなくて」 (tidak bisa bertemu).",
+    "optionExplains": [
+      "Benar: Potensial negatif 会[あ]えない menjadi 会[あ]えなくて ('karena tidak bisa bertemu, jadi kesepian').",
+      "Salah makna: 会[あ]わなくて berasal dari aktif biasa ('karena tidak bertemu'), bukan ketidakmampuan potensial.",
+      "Salah fungsi: 会[あ]えないで berarti 'tanpa bisa bertemu', bukan pola sebab emosi さびしかったです.",
+      "Salah konjugasi: Potensial maupun aktif biasa tidak pernah membentuk 会[あ]いなくて."
+    ]
   },
   {
     "id": "b39-49",
@@ -1616,7 +1952,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「寝[ね]られます」 (bisa tidur) berubah menjadi bentuk negatif 「寝[ね]られない」 → 「寝[ね]られなくて」 sebagai sebab rasa mengantuk."
+    "explain": "「寝[ね]られます」 (bisa tidur) berubah menjadi bentuk negatif 「寝[ね]られない」 → 「寝[ね]られなくて」 sebagai sebab rasa mengantuk.",
+    "quickAnswer": "Sebab-akibat negatif dari potensial 「寝[ね]られます」 adalah 「寝[ね]られなくて」 (tak bisa tidur).",
+    "optionExplains": [
+      "Salah bentuk & makna: 寝[ね]ない adalah bentuk ない aktif biasa, belum berubah menjadi bentuk sambung sebab なくて.",
+      "Benar: Potensial Gol. II 寝[ね]られます → 寝[ね]られない → sebab-akibat 寝[ね]られなくて.",
+      "Salah fungsi: 寝[ね]られないで berarti 'tanpa bisa tidur', bukan bentuk sebab-akibat baku Bab 39.",
+      "Salah konjugasi: Golongan II 寝[ね]ます tidak pernah membentuk 寝[ね]りなくて."
+    ]
   },
   {
     "id": "b39-50",
@@ -1649,7 +1992,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "「動[うご]きます」 (Gol I) menjadi bentuk ない 「動[うご]かない」 → 「動[うご]かなくて」 ('karena tidak jalan/berfungsi')."
+    "explain": "「動[うご]きます」 (Gol I) menjadi bentuk ない 「動[うご]かない」 → 「動[うご]かなくて」 ('karena tidak jalan/berfungsi').",
+    "quickAnswer": "Sebab-akibat negatif 「動[うご]きます」 adalah 「動[うご]かなくて」 (karena tidak jalan/berfungsi).",
+    "optionExplains": [
+      "Salah fungsi: 動[うご]かないで berarti 'tanpa bergerak' atau larangan, bukan penyebab tak bisa menulis laporan.",
+      "Salah konjugasi: Bentuk ない Gol. I mengubah ki → ka (動[うご]かない), bukan memakai stem 動[うご]き.",
+      "Benar: 動[うご]きます (Gol. I) → 動[うご]かない → sebab-akibat 動[うご]かなくて.",
+      "Salah konjugasi: Bentuk なくて tidak menempel pada bentuk kamus 動[うご]く."
+    ]
   },
   {
     "id": "b39-51",
@@ -1682,7 +2032,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「直[なお]ります」 (Gol I, intransitif) menjadi 「直[なお]らない」 → 「直[なお]らなくて」 ('karena belum diperbaiki')."
+    "explain": "「直[なお]ります」 (Gol I, intransitif) menjadi 「直[なお]らない」 → 「直[なお]らなくて」 ('karena belum diperbaiki').",
+    "quickAnswer": "Sebab-akibat negatif 「直[なお]ります」 adalah 「直[なお]らなくて」 (karena belum sembuh/diperbaiki).",
+    "optionExplains": [
+      "Salah konjugasi: Golongan I 直[なお]ります mengubah ri → ra, bukan memakai stem 直[なお]り.",
+      "Salah fungsi: 直[なお]らないで berarti 'tanpa membaik', bukan sebab-akibat.",
+      "Salah konjugasi: Tidak menempelkan なくて pada bentuk kamus 直[なお]る.",
+      "Benar: 直[なお]ります (Gol. I) → 直[なお]らない → sebab-akibat 直[なお]らなくて."
+    ]
   },
   {
     "id": "b39-52",
@@ -1715,7 +2072,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「買[か]えます」 → 「買[か]えない」 → 「買[か]えなくて」 dipakai sebagai penyebab perasaan 「がっかりしました」."
+    "explain": "「買[か]えます」 → 「買[か]えない」 → 「買[か]えなくて」 dipakai sebagai penyebab perasaan 「がっかりしました」.",
+    "quickAnswer": "Sebab-akibat negatif dari potensial 「買[か]えます」 adalah 「買[か]えなくて」 (tidak bisa beli).",
+    "optionExplains": [
+      "Benar: Potensial 買[か]えます → 買[か]えない → sebab-akibat 買[か]えなくて ('karena tak bisa membeli, kecewa').",
+      "Salah fungsi: 買[か]えないで berarti 'tanpa bisa membeli', bukan pola sebab emosi がっかりしました.",
+      "Salah konjugasi: Tidak pernah menempelkan なくて pada bentuk kamus 買[か]う.",
+      "Salah konjugasi: Tidak pernah menempelkan なくて pada stem 買[か]い."
+    ]
   },
   {
     "id": "b39-53",
@@ -1748,7 +2112,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-い menghilangkan い lalu menambah くて: 「高[たか]い」 → 「高[たか]くて」 ('karena mahal, tidak bisa sering pergi')."
+    "explain": "Kata sifat-い menghilangkan い lalu menambah くて: 「高[たか]い」 → 「高[たか]くて」 ('karena mahal, tidak bisa sering pergi').",
+    "quickAnswer": "Kata sifat-い dalam sebab-akibat mengganti い → くて → 「高[たか]くて」.",
+    "optionExplains": [
+      "Salah sambungan: Kata sifat-い tidak disambung dengan partikel で (高[たか]いで salah).",
+      "Benar: Kata sifat-い 高[たか]い melepas い dan menambah くて → 高[たか]くて ('karena mahal').",
+      "Salah konjugasi: Bentuk lampau 高[たか]かった tidak dapat ditambah て menjadi 高[たか]かったて.",
+      "Salah sambungan: Bentuk adverbia 高[たか]く tidak boleh ditambah で (高[たか]くで salah)."
+    ]
   },
   {
     "id": "b39-54",
@@ -1781,7 +2152,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "「うるさい」 (KS-い) berubah menjadi 「うるさくて」 untuk menyatakan penyebab ketidakmampuan berkonsentrasi."
+    "explain": "「うるさい」 (KS-い) berubah menjadi 「うるさくて」 untuk menyatakan penyebab ketidakmampuan berkonsentrasi.",
+    "quickAnswer": "Kata sifat-い 「うるさい」 berubah menjadi 「うるさくて」 untuk sebab-akibat.",
+    "optionExplains": [
+      "Salah sambungan: Kata sifat-い tidak menyambung dengan で (うるさいで salah).",
+      "Salah jenis kata: うるさい adalah kata sifat-い, bukan KS-な (うるさな salah).",
+      "Benar: KS-い うるさい melepas い dan menambah くて → うるさくて ('karena berisik').",
+      "Salah konjugasi: Bentuk lampau うるさかった tidak bisa ditambah で."
+    ]
   },
   {
     "id": "b39-55",
@@ -1814,7 +2192,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「難[むずか]しい」 (KS-い) menjadi 「難[むずか]しくて」 ('karena sulit, sama sekali tidak bisa dikerjakan')."
+    "explain": "「難[むずか]しい」 (KS-い) menjadi 「難[むずか]しくて」 ('karena sulit, sama sekali tidak bisa dikerjakan').",
+    "quickAnswer": "Kata sifat-い 「難[むずか]しい」 berubah menjadi 「難[むずか]しくて」 untuk sebab-akibat.",
+    "optionExplains": [
+      "Salah sambungan: Kata sifat-い tidak boleh langsung ditambah で (難[むずか]しいで salah).",
+      "Salah sambungan: Bentuk 難[むずか]しく tidak dapat ditambah で (難[むずか]しくで salah).",
+      "Salah konjugasi: KS-い memakai くて, bukan て setelah い (難[むずか]しいて salah).",
+      "Benar: KS-い 難[むずか]しい melepas い dan menambah くて → 難[むずか]しくて ('karena sulit')."
+    ]
   },
   {
     "id": "b39-56",
@@ -1847,7 +2232,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「汚[きたな]い」 adalah kata sifat-い (bukan KS-な!), sehingga bentuk sebab-akibatnya wajib 「汚[きたな]くて」."
+    "explain": "「汚[きたな]い」 adalah kata sifat-い (bukan KS-な!), sehingga bentuk sebab-akibatnya wajib 「汚[きたな]くて」.",
+    "quickAnswer": "Hati-hati: 「汚[きたな]い」 adalah kata sifat-い, jadi sebab-akibatnya 「汚[きたな]くて」.",
+    "optionExplains": [
+      "Benar: 汚[きたな]い termasuk KS-い (bukan KS-な), sehingga berubah menjadi 汚[きたな]くて.",
+      "Salah sambungan: Karena merupakan KS-い, tidak boleh disambung langsung dengan で (汚[きたな]いで salah).",
+      "Salah makna/konjugasi: 汚[きたな]いなくて salah bentuk dan salah arti (bukan negatif 'tidak kotor').",
+      "Salah bentuk: Kata sifat-い tidak pernah diikuti だ maupun berhenti tanpa sambungan sebab."
+    ]
   },
   {
     "id": "b39-57",
@@ -1880,7 +2272,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「忙[いそが]しい」 (KS-い) → 「忙[いそが]しくて」 menyatakan alasan tidak adanya waktu bertemu teman."
+    "explain": "「忙[いそが]しい」 (KS-い) → 「忙[いそが]しくて」 menyatakan alasan tidak adanya waktu bertemu teman.",
+    "quickAnswer": "Kata sifat-い 「忙[いそが]しい」 berubah menjadi 「忙[いそが]しくて」 untuk sebab-akibat.",
+    "optionExplains": [
+      "Salah sambungan: KS-い tidak boleh memakai で (忙[いそが]しいで salah).",
+      "Benar: KS-い 忙[いそが]しい melepas い dan menambah くて → 忙[いそが]しくて ('karena sibuk').",
+      "Salah makna/konjugasi: Selain bentuknya salah (seharusnya 忙しくなくて), maknanya pun berubah menjadi negatif.",
+      "Salah konjugasi: Bentuk lampau 忙[いそが]しかった tidak dapat ditambah て."
+    ]
   },
   {
     "id": "b39-58",
@@ -1913,7 +2312,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat 「いい」 memakai akar kata 「よ-」 saat dikonjugasikan, sehingga bentuk negatif sebab-akibatnya adalah 「よくなくて」."
+    "explain": "Kata sifat 「いい」 memakai akar kata 「よ-」 saat dikonjugasikan, sehingga bentuk negatif sebab-akibatnya adalah 「よくなくて」.",
+    "quickAnswer": "Kata sifat 「いい」 memakai akar 「よ-」 saat berkonjugasi → sebab negatif 「よくなくて」.",
+    "optionExplains": [
+      "Salah akar kata: いい tidak memakai akar い- saat berkonjugasi (いくなくて salah).",
+      "Salah akar kata: Tidak pernah menggabungkan いい + くなくて.",
+      "Benar: Kata sifat いい memakai akar よ- → よくない → bentuk sebab negatif よくなくて ('karena kurang sehat').",
+      "Salah konjugasi & makna: よいて bukan bentuk baku dan maknanya pun positif, bukan 'tidak baik'."
+    ]
   },
   {
     "id": "b39-59",
@@ -1946,7 +2352,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-な langsung diikuti partikel 「で」 (tanpa な atau くて): 「複雑[ふくざつ]で」."
+    "explain": "Kata sifat-な langsung diikuti partikel 「で」 (tanpa な atau くて): 「複雑[ふくざつ]で」.",
+    "quickAnswer": "Kata sifat-な 「複雑[ふくざつ]」 menyambung sebab-akibat dengan 「で」 → 「複雑[ふくざつ]で」.",
+    "optionExplains": [
+      "Salah konjugasi: Akhiran くて hanya untuk kata sifat-い, bukan KS-な (複雑[ふくざつ]くて salah).",
+      "Salah sambungan: Sebelum で pada KS-な tidak boleh menyisipkan な (複雑[ふくざつ]なで salah).",
+      "Salah konjugasi: KS-な tidak menggunakan akhiran っ + て.",
+      "Benar: KS-な langsung diikuti で untuk sebab-akibat → 複雑[ふくざつ]で ('karena rumit')."
+    ]
   },
   {
     "id": "b39-60",
@@ -1979,7 +2392,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「邪魔[じゃま]」 adalah KS-な, sehingga bentuk sebab-akibat sebelum hasil 「開[あ]きません」 adalah 「邪魔[じゃま]で」."
+    "explain": "「邪魔[じゃま]」 adalah KS-な, sehingga bentuk sebab-akibat sebelum hasil 「開[あ]きません」 adalah 「邪魔[じゃま]で」.",
+    "quickAnswer": "Kata sifat-な 「邪魔[じゃま]」 menyambung sebab-akibat dengan 「で」 → 「邪魔[じゃま]で」.",
+    "optionExplains": [
+      "Benar: KS-な 邪魔[じゃま] langsung diikuti で → 邪魔[じゃま]で ('karena menghalangi, pintu tak terbuka').",
+      "Salah konjugasi: Akhiran くて hanya berlaku untuk KS-い, bukan KS-な.",
+      "Salah sambungan: Tidak boleh menambahkan な sebelum で (邪魔[じゃま]なで salah).",
+      "Salah arti/struktur: 邪魔[じゃま]して berarti 'sengaja mengganggu orang lain', tidak cocok dengan subjek benda 箱[はこ]が."
+    ]
   },
   {
     "id": "b39-61",
@@ -2012,7 +2432,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「不便[ふべん]［な］」 (KS-な) menyambung sebab-akibat dengan 「で」: 「不便[ふべん]で」."
+    "explain": "「不便[ふべん]［な］」 (KS-な) menyambung sebab-akibat dengan 「で」: 「不便[ふべん]で」.",
+    "quickAnswer": "Kata sifat-な 「不便[ふべん]」 menyambung sebab-akibat dengan 「で」 → 「不便[ふべん]で」.",
+    "optionExplains": [
+      "Salah konjugasi: Akhiran くて hanya untuk kata sifat-い, bukan KS-な 不便[ふべん].",
+      "Benar: KS-な langsung diikuti で → 不便[ふべん]で ('karena tidak praktis, belanja jadi susah').",
+      "Salah sambungan: Tidak menyisipkan な sebelum で (不便[ふべん]なで salah).",
+      "Salah sambungan: Sebelum ので, KS-な wajib memakai な (不便[ふべん]なので), tidak bisa langsung 不便[ふべん]ので."
+    ]
   },
   {
     "id": "b39-62",
@@ -2045,7 +2472,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda penyebab kejadian diikuti partikel 「で」 (bukan なで atau ので): 「地震[じしん]で」."
+    "explain": "Kata benda penyebab kejadian diikuti partikel 「で」 (bukan なで atau ので): 「地震[じしん]で」.",
+    "quickAnswer": "Kata benda penyebab kejadian (地震) langsung diikuti partikel 「で」 → 「地震[じしん]で」.",
+    "optionExplains": [
+      "Salah partikel: Partikel sebab setelah kata benda adalah で (dengan tenten), bukan て.",
+      "Salah sambungan: Kata benda tidak menyisipkan な sebelum で (地震[じしん]なで salah).",
+      "Benar: Kata benda penyebab peristiwa/bencana langsung memakai partikel で → 地震[じしん]で.",
+      "Salah sambungan: Kata benda sebelum ので wajib memakai な (地震[じしん]なので) sebagai klausa, bukan langsung ので."
+    ]
   },
   {
     "id": "b39-63",
@@ -2078,7 +2512,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「火事[かじ]で」 menyatakan penyebab langsung dari terjadinya kejadian 「うちが 焼[や]けて しまいました」."
+    "explain": "「火事[かじ]で」 menyatakan penyebab langsung dari terjadinya kejadian 「うちが 焼[や]けて しまいました」.",
+    "quickAnswer": "Kata benda penyebab kejadian 「火事[かじ]」 langsung diikuti 「で」 → 「火事[かじ]で」.",
+    "optionExplains": [
+      "Salah partikel: Partikel sebab untuk kata benda adalah で, bukan て.",
+      "Salah sambungan: Tidak menyisipkan な antara kata benda dan で (火事[かじ]なで salah).",
+      "Salah partikel: Partikel に tidak menandai penyebab terjadinya kebakaran yang menghanguskan rumah sebelah.",
+      "Benar: Kata benda penyebab langsung disambung partikel で → 火事[かじ]で ('akibat kebakaran')."
+    ]
   },
   {
     "id": "b39-64",
@@ -2111,7 +2552,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Penyebab alami seperti bencana atau cuaca memakai 「N + で」: 「台風[たいふう]で」."
+    "explain": "Penyebab alami seperti bencana atau cuaca memakai 「N + で」: 「台風[たいふう]で」.",
+    "quickAnswer": "Kata benda penyebab bencana alam 「台風[たいふう]」 diikuti 「で」 → 「台風[たいふう]で」.",
+    "optionExplains": [
+      "Benar: Penyebab bencana/cuaca memakai N + で → 台風[たいふう]で ('akibat topan, banyak pohon tumbang').",
+      "Salah sambungan: Kata benda tidak memakai な sebelum で (台風[たいふう]なで salah).",
+      "Salah partikel: Partikel sebab adalah で, bukan て.",
+      "Salah partikel: Penyebab kejadian alam (pohon tumbang akibat topan) memakai で, bukan から."
+    ]
   },
   {
     "id": "b39-65",
@@ -2144,7 +2592,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda 「事故[じこ]」 langsung disambung dengan partikel 「で」 menjadi 「事故[じこ]で」."
+    "explain": "Kata benda 「事故[じこ]」 langsung disambung dengan partikel 「で」 menjadi 「事故[じこ]で」.",
+    "quickAnswer": "Kata benda penyebab kemacetan 「事故[じこ]」 langsung diikuti 「で」 → 「事故[じこ]で」.",
+    "optionExplains": [
+      "Salah sambungan: Tidak menyisipkan な sebelum で setelah kata benda (事故[じこ]なで salah).",
+      "Benar: Kata benda langsung diikuti partikel sebab で → 事故[じこ]で ('karena kecelakaan').",
+      "Salah sambungan: Kata benda sebelum ので wajib memakai な (事故[じこ]なので), bukan langsung ので.",
+      "Salah partikel: Partikel sebab untuk kata benda adalah で, bukan て."
+    ]
   },
   {
     "id": "b39-66",
@@ -2177,7 +2632,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebab-akibat 「～て」 terlarang diikuti keinginan 「～たい」, permintaan 「～てください」, atau ajakan 「～ましょう」. Gunakan 「から」 atau 「ので」."
+    "explain": "Sebab-akibat 「～て」 terlarang diikuti keinginan 「～たい」, permintaan 「～てください」, atau ajakan 「～ましょう」. Gunakan 「から」 atau 「ので」.",
+    "quickAnswer": "Sebab-akibat 「～て」 dilarang diikuti keinginan 「～たい」; wajib pakai 「から」 atau 「ので」.",
+    "optionExplains": [
+      "Salah aturan: Sebab-akibat ～て (渇[かわ]いて) tidak boleh diikuti ekspresi keinginan ～たい.",
+      "Salah aturan: Sebab-akibat ～て tidak boleh diikuti perintah/permintaan ～て ください.",
+      "Benar: Memakai 「～から」 (渇[かわ]いたから) sah diikuti keinginan 「飲[の]みたいです」.",
+      "Salah aturan: Sebab-akibat ～て tidak boleh diikuti ajakan ～ましょう."
+    ]
   },
   {
     "id": "b39-67",
@@ -2210,7 +2672,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Klausa belakang berupa perintah/permintaan 「～て ください」 tidak boleh didahului 「～て / ～くて / ～で」 sebab-akibat, melainkan harus memakai 「～ので」 atau 「～から」."
+    "explain": "Klausa belakang berupa perintah/permintaan 「～て ください」 tidak boleh didahului 「～て / ～くて / ～で」 sebab-akibat, melainkan harus memakai 「～ので」 atau 「～から」.",
+    "quickAnswer": "Di depan permintaan 「～て ください」 tidak boleh memakai ～て/～くて/～で; wajib 「～ので／から」.",
+    "optionExplains": [
+      "Salah aturan: Sebab-akibat ～で (複雑[ふくざつ]で) tidak boleh diikuti permintaan ～て ください.",
+      "Salah aturan: Sebab-akibat ～くて (小[ちい]さくて) tidak boleh diikuti permintaan ～て ください.",
+      "Salah aturan: Sebab-akibat ～て (降[ふ]って) tidak boleh diikuti permintaan ～て ください.",
+      "Benar: Memakai 「～ので」 (テストが あるので) tepat dan sopan sebelum permintaan 「早[はや]く 寝[ね]て ください」."
+    ]
   },
   {
     "id": "b39-68",
@@ -2243,7 +2712,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena klausa belakang adalah tawaran/ajakan 「つけましょうか」, kita wajib memakai 「～ので」 (atau 「～から」), bukan 「暑[あつ]くて」."
+    "explain": "Karena klausa belakang adalah tawaran/ajakan 「つけましょうか」, kita wajib memakai 「～ので」 (atau 「～から」), bukan 「暑[あつ]くて」.",
+    "quickAnswer": "Karena klausa belakang berupa tawaran/ajakan 「～ましょうか」, wajib memakai 「暑[あつ]いので」.",
+    "optionExplains": [
+      "Benar: Sebelum tawaran/ajakan ～ましょうか, alasan wajib memakai ので (atau から) → 暑[あつ]いので.",
+      "Salah aturan: Sebab-akibat ～くて (暑[あつ]くて) terlarang diikuti ajakan/tawaran ～ましょうか.",
+      "Salah konjugasi: Kata sifat-い 暑[あつ]い tidak pernah disambung dengan で (暑[あつ]いで salah).",
+      "Salah sambungan: Kata sifat-い langsung diikuti ので tanpa な (暑[あつ]いな ので salah)."
+    ]
   },
   {
     "id": "b39-69",
@@ -2276,7 +2752,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「悲[かな]しくて、泣[な]いて しまいました」 menyatakan reaksi perasaan/tindakan tak terkendali, sehingga pemakaian 「～くて」 tepat."
+    "explain": "「悲[かな]しくて、泣[な]いて しまいました」 menyatakan reaksi perasaan/tindakan tak terkendali, sehingga pemakaian 「～くて」 tepat.",
+    "quickAnswer": "「～て／～くて／～で」 sebab-akibat hanya sah jika akibatnya emosi/hasil tak terkendali, bukan kemauan.",
+    "optionExplains": [
+      "Salah aturan: Sebab ～で tidak boleh diikuti keinginan pembicara 「勉強[べんきょう]したいです」.",
+      "Benar: 「悲[かな]しくて、泣[な]いて しまいました」 berakibat reaksi emosi spontan yang tidak disengaja, sehingga ～くて tepat.",
+      "Salah aturan: Sebab ～くて tidak boleh diikuti permintaan 「買[か]って ください」.",
+      "Salah aturan: Sebab ～なくて tidak boleh diikuti ajakan 「乗[の]りましょう」."
+    ]
   },
   {
     "id": "b39-70",
@@ -2309,7 +2792,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Di depan permintaan izin 「～ても いいですか」, 「～くて」 dilarang. Kita harus memakai 「ので」 atau 「から」 (「暗[くら]いですから」)."
+    "explain": "Di depan permintaan izin 「～ても いいですか」, 「～くて」 dilarang. Kita harus memakai 「ので」 atau 「から」 (「暗[くら]いですから」).",
+    "quickAnswer": "Di depan permintaan izin 「～ても いいですか」, 「ので」 hanya bisa diganti 「から」 (暗[くら]いですから).",
+    "optionExplains": [
+      "Salah aturan: Di depan permintaan izin ～ても いいですか, sebab ～くて tidak boleh dipakai.",
+      "Salah konjugasi: Kata sifat-い 暗[くら]い tidak pernah disambung dengan で (暗[くら]いで salah).",
+      "Benar: 「～ですから」 (暗[くら]いですから) adalah bentuk alasan dengan から yang sah di depan permintaan izin.",
+      "Salah sambungan: Kata sifat-い langsung bertemu ので tanpa な (暗[くら]いな ので salah)."
+    ]
   },
   {
     "id": "b39-71",
@@ -2342,7 +2832,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja memakai Bentuk Biasa (辞書形) langsung sebelum 「ので」: 「用事[ようじ]が あるので」."
+    "explain": "Kata kerja memakai Bentuk Biasa (辞書形) langsung sebelum 「ので」: 「用事[ようじ]が あるので」.",
+    "quickAnswer": "Sebelum 「ので」, kata kerja memakai Bentuk Biasa (kamus) → 「あるので」.",
+    "optionExplains": [
+      "Salah konjugasi: ので tidak menempel pada stem-ます (ありので salah).",
+      "Salah konjugasi: ので tidak menempel pada bentuk-て (あってので salah).",
+      "Salah sambungan: Kata kerja tidak menyisipkan な sebelum ので (あるな ので salah).",
+      "Benar: Kata kerja bentuk kamus ある langsung disambung ke ので → 用事[ようじ]が あるので."
+    ]
   },
   {
     "id": "b39-72",
@@ -2375,7 +2872,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam pola Bab 39, 「ので」 umumnya menempel pada Bentuk Biasa (「なって いるので」)."
+    "explain": "Dalam pola Bab 39, 「ので」 umumnya menempel pada Bentuk Biasa (「なって いるので」).",
+    "quickAnswer": "Bentuk 「～ている」 sebelum 「ので」 memakai Bentuk Biasa → 「いるので」.",
+    "optionExplains": [
+      "Benar: Pola Bab 39 menyambungkan ので pada Bentuk Biasa (なって いるので).",
+      "Salah pola Bab 39: Bentuk sopan ます + ので jarang/bukan pola standar Bab 39 (standarnya bentuk biasa).",
+      "Salah sambungan: Kata kerja tidak menyisipkan な sebelum ので (いるな ので salah).",
+      "Salah konjugasi: ので tidak dapat menempel pada bentuk-て (いてので salah)."
+    ]
   },
   {
     "id": "b39-73",
@@ -2408,7 +2912,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja lampau dalam bentuk biasa + 「ので」 menjadi 「食[た]べたので」."
+    "explain": "Kata kerja lampau dalam bentuk biasa + 「ので」 menjadi 「食[た]べたので」.",
+    "quickAnswer": "Bentuk lampau biasa sebelum 「ので」 memakai V-た + ので → 「食[た]べたので」.",
+    "optionExplains": [
+      "Salah pola Bab 39: Pola baku Bab 39 memakai bentuk biasa lampau V-た, bukan bentuk sopan ました.",
+      "Benar: Bentuk biasa lampau 食[た]べた langsung diikuti ので → 食[た]べたので.",
+      "Salah sambungan: Bentuk lampau V-た tidak boleh disisipi な sebelum ので (食[た]べたな ので salah).",
+      "Salah konjugasi: Bentuk-て tidak bisa langsung disambung ke ので (食[た]べてので salah)."
+    ]
   },
   {
     "id": "b39-74",
@@ -2441,7 +2952,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif biasa V-ない langsung disambung dengan 「ので」: 「読[よ]めないので」."
+    "explain": "Bentuk negatif biasa V-ない langsung disambung dengan 「ので」: 「読[よ]めないので」.",
+    "quickAnswer": "Bentuk negatif biasa V-ない langsung disambung ke 「ので」 → 「読[よ]めないので」.",
+    "optionExplains": [
+      "Salah sambungan: Bentuk V-ない tidak boleh disisipi な sebelum ので.",
+      "Salah konjugasi: Bentuk なくて tidak dapat disambung lagi dengan ので.",
+      "Benar: Bentuk negatif biasa 読[よ]めない langsung diikuti ので → 読[よ]めないので.",
+      "Salah pola Bab 39: Bentuk sopan ません tidak dipakai dalam pola dasar Bentuk Biasa + ので."
+    ]
   },
   {
     "id": "b39-75",
@@ -2474,7 +2992,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-い langsung diikuti 「ので」 tanpa な: 「頭[あたま]が 痛[いた]いので」."
+    "explain": "Kata sifat-い langsung diikuti 「ので」 tanpa な: 「頭[あたま]が 痛[いた]いので」.",
+    "quickAnswer": "Kata sifat-い 「痛[いた]い」 langsung diikuti 「ので」 tanpa な atau くて → 「痛[いた]いので」.",
+    "optionExplains": [
+      "Salah sambungan: KS-い tidak boleh memakai な sebelum ので (痛[いた]いな ので salah).",
+      "Salah konjugasi: Bentuk くて tidak boleh digabung dengan ので (痛[いた]くてので salah).",
+      "Salah bentuk: KS-い tidak pernah diikuti だ (痛[いた]だので salah).",
+      "Benar: KS-い langsung diikuti ので → 頭[あたま]が 痛[いた]いので."
+    ]
   },
   {
     "id": "b39-76",
@@ -2507,7 +3032,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk lampau biasa dari KS-い adalah 「～かった」, lalu langsung diikuti 「ので」 → 「忙[いそが]しかったので」."
+    "explain": "Bentuk lampau biasa dari KS-い adalah 「～かった」, lalu langsung diikuti 「ので」 → 「忙[いそが]しかったので」.",
+    "quickAnswer": "Bentuk lampau biasa KS-い adalah 「～かった」 + 「ので」 → 「忙[いそが]しかったので」.",
+    "optionExplains": [
+      "Benar: Bentuk lampau biasa KS-い 忙[いそが]しかった langsung diikuti ので → 忙[いそが]しかったので.",
+      "Salah konjugasi: KS-い lampau tidak memakai だった (忙[いそが]しいだったので salah).",
+      "Salah sambungan: KS-い tidak menyisipkan な sebelum ので.",
+      "Salah konjugasi: Bentuk くて tidak boleh digabung dengan ので."
+    ]
   },
   {
     "id": "b39-77",
@@ -2540,7 +3072,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "KS-な di depan 「ので」 wajib menyisipkan 「な」 (menggantikan だ): 「複雑[ふくざつ]なので」."
+    "explain": "KS-な di depan 「ので」 wajib menyisipkan 「な」 (menggantikan だ): 「複雑[ふくざつ]なので」.",
+    "quickAnswer": "Kata sifat-な sebelum 「ので」 wajib menyisipkan 「な」 → 「複雑[ふくざつ]なので」.",
+    "optionExplains": [
+      "Salah sambungan: KS-な tidak boleh langsung diikuti ので tanpa な (複雑[ふくざつ]ので salah).",
+      "Benar: KS-な bentuk kini wajib memakai な sebelum ので → 複雑[ふくざつ]なので.",
+      "Salah bentuk: Bentuk biasa だ harus berubah menjadi な di depan ので (複雑[ふくざつ]だので salah).",
+      "Salah sambungan: Bentuk-て で tidak boleh ditempatkan sebelum ので (atau 複雑[ふくざつ]での salah)."
+    ]
   },
   {
     "id": "b39-78",
@@ -2573,7 +3112,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata Benda di bentuk biasa kini + 「ので」 wajib memakai 「な」: 「病気[びょうき]なので」 (bukan 病気ので atau 病気だので)."
+    "explain": "Kata Benda di bentuk biasa kini + 「ので」 wajib memakai 「な」: 「病気[びょうき]なので」 (bukan 病気ので atau 病気だので).",
+    "quickAnswer": "Kata benda bentuk kini sebelum 「ので」 wajib memakai 「な」 → 「病気[びょうき]なので」.",
+    "optionExplains": [
+      "Salah sambungan: Kata benda tidak boleh langsung bertemu ので tanpa な (病気[びょうき]ので salah).",
+      "Salah bentuk: だ pada kata benda wajib berubah menjadi な sebelum ので (病気[びょうき]だので salah).",
+      "Benar: Kata benda bentuk kini wajib menyisipkan な sebelum ので → 病気[びょうき]なので.",
+      "Salah sambungan: Kata benda tidak memakai で sebelum ので (病気[びょうき]での salah)."
+    ]
   },
   {
     "id": "b39-79",
@@ -2606,7 +3152,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata Benda 「日曜日[にちようび]」 membutuhkan 「な」 sebelum 「ので」: 「日曜日[にちようび]なので」."
+    "explain": "Kata Benda 「日曜日[にちようび]」 membutuhkan 「な」 sebelum 「ので」: 「日曜日[にちようび]なので」.",
+    "quickAnswer": "Kata benda 「日曜日[にちようび]」 di depan 「ので」 wajib memakai 「な」 → 「日曜日[にちようび]なので」.",
+    "optionExplains": [
+      "Salah sambungan: Kata benda tidak bisa langsung disambung ke ので tanpa な.",
+      "Salah bentuk: だ tidak boleh dipakai sebelum ので; harus berubah ke な.",
+      "Salah sambungan: Kata benda tidak menyambung ke ので dengan で.",
+      "Benar: Kata benda + な + ので menghasilkan bentuk yang tepat → 日曜日[にちようび]なので."
+    ]
   },
   {
     "id": "b39-80",
@@ -2639,7 +3192,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk lampau (きのうは), Kata Benda/KS-な memakai bentuk biasa lampau 「～だった」 + 「ので」 → 「休日[きゅうじつ]だったので」."
+    "explain": "Untuk lampau (きのうは), Kata Benda/KS-な memakai bentuk biasa lampau 「～だった」 + 「ので」 → 「休日[きゅうじつ]だったので」.",
+    "quickAnswer": "Kata benda lampau sebelum 「ので」 memakai 「～だった」 + 「ので」 → 「休日[きゅうじつ]だったので」.",
+    "optionExplains": [
+      "Benar: Bentuk lampau biasa kata benda (休日[きゅうじつ]だった) langsung diikuti ので → 休日[きゅうじつ]だったので.",
+      "Salah konjugasi: Tidak boleh menggabungkan な + だった sebelum ので.",
+      "Salah kala: なので menyatakan kondisi sekarang (hari ini), sedangkan kalimat menyebut kemarin (きのうは).",
+      "Salah pola Bab 39: Pola baku Bab 39 memakai bentuk biasa だった, bukan bentuk sopan でした."
+    ]
   },
   {
     "id": "b39-81",
@@ -2671,7 +3231,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam Kaiwa Bab 39, Miller membuka percakapan dengan 「おはよう ございます。遅[おく]れて、すみません。」."
+    "explain": "Dalam Kaiwa Bab 39, Miller membuka percakapan dengan 「おはよう ございます。遅[おく]れて、すみません。」.",
+    "quickAnswer": "Di Kaiwa Bab 39, Miller membuka percakapan dengan meminta maaf terlambat: 「遅[おく]れて、すみません」.",
+    "optionExplains": [
+      "Salah situasi: お疲[つか]れさまでした adalah salam pulang kerja, bukan saat baru tiba terlambat.",
+      "Benar: Sesuai judul dan pembuka Kaiwa Bab 39, Miller berkata: 「おはよう ございます。遅[おく]れて、すみません。」",
+      "Salah isi dialog: Miller terlambat karena kecelakaan jalan, bukan pulang dari perjodohan.",
+      "Salah situasi: お先[さき]に 失礼[しつれい]します adalah salam pamit pulang duluan, bukan saat baru datang."
+    ]
   },
   {
     "id": "b39-82",
@@ -2703,7 +3270,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Saat melihat Miller datang terlambat, Kachou bertanya: 「どうしたんですか。」 ('Memangnya ada apa?')."
+    "explain": "Saat melihat Miller datang terlambat, Kachou bertanya: 「どうしたんですか。」 ('Memangnya ada apa?').",
+    "quickAnswer": "Kachou menanyakan apa yang terjadi pada Miller → 「どうしたんですか」.",
+    "optionExplains": [
+      "Salah konteks: 「どこへ 行[い]くんですか」 (mau pergi ke mana) tidak cocok saat Miller baru datang ke ruang rapat.",
+      "Salah konteks: 「だれと 来[き]たんですか」 (datang dengan siapa) tidak menanyakan alasan keterlambatan.",
+      "Benar: Saat melihat Miller terlambat, Kachou bertanya: 「どうしたんですか。」 ('Ada apa?').",
+      "Salah konteks: 「いくら かかりましたか」 (berapa biayanya) tidak relevan dengan keterlambatan Miller."
+    ]
   },
   {
     "id": "b39-83",
@@ -2735,7 +3309,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Miller menjelaskan bahwa di tengah jalan bus dan truk bertabrakan: 「途中[とちゅう]で バスと トラックが ぶつかって」."
+    "explain": "Miller menjelaskan bahwa di tengah jalan bus dan truk bertabrakan: 「途中[とちゅう]で バスと トラックが ぶつかって」.",
+    "quickAnswer": "Di jalan, bus bertabrakan dengan truk (トラック) sehingga lalu lintas macet total.",
+    "optionExplains": [
+      "Salah fakta dialog: Bukan sepeda yang bertabrakan dengan bus dalam penjelasan Miller.",
+      "Salah fakta dialog: Bukan taksi yang terlibat tabrakan dengan bus di Kaiwa Bab 39.",
+      "Salah fakta dialog: Kereta api tidak bertabrakan dengan bus di jalan raya dalam dialog ini.",
+      "Benar: Miller menjelaskan 「途中[とちゅう]で バスと トラックが ぶつかって、道路[どうろ]が ぜんぜん 動[うご]かなかったんです」."
+    ]
   },
   {
     "id": "b39-84",
@@ -2767,7 +3348,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Miller mengatakan: 「それで 駅[えき]まで 歩[ある]いたので、こんな 時間[じかん]に なって しまいました。」."
+    "explain": "Miller mengatakan: 「それで 駅[えき]まで 歩[ある]いたので、こんな 時間[じかん]に なって しまいました。」.",
+    "quickAnswer": "Karena jalan macet total, Miller berjalan kaki ke stasiun → 「駅[えき]まで 歩[ある]いて 来[き]ました」.",
+    "optionExplains": [
+      "Benar: Miller berkata 「それで 駅[えき]まで 歩[ある]いたので、こんな 時間[じかん]に なって しまいました」.",
+      "Salah fakta dialog: Ia tidak pindah naik taksi, melainkan berjalan kaki sampai stasiun.",
+      "Salah fakta dialog: Tidak ada mobil teman dalam cerita Miller di Kaiwa Bab 39.",
+      "Salah fakta dialog: Miller tetap datang ke rapat kantor, tidak pulang ke rumah."
+    ]
   },
   {
     "id": "b39-85",
@@ -2799,7 +3387,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Kachou merespons penuh perhatian: 「そうですか。それは 大変[たいへん]でしたね。けがは ありませんか。」 ('Tidak ada luka kan?')."
+    "explain": "Kachou merespons penuh perhatian: 「そうですか。それは 大変[たいへん]でしたね。けがは ありませんか。」 ('Tidak ada luka kan?').",
+    "quickAnswer": "Mendengar soal kecelakaan, Kachou khawatir dan bertanya 「けがは ありませんか」 (tidak ada luka?).",
+    "optionExplains": [
+      "Salah fakta dialog: Kachou tidak menanyakan biaya telepon Miller.",
+      "Benar: Kachou menunjukkan kepedulian: 「それは 大変[たいへん]でしたね。けがは ありませんか。」",
+      "Salah fakta dialog: Tidak ada pembahasan pengembalian ongkos bus di Kaiwa Bab 39.",
+      "Salah fakta dialog: Kachou tidak menanyakan apakah barang Miller hilang."
+    ]
   },
   {
     "id": "b39-86",
@@ -2831,7 +3426,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Miller bertanya dengan cemas: 「あのう、会議[かいぎ]は もう 始[はじ]まりましたか。」 ('Apakah rapatnya sudah dimulai?')."
+    "explain": "Miller bertanya dengan cemas: 「あのう、会議[かいぎ]は もう 始[はじ]まりましたか。」 ('Apakah rapatnya sudah dimulai?').",
+    "quickAnswer": "Miller bertanya dengan cemas apakah rapat sudah dimulai → 「もう 始[はじ]まりましたか」.",
+    "optionExplains": [
+      "Salah fakta dialog: Miller berharap rapat belum dimulai, bukan menanyakan apakah sudah selesai.",
+      "Salah fakta dialog: Miller tidak bertanya apakah rapat dibatalkan.",
+      "Benar: Miller bertanya: 「あのう、会議[かいぎ]は もう 始[はじ]まりましたか。」",
+      "Salah konteks: 決[き]まりましたか ('apakah sudah diputuskan') bukan pertanyaan awal Miller soal rapat."
+    ]
   },
   {
     "id": "b39-87",
@@ -2863,7 +3465,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kachou menjawab: 「いいえ、今日[きょう]は みんな 電車[でんしゃ]が 遅[おく]れているので、あと 10分[じゅっぷん] してから 始[はじ]める 予定[よてい]です。」."
+    "explain": "Kachou menjawab: 「いいえ、今日[きょう]は みんな 電車[でんしゃ]が 遅[おく]れているので、あと 10分[じゅっぷん] してから 始[はじ]める 予定[よてい]です。」.",
+    "quickAnswer": "Rapat ditunda 10 menit karena hari itu kereta semua orang terlambat → 「電車[でんしゃ]が 遅[おく]れて いるので」.",
+    "optionExplains": [
+      "Salah fakta dialog: AC ruang rapat tidak rusak dalam Kaiwa Bab 39.",
+      "Salah fakta dialog: Kachou tidak menyebut direktur (社長) belum datang.",
+      "Salah fakta dialog: Tidak ada kendala fotokopi materi rapat di dialog ini.",
+      "Benar: Kachou menjelaskan 「今日[きょう]は みんな 電車[でんしゃ]が 遅[おく]れているので、あと 10分[じゅっぷん] してから 始[はじ]める 予定[よてい]です」."
+    ]
   },
   {
     "id": "b39-88",
@@ -2895,7 +3504,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "Miller merasa lega dan berkata: 「ああ、安心[あんしん]しました。」."
+    "explain": "Miller merasa lega dan berkata: 「ああ、安心[あんしん]しました。」.",
+    "quickAnswer": "Mendengar rapat baru dimulai 10 menit lagi, Miller merasa lega → 「安心[あんしん]しました」.",
+    "optionExplains": [
+      "Benar: Miller langsung merasa lega dan berkata 「ああ、安心[あんしん]しました」.",
+      "Salah emosi: がっかりしました (kecewa) berlawanan dengan kelegaan Miller karena tidak ketinggalan rapat.",
+      "Salah kutipan: Reaksi eksplisit Miller di dialog adalah 「安心[あんしん]しました」, bukan kaget.",
+      "Salah emosi: Ia tidak menjadi malu karena rapat belum dimulai, melainkan lega."
+    ]
   },
   {
     "id": "b39-89",
@@ -2927,7 +3543,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena berjalan kaki ke stasiun dan berkeringat, Miller meminta izin: 「ちょっと 顔[かお]を 洗[あら]って 来[き]ても いいですか。」."
+    "explain": "Karena berjalan kaki ke stasiun dan berkeringat, Miller meminta izin: 「ちょっと 顔[かお]を 洗[あら]って 来[き]ても いいですか。」.",
+    "quickAnswer": "Karena berkeringat, Miller meminta izin mencuci muka sebentar → 「顔[かお]を 洗[あら]って 来[き]ても いいですか」.",
+    "optionExplains": [
+      "Salah fakta dialog: Miller tidak meminta izin minum air di dialog penutup.",
+      "Benar: Karena berkeringat (汗をかいてしまいました), Miller meminta izin 「ちょっと 顔[かお]を 洗[あら]って 来[き]ても いいですか」.",
+      "Salah fakta dialog: Ia tidak pergi membeli handuk di Kaiwa Bab 39.",
+      "Salah fakta dialog: Ia tidak meminta izin mengganti atau membeli kemeja."
+    ]
   },
   {
     "id": "b39-90",
@@ -2959,7 +3582,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "Kachou menutup percakapan dengan: 「ええ、どうぞ。じゃあ、会議室[かいぎしつ]で 待[ま]っていますよ。」."
+    "explain": "Kachou menutup percakapan dengan: 「ええ、どうぞ。じゃあ、会議室[かいぎしつ]で 待[ま]っていますよ。」.",
+    "quickAnswer": "Di akhir Kaiwa Bab 39, Kachou mengatakan menunggu di ruang rapat → 「会議室[かいぎしつ]」.",
+    "optionExplains": [
+      "Salah fakta dialog: Kachou tidak menunggu di depan resepsionis (フロント).",
+      "Salah fakta dialog: Bukan di pintu masuk kantor (事務所の入口).",
+      "Benar: Kachou menutup percakapan: 「ええ、どうぞ。じゃあ、会議室[かいぎしつ]で 待[ま]っていますよ。」",
+      "Salah fakta dialog: Tidak ada pertemuan di samping tangga dalam Kaiwa Bab 39."
+    ]
   },
   {
     "id": "b39-91",
@@ -2992,7 +3622,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「質問」 dibaca しつもん (質 = しつ tanpa tenten, 問 = もん)."
+    "explain": "「質問」 dibaca しつもん (質 = しつ tanpa tenten, 問 = もん).",
+    "quickAnswer": "「質問」 (pertanyaan) dibaca 「しつもん」.",
+    "optionExplains": [
+      "Salah bacaan: 問 pada 質問 dibaca もん, bukan もの.",
+      "Salah dakuten: 質 dibaca しつ tanpa tenten, bukan じつ.",
+      "Salah dakuten: つ pada しつ tidak memakai tenten (しづもん salah).",
+      "Benar: 「質問」 dibaca しつもん (質 = しつ, 問 = もん)."
+    ]
   },
   {
     "id": "b39-92",
@@ -3025,7 +3662,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「地震」 dibaca じしん (地 = じ dengan tenten, 震 = しん tanpa tenten)."
+    "explain": "「地震」 dibaca じしん (地 = じ dengan tenten, 震 = しん tanpa tenten).",
+    "quickAnswer": "「地震」 (gempa bumi) dibaca 「じしん」 (地 memakai tenten, 震 tanpa tenten).",
+    "optionExplains": [
+      "Benar: 「地震」 dibaca じしん (地 = じ, 震 = しん).",
+      "Salah dakuten: 地 pada 地震 dibaca じ dengan tenten, bukan ち.",
+      "Salah dakuten: 震 pada 地震 dibaca しん tanpa tenten, bukan じん.",
+      "Salah dakuten: Keduanya salah penempatan tenten; yang benar じしん."
+    ]
   },
   {
     "id": "b39-93",
@@ -3058,7 +3702,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "「複雑」 dibaca ふくざつ (複 = ふく, 雑 = ざつ dengan tenten)."
+    "explain": "「複雑」 dibaca ふくざつ (複 = ふく, 雑 = ざつ dengan tenten).",
+    "quickAnswer": "「複雑」 (rumit) dibaca 「ふくざつ」 (雑 memakai tenten ざつ).",
+    "optionExplains": [
+      "Salah dakuten: 雑 dalam 複雑 dibaca ざつ dengan tenten, bukan さつ.",
+      "Benar: 「複雑」 dibaca ふくざつ (複 = ふく, 雑 = ざつ).",
+      "Salah dakuten: 複 dibaca ふく tanpa tenten, bukan ふぐ.",
+      "Salah bunyi: 複 dibaca ふく, bukan ぷく (handakuten)."
+    ]
   },
   {
     "id": "b39-94",
@@ -3091,7 +3742,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "「邪魔」 dibaca じゃま (邪 = じゃ dengan tenten, 魔 = ま). Dipakai pada 「邪魔[じゃま]に なります」 atau 「お邪魔[じゃま]します」."
+    "explain": "「邪魔」 dibaca じゃま (邪 = じゃ dengan tenten, 魔 = ま). Dipakai pada 「邪魔[じゃま]に なります」 atau 「お邪魔[じゃま]します」.",
+    "quickAnswer": "「邪魔」 (mengganggu) dibaca 「じゃま」.",
+    "optionExplains": [
+      "Salah dakuten: 邪 dalam 邪魔 dibaca じゃ dengan tenten, bukan しゃ.",
+      "Salah bacaan: 魔 dibaca ま, bukan ば.",
+      "Benar: 「邪魔」 dibaca じゃま (邪 = じゃ, 魔 = ま).",
+      "Salah bacaan: やまた bukan bacaan untuk kanji 邪魔."
+    ]
   },
   {
     "id": "b39-95",
@@ -3124,7 +3782,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「遅刻」 dibaca ちこく (遅 = ち tanpa tenten, 刻 = こく tanpa tenten). Jangan tertukar dengan 時刻[じこく] (waktu)."
+    "explain": "「遅刻」 dibaca ちこく (遅 = ち tanpa tenten, 刻 = こく tanpa tenten). Jangan tertukar dengan 時刻[じこく] (waktu).",
+    "quickAnswer": "「遅刻」 (terlambat) dibaca 「ちこく」 (keduanya tanpa tenten).",
+    "optionExplains": [
+      "Salah bacaan: On'yomi 遅 adalah ち (bukan おそ); selain itu 刻 dibaca こく tanpa tenten.",
+      "Salah dakuten: 刻 dibaca こく tanpa tenten, bukan ごく.",
+      "Salah dakuten: 遅 dibaca ち tanpa tenten; じこく adalah bacaan 時刻 (waktu).",
+      "Benar: 「遅刻」 dibaca ちこく (遅 = ち, 刻 = こく)."
+    ]
   },
   {
     "id": "b39-96",
@@ -3157,7 +3822,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 0,
-    "explain": "「伺います」 dibaca うかがいます (berkunjung atau bertanya secara rendah hati)."
+    "explain": "「伺います」 dibaca うかがいます (berkunjung atau bertanya secara rendah hati).",
+    "quickAnswer": "Kanji 「伺います」 (berkunjung/bertanya hormat) dibaca 「うかがいます」.",
+    "optionExplains": [
+      "Benar: 「伺います」 dibaca うかがいます dan merupakan bentuk kenjougo dari 行く/聞く.",
+      "Salah bacaan: しかいます bukan bacaan kanji 伺います.",
+      "Salah bacaan: おこないます adalah bacaan untuk 行[おこな]います (menyelenggarakan), bukan 伺います.",
+      "Salah bacaan: あつめます adalah bacaan untuk 集[あつ]めます (mengumpulkan), bukan 伺います."
+    ]
   },
   {
     "id": "b39-97",
@@ -3190,7 +3862,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 1,
-    "explain": "Aturan wajib N4 Bab 39: Kata Benda dan KS-な bentuk kini TIDAK boleh memakai 「だ」 maupun langsung 「ので」, melainkan wajib memakai 「な + ので」 (「便利[べんり]なので」「雨[あめ]なので」)."
+    "explain": "Aturan wajib N4 Bab 39: Kata Benda dan KS-な bentuk kini TIDAK boleh memakai 「だ」 maupun langsung 「ので」, melainkan wajib memakai 「な + ので」 (「便利[べんり]なので」「雨[あめ]なので」).",
+    "quickAnswer": "Kata benda & KS-な bentuk kini wajib menyisipkan 「な」 sebelum 「ので」 → 「便利[べんり]なので／雨[あめ]なので」.",
+    "optionExplains": [
+      "Salah aturan: Kata benda dan KS-な tidak boleh langsung diikuti ので tanpa な.",
+      "Benar: Aturan wajib Bab 39: Kata benda dan KS-な bentuk kini memakai な + ので (便利[べんり]なので, 雨[あめ]なので).",
+      "Salah bentuk: Bentuk だ wajib berubah menjadi な sebelum ので (だので salah).",
+      "Salah konjugasi: 便利[べんり] adalah KS-な bukan KS-い (tidak ada 便利く), dan kata benda tidak memakai で sebelum ので."
+    ]
   },
   {
     "id": "b39-98",
@@ -3223,7 +3902,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 2,
-    "explain": "「～ませんか」 (ajakan) tidak boleh diletakkan di belakang sebab-akibat 「～て／～で」. Seharusnya memakai 「あしたは 日曜日[にちようび]なので、いっしょに 映画[えいが]を 見[み]ませんか」."
+    "explain": "「～ませんか」 (ajakan) tidak boleh diletakkan di belakang sebab-akibat 「～て／～で」. Seharusnya memakai 「あしたは 日曜日[にちようび]なので、いっしょに 映画[えいが]を 見[み]ませんか」.",
+    "quickAnswer": "Sebab-akibat 「～て／～で」 tidak boleh diikuti ajakan 「～ませんか」 → kalimat [2] SALAH.",
+    "optionExplains": [
+      "Salah pilihan (kalimat benar): Reaksi emosi びっくりしました boleh didahului sebab ～て (聞[き]いて).",
+      "Salah pilihan (kalimat benar): Hasil ketidaktahuan わかりませんでした sah didahului sebab KS-な ～で (複雑[ふくざつ]で).",
+      "Benar (kalimat yang SALAH): Ajakan 「見[み]ませんか」 terlarang memakai sebab ～で; harus 「日曜日[にちようび]なので」.",
+      "Salah pilihan (kalimat benar): Ketidakmampuan tak terkendali 出[で]られませんでした boleh didahului sebab ～て (降[ふ]って)."
+    ]
   },
   {
     "id": "b39-99",
@@ -3256,7 +3942,14 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja gerak melintasi tempat memakai partikel 「を」 (「道[みち]を 通[とお]ります」), sedangkan target jawaban memakai partikel 「に」 (「質問[しつもん]に 答[こた]えます」)."
+    "explain": "Kata kerja gerak melintasi tempat memakai partikel 「を」 (「道[みち]を 通[とお]ります」), sedangkan target jawaban memakai partikel 「に」 (「質問[しつもん]に 答[こた]えます」).",
+    "quickAnswer": "Melintasi jalan memakai 「道[みち]を 通[とお]ります」, menjawab pertanyaan memakai 「質問[しつもん]に 答[こた]えます」.",
+    "optionExplains": [
+      "Salah partikel: Keduanya terbalik; kata kerja gerak melintas memakai を dan target jawaban memakai に.",
+      "Salah partikel: 道[みち]が 通[とお]ります salah untuk subjek pelaku orang, dan 質問[しつもん]で salah untuk objek yang dijawab.",
+      "Salah partikel: Melintasi jalan memakai を (bukan で), dan menjawab pertanyaan memakai に (bukan を).",
+      "Benar: 「道[みち]を 通[とお]ります」 memakai を (lintasan gerak) dan 「質問[しつもん]に 答[こた]えます」 memakai に (target jawaban)."
+    ]
   },
   {
     "id": "b39-100",
@@ -3289,6 +3982,13 @@ window.MNN_N4_BANK[39] = [
       }
     ],
     "answer": 3,
-    "explain": "「来[き]ます」 (Gol III) berubah bacaannya menjadi 「来[き]て」 pada bentuk て dan 「来[こ]なくて」 pada bentuk なくて."
+    "explain": "「来[き]ます」 (Gol III) berubah bacaannya menjadi 「来[き]て」 pada bentuk て dan 「来[こ]なくて」 pada bentuk なくて.",
+    "quickAnswer": "「来[き]ます」 dibaca 「来[き]て」 pada bentuk-て, tetapi berubah menjadi 「来[こ]なくて」 pada bentuk なくて.",
+    "optionExplains": [
+      "Salah bacaan: Pada bentuk negatif なくて, kanji 来 dibaca こ (来[こ]なくて), bukan き.",
+      "Salah bacaan: Bentuk-て tetap dibaca き (来[き]て), sedangkan bentuk なくて dibaca こ (来[こ]なくて).",
+      "Salah bacaan: Bacaan く hanya dipakai untuk bentuk kamus 来[く]る, bukan bentuk て maupun なくて.",
+      "Benar: Konjugasi Gol. III 来[き]ます yang tepat adalah bentuk-て 来[き]て dan bentuk negatif 来[こ]なくて."
+    ]
   }
 ];

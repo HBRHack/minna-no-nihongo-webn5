@@ -32,7 +32,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "増[ふ]えます (Golongan II) berarti bertambah jumlahnya atau meningkat (intransitif, memakai partikel が)."
+    "explain": "増[ふ]えます (Golongan II) berarti bertambah jumlahnya atau meningkat (intransitif, memakai partikel が).",
+    "quickAnswer": "Jumlah orang asing bertambah/meningkat (外国人が) memakai 増えて います.",
+    "optionExplains": [
+      "Benar: 増[ふ]えます (bentuk-て: 増[ふ]えて) adalah verba intransitif Bab 43 yang berarti 'bertambah / meningkat'.",
+      "Salah: 減[へ]って berasal dari 減[へ]ります ('berkurang'), kebalikan dari konteks bertambah.",
+      "Salah: 切[き]れて berasal dari 切[き]れます ('putus/habis daya'), tidak dipakai untuk jumlah orang.",
+      "Salah: 取[と]れて berasal dari 取[と]れます ('lepas/copot'), tidak cocok dengan jumlah orang asing."
+    ]
   },
   {
     "id": "b43-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "輸出[ゆしゅつ]が 増[ふ]えました berarti ekspor meningkat/bertambah dibandingkan tahun lalu."
+    "explain": "輸出[ゆしゅつ]が 増[ふ]えました berarti ekspor meningkat/bertambah dibandingkan tahun lalu.",
+    "quickAnswer": "Ekspor mobil meningkat (輸出が) dibanding tahun lalu memakai 増えました.",
+    "optionExplains": [
+      "Salah: 下[さ]がりました berarti turun (suhu/harga/demam), tidak dipakai untuk volume ekspor yang bertambah.",
+      "Salah: 落[お]ちました berarti jatuh (benda/ujian), bukan meningkat.",
+      "Benar: 増[ふ]えました berarti bertambah/meningkat jumlahnya (輸出[ゆしゅつ]が 増[ふ]えました).",
+      "Salah: なくなりました berarti habis total/hilang, tidak cocok dengan perbandingan より."
+    ]
   },
   {
     "id": "b43-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "減[へ]ります (Golongan I) berarti berkurang atau menurun jumlahnya, merupakan antonim dari 増[ふ]えます."
+    "explain": "減[へ]ります (Golongan I) berarti berkurang atau menurun jumlahnya, merupakan antonim dari 増[ふ]えます.",
+    "quickAnswer": "Setelah musim panas berakhir, pembeli es krim berkurang → 減ります.",
+    "optionExplains": [
+      "Salah: 増[ふ]えます berarti bertambah, bertentangan dengan berakhirnya musim panas untuk penjualan es krim.",
+      "Benar: 減[へ]ります (Golongan I, intransitif) berarti berkurang jumlahnya, antonim dari 増[ふ]えます.",
+      "Salah: 取[と]れます berarti lepas/copot (kancing/pegangan).",
+      "Salah: 上[あ]がります berarti naik (harga/suhu), bukan berkurang."
+    ]
   },
   {
     "id": "b43-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "体重[たいじゅう]が 減[へ]りました berarti berat badan berkurang/turun sebanyak 3 kg."
+    "explain": "体重[たいじゅう]が 減[へ]りました berarti berat badan berkurang/turun sebanyak 3 kg.",
+    "quickAnswer": "Berat badan turun/berkurang 3 kg (体重が 3キロ) memakai 減りました.",
+    "optionExplains": [
+      "Salah: 切[き]れました berarti putus atau habis (tali/baterai), tidak dipakai untuk berat badan.",
+      "Salah: 取[と]れました berarti copot/lepas.",
+      "Salah: 上[あ]がりました berarti naik, bertentangan dengan hasil olahraga menurunkan berat badan.",
+      "Benar: 体重[たいじゅう]が 減[へ]りました adalah kolokasi tepat untuk menyatakan berat badan berkurang."
+    ]
   },
   {
     "id": "b43-05",
@@ -164,7 +192,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk 値段[ねだん] (harga), kata kerja yang tepat adalah 上[あ]がります (naik) dan 下[さ]がります (turun)."
+    "explain": "Untuk 値段[ねだん] (harga), kata kerja yang tepat adalah 上[あ]がります (naik) dan 下[さ]がります (turun).",
+    "quickAnswer": "Harga bahan pangan dan bensin naik (値段が) memakai 上がりました.",
+    "optionExplains": [
+      "Benar: Untuk 値段[ねだん] (harga), kata kerja yang tepat untuk 'naik' adalah 上[あ]がります.",
+      "Salah: 増[ふ]えました berarti bertambah kuantitas/jumlahnya, bukan naiknya angka harga.",
+      "Salah: 切[き]れました berarti putus/habis (tali/baterai).",
+      "Salah: 落[お]ちました berarti jatuh, tidak dipakai untuk kenaikan harga."
+    ]
   },
   {
     "id": "b43-06",
@@ -197,7 +232,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "熱[ねつ]が 上[あ]がります berarti demam atau suhu badan naik."
+    "explain": "熱[ねつ]が 上[あ]がります berarti demam atau suhu badan naik.",
+    "quickAnswer": "Demam naik tiba-tiba (熱が ～ きました) memakai 上がって.",
+    "optionExplains": [
+      "Salah: 下[さ]がって berarti turun; kena flu membuat suhu demam naik, bukan turun.",
+      "Benar: 熱[ねつ]が 上[あ]がって きました berarti suhu tubuh/demam mulai naik.",
+      "Salah: 減[へ]って berarti berkurang jumlahnya, tidak dipakai untuk demam.",
+      "Salah: なくなって berarti habis/hilang."
+    ]
   },
   {
     "id": "b43-07",
@@ -230,7 +272,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "気温[きおん]が 下[さ]がります berarti suhu udara turun (menjadi dingin)."
+    "explain": "気温[きおん]が 下[さ]がります berarti suhu udara turun (menjadi dingin).",
+    "quickAnswer": "Suhu udara malam hari turun (気温が) memakai 下がります.",
+    "optionExplains": [
+      "Salah: 取[と]れます berarti copot/lepas.",
+      "Salah: 切[き]れます berarti putus/habis.",
+      "Salah: 上[あ]がります berarti naik; pada malam hari suhu udara biasanya turun.",
+      "Benar: 気温[きおん]が 下[さ]がります berarti suhu udara turun menjadi lebih sejuk/dingin."
+    ]
   },
   {
     "id": "b43-08",
@@ -263,7 +312,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "熱[ねつ]が 下[さ]がりました berarti demamnya sudah turun."
+    "explain": "熱[ねつ]が 下[さ]がりました berarti demamnya sudah turun.",
+    "quickAnswer": "Setelah minum obat dan istirahat, demam akhirnya turun → 下がりました.",
+    "optionExplains": [
+      "Salah: 落[お]ちました berarti jatuh secara fisik (barang jatuh), bukan demam turun.",
+      "Salah: 切[き]れました berarti putus/habis daya.",
+      "Benar: 熱[ねつ]が 下[さ]がりました berarti demamnya sudah turun.",
+      "Salah: 増[ふ]えました berarti bertambah jumlahnya."
+    ]
   },
   {
     "id": "b43-09",
@@ -296,7 +352,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "ひもが 切[き]れます berarti tali putus (Golongan II, intransitif)."
+    "explain": "ひもが 切[き]れます berarti tali putus (Golongan II, intransitif).",
+    "quickAnswer": "Tali tas kertas putus karena berat (ひもが) memakai 切れて.",
+    "optionExplains": [
+      "Salah: 取[と]れて berarti lepas/copot (seperti kancing), sedangkan tali yang putus memakai 切[き]れます.",
+      "Benar: ひもが 切[き]れます (bentuk-て: 切[き]れて) berarti tali putus.",
+      "Salah: 減[へ]って berarti berkurang jumlahnya.",
+      "Salah: 下[さ]がって berarti turun (suhu/harga)."
+    ]
   },
   {
     "id": "b43-10",
@@ -329,7 +392,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "電池[でんち]が 切[き]れます berarti baterainya habis (daya terputus). Juga dipakai untuk 期限[きげん]が 切[き]れます (masa berlaku habis)."
+    "explain": "電池[でんち]が 切[き]れます berarti baterainya habis (daya terputus). Juga dipakai untuk 期限[きげん]が 切[き]れます (masa berlaku habis).",
+    "quickAnswer": "Baterai kamera habis (電池が ～ いました) memakai 切れて.",
+    "optionExplains": [
+      "Benar: 電池[でんち]が 切[き]れて います berarti daya baterainya habis/terputus.",
+      "Salah: 落[お]ちて berarti jatuh secara fisik dari atas ke bawah.",
+      "Salah: 取[と]れて berarti copot/lepas bagiannya, bukan habis dayanya.",
+      "Salah: 上[あ]がって berarti naik."
+    ]
   },
   {
     "id": "b43-11",
@@ -362,7 +432,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "ボタンが 取[と]れます berarti kancingnya lepas/copot (Golongan II, intransitif)."
+    "explain": "ボタンが 取[と]れます berarti kancingnya lepas/copot (Golongan II, intransitif).",
+    "quickAnswer": "Kancing jas lepas/copot (ボタンが) memakai kata kerja 取れて.",
+    "optionExplains": [
+      "Salah: 切[き]れて dipakai untuk tali/benang putus atau baterai habis, bukan kancing yang lepas.",
+      "Salah: 減[へ]って berarti berkurang jumlahnya.",
+      "Benar: ボタンが 取[と]れます (bentuk-て: 取[と]れて) berarti kancingnya lepas/copot.",
+      "Salah: 増[ふ]えて berarti bertambah."
+    ]
   },
   {
     "id": "b43-12",
@@ -395,7 +472,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "取[と]れます digunakan untuk bagian benda yang menempel lalu lepas/copot, seperti kancing atau pegangan."
+    "explain": "取[と]れます digunakan untuk bagian benda yang menempel lalu lepas/copot, seperti kancing atau pegangan.",
+    "quickAnswer": "Pegangan koper tua copot/lepas (持ち手が) memakai 取れて.",
+    "optionExplains": [
+      "Salah: 下[さ]がって berarti turun (suhu/harga).",
+      "Salah: なくなって berarti habis/lenyap persediaannya, bukan bagian barang yang lepas.",
+      "Salah: 上[あ]がって berarti naik.",
+      "Benar: 取[と]れて しまいました tepat untuk bagian yang menempel pada benda (pegangan/kancing) lalu copot."
+    ]
   },
   {
     "id": "b43-13",
@@ -428,7 +512,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "落[お]ちます (Golongan II, intransitif) berarti jatuh ke bawah."
+    "explain": "落[お]ちます (Golongan II, intransitif) berarti jatuh ke bawah.",
+    "quickAnswer": "Kunci jatuh ke jalan dari saku berlubang (かぎが 道に) memakai 落ちて.",
+    "optionExplains": [
+      "Benar: 落[お]ちます (bentuk-て: 落[お]ちて) adalah verba intransitif yang berarti jatuh ke bawah.",
+      "Salah: 切[き]れて berarti putus (tali) atau habis (baterai).",
+      "Salah: 取[と]れて berarti copot dari tempat menempelnya, bukan jatuh dari lubang saku.",
+      "Salah: 減[へ]って berarti berkurang."
+    ]
   },
   {
     "id": "b43-14",
@@ -461,7 +552,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "コップが 落[お]ちます berarti gelas jatuh dari meja."
+    "explain": "コップが 落[お]ちます berarti gelas jatuh dari meja.",
+    "quickAnswer": "Gelas di tepi meja akan jatuh karena angin (コップが) memakai 落ちます.",
+    "optionExplains": [
+      "Salah: 上[あ]がります berarti naik ke atas.",
+      "Salah: 増[ふ]えます berarti bertambah.",
+      "Benar: コップが 落[お]ちます berarti gelas jatuh dari tepi meja.",
+      "Salah: なくなります berarti habis/hilang persediaan."
+    ]
   },
   {
     "id": "b43-15",
@@ -494,7 +592,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "ガソリンが なくなります berarti bensinnya habis total."
+    "explain": "ガソリンが なくなります berarti bensinnya habis total.",
+    "quickAnswer": "Bensin mobil habis total (ガソリンが) memakai なくなって しまった.",
+    "optionExplains": [
+      "Salah: 取[と]れて berarti lepas/copot bagian benda.",
+      "Benar: ガソリンが なくなります (bentuk-て: なくなって) berarti bensin habis tak bersisa.",
+      "Salah: 落[お]ちて berarti jatuh.",
+      "Salah: 上[あ]がって berarti naik."
+    ]
   },
   {
     "id": "b43-16",
@@ -527,7 +632,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "紙[かみ]が なくなります berarti kertasnya habis (tidak tersisa lagi)."
+    "explain": "紙[かみ]が なくなります berarti kertasnya habis (tidak tersisa lagi).",
+    "quickAnswer": "Kertas printer habis sehingga tak bisa mencetak (紙が) memakai なくなって.",
+    "optionExplains": [
+      "Salah: 切[き]れて dipakai untuk tali/baterai/masa berlaku, bukan persediaan kertas.",
+      "Salah: 下[さ]がって berarti turun.",
+      "Salah: 取[と]れて berarti copot/lepas.",
+      "Benar: 紙[かみ]が なくなって berarti persediaan kertasnya habis."
+    ]
   },
   {
     "id": "b43-17",
@@ -560,7 +672,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "変[へん]な adalah kata sifat-な yang berarti aneh atau ganjil (変[へん]な 音[おと] = suara aneh)."
+    "explain": "変[へん]な adalah kata sifat-な yang berarti aneh atau ganjil (変[へん]な 音[おと] = suara aneh).",
+    "quickAnswer": "Suara aneh/ganjil dari dalam mesin (～音) memakai kata sifat-な 変な.",
+    "optionExplains": [
+      "Salah: 幸[しあわ]せな berarti bahagia, tidak cocok untuk suara mesin bermasalah.",
+      "Benar: 変[へん]な berarti aneh/ganjil (変[へん]な 音[おと] = suara aneh).",
+      "Salah: うまい berarti enak/mahir.",
+      "Salah: まずい berarti tidak enak rasanya."
+    ]
   },
   {
     "id": "b43-18",
@@ -593,7 +712,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "変[へん]です berarti aneh/ganjil (tanpa な jika diletakkan sebelum です)."
+    "explain": "変[へん]です berarti aneh/ganjil (tanpa な jika diletakkan sebelum です).",
+    "quickAnswer": "Bentuk pintu yang agak aneh/ganjil sebelum です memakai 変 (tanpa な).",
+    "optionExplains": [
+      "Benar: 変[へん]です (KS-な tanpa な sebelum です) berarti 'aneh / janggal'.",
+      "Salah: うまい berarti enak/terampil, tidak cocok untuk bentuk pintu.",
+      "Salah: 幸[しあわ]せ berarti bahagia.",
+      "Salah: つまらない berarti membosankan."
+    ]
   },
   {
     "id": "b43-19",
@@ -626,7 +752,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "幸[しあわ]せな adalah kata sifat-な yang berarti bahagia."
+    "explain": "幸[しあわ]せな adalah kata sifat-な yang berarti bahagia.",
+    "quickAnswer": "Hidup tertawa bersama keluarga adalah hal paling bahagia → 幸せな.",
+    "optionExplains": [
+      "Salah: 変[へん]な berarti aneh/ganjil.",
+      "Salah: まずい berarti tidak enak rasanya.",
+      "Salah: つまらない berarti membosankan.",
+      "Benar: 幸[しあわ]せな adalah kata sifat-な yang berarti 'bahagia', cocok dengan keluarga yang tertawa bersama."
+    ]
   },
   {
     "id": "b43-20",
@@ -659,7 +792,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "幸[しあわ]せです berarti bahagia (kata sifat-な membuang な sebelum です)."
+    "explain": "幸[しあわ]せです berarti bahagia (kata sifat-な membuang な sebelum です).",
+    "quickAnswer": "Dikelilingi keluarga penyayang → merasa bahagia (～です) memakai 幸せ.",
+    "optionExplains": [
+      "Salah: 変[へん] berarti aneh/ganjil.",
+      "Salah: つまらない berarti membosankan.",
+      "Benar: 幸[しあわ]せです berarti 'bahagia' (KS-な membuang な di depan です).",
+      "Salah: まずい berarti tidak enak rasanya."
+    ]
   },
   {
     "id": "b43-21",
@@ -692,7 +832,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "うまい adalah bentuk kasual (sering dipakai laki-laki atau dalam suasana santai) yang berarti enak/lezat seperti おいしい."
+    "explain": "うまい adalah bentuk kasual (sering dipakai laki-laki atau dalam suasana santai) yang berarti enak/lezat seperti おいしい.",
+    "quickAnswer": "Pujian santai 'enak/lezat!' untuk ramen memakai kata sifat-い うまい.",
+    "optionExplains": [
+      "Salah: まずい berarti tidak enak rasanya, bertentangan dengan balasan senang 「よかった」.",
+      "Benar: うまい adalah kata sifat-い kasual yang berarti 'enak / lezat'.",
+      "Salah: 変[へん]だ berarti aneh.",
+      "Salah: つまらない berarti membosankan."
+    ]
   },
   {
     "id": "b43-22",
@@ -725,7 +872,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "うまい memiliki dua makna utama di Bab 43: lezat (rasa makanan) dan pandai/terampil (kemampuan seperti 上手[じょうず])."
+    "explain": "うまい memiliki dua makna utama di Bab 43: lezat (rasa makanan) dan pandai/terampil (kemampuan seperti 上手[じょうず]).",
+    "quickAnswer": "Selain 'enak', kata yang berarti 'pandai/mahir' (料理も ～ し) adalah うまい.",
+    "optionExplains": [
+      "Salah: まずい berarti tidak enak/buruk, berlawanan dengan 上手[じょうず]です.",
+      "Salah: つまらない berarti membosankan.",
+      "Salah: 変[へん]だ berarti aneh.",
+      "Benar: うまい di Bab 43 bermakna 'enak' sekaligus 'pandai/terampil' (sejajar dengan 絵[え]を かくのも 上手[じょうず])."
+    ]
   },
   {
     "id": "b43-23",
@@ -758,7 +912,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "まずい (tidak enak rasanya) berubah menjadi まずく sebelum なります."
+    "explain": "まずい (tidak enak rasanya) berubah menjadi まずく sebelum なります.",
+    "quickAnswer": "Salah campur gula dan garam → sup jadi tidak enak → まずく なりました.",
+    "optionExplains": [
+      "Benar: まずい ('tidak enak') membuang い + く di depan なります → まずく なって しまいました.",
+      "Salah: うまく berarti menjadi enak/berhasil baik, terbalik dengan salah memasukkan garam dan gula.",
+      "Salah: 幸[しあわ]せに berarti menjadi bahagia, tidak cocok untuk rasa sup.",
+      "Salah: つまらなく berarti menjadi membosankan, bukan untuk rasa makanan."
+    ]
   },
   {
     "id": "b43-24",
@@ -791,7 +952,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "まずい berarti tidak enak rasanya, merupakan lawan kata dari おいしい / うまい."
+    "explain": "まずい berarti tidak enak rasanya, merupakan lawan kata dari おいしい / うまい.",
+    "quickAnswer": "Lawan kata dari おいしい / うまい (enak) adalah まずい (tidak enak).",
+    "optionExplains": [
+      "Salah: 変[へん]な berarti aneh (bukan antonim khusus rasa enak).",
+      "Salah: 幸[しあわ]せな berarti bahagia.",
+      "Benar: まずい berarti tidak enak rasanya, antonim langsung dari おいしい dan うまい.",
+      "Salah: つまらない berarti membosankan (antonim dari おもしろい)."
+    ]
   },
   {
     "id": "b43-25",
@@ -824,7 +992,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "つまらない berarti membosankan; bentuk て-nya adalah つまらなくて."
+    "explain": "つまらない berarti membosankan; bentuk て-nya adalah つまらなくて.",
+    "quickAnswer": "Film membosankan hingga tertidur di tengah cerita memakai つまらなくて.",
+    "optionExplains": [
+      "Salah: まずくて hanya dipakai untuk rasa makanan/minuman yang tidak enak, bukan cerita film.",
+      "Salah: うまくて berarti enak/mahir.",
+      "Salah: 幸[しあわ]せで berarti bahagia.",
+      "Benar: つまらない (bentuk-て: つまらなくて) berarti membosankan, cocok dengan tertidur di tengah film."
+    ]
   },
   {
     "id": "b43-26",
@@ -857,7 +1032,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "ガソリン berarti bensin (bahan bakar mobil/motor)."
+    "explain": "ガソリン berarti bensin (bahan bakar mobil/motor).",
+    "quickAnswer": "Mengisi bahan bakar mobil sebelum pergi jauh memakai kata ガソリン (bensin).",
+    "optionExplains": [
+      "Benar: ガソリン berarti bensin yang diisi ke kendaraan sebelum bepergian jauh.",
+      "Salah: バラ adalah bunga mawar.",
+      "Salah: せんす adalah kipas lipat tradisional Jepang.",
+      "Salah: 暖房[だんぼう] adalah pemanas ruangan."
+    ]
   },
   {
     "id": "b43-27",
@@ -890,7 +1072,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "火[ひ] berarti api (火[ひ]を 消[け]します = mematikan api)."
+    "explain": "火[ひ] berarti api (火[ひ]を 消[け]します = mematikan api).",
+    "quickAnswer": "Memastikan sudah mematikan api dapur (台所の ～ を 消した) memakai 火.",
+    "optionExplains": [
+      "Salah: バラ adalah bunga mawar, tidak 'dimatikan' (消[け]します).",
+      "Salah: せんす adalah kipas lipat.",
+      "Benar: 火[ひ] berarti api (火[ひ]を 消[け]します = mematikan api kompor sebelum keluar rumah).",
+      "Salah: ガソリン berarti bensin."
+    ]
   },
   {
     "id": "b43-28",
@@ -923,7 +1112,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "暖房[だんぼう] berarti pemanas ruangan (heater)."
+    "explain": "暖房[だんぼう] berarti pemanas ruangan (heater).",
+    "quickAnswer": "Menyalakan penghangat saat pagi musim dingin yang dingin memakai 暖房.",
+    "optionExplains": [
+      "Salah: せんす adalah kipas angin lipat untuk musim panas, bukan penghangat ruangan.",
+      "Benar: 暖房[だんぼう] berarti pemanas ruangan (heater) yang dinyalakan di musim dingin.",
+      "Salah: ガソリン adalah bensin kendaraan.",
+      "Salah: バラ adalah bunga mawar."
+    ]
   },
   {
     "id": "b43-29",
@@ -956,7 +1152,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "せんす (扇子) adalah kipas lipat tradisional Jepang yang bisa dilipat dan dibawa dalam tas."
+    "explain": "せんす (扇子) adalah kipas lipat tradisional Jepang yang bisa dilipat dan dibawa dalam tas.",
+    "quickAnswer": "Kipas lipat tradisional Jepang yang bisa masuk tas disebut せんす.",
+    "optionExplains": [
+      "Salah: 暖房[だんぼう] adalah pemanas ruangan untuk musim dingin.",
+      "Salah: バラ adalah bunga mawar.",
+      "Benar: せんす (扇子) adalah kipas lipat tradisional Jepang untuk musim panas.",
+      "Salah: 火[ひ] berarti api."
+    ]
   },
   {
     "id": "b43-30",
@@ -989,7 +1192,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "今[いま]にも sering berpasangan dengan 「V-ます + そうです」 untuk menekankan kejadian yang sudah hampir sekali terjadi."
+    "explain": "今[いま]にも sering berpasangan dengan 「V-ます + そうです」 untuk menekankan kejadian yang sudah hampir sekali terjadi.",
+    "quickAnswer": "Langit gelap dan hampir sekali turun hujan → keterangan 今にも + 降りそうです.",
+    "optionExplains": [
+      "Salah: わあ adalah kata seru kekaguman ('Wah!'), tidak mendampingi predikat hujan 降[ふ]りそうです.",
+      "Salah: なかなか berarti 'tidak kunjung/susah' (biasanya dengan bentuk negatif).",
+      "Salah: さっき berarti 'tadi' (lampau), tidak cocok dengan dugaan akan hujan 降[ふ]りそうです.",
+      "Benar: 今[いま]にも ('sebentar lagi / kapan saja bisa') selalu berpasangan dengan V-ます + そうです."
+    ]
   },
   {
     "id": "b43-31",
@@ -1022,7 +1232,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "わあ adalah seruan spontan ('Wah!') saat kagum atau terkejut melihat sesuatu."
+    "explain": "わあ adalah seruan spontan ('Wah!') saat kagum atau terkejut melihat sesuatu.",
+    "quickAnswer": "Kata seru kekaguman melihat sakura indah ('Wah!') adalah わあ.",
+    "optionExplains": [
+      "Salah: 今[いま]にも berarti 'hampir saja terjadi', bukan kata seru kekaguman.",
+      "Benar: わあ adalah kata seru spontan ('Wah!') saat kagum melihat sesuatu.",
+      "Salah: まずい berarti tidak enak rasanya.",
+      "Salah: 変[へん] berarti aneh."
+    ]
   },
   {
     "id": "b43-32",
@@ -1055,7 +1272,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "バラ berarti bunga mawar."
+    "explain": "バラ berarti bunga mawar.",
+    "quickAnswer": "Buket bunga mawar merah (赤い ～ の 花束) memakai kosakata バラ.",
+    "optionExplains": [
+      "Benar: バラ berarti bunga mawar (赤[あか]い バラの 花束[はなたば] = buket mawar merah).",
+      "Salah: せんす berarti kipas lipat.",
+      "Salah: ガソリン berarti bensin.",
+      "Salah: 暖房[だんぼう] berarti pemanas ruangan."
+    ]
   },
   {
     "id": "b43-33",
@@ -1088,7 +1312,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "元気[げんき]を 出[だ]します berarti membangkitkan semangat (元気[げんき]を 出[だ]してください = Semangat ya!)."
+    "explain": "元気[げんき]を 出[だ]します berarti membangkitkan semangat (元気[げんき]を 出[だ]してください = Semangat ya!).",
+    "quickAnswer": "Menyemangati teman yang sedih kalah lomba memakai 元気を 出して ください.",
+    "optionExplains": [
+      "Salah: 気[き]が 切[き]れて bukan ungkapan penyemangat (切[き]れます berarti putus/habis).",
+      "Salah: 力[ちから]が 落[お]ちて berarti tenaga melemah/merosot.",
+      "Salah: 熱[ねつ]が 上[あ]がって berarti demam naik.",
+      "Benar: 元気[げんき]を 出[だ]します (bentuk-て: 元気[げんき]を 出[だ]して) berarti membangkitkan semangat ('Semangat ya!')."
+    ]
   },
   {
     "id": "b43-34",
@@ -1121,7 +1352,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "元気[げんき]を 出[だ]します memakai partikel を dan kata kerja 出[だ]します (bentuk ajakan: 元気[げんき]を 出[だ]そう)."
+    "explain": "元気[げんき]を 出[だ]します memakai partikel を dan kata kerja 出[だ]します (bentuk ajakan: 元気[げんき]を 出[だ]そう).",
+    "quickAnswer": "Ungkapan ajakan penyemangat diri memakai を + 出します → 元気を 出そう.",
+    "optionExplains": [
+      "Salah: 元気[げんき]が 減[へ]ろう berarti 'mari kurangi semangat', bertolak belakang.",
+      "Benar: 元気[げんき]を 出[だ]します (bentuk ajakan: 元気[げんき]を 出[だ]そう) berarti 'ayo semangat!'.",
+      "Salah: 元気[げんき]が 取[と]れよう salah partikel dan salah verba (取[と]れます = copot).",
+      "Salah: 元気[げんき]を なくそう berarti 'mari hilangkan semangat'."
+    ]
   },
   {
     "id": "b43-35",
@@ -1153,7 +1391,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Pada Minna no Nihongo II Edisi 2 Bab 43, judul bacaannya menggunakan penyebutan netral 「鈴木[すずき]さんの 日記[にっき]」."
+    "explain": "Pada Minna no Nihongo II Edisi 2 Bab 43, judul bacaannya menggunakan penyebutan netral 「鈴木[すずき]さんの 日記[にっき]」.",
+    "quickAnswer": "Judul bacaan resmi Minna no Nihongo II Ed. 2 Bab 43 adalah 鈴木さんの 日記.",
+    "optionExplains": [
+      "Benar: Di Minna no Nihongo II Edisi 2 Bab 43, bacaannya berjudul 「鈴木[すずき]さんの 日記[にっき]」.",
+      "Salah: 田中[たなか]さんの 旅行[りょこう] bukan judul bacaan Bab 43.",
+      "Salah: 木村[きむら]さんの 手紙[てがみ] bukan judul bacaan Bab 43.",
+      "Salah: 佐藤[さとう]さんの 作文[さくぶん] bukan judul bacaan Bab 43."
+    ]
   },
   {
     "id": "b43-36",
@@ -1186,7 +1431,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan kesan visual 'hampir saja terjadi', buang 「ます」 dari kata kerja lalu tambahkan 「そうです」: 折[お]れます → 折[お]れそうです."
+    "explain": "Untuk menyatakan kesan visual 'hampir saja terjadi', buang 「ます」 dari kata kerja lalu tambahkan 「そうです」: 折[お]れます → 折[お]れそうです.",
+    "quickAnswer": "Dugaan visual 'hampir patah' (折れます) = akar V-ます + そうです → 折れそうです.",
+    "optionExplains": [
+      "Salah: 折[お]れるそうです (bentuk kamus + そうです) bermakna kabar berita ('katanya akan patah'), bukan penglihatan langsung.",
+      "Salah: 折[お]れてそうです salah memakai bentuk-て sebelum そうです.",
+      "Benar: Dugaan visual langsung memakai akar V-ます + そうです → 折[お]れそうです ('tampak hampir patah').",
+      "Salah: 折[お]れましたそうです salah menggabungkan bentuk sopan lampau dengan そうです."
+    ]
   },
   {
     "id": "b43-37",
@@ -1219,7 +1471,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "落[お]ちます (Golongan II) membuang 「ます」 menjadi 落[お]ち + そうです = 落[お]ちそうです (tampak hampir jatuh)."
+    "explain": "落[お]ちます (Golongan II) membuang 「ます」 menjadi 落[お]ち + そうです = 落[お]ちそうです (tampak hampir jatuh).",
+    "quickAnswer": "Barang tampak hampir jatuh (落ちます) → akar 落ち + そうです = 落ちそうです.",
+    "optionExplains": [
+      "Benar: 落[お]ちます membuang ます lalu ditambah そうです → 落[お]ちそうです ('tampak hampir jatuh').",
+      "Salah: 落[お]ちるそうです bermakna kabar dari orang lain ('katanya akan jatuh'), bukan melihat tas penuh langsung.",
+      "Salah: 落[お]ちますそうです salah karena akhiran ます harus dibuang sebelum そうです.",
+      "Salah: 落[お]ちてそうです salah memakai bentuk-て sebelum そうです."
+    ]
   },
   {
     "id": "b43-38",
@@ -1252,7 +1511,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "咲[さ]きます (Golongan I) membuang 「ます」 menjadi 咲[さ]き + そうです = 咲[さ]きそうです (kelihatannya sebentar lagi mekar)."
+    "explain": "咲[さ]きます (Golongan I) membuang 「ます」 menjadi 咲[さ]き + そうです = 咲[さ]きそうです (kelihatannya sebentar lagi mekar).",
+    "quickAnswer": "Kuncup besar → sebentar lagi mekar (咲きます) = akar 咲き + そうです → 咲きそうです.",
+    "optionExplains": [
+      "Salah: 咲[さ]くそうです adalah kabar berita ('katanya mekar'), bukan kesan dari melihat kuncup bunga langsung.",
+      "Salah: 咲[さ]いてそうです salah menyambung bentuk-て dengan そうです.",
+      "Salah: 咲[さ]いたそうです bermakna kabar berita lampau ('katanya sudah mekar'), bertentangan dengan もうすぐ.",
+      "Benar: 咲[さ]きます membuang ます menjadi 咲[さ]きそうです ('kelihatannya sebentar lagi mekar')."
+    ]
   },
   {
     "id": "b43-39",
@@ -1285,7 +1551,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "泣[な]きます menjadi 泣[な]きそうです (kelihatannya sebentar lagi akan menangis)."
+    "explain": "泣[な]きます menjadi 泣[な]きそうです (kelihatannya sebentar lagi akan menangis).",
+    "quickAnswer": "Wajah bayi memerah → hampir menangis (泣きます) = 泣きそうです.",
+    "optionExplains": [
+      "Salah: 泣[な]くそうです bermakna kabar berita ('katanya menangis'), tidak cocok dengan 今[いま]にも.",
+      "Salah: 泣[な]きますそうです salah mempertahankan ます di depan そうです.",
+      "Benar: Akar V-ます dari 泣[な]きます adalah 泣[な]き → 泣[な]きそうです ('tampak hampir menangis').",
+      "Salah: 泣[な]いてそうです salah memakai bentuk-て."
+    ]
   },
   {
     "id": "b43-40",
@@ -1318,7 +1591,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "なくなります membuang 「ます」 menjadi なくなり + そうです = なくなりそうです (tampak hampir habis)."
+    "explain": "なくなります membuang 「ます」 menjadi なくなり + そうです = なくなりそうです (tampak hampir habis).",
+    "quickAnswer": "Jarum bensin di garis merah → hampir habis (なくなります) = なくなりそうです.",
+    "optionExplains": [
+      "Salah: なくなるそうです bermakna kabar berita ('katanya akan habis'), bukan pengamatan langsung meteran.",
+      "Benar: なくなります membuang ます menjadi なくなりそうです ('kelihatannya sebentar lagi habis').",
+      "Salah: なくなってそうです salah memakai bentuk-て sebelum そうです.",
+      "Salah: なくなりましたそうです salah mempertahankan bentuk sopan ました."
+    ]
   },
   {
     "id": "b43-41",
@@ -1351,7 +1631,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "壊[こわ]れます (Golongan II) menjadi 壊[こわ]れそうです (kelihatannya hampir rusak/roboh)."
+    "explain": "壊[こわ]れます (Golongan II) menjadi 壊[こわ]れそうです (kelihatannya hampir rusak/roboh).",
+    "quickAnswer": "Kursi goyang-goyang → tampak hampir rusak (壊れます) = 壊れそうです.",
+    "optionExplains": [
+      "Salah: 壊[こわ]れるそうです adalah kabar berita ('katanya rusak'), bukan kesan langsung melihat kursi goyang.",
+      "Salah: 壊[こわ]れてそうです salah memakai bentuk-て.",
+      "Benar: 壊[こわ]れます (Golongan II) membuang ます menjadi 壊[こわ]れそうです ('tampak hampir patah/rusak').",
+      "Salah: 壊[こわ]れますそうです salah mempertahankan ます."
+    ]
   },
   {
     "id": "b43-42",
@@ -1384,7 +1671,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "止[と]まります membuang 「ます」 menjadi 止[と]まりそうです (sebentar lagi hampir berhenti)."
+    "explain": "止[と]まります membuang 「ます」 menjadi 止[と]まりそうです (sebentar lagi hampir berhenti).",
+    "quickAnswer": "Jarum jam melambat → hampir berhenti (止まります) = 止まりそうです.",
+    "optionExplains": [
+      "Benar: 止[と]まります membuang ます menjadi 止[と]まりそうです ('kelihatannya hampir berhenti').",
+      "Salah: 止[と]まるそうです bermakna kabar dari orang lain, bukan pengamatan langsung bersama 今[いま]にも.",
+      "Salah: 止[と]まってそうです salah memakai bentuk-て.",
+      "Salah: 止[と]まったそうです bermakna kabar lampau ('katanya sudah berhenti')."
+    ]
   },
   {
     "id": "b43-43",
@@ -1417,7 +1711,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "遅[おく]れます menjadi 遅[おく]れそうです (kelihatannya akan terlambat)."
+    "explain": "遅[おく]れます menjadi 遅[おく]れそうです (kelihatannya akan terlambat).",
+    "quickAnswer": "Jalan macet → tampak akan terlambat (遅れます) = 遅れそうです.",
+    "optionExplains": [
+      "Salah: 遅[おく]れるそうです adalah informasi kabar berita ('katanya terlambat'), bukan perkiraan visual dari kemacetan.",
+      "Salah: 遅[おく]れてそうです salah memakai bentuk-て.",
+      "Salah: 遅[おく]れますそうです salah mempertahankan ます.",
+      "Benar: 遅[おく]れます membuang ます menjadi 遅[おく]れそうです ('tampaknya akan terlambat')."
+    ]
   },
   {
     "id": "b43-44",
@@ -1450,7 +1751,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "倒[たお]れます (Golongan II) menjadi 倒[たお]れそうです (tampak hampir tumbang)."
+    "explain": "倒[たお]れます (Golongan II) menjadi 倒[たお]れそうです (tampak hampir tumbang).",
+    "quickAnswer": "Pohon miring tertiup angin → hampir tumbang (倒れます) = 倒れそうです.",
+    "optionExplains": [
+      "Salah: 倒[たお]れるそうです bermakna kabar dari sumber lain ('katanya tumbang'), bukan melihat langsung.",
+      "Benar: 倒[たお]れます (Golongan II) membuang ます menjadi 倒[たお]れそうです ('tampak hampir tumbang').",
+      "Salah: 倒[たお]れてそうです salah memakai bentuk-て.",
+      "Salah: 倒[たお]れたそうです bermakna kabar lampau ('katanya sudah tumbang')."
+    ]
   },
   {
     "id": "b43-45",
@@ -1483,7 +1791,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "消[き]えます menjadi 消[き]えそうです (kelihatannya sebentar lagi padam)."
+    "explain": "消[き]えます menjadi 消[き]えそうです (kelihatannya sebentar lagi padam).",
+    "quickAnswer": "Api lilin mengecil → sebentar lagi padam (消えます) = 消えそうです.",
+    "optionExplains": [
+      "Salah: 消[き]えるそうです bermakna kabar berita, tidak cocok dengan pengamatan langsung api mengecil dan もうすぐ.",
+      "Benar: 消[き]えます membuang ます menjadi 消[き]えそうです ('kelihatannya sebentar lagi padam').",
+      "Salah: 消[き]えてそうです salah memakai bentuk-て.",
+      "Salah: 消[き]えましたそうです salah mempertahankan bentuk sopan ました."
+    ]
   },
   {
     "id": "b43-46",
@@ -1516,7 +1831,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "切[き]れます menjadi 切[き]れそうです (kelihatannya kapan saja bisa putus)."
+    "explain": "切[き]れます menjadi 切[き]れそうです (kelihatannya kapan saja bisa putus).",
+    "quickAnswer": "Tali ditarik anjing → hampir putus (切れます) = 切れそうです.",
+    "optionExplains": [
+      "Salah: 切[き]れるそうです bermakna kabar berita, tidak sesuai konteks melihat langsung bersama 今[いま]にも.",
+      "Salah: 切[き]れてそうです salah memakai bentuk-て.",
+      "Benar: 切[き]れます membuang ます menjadi 切[き]れそうです ('tampak hampir putus').",
+      "Salah: 切[き]れますそうです salah mempertahankan ます."
+    ]
   },
   {
     "id": "b43-47",
@@ -1549,7 +1871,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い wajib membuang huruf 「い」 terakhir sebelum ditambah 「そうです」: おいしい → おいしそうです."
+    "explain": "Kata sifat-い wajib membuang huruf 「い」 terakhir sebelum ditambah 「そうです」: おいしい → おいしそうです.",
+    "quickAnswer": "KS-い + そうです wajib buang い terakhir → おいしい → おいしそう.",
+    "optionExplains": [
+      "Benar: Kata sifat-い membuang huruf い terakhir sebelum そうです → おいしそうです ('kelihatannya enak').",
+      "Salah: おいしいそう adalah bentuk hearsay ('katanya enak'), bukan kesan visual kue yang dilihat di meja.",
+      "Salah: おいしくそう salah mengubah い menjadi く.",
+      "Salah: おいしさそう salah menyisipkan さ (sisipan さ hanya untuk いい dan ない)."
+    ]
   },
   {
     "id": "b43-48",
@@ -1582,7 +1911,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "楽[たの]しい membuang 「い」 menjadi 楽[たの]し + そうです = 楽[たの]しそうです."
+    "explain": "楽[たの]しい membuang 「い」 menjadi 楽[たの]し + そうです = 楽[たの]しそうです.",
+    "quickAnswer": "KS-い 楽しい + そうです (buang い) → 楽しそう.",
+    "optionExplains": [
+      "Salah: 楽[たの]しいそう berarti kabar dari orang lain ('katanya menyenangkan'), bukan kesan melihat mereka tertawa.",
+      "Salah: 楽[たの]しくそう salah mengubah い menjadi く.",
+      "Salah: 楽[たの]しさそう salah menyisipkan さ yang bukan aturan KS-い reguler.",
+      "Benar: 楽[たの]しい membuang い terakhir menjadi 楽[たの]しそうです ('kelihatannya menyenangkan')."
+    ]
   },
   {
     "id": "b43-49",
@@ -1615,7 +1951,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "重[おも]い membuang 「い」 menjadi 重[おも]そう (kelihatannya berat)."
+    "explain": "重[おも]い membuang 「い」 menjadi 重[おも]そう (kelihatannya berat).",
+    "quickAnswer": "KS-い 重い + そうです (buang い) → 重そう.",
+    "optionExplains": [
+      "Benar: 重[おも]い membuang い terakhir menjadi 重[おも]そうです ('kelihatannya berat').",
+      "Salah: 重[おも]いそう bermakna kabar ('katanya berat'), bukan kesan saat melihat kotak kardus.",
+      "Salah: 重[おも]くそう salah mengubah い menjadi く.",
+      "Salah: 重[おも]さそう salah menyisipkan さ (bukan kata いい atau ない)."
+    ]
   },
   {
     "id": "b43-50",
@@ -1648,7 +1991,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "寒[さむ]い membuang 「い」 menjadi 寒[さむ]そうです (kelihatannya dingin)."
+    "explain": "寒[さむ]い membuang 「い」 menjadi 寒[さむ]そうです (kelihatannya dingin).",
+    "quickAnswer": "KS-い 寒い + そうです (buang い) → 寒そう.",
+    "optionExplains": [
+      "Salah: 寒[さむ]いそう berarti kabar berita ('katanya dingin'), bukan kesan melihat salju dan angin di luar.",
+      "Benar: 寒[さむ]い membuang い terakhir menjadi 寒[さむ]そうです ('kelihatannya dingin').",
+      "Salah: 寒[さむ]くそう salah mengubah い menjadi く.",
+      "Salah: 寒[さむ]さそう salah menambahkan sisipan さ."
+    ]
   },
   {
     "id": "b43-51",
@@ -1681,7 +2031,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "忙[いそが]しい membuang 「い」 terakhir menjadi 忙[いそが]しそうです (kelihatannya sibuk)."
+    "explain": "忙[いそが]しい membuang 「い」 terakhir menjadi 忙[いそが]しそうです (kelihatannya sibuk).",
+    "quickAnswer": "KS-い 忙しい + そうです (buang い) → 忙しそう.",
+    "optionExplains": [
+      "Salah: 忙[いそが]しいそう berarti kabar dari orang lain ('katanya sibuk'), bukan kesan melihat tumpukan berkas.",
+      "Salah: 忙[いそが]しくそう salah mengubah い menjadi く.",
+      "Salah: 忙[いそが]しさそう salah menyisipkan さ pada KS-い biasa.",
+      "Benar: 忙[いそが]しい membuang い menjadi 忙[いそが]しそうです ('kelihatannya sibuk')."
+    ]
   },
   {
     "id": "b43-52",
@@ -1714,7 +2071,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "高[たか]い membuang 「い」 menjadi 高[たか]そうです (kelihatannya mahal)."
+    "explain": "高[たか]い membuang 「い」 menjadi 高[たか]そうです (kelihatannya mahal).",
+    "quickAnswer": "KS-い 高い + そうです (buang い) → 高そう.",
+    "optionExplains": [
+      "Salah: 高[たか]いそう bermakna kabar berita ('katanya mahal'), bukan kesan melihat restoran mewah.",
+      "Salah: 高[たか]さそう salah menambahkan sisipan さ.",
+      "Benar: 高[たか]い membuang い terakhir menjadi 高[たか]そうです ('kelihatannya mahal').",
+      "Salah: 高[たか]くそう salah mengubah い menjadi く."
+    ]
   },
   {
     "id": "b43-53",
@@ -1747,7 +2111,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Perhatian! Kata sifat utuh 「つまらない」 bukan negasi; menurut kaidah 「～ない」 menjadi 「なさそう」, 「つまらない」 lazim berbentuk 「つまらなさそう」 (bisa juga 「つまらなそう」 dalam ragam lisan, namun bentuk baku JLPT N4 dari akhiran -ない adalah 「つまらなさそう」)."
+    "explain": "Perhatian! Kata sifat utuh 「つまらない」 bukan negasi; menurut kaidah 「～ない」 menjadi 「なさそう」, 「つまらない」 lazim berbentuk 「つまらなさそう」 (bisa juga 「つまらなそう」 dalam ragam lisan, namun bentuk baku JLPT N4 dari akhiran -ない adalah 「つまらなさそう」).",
+    "quickAnswer": "Akhiran -ない pada つまらない memakai kaidah baku JLPT N4 → つまらなさそう.",
+    "optionExplains": [
+      "Salah: つまらないそう bermakna kabar berita ('katanya membosankan'), bukan kesan melihat orang menguap.",
+      "Salah: つまらなくそう salah mengubah い menjadi く.",
+      "Benar: Bentuk baku JLPT N4 untuk akhiran -ない sebelum そうです menyisipkan さ → つまらなさそうです.",
+      "Salah: つまらなそう adalah variasi lisan, sedangkan kaidah standar JLPT N4 dari -ない memakai さ (つまらなさそう)."
+    ]
   },
   {
     "id": "b43-54",
@@ -1780,7 +2151,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-な wajib membuang 「な」 sebelum ditambah 「そうです」: 元気[げんき]な → 元気[げんき]そうです."
+    "explain": "Kata sifat-な wajib membuang 「な」 sebelum ditambah 「そうです」: 元気[げんき]な → 元気[げんき]そうです.",
+    "quickAnswer": "KS-な + そうです wajib buang な → 元気な → 元気そう.",
+    "optionExplains": [
+      "Salah: 元気[げんき]なそう salah mempertahankan な sebelum そうです.",
+      "Salah: 元気[げんき]さそう salah menyisipkan さ pada kata sifat-な.",
+      "Salah: 元気[げんき]だそう bermakna kabar berita ('katanya sehat'), bukan kesan melihat rona wajah.",
+      "Benar: KS-な membuang な sebelum そうです → 元気[げんき]そうです ('kelihatannya sehat/bersemangat')."
+    ]
   },
   {
     "id": "b43-55",
@@ -1813,7 +2191,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "暇[ひま]な membuang 「な」 menjadi 暇[ひま]そうです (kelihatannya sedang senggang)."
+    "explain": "暇[ひま]な membuang 「な」 menjadi 暇[ひま]そうです (kelihatannya sedang senggang).",
+    "quickAnswer": "KS-な 暇な + そうです (buang な) → 暇そう.",
+    "optionExplains": [
+      "Salah: 暇[ひま]なそう salah mempertahankan partikel な.",
+      "Benar: 暇[ひま]な membuang な menjadi 暇[ひま]そうです ('kelihatannya sedang senggang').",
+      "Salah: 暇[ひま]さそう salah menyisipkan さ pada KS-な.",
+      "Salah: 暇[ひま]だそう bermakna kabar ('katanya senggang'), bukan pengamatan langsung toko kosong."
+    ]
   },
   {
     "id": "b43-56",
@@ -1846,7 +2231,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "丈夫[じょうぶ]な membuang 「な」 menjadi 丈夫[じょうぶ]そうです (kelihatannya kuat/kokoh)."
+    "explain": "丈夫[じょうぶ]な membuang 「な」 menjadi 丈夫[じょうぶ]そうです (kelihatannya kuat/kokoh).",
+    "quickAnswer": "KS-な 丈夫な + そうです (buang な) → 丈夫そう.",
+    "optionExplains": [
+      "Benar: 丈夫[じょうぶ]な membuang な menjadi 丈夫[じょうぶ]そうです ('kelihatannya kuat/awet').",
+      "Salah: 丈夫[じょうぶ]なそう salah mempertahankan な di depan そうです.",
+      "Salah: 丈夫[じょうぶ]さそう salah menambahkan sisipan さ pada KS-な.",
+      "Salah: 丈夫[じょうぶ]だそう berarti kabar dari orang lain ('katanya kuat'), bukan kesan melihat kain tebal."
+    ]
   },
   {
     "id": "b43-57",
@@ -1879,7 +2271,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "幸[しあわ]せな membuang 「な」 menjadi 幸[しあわ]せそうです (kelihatannya bahagia)."
+    "explain": "幸[しあわ]せな membuang 「な」 menjadi 幸[しあわ]せそうです (kelihatannya bahagia).",
+    "quickAnswer": "KS-な 幸せな + そうです (buang な) → 幸せそう.",
+    "optionExplains": [
+      "Salah: 幸[しあわ]せなそう salah mempertahankan な.",
+      "Salah: 幸[しあわ]せさそう salah menyisipkan さ pada KS-な.",
+      "Salah: 幸[しあわ]せだそう adalah bentuk hearsay ('katanya bahagia'), bukan kesan melihat pasangan tertawa.",
+      "Benar: 幸[しあわ]せな membuang な menjadi 幸[しあわ]せそうです ('kelihatannya bahagia')."
+    ]
   },
   {
     "id": "b43-58",
@@ -1912,7 +2311,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "便利[べんり]な membuang 「な」 menjadi 便利[べんり]そうです (kelihatannya praktis)."
+    "explain": "便利[べんり]な membuang 「な」 menjadi 便利[べんり]そうです (kelihatannya praktis).",
+    "quickAnswer": "KS-な 便利な + そうです (buang な) → 便利そう.",
+    "optionExplains": [
+      "Salah: 便利[べんり]なそう salah mempertahankan な.",
+      "Salah: 便利[べんり]さそう salah menambahkan さ pada KS-な.",
+      "Benar: 便利[べんり]な membuang な menjadi 便利[べんり]そうです ('kelihatannya praktis').",
+      "Salah: 便利[べんり]だそう bermakna kabar berita ('katanya praktis'), bukan kesan visual fitur aplikasi."
+    ]
   },
   {
     "id": "b43-59",
@@ -1945,7 +2351,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "静[しず]かな membuang 「な」 menjadi 静[しず]かそうです (kelihatannya tenang)."
+    "explain": "静[しず]かな membuang 「な」 menjadi 静[しず]かそうです (kelihatannya tenang).",
+    "quickAnswer": "KS-な 静かな + そうです (buang な) → 静かそう.",
+    "optionExplains": [
+      "Benar: 静[しず]かな membuang な menjadi 静[しず]かそうです ('kelihatannya tenang').",
+      "Salah: 静[しず]かなそう salah mempertahankan な.",
+      "Salah: 静[しず]かさそう salah menyisipkan さ pada KS-な.",
+      "Salah: 静[しず]かだそう bermakna kabar berita ('katanya sepi'), bukan kesan melihat hotel di hutan."
+    ]
   },
   {
     "id": "b43-60",
@@ -1978,7 +2391,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Pengecualian wajib Bab 43: kata sifat 「いい」 menjadi 「よさそうです」 (BUKAN 「いそうです」)."
+    "explain": "Pengecualian wajib Bab 43: kata sifat 「いい」 menjadi 「よさそうです」 (BUKAN 「いそうです」).",
+    "quickAnswer": "Pengecualian wajib: KS-い 「いい」 + そうです menjadi 「よさそう」.",
+    "optionExplains": [
+      "Salah: いそう berasal dari kata kerja います ('tampak ada orang/hewan'), bukan dari いい.",
+      "Benar: Pengecualian wajib Bab 43: いい berubah menjadi よさそうです ('kelihatannya bagus').",
+      "Salah: いいそう bermakna kabar berita ('katanya bagus'), bukan kesan visual melihat contoh kalimat.",
+      "Salah: よそう lupa menyisipkan さ pada pengecualian いい."
+    ]
   },
   {
     "id": "b43-61",
@@ -2011,7 +2431,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "「天気が いい」 jika diubah menjadi kesan visual 'kelihatannya cuacanya bagus' adalah 「天気が よさそうです」."
+    "explain": "「天気が いい」 jika diubah menjadi kesan visual 'kelihatannya cuacanya bagus' adalah 「天気が よさそうです」.",
+    "quickAnswer": "Langit biru tak berawan → cuaca tampak bagus (いい) = 天気が よさそう.",
+    "optionExplains": [
+      "Salah: いそう adalah bentuk kata kerja います ('tampak ada'), bukan dari いい.",
+      "Salah: いいそう bermakna kabar ('katanya bagus'), bukan pengamatan langsung langit biru.",
+      "Salah: よくそう salah memakai bentuk keterangan よく.",
+      "Benar: 「天気が いい」 dalam bentuk kesan visual Bab 43 wajib memakai よさそうです."
+    ]
   },
   {
     "id": "b43-62",
@@ -2044,7 +2471,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "「いい」 memakai sisipan 「さ」 menjadi 「よさそうです」. Ingat juga bahwa 「いそうです」 berasal dari kata kerja 「います」 (tampak ada orang/hewan)!"
+    "explain": "「いい」 memakai sisipan 「さ」 menjadi 「よさそうです」. Ingat juga bahwa 「いそうです」 berasal dari kata kerja 「います」 (tampak ada orang/hewan)!",
+    "quickAnswer": "Sepatu tampak ringan dan bagus (いい) → 軽くて よさそう.",
+    "optionExplains": [
+      "Salah: いそう berasal dari います ('tampak ada'), bukan dari kata sifat いい.",
+      "Benar: Kata sifat いい berubah menjadi よさそうです dengan sisipan さ.",
+      "Salah: よそう kurang huruf sisipan さ yang wajib ada pada いい + そうです.",
+      "Salah: いいそう bermakna kabar dari orang lain ('katanya bagus')."
+    ]
   },
   {
     "id": "b43-63",
@@ -2077,7 +2511,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat 「いい」 menjadi 「よさそうです」 (sama seperti 「ない」 yang menjadi 「なさそうです」 dengan sisipan さ)."
+    "explain": "Kata sifat 「いい」 menjadi 「よさそうです」 (sama seperti 「ない」 yang menjadi 「なさそうです」 dengan sisipan さ).",
+    "quickAnswer": "Perubahan baku いい + ～そうです adalah よさそうです (dengan sisipan さ).",
+    "optionExplains": [
+      "Salah: いそうです berasal dari verba います ('kelihatannya ada'), bukan kata sifat いい.",
+      "Salah: いいそうです bermakna kabar berita ('katanya bagus'), bukan kesan visual.",
+      "Benar: いい menjadi よさそうです (pola khusus bersisipan さ, sejajar dengan ない → なさそうです).",
+      "Salah: よそうです tidak memiliki huruf sisipan さ yang wajib."
+    ]
   },
   {
     "id": "b43-64",
@@ -2110,7 +2551,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk bentuk negatif kata sifat-い + そうです: ubah ke bentuk negatif 「～くない」, lalu 「ない」 berubah menjadi 「なさそう」 → 「おいしく なさそうです」."
+    "explain": "Untuk bentuk negatif kata sifat-い + そうです: ubah ke bentuk negatif 「～くない」, lalu 「ない」 berubah menjadi 「なさそう」 → 「おいしく なさそうです」.",
+    "quickAnswer": "Negatif visual KS-い: おいしい → おいしくない → おいしく なさそう.",
+    "optionExplains": [
+      "Benar: Bentuk negatif KS-い + そうです mengubah akhiran ない menjadi なさそう → おいしく なさそうです.",
+      "Salah: おいしくないそう bermakna kabar berita ('katanya tidak enak'), bukan kesan melihat warna sup.",
+      "Salah: おいしそうない tidak gramatikal untuk menegasikan ～そうです.",
+      "Salah: おいしいじゃ なさそう salah karena KS-い tidak dinegasikan dengan じゃ."
+    ]
   },
   {
     "id": "b43-65",
@@ -2143,7 +2591,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan bahwa suatu aksi tampaknya TIDAK akan terjadi, gunakan 「V-ます + そうに ありません」 (atau そうも ありません): 「降[ふ]りそうに ありません」."
+    "explain": "Untuk menyatakan bahwa suatu aksi tampaknya TIDAK akan terjadi, gunakan 「V-ます + そうに ありません」 (atau そうも ありません): 「降[ふ]りそうに ありません」.",
+    "quickAnswer": "Negatif visual verba (V-ます + そうです) memakai V-ます + そうに ありません.",
+    "optionExplains": [
+      "Benar: Bentuk negatif dugaan visual kata kerja adalah 「V-ます + そうに ありません」 → 降[ふ]りそうに ありません.",
+      "Salah: 降[ふ]らなさそうです mencampur bentuk ない kata kerja dengan なさそう (bukan pola standar Bab 43).",
+      "Salah: 降[ふ]りないそうです salah menggabungkan akar ます dengan ない.",
+      "Salah: 降[ふ]りそうじゃ ありません tidak lazim untuk menegasikan aksi V-ます + そうです."
+    ]
   },
   {
     "id": "b43-66",
@@ -2176,7 +2631,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat 「ない」 (tidak ada) berubah dengan sisipan 「さ」 menjadi 「なさそうです」 (kelihatannya tidak ada)."
+    "explain": "Kata sifat 「ない」 (tidak ada) berubah dengan sisipan 「さ」 menjadi 「なさそうです」 (kelihatannya tidak ada).",
+    "quickAnswer": "Kesan visual dari ない ('tampaknya tidak ada') menjadi なさそうです.",
+    "optionExplains": [
+      "Salah: ないそうです bermakna kabar berita ('katanya tidak ada'), bukan kesan visual dari melihat kesibukan.",
+      "Salah: ありそうに ありません bermakna hampir mustahil terjadi (bentuk verba あります), kurang tepat dibanding ない → なさそうです untuk 'hari libur'.",
+      "Salah: なくそうです tidak gramatikal.",
+      "Benar: Kata sifat ない wajib disisipi さ menjadi なさそうです ('kelihatannya hampir tidak ada libur')."
+    ]
   },
   {
     "id": "b43-67",
@@ -2209,7 +2671,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif dari 「V-ます + そうです」 adalah 「V-ます + そうに ありません」 (atau そうも ありません)."
+    "explain": "Bentuk negatif dari 「V-ます + そうです」 adalah 「V-ます + そうに ありません」 (atau そうも ありません).",
+    "quickAnswer": "Negatif setelah akar kata kerja (動き) memakai そうに ありません.",
+    "optionExplains": [
+      "Salah: そうじゃ ありません bukan bentuk negatif baku untuk dugaan visual verba.",
+      "Benar: Akar V-ます + そうに ありません → 動[うご]きそうに ありません ('tampaknya tidak akan segera bergerak').",
+      "Salah: ないそうです tidak menempel ke akar kata kerja 動[うご]き.",
+      "Salah: なさそうです hanya dipakai setelah kata sifat-い/な (～く なさそう / ～じゃ なさそう), bukan langsung akar verba."
+    ]
   },
   {
     "id": "b43-68",
@@ -2242,7 +2711,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif KS-な + そうです adalah 「KS-な(-な) + じゃ／では なさそうです」 → 「元気[げんき]じゃ なさそうです」."
+    "explain": "Bentuk negatif KS-な + そうです adalah 「KS-な(-な) + じゃ／では なさそうです」 → 「元気[げんき]じゃ なさそうです」.",
+    "quickAnswer": "Negatif visual KS-な: 元気な → 元気じゃ なさそう.",
+    "optionExplains": [
+      "Salah: 元気[げんき]ないそう tidak gramatikal untuk kata sifat-な.",
+      "Salah: 元気[げんき]く なさそう salah mengkonjugasikan KS-な dengan akhiran く milik KS-い.",
+      "Benar: Bentuk negatif KS-な + そうです adalah 「KS-な(-な) + じゃ なさそうです」 → 元気[げんき]じゃ なさそう.",
+      "Salah: 元気[げんき]そうない tidak gramatikal."
+    ]
   },
   {
     "id": "b43-69",
@@ -2275,7 +2751,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "「～そう」 berfungsi seperti kata sifat-な saat menerangkan kata benda di belakangnya: 「おいしそうな パン」 (roti yang tampak enak)."
+    "explain": "「～そう」 berfungsi seperti kata sifat-な saat menerangkan kata benda di belakangnya: 「おいしそうな パン」 (roti yang tampak enak).",
+    "quickAnswer": "～そう berfungsi seperti KS-な saat menerangkan kata benda → おいしそうな パン.",
+    "optionExplains": [
+      "Salah: おいしそうの salah memakai の alih-alih な di depan kata benda パン.",
+      "Salah: おいしそうに memakai に yang hanya dipakai untuk menerangkan kata kerja, bukan kata benda.",
+      "Salah: おいしいそうな salah mempertahankan い sebelum そう.",
+      "Benar: Pola modifikator nomina Bab 43 adalah 「～そうな + N」 → おいしそうな パン."
+    ]
   },
   {
     "id": "b43-70",
@@ -2308,7 +2791,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Buang 「い」 dari うれしい lalu sambung dengan 「そうな + 顔[かお]」 → 「うれしそうな 顔[かお]」."
+    "explain": "Buang 「い」 dari うれしい lalu sambung dengan 「そうな + 顔[かお]」 → 「うれしそうな 顔[かお]」.",
+    "quickAnswer": "Menerangkan kata benda 顔 memakai ～そうな → うれしそうな 顔.",
+    "optionExplains": [
+      "Benar: Buang い dari うれしい lalu tambah そうな sebelum kata benda 顔[かお] → うれしそうな 顔[かお].",
+      "Salah: うれしいそうな salah mempertahankan huruf い sebelum そう.",
+      "Salah: うれしそうの salah memakai の; ～そう bertindak seperti KS-な sehingga memakai な.",
+      "Salah: うれしそうに memakai に yang dipakai sebelum kata kerja (misal 笑[わら]う), bukan kata benda 顔[かお]."
+    ]
   },
   {
     "id": "b43-71",
@@ -2341,7 +2831,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-な membuang 「な」 menjadi 丈夫[じょうぶ]そう, lalu memakai 「な」 sebelum kata benda: 「丈夫[じょうぶ]そうな 登山靴[とざんぐつ]」."
+    "explain": "KS-な membuang 「な」 menjadi 丈夫[じょうぶ]そう, lalu memakai 「な」 sebelum kata benda: 「丈夫[じょうぶ]そうな 登山靴[とざんぐつ]」.",
+    "quickAnswer": "KS-な 丈夫な membuang な dulu lalu ditambah そうな + N → 丈夫そうな.",
+    "optionExplains": [
+      "Salah: 丈夫[じょうぶ]なそうな salah karena な asli KS-な harus dibuang sebelum そう.",
+      "Salah: 丈夫[じょうぶ]そうの salah memakai の sebelum kata benda 登山靴[とざんぐつ].",
+      "Benar: 丈夫[じょうぶ]な → 丈夫[じょうぶ]そう + な + 登山靴[とざんぐつ] = 丈夫[じょうぶ]そうな 登山靴[とざんぐつ].",
+      "Salah: 丈夫[じょうぶ]そうに memakai に yang hanya menerangkan kata kerja."
+    ]
   },
   {
     "id": "b43-72",
@@ -2374,7 +2871,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena 「～そう」 berperilaku seperti KS-な, sebelum kata kerja ia memakai partikel 「に」: 「楽[たの]しそうに 遊[あそ]んでいます」 (bermain dengan tampak riang)."
+    "explain": "Karena 「～そう」 berperilaku seperti KS-な, sebelum kata kerja ia memakai partikel 「に」: 「楽[たの]しそうに 遊[あそ]んでいます」 (bermain dengan tampak riang).",
+    "quickAnswer": "Menerangkan kata kerja (遊んで います) memakai ～そうに → 楽しそうに.",
+    "optionExplains": [
+      "Salah: 楽[たの]しそうな hanya dipakai jika diikuti kata benda, bukan kata kerja 遊[あそ]んで います.",
+      "Benar: Karena ～そう bertindak seperti KS-な, sebelum kata kerja ia memakai partikel に → 楽[たの]しそうに.",
+      "Salah: 楽[たの]しそうの salah memakai partikel の.",
+      "Salah: 楽[たの]しそうで memakai で, bukan penghubung keterangan cara sebelum kata kerja."
+    ]
   },
   {
     "id": "b43-73",
@@ -2407,7 +2911,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "V-ます(tanpa ます) + そうな + N: 「今[いま]にも 落[お]ちそうな 古[ふる]い 看板[かんばん]」 (papan nama tua yang tampak hampir jatuh)."
+    "explain": "V-ます(tanpa ます) + そうな + N: 「今[いま]にも 落[お]ちそうな 古[ふる]い 看板[かんばん]」 (papan nama tua yang tampak hampir jatuh).",
+    "quickAnswer": "V-ます(tanpa ます) + そうな + N → 落ちそうな 古い 看板.",
+    "optionExplains": [
+      "Salah: 落[お]ちるそうな salah memakai bentuk kamus 落[お]ちる alih-alih akar V-ます.",
+      "Benar: Akar 落[お]ち + そうな + 名詞 → 落[お]ちそうな 古[ふる]い 看板[かんばん] ('papan tua yang tampak hampir jatuh').",
+      "Salah: 落[お]ちそうの salah memakai の sebelum kata benda.",
+      "Salah: 落[お]ちそうに memakai に yang hanya menerangkan kata kerja, bukan kata benda 看板[かんばん]."
+    ]
   },
   {
     "id": "b43-74",
@@ -2440,7 +2951,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "「V-て 来[き]ます」 berarti pergi ke suatu tempat untuk melakukan V sebentar lalu kembali ke tempat semula."
+    "explain": "「V-て 来[き]ます」 berarti pergi ke suatu tempat untuk melakukan V sebentar lalu kembali ke tempat semula.",
+    "quickAnswer": "Pergi membeli sebentar lalu kembali lagi memakai V-て 来ます → 買って 来ます.",
+    "optionExplains": [
+      "Benar: 「買[か]って 来[き]ます」 (V-て 来[き]ます) berarti pergi membeli minuman sebentar lalu kembali ke tempat semula.",
+      "Salah: 買[か]いに 来[き]ます berarti 'datang ke sini untuk membeli', arah pergerakannya menuju pembicara.",
+      "Salah: 買[か]うように 来[き]ます tidak gramatikal untuk arti pergi-kembali.",
+      "Salah: 買[か]いながら 来[き]ます berarti 'datang sambil membeli', salah makna."
+    ]
   },
   {
     "id": "b43-75",
@@ -2473,7 +2991,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "取[と]ります (mengambil) dalam bentuk て menjadi 取[と]って + 来[き]ます = 取[と]って 来[き]ます."
+    "explain": "取[と]ります (mengambil) dalam bentuk て menjadi 取[と]って + 来[き]ます = 取[と]って 来[き]ます.",
+    "quickAnswer": "Pergi mengambil sebentar lalu kembali: 取ります → 取って 来ます.",
+    "optionExplains": [
+      "Salah: 取[と]り 来[き]ます salah memakai akar ます tanpa bentuk-て.",
+      "Salah: 取[と]る 来[き]ます salah memakai bentuk kamus sebelum 来[き]ます.",
+      "Salah: 取[と]った 来[き]ます salah memakai bentuk-た sebelum 来[き]ます.",
+      "Benar: Bentuk-て 取[と]って + 来[き]ます berarti pergi mengambil buku catatan lalu kembali lagi."
+    ]
   },
   {
     "id": "b43-76",
@@ -2506,7 +3031,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "洗[あら]います menjadi bentuk て「洗[あら]って」 + 来[き]ます → pergi mencuci lalu kembali ke tempat lawan bicara menunggu."
+    "explain": "洗[あら]います menjadi bentuk て「洗[あら]って」 + 来[き]ます → pergi mencuci lalu kembali ke tempat lawan bicara menunggu.",
+    "quickAnswer": "Pergi mencuci tangan lalu kembali ke sini: 洗います → 洗って 来ます.",
+    "optionExplains": [
+      "Salah: 洗[あら]い 来[き]ます salah menggunakan akar ます alih-alih bentuk-て.",
+      "Salah: 洗[あら]う 来[き]ます salah memakai bentuk kamus.",
+      "Benar: 「洗[あら]って 来[き]ます」 menyatakan pergi mencuci tangan sebentar lalu kembali ke tempat lawan bicara menunggu.",
+      "Salah: 洗[あら]った 来[き]ます salah memakai bentuk-た."
+    ]
   },
   {
     "id": "b43-77",
@@ -2539,7 +3071,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola 「V-て 来[き]ます」 selalu mengandung arti pergi ke tempat lain untuk melakukan V, lalu kembali lagi ke tempat asal saat berbicara."
+    "explain": "Pola 「V-て 来[き]ます」 selalu mengandung arti pergi ke tempat lain untuk melakukan V, lalu kembali lagi ke tempat asal saat berbicara.",
+    "quickAnswer": "「買って 来ます」 selalu berarti pergi membeli ke tempat lain lalu kembali ke sini.",
+    "optionExplains": [
+      "Salah: V-て 来[き]ます tidak berarti langsung pulang dari stasiun, melainkan kembali ke tempat asal berbicara.",
+      "Salah: Pelakunya adalah pembicara sendiri yang pergi ke stasiun lalu kembali, bukan orang lain yang datang.",
+      "Benar: Pola 「V-て 来[き]ます」 bermakna pergi ke stasiun membeli tiket, lalu kembali lagi ke tempat asal.",
+      "Salah: Pembelian tiket dilakukan di stasiun (駅[えき]で), bukan di tempat sekarang sebelum berangkat."
+    ]
   },
   {
     "id": "b43-78",
@@ -2572,7 +3111,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena pembicara melihat langsung awan hitam dan memakai 「今[いま]にも」, gunakan dugaan visual Bab 43: 「降[ふ]りそうです」 (bukan 「降るそうです」)."
+    "explain": "Karena pembicara melihat langsung awan hitam dan memakai 「今[いま]にも」, gunakan dugaan visual Bab 43: 「降[ふ]りそうです」 (bukan 「降るそうです」).",
+    "quickAnswer": "Melihat awan hitam langsung (+ 今にも) → dugaan visual 降りそうです.",
+    "optionExplains": [
+      "Salah: 降[ふ]るそうです adalah kabar berita dari orang/media ('katanya hujan'), bertentangan dengan melihat awan dan 今[いま]にも.",
+      "Benar: Pengamatan visual langsung dengan 今[いま]にも wajib memakai V-ます + そうです → 降[ふ]りそうです.",
+      "Salah: 降[ふ]ったそうです bermakna kabar berita lampau ('katanya sudah turun hujan').",
+      "Salah: 降[ふ]ってそうです salah memakai bentuk-て sebelum そうです."
+    ]
   },
   {
     "id": "b43-79",
@@ -2605,7 +3151,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "「ニュースに よると」 (menurut berita) menandakan informasi tidak langsung/kabar berita, sehingga memakai bentuk kamus 「降[ふ]るそうです」 (katanya akan hujan), berbeda dengan visual 「降[ふ]りそうです」."
+    "explain": "「ニュースに よると」 (menurut berita) menandakan informasi tidak langsung/kabar berita, sehingga memakai bentuk kamus 「降[ふ]るそうです」 (katanya akan hujan), berbeda dengan visual 「降[ふ]りそうです」.",
+    "quickAnswer": "Berdasarkan berita (ニュースによると) → hearsay bentuk kamus + そうです = 降るそうです.",
+    "optionExplains": [
+      "Benar: 「ニュースに よると」 menandakan kabar berita (bukan melihat langsung), sehingga memakai V-普通形 + そうです → 降[ふ]るそうです.",
+      "Salah: 降[ふ]りそうです menyatakan kesan visual saat ini ('kelihatannya hampir hujan'), tidak cocok dengan ramalan berita besok.",
+      "Salah: 降[ふ]らそうです tidak gramatikal (mencampur akar negatif dengan そうです).",
+      "Salah: 降[ふ]れそうです berasal dari bentuk potensial 降[ふ]れる, tidak bermakna ramalan hujan."
+    ]
   },
   {
     "id": "b43-80",
@@ -2638,7 +3191,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "「V-ます + そうです」 (落[お]ちそうです) menyatakan kesan visual langsung saat ini. Tiga kalimat lain memakai bentuk kamus + そうです (kabar/informasi)."
+    "explain": "「V-ます + そうです」 (落[お]ちそうです) menyatakan kesan visual langsung saat ini. Tiga kalimat lain memakai bentuk kamus + そうです (kabar/informasi).",
+    "quickAnswer": "Kesan visual langsung memakai V-ます + そうです (落ちそうです), bukan V-辞書形 + そうです.",
+    "optionExplains": [
+      "Salah: 上[あ]がるそうです (bentuk kamus + そうです) adalah kabar/informasi ('katanya harga akan naik').",
+      "Salah: できるそうです (bentuk kamus + そうです) adalah kabar berita ('katanya tahun depan dibangun RS').",
+      "Salah: 出張[しゅっちょう]するそうです adalah informasi kabar rencana orang lain ('katanya akan dinas').",
+      "Benar: 落[お]ちそうです (akar V-ます + そうです) menyatakan pengamatan mata langsung terhadap gelas yang hampir jatuh."
+    ]
   },
   {
     "id": "b43-81",
@@ -2670,7 +3230,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Sesuai judul Kaiwa Bab 43 (「毎日[まいにち] 楽[たの]しそうです」), Ibu Tanaka memuji foto Hans yang tampak ceria setiap hari."
+    "explain": "Sesuai judul Kaiwa Bab 43 (「毎日[まいにち] 楽[たの]しそうです」), Ibu Tanaka memuji foto Hans yang tampak ceria setiap hari.",
+    "quickAnswer": "Judul dan kalimat Kaiwa Bab 43: Ibu Tanaka memuji 「毎日 楽しそうですね」.",
+    "optionExplains": [
+      "Benar: Ibu Tanaka memuji foto Hans dengan 「毎日[まいにち] 楽[たの]しそうですね」 ('tampak gembira setiap hari').",
+      "Salah: つまらなそうです berarti tampak membosankan, bertentangan dengan pujian 「いい 写真[しゃしん]ですね」.",
+      "Salah: 忙[いそが]しそうです berarti tampak sibuk, bukan komentar Ibu Tanaka di Kaiwa Bab 43.",
+      "Salah: 寂[さび]しそうです berarti tampak kesepian."
+    ]
   },
   {
     "id": "b43-82",
@@ -2702,7 +3269,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Pak Schmidt menjawab bahwa Hans sudah terbiasa (慣[な]れて) dengan SD di Jepang dan tampak mahir bermain sepak bola."
+    "explain": "Pak Schmidt menjawab bahwa Hans sudah terbiasa (慣[な]れて) dengan SD di Jepang dan tampak mahir bermain sepak bola.",
+    "quickAnswer": "Di Kaiwa Bab 43, Hans sudah terbiasa (慣れて) dengan SD di Jepang.",
+    "optionExplains": [
+      "Salah: 遅[おく]れて berarti terlambat, tidak sesuai dengan konteks Hans senang bermain bola.",
+      "Benar: Pak Schmidt menjawab putranya sudah terbiasa dengan SD Jepang (小学校[しょうがっこう]にも 慣[な]れて).",
+      "Salah: 困[こま]って berarti kesulitan.",
+      "Salah: 疲[つか]れて berarti kelelahan."
+    ]
   },
   {
     "id": "b43-83",
@@ -2734,7 +3308,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Ibu Tanaka berkata: 「本当[ほんとう]に 幸[しあわ]せそうな 顔[かお]を していますよ。」 (Wajahnya benar-benar tampak bahagia lho)."
+    "explain": "Ibu Tanaka berkata: 「本当[ほんとう]に 幸[しあわ]せそうな 顔[かお]を していますよ。」 (Wajahnya benar-benar tampak bahagia lho).",
+    "quickAnswer": "Pujian Ibu Tanaka melihat foto Hans: 「本当に 幸せそうな 顔を していますよ」.",
+    "optionExplains": [
+      "Salah: Ibu Tanaka tidak menyebut tampak pintar (頭[あたま]が よさそうな 顔[かお]).",
+      "Salah: Tidak menyebut wajah tampak mengantuk (眠[ねむ]そうな 顔[かお]).",
+      "Benar: Dalam Kaiwa Bab 43, Ibu Tanaka berkata 「本当[ほんとう]に 幸[しあわ]せそうな 顔[かお]を していますよ」.",
+      "Salah: Tidak memuji tubuh tampak kuat."
+    ]
   },
   {
     "id": "b43-84",
@@ -2766,7 +3347,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk kancing yang hampir copot/lepas, Ibu Tanaka menggunakan: 「上着[うわぎ]の ボタンが 取[と]れそうですよ。」"
+    "explain": "Untuk kancing yang hampir copot/lepas, Ibu Tanaka menggunakan: 「上着[うわぎ]の ボタンが 取[と]れそうですよ。」",
+    "quickAnswer": "Peringatan Ibu Tanaka tentang kancing jas Pak Schmidt: ボタンが 取れそうですよ.",
+    "optionExplains": [
+      "Salah: 落[お]ちそうです berarti hampir jatuh, sedangkan kancing yang lepas dari benangnya memakai 取[と]れます.",
+      "Salah: 減[へ]りそうです berarti hampir berkurang.",
+      "Salah: なくなりそうです berarti hampir habis.",
+      "Benar: Kancing yang hampir copot memakai 取[と]れます → 「ボタンが 取[と]れそうですよ」."
+    ]
   },
   {
     "id": "b43-85",
@@ -2798,7 +3386,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Pak Schmidt menjawab: 「糸[いと]が 今[いま]にも 切[き]れそうですね。」 (Benangnya kelihatannya kapan saja bisa putus ya)."
+    "explain": "Pak Schmidt menjawab: 「糸[いと]が 今[いま]にも 切[き]れそうですね。」 (Benangnya kelihatannya kapan saja bisa putus ya).",
+    "quickAnswer": "Reaksi Pak Schmidt melihat benang kancingnya: 糸が 今にも 切れそうですね.",
+    "optionExplains": [
+      "Salah: 増[ふ]えそうです berarti hampir bertambah, tidak masuk akal untuk benang kancing.",
+      "Benar: Benang yang hampir putus memakai 切[き]れます → 「糸[いと]が 今[いま]にも 切[き]れそうですね」.",
+      "Salah: 下[さ]がりそうです berarti hampir turun.",
+      "Salah: 消[き]えそうです berarti hampir padam/lenyap."
+    ]
   },
   {
     "id": "b43-86",
@@ -2830,7 +3425,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Ibu Tanaka melihat awan hitam lalu memperingatkan: 「今[いま]にも 雨[あめ]が 降[ふ]りそうですから、気[き]をつけて くださいね。」"
+    "explain": "Ibu Tanaka melihat awan hitam lalu memperingatkan: 「今[いま]にも 雨[あめ]が 降[ふ]りそうですから、気[き]をつけて くださいね。」",
+    "quickAnswer": "Melihat awan hitam di luar, Ibu Tanaka berkata 今にも 雨が 降りそうですから.",
+    "optionExplains": [
+      "Salah: 降[ふ]るそうですから menyatakan kabar berita, padahal Ibu Tanaka melihat awan hitam langsung.",
+      "Salah: 降[ふ]って いますから berarti 'sedang turun hujan', bertentangan dengan 今[いま]にも (hampir terjadi).",
+      "Benar: Dugaan visual melihat awan hitam langsung memakai V-ます + そうです → 降[ふ]りそうですから.",
+      "Salah: 降[ふ]りましたから berarti sudah turun hujan."
+    ]
   },
   {
     "id": "b43-87",
@@ -2862,7 +3464,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "Pak Schmidt pergi sebentar membeli kopi di mesin otomatis lalu kembali lagi: 「コーヒーを 買[か]って 来[き]ます。」"
+    "explain": "Pak Schmidt pergi sebentar membeli kopi di mesin otomatis lalu kembali lagi: 「コーヒーを 買[か]って 来[き]ます。」",
+    "quickAnswer": "Pergi beli kopi di mesin otomatis lalu kembali → 買って 来ます.",
+    "optionExplains": [
+      "Salah: 飲[の]んで みます berarti 'mencoba minum', bukan pergi membeli sebentar lalu kembali.",
+      "Salah: 買[か]って おきます berarti 'membeli untuk persiapan sebelumnya'.",
+      "Salah: 持[も]って 行[い]きます berarti 'membawa pergi'.",
+      "Benar: Pak Schmidt pergi sebentar membeli kopi lalu kembali ke kantor → 「コーヒーを 買[か]って 来[き]ます」."
+    ]
   },
   {
     "id": "b43-88",
@@ -2894,7 +3503,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Ibu Tanaka menjawab: 「ありがとうございます。じゃ、冷[つめ]たい コーヒーを お 願[ねが]いします。」"
+    "explain": "Ibu Tanaka menjawab: 「ありがとうございます。じゃ、冷[つめ]たい コーヒーを お 願[ねが]いします。」",
+    "quickAnswer": "Dalam Kaiwa Bab 43, Ibu Tanaka meminta kopi dingin (冷たい コーヒー).",
+    "optionExplains": [
+      "Benar: Ibu Tanaka menjawab 「じゃ、冷[つめ]たい コーヒーを お願[ねが]いします」.",
+      "Salah: Ibu Tanaka tidak meminta kopi hangat (温[あたた]かい コーヒー).",
+      "Salah: Ibu Tanaka tidak meminta teh dingin.",
+      "Salah: Ibu Tanaka menerima tawaran dan memesan kopi dingin."
+    ]
   },
   {
     "id": "b43-89",
@@ -2926,7 +3542,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Pak Schmidt berkata: 「友[とも]だちと サッカーを するのが うまそうに 見[み]えます。」"
+    "explain": "Pak Schmidt berkata: 「友[とも]だちと サッカーを するのが うまそうに 見[み]えます。」",
+    "quickAnswer": "Olahraga yang dimainkan Hans bersama teman-temannya di Kaiwa Bab 43 adalah sepak bola.",
+    "optionExplains": [
+      "Salah: Hans tidak bermain bisbol dalam dialog.",
+      "Salah: Hans tidak bermain tenis dalam dialog.",
+      "Benar: Pak Schmidt menyebut 「友[とも]だちと サッカーを するのが うまそうに 見[み]えます」 (sepak bola).",
+      "Salah: Hans tidak bermain renang dalam dialog."
+    ]
   },
   {
     "id": "b43-90",
@@ -2958,7 +3581,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "Ibu Tanaka memperingatkan Pak Schmidt karena melihat dari jendela awan di luar gelap dan sebentar lagi hampir turun hujan."
+    "explain": "Ibu Tanaka memperingatkan Pak Schmidt karena melihat dari jendela awan di luar gelap dan sebentar lagi hampir turun hujan.",
+    "quickAnswer": "Ibu Tanaka memperingatkan karena melihat awan hitam dan tampak hampir hujan.",
+    "optionExplains": [
+      "Salah: Kopi di mesin otomatis tidak habis.",
+      "Salah: Ibu Tanaka tidak memperingatkan soal jalan gelap yang susah dilalui.",
+      "Salah: Kancing jas Pak Schmidt baru hampir copot dan sudah disadari sebelumnya.",
+      "Benar: Alasan peringatan 「気[き]をつけて くださいね」 adalah awan gelap di luar yang tampak hampir hujan."
+    ]
   },
   {
     "id": "b43-91",
@@ -2991,7 +3621,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Kanji 「増」 dalam 「増[ふ]えます」 dibaca ふえます (Golongan II, bertambah)."
+    "explain": "Kanji 「増」 dalam 「増[ふ]えます」 dibaca ふえます (Golongan II, bertambah).",
+    "quickAnswer": "「増えます」 dibaca ふえます (kun'yomi dari 増 = ふ).",
+    "optionExplains": [
+      "Benar: 「増[ふ]えます」 dibaca ふえます (bertambah).",
+      "Salah: へります adalah bacaan untuk 減[へ]ります (berkurang).",
+      "Salah: そえます adalah bacaan untuk 添[そ]えます (menambahkan/melampirkan).",
+      "Salah: かえます adalah bacaan untuk 変[か]えます / 替[か]えます (mengubah/mengganti)."
+    ]
   },
   {
     "id": "b43-92",
@@ -3024,7 +3661,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Kanji 「減」 dalam 「減[へ]ります」 dibaca へります (on'yomi: ゲン)."
+    "explain": "Kanji 「減」 dalam 「減[へ]ります」 dibaca へります (on'yomi: ゲン).",
+    "quickAnswer": "「減ります」 dibaca へります (kun'yomi dari 減 = へ).",
+    "optionExplains": [
+      "Salah: ふります adalah bacaan untuk 降[ふ]ります (turun hujan/salju).",
+      "Benar: 「減[へ]ります」 dibaca へります (berkurang).",
+      "Salah: きれます adalah bacaan untuk 切[き]れます (putus/habis).",
+      "Salah: げります keliru menempelkan on'yomi ゲン pada kata kerja ber-okurigana."
+    ]
   },
   {
     "id": "b43-93",
@@ -3057,7 +3701,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "「上[あ]がります」 (あがります = naik) dan 「下[さ]がります」 (さがります = turun) adalah pasangan kata kerja intransitif Bab 43."
+    "explain": "「上[あ]がります」 (あがります = naik) dan 「下[さ]がります」 (さがります = turun) adalah pasangan kata kerja intransitif Bab 43.",
+    "quickAnswer": "「上がります」 dibaca あがります dan 「下がります」 dibaca さがります.",
+    "optionExplains": [
+      "Salah: のぼります・おります adalah bacaan untuk 登[のぼ]ります・降[お]ります (mendaki/turun kendaraan).",
+      "Salah: あげます・さげます adalah bentuk transitif 上[あ]げます・下[さ]げます (menaikkan/menurunkan).",
+      "Salah: うえります・したりります keliru memakai bacaan kata benda うえ/した.",
+      "Benar: 「上[あ]がります」 dibaca あがります dan 「下[さ]がります」 dibaca さがります."
+    ]
   },
   {
     "id": "b43-94",
@@ -3090,7 +3741,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "「切[き]れます」 dibaca きれます (putus/habis) dan 「取[と]れます」 dibaca とれます (lepas/copot)."
+    "explain": "「切[き]れます」 dibaca きれます (putus/habis) dan 「取[と]れます」 dibaca とれます (lepas/copot).",
+    "quickAnswer": "「切れます」 dibaca きれます dan 「取れます」 dibaca とれます.",
+    "optionExplains": [
+      "Benar: 「切[き]れます」 dibaca きれます dan 「取[と]れます」 dibaca とれます.",
+      "Salah: せつれます・しゅれます salah menggunakan on'yomi せつ/しゅ.",
+      "Salah: きります・とります adalah bentuk transitif 切[き]ります・取[と]ります (memotong/mengambil).",
+      "Salah: はなれます・はずれます adalah bacaan untuk 離[はな]れます・外[はず]れます."
+    ]
   },
   {
     "id": "b43-95",
@@ -3123,7 +3781,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "Kanji 「落」 dalam 「落[お]ちます」 dibaca おちます (intransitif, jatuh; sedangkan transitifnya 落[お]とします)."
+    "explain": "Kanji 「落」 dalam 「落[お]ちます」 dibaca おちます (intransitif, jatuh; sedangkan transitifnya 落[お]とします).",
+    "quickAnswer": "「落ちます」 dibaca おちます (kun'yomi intransitif dari 落).",
+    "optionExplains": [
+      "Salah: たちます adalah bacaan untuk 立[た]ちます (berdiri).",
+      "Benar: 「落[お]ちます」 dibaca おちます (jatuh).",
+      "Salah: らくちます salah mencampur on'yomi らく.",
+      "Salah: おとします adalah pasangan transitifnya: 落[お]とします (menjatuhkan)."
+    ]
   },
   {
     "id": "b43-96",
@@ -3156,7 +3821,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "「変[へん]な」 dibaca へんな (on'yomi: ヘン, artinya aneh/ganjil)."
+    "explain": "「変[へん]な」 dibaca へんな (on'yomi: ヘン, artinya aneh/ganjil).",
+    "quickAnswer": "「変な」 dibaca へんな (on'yomi dari 変 = ヘン).",
+    "optionExplains": [
+      "Salah: かわな keliru mengambil akar kun'yomi dari 変[か]わります.",
+      "Salah: べんな salah memberi tenten pada ヘ sehingga tertukar dengan 便[べん].",
+      "Benar: 「変[へん]な」 dibaca へんな (aneh/ganjil).",
+      "Salah: けんな salah konsonan awal (harusnya へん)."
+    ]
   },
   {
     "id": "b43-97",
@@ -3189,7 +3861,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 1,
-    "explain": "「幸[しあわ]せな」 dibaca しあわせな (bahagia) dan 「元気[げんき]」 dibaca げんき (sehat/semangat)."
+    "explain": "「幸[しあわ]せな」 dibaca しあわせな (bahagia) dan 「元気[げんき]」 dibaca げんき (sehat/semangat).",
+    "quickAnswer": "「幸せな」 dibaca しあわせな dan 「元気」 dibaca げんき.",
+    "optionExplains": [
+      "Salah: こうせな dan もとき keliru mencampur on'yomi コウ dan kun'yomi もと.",
+      "Benar: 「幸[しあわ]せな」 dibaca しあわせな dan 「元気[げんき]」 dibaca げんき.",
+      "Salah: さちわせな keliru memakai bacaan nama/kata benda さち pada 幸[しあわ]せ.",
+      "Salah: しあわな menghilangkan bunyi せ, dan げんぎ salah menambah tenten pada き."
+    ]
   },
   {
     "id": "b43-98",
@@ -3222,7 +3901,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 3,
-    "explain": "「いい」 wajib berubah menjadi 「よさそうです」 (bukan いそう). 「静[しず]かな」 wajib membuang な menjadi 「静[しず]かそうです」. Bentuk negatif visual 「おいしい」 adalah 「おいしく なさそうです」."
+    "explain": "「いい」 wajib berubah menjadi 「よさそうです」 (bukan いそう). 「静[しず]かな」 wajib membuang な menjadi 「静[しず]かそうです」. Bentuk negatif visual 「おいしい」 adalah 「おいしく なさそうです」.",
+    "quickAnswer": "いい → よさそう, KS-な buang な, negatif KS-い → ～く なさそう.",
+    "optionExplains": [
+      "Salah: いい wajib berubah menjadi よさそうですね, bukan いそうですね (yang berasal dari います).",
+      "Salah: 静[しず]かな wajib membuang な menjadi 静[しず]かそうです.",
+      "Salah: Bentuk negatif visual KS-い memakai なさそう → おいしく なさそうです (bukan おいしくないそう yang artinya kabar).",
+      "Benar: 「軽[かる]くて よさそうですね」 menerapkan pengecualian いい → よさそう dengan tepat."
+    ]
   },
   {
     "id": "b43-99",
@@ -3255,7 +3941,14 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 2,
-    "explain": "Pengamatan visual langsung kejadian yang hampir terjadi (apalagi bersama 「今[いま]にも」) wajib memakai akar 「V-ます + そうです」: 「落[お]ちそうです」."
+    "explain": "Pengamatan visual langsung kejadian yang hampir terjadi (apalagi bersama 「今[いま]にも」) wajib memakai akar 「V-ます + そうです」: 「落[お]ちそうです」.",
+    "quickAnswer": "Melihat pot bergoyang langsung (+ 今にも) → V-ます + そうです = 落ちそうです.",
+    "optionExplains": [
+      "Salah: 落[お]ちるそうです berarti kabar dari orang lain ('katanya akan jatuh'), bukan melihat langsung.",
+      "Salah: 落[お]ちたそうです berarti kabar lampau ('katanya sudah jatuh').",
+      "Benar: Melihat langsung kejadian yang hampir terjadi memakai V-ます + そうです → 落[お]ちそうです.",
+      "Salah: 落[お]ちてそうです salah memakai bentuk-て sebelum そうです."
+    ]
   },
   {
     "id": "b43-100",
@@ -3288,6 +3981,13 @@ window.MNN_N4_BANK[43] = [
       }
     ],
     "answer": 0,
-    "explain": "Opsi A benar sempurna (V-ます + そうです + V-て 来[き]ます). Opsi B salah karena KS-な tidak memakai さ (harus 親切[しんせつ]そう); Opsi C salah karena Kata Benda (日本人[にほんじん]) tidak bisa ditempeli kesan visual ～そうです; Opsi D salah karena な harus dibuang (大変[たいへん]そうです)."
+    "explain": "Opsi A benar sempurna (V-ます + そうです + V-て 来[き]ます). Opsi B salah karena KS-な tidak memakai さ (harus 親切[しんせつ]そう); Opsi C salah karena Kata Benda (日本人[にほんじん]) tidak bisa ditempeli kesan visual ～そうです; Opsi D salah karena な harus dibuang (大変[たいへん]そうです).",
+    "quickAnswer": "Kesan visual V-ます + そうです + pergi-kembali V-て 来ます adalah pasangan yang benar.",
+    "optionExplains": [
+      "Benar: 降[ふ]りそうです (dugaan visual) + 取[と]って 来[き]ます (pergi ambil lalu kembali) tepat secara tata bahasa.",
+      "Salah: KS-な 親切[しんせつ] tidak memakai sisipan さ (seharusnya 親切[しんせつ]そうです).",
+      "Salah: Kata benda (日本人[にほんじん]) tidak bisa langsung ditempeli kesan visual ～そうです.",
+      "Salah: KS-な 大変[たいへん]な wajib membuang な sebelum そうです (seharusnya 大変[たいへん]そうです)."
+    ]
   }
 ];

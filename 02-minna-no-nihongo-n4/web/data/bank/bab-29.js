@@ -32,7 +32,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「開[あ]きます」 adalah kata kerja intransitif (自動詞) yang berarti 'terbuka' (berpasangan dengan partikel が). Pasangan transitifnya adalah 「開[あ]けます」 (membuka)."
+    "explain": "「開[あ]きます」 adalah kata kerja intransitif (自動詞) yang berarti 'terbuka' (berpasangan dengan partikel が). Pasangan transitifnya adalah 「開[あ]けます」 (membuka).",
+    "quickAnswer": "開[あ]きます (intransitif + が) berarti 'terbuka', berbeda dengan transitif 開[あ]けます ('membuka' + を).",
+    "optionExplains": [
+      "Benar: ドアが 開[あ]きます memakai kata kerja intransitif yang berarti 'pintunya terbuka'.",
+      "Salah: 'Pintunya rusak' memakai kata kerja 壊[こわ]れます, bukan 開[あ]きます.",
+      "Salah: 'Membuka pintu' adalah makna transitif 開[あ]けます (memakai を), bukan 開[あ]きます.",
+      "Salah: 'Pintunya terkunci' memakai ungkapan かぎが 掛[か]かります."
+    ]
   },
   {
     "id": "b29-02",
@@ -65,7 +72,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「閉[し]まります」 (Golongan I, intransitif) berarti 'tertutup'. Untuk tindakan menutup secara aktif, gunakan transitif 「閉[し]めます」."
+    "explain": "「閉[し]まります」 (Golongan I, intransitif) berarti 'tertutup'. Untuk tindakan menutup secara aktif, gunakan transitif 「閉[し]めます」.",
+    "quickAnswer": "閉[し]まります (intransitif) berarti 'tertutup' dengan sendirinya atau sebagai keadaan.",
+    "optionExplains": [
+      "Salah: 'Terhenti mendadak' menggunakan 急[きゅう]に 止[と]まります, bukan 閉[し]まります.",
+      "Salah: 'Terpasang rapat' bukan arti dari kata kerja 閉[し]まります.",
+      "Salah: 'Menutup dengan sengaja' adalah arti transitif 閉[し]めます, bukan 閉[し]まります.",
+      "Benar: 自動[じどう]ドアが 閉[し]まります berarti pintu otomatisnya tertutup."
+    ]
   },
   {
     "id": "b29-03",
@@ -98,7 +112,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「電気[でんき]が 点[つ]きます」 berarti lampu menyala (intransitif). 「点[つ]けます」 adalah bentuk transitifnya (menyalakan lampu dengan partikel を)."
+    "explain": "「電気[でんき]が 点[つ]きます」 berarti lampu menyala (intransitif). 「点[つ]けます」 adalah bentuk transitifnya (menyalakan lampu dengan partikel を).",
+    "quickAnswer": "電気[でんき]が 点[つ]きます memakai intransitif 点[つ]きます ('lampu menyala').",
+    "optionExplains": [
+      "Salah: 点[つ]けます adalah bentuk transitif ('menyalakan') yang menuntut partikel を.",
+      "Salah: 消[け]します adalah bentuk transitif ('mematikan') yang menuntut partikel を.",
+      "Benar: 電気[でんき]が 点[つ]きます memakai kata kerja intransitif 点[つ]きます ('menyala').",
+      "Salah: 掛[か]かります dipakai untuk kunci (かぎが 掛[か]かります), bukan lampu menyala."
+    ]
   },
   {
     "id": "b29-04",
@@ -131,7 +152,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「消[き]えます」 (intransitif, Golongan II) berarti 'padam / mati / menghilang'. Pasangan transitifnya adalah 「消[け]します」 (mematikan)."
+    "explain": "「消[き]えます」 (intransitif, Golongan II) berarti 'padam / mati / menghilang'. Pasangan transitifnya adalah 「消[け]します」 (mematikan).",
+    "quickAnswer": "消[き]えます (intransitif) berarti 'padam / mati / menghilang', pasangan transitifnya 消[け]します.",
+    "optionExplains": [
+      "Salah: 'Saya mematikan lampu' memakai transitif 消[け]しました dengan partikel を.",
+      "Salah: 'Lampu menyala' adalah arti dari 点[つ]きました, kebalikan dari 消[き]えました.",
+      "Benar: 電気[でんき]が 消[き]えました berarti lampunya padam/mati.",
+      "Salah: 'Lampu pecah' menggunakan kata kerja 割[わ]れました, bukan 消[き]えました."
+    ]
   },
   {
     "id": "b29-05",
@@ -163,7 +191,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「込[こ]みます」 (Golongan I, intransitif) berarti 'ramai / macet / penuh sesak', lazim dipakai untuk jalan (道), kereta (電車), atau restoran (店)."
+    "explain": "「込[こ]みます」 (Golongan I, intransitif) berarti 'ramai / macet / penuh sesak', lazim dipakai untuk jalan (道), kereta (電車), atau restoran (店).",
+    "quickAnswer": "道[みち]が 込[こ]みます berarti jalanan macet, ramai, atau penuh sesak.",
+    "optionExplains": [
+      "Salah: 'Jalannya lengang/sepi' adalah lawan katanya, yaitu 空[す]きます.",
+      "Benar: 込[こ]みます menyatakan jalan, kereta, atau toko dalam keadaan ramai/macet/padat.",
+      "Salah: 'Jalannya licin' memakai kata sifat 滑[すべ]りやすい, bukan 込[こ]みます.",
+      "Salah: 'Jalannya rusak' memakai 壊[こわ]れます, bukan 込[こ]みます."
+    ]
   },
   {
     "id": "b29-06",
@@ -195,7 +230,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「空[す]きます」 (sering ditulis 「すきます」) adalah lawan kata 「込[こ]みます」, artinya 'lengang / sepi / tidak padat'."
+    "explain": "「空[す]きます」 (sering ditulis 「すきます」) adalah lawan kata 「込[こ]みます」, artinya 'lengang / sepi / tidak padat'.",
+    "quickAnswer": "空[す]きます (lawan kata 込[こ]みます) berarti lengang, sepi, atau tidak padat.",
+    "optionExplains": [
+      "Salah: 消[き]えます berarti padam/hilang (lampu/tulisan), bukan restoran sepi.",
+      "Benar: レストランが 空[す]きます berarti restoran mulai lengang/sepi sekitar jam 2 siang.",
+      "Salah: 止[と]まります berarti berhenti (kendaraan/mesin), bukan lawan kata 込[こ]みます.",
+      "Salah: 外[はず]れます berarti lepas/copot (kancing), tidak dipakai untuk kepadatan restoran."
+    ]
   },
   {
     "id": "b29-07",
@@ -228,7 +270,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「壊[こわ]れます」 dipakai untuk benda buatan/mesin/perabot (kursi, jam, mesin fotokopi, komputer) yang mengalami kerusakan."
+    "explain": "「壊[こわ]れます」 dipakai untuk benda buatan/mesin/perabot (kursi, jam, mesin fotokopi, komputer) yang mengalami kerusakan.",
+    "quickAnswer": "壊[こわ]れます dipakai untuk benda buatan, mesin, atau perabot (seperti kursi) yang rusak.",
+    "optionExplains": [
+      "Salah: 掛[か]かります dipakai untuk kunci terkunci atau waktu/biaya, bukan kursi rusak.",
+      "Salah: 破[やぶ]れます dipakai khusus untuk benda tipis seperti kertas atau kain yang sobek.",
+      "Benar: いすが 壊[こわ]れます tepat menyatakan kursi mengalami kerusakan.",
+      "Salah: 汚[よご]れます berarti menjadi kotor, bukan rusak."
+    ]
   },
   {
     "id": "b29-08",
@@ -261,7 +310,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「割[わ]れます」 khusus untuk benda keras dan rapuh seperti kaca (ガラス), gelas (コップ), piring (お皿), dan mangkuk (お茶わん) yang pecah."
+    "explain": "「割[わ]れます」 khusus untuk benda keras dan rapuh seperti kaca (ガラス), gelas (コップ), piring (お皿), dan mangkuk (お茶わん) yang pecah.",
+    "quickAnswer": "割[わ]れます dipakai khusus untuk benda keras tapi rapuh yang pecah (kaca, gelas, piring).",
+    "optionExplains": [
+      "Salah: 外[はず]れました berarti lepas/copot (seperti kancing), bukan pecah.",
+      "Benar: コップや お皿[さら]が 割[わ]れました tepat untuk gelas dan piring yang pecah.",
+      "Salah: 折[お]れました dipakai untuk benda panjang/ramping yang patah, seperti ranting atau pensil.",
+      "Salah: 破[やぶ]れました dipakai untuk kertas atau kain yang sobek."
+    ]
   },
   {
     "id": "b29-09",
@@ -294,7 +350,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「折[お]れます」 dipakai untuk benda panjang/ramping yang patah, seperti ranting (枝), pohon (木), pensil, atau tulang."
+    "explain": "「折[お]れます」 dipakai untuk benda panjang/ramping yang patah, seperti ranting (枝), pohon (木), pensil, atau tulang.",
+    "quickAnswer": "折[お]れます dipakai untuk benda panjang/ramping yang patah (ranting pohon, pensil, tulang).",
+    "optionExplains": [
+      "Salah: 割[わ]れました dipakai untuk benda pecah belah seperti kaca dan piring, bukan ranting.",
+      "Salah: 消[き]えました berarti padam/hilang, tidak cocok untuk ranting pohon.",
+      "Salah: 破[やぶ]れました berarti sobek (kertas/kain), bukan patah.",
+      "Benar: 木[き]の 枝[えだ]が 折[お]れました tepat menyatakan ranting pohon patah."
+    ]
   },
   {
     "id": "b29-10",
@@ -327,7 +390,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「破[やぶ]れます」 dipakai untuk kertas (紙), kantong (袋), kain/pakaian yang sobek atau robek."
+    "explain": "「破[やぶ]れます」 dipakai untuk kertas (紙), kantong (袋), kain/pakaian yang sobek atau robek.",
+    "quickAnswer": "破[やぶ]れます dipakai untuk benda lembaran/kertas/kain (seperti kantong kertas) yang sobek.",
+    "optionExplains": [
+      "Salah: 壊[こわ]れました dipakai untuk mesin atau perabotan yang rusak, bukan kertas sobek.",
+      "Salah: 折[お]れました berarti patah (untuk benda panjang kaku seperti ranting), bukan kantong sobek.",
+      "Benar: 紙[かみ]の 袋[ふくろ]が 破[やぶ]れました tepat menyatakan kantong kertas sobek.",
+      "Salah: 割[わ]れました dipakai untuk kaca/keramik yang pecah, bukan kertas."
+    ]
   },
   {
     "id": "b29-11",
@@ -360,7 +430,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「汚[よご]れます」 (Golongan II, intransitif) berarti 'menjadi kotor'. Cocok untuk pakaian, sepatu, piring, atau tangan."
+    "explain": "「汚[よご]れます」 (Golongan II, intransitif) berarti 'menjadi kotor'. Cocok untuk pakaian, sepatu, piring, atau tangan.",
+    "quickAnswer": "汚[よご]れます (Gol. II, intransitif) berarti menjadi kotor (pakaian, sepatu, meja).",
+    "optionExplains": [
+      "Salah: 付[つ]きました berarti menempel/terpasang (seperti saku pada tas), bukan menjadi kotor.",
+      "Salah: 外[はず]れました berarti lepas/copot (kancing), tidak sesuai dengan berjalan di hari hujan.",
+      "Salah: 倒[たお]れました berarti tumbang/roboh, tidak dipakai untuk baju putih.",
+      "Benar: 白[しろ]い 服[ふく]が 汚[よご]れました tepat berarti baju putih menjadi kotor."
+    ]
   },
   {
     "id": "b29-12",
@@ -393,7 +470,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「付[つ]きます」 menyatakan suatu bagian/fitur menempel atau tersedia pada benda (seperti saku pada tas, garansi, atau lampiran)."
+    "explain": "「付[つ]きます」 menyatakan suatu bagian/fitur menempel atau tersedia pada benda (seperti saku pada tas, garansi, atau lampiran).",
+    "quickAnswer": "付[つ]きます / 付[つ]いています menyatakan suatu fitur/bagian terpasang atau ada pada benda.",
+    "optionExplains": [
+      "Salah: 指[さ]します berarti menunjuk (seperti jarum jam), dan membutuhkan objek を.",
+      "Salah: 外[はず]れます berarti lepas/copot dari tempatnya.",
+      "Salah: 掛[か]かります dipakai untuk kunci atau biaya/waktu, bukan fitur saku pada tas.",
+      "Benar: ポケットが 付[つ]いています menyatakan tas memiliki/terpasang saku kecil."
+    ]
   },
   {
     "id": "b29-13",
@@ -426,7 +510,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「外[はず]れます」 (intransitif) berarti 'lepas / copot / terlepas dari tempatnya', sangat lazim dipasangkan dengan 「ボタン」 (kancing)."
+    "explain": "「外[はず]れます」 (intransitif) berarti 'lepas / copot / terlepas dari tempatnya', sangat lazim dipasangkan dengan 「ボタン」 (kancing).",
+    "quickAnswer": "外[はず]れます (intransitif) berarti lepas/copot dari tempatnya, kolokasi umum dengan ボタン.",
+    "optionExplains": [
+      "Benar: シャツの ボタンが 外[はず]れました berarti kancing kemeja lepas/copot.",
+      "Salah: 消[き]えました berarti padam/menghilang, bukan kancing copot.",
+      "Salah: 割[わ]れました dipakai untuk kaca/piring pecah, bukan kancing copot dari baju.",
+      "Salah: 折[お]れました berarti patah (ranting/tulang), bukan lepasnya kancing."
+    ]
   },
   {
     "id": "b29-14",
@@ -459,7 +550,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Ungkapan baku untuk pintu/kunci dalam keadaan terkunci adalah 「かぎが 掛[か]かっています」 (intransitif 「掛かります」)."
+    "explain": "Ungkapan baku untuk pintu/kunci dalam keadaan terkunci adalah 「かぎが 掛[か]かっています」 (intransitif 「掛かります」).",
+    "quickAnswer": "かぎが 掛[か]かっています adalah ungkapan baku untuk pintu/rumah dalam keadaan terkunci.",
+    "optionExplains": [
+      "Salah: 止[と]めています berarti sedang menghentikan/memarkirkan (memakai を).",
+      "Salah: 閉[し]めます berarti menutup secara aktif (memakai を), bukan terkunci.",
+      "Salah: 付[つ]けています adalah transitif ('memasang/menyalakan'), membutuhkan objek を.",
+      "Benar: 家[いえ]の かぎが 掛[か]かっています berarti pintu rumah dalam kondisi terkunci."
+    ]
   },
   {
     "id": "b29-15",
@@ -492,7 +590,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「倒[たお]れます」 (Golongan II, intransitif) berarti 'roboh / tumbang / jatuh pingsan', digunakan untuk pohon, bangunan, atau orang."
+    "explain": "「倒[たお]れます」 (Golongan II, intransitif) berarti 'roboh / tumbang / jatuh pingsan', digunakan untuk pohon, bangunan, atau orang.",
+    "quickAnswer": "倒[たお]れます (Gol. II, intransitif) berarti tumbang, roboh, atau jatuh pingsan.",
+    "optionExplains": [
+      "Salah: 空[す]きました berarti menjadi lengang/sepi, tidak cocok untuk pohon terkena topan.",
+      "Salah: 止[と]まりました berarti berhenti bergerak, tidak tepat untuk pohon.",
+      "Benar: 大[おお]きい 木[き]が 倒[たお]れました berarti pohon besar tumbang akibat topan.",
+      "Salah: 外[はず]れました berarti lepas/copot, bukan pohon tumbang."
+    ]
   },
   {
     "id": "b29-16",
@@ -525,7 +630,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「拭[ふ]きます」 (Golongan I) berarti 'mengelap / menyeka', misalnya mengelap meja atau piring dengan handuk/kain."
+    "explain": "「拭[ふ]きます」 (Golongan I) berarti 'mengelap / menyeka', misalnya mengelap meja atau piring dengan handuk/kain.",
+    "quickAnswer": "拭[ふ]きます (Gol. I) berarti mengelap atau menyeka dengan handuk/kain.",
+    "optionExplains": [
+      "Salah: 間違[まちが]えます berarti keliru/melakukan kesalahan, tidak cocok dengan handuk dan meja basah.",
+      "Benar: テーブルを タオルで 拭[ふ]きます berarti mengelap meja yang basah dengan handuk.",
+      "Salah: 指[さ]します berarti menunjuk sesuatu, bukan mengelap meja.",
+      "Salah: 落[お]とします berarti menjatuhkan, tidak cocok dengan meja basah dan handuk."
+    ]
   },
   {
     "id": "b29-17",
@@ -558,7 +670,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「取[と]り替[か]えます」 (Golongan II) berarti 'mengganti / menukar' suatu barang dengan yang baru atau yang lain."
+    "explain": "「取[と]り替[か]えます」 (Golongan II) berarti 'mengganti / menukar' suatu barang dengan yang baru atau yang lain.",
+    "quickAnswer": "取[と]り替[か]えます (Gol. II) berarti mengganti atau menukar dengan yang baru/lain.",
+    "optionExplains": [
+      "Salah: 間違[まちが]えます berarti salah/keliru (tidak berpasangan dengan ～と untuk menukar baterai).",
+      "Salah: 拭[ふ]きます berarti mengelap, bukan mengganti baterai lama dengan yang baru.",
+      "Salah: 落[お]とします berarti menjatuhkan, bukan menukar baterai.",
+      "Benar: 古[ふる]い 電池[でんち]を 新[あたら]しい のと 取[と]り替[か]えます berarti mengganti baterai lama dengan yang baru."
+    ]
   },
   {
     "id": "b29-18",
@@ -591,7 +710,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「道[みち]を 間違[まちが]えます」 berarti 'salah mengambil jalan / keliru jalan'. 「間違えます」 adalah Golongan II."
+    "explain": "「道[みち]を 間違[まちが]えます」 berarti 'salah mengambil jalan / keliru jalan'. 「間違えます」 adalah Golongan II.",
+    "quickAnswer": "道[みち]を 間違[まちが]えます adalah kolokasi baku yang berarti salah jalan / keliru jalan.",
+    "optionExplains": [
+      "Salah: 拭[ふ]いて berarti mengelap, tidak mengambil objek 道[みち]を.",
+      "Benar: 道[みち]を 間違[まちが]えて berarti salah mengambil jalan sehingga terlambat.",
+      "Salah: 指[さ]して berarti menunjuk, tidak menyebabkan terlambat dengan objek 道[みち]を.",
+      "Salah: 落[お]として berarti menjatuhkan, tidak dipakai bersama 道[みち]を."
+    ]
   },
   {
     "id": "b29-19",
@@ -624,7 +750,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「落[お]とします」 adalah kata kerja transitif (Golongan I) yang berarti 'menjatuhkan' (dan dalam konteks dompet/tiket sering bernuansa kehilangan karena terjatuh)."
+    "explain": "「落[お]とします」 adalah kata kerja transitif (Golongan I) yang berarti 'menjatuhkan' (dan dalam konteks dompet/tiket sering bernuansa kehilangan karena terjatuh).",
+    "quickAnswer": "落[お]とします (transitif) berarti menjatuhkan (dan sering berarti kehilangan karena terjatuh).",
+    "optionExplains": [
+      "Salah: 'Menukar tiket' adalah arti dari 取[と]り替[か]えました, bukan 落[お]としました.",
+      "Salah: 'Menunjuk tiket' adalah arti dari 指[さ]しました.",
+      "Benar: 切符[きっぷ]を 落[お]としました berarti menjatuhkan/kehilangan tiket di stasiun.",
+      "Salah: 'Menyobek tiket' adalah arti dari 破[やぶ]りました."
+    ]
   },
   {
     "id": "b29-20",
@@ -656,7 +789,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Pada Bab 29 Edisi 2 diperkenalkan kolokasi 「試合[しあい]に 出[で]ます」 yang berarti 'ikut bertanding / tampil dalam pertandingan'."
+    "explain": "Pada Bab 29 Edisi 2 diperkenalkan kolokasi 「試合[しあい]に 出[で]ます」 yang berarti 'ikut bertanding / tampil dalam pertandingan'.",
+    "quickAnswer": "試合[しあい]に 出[で]ます (kolokasi Bab 29 Ed. 2) berarti ikut serta dalam pertandingan.",
+    "optionExplains": [
+      "Benar: サッカーの 試合[しあい]に 出[で]ます berarti bertanding/tampil dalam pertandingan sepak bola.",
+      "Salah: 付[つ]きます berarti terpasang/menempel, bukan ikut bertanding.",
+      "Salah: 掛[か]かります berarti terkunci/memakan waktu atau biaya, tidak dipakai untuk bertanding.",
+      "Salah: 指[さ]します berarti menunjuk (memakai を), bukan ikut pertandingan."
+    ]
   },
   {
     "id": "b29-21",
@@ -688,7 +828,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「書類[しょるい]」 adalah kosakata baru Edisi 2 di Bab 29 yang berarti 'dokumen / berkas tertulis'."
+    "explain": "「書類[しょるい]」 adalah kosakata baru Edisi 2 di Bab 29 yang berarti 'dokumen / berkas tertulis'.",
+    "quickAnswer": "書類[しょるい] (shorui) adalah kosakata Edisi 2 Bab 29 yang berarti dokumen atau berkas.",
+    "optionExplains": [
+      "Salah: 'Balasan / jawaban' adalah arti dari 返事[へんじ].",
+      "Benar: 書類[しょるい] berarti dokumen atau berkas tertulis.",
+      "Salah: 'Rak bagasi' adalah arti dari 網棚[あみだな].",
+      "Salah: 'Mangkuk nasi' adalah arti dari お茶[ちゃ]わん."
+    ]
   },
   {
     "id": "b29-22",
@@ -720,7 +867,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「返事[へんじ]」 (kosakata Edisi 2 Bab 29) berarti 'balasan / jawaban' atas pesan, surat, atau panggilan."
+    "explain": "「返事[へんじ]」 (kosakata Edisi 2 Bab 29) berarti 'balasan / jawaban' atas pesan, surat, atau panggilan.",
+    "quickAnswer": "返事[へんじ] (henji) berarti balasan atau jawaban atas pesan, email, atau panggilan.",
+    "optionExplains": [
+      "Salah: 針[はり] berarti jarum (jam atau jahit), bukan balasan email.",
+      "Salah: 枝[えだ] berarti ranting pohon, tidak nyambung dengan mengirim email.",
+      "Salah: 書類[しょるい] berarti dokumen/berkas, kurang tepat sebagai respons langsung 'belum ada balasan'.",
+      "Benar: まだ 返事[へんじ]が 来[き]ません berarti belum ada balasan email."
+    ]
   },
   {
     "id": "b29-23",
@@ -753,7 +907,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「お茶[ちゃ]わん」 adalah mangkuk nasi (juga bisa merujuk pada cangkir teh tradisional), berbeda dari 「お皿[さら]」 (piring) dan 「コップ」 (gelas)."
+    "explain": "「お茶[ちゃ]わん」 adalah mangkuk nasi (juga bisa merujuk pada cangkir teh tradisional), berbeda dari 「お皿[さら]」 (piring) dan 「コップ」 (gelas).",
+    "quickAnswer": "お茶[ちゃ]わん berarti mangkuk nasi (atau cangkir teh tradisional), bukan piring datar.",
+    "optionExplains": [
+      "Benar: ごはんを 食[た]べる とき dipakai mangkuk nasi (お茶[ちゃ]わん).",
+      "Salah: 'Piring datar' adalah arti dari お皿[さら].",
+      "Salah: 'Gelas kaca' adalah arti dari コップ.",
+      "Salah: 'Kantong plastik' adalah arti dari 袋[ふくろ]."
+    ]
   },
   {
     "id": "b29-24",
@@ -786,7 +947,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「袋[ふくろ]」 berarti 'kantong / tas (plastik atau kertas)'. 「紙[かみ]の袋」 = kantong kertas."
+    "explain": "「袋[ふくろ]」 berarti 'kantong / tas (plastik atau kertas)'. 「紙[かみ]の袋」 = kantong kertas.",
+    "quickAnswer": "袋[ふくろ] (fukuro) berarti kantong atau tas (plastik maupun kertas).",
+    "optionExplains": [
+      "Salah: 枝[えだ] berarti ranting pohon, bukan wadah untuk memasukkan apel.",
+      "Salah: 針[はり] berarti jarum, tidak bisa diisi apel dari supermarket.",
+      "Salah: ガラス berarti bahan kaca, bukan kantong belanja.",
+      "Benar: 袋[ふくろ]に 入[い]れました berarti memasukkan apel ke dalam kantong."
+    ]
   },
   {
     "id": "b29-25",
@@ -819,7 +987,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「針[はり]」 berarti 'jarum' (jarum jam maupun jarum jahit), dan dipasangkan dengan kata kerja 「指[さ]します」 (menunjuk angka)."
+    "explain": "「針[はり]」 berarti 'jarum' (jarum jam maupun jarum jahit), dan dipasangkan dengan kata kerja 「指[さ]します」 (menunjuk angka).",
+    "quickAnswer": "針[はり] (hari) berarti jarum (jarum jam atau jarum jahit), berpasangan dengan 指[さ]します.",
+    "optionExplains": [
+      "Benar: 時計[とけい]の 針[はり]が 12を 指[さ]しています berarti jarum jam menunjuk angka 12.",
+      "Salah: お皿[さら] berarti piring, tidak ada pada jam.",
+      "Salah: 枝[えだ] berarti ranting pohon, bukan komponen penunjuk angka jam.",
+      "Salah: 袋[ふくろ] berarti kantong, bukan bagian jam yang menunjuk angka 12."
+    ]
   },
   {
     "id": "b29-26",
@@ -852,7 +1027,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「ガラス」 berasal dari kata Belanda 'glas' yang berarti bahan kaca (kaca jendela = 窓のガラス). Sedangkan 「コップ」 adalah gelas minum."
+    "explain": "「ガラス」 berasal dari kata Belanda 'glas' yang berarti bahan kaca (kaca jendela = 窓のガラス). Sedangkan 「コップ」 adalah gelas minum.",
+    "quickAnswer": "ガラス berarti kaca sebagai bahan/material (misalnya kaca jendela 窓[まど]の ガラス).",
+    "optionExplains": [
+      "Benar: 窓[まど]の ガラスが 割[わ]れています berarti kaca jendelanya pecah.",
+      "Salah: スピーチ berarti pidato, tidak bisa pecah (割[わ]れます).",
+      "Salah: ボタン berarti kancing/tombol, bukan kaca jendela.",
+      "Salah: ポケット berarti saku pakaian/tas, bukan bahan kaca jendela."
+    ]
   },
   {
     "id": "b29-27",
@@ -885,7 +1067,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「網棚[あみだな]」 adalah rak bagasi di bagian atas kursi penumpang kereta api/bus."
+    "explain": "「網棚[あみだな]」 adalah rak bagasi di bagian atas kursi penumpang kereta api/bus.",
+    "quickAnswer": "網棚[あみだな] (amidana) adalah rak bagasi di bagian atas tempat duduk kereta api/bus.",
+    "optionExplains": [
+      "Benar: 網棚[あみだな]の 上[うえ]に 置[お]きました berarti menaruh tas di rak bagasi atas kereta.",
+      "Salah: 駅員[えきいん] berarti petugas stasiun (orang), bukan tempat menaruh tas di kereta.",
+      "Salah: 駅前[えきまえ] berarti depan stasiun, bukan bagian dalam kereta.",
+      "Salah: 忘[わす]れ物[もの] berarti barang tertinggal, bukan nama tempat meletakkan tas."
+    ]
   },
   {
     "id": "b29-28",
@@ -918,7 +1107,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「お先[さき]に どうぞ」 artinya 'silakan duluan' (misalnya saat di pintu lift atau antrean). Berbeda dari 「お先に 失礼[しつれい]します」 (permisi pulang duluan)."
+    "explain": "「お先[さき]に どうぞ」 artinya 'silakan duluan' (misalnya saat di pintu lift atau antrean). Berbeda dari 「お先に 失礼[しつれい]します」 (permisi pulang duluan).",
+    "quickAnswer": "お先[さき]に どうぞ berarti 'silakan duluan' untuk mempersilakan orang lain masuk/jalan lebih dulu.",
+    "optionExplains": [
+      "Salah: Meminta maaf memakai すみません, bukan お先[さき]に どうぞ.",
+      "Salah: Melapor barang tertinggal memakai 忘[わす]れ物[もの]を しました.",
+      "Salah: Rasa lega saat barang ditemukan memakai ああ、よかった.",
+      "Benar: お先[さき]に どうぞ dipakai saat mempersilakan orang lain jalan/masuk duluan."
+    ]
   },
   {
     "id": "b29-29",
@@ -951,7 +1147,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「ああ、よかった！」 berarti 'Ah, syukurlah!' yang dipakai untuk mengekspresikan kelegaan."
+    "explain": "「ああ、よかった！」 berarti 'Ah, syukurlah!' yang dipakai untuk mengekspresikan kelegaan.",
+    "quickAnswer": "ああ、よかった！ berarti 'Ah, syukurlah!' untuk mengungkapkan rasa lega.",
+    "optionExplains": [
+      "Benar: ああ、よかった tepat mengekspresikan kelegaan saat kunci yang hilang ditemukan.",
+      "Salah: 確[たし]か berarti 'kalau tidak salah / seingat saya', bukan seruan lega.",
+      "Salah: このくらい berarti 'kira-kira sebesar ini', bukan ungkapan lega.",
+      "Salah: お先[さき]に berarti 'duluan ya', tidak cocok saat kunci ditemukan."
+    ]
   },
   {
     "id": "b29-30",
@@ -984,7 +1187,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「確[たし]か」 sebagai kata keterangan berarti 'kalau tidak salah / seingat saya', menunjukkan ingatan yang cukup yakin namun tidak 100% pasti."
+    "explain": "「確[たし]か」 sebagai kata keterangan berarti 'kalau tidak salah / seingat saya', menunjukkan ingatan yang cukup yakin namun tidak 100% pasti.",
+    "quickAnswer": "確[たし]か sebagai kata keterangan berarti 'kalau tidak salah / seingat saya'.",
+    "optionExplains": [
+      "Salah: ずっと berarti 'terus-menerus' atau 'jauh lebih', tidak sesuai dengan と思[おも]います untuk ingatan.",
+      "Benar: 確[たし]か、返[かえ]したと 思[おも]います berarti 'kalau tidak salah, rasanya sudah saya kembalikan'.",
+      "Salah: このくらい berarti 'kira-kira segini', tidak menyatakan ingatan tidak 100% pasti.",
+      "Salah: 今[いま]の berarti 'yang baru saja / sekarang', membutuhkan kata benda setelahnya."
+    ]
   },
   {
     "id": "b29-31",
@@ -1017,7 +1227,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Akhiran 「～側[がわ]」 berarti 'sebelah ～ / sisi ～', misalnya 「右側[みぎがわ]」 (sebelah kanan), 「左側[ひだりがわ]」 (sebelah kiri), atau 「窓側[まどがわ]」 (sisi jendela)."
+    "explain": "Akhiran 「～側[がわ]」 berarti 'sebelah ～ / sisi ～', misalnya 「右側[みぎがわ]」 (sebelah kanan), 「左側[ひだりがわ]」 (sebelah kiri), atau 「窓側[まどがわ]」 (sisi jendela).",
+    "quickAnswer": "Akhiran ～側[がわ] berarti 'sisi / sebelah ～' (右側[みぎがわ] = sebelah kanan).",
+    "optionExplains": [
+      "Salah: Barang tertinggal disebut 忘[わす]れ物[もの], bukan akhiran ～側[がわ].",
+      "Benar: 右側[みぎがわ] berarti sisi kanan atau sebelah kanan jalan.",
+      "Salah: Kira-kira ukuran dinyatakan dengan このくらい, bukan ～側[がわ].",
+      "Salah: Arah yang baru lewat bukan fungsi akhiran ～側[がわ]."
+    ]
   },
   {
     "id": "b29-32",
@@ -1050,7 +1267,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「このくらい」 artinya 'kira-kira sebesar/sebanyak ini', sering dipakai sambil memperagakan ukuran benda dengan tangan."
+    "explain": "「このくらい」 artinya 'kira-kira sebesar/sebanyak ini', sering dipakai sambil memperagakan ukuran benda dengan tangan.",
+    "quickAnswer": "このくらい berarti 'kira-kira sebesar/sebanyak ini' sambil memeragakan ukuran dengan tangan.",
+    "optionExplains": [
+      "Salah: 駅前[えきまえ] berarti depan stasiun, bukan jawaban ukuran tas.",
+      "Salah: よかった berarti syukurlah, bukan ukuran besar tas.",
+      "Benar: このくらいの 黒[くろ]い かばん berarti tas hitam yang kira-kira sebesar ini.",
+      "Salah: 確[たし]か berarti 'kalau tidak salah', tidak bisa dirangkai dengan の 黒[くろ]い かばん."
+    ]
   },
   {
     "id": "b29-33",
@@ -1083,7 +1307,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「スピーチ」 berarti 'pidato / sambutan singkat' (dari bahasa Inggris 'speech')."
+    "explain": "「スピーチ」 berarti 'pidato / sambutan singkat' (dari bahasa Inggris 'speech').",
+    "quickAnswer": "スピーチ (supiichi) berarti pidato atau kata sambutan (mis. di pesta pernikahan).",
+    "optionExplains": [
+      "Salah: ガラス berarti kaca, tidak dipasangkan dengan ～を しました di pesta pernikahan.",
+      "Salah: ポケット berarti saku, bukan aktivitas di acara pernikahan.",
+      "Benar: 結婚式[けっこんしき]で スピーチを しました berarti memberikan pidato sambutan di pernikahan.",
+      "Salah: コップ berarti gelas, tidak dilakukan sebagai スピーチを します."
+    ]
   },
   {
     "id": "b29-34",
@@ -1116,7 +1347,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「～の 方[ほう]」 dipakai untuk menunjukkan arah atau bagian tertentu secara umum ('ke arah ～ / sebelah ～')."
+    "explain": "「～の 方[ほう]」 dipakai untuk menunjukkan arah atau bagian tertentu secara umum ('ke arah ～ / sebelah ～').",
+    "quickAnswer": "～の 方[ほう] dipakai untuk menunjukkan arah atau sebelah tertentu ('ke arah utara / sebelah utara').",
+    "optionExplains": [
+      "Salah: Tidak merujuk pada kereta jurusan utara.",
+      "Salah: 'Di dalam' dinyatakan dengan 中[なか], bukan 方[ほう].",
+      "Benar: 駅[えき]の 北[きた]の 方[ほう] berarti sebelah utara / ke arah utara stasiun.",
+      "Salah: Pintu masuk dinyatakan dengan 入口[いりぐち], bukan 方[ほう]."
+    ]
   },
   {
     "id": "b29-35",
@@ -1149,7 +1387,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Lift yang berhenti sendiri tanpa menyebutkan pelakunya menggunakan intransitif 「止[と]まります」 (lampau: 「止まりました」) dengan partikel が."
+    "explain": "Lift yang berhenti sendiri tanpa menyebutkan pelakunya menggunakan intransitif 「止[と]まります」 (lampau: 「止まりました」) dengan partikel が.",
+    "quickAnswer": "Lift yang berhenti sendiri tanpa pelaku memakai intransitif 止[と]まります → 止[と]まりました.",
+    "optionExplains": [
+      "Salah: 落[お]としました adalah transitif ('menjatuhkan'), membutuhkan partikel を.",
+      "Salah: 閉[し]めました adalah transitif ('menutup'), tidak cocok untuk lift berhenti.",
+      "Salah: 止[と]めました adalah transitif ('menghentikan' + を), padahal subjeknya lift dengan が.",
+      "Benar: エレベーターが 止[と]まりました memakai intransitif untuk lift yang berhenti mendadak."
+    ]
   },
   {
     "id": "b29-36",
@@ -1182,7 +1427,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan keadaan hasil yang sedang tampak sekarang, gunakan pola `N が (自動詞) ています`. Intransitif 「開[あ]きます」 (Grp I) bentuk て-nya adalah 「開いて」 → 「開いています」."
+    "explain": "Untuk menyatakan keadaan hasil yang sedang tampak sekarang, gunakan pola `N が (自動詞) ています`. Intransitif 「開[あ]きます」 (Grp I) bentuk て-nya adalah 「開いて」 → 「開いています」.",
+    "quickAnswer": "Keadaan hasil yang tampak sekarang memakai `N が 自動詞-ています`: 開[あ]いています.",
+    "optionExplains": [
+      "Benar: 窓[まど]が 開[あ]いて います menyatakan keadaan jendela yang sedang terbuka sekarang.",
+      "Salah: 開[あ]けます adalah transitif ('akan/biasa membuka'), tidak cocok dengan 窓[まど]が dan kondisi sekarang.",
+      "Salah: 開[あ]きました menyatakan peristiwa terbukanya di masa lampau, bukan keadaan terbuka sekarang.",
+      "Salah: 開[あ]けて います berasal dari transitif 開[あ]けます ('sedang membuka'), bukan keadaan hasil dengan が."
+    ]
   },
   {
     "id": "b29-37",
@@ -1215,7 +1467,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「閉[し]まります」 (intransitif, Golongan I akhiran -ri) berubah menjadi 「閉まって」 + 「います」 untuk menggambarkan keadaan pintu yang sudah tertutup."
+    "explain": "「閉[し]まります」 (intransitif, Golongan I akhiran -ri) berubah menjadi 「閉まって」 + 「います」 untuk menggambarkan keadaan pintu yang sudah tertutup.",
+    "quickAnswer": "閉[し]まります (Gol. I berakhiran り) bentuk-て menjadi 閉[し]まって → 閉[し]まって います.",
+    "optionExplains": [
+      "Salah: Bentuk-て Gol. I berakhiran り menjadi って, bukan りて.",
+      "Salah: 閉[し]めます adalah transitif ('menutup'), membutuhkan partikel を.",
+      "Benar: ドアが 閉[し]まって います menyatakan pintu dalam kondisi sudah tertutup.",
+      "Salah: 閉[し]めて います adalah transitif ('sedang menutup pintu'), tidak memakai ドアが."
+    ]
   },
   {
     "id": "b29-38",
@@ -1248,7 +1507,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「点[つ]きます」 (Golongan I, intransitif) bentuk て-nya adalah 「点いて」. 「電気が 点いています」 = lampunya sedang menyala."
+    "explain": "「点[つ]きます」 (Golongan I, intransitif) bentuk て-nya adalah 「点いて」. 「電気が 点いています」 = lampunya sedang menyala.",
+    "quickAnswer": "点[つ]きます (intransitif Gol. I berakhiran き) bentuk-て menjadi 点[つ]いて → 点[つ]いて います.",
+    "optionExplains": [
+      "Salah: 点[つ]けて います berasal dari transitif 点[つ]けます ('sedang menyalakan'), padahal tidak ada orang.",
+      "Salah: Gol. I berakhiran き berubah menjadi いて, bukan って.",
+      "Benar: 電気[でんき]が 点[つ]いて います menyatakan lampu dalam kondisi menyala.",
+      "Salah: 消[け]して います adalah transitif ('sedang memadamkan'), butuh partikel を."
+    ]
   },
   {
     "id": "b29-39",
@@ -1281,7 +1547,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「消[き]えます」 adalah intransitif Golongan II, sehingga bentuk て-nya adalah 「消えて」. 「電気が 消えています」 = lampunya mati/padam."
+    "explain": "「消[き]えます」 adalah intransitif Golongan II, sehingga bentuk て-nya adalah 「消えて」. 「電気が 消えています」 = lampunya mati/padam.",
+    "quickAnswer": "消[き]えます (intransitif Gol. II) bentuk-て menjadi 消[き]えて → 消[き]えて います.",
+    "optionExplains": [
+      "Salah: 消[き]えます adalah Gol. II, tidak berubah menjadi いて (itu 聞[き]きます).",
+      "Salah: 消[き]って います berasal dari 切[き]ります ('memotong'), bukan 消[き]えます.",
+      "Benar: 電気[でんき]が 消[き]えて います berarti lampu dalam kondisi padam/mati.",
+      "Salah: 消[け]して います adalah transitif ('sedang mematikan'), tidak cocok dengan 電気[でんき]が."
+    ]
   },
   {
     "id": "b29-40",
@@ -1314,7 +1587,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Mesin yang saat ini berada dalam kondisi rusak dinyatakan dengan `N が 壊[こわ]れて います` (intransitif 「壊れます」 + 「ています」)."
+    "explain": "Mesin yang saat ini berada dalam kondisi rusak dinyatakan dengan `N が 壊[こわ]れて います` (intransitif 「壊れます」 + 「ています」).",
+    "quickAnswer": "Mesin dalam kondisi rusak saat ini dinyatakan dengan intransitif 壊[こわ]れて います.",
+    "optionExplains": [
+      "Salah: 壊[こわ]れます adalah Gol. II, sehingga bentuk-て bukan 壊って.",
+      "Salah: 壊[こわ]れます bentuk non-lampau berarti 'akan/bisa rusak', bukan keadaan rusak sekarang.",
+      "Benar: コピー機[き]が 壊[こわ]れて います menyatakan mesin fotokopi dalam kondisi rusak.",
+      "Salah: 壊[こわ]して います adalah transitif ('sedang merusak'), butuh objek を."
+    ]
   },
   {
     "id": "b29-41",
@@ -1347,7 +1627,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Intransitif 'pecah' adalah 「割[わ]れます」 (Golongan II) → 「割れて います」. Hati-hati: 「割って います」 berasal dari transitif 「割ります」 (sedang memecahkan)."
+    "explain": "Intransitif 'pecah' adalah 「割[わ]れます」 (Golongan II) → 「割れて います」. Hati-hati: 「割って います」 berasal dari transitif 「割ります」 (sedang memecahkan).",
+    "quickAnswer": "Intransitif 'pecah' adalah 割[わ]れます (Gol. II) → kondisi pecah: 割[わ]れて います.",
+    "optionExplains": [
+      "Salah: 割[わ]って います berasal dari transitif 割[わ]ります ('sedang memecahkan'), butuh objek を.",
+      "Benar: お皿[さら]が 割[わ]れて います menyatakan piring dalam keadaan pecah di lantai.",
+      "Salah: 破[やぶ]れて います dipakai untuk kertas/kain sobek, bukan piring.",
+      "Salah: 折[お]れて います dipakai untuk benda panjang patah, bukan piring."
+    ]
   },
   {
     "id": "b29-42",
@@ -1380,7 +1667,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Intransitif 'patah' adalah 「折[お]れます」 (Golongan II) → 「折れて います」. 「折って います」 berasal dari transitif 「折ります」 (sedang melipat/mematahkan)."
+    "explain": "Intransitif 'patah' adalah 「折[お]れます」 (Golongan II) → 「折れて います」. 「折って います」 berasal dari transitif 「折ります」 (sedang melipat/mematahkan).",
+    "quickAnswer": "Intransitif 'patah' adalah 折[お]れます (Gol. II) → kondisi patah: 折[お]れて います.",
+    "optionExplains": [
+      "Salah: 折[お]って います berasal dari transitif 折[お]ります ('sedang melipat/mematahkan').",
+      "Benar: 傘[かさ]の 骨[ほね]が 折[お]れて います berarti rangka payung dalam kondisi patah.",
+      "Salah: 割[わ]れて います dipakai untuk benda pecah seperti kaca/piring, bukan rangka payung.",
+      "Salah: 破[やぶ]れて います dipakai untuk kain payung yang sobek, bukan rangka/tulang payung."
+    ]
   },
   {
     "id": "b29-43",
@@ -1413,7 +1707,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Keadaan sobek pada kertas/halaman buku memakai intransitif 「破[やぶ]れます」 → 「破れて います」."
+    "explain": "Keadaan sobek pada kertas/halaman buku memakai intransitif 「破[やぶ]れます」 → 「破れて います」.",
+    "quickAnswer": "Halaman buku/kertas yang dalam keadaan sobek memakai 破[やぶ]れて います.",
+    "optionExplains": [
+      "Salah: 折[お]れて います berarti patah/terlipat, tidak tepat untuk halaman robek seperti 破[やぶ]れます.",
+      "Salah: 破[やぶ]って います berasal dari transitif 破[やぶ]ります ('sedang menyobek'), bukan kondisi halaman.",
+      "Salah: 壊[こわ]れて います dipakai untuk mesin/perabot rusak, bukan halaman kertas.",
+      "Benar: ページが 破[やぶ]れて います menyatakan halaman buku dalam keadaan sobek."
+    ]
   },
   {
     "id": "b29-44",
@@ -1446,7 +1747,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「汚[よご]れて います」 menggambarkan kondisi meja yang sedang kotor sekarang, sehingga masuk akal diikuti permintaan 「拭いて ください」 (tolong dilap)."
+    "explain": "「汚[よご]れて います」 menggambarkan kondisi meja yang sedang kotor sekarang, sehingga masuk akal diikuti permintaan 「拭いて ください」 (tolong dilap).",
+    "quickAnswer": "Kondisi meja yang sedang kotor sekarang memakai 汚[よご]れて います (diikuti permintaan dilap).",
+    "optionExplains": [
+      "Salah: 汚[よご]しました adalah transitif ('telah mengotori'), butuh pelaku dan objek を.",
+      "Salah: 汚[よご]れます berarti 'akan menjadi kotor', tidak cocok dengan permintaan langsung mengelap sekarang.",
+      "Benar: テーブルが 汚[よご]れて います menyatakan kondisi meja kotor saat ini.",
+      "Salah: 汚[よご]して います adalah transitif ('sedang mengotori'), tidak cocok dengan テーブルが."
+    ]
   },
   {
     "id": "b29-45",
@@ -1478,7 +1786,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「込[こ]みます」 adalah Golongan I berakhiran -mi, sehingga bentuk て-nya berubah menjadi 「んで」 → 「込[こ]んで います」 (sedang macet/padat)."
+    "explain": "「込[こ]みます」 adalah Golongan I berakhiran -mi, sehingga bentuk て-nya berubah menjadi 「んで」 → 「込[こ]んで います」 (sedang macet/padat).",
+    "quickAnswer": "込[こ]みます (Gol. I berakhiran み) berubah menjadi 込[こ]んで → 込[こ]んで います ('sedang macet').",
+    "optionExplains": [
+      "Salah: 込[こ]めて います salah golongan; 込[こ]みます adalah Gol. I bukan Gol. II.",
+      "Salah: Akhiran み pada Gol. I berubah ke んで, bukan いて.",
+      "Benar: 道[みち]が 込[こ]んで います menyatakan jalan sedang macet/padat.",
+      "Salah: Akhiran み tidak berubah ke って (って untuk い/ち/り)."
+    ]
   },
   {
     "id": "b29-46",
@@ -1510,7 +1825,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「空[す]きます」 adalah Golongan I berakhiran -ki, jadi bentuk て-nya adalah 「空いて」 → 「空[す]いて います」 (sedang lengang/sepi)."
+    "explain": "「空[す]きます」 adalah Golongan I berakhiran -ki, jadi bentuk て-nya adalah 「空いて」 → 「空[す]いて います」 (sedang lengang/sepi).",
+    "quickAnswer": "空[す]きます (Gol. I berakhiran き) berubah menjadi 空[す]いて → 空[す]いて います ('sedang lengang').",
+    "optionExplains": [
+      "Benar: 電車[でんしゃ]が 空[す]いて います menyatakan kereta sedang lengang/sepi.",
+      "Salah: Akhiran き pada Gol. I berubah menjadi いて, bukan って.",
+      "Salah: Akhiran き tidak berubah menjadi んで (itu untuk み/び/に).",
+      "Salah: 空[す]けて います salah; kata kerjanya 空[す]きます (Gol. I), bukan 空[す]けます."
+    ]
   },
   {
     "id": "b29-47",
@@ -1543,7 +1865,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「止[と]まります」 (intransitif, Golongan I) → 「止まって います」 menyatakan mobil dalam kondisi berhenti di tempat tersebut."
+    "explain": "「止[と]まります」 (intransitif, Golongan I) → 「止まって います」 menyatakan mobil dalam kondisi berhenti di tempat tersebut.",
+    "quickAnswer": "止[と]まります (intransitif Gol. I) → 止[と]まって います menyatakan mobil dalam kondisi berhenti.",
+    "optionExplains": [
+      "Benar: 赤[あか]い 車[くるま]が 止[と]まって います menyatakan mobil merah sedang berhenti/terparkir di sana.",
+      "Salah: 止[と]めて います berasal dari transitif 止[と]めます ('sedang menghentikan'), butuh objek を.",
+      "Salah: 止[と]まります menyatakan aksi berhenti di masa depan/kebiasaan, bukan kondisi diam di sana.",
+      "Salah: Bentuk lampau Gol. I 止[と]まります adalah 止[と]まりました, bukan 止みました."
+    ]
   },
   {
     "id": "b29-48",
@@ -1576,7 +1905,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Intransitif 「外[はず]れます」 (Golongan II) + 「ています」 → 「外れて います」 menggambarkan kancing dalam kondisi terlepas."
+    "explain": "Intransitif 「外[はず]れます」 (Golongan II) + 「ています」 → 「外れて います」 menggambarkan kancing dalam kondisi terlepas.",
+    "quickAnswer": "Intransitif 外[はず]れます (Gol. II) + ています → 外[はず]れて います (kancing dalam kondisi lepas).",
+    "optionExplains": [
+      "Salah: 外[はず]して います berasal dari transitif 外[はず]します ('sedang melepas'), butuh objek を.",
+      "Benar: ボタンが 外[はず]れて います menyatakan kancing dalam kondisi terlepas.",
+      "Salah: 外[はず]れます tidak menggambarkan kondisi sudah terlepas yang tampak saat ini.",
+      "Salah: 外[はず]れます adalah Gol. II, sehingga bentuk-て bukan 外って."
+    ]
   },
   {
     "id": "b29-49",
@@ -1609,7 +1945,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「掛[か]かります」 (intransitif, Golongan I) bentuk て-nya adalah 「掛かって」. 「かぎが 掛かって います」 = terkunci."
+    "explain": "「掛[か]かります」 (intransitif, Golongan I) bentuk て-nya adalah 「掛かって」. 「かぎが 掛かって います」 = terkunci.",
+    "quickAnswer": "掛[か]かります (intransitif Gol. I) bentuk-て menjadi 掛[か]かって → かぎが 掛[か]かって います.",
+    "optionExplains": [
+      "Salah: 掛[か]けて います berasal dari transitif 掛[か]けます ('sedang mengunci'), butuh objek を.",
+      "Salah: Gol. I berakhiran り berubah menjadi って, bukan いて.",
+      "Salah: Tidak boleh menempelkan て langsung ke akar ます (かりて).",
+      "Benar: かぎが 掛[か]かって います menyatakan pintu dalam keadaan terkunci."
+    ]
   },
   {
     "id": "b29-50",
@@ -1642,7 +1985,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Intransitif 「開[あ]きます」 mengambil partikel subjek 「が」 (ドアが 開いて います), sedangkan transitif 「開[あ]けます」 mengambil partikel objek 「を」 (ドアを 開けて ください)."
+    "explain": "Intransitif 「開[あ]きます」 mengambil partikel subjek 「が」 (ドアが 開いて います), sedangkan transitif 「開[あ]けます」 mengambil partikel objek 「を」 (ドアを 開けて ください).",
+    "quickAnswer": "Intransitif 開[あ]きます memakai partikel が, sedangkan transitif 開[あ]けます memakai partikel を.",
+    "optionExplains": [
+      "Benar: ドアが 開[あ]いて います (intransitif) dan ドアを 開[あ]けて ください (transitif).",
+      "Salah: Subjek keadaan pintu terbuka memakai が, bukan に.",
+      "Salah: Tindakan membuka pintu memakai objek を, bukan に.",
+      "Salah: Terbalik; intransitif tidak memakai を dan transitif tidak memakai が untuk objeknya."
+    ]
   },
   {
     "id": "b29-51",
@@ -1675,7 +2025,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena ada partikel objek 「を」, kalimat ini menyatakan tindakan aktif pelaku ('menyalakan lampu'), sehingga wajib memakai transitif 「点[つ]けます」."
+    "explain": "Karena ada partikel objek 「を」, kalimat ini menyatakan tindakan aktif pelaku ('menyalakan lampu'), sehingga wajib memakai transitif 「点[つ]けます」.",
+    "quickAnswer": "Adanya partikel objek を menuntut kata kerja transitif 点[つ]けます ('menyalakan lampu').",
+    "optionExplains": [
+      "Salah: 点[つ]いて います adalah intransitif ('sedang menyala'), tidak berpasangan dengan 電気[でんき]を.",
+      "Benar: 電気[でんき]を 点[つ]けます memakai transitif 点[つ]けます sesuai partikel を.",
+      "Salah: 消[き]えます adalah intransitif ('padam'), tidak cocok dengan を maupun konteks ruangan gelap.",
+      "Salah: 点[つ]きます adalah intransitif ('menyala'), tidak memakai partikel を."
+    ]
   },
   {
     "id": "b29-52",
@@ -1708,7 +2065,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Meminta seseorang mematikan TV menggunakan transitif 「消[け]します」 → 「消して ください」, bukan intransitif 「消えます」."
+    "explain": "Meminta seseorang mematikan TV menggunakan transitif 「消[け]します」 → 「消して ください」, bukan intransitif 「消えます」.",
+    "quickAnswer": "Meminta orang mematikan TV (テレビを) memakai transitif 消[け]します → 消[け]して ください.",
+    "optionExplains": [
+      "Benar: テレビを 消[け]して ください menggunakan bentuk-て transitif 消[け]します.",
+      "Salah: 消[き]えて adalah intransitif ('padam dengan sendirinya'), tidak dipakai dengan を atau ください.",
+      "Salah: 閉[し]まって adalah intransitif ('tertutup') untuk pintu/jendela, bukan mematikan TV.",
+      "Salah: 消[き]いて salah konjugasi dan salah pasangan kata kerja untuk mematikan TV."
+    ]
   },
   {
     "id": "b29-53",
@@ -1741,7 +2105,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Dengan objek 「車[くるま]を」, kita memakai transitif 「止[と]めます」 (Golongan II) → bentuk ない: 「止めないで ください」 (jangan menghentikan/memarkir mobil)."
+    "explain": "Dengan objek 「車[くるま]を」, kita memakai transitif 「止[と]めます」 (Golongan II) → bentuk ない: 「止めないで ください」 (jangan menghentikan/memarkir mobil).",
+    "quickAnswer": "Dengan objek 車[くるま]を, gunakan transitif 止[と]めます (Gol. II) → 止[と]めないで ください.",
+    "optionExplains": [
+      "Salah: 壊[こわ]れ berasal dari 壊[こわ]れます ('rusak'), tidak sesuai konteks larangan parkir.",
+      "Benar: 車[くるま]を 止[と]めないで ください berarti 'jangan memarkir/menghentikan mobil di sana'.",
+      "Salah: 閉[し]まら berasal dari 閉[し]まります ('tertutup'), tidak cocok untuk mobil.",
+      "Salah: 止[と]まら berasal dari intransitif 止[と]まります, tidak mengambil partikel objek 車[くるま]を."
+    ]
   },
   {
     "id": "b29-54",
@@ -1774,7 +2145,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena subjeknya pelaku (弟) dan ada partikel objek 「を」, wajib memakai transitif 「壊[こわ]します」 (merusak) → 「壊しました」."
+    "explain": "Karena subjeknya pelaku (弟) dan ada partikel objek 「を」, wajib memakai transitif 「壊[こわ]します」 (merusak) → 「壊しました」.",
+    "quickAnswer": "Ada pelaku (弟[おとうと]が) dan objek (時計[とけい]を), wajib memakai transitif 壊[こわ]しました.",
+    "optionExplains": [
+      "Benar: 弟[おとうと]が 時計[とけい]を 壊[こわ]しました memakai transitif untuk pelaku yang merusak benda.",
+      "Salah: 壊[こわ]れました adalah intransitif, tidak boleh mengambil objek 時計[とけい]を.",
+      "Salah: 壊[こわ]れて います adalah keadaan intransitif, tidak mengambil pelaku dan objek を.",
+      "Salah: 倒[たお]れました adalah intransitif ('tumbang'), tidak cocok dengan 時計[とけい]を."
+    ]
   },
   {
     "id": "b29-55",
@@ -1807,7 +2185,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Pasangan transitif dari 「破[やぶ]れます」 (sobek) adalah 「破[やぶ]ります」 (menyobek, Golongan I) → bentuk て: 「破って」."
+    "explain": "Pasangan transitif dari 「破[やぶ]れます」 (sobek) adalah 「破[やぶ]ります」 (menyobek, Golongan I) → bentuk て: 「破って」.",
+    "quickAnswer": "Transitif dari 破[やぶ]れます (sobek) adalah 破[やぶ]ります (Gol. I) → bentuk-て: 破[やぶ]って.",
+    "optionExplains": [
+      "Salah: 破[やぶ]れて adalah intransitif ('sobek'), tidak cocok dengan objek 紙[かみ]を.",
+      "Salah: 割[わ]れて adalah intransitif ('pecah') untuk kaca/piring, bukan kertas.",
+      "Salah: 折[お]れて adalah intransitif ('patah') untuk ranting/tulang.",
+      "Benar: 紙[かみ]を 破[やぶ]って 捨[す]てました berarti menyobek kertas lalu membuangnya."
+    ]
   },
   {
     "id": "b29-56",
@@ -1840,7 +2225,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Pasangan transitif dari 「汚[よご]れます」 (kotor) adalah 「汚[よご]します」 (mengotori), digunakan bersama partikel objek 「を」."
+    "explain": "Pasangan transitif dari 「汚[よご]れます」 (kotor) adalah 「汚[よご]します」 (mengotori), digunakan bersama partikel objek 「を」.",
+    "quickAnswer": "Transitif dari 汚[よご]れます (kotor) adalah 汚[よご]します ('mengotori') + partikel を.",
+    "optionExplains": [
+      "Salah: 拭[ふ]きました berarti 'mengelap/membersihkan', bertentangan dengan lumpur (泥[どろ]で).",
+      "Salah: 汚[よご]れました adalah intransitif, tidak mengambil objek 靴[くつ]を.",
+      "Salah: 汚[よご]れて います adalah keadaan intransitif, tidak dipakai dengan pelaku 子[こ]どもが dan 靴[くつ]を.",
+      "Benar: 子[こ]どもが 靴[くつ]を 汚[よご]しました berarti anak mengotori sepatunya dengan lumpur."
+    ]
   },
   {
     "id": "b29-57",
@@ -1873,7 +2265,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Ketika benda sudah ditunjuk secara spesifik (この・その・あの) dan dijadikan topik pembicaraan untuk menjelaskan kondisinya, gunakan pola `N は (自動詞) ています`."
+    "explain": "Ketika benda sudah ditunjuk secara spesifik (この・その・あの) dan dijadikan topik pembicaraan untuk menjelaskan kondisinya, gunakan pola `N は (自動詞) ています`.",
+    "quickAnswer": "Benda spesifik (その 袋[ふくろ]) yang jadi topik deskripsi keadaan memakai `N は 自動詞-ています`.",
+    "optionExplains": [
+      "Salah: 破[やぶ]れて います adalah intransitif, sehingga tidak mengambil partikel を.",
+      "Benar: その 袋[ふくろ]は 破[やぶ]れて います menjadikan kantong tersebut sebagai topik pembicaraan.",
+      "Salah: Partikel で menandai tempat/alat, bukan topik benda yang sobek.",
+      "Salah: Partikel に tidak menandai topik kantong yang robek."
+    ]
   },
   {
     "id": "b29-58",
@@ -1906,7 +2305,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Partikel 「は」 di sini menandai 「この いす」 sebagai topik sekaligus mengontraskannya dengan kursi lain di sebelah sana."
+    "explain": "Partikel 「は」 di sini menandai 「この いす」 sebagai topik sekaligus mengontraskannya dengan kursi lain di sebelah sana.",
+    "quickAnswer": "Partikel は menandai この いす sebagai topik sekaligus mengontraskannya dengan kursi di sana.",
+    "optionExplains": [
+      "Salah: 壊[こわ]れて います adalah intransitif, tidak memakai partikel を.",
+      "Benar: この いすは 壊[こわ]れて います memakai は untuk topik sekaligus kontras ('kursi ini rusak, jadi duduk di sana').",
+      "Salah: Partikel へ menunjukkan arah tujuan, bukan topik kursi.",
+      "Salah: Partikel も ('juga') tidak sesuai karena kursi di sana tidak rusak (justru bisa diduduki)."
+    ]
   },
   {
     "id": "b29-59",
@@ -1939,7 +2345,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena gelas itu kotor (「汚れて います」), saran yang tepat adalah 「使[つか]わないで ください」 (tolong jangan dipakai)."
+    "explain": "Karena gelas itu kotor (「汚れて います」), saran yang tepat adalah 「使[つか]わないで ください」 (tolong jangan dipakai).",
+    "quickAnswer": "Karena gelas itu kotor (汚[よご]れて います), saran yang logis adalah 使[つか]わないで ください.",
+    "optionExplains": [
+      "Salah: かぎを 掛[か]けて ください ('tolong kunci') tidak relevan dengan gelas kotor.",
+      "Salah: すぐ 閉[し]めて ください ('tolong tutup') dipakai untuk pintu/jendela, bukan gelas.",
+      "Salah: 電気[でんき]を 消[け]して ください ('tolong matikan lampu') tidak berkaitan dengan gelas kotor.",
+      "Benar: Gelas itu kotor, sehingga wajar disarankan 'tolong jangan dipakai' (使[つか]わないで ください)."
+    ]
   },
   {
     "id": "b29-60",
@@ -1972,7 +2385,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Topik yang sudah diangkat memakai 「は」, sementara pelaporan keadaan baru yang tampak (「かぎが 掛かっています」) memakai 「が」."
+    "explain": "Topik yang sudah diangkat memakai 「は」, sementara pelaporan keadaan baru yang tampak (「かぎが 掛かっています」) memakai 「が」.",
+    "quickAnswer": "Topik pertanyaan memakai は, sedangkan fenomena/keadaan baru yang dilaporkan memakai が.",
+    "optionExplains": [
+      "Salah: 掛[か]かります justru kata kerja intransitif (bukan transitif).",
+      "Benar: 会議室[かいぎしつ] adalah topik pembicaraan (は), sementara かぎが 掛[か]かっています melaporkan keadaan baru (が).",
+      "Salah: Pemakaian は maupun が pada kalimat keadaan tidak ditentukan oleh hidup/matinya benda.",
+      "Salah: Partikel は sangat lazim dipakai dalam kalimat positif."
+    ]
   },
   {
     "id": "b29-61",
@@ -2005,7 +2425,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Makna pertama `V-てしまいます` adalah 'selesai tuntas sepenuhnya', sering disertai 「もう」 dan 「全部[ぜんぶ]」. 「読[よ]みます」 → 「読んで しまいました」."
+    "explain": "Makna pertama `V-てしまいます` adalah 'selesai tuntas sepenuhnya', sering disertai 「もう」 dan 「全部[ぜんぶ]」. 「読[よ]みます」 → 「読んで しまいました」.",
+    "quickAnswer": "Makna 1 `V-て しまいました` menyatakan aksi selesai tuntas sepenuhnya (sering dengan もう/全部[ぜんぶ]).",
+    "optionExplains": [
+      "Salah: 読[よ]んで しまいますか adalah bentuk tanya masa depan, tidak cocok dengan もう ('sudah').",
+      "Benar: もう 全部[ぜんぶ] 読[よ]んで しまいました berarti sudah selesai membaca seluruhnya dengan tuntas.",
+      "Salah: Bentuk-て dari 読[よ]みます adalah 読[よ]んで, bukan 読[よ]みて.",
+      "Salah: 読[よ]んで います berarti 'sedang membaca', bertentangan dengan もう 全部[ぜんぶ] ('sudah semua')."
+    ]
   },
   {
     "id": "b29-62",
@@ -2038,7 +2465,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk tindakan masa depan yang akan diselesaikan tuntas pada batas waktu tertentu (`～までに`), gunakan bentuk non-lampau `V-てしまいます` (「書いて しまいます」)."
+    "explain": "Untuk tindakan masa depan yang akan diselesaikan tuntas pada batas waktu tertentu (`～までに`), gunakan bentuk non-lampau `V-てしまいます` (「書いて しまいます」).",
+    "quickAnswer": "Tekad menyelesaikan tuntas sebelum batas waktu masa depan (`～までに`) memakai non-lampau V-て しまいます.",
+    "optionExplains": [
+      "Salah: しまいました berbentuk lampau, kurang sesuai untuk rencana selesai paling lambat hari Jumat.",
+      "Benar: 金曜日[きんようび]までに 書[か]いて しまいます menyatakan akan menulis laporan sampai tuntas sebelum Jumat.",
+      "Salah: 書[か]いて います berarti 'sedang menulis', tidak cocok dengan batas penyelesaian 金曜日[きんようび]までに.",
+      "Salah: しまいます harus menempel pada bentuk-て (書[か]いて), bukan bentuk kamus 書[か]く."
+    ]
   },
   {
     "id": "b29-63",
@@ -2071,7 +2505,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「食[た]べます」 (Golongan II) → 「食べて しまいました」 menyatakan kue sudah dimakan sampai habis tak bersisa."
+    "explain": "「食[た]べます」 (Golongan II) → 「食べて しまいました」 menyatakan kue sudah dimakan sampai habis tak bersisa.",
+    "quickAnswer": "食[た]べます (Gol. II) + て しまいました → 食[た]べて しまいました ('sudah makan habis seluruhnya').",
+    "optionExplains": [
+      "Salah: 食[た]べて います berarti 'sedang makan', tidak menyatakan seluruh kue telah habis dimakan.",
+      "Salah: Gol. II 食[た]べます membentuk て dengan 食[た]べて (tanpa っ).",
+      "Salah: Bentuk kamus 食[た]べる tidak boleh mendahului しまいました.",
+      "Benar: 全部[ぜんぶ] 食[た]べて しまいました berarti sudah memakan habis seluruh kue."
+    ]
   },
   {
     "id": "b29-64",
@@ -2104,7 +2545,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan tekad menyelesaikan tugas sampai tuntas sebelum waktu tertentu (masa depan), gunakan bentuk non-lampau 「V-て しまいます」 → 「やって しまいます」."
+    "explain": "Untuk menyatakan tekad menyelesaikan tugas sampai tuntas sebelum waktu tertentu (masa depan), gunakan bentuk non-lampau 「V-て しまいます」 → 「やって しまいます」.",
+    "quickAnswer": "Tekad menyelesaikan PR tuntas sebelum makan malam memakai bentuk non-lampau やって しまいます.",
+    "optionExplains": [
+      "Benar: 晩[ばん]ごはんの 前[まえ]に 全部[ぜんぶ] やって しまいます menyatakan tekad menyelesaikannya tuntas.",
+      "Salah: Bentuk kamus やる tidak bisa disambung ke しまいます (wajib bentuk-て).",
+      "Salah: やって いました berarti 'dulu sedang mengerjakan', tidak cocok dengan 全部[ぜんぶ] dan 今日[きょう]の 宿題.",
+      "Salah: やって しまいました berbentuk lampau, kurang cocok dengan konteks rencana sebelum makan malam hari ini."
+    ]
   },
   {
     "id": "b29-65",
@@ -2137,7 +2585,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「飲[の]みます」 (Golongan I, akhiran -mi) → 「飲んで」 + 「しまいました」 = sudah meminumnya sampai habis."
+    "explain": "「飲[の]みます」 (Golongan I, akhiran -mi) → 「飲んで」 + 「しまいました」 = sudah meminumnya sampai habis.",
+    "quickAnswer": "飲[の]みます (Gol. I berakhiran み) → 飲[の]んで + しまいました ('sudah minum habis sebotol').",
+    "optionExplains": [
+      "Salah: 飲[の]んで しまいます berbentuk non-lampau, kurang cocok karena konteks kalimat sudah lampau (おいしかったですから).",
+      "Salah: 飲[の]んで います berarti 'sedang minum', bertentangan dengan 1本[いっぽん] 全部[ぜんぶ] dan lampau.",
+      "Benar: 1本[いっぽん] 全部[ぜんぶ] 飲[の]んで しまいました berarti sudah meminum habis sebotol penuh.",
+      "Salah: Gol. I berakhiran み berubah menjadi んで (飲[の]んで), bukan みて."
+    ]
   },
   {
     "id": "b29-66",
@@ -2170,7 +2625,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「しまいます」 (Golongan I, akhiran -i) jika disambungkan dengan 「ください」 berubah menjadi bentuk て: 「しまって ください」."
+    "explain": "「しまいます」 (Golongan I, akhiran -i) jika disambungkan dengan 「ください」 berubah menjadi bentuk て: 「しまって ください」.",
+    "quickAnswer": "Permintaan sopan untuk menyelesaikan tuntas memakai bentuk-て dari しまいます → しまって ください.",
+    "optionExplains": [
+      "Salah: Bentuk kamus しまう tidak dapat langsung diikuti ください.",
+      "Salah: Bentuk lampau しまった tidak bisa diikuti ください.",
+      "Benar: して しまって ください meminta lawan bicara menyelesaikan pekerjaan tuntas paling lambat jam 5.",
+      "Salah: Akar ます しまい tidak dapat langsung diikuti ください."
+    ]
   },
   {
     "id": "b29-67",
@@ -2202,7 +2664,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk non-lampau `V-てしまいます` dengan 「今日中[きょうじゅう]に」 dan 「全部[ぜんぶ]」 menyatakan penyelesaian tuntas (Makna 1), bukan penyesalan."
+    "explain": "Bentuk non-lampau `V-てしまいます` dengan 「今日中[きょうじゅう]に」 dan 「全部[ぜんぶ]」 menyatakan penyelesaian tuntas (Makna 1), bukan penyesalan.",
+    "quickAnswer": "Non-lampau V-て しまいます bersama 今日中[きょうじゅう]に dan 全部[ぜんぶ] bermakna penyelesaian tuntas (Makna 1).",
+    "optionExplains": [
+      "Salah: Bentuk non-lampau ini menyatakan rencana selesai tuntas, bukan penyesalan salah membalas.",
+      "Salah: 'Sedang membaca' memakai 読[よ]んで います, sedangkan kalimat memakai 書[か]いて しまいます.",
+      "Benar: Menyatakan tekad akan menyelesaikan semua balasan email hingga tuntas hari ini juga.",
+      "Salah: Tidak ada kata kerja menghapus (消[け]します) dalam kalimat ini."
+    ]
   },
   {
     "id": "b29-68",
@@ -2235,7 +2704,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena ada objek 「お茶[ちゃ]わんを」, gunakan transitif 「割[わ]ります」 (Golongan I → 「割って」) + 「しまいました」 untuk rasa bersalah/tidak sengaja."
+    "explain": "Karena ada objek 「お茶[ちゃ]わんを」, gunakan transitif 「割[わ]ります」 (Golongan I → 「割って」) + 「しまいました」 untuk rasa bersalah/tidak sengaja.",
+    "quickAnswer": "Dengan objek お茶[ちゃ]わんを, gunakan transitif 割[わ]ります → 割[わ]って しまいました (penyesalan).",
+    "optionExplains": [
+      "Benar: お茶[ちゃ]わんを 割[わ]って しまいました menyatakan penyesalan tidak sengaja memecahkan mangkuk.",
+      "Salah: 割[わ]ります adalah Gol. I berakhiran り, bentuk-て-nya 割[わ]って bukan 割[わ]りて.",
+      "Salah: 割[わ]れて しまいました adalah intransitif, tidak cocok dengan partikel objek を.",
+      "Salah: 割[わ]って います berarti 'sedang memecahkan', tidak cocok dengan permintaan maaf すみません."
+    ]
   },
   {
     "id": "b29-69",
@@ -2268,7 +2744,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「忘[わす]れます」 (Golongan II) → 「忘れて しまいました」 mengekspresikan ketidaksengajaan dan penyesalan karena barang tertinggal."
+    "explain": "「忘[わす]れます」 (Golongan II) → 「忘れて しまいました」 mengekspresikan ketidaksengajaan dan penyesalan karena barang tertinggal.",
+    "quickAnswer": "忘[わす]れます (Gol. II) + て しまいました → 忘[わす]れて しまいました (tidak sengaja ketinggalan).",
+    "optionExplains": [
+      "Benar: 傘[かさ]を 忘[わす]れて しまいました mengungkapkan rasa sesal karena payung tertinggal di bus.",
+      "Salah: 忘[わす]れて います berarti keadaan lupa saat ini, tidak menonjolkan peristiwa tertinggal yang disesali.",
+      "Salah: Gol. II 忘[わす]れます membentuk て tanpa っ (忘[わす]れて).",
+      "Salah: Bentuk kamus 忘[わす]れる tidak dapat mendahului しまいました."
+    ]
   },
   {
     "id": "b29-70",
@@ -2301,7 +2784,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Dengan partikel 「を」, pakai transitif 「落[お]とします」 → 「落として しまいました」. (Jika memakai intransitif 「落ちます」, partikelnya harus 「が」)."
+    "explain": "Dengan partikel 「を」, pakai transitif 「落[お]とします」 → 「落として しまいました」. (Jika memakai intransitif 「落ちます」, partikelnya harus 「が」).",
+    "quickAnswer": "Dengan partikel を, gunakan transitif 落[お]とします → 落[お]として しまいました (menjatuhkan).",
+    "optionExplains": [
+      "Salah: 落[お]として います berarti 'sedang menjatuhkan', tidak natural untuk kejadian kehilangan dompet.",
+      "Benar: 財布[さいふ]を 落[お]として しまいました menyatakan tidak sengaja menjatuhkan dompet.",
+      "Salah: 落[お]ちて しまいました berasal dari intransitif 落[お]ちます ('jatuh'), tidak memakai partikel を.",
+      "Salah: 落[お]とって salah konjugasi; 落[お]とします berakhiran し sehingga bentuk-て-nya 落[お]として."
+    ]
   },
   {
     "id": "b29-71",
@@ -2334,7 +2824,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「間違[まちが]えます」 (Golongan II) + 「てしまいました」 → 「間違えて しまいました」 mengekspresikan penyesalan atas kekeliruan saat ujian."
+    "explain": "「間違[まちが]えます」 (Golongan II) + 「てしまいました」 → 「間違えて しまいました」 mengekspresikan penyesalan atas kekeliruan saat ujian.",
+    "quickAnswer": "間違[まちが]えます (Gol. II) + て しまいました → 間違[まちが]えて しまいました (sialnya keliru).",
+    "optionExplains": [
+      "Salah: 間違[まちが]えて います berarti 'sedang keliru', kurang tepat untuk cerita ujian yang telah selesai.",
+      "Salah: Gol. II tidak memakai っ sebelum て (bukan 間違えって).",
+      "Benar: 簡単[かんたん]な 漢字[かんじ]を 間違[まちが]えて しまいました menyatakan penyesalan salah menulis kanji.",
+      "Salah: 間違[まちが]っています berasal dari 間違[まちが]います dan berbentuk sedang berlangsung, kurang tepat di sini."
+    ]
   },
   {
     "id": "b29-72",
@@ -2367,7 +2864,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Kejadian tidak diharapkan yang sudah terjadi ('terlanjur kelewatan stasiun') menggunakan bentuk lampau 「～て しまいました」."
+    "explain": "Kejadian tidak diharapkan yang sudah terjadi ('terlanjur kelewatan stasiun') menggunakan bentuk lampau 「～て しまいました」.",
+    "quickAnswer": "Kejadian tidak diharapkan yang sudah terlanjur terjadi memakai lampau ～て しまいました.",
+    "optionExplains": [
+      "Salah: 過[す]ぎて あります tidak gramatikal; ～て あります hanya untuk hasil tindakan sengaja dengan objek.",
+      "Salah: 過[す]ぎて しまいます berbentuk non-lampau, tidak cocok untuk kejadian yang sudah terlewat akibat ketiduran.",
+      "Salah: 過[す]ぎて います tidak menyatakan rasa menyesal atas keterlanjuran kelewatan stasiun.",
+      "Benar: 降[お]りる 駅[えき]を 過[す]ぎて しまいました menyatakan penyesalan terlanjur kelewatan stasiun."
+    ]
   },
   {
     "id": "b29-73",
@@ -2400,7 +2904,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum 「んです」 wajib memakai Bentuk Biasa: 「しまいました」 → 「しまった」. Karena subjeknya 「パソコンが」, gunakan intransitif 「壊れて しまったんです」."
+    "explain": "Sebelum 「んです」 wajib memakai Bentuk Biasa: 「しまいました」 → 「しまった」. Karena subjeknya 「パソコンが」, gunakan intransitif 「壊れて しまったんです」.",
+    "quickAnswer": "Sebelum んです wajib Bentuk Biasa (`しまった`), dan subjek パソコンが memakai intransitif 壊[こわ]れて.",
+    "optionExplains": [
+      "Salah: 壊[こわ]して しまった adalah transitif, tidak cocok dengan subjek benda パソコンが.",
+      "Salah: 壊[こわ]れて しまう berbentuk non-lampau ('akan rusak'), bertentangan dengan もう ('sudah').",
+      "Benar: 壊[こわ]れて しまったんです memakai intransitif dan bentuk biasa lampau sebelum んです.",
+      "Salah: Bentuk sopan しまいました tidak boleh muncul di depan んです."
+    ]
   },
   {
     "id": "b29-74",
@@ -2433,7 +2944,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena subjek klausa kedua adalah 「白[しろ]い シャツが」, pakailah intransitif 「汚[よご]れます」 + 「てしまいました」 untuk rasa kecewa."
+    "explain": "Karena subjek klausa kedua adalah 「白[しろ]い シャツが」, pakailah intransitif 「汚[よご]れます」 + 「てしまいました」 untuk rasa kecewa.",
+    "quickAnswer": "Subjek klausa kedua adalah benda (シャツが), sehingga memakai intransitif 汚[よご]れて しまいました.",
+    "optionExplains": [
+      "Salah: 汚[よご]して しまいました adalah transitif, tidak cocok dengan partikel シャツが.",
+      "Salah: 拭[ふ]いて しまいました berarti 'mengelap', tidak cocok setelah menumpahkan kopi pada baju.",
+      "Benar: 白[しろ]い シャツが 汚[よご]れて しまいました menyatakan baju menjadi kotor dengan rasa kecewa.",
+      "Salah: Bentuk tanya 汚[よご]れて いますか tidak nyambung dengan cerita sendiri menumpahkan kopi."
+    ]
   },
   {
     "id": "b29-75",
@@ -2466,7 +2984,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola gabungan Bab 29 + Bab 26: 「遅[おく]れて しまったんです」 (lampau biasa dari 「～てしまいました」 + 「んです」)."
+    "explain": "Pola gabungan Bab 29 + Bab 26: 「遅[おく]れて しまったんです」 (lampau biasa dari 「～てしまいました」 + 「んです」).",
+    "quickAnswer": "Gabungan Bab 29 + Bab 26: bentuk biasa lampau `～て しまった` + `んです` → 遅[おく]れて しまったんです.",
+    "optionExplains": [
+      "Benar: 遅[おく]れて しまったんです menyatakan alasan keterlambatan dengan nuansa menyesal.",
+      "Salah: 遅[おく]れて いました tidak memakai penyesalan ～て しまった dan memakai bentuk sopan sebelum んです.",
+      "Salah: 遅[おく]れる しまった salah gramatika; しまった harus menempel pada bentuk-て.",
+      "Salah: 遅[おく]れて しまいます memakai bentuk sopan non-lampau, tidak boleh sebelum んです."
+    ]
   },
   {
     "id": "b29-76",
@@ -2499,7 +3024,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam ragam santai, 「～て しまう／しまった」 berkontraksi menjadi 「～ちゃう／ちゃった」 (dan 「～で しまう／しまった」 menjadi 「～じゃう／じゃった」). Jadi 「忘れて しまった」 → 「忘れちゃった」."
+    "explain": "Dalam ragam santai, 「～て しまう／しまった」 berkontraksi menjadi 「～ちゃう／ちゃった」 (dan 「～で しまう／しまった」 menjadi 「～じゃう／じゃった」). Jadi 「忘れて しまった」 → 「忘れちゃった」.",
+    "quickAnswer": "Dalam percakapan santai, ～て しまった berkontraksi menjadi ～ちゃった (忘[わす]れちゃった).",
+    "optionExplains": [
+      "Benar: 忘[わす]れて しまった → 忘[わす]れちゃった dalam bahasa lisan santai.",
+      "Salah: 忘[わす]れちった bukan bentuk kontraksi baku yang tepat untuk ～て しまった.",
+      "Salah: て sudah melebur ke dalam ちゃ, tidak boleh ditulis れてちゃった.",
+      "Salah: じゃった hanya dipakai untuk kata kerja bentuk-で (mis. 読[よ]んで しまった → 読[よ]んじゃった), bukan bentuk-て."
+    ]
   },
   {
     "id": "b29-77",
@@ -2532,7 +3064,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「もう 全部[ぜんぶ] やって しまいました」 (sudah selesai mengerjakan PR liburan seluruhnya) bermakna penyelesaian tuntas. Tiga opsi lainnya bermakna ketidaksengajaan/penyesalan."
+    "explain": "「もう 全部[ぜんぶ] やって しまいました」 (sudah selesai mengerjakan PR liburan seluruhnya) bermakna penyelesaian tuntas. Tiga opsi lainnya bermakna ketidaksengajaan/penyesalan.",
+    "quickAnswer": "もう 全部[ぜんぶ] やって しまいました menyatakan penyelesaian tuntas sepenuhnya (Makna 1), bukan penyesalan.",
+    "optionExplains": [
+      "Salah: 'Salah jalan' adalah kejadian tidak diinginkan (Makna 2: penyesalan).",
+      "Benar: 'Sudah selesai mengerjakan seluruh PR liburan' adalah Makna 1 (selesai tuntas).",
+      "Salah: 'Tidak sengaja meninggalkan dokumen di rumah' adalah Makna 2 (penyesalan).",
+      "Salah: 'Kehilangan tiket di stasiun' adalah Makna 2 (penyesalan)."
+    ]
   },
   {
     "id": "b29-78",
@@ -2564,7 +3103,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Transitif 「破[やぶ]ります」 (menyobek) + 「てしまったんです」 menyatakan pengakuan dan penyesalan bahwa pembicara tidak sengaja menyobek dokumen penting."
+    "explain": "Transitif 「破[やぶ]ります」 (menyobek) + 「てしまったんです」 menyatakan pengakuan dan penyesalan bahwa pembicara tidak sengaja menyobek dokumen penting.",
+    "quickAnswer": "Transitif 破[やぶ]ります + て しまったんです menyatakan pengakuan dan penyesalan telah menyobek dokumen.",
+    "optionExplains": [
+      "Salah: Kalimat memakai transitif 破[やぶ]って (menyobek), bukan kondisi sobek sejak kemarin.",
+      "Benar: Menyatakan pengakuan dan penyesalan bahwa pembicara tidak sengaja menyobek dokumen penting.",
+      "Salah: Tidak ada kata kerja menerima (受[う]け取[と]ります) dalam kalimat ini.",
+      "Salah: 破[やぶ]ります berarti menyobek, bukan selesai membaca seluruh dokumen."
+    ]
   },
   {
     "id": "b29-79",
@@ -2597,7 +3143,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "TV menyala (intransitif 「点いて います」), lalu B meminta maaf dan berkata akan segera mematikannya dengan transitif 「消[け]します」."
+    "explain": "TV menyala (intransitif 「点いて います」), lalu B meminta maaf dan berkata akan segera mematikannya dengan transitif 「消[け]します」.",
+    "quickAnswer": "Lampu/TV yang menyala (点[つ]いて います) dimatikan dengan transitif 消[け]します.",
+    "optionExplains": [
+      "Salah: 閉[し]まります berarti menutup (pintu/jendela), tidak dipakai untuk TV.",
+      "Salah: 消[き]えます adalah intransitif ('padam sendiri'), bukan tindakan pembicara mematikannya.",
+      "Salah: 点[つ]きます berarti menyala, padahal TV sudah menyala dan hendak dimatikan.",
+      "Benar: 消[け]します adalah transitif yang berarti 'saya akan mematikannya sekarang'."
+    ]
   },
   {
     "id": "b29-80",
@@ -2630,7 +3183,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Objek 「電気[でんき]を」 diikuti kata kerja transitif 「消[け]して ください」 (tolong matikan lampunya). Tiga pilihan lain semuanya intransitif."
+    "explain": "Objek 「電気[でんき]を」 diikuti kata kerja transitif 「消[け]して ください」 (tolong matikan lampunya). Tiga pilihan lain semuanya intransitif.",
+    "quickAnswer": "Objek 電気[でんき]を wajib berpasangan dengan transitif 消[け]して ください ('tolong matikan').",
+    "optionExplains": [
+      "Salah: 止[と]まって adalah intransitif ('berhenti'), tidak dipakai untuk mematikan lampu.",
+      "Salah: 外[はず]れて adalah intransitif ('lepas/copot'), tidak cocok dengan 電気[でんき]を.",
+      "Salah: 消[き]えて adalah intransitif ('padam sendiri'), tidak cocok dengan partikel objek を.",
+      "Benar: 電気[でんき]を 消[け]して ください menggunakan bentuk transitif 消[け]します dengan tepat."
+    ]
   },
   {
     "id": "b29-81",
@@ -2663,7 +3223,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam Kaiwa Bab 29, Lee berkata 「今[いま]の 電車[でんしゃ]に 忘[わす]れ物[もの]を して しまったんです」 ('Saya tidak sengaja meninggalkan barang di kereta yang baru saja berangkat')."
+    "explain": "Dalam Kaiwa Bab 29, Lee berkata 「今[いま]の 電車[でんしゃ]に 忘[わす]れ物[もの]を して しまったんです」 ('Saya tidak sengaja meninggalkan barang di kereta yang baru saja berangkat').",
+    "quickAnswer": "Di Kaiwa Bab 29, Lee melapor ke petugas: 「今[いま]の 電車[でんしゃ]に 忘[わす]れ物[もの]を して しまったんです……」.",
+    "optionExplains": [
+      "Benar: 忘[わす]れ物[もの]を して しまった menyatakan ketidaksengajaan meninggalkan barang di kereta.",
+      "Salah: 買[か]って しまった berarti tidak sengaja membeli barang tertinggal, tidak masuk akal.",
+      "Salah: 拭[ふ]いて しまった berarti tidak sengaja mengelap, bukan isi laporan Lee.",
+      "Salah: Lee melaporkan barangnya tertinggal di kereta, bukan rusak."
+    ]
   },
   {
     "id": "b29-82",
@@ -2696,7 +3263,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Lee menjelaskan ciri tasnya: 「黒[くろ]い バッグです。ポケットが たくさん 付[つ]いて います。」 (Tas hitam dengan banyak saku)."
+    "explain": "Lee menjelaskan ciri tasnya: 「黒[くろ]い バッグです。ポケットが たくさん 付[つ]いて います。」 (Tas hitam dengan banyak saku).",
+    "quickAnswer": "Di Kaiwa Bab 29, Lee menjelaskan tasnya berwarna hitam dengan banyak saku (黒[くろ]い バッグ、ポケットが たくさん).",
+    "optionExplains": [
+      "Salah: Tas Lee bukan berwarna merah dan tidak sobek.",
+      "Salah: Tas Lee bukan berwarna putih dan bukan kancing copot.",
+      "Benar: Sesuai dialog Kaiwa Bab 29: 「黒[くろ]い バッグです。ポケットが たくさん 付[つ]いて います。」",
+      "Salah: Tas Lee tidak berwarna biru dan tidak dideskripsikan terkunci."
+    ]
   },
   {
     "id": "b29-83",
@@ -2729,7 +3303,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "Petugas stasiun menanyakan apakah tas berada di rak atas (「網棚[あみだな]」) atau di bawah kursi (「座席[ざせき]の 下[した]」)."
+    "explain": "Petugas stasiun menanyakan apakah tas berada di rak atas (「網棚[あみだな]」) atau di bawah kursi (「座席[ざせき]の 下[した]」).",
+    "quickAnswer": "Petugas stasiun menanyakan posisi tas apakah di rak bagasi atas (網棚[あみだな]) atau di bawah kursi.",
+    "optionExplains": [
+      "Salah: 会議室[かいぎしつ] berarti ruang rapat, tidak ada di dalam gerbong kereta komuter.",
+      "Salah: 駅前[えきまえ] berarti depan stasiun, bukan posisi duduk di dalam kereta.",
+      "Benar: Petugas bertanya apakah di 網棚[あみだな] (rak bagasi atas) atau di bawah kursi.",
+      "Salah: 右側[みぎがわ] berarti sisi kanan, bukan pasangan kontras dengan 座席[ざせき]の 下[した] di dialog."
+    ]
   },
   {
     "id": "b29-84",
@@ -2762,7 +3343,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Lee mengatakan 「網棚[あみだな]です。上[うえ]に 傘[かさ]も 置[お]いて ありました。」 (Di rak atas. Di atasnya ada payung yang ditaruh juga)."
+    "explain": "Lee mengatakan 「網棚[あみだな]です。上[うえ]に 傘[かさ]も 置[お]いて ありました。」 (Di rak atas. Di atasnya ada payung yang ditaruh juga).",
+    "quickAnswer": "Di Kaiwa Bab 29, Lee menyebut di atas tasnya diletakkan payung (傘[かさ]も 置[お]いて ありました).",
+    "optionExplains": [
+      "Benar: Lee berkata 「上[うえ]に 傘[かさ]も 置[お]いて ありました」.",
+      "Salah: Piring (お皿[さら]) tidak disebutkan tertinggal di atas tas Lee.",
+      "Salah: Kamera tidak disebutkan berada di atas tas Lee dalam dialog Bab 29.",
+      "Salah: Koran (新聞[しんぶん]) tidak disebutkan berada di atas tas Lee."
+    ]
   },
   {
     "id": "b29-85",
@@ -2794,7 +3382,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "Lee menjawab 「書類[しょるい]と 財布[さいふ]です。」 (Dokumen dan dompet)."
+    "explain": "Lee menjawab 「書類[しょるい]と 財布[さいふ]です。」 (Dokumen dan dompet).",
+    "quickAnswer": "Isi tas Lee dalam Kaiwa Bab 29 Edisi 2 adalah dokumen (書類[しょるい]) dan dompet (財布[さいふ]).",
+    "optionExplains": [
+      "Salah: Gelas dan kantong bukan isi tas yang dilaporkan Lee.",
+      "Salah: Piring dan mangkuk nasi bukan barang di dalam tas Lee.",
+      "Salah: Kamus dan balasan tidak disebutkan sebagai isi tas Lee.",
+      "Benar: Sesuai Kaiwa Bab 29 Edisi 2, isi tas Lee adalah 書類[しょるい]と 財布[さいふ]です."
+    ]
   },
   {
     "id": "b29-86",
@@ -2827,7 +3422,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Lee berkata 「財布[さいふ]の 中[なか]に お金[かね]が 1万円[いちまんえん]ぐらい 入[はい]っています。」 (Di dalam dompet ada uang sekitar 10.000 yen)."
+    "explain": "Lee berkata 「財布[さいふ]の 中[なか]に お金[かね]が 1万円[いちまんえん]ぐらい 入[はい]っています。」 (Di dalam dompet ada uang sekitar 10.000 yen).",
+    "quickAnswer": "Di Kaiwa Bab 29, Lee menyebut uang di dompetnya sekitar 10.000 yen (1万円[いちまんえん]ぐらい).",
+    "optionExplains": [
+      "Benar: Lee menjawab 「お金[かね]が 1万円[いちまんえん]ぐらい 入[はい]っています」.",
+      "Salah: Jumlahnya bukan 1.000 yen dalam naskah Kaiwa Bab 29.",
+      "Salah: 100.000 yen jauh lebih besar dari jumlah yang disebut Lee.",
+      "Salah: 50.000 yen bukan jumlah uang yang disebut Lee."
+    ]
   },
   {
     "id": "b29-87",
@@ -2860,7 +3462,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Petugas berkata 「調[しら]べて 来[き]ます」 ('Saya pergi cek dulu lalu kembali ke sini')."
+    "explain": "Petugas berkata 「調[しら]べて 来[き]ます」 ('Saya pergi cek dulu lalu kembali ke sini').",
+    "quickAnswer": "Petugas stasiun berkata 「調[しら]べて 来[き]ます」 ('Saya pergi cek ke kereta lalu kembali').",
+    "optionExplains": [
+      "Salah: 買[か]って 来[き]ます berarti pergi membeli sesuatu, tidak sesuai tugas petugas mengecek kereta.",
+      "Benar: 調[しら]べて 来[き]ます berarti petugas akan pergi memeriksa kereta lalu kembali.",
+      "Salah: 拭[ふ]いて 来[き]ます berarti pergi mengelap, tidak sesuai konteks mencari barang tertinggal.",
+      "Salah: 閉[し]めて 来[き]ます berarti pergi menutup, bukan mengecek barang."
+    ]
   },
   {
     "id": "b29-88",
@@ -2893,7 +3502,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Lee berseru lega 「あ、それです。よかった！」 ('Ah, itu dia! Syukurlah!')."
+    "explain": "Lee berseru lega 「あ、それです。よかった！」 ('Ah, itu dia! Syukurlah!').",
+    "quickAnswer": "Saat tasnya ditemukan, Lee berseru lega: 「あ、それです。よかった！」 ('Syukurlah!').",
+    "optionExplains": [
+      "Benar: よかった adalah ungkapan lega karena tas dan dokumen pentingnya ditemukan.",
+      "Salah: 確[たし]か berarti 'kalau tidak salah', tidak dipakai sebagai seruan lega saat melihat barangnya.",
+      "Salah: お先[さき]に どうぞ berarti 'silakan duluan', tidak sesuai saat menerima tas kembali.",
+      "Salah: 残念[ざんねん]でした berarti 'sayang sekali', bertolak belakang dengan perasaan lega."
+    ]
   },
   {
     "id": "b29-89",
@@ -2926,7 +3542,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「今[いま]の 電車[でんしゃ]」 merujuk pada kereta yang baru saja lewat/berangkat beberapa saat lalu (yang baru saja dinaiki pembicara)."
+    "explain": "「今[いま]の 電車[でんしゃ]」 merujuk pada kereta yang baru saja lewat/berangkat beberapa saat lalu (yang baru saja dinaiki pembicara).",
+    "quickAnswer": "今[いま]の 電車[でんしゃ] merujuk pada kereta yang baru saja dinaiki/berangkat beberapa saat lalu.",
+    "optionExplains": [
+      "Salah: Bukan kereta yang sedang mogok di stasiun.",
+      "Benar: 今[いま]の + kata benda kendaraan merujuk pada yang baru saja tiba/berangkat tadi.",
+      "Salah: Kereta yang akan datang besok tidak disebut 今[いま]の 電車[でんしゃ].",
+      "Salah: Kereta terakhir malam ini disebut 終電[しゅうでん], bukan 今[いま]の 電車[でんしゃ]."
+    ]
   },
   {
     "id": "b29-90",
@@ -2959,7 +3582,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "「入[はい]っています」 (`自動詞 + ています`) menggambarkan fakta/keadaan isi yang ada di dalam tas saat ini."
+    "explain": "「入[はい]っています」 (`自動詞 + ています`) menggambarkan fakta/keadaan isi yang ada di dalam tas saat ini.",
+    "quickAnswer": "入[はい]っています (`自動詞 + ています`) dipakai untuk menanyakan keadaan isi yang ada di dalam tas secara objektif.",
+    "optionExplains": [
+      "Salah: 入[はい]ります adalah kata kerja intransitif (transitifnya adalah 入[い]れます).",
+      "Benar: 入[はい]っています menggambarkan kondisi isi yang berada di dalam tas saat ini.",
+      "Salah: Pertanyaan tersebut murni verifikasi ciri isi tas, bukan menyalahkan Lee.",
+      "Salah: 入[はい]っています dapat dipakai untuk benda apa saja yang ada di dalam wadah, bukan hanya uang."
+    ]
   },
   {
     "id": "b29-91",
@@ -2992,7 +3622,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「網棚」 dibaca 「あみだな」 (網 = jaring/jala, 棚 = rak), artinya rak bagasi atas di kereta."
+    "explain": "「網棚」 dibaca 「あみだな」 (網 = jaring/jala, 棚 = rak), artinya rak bagasi atas di kereta.",
+    "quickAnswer": "網棚 dibaca あみだな (amidana), artinya rak bagasi atas di dalam kereta.",
+    "optionExplains": [
+      "Salah: とだな (戸棚) adalah lemari berpintu, bukan 網棚.",
+      "Salah: かべだな berarti rak dinding (壁棚), bukan 網棚.",
+      "Salah: ほんだな adalah bacaan dari 本棚 (rak buku).",
+      "Benar: 網棚 dibaca tepat sebagai あみだな."
+    ]
   },
   {
     "id": "b29-92",
@@ -3024,7 +3661,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「書類」 dibaca 「しょるい」 (dokumen/berkas). Jangan tertukar dengan 「種類[しゅるい]」 (jenis/macam)!"
+    "explain": "「書類」 dibaca 「しょるい」 (dokumen/berkas). Jangan tertukar dengan 「種類[しゅるい]」 (jenis/macam)!",
+    "quickAnswer": "書類 dibaca しょるい (shorui = dokumen/berkas), berbeda dengan 種類[しゅるい] (jenis/macam).",
+    "optionExplains": [
+      "Salah: 類 dibaca るい, bukan りょう.",
+      "Salah: 書 memakai on-yomi しょ pada kata majemuk ini, bukan kun-yomi かき.",
+      "Salah: しゅるい adalah bacaan dari 種類 (jenis/macam), bukan 書類.",
+      "Benar: 書類 dibaca tepat sebagai しょるい."
+    ]
   },
   {
     "id": "b29-93",
@@ -3056,7 +3700,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「返事」 dibaca 「へんじ」 (balasan/jawaban). Perhatikan perubahan bunyi 事 menjadi 「じ」."
+    "explain": "「返事」 dibaca 「へんじ」 (balasan/jawaban). Perhatikan perubahan bunyi 事 menjadi 「じ」.",
+    "quickAnswer": "返事 dibaca へんじ (henji = balasan/jawaban), dengan bunyi 事 menjadi じ.",
+    "optionExplains": [
+      "Salah: 返 pada kata ini dibaca へん, bukan はん.",
+      "Salah: 返事 memakai bacaan on-yomi へんじ, bukan kun-yomi かえごと.",
+      "Salah: 事 pada 返事 dibaca じ (on-yomi), bukan ごと.",
+      "Benar: 返事 dibaca tepat sebagai へんじ."
+    ]
   },
   {
     "id": "b29-94",
@@ -3089,7 +3740,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「地震」 dibaca 「じしん」 (gempa bumi). Hati-hati dengan homofonnya seperti 「自身[じしん]」 (diri sendiri) dan 「自信[じしん]」 (percaya diri)."
+    "explain": "「地震」 dibaca 「じしん」 (gempa bumi). Hati-hati dengan homofonnya seperti 「自身[じしん]」 (diri sendiri) dan 「自信[じしん]」 (percaya diri).",
+    "quickAnswer": "地震 dibaca じしん (jishin = gempa bumi).",
+    "optionExplains": [
+      "Salah: 震 pada kata 地震 dibaca しん tanpa dakuten, bukan じん.",
+      "Salah: 地 pada 地震 dibaca じ (dengan dakuten), bukan ち.",
+      "Benar: 地震 dibaca tepat sebagai じしん.",
+      "Salah: 地 harus じ dan 震 harus しん (bukan ちじん)."
+    ]
   },
   {
     "id": "b29-95",
@@ -3122,7 +3780,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「駅員」 dibaca 「えきいん」 (petugas stasiun). Bandingkan dengan 「店員[てんいん]」 (pegawai toko) dan 「会社員[かいしゃいん]」 (pegawai perusahaan)."
+    "explain": "「駅員」 dibaca 「えきいん」 (petugas stasiun). Bandingkan dengan 「店員[てんいん]」 (pegawai toko) dan 「会社員[かいしゃいん]」 (pegawai perusahaan).",
+    "quickAnswer": "駅員 dibaca えきいん (ekiin = petugas stasiun).",
+    "optionExplains": [
+      "Salah: 員 dibaca いん, bukan しゃ.",
+      "Salah: 員 pada kata profesi selalu dibaca いん, bukan にん.",
+      "Salah: てんいん adalah bacaan dari 店員 (pegawai toko), bukan 駅員.",
+      "Benar: 駅員 dibaca tepat sebagai えきいん."
+    ]
   },
   {
     "id": "b29-96",
@@ -3155,7 +3820,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 2,
-    "explain": "「間違えます」 dibaca 「まちがえます」 (keliru / berbuat salah), bentuk て-nya adalah 「まちがえて」."
+    "explain": "「間違えます」 dibaca 「まちがえます」 (keliru / berbuat salah), bentuk て-nya adalah 「まちがえて」.",
+    "quickAnswer": "間違えます dibaca まちがえます (machigaemasu), bentuk-て menjadi まちがえて.",
+    "optionExplains": [
+      "Salah: 違 dibaca ち tanpa dakuten, bukan じ.",
+      "Salah: かんちがえて adalah bacaan dari 勘違[かんちが]えて ('salah sangka'), bukan 間違えて.",
+      "Benar: 間違えて dibaca tepat sebagai まちがえて.",
+      "Salah: 間 pada 間違えます dibaca ま dan 違 dibaca ちが, bukan まか."
+    ]
   },
   {
     "id": "b29-97",
@@ -3188,7 +3860,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "Hanya 「窓[まど]が 開[あ]いて います」 yang benar (subjek 「が」 + intransitif 「開きます」). 「開けて」 adalah transitif (butuh 「を」), sedangkan 「閉まって」 intransitif (butuh 「が」)."
+    "explain": "Hanya 「窓[まど]が 開[あ]いて います」 yang benar (subjek 「が」 + intransitif 「開きます」). 「開けて」 adalah transitif (butuh 「を」), sedangkan 「閉まって」 intransitif (butuh 「が」).",
+    "quickAnswer": "Hanya 窓[まど]が 開[あ]いて います yang benar: subjek が + intransitif 開[あ]きます bentuk-ています.",
+    "optionExplains": [
+      "Benar: 窓[まど]が 開[あ]いて います tepat memasangkan が dengan intransitif 開[あ]きます.",
+      "Salah: 開[あ]いて います adalah intransitif, sehingga tidak boleh memakai partikel objek を.",
+      "Salah: 開[あ]けて います adalah transitif, sehingga objeknya harus memakai を bukan が.",
+      "Salah: 閉[し]まって います adalah intransitif, sehingga subjeknya harus memakai が bukan を."
+    ]
   },
   {
     "id": "b29-98",
@@ -3221,7 +3900,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 1,
-    "explain": "Kantong kertas (紙の袋) yang robek memakai 「破[やぶ]れて います」, bukan 「折[お]れて います」 (patah untuk benda panjang/kaku seperti ranting)."
+    "explain": "Kantong kertas (紙の袋) yang robek memakai 「破[やぶ]れて います」, bukan 「折[お]れて います」 (patah untuk benda panjang/kaku seperti ranting).",
+    "quickAnswer": "Kantong kertas (紙[かみ]の 袋[ふくろ]) yang sobek memakai 破[やぶ]れて います, bukan 折[お]れて います.",
+    "optionExplains": [
+      "Salah (kalimat ini benar): Ranting pohon yang patah memang memakai 折[お]れて います.",
+      "Benar (pasangan yang salah): Kantong kertas yang robek seharusnya memakai 破[やぶ]れて います, bukan 折[お]れて います.",
+      "Salah (kalimat ini benar): Gelas kaca yang pecah tepat memakai 割[わ]れて います.",
+      "Salah (kalimat ini benar): Mesin fotokopi yang rusak tepat memakai 壊[こわ]れて います."
+    ]
   },
   {
     "id": "b29-99",
@@ -3254,7 +3940,14 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 3,
-    "explain": "「ポケットが 付[つ]いて います」 (ada/terpasang saku) menggunakan kanji 「付」. Sedangkan listrik, TV, dan lampu menyala menggunakan 「点[つ]いて います」."
+    "explain": "「ポケットが 付[つ]いて います」 (ada/terpasang saku) menggunakan kanji 「付」. Sedangkan listrik, TV, dan lampu menyala menggunakan 「点[つ]いて います」.",
+    "quickAnswer": "付[つ]いて います (kanji 付) berarti terpasang/memiliki fitur (saku tas), sedangkan lampu/TV memakai 点[つ]いて.",
+    "optionExplains": [
+      "Salah: Lampu kelas menyala memakai kanji 点[つ]いて います, bukan 付[つ]いて.",
+      "Salah: Lampu toilet menyala memakai kanji 点[つ]いて います, bukan 付[つ]いて.",
+      "Salah: TV menyala memakai kanji 点[つ]いて います, bukan 付[つ]いて.",
+      "Benar: バッグに ポケットが 付[つ]いて います memakai kanji 付 ('terpasang/memiliki fitur saku')."
+    ]
   },
   {
     "id": "b29-100",
@@ -3287,6 +3980,13 @@ window.MNN_N4_BANK[29] = [
       }
     ],
     "answer": 0,
-    "explain": "「拭[ふ]きます」 (Grp I, -ki) → 「拭いて しまいました」 benar! Yang salah: 「込みます」 seharusnya 「込んで」, 「掛かります」 seharusnya 「掛かって」, dan 「割ります」 seharusnya 「割って」."
+    "explain": "「拭[ふ]きます」 (Grp I, -ki) → 「拭いて しまいました」 benar! Yang salah: 「込みます」 seharusnya 「込んで」, 「掛かります」 seharusnya 「掛かって」, dan 「割ります」 seharusnya 「割って」.",
+    "quickAnswer": "拭[ふ]きます (Gol. I berakhiran き) → 拭[ふ]いて しまいました benar secara konjugasi bentuk-て.",
+    "optionExplains": [
+      "Benar: 拭[ふ]きます (き → いて) menjadi 拭[ふ]いて しまいました dengan tepat.",
+      "Salah: 込[こ]みます berakhiran み, sehingga bentuk-て yang benar adalah 込[こ]んで (bukan 込[こ]いて).",
+      "Salah: 割[わ]ります adalah Gol. I berakhiran り, sehingga bentuk-て adalah 割[わ]って (bukan 割[わ]りて).",
+      "Salah: 掛[か]かります adalah Gol. I berakhiran り, sehingga bentuk-て adalah 掛[か]かって (bukan 掛かりて)."
+    ]
   }
 ];
