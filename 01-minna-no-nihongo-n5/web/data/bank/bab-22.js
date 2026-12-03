@@ -404,7 +404,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Pakaian tubuh bagian atas (シャツ, セーター, コート, スーツ, きもの) memakai きます → きている."
+    "explain": "Pakaian tubuh bagian atas (シャツ, セーター, コート, スーツ, きもの) memakai きます → きている.",
+    "quickAnswer": "Pakaian bagian atas seperti セーター memakai kata kerja きます, dan bentuk ～ている-nya adalah きている.",
+    "optionExplains": [
+      "BENAR: セーター termasuk pakaian tubuh bagian atas, sehingga kata kerjanya きます dan bentuk sedang memakainya きている.",
+      "SALAH: はきます dipakai untuk pakaian bagian bawah seperti ズボン atau くつ, bukan セーター.",
+      "SALAH: かぶります dipakai untuk ぼうし (topi), tidak untuk セーター.",
+      "SALAH: かけます dipakai untuk めがね atau aksesoris yang digantungkan, bukan セーター."
+    ]
   },
   {
     "id": "b22-14",
@@ -433,7 +440,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Pakaian bagian bawah pinggang ke kaki (ズボン, スカート, くつ, くつした) memakai はきます → はいている."
+    "explain": "Pakaian bagian bawah pinggang ke kaki (ズボン, スカート, くつ, くつした) memakai はきます → はいている.",
+    "quickAnswer": "Pakaian bagian bawah seperti ズボン memakai はきます sehingga bentuk ～ている-nya はいている.",
+    "optionExplains": [
+      "SALAH: きている dipakai untuk pakaian bagian atas, padahal ズボン dipakai di kaki.",
+      "BENAR: ズボン termasuk pakaian bagian bawah, jadi kata kerjanya はきます dan menjadi はいている.",
+      "SALAH: している dipakai untuk ネクタイ atau aksesoris, bukan ズボン.",
+      "SALAH: かぶっている hanya untuk topi (ぼうし), bukan celana."
+    ]
   },
   {
     "id": "b22-15",
@@ -462,7 +476,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk kacamata (めがね) dipakai kata kerja かけます → かけている."
+    "explain": "Untuk kacamata (めがね) dipakai kata kerja かけます → かけている.",
+    "quickAnswer": "Kacamata (めがね) memakai kata kerja かけます, sehingga bentuk ～ている-nya かけている.",
+    "optionExplains": [
+      "SALAH: かぶっている dipakai untuk topi, bukan kacamata.",
+      "SALAH: きている dipakai untuk baju, bukan kacamata.",
+      "BENAR: めがね memakai かけます dan bentuk sedang memakainya adalah かけている.",
+      "SALAH: はいている dipakai untuk celana atau sepatu, bukan kacamata."
+    ]
   },
   {
     "id": "b22-16",
@@ -491,7 +512,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk dasi (ネクタイ), jam tangan, atau aksesoris dipakai kata kerja します → している."
+    "explain": "Untuk dasi (ネクタイ), jam tangan, atau aksesoris dipakai kata kerja します → している.",
+    "quickAnswer": "Dasi dan aksesoris seperti ネクタイ memakai kata kerja します, bentuk ～ている-nya している.",
+    "optionExplains": [
+      "SALAH: きている dipakai untuk baju, bukan dasi.",
+      "SALAH: かぶっている dipakai untuk topi, bukan dasi.",
+      "SALAH: かけている dipakai untuk kacamata, bukan dasi.",
+      "BENAR: ネクタイ termasuk aksesoris sehingga memakai します dan menjadi している."
+    ]
   },
   {
     "id": "b22-17",
@@ -520,7 +548,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "かぶります adalah kata kerja Kelompok I berakhiran -り, sehingga bentuk -te nya adalah かぶって."
+    "explain": "かぶります adalah kata kerja Kelompok I berakhiran -り, sehingga bentuk -te nya adalah かぶって.",
+    "quickAnswer": "かぶります adalah kata kerja Kelompok I berakhiran -り, sehingga bentuk -te-nya かぶって.",
+    "optionExplains": [
+      "BENAR: かぶります termasuk Kelompok I dengan akhiran り, dan bentuk -te-nya かぶって.",
+      "SALAH: かぶいて salah karena akhiran り tidak berubah menjadi い pada bentuk -te.",
+      "SALAH: かぶりて keliru; kata kerja Kelompok I tidak memakai て langsung setelah り.",
+      "SALAH: かぶて kehilangan bunyi り sehingga bentuknya tidak sah."
+    ]
   },
   {
     "id": "b22-18",
@@ -549,7 +584,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "きます (memakai baju) adalah kata kerja Kelompok II, jadi bentuk -te nya adalah きて (bukan きって yang berasal dari きります = memotong)."
+    "explain": "きます (memakai baju) adalah kata kerja Kelompok II, jadi bentuk -te nya adalah きて (bukan きって yang berasal dari きります = memotong).",
+    "quickAnswer": "きます 'memakai baju' adalah kata kerja Kelompok II, jadi bentuk -te-nya きて.",
+    "optionExplains": [
+      "SALAH: きって berasal dari きります (memotong), bukan dari きます (memakai).",
+      "BENAR: きます Kelompok II hanya membuang ます lalu menambah て, sehingga menjadi きて.",
+      "SALAH: きいて berasal dari ききます (mendengar), bukan きます.",
+      "SALAH: きんで bukan bentuk -te dari きます dan tidak sah untuk kata kerja ini."
+    ]
   },
   {
     "id": "b22-19",
@@ -578,7 +620,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "くつ (sepatu) memakai はきます (Kelompok I), dan bentuk -te nya adalah はいて."
+    "explain": "くつ (sepatu) memakai はきます (Kelompok I), dan bentuk -te nya adalah はいて.",
+    "quickAnswer": "Sepatu (くつ) memakai はきます Kelompok I, dan bentuk -te-nya はいて.",
+    "optionExplains": [
+      "SALAH: きて dipakai untuk baju bagian atas, bukan sepatu.",
+      "SALAH: かぶって dipakai untuk topi, bukan sepatu.",
+      "BENAR: くつ memakai はきます dan bentuk -te dari はきます adalah はいて.",
+      "SALAH: かけて dipakai untuk kacamata, bukan sepatu."
+    ]
   },
   {
     "id": "b22-20",
@@ -607,7 +656,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Setelan jas (スーツ) memakai きます, dan untuk mendeskripsikan ciri pakaian yang sedang dipakai orang digunakan bentuk ～ている: きている ひと."
+    "explain": "Setelan jas (スーツ) memakai きます, dan untuk mendeskripsikan ciri pakaian yang sedang dipakai orang digunakan bentuk ～ている: きている ひと.",
+    "quickAnswer": "Untuk ciri orang yang sedang memakai pakaian, スーツ memakai きます dan dibentuk ～ている menjadi きている ひと.",
+    "optionExplains": [
+      "SALAH: きる ひと berarti orang yang akan memakai, bukan yang sedang memakainya.",
+      "SALAH: はいている hanya untuk pakaian bagian bawah, padahal スーツ memakai きます.",
+      "SALAH: かけている dipakai untuk kacamata, bukan setelan jas.",
+      "BENAR: スーツ memakai きます dan bentuk ～ている menunjukkan keadaan sedang memakainya."
+    ]
   },
   {
     "id": "b22-21",
@@ -636,7 +692,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "かけている ひと menyatakan keadaan seseorang yang saat ini sedang memakai kacamata. かける adalah akan memakai, sedangkan かけた adalah tadi memakai/sempat memakai."
+    "explain": "かけている ひと menyatakan keadaan seseorang yang saat ini sedang memakai kacamata. かける adalah akan memakai, sedangkan かけた adalah tadi memakai/sempat memakai.",
+    "quickAnswer": "Kondisi sekarang sedang berkacamata dinyatakan dengan ～ている, yaitu かけている ひと.",
+    "optionExplains": [
+      "BENAR: かけている menyatakan keadaan sekarang kacamata sedang terpasang di wajah.",
+      "SALAH: かける adalah bentuk kamus 'akan memakai', belum menunjukkan keadaan sekarang.",
+      "SALAH: かけた berarti tadi atau sempat memakai, bukan kondisi saat ini.",
+      "SALAH: かけない berarti tidak memakai, kebalikan dari yang ditanyakan."
+    ]
   },
   {
     "id": "b22-22",
@@ -665,7 +728,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "スカート (rok) dipakai di bagian bawah pinggang ke kaki sehingga memakai はきます (スカートを はきます), bukan きます."
+    "explain": "スカート (rok) dipakai di bagian bawah pinggang ke kaki sehingga memakai はきます (スカートを はきます), bukan きます.",
+    "quickAnswer": "スカート dipakai di bagian bawah sehingga berpasangan dengan はきます, bukan きます.",
+    "optionExplains": [
+      "BUKAN KUNCI: ぼうしを かぶります benar karena topi memakai かぶります.",
+      "KUNCI: スカートを きます salah karena rok dipakai di bagian bawah sehingga harus はきます.",
+      "BUKAN KUNCI: めがねを かけます benar karena kacamata memakai かけます.",
+      "BUKAN KUNCI: ネクタイを します benar karena dasi termasuk aksesoris yang memakai します."
+    ]
   },
   {
     "id": "b22-23",
@@ -694,7 +764,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Subjek di dalam anak kalimat penjelas kata benda (母[はは]が つくった) wajib memakai partikel が, tidak boleh memakai は!"
+    "explain": "Subjek di dalam anak kalimat penjelas kata benda (母[はは]が つくった) wajib memakai partikel が, tidak boleh memakai は!",
+    "quickAnswer": "Subjek di dalam anak kalimat penjelas kata benda wajib memakai が, bukan は.",
+    "optionExplains": [
+      "SALAH: は tidak boleh dipakai untuk subjek di dalam anak kalimat penjelas ini.",
+      "SALAH: を menandai objek, padahal はは adalah pelaku yang membuat.",
+      "BENAR: ははが つくった membentuk anak kalimat penjelas, dan subjeknya memakai が.",
+      "SALAH: で menandai tempat atau alat, bukan pelaku pembuat."
+    ]
   },
   {
     "id": "b22-24",
@@ -723,7 +800,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja di depan kata benda yang dijelaskan harus dalam Bentuk Biasa dan menempel langsung tanpa partikel の: かった ケーキ."
+    "explain": "Kata kerja di depan kata benda yang dijelaskan harus dalam Bentuk Biasa dan menempel langsung tanpa partikel の: かった ケーキ.",
+    "quickAnswer": "Kata kerja di depan kata benda penjelas memakai Bentuk Biasa tanpa の, sehingga かった ケーキ.",
+    "optionExplains": [
+      "SALAH: かいました adalah bentuk sopan dan tidak boleh menempel langsung pada kata benda dalam anak kalimat.",
+      "SALAH: かって adalah bentuk -te, bukan bentuk lampau biasa yang menjelaskan kata benda.",
+      "SALAH: かったの salah karena の tidak dipakai setelah kata kerja biasa di posisi ini.",
+      "BENAR: かった adalah bentuk lampau biasa yang langsung menjelaskan ケーキ."
+    ]
   },
   {
     "id": "b22-25",
@@ -752,7 +836,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk kamus (たべる) langsung menempel pada kata benda (レストラン), dan di depan です tidak boleh ada partikel を atau が."
+    "explain": "Bentuk kamus (たべる) langsung menempel pada kata benda (レストラン), dan di depan です tidak boleh ada partikel を atau が.",
+    "quickAnswer": "Bentuk kamus menempel langsung pada kata benda, dan sebelum です tidak boleh ada partikel tambahan.",
+    "optionExplains": [
+      "BENAR: たべる レストラン tepat karena bentuk kamus langsung menjelaskan kata benda.",
+      "SALAH: たべます adalah bentuk sopan yang tidak dipakai di dalam anak kalimat penjelas.",
+      "SALAH: たべる レストランを salah karena を membuat kalimat tidak selesai sebelum です.",
+      "SALAH: たべる レストランが salah karena partikel が berlebih sebelum です."
+    ]
   },
   {
     "id": "b22-26",
@@ -781,7 +872,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-な positif non-lampau yang memodifikasi kata benda mengubah だ menjadi な: しずかな まち."
+    "explain": "Kata sifat-な positif non-lampau yang memodifikasi kata benda mengubah だ menjadi な: しずかな まち.",
+    "quickAnswer": "Kata sifat-な yang menjelaskan kata benda memakai な, sehingga しずかな まち.",
+    "optionExplains": [
+      "SALAH: しずかだ tidak bisa langsung di depan kata benda; だ harus diganti な.",
+      "BENAR: しずかな まち tepat karena KS-な memakai な saat menjelaskan kata benda.",
+      "SALAH: しずか tanpa な tidak cukup untuk menjelaskan kata benda.",
+      "SALAH: しずかの salah karena の bukan penghubung untuk KS-な."
+    ]
   },
   {
     "id": "b22-27",
@@ -810,7 +908,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda positif non-lampau yang menjelaskan kata benda lain tidak memakai だ, melainkan partikel の: アメリカ人[じん]の 人[ひと]."
+    "explain": "Kata benda positif non-lampau yang menjelaskan kata benda lain tidak memakai だ, melainkan partikel の: アメリカ人[じん]の 人[ひと].",
+    "quickAnswer": "Kata benda yang menjelaskan kata benda lain disambung dengan の, bukan だ atau な.",
+    "optionExplains": [
+      "SALAH: アメリカじんだ tidak dipakai karena だ tidak bisa menempel langsung pada kata benda penjelas.",
+      "SALAH: アメリカじんな salah karena な hanya untuk kata sifat-な.",
+      "BENAR: アメリカじんの ひと tepat karena kata benda disambung dengan の.",
+      "SALAH: アメリカじん ひと tanpa の tidak gramatikal."
+    ]
   },
   {
     "id": "b22-28",
@@ -839,7 +944,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa negatif KS-い (おいしくない) dapat langsung memodifikasi kata benda: おいしくない やさい."
+    "explain": "Bentuk biasa negatif KS-い (おいしくない) dapat langsung memodifikasi kata benda: おいしくない やさい.",
+    "quickAnswer": "Bentuk negatif biasa KS-い (おいしくない) langsung dapat menjelaskan kata benda.",
+    "optionExplains": [
+      "SALAH: おいしくないだ salah karena だ tidak ditambahkan pada KS-い negatif.",
+      "SALAH: おいしくなくて adalah bentuk -te untuk menyambung, bukan penjelas akhir sebelum kata benda.",
+      "SALAH: おいしくありません adalah bentuk sopan yang tidak dipakai di anak kalimat penjelas.",
+      "BENAR: おいしくない adalah bentuk negatif biasa KS-い yang langsung menjelaskan やさい."
+    ]
   },
   {
     "id": "b22-29",
@@ -868,7 +980,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "すんで いました dalam bentuk biasa adalah すんでいた, yang langsung diletakkan sebelum うち: すんでいた うち."
+    "explain": "すんで いました dalam bentuk biasa adalah すんでいた, yang langsung diletakkan sebelum うち: すんでいた うち.",
+    "quickAnswer": "Bentuk biasa lampau ～ていた (すんでいた) langsung menjelaskan kata benda.",
+    "optionExplains": [
+      "BENAR: すんでいた adalah bentuk biasa lampau dari すんで いました dan langsung menjelaskan うち.",
+      "SALAH: すんでいる menyatakan sekarang, bukan keadaan dulu.",
+      "SALAH: すんでいました adalah bentuk sopan yang tidak boleh di depan kata benda penjelas.",
+      "SALAH: すんでいて adalah bentuk -te, bukan penjelas akhir."
+    ]
   },
   {
     "id": "b22-30",
@@ -897,7 +1016,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena terjadi kemarin (きのう), kata kerja とります diubah ke Bentuk -Ta: ともだちが とった しゃしんを 見[み]せて ください."
+    "explain": "Karena terjadi kemarin (きのう), kata kerja とります diubah ke Bentuk -Ta: ともだちが とった しゃしんを 見[み]せて ください.",
+    "quickAnswer": "Karena peristiwanya kemarin, kata kerja memakai bentuk lampau biasa とった sebelum kata benda.",
+    "optionExplains": [
+      "SALAH: とる adalah bentuk kamus untuk kejadian sekarang atau akan datang.",
+      "BENAR: とった adalah bentuk lampau biasa yang sesuai dengan きのう dan menjelaskan しゃしん.",
+      "SALAH: とりました adalah bentuk sopan yang tidak boleh di dalam anak kalimat.",
+      "SALAH: とっている menyatakan sedang berlangsung, bukan kejadian kemarin yang selesai."
+    ]
   },
   {
     "id": "b22-31",
@@ -926,7 +1052,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "いった ことが ある (pernah pergi) dalam bentuk biasa memodifikasi ひとは だれですか ('siapa orang yang pernah pergi ke Tembok Besar Tiongkok?')."
+    "explain": "いった ことが ある (pernah pergi) dalam bentuk biasa memodifikasi ひとは だれですか ('siapa orang yang pernah pergi ke Tembok Besar Tiongkok?').",
+    "quickAnswer": "いった ことが ある berarti 'pernah pergi', dan frasa itu menjelaskan ひと dalam ひとは だれですか.",
+    "optionExplains": [
+      "SALAH: Ini menafsirkan 'sedang menuju', padahal いった ことが ある berarti pengalaman pernah pergi.",
+      "SALAH: Kalimat tidak menanyakan waktu, melainkan menanyakan siapa orangnya.",
+      "BENAR: いった ことが ある berarti pernah pergi, dan kalimat menanyakan siapa orang yang pernah ke Tembok Besar Tiongkok.",
+      "SALAH: Tidak ada たい (ingin) dalam kalimat, jadi bukan 'ingin pergi'."
+    ]
   },
   {
     "id": "b22-32",
@@ -955,7 +1088,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "ほしい adalah kata sifat-い, sehingga langsung menempel pada kata benda もの untuk menyatakan sekarang (今[いま]): いちばん ほしい もの."
+    "explain": "ほしい adalah kata sifat-い, sehingga langsung menempel pada kata benda もの untuk menyatakan sekarang (今[いま]): いちばん ほしい もの.",
+    "quickAnswer": "ほしい adalah kata sifat-い, sehingga langsung menempel pada もの untuk menyatakan keinginan sekarang.",
+    "optionExplains": [
+      "SALAH: ほしいだ salah karena だ tidak dipakai setelah KS-い.",
+      "SALAH: ほしかった menyatakan keinginan lampau, padahal kalimat memakai いま.",
+      "SALAH: ほしくて adalah bentuk -te untuk menyambung, bukan penjelas akhir.",
+      "BENAR: ほしい langsung menjelaskan もの dan sesuai dengan いま."
+    ]
   },
   {
     "id": "b22-33",
@@ -984,7 +1124,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk kebiasaan (よく), kata kerja di depan kata benda memakai Bentuk Kamus: わたしが よく する スポーツ."
+    "explain": "Untuk kebiasaan (よく), kata kerja di depan kata benda memakai Bentuk Kamus: わたしが よく する スポーツ.",
+    "quickAnswer": "Kebiasaan dengan よく memakai bentuk kamus di depan kata benda, sehingga する スポーツ.",
+    "optionExplains": [
+      "BENAR: する adalah bentuk kamus yang tepat untuk kebiasaan 'sering melakukan'.",
+      "SALAH: します adalah bentuk sopan yang tidak dipakai di dalam anak kalimat penjelas.",
+      "SALAH: した menyatakan lampau, padahal よく menunjukkan kebiasaan sekarang.",
+      "SALAH: するな adalah bentuk larangan, bukan penjelas kata benda."
+    ]
   },
   {
     "id": "b22-34",
@@ -1013,7 +1160,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk Kamus (いく ひと) menyatakan akan pergi/kebiasaan pergi; いった ひと = yang sudah pergi; いっている ひと = yang sedang berada di/sedang pergi."
+    "explain": "Bentuk Kamus (いく ひと) menyatakan akan pergi/kebiasaan pergi; いった ひと = yang sudah pergi; いっている ひと = yang sedang berada di/sedang pergi.",
+    "quickAnswer": "Bentuk kamus いく ひと berarti orang yang akan pergi, sedangkan いった sudah pergi dan いっている sedang pergi.",
+    "optionExplains": [
+      "SALAH: いった ひと berarti orang yang sudah pergi, bukan yang akan pergi.",
+      "BENAR: いく ひと memakai bentuk kamus yang menyatakan akan pergi.",
+      "SALAH: いっている ひと berarti sedang pergi atau sedang berada di sana.",
+      "SALAH: いかない ひと berarti orang yang tidak pergi."
+    ]
   },
   {
     "id": "b22-35",
@@ -1042,7 +1196,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda inti selalu terletak di paling belakang (会社[かいしゃ] = perusahaan), dijelaskan oleh 父[ちち]が はたらいて いる ('tempat ayah bekerja sekarang')."
+    "explain": "Kata benda inti selalu terletak di paling belakang (会社[かいしゃ] = perusahaan), dijelaskan oleh 父[ちち]が はたらいて いる ('tempat ayah bekerja sekarang').",
+    "quickAnswer": "Kata benda inti ada di akhir, sehingga ちちが はたらいて いる かいしゃ berarti perusahaan tempat ayah bekerja sekarang.",
+    "optionExplains": [
+      "SALAH: Ini membalik struktur; yang dijelaskan adalah かいしゃ, bukan ちち.",
+      "SALAH: はたらいて いる menyatakan sekarang, bukan pekerjaan dulu.",
+      "BENAR: Kata benda inti かいしゃ dijelaskan oleh ちちが はたらいて いる, jadi perusahaan tempat ayah bekerja sekarang.",
+      "SALAH: Tidak ada kata kerja 'mengunjungi' dalam kalimat."
+    ]
   },
   {
     "id": "b22-36",
@@ -1071,7 +1232,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja penjelas sifat/fungsi benda memakai Bentuk Kamus: りょうりを つくる ロボット."
+    "explain": "Kata kerja penjelas sifat/fungsi benda memakai Bentuk Kamus: りょうりを つくる ロボット.",
+    "quickAnswer": "Kata kerja yang menjelaskan sifat atau fungsi benda memakai bentuk kamus, sehingga つくる ロボット.",
+    "optionExplains": [
+      "SALAH: つくります adalah bentuk sopan yang tidak dipakai di dalam anak kalimat.",
+      "SALAH: つくって adalah bentuk -te, bukan penjelas akhir sebelum kata benda.",
+      "SALAH: つくり adalah bentuk dasar ます yang tidak bisa langsung menjelaskan kata benda.",
+      "BENAR: つくる adalah bentuk kamus yang tepat untuk menjelaskan fungsi ロボット."
+    ]
   },
   {
     "id": "b22-37",
@@ -1100,7 +1268,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い terakhir sebelum kata benda (へや) harus kembali ke bentuk kamus dasar tanpa -て dan tanpa だ: えきに ちかい へや."
+    "explain": "Kata sifat-い terakhir sebelum kata benda (へや) harus kembali ke bentuk kamus dasar tanpa -て dan tanpa だ: えきに ちかい へや.",
+    "quickAnswer": "Kata sifat-い terakhir sebelum kata benda kembali ke bentuk kamus tanpa -て, sehingga ちかい へや.",
+    "optionExplains": [
+      "BENAR: ちかい adalah bentuk kamus KS-い yang tepat sebagai penjelas terakhir sebelum へや.",
+      "SALAH: ちかいだ salah karena だ tidak dipakai setelah KS-い.",
+      "SALAH: ちかくて adalah bentuk -te; karena sudah ada あかるくて, penjelas terakhir harus bentuk kamus.",
+      "SALAH: ちかかった menyatakan lampau, padahal yang diminta kamar sekarang."
+    ]
   },
   {
     "id": "b22-38",
@@ -1129,7 +1304,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "じょうず adalah kata sifat-な, sehingga saat menjelaskan kata benda (ともだち) wajib memakai な: ピアノが じょうずな ともだち."
+    "explain": "じょうず adalah kata sifat-な, sehingga saat menjelaskan kata benda (ともだち) wajib memakai な: ピアノが じょうずな ともだち.",
+    "quickAnswer": "じょうず adalah kata sifat-な, sehingga di depan kata benda memakai な: じょうずな ともだち.",
+    "optionExplains": [
+      "SALAH: じょうずだ tidak bisa langsung di depan kata benda; だ harus diganti な.",
+      "BENAR: じょうずな ともだち tepat karena KS-な memakai な sebagai penjelas.",
+      "SALAH: じょうずの salah karena の bukan penghubung KS-な.",
+      "SALAH: じょうず tanpa な tidak cukup menjelaskan kata benda."
+    ]
   },
   {
     "id": "b22-39",
@@ -1158,7 +1340,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena ada keterangan waktu lampau きのう, bentuk biasa negatif lampau dari します adalah しなかった: 宿題[しゅくだい]を しなかった がくせい."
+    "explain": "Karena ada keterangan waktu lampau きのう, bentuk biasa negatif lampau dari します adalah しなかった: 宿題[しゅくだい]を しなかった がくせい.",
+    "quickAnswer": "Karena ada きのう, bentuk negatif lampau biasa しなかった dipakai sebelum kata benda.",
+    "optionExplains": [
+      "SALAH: しない adalah negatif sekarang, tidak sesuai dengan きのう.",
+      "SALAH: しませんでした adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "BENAR: しなかった adalah negatif lampau biasa yang sesuai dengan きのう.",
+      "SALAH: しなかっただ salah karena だ tidak ditambahkan setelah bentuk biasa."
+    ]
   },
   {
     "id": "b22-40",
@@ -1187,7 +1376,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Di dalam anak kalimat penjelas kata benda, partikel subjek が boleh digantikan dengan の (わたしの うまれた ところ = わたしが うまれた ところ), tetapi tetap tidak boleh memakai は."
+    "explain": "Di dalam anak kalimat penjelas kata benda, partikel subjek が boleh digantikan dengan の (わたしの うまれた ところ = わたしが うまれた ところ), tetapi tetap tidak boleh memakai は.",
+    "quickAnswer": "Di dalam anak kalimat pendek, partikel subjek が boleh diganti dengan の.",
+    "optionExplains": [
+      "SALAH: を menandai objek, bukan subjek.",
+      "SALAH: は tidak boleh menggantikan subjek di dalam anak kalimat penjelas.",
+      "SALAH: で menandai tempat atau alat, bukan subjek.",
+      "BENAR: の di sini sama fungsinya dengan が sebagai penanda subjek."
+    ]
   },
   {
     "id": "b22-41",
@@ -1216,7 +1412,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Di depan じかん (waktu untuk ~), やくそく (janji untuk ~), dan ようじ (urusan untuk ~) selalu memakai Bentuk Kamus: よむ じかん."
+    "explain": "Di depan じかん (waktu untuk ~), やくそく (janji untuk ~), dan ようじ (urusan untuk ~) selalu memakai Bentuk Kamus: よむ じかん.",
+    "quickAnswer": "Di depan じかん, やくそく, dan ようじ, kata kerja selalu memakai bentuk kamus.",
+    "optionExplains": [
+      "BENAR: よむ adalah bentuk kamus yang wajib sebelum じかん.",
+      "SALAH: よみます adalah bentuk sopan yang tidak boleh sebelum じかん.",
+      "SALAH: よんで adalah bentuk -te, bukan bentuk kamus.",
+      "SALAH: よんだ adalah bentuk lampau, padahal pola ini memakai bentuk kamus."
+    ]
   },
   {
     "id": "b22-42",
@@ -1245,7 +1448,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola 'ada janji untuk melakukan...' memakai Bentuk Kamus + やくそくが あります: みる やくそくが あります."
+    "explain": "Pola 'ada janji untuk melakukan...' memakai Bentuk Kamus + やくそくが あります: みる やくそくが あります.",
+    "quickAnswer": "Pola 'ada janji untuk melakukan' memakai bentuk kamus + やくそくが あります.",
+    "optionExplains": [
+      "SALAH: みます adalah bentuk sopan yang tidak dipakai dalam pola ini.",
+      "BENAR: みる adalah bentuk kamus yang tepat sebelum やくそく.",
+      "SALAH: みて adalah bentuk -te, bukan bentuk kamus.",
+      "SALAH: みた adalah bentuk lampau, bukan bentuk kamus yang diminta pola."
+    ]
   },
   {
     "id": "b22-43",
@@ -1274,7 +1484,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Di depan ようじ (urusan untuk ~) selalu memakai Bentuk Kamus: いく ようじが あります."
+    "explain": "Di depan ようじ (urusan untuk ~) selalu memakai Bentuk Kamus: いく ようじが あります.",
+    "quickAnswer": "Di depan ようじ (urusan untuk ~), kata kerja memakai bentuk kamus: いく ようじが あります.",
+    "optionExplains": [
+      "SALAH: いきます adalah bentuk sopan yang tidak dipakai sebelum ようじ.",
+      "SALAH: いって adalah bentuk -te, bukan bentuk kamus.",
+      "BENAR: いく adalah bentuk kamus yang tepat sebelum ようじ.",
+      "SALAH: いった adalah bentuk lampau, bukan bentuk kamus."
+    ]
   },
   {
     "id": "b22-44",
@@ -1303,7 +1520,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "ようじ berarti urusan/keperluan, sangat tepat untuk keperluan pergi ke balai kota (市役所[しやくしょ])."
+    "explain": "ようじ berarti urusan/keperluan, sangat tepat untuk keperluan pergi ke balai kota (市役所[しやくしょ]).",
+    "quickAnswer": "Untuk keperluan resmi seperti pergi ke balai kota, kata benda yang tepat adalah ようじ (urusan).",
+    "optionExplains": [
+      "SALAH: おしいれ berarti lemari dinding, tidak berhubungan dengan keperluan bepergian.",
+      "SALAH: つごう berarti keadaan atau ketersediaan waktu, bukan urusan yang harus dilakukan.",
+      "SALAH: やちん berarti uang sewa, bukan urusan.",
+      "BENAR: ようじ berarti urusan atau keperluan, cocok untuk pergi ke balai kota."
+    ]
   },
   {
     "id": "b22-45",
@@ -1332,7 +1556,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Kalimat yang benar memakai subjek が (サントスさんが), kata kerja biasa langsung menempel ke kata benda tanpa の, dan tanpa partikel tambahan sebelum です."
+    "explain": "Kalimat yang benar memakai subjek が (サントスさんが), kata kerja biasa langsung menempel ke kata benda tanpa の, dan tanpa partikel tambahan sebelum です.",
+    "quickAnswer": "Anak kalimat penjelas yang benar memakai subjek が, bentuk biasa, dan tanpa partikel tambahan sebelum です.",
+    "optionExplains": [
+      "KUNCI: Kalimat ini benar karena memakai サントスさんが, bentuk lampau biasa かった, dan tanpa partikel tambahan.",
+      "BUKAN KUNCI: Kalimat ini salah karena memakai は sebagai subjek anak kalimat.",
+      "BUKAN KUNCI: Kalimat ini salah karena ada が berlebih sebelum です.",
+      "BUKAN KUNCI: Kalimat ini salah karena menyisipkan の setelah つくった."
+    ]
   },
   {
     "id": "b22-46",
@@ -1361,7 +1592,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "にぎやか adalah KS-な, sehingga saat menjelaskan kata benda harus memakai な bukan だ: にぎやかな まち."
+    "explain": "にぎやか adalah KS-な, sehingga saat menjelaskan kata benda harus memakai な bukan だ: にぎやかな まち.",
+    "quickAnswer": "にぎやか adalah kata sifat-な, sehingga di depan kata benda wajib memakai な, bukan だ.",
+    "optionExplains": [
+      "BUKAN KUNCI: Kalimat ini benar karena topi memakai かぶっている dan bentuknya tepat.",
+      "KUNCI: Kalimat ini salah karena にぎやかだ tidak bisa langsung di depan まち; seharusnya にぎやかな まち.",
+      "BUKAN KUNCI: Kalimat ini benar karena あう やくそく memakai bentuk kamus.",
+      "BUKAN KUNCI: Kalimat ini benar karena かった (lampau biasa) menjelaskan コート."
+    ]
   },
   {
     "id": "b22-47",
@@ -1390,7 +1628,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "おしいれが あって = memiliki lemari dinding, やちんが あまり 高[たか]くない = uang sewanya tidak terlalu mahal, アパートを さがして います = sedang mencari apartemen."
+    "explain": "おしいれが あって = memiliki lemari dinding, やちんが あまり 高[たか]くない = uang sewanya tidak terlalu mahal, アパートを さがして います = sedang mencari apartemen.",
+    "quickAnswer": "おしいれが あって, やちんが あまり たかくない, dan さがして います menunjukkan sedang mencari apartemen murah yang punya lemari dinding.",
+    "optionExplains": [
+      "SALAH: Kalimat tidak menyatakan sudah tinggal dan tidak menyebut sewa mahal.",
+      "SALAH: Tidak ada kata kerja membersihkan; さがして います berarti sedang mencari.",
+      "BENAR: Ketiga bagian kalimat sesuai: punya lemari dinding, sewa tidak terlalu mahal, dan sedang mencari.",
+      "SALAH: Tidak ada ほしい dan justru disebut punya おしいれ."
+    ]
   },
   {
     "id": "b22-48",
@@ -1419,7 +1664,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "とっている ひと berarti 'orang yang sedang memotret', dan sebagai topik/subjek utama kalimat dijelaskan sebagai わたしの 兄[あに]です."
+    "explain": "とっている ひと berarti 'orang yang sedang memotret', dan sebagai topik/subjek utama kalimat dijelaskan sebagai わたしの 兄[あに]です.",
+    "quickAnswer": "とっている ひと adalah orang yang sedang memotret, dan わたしの あに menjelaskan siapa orang itu.",
+    "optionExplains": [
+      "SALAH: Kalimat menyatakan kakak sedang memotret, bukan akan memotret orang.",
+      "SALAH: とっている menyatakan sedang, bukan sudah selesai.",
+      "SALAH: Yang menjadi subjek adalah ひと, bukan しゃしん.",
+      "BENAR: とっている ひと berarti orang yang sedang memotret, dan orang itu adalah kakak laki-laki saya."
+    ]
   },
   {
     "id": "b22-49",
@@ -1448,7 +1700,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Meskipun peristiwa terjadi kemarin (lampau di ありませんでした), kata kerja di depan じかん tetap memakai Bentuk Kamus (でんわする じかん)."
+    "explain": "Meskipun peristiwa terjadi kemarin (lampau di ありませんでした), kata kerja di depan じかん tetap memakai Bentuk Kamus (でんわする じかん).",
+    "quickAnswer": "Meski kalimat lampau, kata kerja di depan じかん tetap bentuk kamus: でんわする じかん.",
+    "optionExplains": [
+      "BENAR: でんわする adalah bentuk kamus yang benar sebelum じかん, dan ありませんでした membuat kalimat lampau.",
+      "SALAH: でんわした salah karena di depan じかん harus bentuk kamus.",
+      "SALAH: でんわして adalah bentuk -te dan tidak menyambung dengan benar ke じかん.",
+      "SALAH: でんわします adalah bentuk sopan yang tidak boleh sebelum じかん."
+    ]
   },
   {
     "id": "b22-50",
@@ -1477,7 +1736,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "かります adalah kata kerja Kelompok II sehingga bentuk -ta nya adalah かりた (bukan かりった), lalu menempel langsung pada ほんです."
+    "explain": "かります adalah kata kerja Kelompok II sehingga bentuk -ta nya adalah かりた (bukan かりった), lalu menempel langsung pada ほんです.",
+    "quickAnswer": "かります adalah Kelompok II, sehingga bentuk lampaunya かりた dan langsung menempel pada ほん.",
+    "optionExplains": [
+      "SALAH: かりる adalah bentuk kamus, padahal peristiwanya minggu lalu.",
+      "BENAR: かりた adalah bentuk lampau biasa Kelompok II yang tepat menjelaskan ほん.",
+      "SALAH: かりった salah karena かります tidak mengalami perubahan bunyi konsonan ganda.",
+      "SALAH: かりた ほんが です salah karena ada が berlebih sebelum です."
+    ]
   },
   {
     "id": "b22-51",
@@ -1506,7 +1772,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan kondisi negatif yang sedang berlangsung di depan kata benda, ubah ～ていません menjadi bentuk biasa ～ていない: めがねを かけていない ひと."
+    "explain": "Untuk menyatakan kondisi negatif yang sedang berlangsung di depan kata benda, ubah ～ていません menjadi bentuk biasa ～ていない: めがねを かけていない ひと.",
+    "quickAnswer": "Kondisi negatif yang sedang berlangsung di depan kata benda memakai bentuk biasa ～ていない.",
+    "optionExplains": [
+      "SALAH: かけないだ salah karena だ tidak ditambahkan setelah bentuk negatif.",
+      "SALAH: かけていません adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "BENAR: かけていない adalah bentuk biasa negatif ～ていない yang menjelaskan ひと.",
+      "SALAH: かぶっていない memakai kata kerja untuk topi, bukan kacamata."
+    ]
   },
   {
     "id": "b22-52",
@@ -1535,7 +1808,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Keadaan seseorang yang sedang berdiri dinyatakan dengan ～ている dalam bentuk biasa, langsung menempel ke kata benda ひと: たっている ひと."
+    "explain": "Keadaan seseorang yang sedang berdiri dinyatakan dengan ～ている dalam bentuk biasa, langsung menempel ke kata benda ひと: たっている ひと.",
+    "quickAnswer": "Keadaan sedang berdiri dinyatakan dengan bentuk biasa ～ている: たっている ひと.",
+    "optionExplains": [
+      "BENAR: たっている menyatakan orang yang sedang berdiri dan langsung menjelaskan ひと.",
+      "SALAH: たちます adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "SALAH: たって adalah bentuk -te, bukan penjelas akhir sebelum kata benda.",
+      "SALAH: たっているだ salah karena だ tidak dipakai setelah bentuk biasa."
+    ]
   },
   {
     "id": "b22-53",
@@ -1564,7 +1844,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "こどもが いない (tidak ada anak) menjelaskan kata benda di belakangnya yaitu いえ (rumah), sehingga artinya 'rumah yang tidak ada anak-anaknya'."
+    "explain": "こどもが いない (tidak ada anak) menjelaskan kata benda di belakangnya yaitu いえ (rumah), sehingga artinya 'rumah yang tidak ada anak-anaknya'.",
+    "quickAnswer": "こどもが いない menjelaskan いえ, sehingga berarti rumah yang tidak ada anaknya.",
+    "optionExplains": [
+      "SALAH: Tidak ada makna larangan masuk dalam kalimat.",
+      "SALAH: Yang dijelaskan adalah いえ, bukan こども.",
+      "SALAH: いない menyatakan tidak ada sekarang, bukan pengalaman dulu.",
+      "BENAR: こどもが いない menjelaskan いえ, jadi rumah yang tidak memiliki anak."
+    ]
   },
   {
     "id": "b22-54",
@@ -1593,7 +1880,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "だれも ～ない berarti 'tidak ada siapa pun', dan すんでいない menjelaskan アパート, jadi artinya 'apartemen yang tidak ditinggali siapa pun'."
+    "explain": "だれも ～ない berarti 'tidak ada siapa pun', dan すんでいない menjelaskan アパート, jadi artinya 'apartemen yang tidak ditinggali siapa pun'.",
+    "quickAnswer": "だれも dengan predikat negatif すんでいない berarti tidak ada siapa pun yang tinggal.",
+    "optionExplains": [
+      "SALAH: だれも ～ない berarti tidak ada seorang pun, bukan semua orang.",
+      "BENAR: だれも すんでいない menjelaskan アパート sebagai apartemen yang tidak ditinggali siapa pun.",
+      "SALAH: Tidak ada bentuk keinginan たい dalam kalimat.",
+      "SALAH: Yang dijelaskan adalah アパート, bukan orang."
+    ]
   },
   {
     "id": "b22-55",
@@ -1622,7 +1916,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena terjadi kemarin (きのう), kata kerja つくります diubah ke Bentuk-た biasa lalu diletakkan langsung di depan りょうり: つくった りょうり."
+    "explain": "Karena terjadi kemarin (きのう), kata kerja つくります diubah ke Bentuk-た biasa lalu diletakkan langsung di depan りょうり: つくった りょうり.",
+    "quickAnswer": "Karena ada きのう, kata kerja memakai bentuk lampau biasa つくった sebelum りょうり.",
+    "optionExplains": [
+      "SALAH: つくる adalah bentuk kamus untuk sekarang atau akan datang.",
+      "SALAH: つくりました adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "BENAR: つくった adalah bentuk lampau biasa yang sesuai dengan きのう.",
+      "SALAH: つくって adalah bentuk -te, bukan penjelas akhir."
+    ]
   },
   {
     "id": "b22-56",
@@ -1651,7 +1952,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "つかいます adalah kata kerja Kelompok I berakhiran -います sehingga bentuk-ない nya adalah つかわない (bukan つかない). Bentuk biasa ini langsung menjelaskan ことば."
+    "explain": "つかいます adalah kata kerja Kelompok I berakhiran -います sehingga bentuk-ない nya adalah つかわない (bukan つかない). Bentuk biasa ini langsung menjelaskan ことば.",
+    "quickAnswer": "つかいます berakhiran -います sehingga bentuk negatifnya つかわない, dan langsung menjelaskan ことば.",
+    "optionExplains": [
+      "BENAR: つかわない adalah bentuk negatif biasa yang benar dari つかいます.",
+      "SALAH: つかいな bukan bentuk negatif; bentuk itu tidak sah di posisi ini.",
+      "SALAH: つかいません adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "SALAH: つかない berasal dari つく, bukan dari つかいます."
+    ]
   },
   {
     "id": "b22-57",
@@ -1680,7 +1988,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk negatif biasa dari KS-い とおい adalah とおくない, dan dapat langsung memodifikasi kata benda ところ: とおくない ところ."
+    "explain": "Bentuk negatif biasa dari KS-い とおい adalah とおくない, dan dapat langsung memodifikasi kata benda ところ: とおくない ところ.",
+    "quickAnswer": "Bentuk negatif biasa KS-い とおい adalah とおくない, dan langsung menjelaskan ところ.",
+    "optionExplains": [
+      "SALAH: とおいじゃない salah karena KS-い tidak memakai じゃない.",
+      "SALAH: とおくありません adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "SALAH: とおくなくて adalah bentuk -te, bukan penjelas akhir.",
+      "BENAR: とおくない adalah negatif biasa KS-い yang tepat sebelum ところ."
+    ]
   },
   {
     "id": "b22-58",
@@ -1709,7 +2024,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "きれい adalah KS-な (bukan KS-い!). Bentuk negatif biasanya adalah きれいじゃない, dan langsung menempel pada kata benda アパート tanpa な."
+    "explain": "きれい adalah KS-な (bukan KS-い!). Bentuk negatif biasanya adalah きれいじゃない, dan langsung menempel pada kata benda アパート tanpa な.",
+    "quickAnswer": "きれい adalah kata sifat-な, sehingga negatif biasanya きれいじゃない dan tanpa な di depan kata benda.",
+    "optionExplains": [
+      "SALAH: きれいなくない salah karena menambahkan な pada bentuk negatif.",
+      "BENAR: きれいじゃない adalah negatif biasa KS-な yang langsung menjelaskan アパート.",
+      "SALAH: きれいじゃありません adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "SALAH: きれいくない salah karena きれい bukan KS-い."
+    ]
   },
   {
     "id": "b22-59",
@@ -1738,7 +2060,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-な lampau biasa sebelum kata benda memakai だった (bukan でした dan bukan な): しずかだった まち."
+    "explain": "KS-な lampau biasa sebelum kata benda memakai だった (bukan でした dan bukan な): しずかだった まち.",
+    "quickAnswer": "KS-な lampau biasa sebelum kata benda memakai だった: しずかだった まち.",
+    "optionExplains": [
+      "SALAH: しずかでした adalah bentuk sopan yang tidak dipakai di anak kalimat.",
+      "SALAH: しずかなった salah karena KS-な tidak berubah seperti KS-い.",
+      "BENAR: しずかだった adalah bentuk lampau biasa KS-な yang tepat sebelum まち.",
+      "SALAH: しずかだ tidak menyatakan lampau dan tidak bisa langsung menjelaskan kata benda."
+    ]
   },
   {
     "id": "b22-60",
@@ -1767,7 +2096,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk Kata Benda bentuk lampau di depan kata benda lain, tidak memakai の melainkan だった: びょうきだった がくせい."
+    "explain": "Untuk Kata Benda bentuk lampau di depan kata benda lain, tidak memakai の melainkan だった: びょうきだった がくせい.",
+    "quickAnswer": "Kata benda lampau di depan kata benda lain memakai だった, bukan の.",
+    "optionExplains": [
+      "BENAR: びょうきだった adalah bentuk lampau biasa kata benda yang tepat sebelum がくせい.",
+      "SALAH: びょうきの menyatakan keadaan sekarang atau kepemilikan, bukan lampau.",
+      "SALAH: びょうきな salah karena な hanya untuk kata sifat-な.",
+      "SALAH: びょうきでした adalah bentuk sopan yang tidak dipakai di anak kalimat."
+    ]
   },
   {
     "id": "b22-61",
@@ -1796,7 +2132,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Di dalam anak kalimat penjelas (ワットさんが かいた ほん), subjek pelaku wajib memakai が dan tidak boleh memakai は."
+    "explain": "Di dalam anak kalimat penjelas (ワットさんが かいた ほん), subjek pelaku wajib memakai が dan tidak boleh memakai は.",
+    "quickAnswer": "Subjek pelaku di dalam anak kalimat penjelas memakai が, bukan は.",
+    "optionExplains": [
+      "SALAH: は tidak boleh dipakai untuk subjek di dalam anak kalimat penjelas.",
+      "BENAR: が menandai ワットさん sebagai subjek dari かいた di dalam anak kalimat.",
+      "SALAH: を menandai objek, padahal ワットさん adalah pelaku.",
+      "SALAH: に menandai penerima atau tempat, bukan pelaku penulis."
+    ]
   },
   {
     "id": "b22-62",
@@ -1825,7 +2168,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "これ adalah topik kalimat utama sehingga memakai は, sedangkan カリナさん adalah subjek di dalam anak kalimat penjelas sehingga wajib memakai が."
+    "explain": "これ adalah topik kalimat utama sehingga memakai は, sedangkan カリナさん adalah subjek di dalam anak kalimat penjelas sehingga wajib memakai が.",
+    "quickAnswer": "これ sebagai topik kalimat utama memakai は, sedangkan subjek anak kalimat memakai が.",
+    "optionExplains": [
+      "SALAH: Pasangan ini terbalik; これ harus は dan カリナさん harus が.",
+      "SALAH: カリナさん tidak boleh memakai は karena ia subjek anak kalimat.",
+      "SALAH: を menandai objek, bukan subjek yang menggambar.",
+      "BENAR: これは menandai topik utama dan カリナさんが menjadi subjek anak kalimat penjelas."
+    ]
   },
   {
     "id": "b22-63",
@@ -1854,7 +2204,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Seluruh frasa 「あした わたしが ともだちと みる えいが」 berfungsi sebagai objek kata kerja よやくしました (memesan tiket), sehingga ditandai dengan partikel を."
+    "explain": "Seluruh frasa 「あした わたしが ともだちと みる えいが」 berfungsi sebagai objek kata kerja よやくしました (memesan tiket), sehingga ditandai dengan partikel を.",
+    "quickAnswer": "Seluruh frasa film yang akan ditonton menjadi objek よやくしました, sehingga ditandai を.",
+    "optionExplains": [
+      "SALAH: が akan menjadikannya subjek, padahal ia objek dari よやくしました.",
+      "SALAH: に menandai waktu atau penerima, bukan objek pemesanan.",
+      "BENAR: を menandai frasa えいが sebagai objek kata kerja よやくしました.",
+      "SALAH: で menandai tempat atau alat, bukan objek."
+    ]
   },
   {
     "id": "b22-64",
@@ -1883,7 +2240,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Lokasi keberadaan benda/tempat dengan kata kerja あります memakai partikel に, meskipun tempatnya (まち) dijelaskan oleh anak kalimat."
+    "explain": "Lokasi keberadaan benda/tempat dengan kata kerja あります memakai partikel に, meskipun tempatnya (まち) dijelaskan oleh anak kalimat.",
+    "quickAnswer": "Lokasi keberadaan dengan あります ditandai partikel に.",
+    "optionExplains": [
+      "BENAR: に menandai lokasi keberadaan taman di kota dengan kata kerja あります.",
+      "SALAH: を menandai objek, padahal まち adalah lokasi.",
+      "SALAH: へ menandai arah menuju, bukan tempat keberadaan.",
+      "SALAH: と berarti 'dan/dengan', bukan penanda lokasi."
+    ]
   },
   {
     "id": "b22-65",
@@ -1912,7 +2276,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Tempat dilakukannya aktivitas makan (たべましょう) ditandai dengan partikel で: あの こうえんで たべましょう."
+    "explain": "Tempat dilakukannya aktivitas makan (たべましょう) ditandai dengan partikel で: あの こうえんで たべましょう.",
+    "quickAnswer": "Tempat berlangsungnya aktivitas makan ditandai partikel で.",
+    "optionExplains": [
+      "SALAH: に menandai tempat keberadaan, bukan tempat berlangsungnya たべましょう.",
+      "BENAR: で menandai こうえん sebagai tempat berlangsungnya kegiatan makan.",
+      "SALAH: へ menandai arah menuju, bukan tempat melakukan kegiatan.",
+      "SALAH: が menandai subjek, bukan tempat."
+    ]
   },
   {
     "id": "b22-66",
@@ -1941,7 +2312,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Objek yang diinginkan dengan ほしいです selalu ditandai dengan partikel が, termasuk jika berupa frasa kata benda panjang."
+    "explain": "Objek yang diinginkan dengan ほしいです selalu ditandai dengan partikel が, termasuk jika berupa frasa kata benda panjang.",
+    "quickAnswer": "Objek yang diinginkan dengan ほしいです ditandai partikel が.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai dengan ほしい; ほしい memakai が.",
+      "SALAH: に menandai penerima atau lokasi, bukan benda yang diinginkan.",
+      "SALAH: で menandai tempat atau alat, bukan objek keinginan.",
+      "BENAR: が menandai じしょ sebagai benda yang diinginkan dengan ほしいです."
+    ]
   },
   {
     "id": "b22-67",
@@ -1970,7 +2348,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Subjek di dalam anak kalimat penjelas (きむらさんが とった) wajib memakai が, sementara kata benda inti beserta penjelasnya (～しゃしん) menjadi topik utama kalimat sehingga memakai は."
+    "explain": "Subjek di dalam anak kalimat penjelas (きむらさんが とった) wajib memakai が, sementara kata benda inti beserta penjelasnya (～しゃしん) menjadi topik utama kalimat sehingga memakai は.",
+    "quickAnswer": "きむらさん adalah subjek di dalam anak kalimat sehingga memakai が, sedangkan しゃしん menjadi topik utama dengan は.",
+    "optionExplains": [
+      "SALAH: きむらさん bukan objek dan しゃしん bukan kata kerja.",
+      "SALAH: Kedua partikel tidak bisa ditukar bebas karena fungsinya berbeda.",
+      "BENAR: きむらさん adalah subjek anak kalimat (が) dan しゃしん adalah topik utama kalimat (は).",
+      "SALAH: Kata kerja とった tidak mewajibkan は setelah kata benda."
+    ]
   },
   {
     "id": "b22-68",
@@ -1999,7 +2384,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena predikatnya adalah tanggal ５がつ １０か (10 Mei), kata benda yang dijelaskan adalah ひ (hari): はじめて にほんへ きた ひ."
+    "explain": "Karena predikatnya adalah tanggal ５がつ １０か (10 Mei), kata benda yang dijelaskan adalah ひ (hari): はじめて にほんへ きた ひ.",
+    "quickAnswer": "Karena predikatnya tanggal, kata benda yang dijelaskan adalah ひ (hari).",
+    "optionExplains": [
+      "BENAR: ひ berarti hari, cocok dengan predikat tanggal ５がつ １０か.",
+      "SALAH: ひと berarti orang, tidak cocok dengan tanggal.",
+      "SALAH: ところ berarti tempat, tidak cocok dengan tanggal.",
+      "SALAH: もの berarti benda, tidak cocok dengan tanggal."
+    ]
   },
   {
     "id": "b22-69",
@@ -2028,7 +2420,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Predikatnya adalah あたらしい せんせい (guru baru), sehingga kata benda yang dijelaskan oleh はなしている adalah ひと (orang)."
+    "explain": "Predikatnya adalah あたらしい せんせい (guru baru), sehingga kata benda yang dijelaskan oleh はなしている adalah ひと (orang).",
+    "quickAnswer": "Karena predikatnya せんせい (orang), kata benda yang dijelaskan adalah ひと.",
+    "optionExplains": [
+      "SALAH: ところ berarti tempat, tidak cocok dengan せんせい.",
+      "SALAH: もの berarti benda, bukan orang.",
+      "SALAH: こと berarti hal, bukan orang.",
+      "BENAR: ひと berarti orang, cocok dengan predikat あたらしい せんせい."
+    ]
   },
   {
     "id": "b22-70",
@@ -2057,7 +2456,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena diikuti partikel tujuan へ dan りょこうしたいです (ingin berwisata), kata benda yang tepat adalah ところ (tempat)."
+    "explain": "Karena diikuti partikel tujuan へ dan りょこうしたいです (ingin berwisata), kata benda yang tepat adalah ところ (tempat).",
+    "quickAnswer": "Karena diikuti へ dan りょこうしたいです, kata benda yang tepat adalah ところ (tempat).",
+    "optionExplains": [
+      "SALAH: ひと berarti orang, tidak cocok dengan へ りょこうしたい.",
+      "BENAR: ところ berarti tempat, cocok dengan partikel tujuan へ dan keinginan berwisata.",
+      "SALAH: じかん berarti waktu, tidak memakai partikel へ.",
+      "SALAH: ようじ berarti urusan, bukan tempat tujuan wisata."
+    ]
   },
   {
     "id": "b22-71",
@@ -2086,7 +2492,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "コート memakai きます (bentuk-て: きて), dan ぼうし memakai かぶります (かぶっている)."
+    "explain": "コート memakai きます (bentuk-て: きて), dan ぼうし memakai かぶります (かぶっている).",
+    "quickAnswer": "コート memakai きます (きて) dan ぼうし memakai かぶります (かぶっている).",
+    "optionExplains": [
+      "SALAH: はいて untuk celana atau sepatu, bukan mantel.",
+      "SALAH: かけている untuk kacamata, bukan topi.",
+      "BENAR: きて tepat untuk コート dan かぶっている tepat untuk ぼうし.",
+      "SALAH: して untuk dasi dan はいている untuk celana, tidak cocok untuk mantel dan topi."
+    ]
   },
   {
     "id": "b22-72",
@@ -2115,7 +2528,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "きもの (pakaian tradisional Jepang) memakai kata kerja きます (Kelompok II) yang bentuk-て nya adalah きて."
+    "explain": "きもの (pakaian tradisional Jepang) memakai kata kerja きます (Kelompok II) yang bentuk-て nya adalah きて.",
+    "quickAnswer": "きもの memakai きます Kelompok II, sehingga bentuk -te-nya きて.",
+    "optionExplains": [
+      "BENAR: きもの memakai きます dan bentuk -te Kelompok II adalah きて.",
+      "SALAH: きって berasal dari きります (memotong), bukan きます.",
+      "SALAH: はいて dipakai untuk pakaian bagian bawah, bukan きもの.",
+      "SALAH: かけて dipakai untuk kacamata, bukan きもの."
+    ]
   },
   {
     "id": "b22-73",
@@ -2144,7 +2564,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "スーツ (setelan jas) memakai kata kerja きます → bentuk lampau sopan きました."
+    "explain": "スーツ (setelan jas) memakai kata kerja きます → bentuk lampau sopan きました.",
+    "quickAnswer": "スーツ memakai きます, dan bentuk lampau sopannya きました.",
+    "optionExplains": [
+      "SALAH: はきました dipakai untuk pakaian bagian bawah, bukan setelan jas.",
+      "SALAH: かぶりました dipakai untuk topi, bukan setelan jas.",
+      "SALAH: かけました dipakai untuk kacamata, bukan setelan jas.",
+      "BENAR: スーツ memakai きます dan bentuk lampau sopannya きました."
+    ]
   },
   {
     "id": "b22-74",
@@ -2173,7 +2600,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Dua kata sifat-い sebelum kata benda dihubungkan dengan bentuk-て pada kata sifat pertama, lalu kata sifat kedua dalam bentuk dasar: やすくて、ちかい アパート."
+    "explain": "Dua kata sifat-い sebelum kata benda dihubungkan dengan bentuk-て pada kata sifat pertama, lalu kata sifat kedua dalam bentuk dasar: やすくて、ちかい アパート.",
+    "quickAnswer": "Dua KS-い disambung dengan bentuk -te pada yang pertama, dan KS-い terakhir tetap bentuk kamus.",
+    "optionExplains": [
+      "SALAH: ダイニングキッチンだ salah karena だ tidak dipakai sebelum kata benda.",
+      "BENAR: やすくて menyambung KS-い pertama dan ちかい tetap bentuk kamus sebelum アパート.",
+      "SALAH: ちかくて di akhir membuat penjelas tidak selesai sebelum kata benda.",
+      "SALAH: あたらしいで salah karena KS-い disambung dengan くて, bukan で."
+    ]
   },
   {
     "id": "b22-75",
@@ -2260,7 +2694,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Di depan じかん (waktu untuk melakukan sesuatu), kata kerja wajib memakai Bentuk Kamus: のむ じかん."
+    "explain": "Di depan じかん (waktu untuk melakukan sesuatu), kata kerja wajib memakai Bentuk Kamus: のむ じかん.",
+    "quickAnswer": "Kata kerja sebelum じかん selalu memakai bentuk kamus, sehingga のむ じかん.",
+    "optionExplains": [
+      "SALAH: のみます adalah bentuk sopan yang tidak dipakai sebelum じかん.",
+      "SALAH: のんで adalah bentuk -te, bukan bentuk kamus.",
+      "SALAH: のんだ adalah bentuk lampau, bukan bentuk kamus.",
+      "BENAR: のむ adalah bentuk kamus yang wajib sebelum じかん."
+    ]
   },
   {
     "id": "b22-78",
@@ -2289,7 +2730,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Di depan やくそく (janji untuk ~), kata kerja selalu memakai Bentuk Kamus (たべる), walaupun kejadian janjinya sudah lampau (ありました)."
+    "explain": "Di depan やくそく (janji untuk ~), kata kerja selalu memakai Bentuk Kamus (たべる), walaupun kejadian janjinya sudah lampau (ありました).",
+    "quickAnswer": "Meski kalimat lampau, kata kerja sebelum やくそく tetap bentuk kamus たべる.",
+    "optionExplains": [
+      "SALAH: たべた adalah bentuk lampau, padahal pola やくそく memakai bentuk kamus.",
+      "BENAR: たべる adalah bentuk kamus yang tepat sebelum やくそく meski ありました lampau.",
+      "SALAH: たべて adalah bentuk -te, bukan bentuk kamus.",
+      "SALAH: たべます adalah bentuk sopan yang tidak dipakai sebelum やくそく."
+    ]
   },
   {
     "id": "b22-79",
@@ -2347,7 +2795,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "おとうとが うまれた まち = kota tempat adik laki-laki saya lahir; とても しずかな ところでした = adalah tempat yang sangat tenang."
+    "explain": "おとうとが うまれた まち = kota tempat adik laki-laki saya lahir; とても しずかな ところでした = adalah tempat yang sangat tenang.",
+    "quickAnswer": "おとうとが うまれた まち berarti kota tempat adik lahir, dan しずかな ところでした berarti tempat yang sangat tenang.",
+    "optionExplains": [
+      "BENAR: Kalimat menyatakan kota kelahiran adik adalah tempat yang sangat tenang.",
+      "SALAH: Kalimat menyebut kota itu tenang, bukan ramai.",
+      "SALAH: うまれた berarti lahir, bukan tinggal.",
+      "SALAH: Tidak ada たい (ingin) dalam kalimat."
+    ]
   },
   {
     "id": "b22-81",
@@ -2376,7 +2831,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Topi (ぼうし) memakai かぶります, dan kondisi sedang memakai dinyatakan dengan bentuk ～ている: かぶっている ひと."
+    "explain": "Topi (ぼうし) memakai かぶります, dan kondisi sedang memakai dinyatakan dengan bentuk ～ている: かぶっている ひと.",
+    "quickAnswer": "Topi (ぼうし) memakai かぶります, dan keadaan sedang memakainya かぶっている.",
+    "optionExplains": [
+      "SALAH: きている dipakai untuk baju, bukan topi.",
+      "SALAH: かぶる adalah bentuk kamus, bukan keadaan sedang memakai.",
+      "SALAH: かけている dipakai untuk kacamata, bukan topi.",
+      "BENAR: かぶっている menyatakan orang yang sedang memakai topi putih."
+    ]
   },
   {
     "id": "b22-82",
@@ -2405,7 +2867,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Subjek anak kalimat memakai が (あねが), kata kerja lampau biasa langsung menempel ke りょうり tanpa の (つくった りょうり)."
+    "explain": "Subjek anak kalimat memakai が (あねが), kata kerja lampau biasa langsung menempel ke りょうり tanpa の (つくった りょうり).",
+    "quickAnswer": "Subjek anak kalimat memakai が dan kata kerja lampau biasa つくった langsung menempel pada りょうり tanpa の.",
+    "optionExplains": [
+      "SALAH: あねは salah karena subjek anak kalimat harus memakai が.",
+      "BENAR: あねが menandai subjek anak kalimat dan つくった menjelaskan りょうり.",
+      "SALAH: つくる adalah bentuk kamus, padahal peristiwanya kemarin.",
+      "SALAH: つくったの salah karena の tidak dipakai setelah kata kerja biasa."
+    ]
   },
   {
     "id": "b22-83",
@@ -2434,7 +2903,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola 'ada/tidak ada urusan untuk melakukan...' selalu memakai Bentuk Kamus sebelum ようじ: いく ようじが ありません."
+    "explain": "Pola 'ada/tidak ada urusan untuk melakukan...' selalu memakai Bentuk Kamus sebelum ようじ: いく ようじが ありません.",
+    "quickAnswer": "Pola urusan untuk melakukan sesuatu memakai bentuk kamus sebelum ようじ.",
+    "optionExplains": [
+      "SALAH: いった adalah bentuk lampau, padahal pola ようじ memakai bentuk kamus.",
+      "SALAH: いきます adalah bentuk sopan yang tidak dipakai sebelum ようじ.",
+      "BENAR: いく adalah bentuk kamus yang tepat sebelum ようじ.",
+      "SALAH: いって adalah bentuk -te dan bukan bentuk kamus yang diminta."
+    ]
   },
   {
     "id": "b22-84",
@@ -2463,7 +2939,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Subjek klausa memakai わたしが, tempat membeli memakai パリで, dan kata kerja lampau biasa かった menempel langsung pada くつです."
+    "explain": "Subjek klausa memakai わたしが, tempat membeli memakai パリで, dan kata kerja lampau biasa かった menempel langsung pada くつです.",
+    "quickAnswer": "Subjek klausa memakai が, tempat memakai で, dan kata kerja lampau biasa かった menjelaskan くつ.",
+    "optionExplains": [
+      "BENAR: わたしが, パリで, dan かった semuanya tepat untuk anak kalimat penjelas くつ.",
+      "SALAH: わたしは salah karena subjek anak kalimat harus memakai が.",
+      "SALAH: パリに dan かう salah; tempat membeli memakai で dan peristiwanya lampau.",
+      "SALAH: かいました adalah bentuk sopan yang tidak dipakai di anak kalimat."
+    ]
   },
   {
     "id": "b22-85",
@@ -2492,7 +2975,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "KS-な yang disambung dengan penjelas berikutnya memakai bentuk-て (しずかで), lalu penjelas terakhir (ひとが いない) dalam bentuk biasa langsung memodifikasi こうえん."
+    "explain": "KS-な yang disambung dengan penjelas berikutnya memakai bentuk-て (しずかで), lalu penjelas terakhir (ひとが いない) dalam bentuk biasa langsung memodifikasi こうえん.",
+    "quickAnswer": "KS-な disambung dengan bentuk -te しずかで, lalu penjelas terakhir いない tetap bentuk biasa sebelum こうえん.",
+    "optionExplains": [
+      "SALAH: しずかなで salah karena KS-な memakai で, bukan なで.",
+      "SALAH: いません adalah bentuk sopan, padahal penjelas terakhir harus bentuk biasa.",
+      "SALAH: しずかだ tidak bisa menyambung klausa berikutnya; harus しずかで.",
+      "BENAR: しずかで menyambung dua penjelas dan ひとが いない dalam bentuk biasa menjelaskan こうえん."
+    ]
   },
   {
     "id": "b22-86",
@@ -2521,7 +3011,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "あした ともだちに あげる プレゼント = hadiah yang akan diberikan kepada teman besok; かいに デパートへ いきます = pergi ke department store untuk membeli."
+    "explain": "あした ともだちに あげる プレゼント = hadiah yang akan diberikan kepada teman besok; かいに デパートへ いきます = pergi ke department store untuk membeli.",
+    "quickAnswer": "あげる プレゼント adalah hadiah yang akan diberikan, dan かいに デパートへ いきます berarti pergi ke department store untuk membeli.",
+    "optionExplains": [
+      "BENAR: Subjek saya pergi membeli hadiah yang akan diberikan kepada teman besok.",
+      "SALAH: Arah pemberian terbalik; saya yang memberi, bukan teman.",
+      "SALAH: あげる dan あした menunjukkan akan memberi besok, bukan sudah membeli.",
+      "SALAH: Tidak ada kata bertemu atau bertukar hadiah dalam kalimat."
+    ]
   },
   {
     "id": "b22-87",
@@ -2550,7 +3047,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "まだ よんでいない ほん berarti 'buku yang belum saya baca', menjadi subjek untuk つくえの うえに あります (ada di atas meja)."
+    "explain": "まだ よんでいない ほん berarti 'buku yang belum saya baca', menjadi subjek untuk つくえの うえに あります (ada di atas meja).",
+    "quickAnswer": "まだ ～ていない berarti belum melakukan, sehingga よんでいない ほん adalah buku yang belum saya baca.",
+    "optionExplains": [
+      "SALAH: まだ よんでいない berarti belum membaca, bukan sudah membaca, dan うえ bukan した.",
+      "BENAR: Buku yang belum saya baca itu ada di atas meja.",
+      "SALAH: Kata kerjanya よむ (membaca), bukan かう (membeli).",
+      "SALAH: ～ていない menyatakan belum selesai, bukan sedang membaca."
+    ]
   },
   {
     "id": "b22-88",
@@ -2579,7 +3083,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "２０ねん まえに わたしたちが すんでいた いえ berarti 'rumah tempat kami tinggal 20 tahun yang lalu'."
+    "explain": "２０ねん まえに わたしたちが すんでいた いえ berarti 'rumah tempat kami tinggal 20 tahun yang lalu'.",
+    "quickAnswer": "２０ねん まえに すんでいた いえ berarti rumah tempat kami tinggal 20 tahun yang lalu.",
+    "optionExplains": [
+      "BENAR: Kalimat menyatakan rumah tempat kami tinggal 20 tahun lalu.",
+      "SALAH: Tidak ada kata membeli atau belum ditinggali dalam kalimat.",
+      "SALAH: Kalimat memakai まえ (lalu), bukan あと (yang akan datang).",
+      "SALAH: Yang tinggal adalah kami (わたしたち), bukan teman."
+    ]
   },
   {
     "id": "b22-89",
@@ -2608,7 +3119,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "にほんごが じょうずな (yang pandai berbahasa Jepang) dan インドネシアじんの (yang berkebangsaan Indonesia) sama-sama menjelaskan kata benda ともだち."
+    "explain": "にほんごが じょうずな (yang pandai berbahasa Jepang) dan インドネシアじんの (yang berkebangsaan Indonesia) sama-sama menjelaskan kata benda ともだち.",
+    "quickAnswer": "にほんごが じょうずな dan インドネシアじんの sama-sama menjelaskan ともだち.",
+    "optionExplains": [
+      "SALAH: Kebangsaan dan bahasa tertukar; yang pandai bahasa Jepang adalah orang Indonesia.",
+      "SALAH: Kalimat menyebut satu teman, bukan banyak teman yang belajar.",
+      "BENAR: Saya punya teman orang Indonesia yang pandai berbahasa Jepang.",
+      "SALAH: Kalimat memakai います (ada atau punya), bukan たい (ingin)."
+    ]
   },
   {
     "id": "b22-90",
@@ -2637,7 +3155,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "りょうり adalah subjek di dalam anak kalimat penjelas sehingga memakai が; やすい dan おいしい adalah KS-い sehingga disambung menjadi やすくて おいしい レストラン."
+    "explain": "りょうり adalah subjek di dalam anak kalimat penjelas sehingga memakai が; やすい dan おいしい adalah KS-い sehingga disambung menjadi やすくて おいしい レストラン.",
+    "quickAnswer": "りょうり adalah subjek anak kalimat sehingga memakai が, dan dua KS-い disambung dengan くて.",
+    "optionExplains": [
+      "SALAH: りょうりは salah karena subjek anak kalimat penjelas harus memakai が.",
+      "BENAR: りょうりが menandai subjek klausa dan やすくて おいしい menjelaskan レストラン.",
+      "SALAH: やすいで salah karena KS-い disambung dengan くて, bukan で.",
+      "SALAH: おいしいな salah karena な hanya dipakai untuk KS-な."
+    ]
   },
   {
     "id": "b22-91",
@@ -2666,7 +3191,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Opsi 4 benar penuh. Opsi 1 salah memakai の setelah かった; opsi 2 salah memakai は sebagai subjek klausa; opsi 3 salah memakai しんせつだ (harus しんせつな)."
+    "explain": "Opsi 4 benar penuh. Opsi 1 salah memakai の setelah かった; opsi 2 salah memakai は sebagai subjek klausa; opsi 3 salah memakai しんせつだ (harus しんせつな).",
+    "quickAnswer": "Kalimat benar memakai bentuk biasa yang tepat, subjek anak kalimat が, dan tanpa の atau だ yang salah.",
+    "optionExplains": [
+      "BUKAN KUNCI: Kalimat ini salah karena menyisipkan の setelah かった.",
+      "BUKAN KUNCI: Kalimat ini salah karena memakai は untuk subjek anak kalimat.",
+      "BUKAN KUNCI: Kalimat ini salah karena memakai しんせつだ di depan ひと; seharusnya しんせつな.",
+      "KUNCI: Kalimat ini benar karena memakai ともだちに もらった dan bentuk lampau biasa yang tepat."
+    ]
   },
   {
     "id": "b22-92",
@@ -2695,7 +3227,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 0,
-    "explain": "Di depan kata benda yang dijelaskan (アパート), kata kerja wajib dalam Bentuk Biasa (すんでいた アパート), TIDAK boleh memakai bentuk sopan ～ました."
+    "explain": "Di depan kata benda yang dijelaskan (アパート), kata kerja wajib dalam Bentuk Biasa (すんでいた アパート), TIDAK boleh memakai bentuk sopan ～ました.",
+    "quickAnswer": "Di dalam anak kalimat penjelas kata benda, kata kerja wajib bentuk biasa, bukan bentuk sopan ～ました.",
+    "optionExplains": [
+      "KUNCI: Kalimat ini salah karena memakai bentuk sopan すんでいました di depan アパート.",
+      "BUKAN KUNCI: Kalimat ini benar karena する じかん memakai bentuk kamus.",
+      "BUKAN KUNCI: Kalimat ini benar karena きている menjelaskan ひと dengan tepat.",
+      "BUKAN KUNCI: Kalimat ini benar karena べんりな menjelaskan じしょ dengan な."
+    ]
   },
   {
     "id": "b22-93",
@@ -2724,7 +3263,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "ネクタイ (dasi) memakai kata kerja します (して います), bukan きます (きて います)."
+    "explain": "ネクタイ (dasi) memakai kata kerja します (して います), bukan きます (きて います).",
+    "quickAnswer": "Dasi (ネクタイ) memakai します, bukan きます.",
+    "optionExplains": [
+      "BUKAN KUNCI: Kalimat ini benar karena セーター memakai きて います.",
+      "BUKAN KUNCI: Kalimat ini benar karena くつ memakai はいて.",
+      "KUNCI: Kalimat ini salah karena ネクタイ harus memakai して います, bukan きて います.",
+      "BUKAN KUNCI: Kalimat ini benar karena ぼうし memakai かぶって."
+    ]
   },
   {
     "id": "b22-94",
@@ -2753,7 +3299,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "Opsi 2 benar (りょうりが じょうずな ひと). Opsi 1 salah これが です; opsi 3 salah memakai のぼります (harus のぼる); opsi 4 salah memakai は untuk subjek klausa (harus ちちが)."
+    "explain": "Opsi 2 benar (りょうりが じょうずな ひと). Opsi 1 salah これが です; opsi 3 salah memakai のぼります (harus のぼる); opsi 4 salah memakai は untuk subjek klausa (harus ちちが).",
+    "quickAnswer": "Kalimat benar memakai bentuk biasa yang tepat, subjek anak kalimat が, dan tanpa partikel berlebih.",
+    "optionExplains": [
+      "BUKAN KUNCI: Kalimat ini salah karena ada が berlebih sebelum です.",
+      "KUNCI: Kalimat ini benar karena りょうりが じょうずな ひと memakai な dan partikel yang tepat.",
+      "BUKAN KUNCI: Kalimat ini salah karena のぼります adalah bentuk sopan sebelum やくそく; seharusnya のぼる.",
+      "BUKAN KUNCI: Kalimat ini salah karena ちちは dipakai sebagai subjek anak kalimat; seharusnya ちちが."
+    ]
   },
   {
     "id": "b22-95",
@@ -2782,7 +3335,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Pelanggan sedang menjelaskan kriteria kamar yang dicari: dekat stasiun dan uang sewanya tidak terlalu mahal (やちんが あまり たかくない へやが いいです)."
+    "explain": "Pelanggan sedang menjelaskan kriteria kamar yang dicari: dekat stasiun dan uang sewanya tidak terlalu mahal (やちんが あまり たかくない へやが いいです).",
+    "quickAnswer": "Lanjutan dialog harus berisi kriteria kamar: dekat stasiun dan uang sewanya tidak terlalu mahal.",
+    "optionExplains": [
+      "SALAH: Ini menyatakan tidak punya waktu membayar sewa, bukan kriteria kamar.",
+      "SALAH: Ini menceritakan kacamata di lemari, tidak berhubungan dengan kriteria.",
+      "SALAH: ふとんが すんでいます salah karena yang tinggal adalah orang, bukan futon.",
+      "BENAR: Kalimat ini melanjutkan kriteria dengan やちんが あまり たかくない へや."
+    ]
   },
   {
     "id": "b22-96",
@@ -2811,7 +3371,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "Kacamata memakai かけます (かけて) dan kemeja memakai きます (きている)."
+    "explain": "Kacamata memakai かけます (かけて) dan kemeja memakai きます (きている).",
+    "quickAnswer": "Kacamata memakai かけます (かけて) dan kemeja memakai きます (きている).",
+    "optionExplains": [
+      "SALAH: めがねを はいて dan シャツを かぶっている salah karena kata kerja tertukar.",
+      "SALAH: めがねを かぶって dan シャツを はいている salah karena kata kerja tertukar.",
+      "SALAH: めがねを して dan シャツを かけている salah untuk kedua benda itu.",
+      "BENAR: めがねを かけて dan しろい シャツを きている memakai kata kerja yang tepat."
+    ]
   },
   {
     "id": "b22-97",
@@ -2840,7 +3407,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "Alasan menolak yang tepat setelah すみません adalah 'karena ada janji bertemu teman, besok saya berhalangan (つごうが わるいです)'."
+    "explain": "Alasan menolak yang tepat setelah すみません adalah 'karena ada janji bertemu teman, besok saya berhalangan (つごうが わるいです)'.",
+    "quickAnswer": "Penolakan halus memakai やくそくが ありますから、つごうが わるいです.",
+    "optionExplains": [
+      "SALAH: Ini justru mengajak pergi, bukan menolak.",
+      "SALAH: つごうが いいですから、いけません bertentangan; alasan baik tidak membuat tidak bisa.",
+      "BENAR: ともだちと あう やくそくが ありますから、つごうが わるいです adalah alasan menolak yang wajar.",
+      "SALAH: ようじが ありません berarti tidak ada urusan, tidak mendukung penolakan."
+    ]
   },
   {
     "id": "b22-98",
@@ -2869,7 +3443,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 1,
-    "explain": "たんじょうび adalah Kata Benda, sehingga saat menjelaskan kata benda lain (ともだち) harus disambung dengan の: たんじょうびの ともだち."
+    "explain": "たんじょうび adalah Kata Benda, sehingga saat menjelaskan kata benda lain (ともだち) harus disambung dengan の: たんじょうびの ともだち.",
+    "quickAnswer": "Kata benda たんじょうび menjelaskan ともだち dengan partikel の.",
+    "optionExplains": [
+      "SALAH: たんじょうびだ salah karena だ tidak dipakai untuk menyambung kata benda.",
+      "BENAR: たんじょうびの ともだち tepat karena kata benda disambung dengan の.",
+      "SALAH: たんじょうびな salah karena な hanya untuk kata sifat-な.",
+      "SALAH: たんじょうび ともだち tanpa の tidak gramatikal."
+    ]
   },
   {
     "id": "b22-99",
@@ -2898,7 +3479,14 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 2,
-    "explain": "おめでとうございます dipakai untuk mengucapkan selamat atas pernikahan, ulang tahun, maupun pencapaian."
+    "explain": "おめでとうございます dipakai untuk mengucapkan selamat atas pernikahan, ulang tahun, maupun pencapaian.",
+    "quickAnswer": "Untuk mengucapkan selamat atas pernikahan dipakai おめでとうございます.",
+    "optionExplains": [
+      "SALAH: おさがしですか berarti 'sedang mencari?', bukan ucapan selamat.",
+      "SALAH: しかたが ありません berarti 'tidak ada cara', bukan ucapan selamat.",
+      "BENAR: おめでとうございます adalah ucapan selamat yang tepat untuk kabar pernikahan.",
+      "SALAH: ひさしぶりですね berarti 'lama tak bertemu', bukan ucapan selamat."
+    ]
   },
   {
     "id": "b22-100",
@@ -2927,6 +3515,13 @@ window.MNN_BANK[22] = [
       }
     ],
     "answer": 3,
-    "explain": "きょねん 日本[にほん]へ りゅうがくした menjelaskan ともだち ('teman yang tahun lalu belajar di Jepang'), lalu ともだちが わたしに かいた menjelaskan てがみ ('surat yang teman tulis untuk saya')."
+    "explain": "きょねん 日本[にほん]へ りゅうがくした menjelaskan ともだち ('teman yang tahun lalu belajar di Jepang'), lalu ともだちが わたしに かいた menjelaskan てがみ ('surat yang teman tulis untuk saya').",
+    "quickAnswer": "Dua anak kalimat menjelaskan ともだち lalu てがみ, sehingga surat itu ditulis teman yang tahun lalu belajar di Jepang.",
+    "optionExplains": [
+      "SALAH: Arahnya terbalik; saya yang menerima surat, bukan menulisnya.",
+      "SALAH: Kalimat memakai きょねん (tahun lalu), bukan tahun depan.",
+      "SALAH: Tidak ada pernyataan teman sedang mencari tempat kuliah.",
+      "BENAR: りゅうがくした menjelaskan ともだち dan かいた menjelaskan てがみ, jadi surat itu ditulis teman yang tahun lalu belajar di Jepang."
+    ]
   }
 ];
