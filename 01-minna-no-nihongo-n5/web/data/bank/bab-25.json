@@ -344,7 +344,14 @@
       }
     ],
     "answer": 1,
-    "explain": "いろいろ おせわに なりました dipakai untuk berterima kasih atas segala bantuan/perhatian seseorang selama ini."
+    "explain": "いろいろ おせわに なりました dipakai untuk berterima kasih atas segala bantuan/perhatian seseorang selama ini.",
+    "quickAnswer": "「いろいろ おせわに なりました」 adalah salam perpisahan untuk berterima kasih atas segala bantuan selama ini.",
+    "optionExplains": [
+      "SALAH: 'Semoga kita segera bertemu lagi besok' adalah また あした, bukan ungkapan terima kasih perpisahan.",
+      "BENAR: 「いろいろ おせわに なりました」 berarti terima kasih banyak atas segala bantuan Anda selama ini.",
+      "SALAH: 'Maaf saya sudah merepotkan' adalah もうしわけありません, bukan おせわに なりました yang justru berterima kasih.",
+      "SALAH: 'Mari kita minum bersama malam ini' adalah こんや のみましょう, bukan ungkapan perpisahan ini."
+    ]
   },
   {
     "id": "b25-12",
@@ -373,7 +380,14 @@
       }
     ],
     "answer": 2,
-    "explain": "どうぞ おげんきで berarti 'Semoga sehat selalu' saat melepas seseorang pergi jauh atau berpisah lama."
+    "explain": "どうぞ おげんきで berarti 'Semoga sehat selalu' saat melepas seseorang pergi jauh atau berpisah lama.",
+    "quickAnswer": "「どうぞ おげんきで」 berarti semoga sehat selalu, diucapkan saat berpisah lama.",
+    "optionExplains": [
+      "SALAH: 'Selamat makan' adalah いただきます atau どうぞ めしあがって, bukan おげんきで.",
+      "SALAH: 'Tolong tunggu sebentar' adalah ちょっと まって ください, bukan doa perpisahan.",
+      "BENAR: 「どうぞ おげんきで」 berarti semoga Anda sehat selalu saat berpisah jauh.",
+      "SALAH: 'Sampai jumpa nanti malam' bukan makna おげんきで yang berisi doa kesehatan."
+    ]
   },
   {
     "id": "b25-13",
@@ -431,7 +445,14 @@
       }
     ],
     "answer": 0,
-    "explain": "～たら dibentuk dari bentuk lampau biasa (V-た) + ら. あります → あった + ら = あったら."
+    "explain": "～たら dibentuk dari bentuk lampau biasa (V-た) + ら. あります → あった + ら = あったら.",
+    "quickAnswer": "～たら dibentuk dari bentuk lampau biasa (V-た) + ら, sehingga あります menjadi あったら.",
+    "optionExplains": [
+      "BENAR: あります → bentuk lampau あった + ら = あったら, berarti 'kalau ada'.",
+      "SALAH: あるたら salah karena ある adalah bentuk kamus, bukan bentuk lampau; harus あった.",
+      "SALAH: ありたら salah karena ます diganti たら tidak menghasilkan bentuk lampau.",
+      "SALAH: あっても memakai ～ても yang berarti 'walaupun ada', bukan pengandaian 'kalau ada'."
+    ]
   },
   {
     "id": "b25-15",
@@ -460,7 +481,14 @@
       }
     ],
     "answer": 1,
-    "explain": "つきます (Kel. I berakhiran -きます) bentuk-た nya adalah ついた, sehingga menjadi ついたら (begitu tiba)."
+    "explain": "つきます (Kel. I berakhiran -きます) bentuk-た nya adalah ついた, sehingga menjadi ついたら (begitu tiba).",
+    "quickAnswer": "つきます termasuk Kelompok I berakhiran -きます, bentuk lampaunya ついた, sehingga ついたら.",
+    "optionExplains": [
+      "SALAH: つくたら salah karena memakai bentuk kamus つく, bukan bentuk lampau ついた.",
+      "BENAR: つきます → ついた + ら = ついたら, berarti 'begitu atau setelah tiba'.",
+      "SALAH: つきたら salah karena Kelompok I tidak memakai き + たら; bentuk lampaunya ついた.",
+      "SALAH: ついても berarti 'walaupun tiba', bukan urutan 'setelah tiba'."
+    ]
   },
   {
     "id": "b25-16",
@@ -489,7 +517,14 @@
       }
     ],
     "answer": 2,
-    "explain": "きます (Kel. III) → Bentuk-ない: こない → Lampau negatif biasa: こなかった + ら = こなかったら."
+    "explain": "きます (Kel. III) → Bentuk-ない: こない → Lampau negatif biasa: こなかった + ら = こなかったら.",
+    "quickAnswer": "きます Kelompok III: bentuk-ない こない, lampau negatif こなかった, ditambah ら menjadi こなかったら.",
+    "optionExplains": [
+      "SALAH: きなかったら salah karena bentuk-ない dari きます adalah こない, bukan きない.",
+      "SALAH: こないたら salah karena ない harus diubah ke bentuk lampau なかった lebih dulu.",
+      "BENAR: こなかったら = kalau teman tidak datang; berasal dari こない → こなかった + ら.",
+      "SALAH: きませんたら salah karena bentuk ません tidak bisa langsung ditambah たら."
+    ]
   },
   {
     "id": "b25-17",
@@ -518,7 +553,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat いい bentuk lampau biasanya adalah よかった, sehingga bentuk ～たら nya wajib よかったら."
+    "explain": "Kata sifat いい bentuk lampau biasanya adalah よかった, sehingga bentuk ～たら nya wajib よかったら.",
+    "quickAnswer": "Kata sifat いい bentuk lampaunya よかった, sehingga bentuk ～たら wajib よかったら.",
+    "optionExplains": [
+      "SALAH: いかったら salah karena いい tidak berubah menjadi いかった; bentuk lampaunya よかった.",
+      "SALAH: いいだったら salah karena mencampur いい dengan だった yang khusus kata benda dan KS-な.",
+      "SALAH: いいったら salah karena bentuk lampau いい bukan いいった.",
+      "BENAR: いい → よかった + ら = よかったら, berarti 'kalau cuacanya bagus'."
+    ]
   },
   {
     "id": "b25-18",
@@ -547,7 +589,14 @@
       }
     ],
     "answer": 0,
-    "explain": "KS-い mengganti い dengan かった + ら: やすい → やすかったら."
+    "explain": "KS-い mengganti い dengan かった + ら: やすい → やすかったら.",
+    "quickAnswer": "KS-い mengganti い akhir dengan かった lalu ditambah ら: やすい → やすかったら.",
+    "optionExplains": [
+      "BENAR: やすい → やすかった + ら = やすかったら, berarti 'kalau harganya murah'.",
+      "SALAH: やすいだったら salah karena だった hanya untuk kata benda dan KS-な.",
+      "SALAH: やすくたら salah karena bentuk lampau KS-い adalah やすかった, bukan やすくた.",
+      "SALAH: やすくても berarti 'walaupun murah', bukan pengandaian 'kalau murah'."
+    ]
   },
   {
     "id": "b25-19",
@@ -576,7 +625,14 @@
       }
     ],
     "answer": 1,
-    "explain": "KS-な dan Kata Benda memakai bentuk lampau biasa だった + ら: ひま → ひまだったら."
+    "explain": "KS-な dan Kata Benda memakai bentuk lampau biasa だった + ら: ひま → ひまだったら.",
+    "quickAnswer": "KS-な dan kata benda memakai bentuk lampau biasa だった + ら: ひま → ひまだったら.",
+    "optionExplains": [
+      "SALAH: ひまなたら salah karena KS-な tidak memakai な sebelum たら.",
+      "BENAR: ひま → ひまだった + ら = ひまだったら, berarti 'kalau senggang'.",
+      "SALAH: ひまかったら salah karena かった hanya untuk KS-い, bukan KS-な.",
+      "SALAH: ひまでも berarti 'walaupun senggang', bukan pengandaian 'kalau senggang'."
+    ]
   },
   {
     "id": "b25-20",
@@ -605,7 +661,14 @@
       }
     ],
     "answer": 2,
-    "explain": "あめ adalah kata benda, sehingga bentuk lampau biasa + ら menjadi あめだったら."
+    "explain": "あめ adalah kata benda, sehingga bentuk lampau biasa + ら menjadi あめだったら.",
+    "quickAnswer": "Kata benda memakai bentuk lampau biasa だった + ら: あめ → あめだったら.",
+    "optionExplains": [
+      "SALAH: あめのたら salah karena kata benda tidak memakai の sebelum たら.",
+      "SALAH: あめかったら salah karena かった khusus KS-い, bukan kata benda.",
+      "BENAR: あめ → あめだった + ら = あめだったら, berarti 'kalau besok hujan'.",
+      "SALAH: あめでも berarti 'walaupun hujan', bukan pengandaian 'kalau hujan'."
+    ]
   },
   {
     "id": "b25-21",
@@ -634,7 +697,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Negatif kata benda やすみじゃない → lampau biasa: やすみじゃなかった + ら = やすみじゃなかったら."
+    "explain": "Negatif kata benda やすみじゃない → lampau biasa: やすみじゃなかった + ら = やすみじゃなかったら.",
+    "quickAnswer": "Negatif kata benda やすみじゃない → lampau やすみじゃなかった + ら = やすみじゃなかったら.",
+    "optionExplains": [
+      "SALAH: ないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "SALAH: ありなかったら salah karena mencampur あり dan なかった; bentuk negatifnya じゃなかった.",
+      "SALAH: なかった hanya bentuk lampau negatif tanpa ら, sehingga klausa belum lengkap.",
+      "BENAR: やすみじゃなかったら = kalau besok bukan hari libur."
+    ]
   },
   {
     "id": "b25-22",
@@ -663,7 +733,14 @@
       }
     ],
     "answer": 0,
-    "explain": "～ても untuk kata kerja memakai Bentuk-て + も. ふります → ふって + も = ふっても."
+    "explain": "～ても untuk kata kerja memakai Bentuk-て + も. ふります → ふって + も = ふっても.",
+    "quickAnswer": "～ても untuk kata kerja memakai bentuk-て + も: ふります → ふって → ふっても.",
+    "optionExplains": [
+      "BENAR: ふります → ふって + も = ふっても, berarti 'walaupun hujan turun'.",
+      "SALAH: ふったら berarti 'kalau hujan turun', bukan kontras 'walaupun'.",
+      "SALAH: ふるても salah karena bentuk kamus ふる tidak dipakai sebelum ても.",
+      "SALAH: ふりても salah karena ます diganti ても bukan cara membentuk bentuk-て."
+    ]
   },
   {
     "id": "b25-23",
@@ -692,7 +769,14 @@
       }
     ],
     "answer": 1,
-    "explain": "かんがえます adalah Kelompok II → Bentuk-て: かんがえて + も = かんがえても."
+    "explain": "かんがえます adalah Kelompok II → Bentuk-て: かんがえて + も = かんがえても.",
+    "quickAnswer": "かんがえます Kelompok II: bentuk-て かんがえて + も = かんがえても.",
+    "optionExplains": [
+      "SALAH: かんがえたら berarti 'kalau berpikir', bukan 'seberapa pun berpikir'.",
+      "BENAR: かんがえて + も = かんがえても, berpasangan dengan いくら.",
+      "SALAH: かんがえるても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: かんがえでも salah karena Kelompok II memakai て, bukan で."
+    ]
   },
   {
     "id": "b25-24",
@@ -721,7 +805,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk ～ても negatif kata kerja, ubah ke Bentuk-ない lalu ganti い dengan くても: いきます → いかない → いかなくても."
+    "explain": "Untuk ～ても negatif kata kerja, ubah ke Bentuk-ない lalu ganti い dengan くても: いきます → いかない → いかなくても.",
+    "quickAnswer": "～ても negatif kata kerja: bentuk-ない いかない → ganti い dengan くても → いかなくても.",
+    "optionExplains": [
+      "SALAH: いかないても salah karena ない tidak langsung ditambah ても.",
+      "SALAH: いかなかったら berarti 'kalau tidak pergi', bukan 'walaupun tidak pergi'.",
+      "BENAR: いかない → いかなくても, berarti 'walaupun tidak pergi, tidak apa-apa'.",
+      "SALAH: いきなくても salah karena bentuk-ない dari いきます adalah いかない, bukan いきない."
+    ]
   },
   {
     "id": "b25-25",
@@ -750,7 +841,14 @@
       }
     ],
     "answer": 3,
-    "explain": "KS-い membentuk ～ても dengan mengganti い menjadi くても: やすい → やすくても."
+    "explain": "KS-い membentuk ～ても dengan mengganti い menjadi くても: やすい → やすくても.",
+    "quickAnswer": "KS-い membentuk ～ても dengan mengganti い dengan くても: やすい → やすくても.",
+    "optionExplains": [
+      "SALAH: やすいでも salah karena でも dipakai KS-な dan kata benda.",
+      "SALAH: やすかったら berarti 'kalau murah', bukan 'semurah apa pun'.",
+      "SALAH: やすいとても salah karena とても bukan bagian konjugasi.",
+      "BENAR: やすい → やすくても, berpasangan dengan いくら."
+    ]
   },
   {
     "id": "b25-26",
@@ -779,7 +877,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat いい berkonjugasi dari akar よ-: いい → よくて + も = よくても."
+    "explain": "Kata sifat いい berkonjugasi dari akar よ-: いい → よくて + も = よくても.",
+    "quickAnswer": "Kata sifat いい berakar よ-, sehingga ～ても menjadi よくても.",
+    "optionExplains": [
+      "BENAR: いい → よくて + も = よくても, berarti 'walaupun pintar'.",
+      "SALAH: いくても salah karena akar いい adalah よ-, bukan い-.",
+      "SALAH: いいても salah karena いい tidak memakai bentuk いいて.",
+      "SALAH: よかったら berarti 'kalau bagus', bukan kontras 'walaupun'."
+    ]
   },
   {
     "id": "b25-27",
@@ -808,7 +913,14 @@
       }
     ],
     "answer": 1,
-    "explain": "KS-な membentuk pola kontradiksi dengan menambahkan でも langsung: ふべん + でも = ふべんでも."
+    "explain": "KS-な membentuk pola kontradiksi dengan menambahkan でも langsung: ふべん + でも = ふべんでも.",
+    "quickAnswer": "KS-な membentuk kontras dengan menambahkan でも langsung: ふべん → ふべんでも.",
+    "optionExplains": [
+      "SALAH: ふべんくても salah karena くても khusus KS-い.",
+      "BENAR: ふべん + でも = ふべんでも, berarti 'walaupun tidak praktis'.",
+      "SALAH: ふべんなても salah karena KS-な tidak memakai な sebelum でも.",
+      "SALAH: ふべんだったら berarti 'kalau tidak praktis', bukan 'walaupun'."
+    ]
   },
   {
     "id": "b25-28",
@@ -837,7 +949,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata benda memakai でも untuk menyatakan 'walaupun / bahkan': こども + でも = こどもでも."
+    "explain": "Kata benda memakai でも untuk menyatakan 'walaupun / bahkan': こども + でも = こどもでも.",
+    "quickAnswer": "Kata benda membentuk kontras dengan でも: こども → こどもでも.",
+    "optionExplains": [
+      "SALAH: こどものも salah karena の tidak dipakai untuk membentuk kontras.",
+      "SALAH: こどもくても salah karena くても khusus KS-い.",
+      "BENAR: こども + でも = こどもでも, berarti 'walaupun anak-anak'.",
+      "SALAH: こどもだったら berarti 'kalau anak-anak', bukan 'walaupun'."
+    ]
   },
   {
     "id": "b25-29",
@@ -866,7 +985,14 @@
       }
     ],
     "answer": 3,
-    "explain": "もし ('seandainya / jika') berpasangan dengan klausa pengandaian ～たら, sedangkan いくら berpasangan dengan ～ても."
+    "explain": "もし ('seandainya / jika') berpasangan dengan klausa pengandaian ～たら, sedangkan いくら berpasangan dengan ～ても.",
+    "quickAnswer": "もし berpasangan dengan ～たら untuk menegaskan pengandaian.",
+    "optionExplains": [
+      "SALAH: いくら berpasangan dengan ～ても, bukan ～たら.",
+      "SALAH: とても berarti 'sangat', tidak menandai pengandaian.",
+      "SALAH: かならず berarti 'pasti', bukan penanda pengandaian.",
+      "BENAR: もし dengan あったら membentuk 'seandainya ada kesempatan'."
+    ]
   },
   {
     "id": "b25-30",
@@ -895,7 +1021,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いくら berpasangan dengan ～ても untuk menegaskan 'seberapa pun / betapa pun ... tetap ...'."
+    "explain": "いくら berpasangan dengan ～ても untuk menegaskan 'seberapa pun / betapa pun ... tetap ...'.",
+    "quickAnswer": "いくら berpasangan dengan ～ても untuk menegaskan 'seberapa pun'.",
+    "optionExplains": [
+      "BENAR: いくら dengan たかくても berarti 'seberapa pun mahalnya'.",
+      "SALAH: もし berpasangan dengan ～たら, bukan ～ても.",
+      "SALAH: だれか berarti 'seseorang', tidak menandai kontras.",
+      "SALAH: もうすぐ berarti 'sebentar lagi', tidak berpasangan dengan ～ても."
+    ]
   },
   {
     "id": "b25-31",
@@ -924,7 +1057,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おわります (Kel. I) bentuk-た nya adalah おわった → おわったら (setelah selesai)."
+    "explain": "おわります (Kel. I) bentuk-た nya adalah おわった → おわったら (setelah selesai).",
+    "quickAnswer": "おわります Kelompok I, bentuk lampaunya おわった, sehingga おわったら.",
+    "optionExplains": [
+      "SALAH: おわるたら salah karena memakai bentuk kamus, bukan おわった.",
+      "BENAR: おわった + ら = おわったら, berarti 'setelah pekerjaan selesai'.",
+      "SALAH: おわりたら salah karena Kelompok I tidak memakai り + たら.",
+      "SALAH: おわっても berarti 'walaupun selesai', bukan urutan 'setelah'."
+    ]
   },
   {
     "id": "b25-32",
@@ -953,7 +1093,14 @@
       }
     ],
     "answer": 2,
-    "explain": "あります bentuk negatif biasanya adalah ない, dan bentuk ～ても nya adalah なくても ('walaupun tidak ada')."
+    "explain": "あります bentuk negatif biasanya adalah ない, dan bentuk ～ても nya adalah なくても ('walaupun tidak ada').",
+    "quickAnswer": "あります bentuk negatifnya ない, dan bentuk ～ても nya なくても.",
+    "optionExplains": [
+      "SALAH: なかったら berarti 'kalau tidak ada', bukan 'walaupun tidak ada'.",
+      "SALAH: ないても salah karena ない tidak langsung ditambah ても.",
+      "BENAR: ない → なくても, berarti 'walaupun tidak ada uang'.",
+      "SALAH: ありなくても salah karena bentuk negatif あります adalah ない, bukan ありない."
+    ]
   },
   {
     "id": "b25-33",
@@ -982,7 +1129,14 @@
       }
     ],
     "answer": 3,
-    "explain": "じかんが なかったら berarti 'kalau tidak ada waktu', dan タクシーで いって ください berarti 'silakan pergi naik taksi'."
+    "explain": "じかんが なかったら berarti 'kalau tidak ada waktu', dan タクシーで いって ください berarti 'silakan pergi naik taksi'.",
+    "quickAnswer": "なかったら berarti 'kalau tidak ada', dan タクシーで いって ください berarti 'silakan pergi naik taksi'.",
+    "optionExplains": [
+      "SALAH: なかったら bukan 'walaupun', dan opsi ini tidak menyebut naik taksi.",
+      "SALAH: なかったら adalah bentuk negatif ('tidak ada'), bukan 'karena ada waktu'.",
+      "SALAH: Tidak ada makna 'sebelum waktunya habis' maupun larangan naik taksi.",
+      "BENAR: Kalau tidak ada waktu, silakan pergi naik taksi."
+    ]
   },
   {
     "id": "b25-34",
@@ -1011,7 +1165,14 @@
       }
     ],
     "answer": 0,
-    "explain": "～なくても menyatakan kontradiksi ('walaupun tidak ~ / meskipun tidak ~'), bukan sebab-akibat."
+    "explain": "～なくても menyatakan kontradiksi ('walaupun tidak ~ / meskipun tidak ~'), bukan sebab-akibat.",
+    "quickAnswer": "～なくても menyatakan kontradiksi 'walaupun tidak', bukan sebab-akibat.",
+    "optionExplains": [
+      "BENAR: おかねが なくても berarti 'walaupun tidak punya uang'.",
+      "SALAH: 'Karena tidak punya uang' akan memakai から, bukan なくても.",
+      "SALAH: 'Kalau tidak punya uang' akan memakai なかったら.",
+      "SALAH: なくても tidak berarti 'saat masih punya uang'."
+    ]
   },
   {
     "id": "b25-35",
@@ -1040,7 +1201,14 @@
       }
     ],
     "answer": 1,
-    "explain": "６０さいに なったら berarti 'kalau/setelah mencapai umur 60 tahun'; いなかへ かえりたいです = ingin pulang ke kampung halaman."
+    "explain": "６０さいに なったら berarti 'kalau/setelah mencapai umur 60 tahun'; いなかへ かえりたいです = ingin pulang ke kampung halaman.",
+    "quickAnswer": "なったら berarti 'kalau atau setelah menjadi', dan いなかへ かえりたいです berarti ingin pulang ke kampung.",
+    "optionExplains": [
+      "SALAH: なったら tidak berarti 'meskipun', dan kalimat tidak menyebut tetap bekerja.",
+      "BENAR: Setelah berumur 60 tahun, ingin pulang ke kampung halaman.",
+      "SALAH: なったら bukan 'sebelum', dan arahnya pulang ke desa, bukan dari desa.",
+      "SALAH: Subjeknya saya, bukan keluarga yang pindah ke kota."
+    ]
   },
   {
     "id": "b25-36",
@@ -1069,7 +1237,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いくら いそがしくても berarti 'sesibuk apa pun / meskipun sangat sibuk'; かならず たべます = pasti makan."
+    "explain": "いくら いそがしくても berarti 'sesibuk apa pun / meskipun sangat sibuk'; かならず たべます = pasti makan.",
+    "quickAnswer": "いくら いそがしくても berarti 'sesibuk apa pun', dan かならず たべます berarti 'pasti makan'.",
+    "optionExplains": [
+      "SALAH: Kalimat justru menyatakan tetap sarapan, bukan tidak sempat.",
+      "SALAH: Tidak ada makna 'setelah pekerjaan selesai' dalam kalimat.",
+      "BENAR: Sesibuk apa pun, saya pasti makan sarapan pagi.",
+      "SALAH: いくら いそがしくても bukan 'ketika tidak sibuk'."
+    ]
   },
   {
     "id": "b25-37",
@@ -1098,7 +1273,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk kondisi 'setelah/nanti kalau sudah jam 10' yang diikuti ajakan ～ましょう, wajib memakai なったら (bukan なると dan bukan なるたら)."
+    "explain": "Untuk kondisi 'setelah/nanti kalau sudah jam 10' yang diikuti ajakan ～ましょう, wajib memakai なったら (bukan なると dan bukan なるたら).",
+    "quickAnswer": "Pengandaian 'kalau sudah jam 10' memakai なったら, bukan なると atau なるたら.",
+    "optionExplains": [
+      "SALAH: なるたら salah karena memakai bentuk kamus なる, bukan なった.",
+      "SALAH: なっても berarti 'walaupun sudah jam 10', bukan syarat.",
+      "SALAH: なると tidak dipakai sebelum ajakan ～ましょう.",
+      "BENAR: 10じに なったら、かえりましょう = kalau sudah jam 10, mari pulang."
+    ]
   },
   {
     "id": "b25-38",
@@ -1127,7 +1309,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata benda にちようび + でも = にちようびでも ('walaupun hari Minggu')."
+    "explain": "Kata benda にちようび + でも = にちようびでも ('walaupun hari Minggu').",
+    "quickAnswer": "Kata benda にちようび + でも = にちようびでも, berarti walaupun hari Minggu.",
+    "optionExplains": [
+      "BENAR: にちようびでも berarti 'walaupun hari Minggu, saya bekerja'.",
+      "SALAH: にちようびくても salah karena くても khusus KS-い.",
+      "SALAH: にちようびだったら berarti 'kalau hari Minggu', bukan 'walaupun'.",
+      "SALAH: にちようびても salah karena kata benda memerlukan でも."
+    ]
   },
   {
     "id": "b25-39",
@@ -1156,7 +1345,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おいしくない → おいしくなくて + も = おいしくなくても ('walaupun tidak enak')."
+    "explain": "おいしくない → おいしくなくて + も = おいしくなくても ('walaupun tidak enak').",
+    "quickAnswer": "おいしくない → おいしくなくて + も = おいしくなくても.",
+    "optionExplains": [
+      "SALAH: おいしくないても salah karena ない tidak langsung ditambah ても.",
+      "BENAR: おいしくなくても = walaupun tidak enak, tetap diminum karena obat.",
+      "SALAH: おいしくなかったら berarti 'kalau tidak enak', bukan 'walaupun'.",
+      "SALAH: おいしくても berarti 'walaupun enak', kebalikan dari makna."
+    ]
   },
   {
     "id": "b25-40",
@@ -1185,7 +1381,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いくら たかくても = semahal apa pun; いつも おきゃくさんが おおいです = selalu banyak tamu."
+    "explain": "いくら たかくても = semahal apa pun; いつも おきゃくさんが おおいです = selalu banyak tamu.",
+    "quickAnswer": "いくら たかくても berarti 'semahal apa pun', dan いつも おきゃくさんが おおい berarti 'selalu banyak tamu'.",
+    "optionExplains": [
+      "SALAH: Kalimat menyatakan restoran ramai, bukan sepi.",
+      "SALAH: Tidak ada syarat 'kalau murah'; kontrasnya justru harga mahal.",
+      "BENAR: Semahal apa pun selalu ramai karena masakannya sangat enak.",
+      "SALAH: Tidak ada keterangan diskon dalam kalimat."
+    ]
   },
   {
     "id": "b25-41",
@@ -1214,7 +1417,14 @@
       }
     ],
     "answer": 3,
-    "explain": "わかります → わからない → わからなかった + ら = わからなかったら. Karena diikuti permintaan (きいて ください), pakai ～たら, bukan ～と."
+    "explain": "わかります → わからない → わからなかった + ら = わからなかったら. Karena diikuti permintaan (きいて ください), pakai ～たら, bukan ～と.",
+    "quickAnswer": "わかります → わからなかったら; karena diikuti permintaan, pakai ～たら bukan ～と.",
+    "optionExplains": [
+      "SALAH: わかりなかったら salah karena bentuk-ない dari わかります adalah わからない.",
+      "SALAH: わからなくても berarti 'walaupun tidak mengerti', bukan syarat.",
+      "SALAH: わからないと tidak boleh diikuti permintaan きいて ください.",
+      "BENAR: わからなかったら、せんせいに きいて ください = kalau tidak mengerti, tanyakan ke guru."
+    ]
   },
   {
     "id": "b25-42",
@@ -1243,7 +1453,14 @@
       }
     ],
     "answer": 0,
-    "explain": "としを とったら = nanti kalau/setelah bertambah tua; いなかで ゆっくり すみたいと かんがえています = berpikir ingin tinggal santai di desa."
+    "explain": "としを とったら = nanti kalau/setelah bertambah tua; いなかで ゆっくり すみたいと かんがえています = berpikir ingin tinggal santai di desa.",
+    "quickAnswer": "としを とったら berarti 'nanti setelah bertambah tua', dan すみたいと かんがえています berarti 'berpikir ingin tinggal'.",
+    "optionExplains": [
+      "BENAR: Ingin tinggal santai di desa setelah bertambah tua nanti.",
+      "SALAH: Kalimat justru menyatakan ingin tinggal di desa, bukan menolak.",
+      "SALAH: Tidak ada penyesalan maupun keterangan pindah saat muda.",
+      "SALAH: Tidak ada hubungan antara tinggal di desa dan umur panjang."
+    ]
   },
   {
     "id": "b25-43",
@@ -1272,7 +1489,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kalimat keinginan (のみたいです) boleh mengikuti ～たら (あったら), tetapi TIDAK boleh mengikuti ～と (あると). Bentuk あるたら salah konjugasi, dan あっても ('walaupun ada waktu') tidak logis."
+    "explain": "Kalimat keinginan (のみたいです) boleh mengikuti ～たら (あったら), tetapi TIDAK boleh mengikuti ～と (あると). Bentuk あるたら salah konjugasi, dan あっても ('walaupun ada waktu') tidak logis.",
+    "quickAnswer": "Kalimat keinginan ～たいです harus memakai ～たら, bukan ～と.",
+    "optionExplains": [
+      "BUKAN KUNCI: あると tidak boleh diikuti keinginan のみたいです.",
+      "KUNCI: あったら、のみたいです benar karena keinginan boleh mengikuti ～たら.",
+      "BUKAN KUNCI: あるたら salah konjugasi; seharusnya あったら.",
+      "BUKAN KUNCI: あっても berarti 'walaupun ada waktu', tidak logis untuk keinginan ini."
+    ]
   },
   {
     "id": "b25-44",
@@ -1301,7 +1525,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いそがしいくても salah karena huruf い di akhir kata sifat-い wajib dibuang sebelum くても: yang benar adalah いそがしくても."
+    "explain": "いそがしいくても salah karena huruf い di akhir kata sifat-い wajib dibuang sebelum くても: yang benar adalah いそがしくても.",
+    "quickAnswer": "KS-い harus membuang い akhir sebelum くても: いそがしい → いそがしくても.",
+    "optionExplains": [
+      "BUKAN KUNCI: よかったら benar karena いい → よかった + ら.",
+      "BUKAN KUNCI: しずかでも benar karena KS-な しずか + でも.",
+      "KUNCI: いそがしいくても salah karena い akhir tidak dibuang; seharusnya いそがしくても.",
+      "BUKAN KUNCI: かえっても benar karena かえります → かえって + も."
+    ]
   },
   {
     "id": "b25-45",
@@ -1330,7 +1561,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Maknanya adalah syarat pengandaian 'kalau ada kue yang enak', jadi memakai あったら."
+    "explain": "Maknanya adalah syarat pengandaian 'kalau ada kue yang enak', jadi memakai あったら.",
+    "quickAnswer": "Syarat 'kalau ada kue' memakai あったら dari あります.",
+    "optionExplains": [
+      "SALAH: あっても berarti 'walaupun ada', bukan syarat pengandaian.",
+      "SALAH: なかったら berarti 'kalau tidak ada', kebalikan dari makna.",
+      "SALAH: あるたら salah karena memakai bentuk kamus, bukan あった.",
+      "BENAR: あったら = kalau ada kue yang enak, saya makan sedikit."
+    ]
   },
   {
     "id": "b25-46",
@@ -1359,7 +1597,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyatakan urutan masa depan 'nanti setelah pergi ke Osaka, tolong hubungi lagi', gunakan いったら."
+    "explain": "Untuk menyatakan urutan masa depan 'nanti setelah pergi ke Osaka, tolong hubungi lagi', gunakan いったら.",
+    "quickAnswer": "Urutan masa depan 'setelah pergi ke Osaka' memakai いったら.",
+    "optionExplains": [
+      "BENAR: いったら = setelah nanti pergi ke Osaka, tolong hubungi lagi.",
+      "SALAH: いっても berarti 'walaupun pergi', bukan urutan masa depan.",
+      "SALAH: いくたら salah karena memakai bentuk kamus, bukan いった.",
+      "SALAH: いかなかったら berarti 'kalau tidak pergi', kebalikan makna."
+    ]
   },
   {
     "id": "b25-47",
@@ -1388,7 +1633,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata いくら berpasangan dengan ～ても: しらべます → しらべて + も = しらべても ('seberapa pun dicari')."
+    "explain": "Kata いくら berpasangan dengan ～ても: しらべます → しらべて + も = しらべても ('seberapa pun dicari').",
+    "quickAnswer": "いくら berpasangan dengan ～ても: しらべます → しらべて + も = しらべても.",
+    "optionExplains": [
+      "SALAH: しらべたら berarti 'kalau mencari', bukan 'seberapa pun dicari'.",
+      "BENAR: しらべても = seberapa pun dicari di kamus, semua kanji tetap tidak mengerti.",
+      "SALAH: しらべるても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: しらべなくても berarti 'walaupun tidak mencari', bukan 'seberapa pun dicari'."
+    ]
   },
   {
     "id": "b25-48",
@@ -1417,7 +1669,14 @@
       }
     ],
     "answer": 2,
-    "explain": "～たら menyatakan syarat/kondisi ('kalau ditekan, bergerak'), sedangkan ～ても menyatakan hasil yang berlawanan dari harapan ('walaupun ditekan, tetap tidak bergerak')."
+    "explain": "～たら menyatakan syarat/kondisi ('kalau ditekan, bergerak'), sedangkan ～ても menyatakan hasil yang berlawanan dari harapan ('walaupun ditekan, tetap tidak bergerak').",
+    "quickAnswer": "～たら menyatakan syarat, sedangkan ～ても menyatakan hasil yang berlawanan dengan harapan.",
+    "optionExplains": [
+      "SALAH: Keduanya bukan pembeda masa lalu dan masa depan.",
+      "SALAH: Hanya kalimat kedua yang berarti 'walaupun menekan sakelar'.",
+      "BENAR: Pertama 'kalau ditekan bekerja', kedua 'walaupun ditekan tetap tidak bekerja'.",
+      "SALAH: おしたら sah dipakai untuk mesin, jadi pernyataan ini keliru."
+    ]
   },
   {
     "id": "b25-49",
@@ -1446,7 +1705,14 @@
       }
     ],
     "answer": 3,
-    "explain": "たります adalah kata kerja Kelompok II, sehingga bentuk-ない nya たりない (bukan たらない). Lampau negatif + ら menjadi たりなかったら."
+    "explain": "たります adalah kata kerja Kelompok II, sehingga bentuk-ない nya たりない (bukan たらない). Lampau negatif + ら menjadi たりなかったら.",
+    "quickAnswer": "たります Kelompok II → たりない → たりなかった + ら = たりなかったら.",
+    "optionExplains": [
+      "SALAH: たらなかったら salah karena bentuk-ない dari たります adalah たりない.",
+      "SALAH: たりなくても berarti 'walaupun tidak cukup', bukan syarat.",
+      "SALAH: たりたら salah karena memakai ます + たら, bukan bentuk lampau たりなかった.",
+      "BENAR: たりなかったら = kalau tidak cukup, saya akan bilang lagi."
+    ]
   },
   {
     "id": "b25-50",
@@ -1475,7 +1741,14 @@
       }
     ],
     "answer": 0,
-    "explain": "チャンスが あったら ('kalau ada kesempatan'), zehi ikitai desu ('tentu saja ingin pergi')."
+    "explain": "チャンスが あったら ('kalau ada kesempatan'), zehi ikitai desu ('tentu saja ingin pergi').",
+    "quickAnswer": "Syarat 'kalau ada kesempatan' memakai あったら.",
+    "optionExplains": [
+      "BENAR: チャンスが あったら、ぜひ いきたいです = kalau ada kesempatan, tentu ingin pergi.",
+      "SALAH: あっても berarti 'walaupun ada', bukan syarat pengandaian.",
+      "SALAH: あると tidak dipakai sebelum keinginan いきたいです.",
+      "SALAH: なかったら berarti 'kalau tidak ada', kebalikan dari makna."
+    ]
   },
   {
     "id": "b25-51",
@@ -1504,7 +1777,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat いい bentuk negatif biasanya adalah よくない → lampau biasa: よくなかった + ら = よくなかったら."
+    "explain": "Kata sifat いい bentuk negatif biasanya adalah よくない → lampau biasa: よくなかった + ら = よくなかったら.",
+    "quickAnswer": "いい → negatif よくない → lampau よくなかった + ら = よくなかったら.",
+    "optionExplains": [
+      "SALAH: いくなかったら salah karena negatif いい adalah よくない, bukan いくない.",
+      "BENAR: よくなかったら = kalau cuacanya tidak bagus.",
+      "SALAH: よくないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "SALAH: いいじゃなかったら salah karena negatif いい bukan いいじゃない."
+    ]
   },
   {
     "id": "b25-52",
@@ -1533,7 +1813,14 @@
       }
     ],
     "answer": 2,
-    "explain": "かえります (Kelompok I) bentuk-た nya adalah かえった, sehingga bentuk ～たら nya adalah かえったら."
+    "explain": "かえります (Kelompok I) bentuk-た nya adalah かえった, sehingga bentuk ～たら nya adalah かえったら.",
+    "quickAnswer": "かえります Kelompok I, bentuk lampaunya かえった, sehingga かえったら.",
+    "optionExplains": [
+      "SALAH: かえるたら salah karena memakai bentuk kamus, bukan かえった.",
+      "SALAH: かえりたら salah karena Kelompok I tidak memakai り + たら.",
+      "BENAR: かえったら = setelah pulang ke rumah, langsung cuci tangan.",
+      "SALAH: かえっても berarti 'walaupun pulang', bukan urutan 'setelah'."
+    ]
   },
   {
     "id": "b25-53",
@@ -1562,7 +1849,14 @@
       }
     ],
     "answer": 3,
-    "explain": "たべます adalah kata kerja Kelompok II sehingga bentuk-た nya たべた + ら = たべたら."
+    "explain": "たべます adalah kata kerja Kelompok II sehingga bentuk-た nya たべた + ら = たべたら.",
+    "quickAnswer": "たべます Kelompok II, bentuk lampaunya たべた, sehingga たべたら.",
+    "optionExplains": [
+      "SALAH: たべるたら salah karena memakai bentuk kamus, bukan たべた.",
+      "SALAH: たべても berarti 'walaupun makan', bukan 'setelah makan'.",
+      "SALAH: たべった salah karena Kelompok II tidak memakai った; bentuk lampaunya たべた.",
+      "BENAR: たべたら = setelah makan siang, langsung berangkat."
+    ]
   },
   {
     "id": "b25-54",
@@ -1591,7 +1885,14 @@
       }
     ],
     "answer": 0,
-    "explain": "のみます (Kelompok I berakhiran -み) bentuk-た nya adalah のんだ + ら = のんだら."
+    "explain": "のみます (Kelompok I berakhiran -み) bentuk-た nya adalah のんだ + ら = のんだら.",
+    "quickAnswer": "のみます Kelompok I berakhiran -み, bentuk lampaunya のんだ, sehingga のんだら.",
+    "optionExplains": [
+      "BENAR: のんだら = kalau atau setelah minum obat ini, langsung sembuh.",
+      "SALAH: のむたら salah karena memakai bentuk kamus, bukan のんだ.",
+      "SALAH: のみたら salah karena Kelompok I tidak memakai み + たら.",
+      "SALAH: のんでも berarti 'walaupun minum', bukan syarat."
+    ]
   },
   {
     "id": "b25-55",
@@ -1620,7 +1921,14 @@
       }
     ],
     "answer": 1,
-    "explain": "かんがえます adalah kata kerja Kelompok II sehingga bentuk-た nya かんがえた + ら = かんがえたら."
+    "explain": "かんがえます adalah kata kerja Kelompok II sehingga bentuk-た nya かんがえた + ら = かんがえたら.",
+    "quickAnswer": "かんがえます Kelompok II, bentuk lampaunya かんがえた, sehingga かんがえたら.",
+    "optionExplains": [
+      "SALAH: かんがえるたら salah karena memakai bentuk kamus, bukan かんがえた.",
+      "BENAR: かんがえたら = kalau berpikir baik-baik, pasti tahu jawabannya.",
+      "SALAH: かんがえても berarti 'walaupun berpikir', bukan syarat.",
+      "SALAH: かんがえった salah karena Kelompok II tidak memakai った."
+    ]
   },
   {
     "id": "b25-56",
@@ -1649,7 +1957,14 @@
       }
     ],
     "answer": 2,
-    "explain": "きます adalah Kelompok III dengan bentuk-た きた, sehingga bentuk ～たら nya adalah きたら."
+    "explain": "きます adalah Kelompok III dengan bentuk-た きた, sehingga bentuk ～たら nya adalah きたら.",
+    "quickAnswer": "きます Kelompok III, bentuk lampaunya きた, sehingga きたら.",
+    "optionExplains": [
+      "SALAH: くるたら salah karena memakai bentuk kamus, bukan きた.",
+      "SALAH: こたら salah karena bentuk lampau きます adalah きた, bukan こた.",
+      "BENAR: きたら = kalau datang ke Jepang, silakan mampir ke rumah saya.",
+      "SALAH: きても berarti 'walaupun datang', bukan syarat."
+    ]
   },
   {
     "id": "b25-57",
@@ -1678,7 +1993,14 @@
       }
     ],
     "answer": 3,
-    "explain": "します adalah Kelompok III dengan bentuk-た した, sehingga menjadi したら ('setelah selesai mengerjakan')."
+    "explain": "します adalah Kelompok III dengan bentuk-た した, sehingga menjadi したら ('setelah selesai mengerjakan').",
+    "quickAnswer": "します Kelompok III, bentuk lampaunya した, sehingga したら.",
+    "optionExplains": [
+      "SALAH: するたら salah karena memakai bentuk kamus, bukan した.",
+      "SALAH: したても salah karena た + ても tidak membentuk kontras.",
+      "SALAH: しても berarti 'walaupun mengerjakan', bukan 'setelah mengerjakan'.",
+      "BENAR: したら = setelah mengerjakan PR, boleh menonton TV."
+    ]
   },
   {
     "id": "b25-58",
@@ -1707,7 +2029,14 @@
       }
     ],
     "answer": 0,
-    "explain": "のみます → のまない → lampau negatif のまなかった + ら = のまなかったら."
+    "explain": "のみます → のまない → lampau negatif のまなかった + ら = のまなかったら.",
+    "quickAnswer": "のみます → のまない → のまなかった + ら = のまなかったら.",
+    "optionExplains": [
+      "BENAR: のまなかったら = kalau tidak minum obat, penyakit tidak akan membaik.",
+      "SALAH: のまないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "SALAH: のみなかったら salah karena bentuk-ない dari のみます adalah のまない.",
+      "SALAH: のまなくても berarti 'walaupun tidak minum', bukan syarat."
+    ]
   },
   {
     "id": "b25-59",
@@ -1736,7 +2065,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ふります (Kelompok I) → ふらない → ふらなかった + ら = ふらなかったら."
+    "explain": "ふります (Kelompok I) → ふらない → ふらなかった + ら = ふらなかったら.",
+    "quickAnswer": "ふります → ふらない → ふらなかった + ら = ふらなかったら.",
+    "optionExplains": [
+      "SALAH: ふりなかったら salah karena bentuk-ない dari ふります adalah ふらない.",
+      "BENAR: ふらなかったら = kalau besok tidak turun hujan, bermain bola di taman.",
+      "SALAH: ふらないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "SALAH: ふらなくても berarti 'walaupun tidak turun', bukan syarat."
+    ]
   },
   {
     "id": "b25-60",
@@ -1765,7 +2101,14 @@
       }
     ],
     "answer": 2,
-    "explain": "きれい adalah KS-な, sehingga bentuk negatif lampau biasanya adalah きれいじゃなかった + ら = きれいじゃなかったら."
+    "explain": "きれい adalah KS-な, sehingga bentuk negatif lampau biasanya adalah きれいじゃなかった + ら = きれいじゃなかったら.",
+    "quickAnswer": "きれい KS-な → negatif きれいじゃない → lampau きれいじゃなかった + ら.",
+    "optionExplains": [
+      "SALAH: きれいくなかったら salah karena くない khusus KS-い.",
+      "SALAH: きれいじゃないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "BENAR: きれいじゃなかったら = kalau kamar ini tidak begitu bersih.",
+      "SALAH: きれいじゃなくても berarti 'walaupun tidak bersih', bukan syarat."
+    ]
   },
   {
     "id": "b25-61",
@@ -1794,7 +2137,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata Benda memakai だった + ら: にちようびだったら."
+    "explain": "Kata Benda memakai だった + ら: にちようびだったら.",
+    "quickAnswer": "Kata benda memakai だった + ら: にちようび → にちようびだったら.",
+    "optionExplains": [
+      "SALAH: にちようびのたら salah karena kata benda tidak memakai の sebelum たら.",
+      "SALAH: にちようびかったら salah karena かった khusus KS-い.",
+      "SALAH: にちようびでも berarti 'walaupun hari Minggu', bukan syarat.",
+      "BENAR: にちようびだったら = kalau besok hari Minggu."
+    ]
   },
   {
     "id": "b25-62",
@@ -1823,7 +2173,14 @@
       }
     ],
     "answer": 0,
-    "explain": "KS-い おもい diubah ke lampau biasa おもかった + ら = おもかったら."
+    "explain": "KS-い おもい diubah ke lampau biasa おもかった + ら = おもかったら.",
+    "quickAnswer": "おもい KS-い → おもかった + ら = おもかったら.",
+    "optionExplains": [
+      "BENAR: おもかったら = kalau tas ini berat, saya tidak membelinya.",
+      "SALAH: おもいたら salah karena bentuk lampau おもい adalah おもかった.",
+      "SALAH: おもくても berarti 'walaupun berat', bukan syarat.",
+      "SALAH: おもいだったら salah karena だった khusus kata benda dan KS-な."
+    ]
   },
   {
     "id": "b25-63",
@@ -1852,7 +2209,14 @@
       }
     ],
     "answer": 1,
-    "explain": "できます (Kelompok II) → できない → できなかった + ら = できなかったら."
+    "explain": "できます (Kelompok II) → できない → できなかった + ら = できなかったら.",
+    "quickAnswer": "できます Kelompok II → できない → できなかった + ら = できなかったら.",
+    "optionExplains": [
+      "SALAH: できないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "BENAR: できなかったら = kalau tidak bisa melakukannya sendiri, beri tahu saya.",
+      "SALAH: できなくても berarti 'walaupun tidak bisa', bukan syarat.",
+      "SALAH: できませんたら salah karena ません tidak bisa langsung ditambah たら."
+    ]
   },
   {
     "id": "b25-64",
@@ -1881,7 +2245,14 @@
       }
     ],
     "answer": 2,
-    "explain": "しります adalah Kelompok I → bentuk-ない nya しらない → lampau negatif しらなかった + ら = しらなかったら."
+    "explain": "しります adalah Kelompok I → bentuk-ない nya しらない → lampau negatif しらなかった + ら = しらなかったら.",
+    "quickAnswer": "しります Kelompok I → しらない → しらなかった + ら = しらなかったら.",
+    "optionExplains": [
+      "SALAH: しりなかったら salah karena bentuk-ない dari しります adalah しらない.",
+      "SALAH: しらないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "BENAR: しらなかったら = kalau tidak tahu bahasa Vietnam, bacalah buku ini.",
+      "SALAH: しらなくても berarti 'walaupun tidak tahu', bukan syarat."
+    ]
   },
   {
     "id": "b25-65",
@@ -1910,7 +2281,14 @@
       }
     ],
     "answer": 3,
-    "explain": "いくら berpasangan dengan ～ても. たべます (Kelompok II) → たべて + も = たべても."
+    "explain": "いくら berpasangan dengan ～ても. たべます (Kelompok II) → たべて + も = たべても.",
+    "quickAnswer": "いくら berpasangan dengan ～ても: たべます → たべて + も = たべても.",
+    "optionExplains": [
+      "SALAH: たべたら berarti 'kalau makan', bukan 'seberapa pun makan'.",
+      "SALAH: たべるても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: たべでも salah karena Kelompok II memakai て, bukan で.",
+      "BENAR: たべても = seberapa pun makan, perut tidak menjadi kenyang."
+    ]
   },
   {
     "id": "b25-66",
@@ -1939,7 +2317,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いくら berpasangan dengan ～ても. つかれます (Kelompok II) → つかれて + も = つかれても."
+    "explain": "いくら berpasangan dengan ～ても. つかれます (Kelompok II) → つかれて + も = つかれても.",
+    "quickAnswer": "つかれます Kelompok II → つかれて + も = つかれても.",
+    "optionExplains": [
+      "BENAR: つかれても = seberapa pun lelahnya, tetap berlatih bahasa Jepang tiap hari.",
+      "SALAH: つかれたら berarti 'kalau lelah', bukan 'seberapa pun lelah'.",
+      "SALAH: つかれるても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: つかれなくても berarti 'walaupun tidak lelah', bukan makna kalimat."
+    ]
   },
   {
     "id": "b25-67",
@@ -1968,7 +2353,14 @@
       }
     ],
     "answer": 1,
-    "explain": "かきます (Kelompok I -きます) bentuk-て nya adalah かいて, lalu ditambah も menjadi かいても."
+    "explain": "かきます (Kelompok I -きます) bentuk-て nya adalah かいて, lalu ditambah も menjadi かいても.",
+    "quickAnswer": "かきます Kelompok I -きます, bentuk-て nya かいて, ditambah も menjadi かいても.",
+    "optionExplains": [
+      "SALAH: かきたら berarti 'kalau menulis', bukan 'walaupun menulis'.",
+      "BENAR: かいても = walaupun menulis berkali-kali, kanji ini tetap tidak hafal.",
+      "SALAH: かきても salah karena Kelompok I -きます memakai いて, bukan きて.",
+      "SALAH: かいたら berarti 'kalau atau setelah menulis', bukan kontras."
+    ]
   },
   {
     "id": "b25-68",
@@ -1997,7 +2389,14 @@
       }
     ],
     "answer": 2,
-    "explain": "のみます bentuk-て nya のんで + も = のんでも ('walaupun minum')."
+    "explain": "のみます bentuk-て nya のんで + も = のんでも ('walaupun minum').",
+    "quickAnswer": "のみます bentuk-て nya のんで, ditambah も menjadi のんでも.",
+    "optionExplains": [
+      "SALAH: のんだら berarti 'kalau minum', bukan 'walaupun minum'.",
+      "SALAH: のみても salah karena Kelompok I -みます memakai んで, bukan みて.",
+      "BENAR: のんでも = walaupun minum obat, kepala masih sakit.",
+      "SALAH: のまなくても berarti 'walaupun tidak minum', kebalikan makna."
+    ]
   },
   {
     "id": "b25-69",
@@ -2026,7 +2425,14 @@
       }
     ],
     "answer": 3,
-    "explain": "おきます adalah kata kerja Kelompok II sehingga bentuk-て nya おきて + も = おきても ('walaupun bangun')."
+    "explain": "おきます adalah kata kerja Kelompok II sehingga bentuk-て nya おきて + も = おきても ('walaupun bangun').",
+    "quickAnswer": "おきます Kelompok II → おきて + も = おきても.",
+    "optionExplains": [
+      "SALAH: おきたら berarti 'kalau bangun', bukan 'walaupun bangun'.",
+      "SALAH: おきるても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: おきでも salah karena Kelompok II memakai て, bukan で.",
+      "BENAR: おきても = walaupun bangun pagi-pagi, tetap tidak dapat naik bus jam 8."
+    ]
   },
   {
     "id": "b25-70",
@@ -2055,7 +2461,14 @@
       }
     ],
     "answer": 0,
-    "explain": "します → しない → しなくて + も = しなくても ('walaupun tidak melakukan')."
+    "explain": "します → しない → しなくて + も = しなくても ('walaupun tidak melakukan').",
+    "quickAnswer": "します → しない → しなくて + も = しなくても.",
+    "optionExplains": [
+      "BENAR: しなくても いいです = walaupun tidak belajar hari ini, tidak apa-apa.",
+      "SALAH: しないても salah karena ない tidak langsung ditambah ても.",
+      "SALAH: しなかったら berarti 'kalau tidak belajar', bukan 'walaupun'.",
+      "SALAH: しても berarti 'walaupun belajar', kebalikan makna."
+    ]
   },
   {
     "id": "b25-71",
@@ -2084,7 +2497,14 @@
       }
     ],
     "answer": 1,
-    "explain": "KS-い mengganti い dengan くても: たかい → たかくても."
+    "explain": "KS-い mengganti い dengan くても: たかい → たかくても.",
+    "quickAnswer": "KS-い membentuk ～ても dengan くても: たかい → たかくても.",
+    "optionExplains": [
+      "SALAH: たかかったら berarti 'kalau mahal', bukan 'semahal apa pun'.",
+      "BENAR: たかくても = semahal apa pun, komputer ini tetap ingin dibeli.",
+      "SALAH: たかいでも salah karena でも khusus KS-な dan kata benda.",
+      "SALAH: たかいくても salah karena い akhir harus dibuang sebelum くても."
+    ]
   },
   {
     "id": "b25-72",
@@ -2113,7 +2533,14 @@
       }
     ],
     "answer": 2,
-    "explain": "KS-な bentuk negatif ～じゃない diubah ke ～じゃなくても: べんりじゃなくても."
+    "explain": "KS-な bentuk negatif ～じゃない diubah ke ～じゃなくても: べんりじゃなくても.",
+    "quickAnswer": "KS-な negatif べんりじゃない → べんりじゃなくても.",
+    "optionExplains": [
+      "SALAH: べんりくなくても salah karena くない khusus KS-い.",
+      "SALAH: べんりじゃなかったら berarti 'kalau tidak praktis', bukan 'walaupun'.",
+      "BENAR: べんりじゃなくても = walaupun transportasinya tidak praktis, kotanya tetap tenang.",
+      "SALAH: べんりないても salah karena bentuk negatif KS-な adalah じゃない."
+    ]
   },
   {
     "id": "b25-73",
@@ -2142,7 +2569,14 @@
       }
     ],
     "answer": 3,
-    "explain": "たいへん adalah KS-な sehingga langsung ditambah でも: たいへんでも."
+    "explain": "たいへん adalah KS-な sehingga langsung ditambah でも: たいへんでも.",
+    "quickAnswer": "たいへん KS-な + でも = たいへんでも, berpasangan dengan いくら.",
+    "optionExplains": [
+      "SALAH: たいへんくても salah karena くても khusus KS-い.",
+      "SALAH: たいへんだったら berarti 'kalau berat', bukan 'seberat apa pun'.",
+      "SALAH: たいへんなても salah karena KS-な tidak memakai な sebelum でも.",
+      "BENAR: たいへんでも = seberat apa pun pekerjaannya, hari libur tetap bermain dengan keluarga."
+    ]
   },
   {
     "id": "b25-74",
@@ -2171,7 +2605,14 @@
       }
     ],
     "answer": 0,
-    "explain": "びょうき adalah Kata Benda sehingga membentuk kontras dengan でも: びょうきでも."
+    "explain": "びょうき adalah Kata Benda sehingga membentuk kontras dengan でも: びょうきでも.",
+    "quickAnswer": "Kata benda びょうき + でも = びょうきでも, berarti walaupun sakit.",
+    "optionExplains": [
+      "BENAR: びょうきでも = walaupun sakit, harus menghadiri rapat penting ini.",
+      "SALAH: びょうきくても salah karena くても khusus KS-い.",
+      "SALAH: びょうきだったら berarti 'kalau sakit', bukan 'walaupun'.",
+      "SALAH: びょうきのても salah karena kata benda memerlukan でも."
+    ]
   },
   {
     "id": "b25-75",
@@ -2200,7 +2641,14 @@
       }
     ],
     "answer": 0,
-    "explain": "すき adalah KS-な → negatif すきじゃない → kontras すきじゃなくても."
+    "explain": "すき adalah KS-な → negatif すきじゃない → kontras すきじゃなくても.",
+    "quickAnswer": "すき KS-な → negatif すきじゃない → すきじゃなくても.",
+    "optionExplains": [
+      "BENAR: すきじゃなくても = walaupun tidak terlalu suka sayur, makanlah sedikit.",
+      "SALAH: すきくなくても salah karena くない khusus KS-い.",
+      "SALAH: すきじゃなかったら berarti 'kalau tidak suka', bukan 'walaupun'.",
+      "SALAH: すきでも berarti 'walaupun suka', kebalikan makna."
+    ]
   },
   {
     "id": "b25-76",
@@ -2229,7 +2677,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いくら (seberapa pun / bagaimanapun) berpasangan dengan ～ても untuk menegaskan kontras ('seberapa pun sulitnya')."
+    "explain": "いくら (seberapa pun / bagaimanapun) berpasangan dengan ～ても untuk menegaskan kontras ('seberapa pun sulitnya').",
+    "quickAnswer": "いくら berpasangan dengan ～ても untuk menegaskan 'seberapa pun'.",
+    "optionExplains": [
+      "SALAH: もし berpasangan dengan ～たら, bukan ～ても.",
+      "SALAH: たぶん berarti 'mungkin', tidak menandai kontras.",
+      "BENAR: いくら むずかしくても = seberapa pun sulitnya.",
+      "SALAH: もうすぐ berarti 'sebentar lagi', tidak berpasangan dengan ～ても."
+    ]
   },
   {
     "id": "b25-77",
@@ -2258,7 +2713,14 @@
       }
     ],
     "answer": 3,
-    "explain": "なおします (Kelompok I -します) bentuk-て nya なおして + も = なおしても."
+    "explain": "なおします (Kelompok I -します) bentuk-て nya なおして + も = なおしても.",
+    "quickAnswer": "なおします Kelompok I -します, bentuk-て nya なおして, ditambah も menjadi なおしても.",
+    "optionExplains": [
+      "SALAH: なおしたら berarti 'kalau diperbaiki', bukan 'seberapa pun diperbaiki'.",
+      "SALAH: なおすても salah karena bentuk kamus tidak dipakai sebelum ても.",
+      "SALAH: なおさなくても berarti 'walaupun tidak diperbaiki', kebalikan makna.",
+      "BENAR: なおしても = seberapa pun diperbaiki, jam ini tetap tidak berjalan."
+    ]
   },
   {
     "id": "b25-78",
@@ -2287,7 +2749,14 @@
       }
     ],
     "answer": 0,
-    "explain": "とります (Kelompok I berakhiran -り) bentuk-て nya とって + も = とっても."
+    "explain": "とります (Kelompok I berakhiran -り) bentuk-て nya とって + も = とっても.",
+    "quickAnswer": "とります Kelompok I -ります, bentuk-て nya とって, ditambah も menjadi とっても.",
+    "optionExplains": [
+      "BENAR: としを とっても = walaupun sudah bertambah tua, tetap bisa memulai pelajaran baru.",
+      "SALAH: としを とったら berarti 'kalau atau setelah bertambah tua', bukan 'walaupun'.",
+      "SALAH: としを とりても salah karena Kelompok I -ります memakai って, bukan りて.",
+      "SALAH: としを とらなくても berarti 'walaupun tidak bertambah tua', tidak logis."
+    ]
   },
   {
     "id": "b25-79",
@@ -2316,7 +2785,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Tempat tiba memakai に (くうこうに), つきます → ついたら, dan karena diikuti permintaan (～てください), wajib memakai ～たら bukan ～と."
+    "explain": "Tempat tiba memakai に (くうこうに), つきます → ついたら, dan karena diikuti permintaan (～てください), wajib memakai ～たら bukan ～と.",
+    "quickAnswer": "Tempat tiba memakai に, dan karena diikuti permintaan dipakai ついたら.",
+    "optionExplains": [
+      "SALAH: つくと tidak boleh diikuti permintaan でんわを かけて ください.",
+      "BENAR: くうこうに ついたら、でんわを かけて ください.",
+      "SALAH: くうこうを salah karena tempat tiba memakai に, bukan を.",
+      "SALAH: ついても berarti 'walaupun tiba', bukan urutan masa depan."
+    ]
   },
   {
     "id": "b25-80",
@@ -2345,7 +2821,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いそがしい → いそがしくない → いそがしくなくても ('walaupun tidak sibuk')."
+    "explain": "いそがしい → いそがしくない → いそがしくなくても ('walaupun tidak sibuk').",
+    "quickAnswer": "いそがしい → いそがしくない → いそがしくなくても.",
+    "optionExplains": [
+      "SALAH: いそがしくなかったら berarti 'kalau tidak sibuk', bukan 'meskipun'.",
+      "SALAH: いそがしいじゃなくても salah karena KS-い memakai くない, bukan じゃない.",
+      "BENAR: いそがしくなくても = meskipun tidak sibuk, hari ini tidak pergi ke mana-mana.",
+      "SALAH: いそがしくても berarti 'meskipun sibuk', kebalikan makna."
+    ]
   },
   {
     "id": "b25-81",
@@ -2374,7 +2857,14 @@
       }
     ],
     "answer": 3,
-    "explain": "やすみ adalah kata benda → negatif lampau biasa: やすみじゃなかった + ら = やすみじゃなかったら."
+    "explain": "やすみ adalah kata benda → negatif lampau biasa: やすみじゃなかった + ら = やすみじゃなかったら.",
+    "quickAnswer": "Kata benda やすみ → negatif lampau やすみじゃなかった + ら.",
+    "optionExplains": [
+      "SALAH: やすみじゃないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "SALAH: やすみじゃなくても berarti 'walaupun bukan hari libur', bukan syarat.",
+      "SALAH: やすみくなかったら salah karena kata benda memakai じゃなかった.",
+      "BENAR: やすみじゃなかったら = kalau besok bukan hari libur, harus belajar."
+    ]
   },
   {
     "id": "b25-82",
@@ -2403,7 +2893,14 @@
       }
     ],
     "answer": 0,
-    "explain": "もし berpasangan dengan ～たら (あったら), dan karena diikuti keinginan ～たいです tidak boleh memakai ～と."
+    "explain": "もし berpasangan dengan ～たら (あったら), dan karena diikuti keinginan ～たいです tidak boleh memakai ～と.",
+    "quickAnswer": "もし berpasangan dengan ～たら, dan keinginan ～たいです tidak boleh mengikuti ～と.",
+    "optionExplains": [
+      "BENAR: もし dengan あったら lalu ベトナムへ いきたいです membentuk pengandaian yang tepat.",
+      "SALAH: あっても berarti 'walaupun ada', bukan pengandaian.",
+      "SALAH: いくら harus berpasangan dengan ～ても, bukan ～たら.",
+      "SALAH: あると tidak boleh diikuti keinginan いきたいです."
+    ]
   },
   {
     "id": "b25-83",
@@ -2432,7 +2929,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Urutan masa depan diikuti ajakan ～ましょう wajib memakai ～たら: おわったら、いっぱい のみましょう."
+    "explain": "Urutan masa depan diikuti ajakan ～ましょう wajib memakai ～たら: おわったら、いっぱい のみましょう.",
+    "quickAnswer": "Urutan masa depan diikuti ajakan ～ましょう wajib memakai ～たら: おわったら.",
+    "optionExplains": [
+      "SALAH: おわっても berarti 'walaupun selesai', bukan urutan 'setelah'.",
+      "BENAR: しごとが おわったら、いっぱい のみましょう.",
+      "SALAH: おわると tidak dipakai sebelum ajakan ～ましょう.",
+      "SALAH: おわるたら salah karena memakai bentuk kamus, bukan おわった."
+    ]
   },
   {
     "id": "b25-84",
@@ -2461,7 +2965,14 @@
       }
     ],
     "answer": 2,
-    "explain": "たいしかんへ いったら = kalau/setelah pergi ke kedutaan besar; パスポートを みせなければ なりません = harus memperlihatkan paspor."
+    "explain": "たいしかんへ いったら = kalau/setelah pergi ke kedutaan besar; パスポートを みせなければ なりません = harus memperlihatkan paspor.",
+    "quickAnswer": "いったら berarti 'kalau atau setelah pergi', dan みせなければ なりません berarti 'harus memperlihatkan'.",
+    "optionExplains": [
+      "SALAH: Kalimat justru menyatakan kewajiban menunjukkan paspor, bukan tidak perlu.",
+      "SALAH: Tidak ada makna 'sebelum berangkat' maupun 'mencari paspor'.",
+      "BENAR: Kalau pergi ke kedutaan, harus memperlihatkan paspor.",
+      "SALAH: Kalimat tidak menyebut lupa membawa paspor."
+    ]
   },
   {
     "id": "b25-85",
@@ -2490,7 +3001,14 @@
       }
     ],
     "answer": 3,
-    "explain": "てんきんの ことを かんがえたら = kalau memikirkan hal mutasi kerja; ちょっと しんぱいです = agak khawatir."
+    "explain": "てんきんの ことを かんがえたら = kalau memikirkan hal mutasi kerja; ちょっと しんぱいです = agak khawatir.",
+    "quickAnswer": "かんがえたら berarti 'kalau memikirkan', dan ちょっと しんぱいです berarti 'agak khawatir'.",
+    "optionExplains": [
+      "SALAH: Kalimat justru menyatakan khawatir, dan tidak memakai ～ても.",
+      "SALAH: Tidak ada makna 'sebelum mutasi dimulai'.",
+      "SALAH: Tidak ada syarat 'kalau tidak jadi mutasi'.",
+      "BENAR: Kalau memikirkan hal mutasi, saya merasa agak khawatir."
+    ]
   },
   {
     "id": "b25-86",
@@ -2519,7 +3037,14 @@
       }
     ],
     "answer": 0,
-    "explain": "もし １おくえん あったら = seandainya punya 100 juta yen; いなかへ かえって あたらしい みせを はじめたいです = ingin pulang ke desa dan memulai toko baru."
+    "explain": "もし １おくえん あったら = seandainya punya 100 juta yen; いなかへ かえって あたらしい みせを はじめたいです = ingin pulang ke desa dan memulai toko baru.",
+    "quickAnswer": "もし dengan あったら berarti 'seandainya punya', dan はじめたいです berarti 'ingin memulai'.",
+    "optionExplains": [
+      "BENAR: Seandainya punya 100 juta yen, ingin pulang ke desa dan membuka toko baru.",
+      "SALAH: Kalimat memakai あったら sebagai syarat, bukan 'walaupun'.",
+      "SALAH: あったら bukan 'karena sudah punya'; ini pengandaian.",
+      "SALAH: Tidak ada angka 10 juta yen maupun syarat toko laku."
+    ]
   },
   {
     "id": "b25-87",
@@ -2548,7 +3073,14 @@
       }
     ],
     "answer": 1,
-    "explain": "いくら れんしゅうしても = seberapa pun berlatih; なかなか じょうずに なりません = tidak kunjung menjadi mahir."
+    "explain": "いくら れんしゅうしても = seberapa pun berlatih; なかなか じょうずに なりません = tidak kunjung menjadi mahir.",
+    "quickAnswer": "いくら れんしゅうしても berarti 'seberapa pun berlatih', dan なかなか じょうずに なりません berarti 'tidak kunjung mahir'.",
+    "optionExplains": [
+      "SALAH: Kalimat menyatakan tetap tidak mahir, bukan cepat mahir.",
+      "BENAR: Seberapa pun berlatih, kelompok ini tetap tidak kunjung mahir.",
+      "SALAH: Tidak ada keterangan menolak berlatih karena sudah mahir.",
+      "SALAH: Tidak ada makna 'setelah selesai berlatih semua menjadi pandai'."
+    ]
   },
   {
     "id": "b25-88",
@@ -2606,7 +3138,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Opsi 4 benar (ふったら). Opsi 1 salah かえるたら (harus かえったら); opsi 2 salah ひまなったら (harus ひまだったら); opsi 3 salah よかったたら (harus よかったら)."
+    "explain": "Opsi 4 benar (ふったら). Opsi 1 salah かえるたら (harus かえったら); opsi 2 salah ひまなったら (harus ひまだったら); opsi 3 salah よかったたら (harus よかったら).",
+    "quickAnswer": "Hanya ふったら yang berkonjugasi benar; bentuk lain salah pada kata kerja atau kata sifat.",
+    "optionExplains": [
+      "BUKAN KUNCI: かえるたら salah; seharusnya かえったら.",
+      "BUKAN KUNCI: ひまなったら salah; seharusnya ひまだったら.",
+      "BUKAN KUNCI: よかったたら salah; seharusnya よかったら.",
+      "KUNCI: あめが ふったら、やまへ いきません benar karena ふります → ふった + ら."
+    ]
   },
   {
     "id": "b25-90",
@@ -2635,7 +3174,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Permintaan ～てください (でんわして ください) TIDAK BOLEH mengikuti ～と (つくと). Kalimat yang benar harus memakai ついたら."
+    "explain": "Permintaan ～てください (でんわして ください) TIDAK BOLEH mengikuti ～と (つくと). Kalimat yang benar harus memakai ついたら.",
+    "quickAnswer": "Permintaan ～てください tidak boleh mengikuti ～と, jadi つくと salah.",
+    "optionExplains": [
+      "KUNCI: つくと、でんわして ください salah; seharusnya ついたら.",
+      "BUKAN KUNCI: あったら diikuti さんぽに いきましょう benar karena ajakan boleh mengikuti ～たら.",
+      "BUKAN KUNCI: なると diikuti できます benar karena ～と boleh untuk kemampuan atau keadaan.",
+      "BUKAN KUNCI: いくら さむくても benar karena KS-い さむい → さむくても."
+    ]
   },
   {
     "id": "b25-91",
@@ -2664,7 +3210,14 @@
       }
     ],
     "answer": 1,
-    "explain": "にちようび adalah Kata Benda sehingga kontrasnya memakai でも (にちようびでも), bukan くても (yang khusus untuk KS-い)."
+    "explain": "にちようび adalah Kata Benda sehingga kontrasnya memakai でも (にちようびでも), bukan くても (yang khusus untuk KS-い).",
+    "quickAnswer": "Kata benda memakai でも, bukan くても yang khusus KS-い.",
+    "optionExplains": [
+      "BUKAN KUNCI: のんでも benar karena のみます → のんで + も.",
+      "KUNCI: にちようびくても salah; seharusnya にちようびでも.",
+      "BUKAN KUNCI: ひまでも benar karena KS-な ひま + でも.",
+      "BUKAN KUNCI: とおくても benar karena KS-い とおい → とおくても."
+    ]
   },
   {
     "id": "b25-92",
@@ -2693,7 +3246,14 @@
       }
     ],
     "answer": 2,
-    "explain": "～ても (むずかしくても) menyatakan kontradiksi ('meskipun sulit'), sedangkan ～たら (むずかしかったら) menyatakan syarat/pengandaian ('kalau sulit')."
+    "explain": "～ても (むずかしくても) menyatakan kontradiksi ('meskipun sulit'), sedangkan ～たら (むずかしかったら) menyatakan syarat/pengandaian ('kalau sulit').",
+    "quickAnswer": "～ても menyatakan kontradiksi 'meskipun', sedangkan ～たら menyatakan syarat 'kalau'.",
+    "optionExplains": [
+      "SALAH: Justru terbalik; kalimat pertama memakai ～ても.",
+      "SALAH: Keduanya berbeda makna, bukan sama persis.",
+      "BENAR: Pertama 'meskipun sulit tetap berjuang', kedua 'kalau sulit bertanya kepada guru'.",
+      "SALAH: ～たら tidak khusus untuk kejadian minggu lalu."
+    ]
   },
   {
     "id": "b25-93",
@@ -2722,7 +3282,14 @@
       }
     ],
     "answer": 3,
-    "explain": "たります adalah Kelompok II sehingga bentuk-ない nya たりない → lampau negatif + ら menjadi たりなかったら."
+    "explain": "たります adalah Kelompok II sehingga bentuk-ない nya たりない → lampau negatif + ら menjadi たりなかったら.",
+    "quickAnswer": "たります Kelompok II → たりない → たりなかった + ら = たりなかったら.",
+    "optionExplains": [
+      "BUKAN KUNCI: たらなかったら salah karena bentuk-ない dari たります adalah たりない.",
+      "BUKAN KUNCI: たりないたら salah karena ない harus diubah ke なかった lebih dulu.",
+      "BUKAN KUNCI: たりなかったと salah karena と tidak dipakai untuk permintaan.",
+      "KUNCI: たりなかったら、また いれて ください benar dan sesuai permintaan."
+    ]
   },
   {
     "id": "b25-94",
@@ -2751,7 +3318,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いくら berpasangan dengan ～ても (やすくても) untuk menyatakan 'semurah apa pun, ukurannya tetap tidak cukup'."
+    "explain": "いくら berpasangan dengan ～ても (やすくても) untuk menyatakan 'semurah apa pun, ukurannya tetap tidak cukup'.",
+    "quickAnswer": "いくら berpasangan dengan ～ても (やすくても) untuk menyatakan 'semurah apa pun'.",
+    "optionExplains": [
+      "BENAR: いくら やすくても = semurah apa pun, ukurannya tetap tidak cukup.",
+      "SALAH: もし berpasangan dengan ～たら, bukan ～ても.",
+      "SALAH: たぶん berarti 'mungkin', tidak menandai kontras.",
+      "SALAH: きっと berarti 'pasti', tidak berpasangan dengan ～ても."
+    ]
   },
   {
     "id": "b25-95",
@@ -2780,7 +3354,14 @@
       }
     ],
     "answer": 1,
-    "explain": "いろいろ おせわに なりました adalah ungkapan salam perpisahan untuk berterima kasih atas segala kebaikan selama ini."
+    "explain": "いろいろ おせわに なりました adalah ungkapan salam perpisahan untuk berterima kasih atas segala kebaikan selama ini.",
+    "quickAnswer": "おせわに なりました adalah ungkapan terima kasih atas bantuan selama ini.",
+    "optionExplains": [
+      "SALAH: ごちそうさまでした diucapkan setelah makan, bukan saat berpisah.",
+      "BENAR: いろいろ おせわに なりました = terima kasih atas segala bantuan selama ini.",
+      "SALAH: おめでとうございます dipakai untuk mengucapkan selamat.",
+      "SALAH: おさがしですか berarti 'sedang mencari sesuatu?', bukan salam perpisahan."
+    ]
   },
   {
     "id": "b25-96",
@@ -2809,7 +3390,14 @@
       }
     ],
     "answer": 2,
-    "explain": "どうぞ おげんきで ('Semoga sehat selalu') diucapkan kepada orang yang akan pergi jauh atau berpisah lama."
+    "explain": "どうぞ おげんきで ('Semoga sehat selalu') diucapkan kepada orang yang akan pergi jauh atau berpisah lama.",
+    "quickAnswer": "どうぞ おげんきで diucapkan kepada orang yang akan pergi jauh.",
+    "optionExplains": [
+      "SALAH: いっぱい のみましょう adalah ajakan minum, bukan doa perpisahan.",
+      "SALAH: もしもし dipakai saat menelepon, tidak cocok sebagai balasan.",
+      "BENAR: どうぞ おげんきで = semoga sehat selalu.",
+      "SALAH: おさきに しつれいします dipakai saat meninggalkan ruangan lebih dulu."
+    ]
   },
   {
     "id": "b25-97",
@@ -2838,7 +3426,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan tentang rencana masa depan setelah lulus (だいがくを でたら、どう しますか) dijawab secara wajar dengan rencana keinginan: にほんの かいしゃで はたらきたいです."
+    "explain": "Pertanyaan tentang rencana masa depan setelah lulus (だいがくを でたら、どう しますか) dijawab secara wajar dengan rencana keinginan: にほんの かいしゃで はたらきたいです.",
+    "quickAnswer": "Pertanyaan でたら、どう しますか menanyakan rencana setelah lulus, jadi dijawab dengan keinginan.",
+    "optionExplains": [
+      "SALAH: Kalimat ini menceritakan masa lalu sebelum masuk universitas, tidak menjawab rencana.",
+      "SALAH: Kalimat ini tentang tidak lulus, tidak nyambung dengan rencana setelah lulus.",
+      "SALAH: Kalimat ini tidak logis karena sudah lulus tetapi memakai でないと.",
+      "BENAR: にほんの かいしゃで はたらきたいです = ingin bekerja di perusahaan Jepang."
+    ]
   },
   {
     "id": "b25-98",
@@ -2867,7 +3462,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk menjawab rencana cadangan jika turun hujan (あめだったら), gunakan pola N + だったら diikuti ajakan いきましょう."
+    "explain": "Untuk menjawab rencana cadangan jika turun hujan (あめだったら), gunakan pola N + だったら diikuti ajakan いきましょう.",
+    "quickAnswer": "Pengandaian あめだったら dijawab dengan pola sama あめだったら + ajakan.",
+    "optionExplains": [
+      "SALAH: あめでも berarti 'walaupun hujan', bukan menjawab syarat だったら.",
+      "BENAR: あめだったら、びじゅつかんへ いきましょう = kalau hujan, mari ke museum.",
+      "SALAH: あめと salah karena kata benda tidak langsung dihubungkan と untuk pengandaian ini.",
+      "SALAH: あめのたら salah karena kata benda memakai だったら."
+    ]
   },
   {
     "id": "b25-99",
@@ -2896,7 +3498,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena diikuti kalimat permintaan でんわして くださいね dan bermakna urutan masa depan ('setelah tiba'), wajib memakai ついたら."
+    "explain": "Karena diikuti kalimat permintaan でんわして くださいね dan bermakna urutan masa depan ('setelah tiba'), wajib memakai ついたら.",
+    "quickAnswer": "Karena diikuti permintaan, urutan 'setelah tiba' memakai ついたら.",
+    "optionExplains": [
+      "SALAH: ついても berarti 'walaupun tiba', bukan urutan masa depan.",
+      "BENAR: えきに ついたら、すぐ でんわして ください.",
+      "SALAH: つくと tidak boleh diikuti permintaan.",
+      "SALAH: ついたと salah karena と tidak dipakai untuk permintaan."
+    ]
   },
   {
     "id": "b25-100",
@@ -2925,6 +3534,13 @@
       }
     ],
     "answer": 2,
-    "explain": "おわったら、みんなで いっぱい のみましょう ('Setelah selesai, mari kita minum bersama') adalah ungkapan alami Bab 25."
+    "explain": "おわったら、みんなで いっぱい のみましょう ('Setelah selesai, mari kita minum bersama') adalah ungkapan alami Bab 25.",
+    "quickAnswer": "おわったら diikuti ajakan yang wajar, yaitu みんなで いっぱい のみましょう.",
+    "optionExplains": [
+      "SALAH: おせわに なりました adalah salam perpisahan, tidak cocok sebagai ajakan setelah selesai kerja.",
+      "SALAH: どうぞ おげんきで adalah doa perpisahan, bukan ajakan.",
+      "BENAR: みんなで いっぱい のみましょう = mari kita minum bersama.",
+      "SALAH: としを とりましょう berarti 'mari menjadi tua', tidak wajar di sini."
+    ]
   }
 ]
