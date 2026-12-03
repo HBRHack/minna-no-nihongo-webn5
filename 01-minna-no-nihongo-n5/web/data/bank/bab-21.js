@@ -433,7 +433,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "しかたが ありません berarti 'mau bagaimana lagi / tidak ada pilihan lain'."
+    "explain": "しかたが ありません berarti 'mau bagaimana lagi / tidak ada pilihan lain'.",
+    "quickAnswer": "Karena bus sudah tidak ada, ungkapan 'tidak ada pilihan lain' adalah 「しかたが ありません」.",
+    "optionExplains": [
+      "SALAH: 「ひさしぶりですね」 berarti 'sudah lama tidak bertemu', tidak cocok untuk keadaan kehabisan bus.",
+      "BENAR: 「しかたが ありません」 berarti 'mau bagaimana lagi', lalu diikuti ajakan berjalan kaki.",
+      "SALAH: 「ほんとうに すごいですね」 memuji sesuatu sebagai hebat, bukan mengungkapkan ketiadaan pilihan.",
+      "SALAH: 「やくに たちます」 berarti 'berguna', tidak menyatakan kepasrahan."
+    ]
   },
   {
     "id": "b21-15",
@@ -462,7 +469,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum と おもいます wajib memakai Bentuk Biasa: kata kerja memakai Bentuk Kamus (でる), bukan でます dan tidak ditambah だ."
+    "explain": "Sebelum と おもいます wajib memakai Bentuk Biasa: kata kerja memakai Bentuk Kamus (でる), bukan でます dan tidak ditambah だ.",
+    "quickAnswer": "Sebelum 「と おもいます」 kata kerja memakai Bentuk Kamus, jadi 「でる」.",
+    "optionExplains": [
+      "SALAH: 「でます」 adalah bentuk sopan; sebelum 「と おもいます」 wajib bentuk kamus.",
+      "SALAH: 「でて」 adalah bentuk て dan tidak bisa menutup klausa sebelum 「と」.",
+      "BENAR: 「でる」 adalah bentuk kamus kata kerja Kelompok II ini, tepat sebelum 「と おもいます」.",
+      "SALAH: 「でるだ」 salah karena kata kerja tidak boleh diikuti 「だ」."
+    ]
   },
   {
     "id": "b21-16",
@@ -491,7 +505,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-い sebelum と おもいます langsung memakai Bentuk Biasa tanpa だ: すごい と おもいます."
+    "explain": "Kata sifat-い sebelum と おもいます langsung memakai Bentuk Biasa tanpa だ: すごい と おもいます.",
+    "quickAnswer": "Kata sifat-い memakai bentuk biasa langsung tanpa 「だ」: 「すごい と おもいます」.",
+    "optionExplains": [
+      "SALAH: kata sifat-い tidak boleh ditambah 「だ」, jadi 「すごいだ」 tidak gramatikal.",
+      "SALAH: 「すごいです」 berbentuk sopan, bukan bentuk biasa yang dituntut pola ini.",
+      "SALAH: 「すごな」 bukan bentuk yang sah; kata sifat-い tidak berubah menjadi 「な」.",
+      "BENAR: 「すごい」 adalah bentuk biasa kata sifat-い, langsung diikuti 「と おもいます」 tanpa 「だ」."
+    ]
   },
   {
     "id": "b21-17",
@@ -520,7 +541,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な dan kata benda di bentuk non-lampau positif wajib memakai だ sebelum と おもいます: ふべんだと おもいます."
+    "explain": "Kata sifat-な dan kata benda di bentuk non-lampau positif wajib memakai だ sebelum と おもいます: ふべんだと おもいます.",
+    "quickAnswer": "Kata sifat-な positif non-lampau wajib memakai 「だ」 sebelum 「と おもいます」: 「ふべんだと おもいます」.",
+    "optionExplains": [
+      "BENAR: 「ふべんだ」 memakai 「だ」 yang wajib ada pada kata sifat-な sebelum 「と おもいます」.",
+      "SALAH: 「ふべんな」 adalah bentuk atributif untuk menerangkan kata benda, bukan bentuk sebelum 「と」.",
+      "SALAH: 「ふべん」 tanpa 「だ」 tidak gramatikal untuk kata sifat-な di posisi ini.",
+      "SALAH: 「ふべんです」 berbentuk sopan, bukan bentuk biasa yang dituntut pola ini."
+    ]
   },
   {
     "id": "b21-18",
@@ -549,7 +577,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda positif non-lampau wajib memakai だ sebelum と おもいます: てんさいだと おもいます."
+    "explain": "Kata benda positif non-lampau wajib memakai だ sebelum と おもいます: てんさいだと おもいます.",
+    "quickAnswer": "Kata benda positif non-lampau memakai 「だ」 sebelum 「と おもいます」: 「てんさいだと おもいます」.",
+    "optionExplains": [
+      "SALAH: 「てんさい」 tanpa 「だ」 tidak bisa langsung diikuti 「と おもいます」.",
+      "BENAR: 「てんさいだ」 menambahkan 「だ」 yang wajib untuk kata benda sebelum 「と おもいます」.",
+      "SALAH: 「てんさいな」 salah karena 「な」 dipakai kata sifat-な, bukan kata benda.",
+      "SALAH: 「てんさいです」 berbentuk sopan, bukan bentuk biasa."
+    ]
   },
   {
     "id": "b21-19",
@@ -578,7 +613,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan perkiraan negatif, ubah kata kerja di dalam klausa menjadi bentuk -nai sebelum と おもいます: こないと おもいます."
+    "explain": "Untuk menyatakan perkiraan negatif, ubah kata kerja di dalam klausa menjadi bentuk -nai sebelum と おもいます: こないと おもいます.",
+    "quickAnswer": "Pendapat negatif memakai bentuk -ない di dalam klausa, bukan menegatifkan 「おもいます」.",
+    "optionExplains": [
+      "SALAH: 「くると おもいません」 menegatifkan 「おもいます」 sehingga bukan lagi 'saya rasa tidak datang'.",
+      "SALAH: 「こないだ」 salah karena bentuk -ない tidak pernah diikuti 「だ」.",
+      "BENAR: 「こない」 adalah bentuk -nai dari 「きます」 (Kelompok III), lalu diikuti 「と おもいます」.",
+      "SALAH: 「きない」 salah karena 「きます」 berubah menjadi 「こない」, bukan 「きない」."
+    ]
   },
   {
     "id": "b21-20",
@@ -607,7 +649,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk negatif KS-な sebelum と おもいます memakai ～じゃない (tanpa だ): ふべんじゃないと おもいます."
+    "explain": "Bentuk negatif KS-な sebelum と おもいます memakai ～じゃない (tanpa だ): ふべんじゃないと おもいます.",
+    "quickAnswer": "Negatif kata sifat-な sebelum 「と おもいます」 memakai 「～じゃない」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「ふべんじゃないだ」 kelebihan 「だ」 karena 「じゃない」 sudah menjadi penutup negatif.",
+      "SALAH: 「ふべんくない」 salah karena kata sifat-な tidak memakai bentuk 「～くない」.",
+      "SALAH: 「ふべんなかった」 adalah bentuk lampau, padahal pertanyaannya non-lampau.",
+      "BENAR: 「ふべんじゃない」 adalah negatif non-lampau kata sifat-な yang tepat sebelum 「と おもいます」."
+    ]
   },
   {
     "id": "b21-21",
@@ -636,7 +685,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "そんなに berarti 'tidak begitu...' dan berpasangan dengan bentuk negatif: そんなに むずかしくないと おもいます."
+    "explain": "そんなに berarti 'tidak begitu...' dan berpasangan dengan bentuk negatif: そんなに むずかしくないと おもいます.",
+    "quickAnswer": "「そんなに」 hanya berpasangan dengan bentuk negatif, jadi 「むずかしくない」.",
+    "optionExplains": [
+      "BENAR: 「むずかしくない」 adalah bentuk negatif kata sifat-い yang dituntut 「そんなに」.",
+      "SALAH: 「むずかしい」 positif, sehingga bertentangan dengan 「そんなに」.",
+      "SALAH: 「むずかしいじゃない」 bukan bentuk negatif kata sifat-い; yang benar 「むずかしくない」.",
+      "SALAH: 「むずかしくなかっただ」 salah ganda: bentuk lampau ditambah 「だ」."
+    ]
   },
   {
     "id": "b21-22",
@@ -665,7 +721,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk langsung menyatakan tidak sependapat dengan opini lawan bicara, digunakan わたしは そう おもいません (tanpa partikel と)."
+    "explain": "Untuk langsung menyatakan tidak sependapat dengan opini lawan bicara, digunakan わたしは そう おもいません (tanpa partikel と).",
+    "quickAnswer": "Untuk tidak sependapat dipakai 「わたしは そう おもいません」 tanpa partikel 「と」.",
+    "optionExplains": [
+      "SALAH: 「そう おもいます」 justru menyatakan setuju dengan pendapat lawan bicara.",
+      "BENAR: 「そう おもいません」 adalah ungkapan baku untuk menyatakan tidak berpendapat demikian.",
+      "SALAH: 「そう いいました」 melaporkan ucapan, bukan menyatakan pendapat sendiri.",
+      "SALAH: 「ちがうと おもいません」 bukan ungkapan baku untuk menolak pendapat secara langsung."
+    ]
   },
   {
     "id": "b21-23",
@@ -694,7 +757,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena menilai pidato kemarin, digunakan bentuk lampau よかった langsung diikuti と おもいます (tanpa だ)."
+    "explain": "Karena menilai pidato kemarin, digunakan bentuk lampau よかった langsung diikuti と おもいます (tanpa だ).",
+    "quickAnswer": "Karena menilai pidato kemarin, kata sifat-い 「いい」 berubah lampau menjadi 「よかった」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「いいだ」 salah karena kata sifat-い tidak memakai 「だ」 dan bentuknya bukan lampau.",
+      "SALAH: 「いかった」 salah karena bentuk lampau dari 「いい」 adalah 「よかった」.",
+      "BENAR: 「よかった」 adalah bentuk lampau biasa 「いい」, langsung diikuti 「と おもいます」.",
+      "SALAH: 「よかっただ」 kelebihan 「だ」 karena bentuk lampau kata sifat-い tidak memakai 「だ」."
+    ]
   },
   {
     "id": "b21-24",
@@ -723,7 +793,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa lampau dari うそでした adalah うそだった, lalu langsung disambung と おもいます."
+    "explain": "Bentuk biasa lampau dari うそでした adalah うそだった, lalu langsung disambung と おもいます.",
+    "quickAnswer": "Bentuk biasa lampau kata benda dari 「うそでした」 adalah 「うそだった」.",
+    "optionExplains": [
+      "SALAH: 「うそだ」 adalah bentuk non-lampau, padahal konteksnya lampau.",
+      "SALAH: 「うそだっただ」 kelebihan 「だ」 karena 「だった」 sudah menjadi penutup lampau.",
+      "SALAH: 「うそで」 bukan bentuk penutup klausa dan tidak menyatakan lampau.",
+      "BENAR: 「うそだった」 adalah bentuk biasa lampau kata benda, tepat sebelum 「と おもいます」."
+    ]
   },
   {
     "id": "b21-25",
@@ -752,7 +829,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "～に ついて どう おもいますか dipakai untuk menanyakan pendapat mengenai suatu topik."
+    "explain": "～に ついて どう おもいますか dipakai untuk menanyakan pendapat mengenai suatu topik.",
+    "quickAnswer": "Untuk menanyakan pendapat tentang suatu topik dipakai 「～に ついて どう おもいますか」.",
+    "optionExplains": [
+      "BENAR: 「について」 berarti 'tentang/mengenai' dan membentuk pola 「～に ついて どう おもいますか」.",
+      "SALAH: 「によって」 berarti 'bergantung pada/oleh', bukan penanda topik.",
+      "SALAH: 「とって」 (dari 「にとって」) berarti 'bagi', bukan 'mengenai'.",
+      "SALAH: 「をして」 bukan pola yang sah untuk menandai topik."
+    ]
   },
   {
     "id": "b21-26",
@@ -781,7 +865,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menanyakan pendapat dipakai kata tanya どう (bagaimana), bukan なに atau どんな: どう おもいますか."
+    "explain": "Untuk menanyakan pendapat dipakai kata tanya どう (bagaimana), bukan なに atau どんな: どう おもいますか.",
+    "quickAnswer": "Kata tanya untuk menanyakan pendapat adalah 「どう」.",
+    "optionExplains": [
+      "SALAH: 「なに」 menanyakan benda, bukan pendapat.",
+      "BENAR: 「どう」 berarti 'bagaimana' dan dipakai untuk menanyakan pendapat: 「どう おもいますか」.",
+      "SALAH: 「どれ」 menanyakan satu pilihan di antara beberapa benda.",
+      "SALAH: 「どんな」 menanyakan sifat dan harus langsung diikuti kata benda."
+    ]
   },
   {
     "id": "b21-27",
@@ -810,7 +901,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa dari あります adalah ある, lalu disambung と おもいます."
+    "explain": "Bentuk biasa dari あります adalah ある, lalu disambung と おもいます.",
+    "quickAnswer": "Bentuk biasa dari 「あります」 adalah 「ある」, lalu diikuti 「と おもいます」.",
+    "optionExplains": [
+      "SALAH: 「あります」 adalah bentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「あるだ」 salah karena kata kerja tidak memakai 「だ」.",
+      "BENAR: 「ある」 adalah bentuk kamus dari 「あります」, tepat sebelum 「と おもいます」.",
+      "SALAH: 「あっている」 bukan bentuk biasa dari 「あります」 dan maknanya berbeda."
+    ]
   },
   {
     "id": "b21-28",
@@ -839,7 +937,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "あまり ～ない berarti tidak begitu ~, dan と おもいます menyatakan pendapat pembicara ('Menurut saya...')."
+    "explain": "あまり ～ない berarti tidak begitu ~, dan と おもいます menyatakan pendapat pembicara ('Menurut saya...').",
+    "quickAnswer": "「あまり ～ない」 berarti 'tidak begitu', dan 「と おもいます」 menandai pendapat pembicara.",
+    "optionExplains": [
+      "SALAH: 'sangat menarik' akan dinyatakan dengan 「とても おもしろい」, bukan 「あまり おもしろくない」.",
+      "SALAH: tidak ada unsur 'tidak ingat' dalam kalimat ini.",
+      "SALAH: 「ともだち」 (teman) tidak disebut; kalimat ini pendapat pembicara sendiri.",
+      "BENAR: 「あまり おもしろくない」 + 「と おもいます」 tepat berarti 'menurut saya tidak begitu menarik'."
+    ]
   },
   {
     "id": "b21-29",
@@ -868,7 +973,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Partikel kutipan untuk mengutip ucapan (baik langsung dengan 「…」 maupun tidak langsung) adalah と."
+    "explain": "Partikel kutipan untuk mengutip ucapan (baik langsung dengan 「…」 maupun tidak langsung) adalah と.",
+    "quickAnswer": "Partikel kutipan untuk ucapan langsung maupun tidak langsung adalah 「と」.",
+    "optionExplains": [
+      "BENAR: 「と」 adalah partikel kutipan yang mengantar isi ucapan sebelum 「いいました」.",
+      "SALAH: 「を」 menandai objek, bukan isi kutipan.",
+      "SALAH: 「が」 menandai subjek, bukan kutipan.",
+      "SALAH: 「に」 menandai arah/waktu/tujuan, bukan isi kutipan."
+    ]
   },
   {
     "id": "b21-30",
@@ -897,7 +1009,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Pada kutipan tidak langsung, isi kutipan diubah ke Bentuk Biasa tanpa mengubah waktunya: あした いきます → あした いくと いいました."
+    "explain": "Pada kutipan tidak langsung, isi kutipan diubah ke Bentuk Biasa tanpa mengubah waktunya: あした いきます → あした いくと いいました.",
+    "quickAnswer": "Kutipan tidak langsung memakai Bentuk Biasa tanpa mengubah waktu: 「いきます」 → 「いく」.",
+    "optionExplains": [
+      "SALAH: 「いくます」 adalah bentuk salah, campuran bentuk kamus dan 「ます」.",
+      "BENAR: 「いく」 adalah bentuk kamus dari 「いきます」, tepat untuk kutipan tidak langsung.",
+      "SALAH: 「いった」 adalah lampau, padahal isi kutipannya 「あした」 (besok).",
+      "SALAH: 「いって」 adalah bentuk て dan tidak bisa menutup klausa kutipan."
+    ]
   },
   {
     "id": "b21-31",
@@ -926,7 +1045,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda positif non-lampau wajib memakai だ sebelum と いいました: やすみだと いいました."
+    "explain": "Kata benda positif non-lampau wajib memakai だ sebelum と いいました: やすみだと いいました.",
+    "quickAnswer": "Kata benda positif non-lampau wajib memakai 「だ」 sebelum 「と いいました」.",
+    "optionExplains": [
+      "SALAH: 「やすみ」 tanpa 「だ」 tidak bisa langsung diikuti 「と いいました」.",
+      "SALAH: 「やすみな」 salah karena 「な」 untuk kata sifat-な, bukan kata benda.",
+      "BENAR: 「やすみだ」 menambahkan 「だ」 yang wajib untuk kata benda sebelum 「と いいました」.",
+      "SALAH: 「やすみだった」 adalah lampau, padahal isi kutipannya 「あした」."
+    ]
   },
   {
     "id": "b21-32",
@@ -955,7 +1081,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "しません dalam bentuk biasa adalah しない, sehingga menjadi アルバイトを しないと いいました."
+    "explain": "しません dalam bentuk biasa adalah しない, sehingga menjadi アルバイトを しないと いいました.",
+    "quickAnswer": "Bentuk biasa negatif non-lampau dari 「しません」 adalah 「しない」.",
+    "optionExplains": [
+      "SALAH: 「するない」 tidak gramatikal; bentuk negatif 「します」 adalah 「しない」.",
+      "SALAH: 「しなかった」 adalah lampau, padahal isi kutipannya 「きょう」.",
+      "SALAH: 「しないで」 adalah bentuk ない-で untuk 'tanpa melakukan', bukan penutup klausa.",
+      "BENAR: 「しない」 adalah bentuk biasa negatif non-lampau yang tepat sebelum 「と いいました」."
+    ]
   },
   {
     "id": "b21-33",
@@ -984,7 +1117,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "いそがしかったです diubah ke bentuk biasa menjadi いそがしかった (tanpa だ)."
+    "explain": "いそがしかったです diubah ke bentuk biasa menjadi いそがしかった (tanpa だ).",
+    "quickAnswer": "Bentuk biasa dari 「いそがしかったです」 adalah 「いそがしかった」 tanpa 「だ」.",
+    "optionExplains": [
+      "BENAR: 「いそがしかった」 adalah bentuk biasa lampau kata sifat-い, tepat sebelum 「と いいました」.",
+      "SALAH: 「いそがしい」 adalah non-lampau, padahal isi kutipannya 「きのう」.",
+      "SALAH: 「いそがしかっただ」 kelebihan 「だ」 karena bentuk lampau kata sifat-い tidak memakai 「だ」.",
+      "SALAH: 「いそがしいだった」 salah bentuk; kata sifat-い tidak memakai 「だった」."
+    ]
   },
   {
     "id": "b21-34",
@@ -1013,7 +1153,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "いいました berarti 'berkata' (mengutip ucapan Sdr. Santos), sedangkan isi ucapannya tetap menunjuk らいねん (tahun depan)."
+    "explain": "いいました berarti 'berkata' (mengutip ucapan Sdr. Santos), sedangkan isi ucapannya tetap menunjuk らいねん (tahun depan).",
+    "quickAnswer": "「と いいました」 mengutip ucapan orang lain, dan 「らいねん」 tetap menunjuk tahun depan.",
+    "optionExplains": [
+      "SALAH: 'tahun lalu' tidak ada dalam kalimat; 「らいねん」 berarti tahun depan.",
+      "BENAR: 「と いいました」 berarti 'berkata bahwa', dan isi ucapannya tentang belajar ke Amerika tahun depan.",
+      "SALAH: 'Saya rasa' akan memakai 「と おもいます」, bukan 「と いいました」.",
+      "SALAH: tidak ada makna 'batal' dalam kalimat ini."
+    ]
   },
   {
     "id": "b21-35",
@@ -1042,7 +1189,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Kutipan langsung mengutip persis kalimat yang diucapkan di dalam tanda 「…」 lalu diikuti partikel と dan いいました."
+    "explain": "Kutipan langsung mengutip persis kalimat yang diucapkan di dalam tanda 「…」 lalu diikuti partikel と dan いいました.",
+    "quickAnswer": "Kutipan langsung mempertahankan bentuk asli di dalam 「…」 lalu diikuti partikel 「と」.",
+    "optionExplains": [
+      "BUKAN KUNCI: isi kutipan diubah ke bentuk biasa dan ditambah 「だ」, padahal kutipan langsung harus persis.",
+      "BUKAN KUNCI: partikel 「を」 salah karena kutipan memakai 「と」.",
+      "KUNCI: bentuk sopan di dalam 「…」 dipertahankan persis, lalu diikuti 「と いいました」.",
+      "BUKAN KUNCI: partikel 「に」 bukan partikel kutipan."
+    ]
   },
   {
     "id": "b21-36",
@@ -1071,7 +1225,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "出[で]ない (bentuk -nai dari 出[で]ます = hadir/keluar) + と いいました berarti berkata tidak akan menghadiri."
+    "explain": "出[で]ない (bentuk -nai dari 出[で]ます = hadir/keluar) + と いいました berarti berkata tidak akan menghadiri.",
+    "quickAnswer": "「出[で]ない」 adalah bentuk negatif dari 「出[で]ます」, dan 「と いいました」 berarti 'berkata bahwa'.",
+    "optionExplains": [
+      "SALAH: bertentangan dengan 「出[で]ない」 yang negatif, jadi seharusnya tidak menghadiri.",
+      "SALAH: 'Saya rasa' akan memakai 「と おもいます」, bukan 「と いいました」.",
+      "SALAH: tidak ada makna 'batal mengatakan sesuatu' dalam kalimat ini.",
+      "BENAR: 「出[で]ない」 (negatif dari 「出[で]ます」) + 「と いいました」 berarti berkata tidak akan hadir."
+    ]
   },
   {
     "id": "b21-37",
@@ -1100,7 +1261,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Sebelum でしょう？, kopula だ untuk kata benda dan KS-な wajib dihapus: べんり でしょう？"
+    "explain": "Sebelum でしょう？, kopula だ untuk kata benda dan KS-な wajib dihapus: べんり でしょう？",
+    "quickAnswer": "Sebelum 「でしょう？」, 「だ」 pada kata sifat-な dan kata benda non-lampau dihapus: 「べんり でしょう？」.",
+    "optionExplains": [
+      "BENAR: 「べんり」 tanpa 「だ」 adalah bentuk yang tepat sebelum 「でしょう？」.",
+      "SALAH: 「べんりだ」 kelebihan 「だ」 karena 「だ」 harus dihapus sebelum 「でしょう？」.",
+      "SALAH: 「べんりな」 adalah bentuk atributif dan tidak dipakai sebelum 「でしょう」.",
+      "SALAH: 「べんりです」 berbentuk sopan dan tidak dipakai sebelum 「でしょう」."
+    ]
   },
   {
     "id": "b21-38",
@@ -1129,7 +1297,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda non-lampau positif di depan でしょう？ tidak memakai だ: テスト でしょう？"
+    "explain": "Kata benda non-lampau positif di depan でしょう？ tidak memakai だ: テスト でしょう？",
+    "quickAnswer": "Kata benda non-lampau langsung diikuti 「でしょう？」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「だでしょう」 kelebihan 「だ」 karena kata benda non-lampau tidak memakainya di sini.",
+      "BENAR: 「でしょう」 langsung mengikuti 「テスト」 tanpa 「だ」.",
+      "SALAH: 「なでしょう」 salah karena 「な」 bukan untuk kata benda.",
+      "SALAH: 「のでしょう」 menambahkan 「の」 yang tidak diperlukan."
+    ]
   },
   {
     "id": "b21-39",
@@ -1158,7 +1333,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk acara besok (あした), kata kerja memakai Bentuk Kamus sebelum でしょう？: いく でしょう？"
+    "explain": "Untuk acara besok (あした), kata kerja memakai Bentuk Kamus sebelum でしょう？: いく でしょう？",
+    "quickAnswer": "Karena membicarakan 「あした」 (besok), kata kerja memakai Bentuk Kamus sebelum 「でしょう？」: 「いく でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「いきます」 berbentuk sopan, bukan bentuk biasa sebelum 「でしょう」.",
+      "SALAH: 「いった」 adalah lampau, padahal acaranya besok.",
+      "BENAR: 「いく」 adalah bentuk kamus yang tepat untuk acara besok sebelum 「でしょう？」.",
+      "SALAH: 「いくな」 bukan bentuk yang sah sebelum 「でしょう」."
+    ]
   },
   {
     "id": "b21-40",
@@ -1187,7 +1369,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk bentuk lampau positif kata benda/KS-な sebelum でしょう？, だった tetap dipakai (yang dihapus hanya だ pada non-lampau): たいへんだった でしょう？"
+    "explain": "Untuk bentuk lampau positif kata benda/KS-な sebelum でしょう？, だった tetap dipakai (yang dihapus hanya だ pada non-lampau): たいへんだった でしょう？",
+    "quickAnswer": "Lampau positif kata benda/kata sifat-な sebelum 「でしょう？」 memakai 「だった」: 「たいへんだった でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「たいへんだ」 adalah non-lampau, padahal jawabannya 「たいへんでした」.",
+      "SALAH: 「たいへん」 tanpa 「だった」 tidak menyatakan lampau.",
+      "SALAH: 「たいへんです」 berbentuk sopan dan bukan bentuk biasa lampau.",
+      "BENAR: 「たいへんだった」 adalah bentuk biasa lampau yang tepat sebelum 「でしょう？」."
+    ]
   },
   {
     "id": "b21-41",
@@ -1216,7 +1405,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif non-lampau dari ほしい adalah ほしくない, lalu langsung diikuti でしょう？"
+    "explain": "Bentuk negatif non-lampau dari ほしい adalah ほしくない, lalu langsung diikuti でしょう？",
+    "quickAnswer": "Bentuk biasa negatif non-lampau dari 「ほしい」 adalah 「ほしくない」.",
+    "optionExplains": [
+      "BENAR: 「ほしくない」 adalah bentuk negatif kata sifat-い yang tepat sebelum 「でしょう？」.",
+      "SALAH: 「ほしいだ」 salah karena kata sifat-い tidak memakai 「だ」.",
+      "SALAH: 「ほしくなかった」 adalah lampau, padahal konteksnya non-lampau.",
+      "SALAH: 「ほしいじゃない」 bukan bentuk negatif kata sifat-い; yang benar 「ほしくない」."
+    ]
   },
   {
     "id": "b21-42",
@@ -1245,7 +1441,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "でしょう？ dengan intonasi naik dipakai untuk meminta persetujuan atau konfirmasi dari lawan bicara ('...iya kan?')."
+    "explain": "でしょう？ dengan intonasi naik dipakai untuk meminta persetujuan atau konfirmasi dari lawan bicara ('...iya kan?').",
+    "quickAnswer": "「でしょう？」 dengan intonasi naik meminta persetujuan, setara dengan '...kan?'.",
+    "optionExplains": [
+      "SALAH: tidak ada makna 'aneh' dalam kalimat ini.",
+      "BENAR: 「おいしいでしょう？」 dengan intonasi naik berarti 'enak, kan?' untuk meminta persetujuan.",
+      "SALAH: kalimat ini bukan perintah untuk membuat kue.",
+      "SALAH: bukan kutipan 'katanya', karena tidak memakai 「と いいました」."
+    ]
   },
   {
     "id": "b21-43",
@@ -1274,7 +1477,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "きれい adalah KS-な: sebelum と おもいます wajib memakai だ (きれいだと おもいます), sedangkan sebelum でしょう？ wajib menghapus だ (きれい でしょう？)."
+    "explain": "きれい adalah KS-な: sebelum と おもいます wajib memakai だ (きれいだと おもいます), sedangkan sebelum でしょう？ wajib menghapus だ (きれい でしょう？).",
+    "quickAnswer": "Kata sifat-な 「きれい」 wajib memakai 「だ」 sebelum 「と おもいます」, tetapi 「だ」 dihapus sebelum 「でしょう？」.",
+    "optionExplains": [
+      "BUKAN KUNCI: 「きれい と おもいます」 kurang 「だ」, dan 「きれいだ でしょう？」 kelebihan 「だ」.",
+      "BUKAN KUNCI: pasangan ini tidak keduanya benar; yang pertama kurang 「だ」 meskipun yang kedua tepat.",
+      "KUNCI: 「きれいだ と おもいます」 benar, dan 「きれい でしょう？」 juga benar karena 「だ」 dihapus.",
+      "BUKAN KUNCI: 「きれいな」 adalah bentuk atributif, tidak dipakai sebelum 「と おもいます」 maupun 「でしょう？」."
+    ]
   },
   {
     "id": "b21-44",
@@ -1303,7 +1513,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyatakan tempat diselenggarakannya suatu acara/kegiatan (festival, pesta, rapat, pertandingan), dipakai partikel で dengan あります."
+    "explain": "Untuk menyatakan tempat diselenggarakannya suatu acara/kegiatan (festival, pesta, rapat, pertandingan), dipakai partikel で dengan あります.",
+    "quickAnswer": "Tempat berlangsungnya acara memakai partikel 「で」 dengan 「あります」.",
+    "optionExplains": [
+      "SALAH: 「に」 dipakai untuk keberadaan benda, bukan untuk acara.",
+      "SALAH: 「を」 menandai objek, bukan tempat acara.",
+      "SALAH: 「へ」 menandai arah perpindahan.",
+      "BENAR: 「で」 menandai tempat berlangsungnya acara seperti 「てんじんまつり」."
+    ]
   },
   {
     "id": "b21-45",
@@ -1332,7 +1549,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "おまつり (festival) dan しあい (pertandingan) adalah acara sehingga memakai で. つくえ (meja) adalah benda mati sehingga memakai に."
+    "explain": "おまつり (festival) dan しあい (pertandingan) adalah acara sehingga memakai で. つくえ (meja) adalah benda mati sehingga memakai に.",
+    "quickAnswer": "Acara seperti 「おまつり」 dan 「しあい」 memakai 「で」, sedangkan keberadaan benda memakai 「に」.",
+    "optionExplains": [
+      "KUNCI: 「おまつり」 adalah acara sehingga tepat memakai 「で ありました」.",
+      "BUKAN KUNCI: acara tidak memakai 「に」; 「に」 untuk keberadaan benda.",
+      "BUKAN KUNCI: 「つくえ」 adalah benda mati, seharusnya 「へやに つくえが あります」.",
+      "BUKAN KUNCI: 「しあい」 adalah acara, seharusnya 「こうえんで しあいが あります」."
+    ]
   },
   {
     "id": "b21-46",
@@ -1361,7 +1585,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "もう かえらないと…… (atau V-ないと……) dipakai dalam percakapan untuk menyatakan 'saya harus segera pulang...'."
+    "explain": "もう かえらないと…… (atau V-ないと……) dipakai dalam percakapan untuk menyatakan 'saya harus segera pulang...'.",
+    "quickAnswer": "Ungkapan 'harus segera pulang' dalam percakapan memakai 「V-ないと……」, di sini 「かえらないと……」.",
+    "optionExplains": [
+      "SALAH: 「かえりましょうと」 bukan pola yang menyatakan keharusan.",
+      "BENAR: 「かえらないと……」 (dari 「かえらないと いけません」) menyatakan 'saya harus pulang'.",
+      "SALAH: 「かえったと」 adalah kutipan tentang kejadian lampau.",
+      "SALAH: 「かえると」 berarti 'kalau/karena pulang', bukan keharusan."
+    ]
   },
   {
     "id": "b21-47",
@@ -1390,7 +1621,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "～でも のみませんか berarti 'Bagaimana kalau minum ~ atau yang lain?' sebagai ajakan ramah agar lawan bicara tidak merasa terbebani."
+    "explain": "～でも のみませんか berarti 'Bagaimana kalau minum ~ atau yang lain?' sebagai ajakan ramah agar lawan bicara tidak merasa terbebani.",
+    "quickAnswer": "Ajakan santai 'minum teh atau yang lain' memakai partikel 「でも」: 「おちゃでも のみませんか」.",
+    "optionExplains": [
+      "SALAH: 「だけ」 berarti 'hanya', sehingga ajakan terasa membatasi.",
+      "SALAH: 「しか」 harus berpasangan dengan bentuk negatif dan berarti 'hanya'.",
+      "BENAR: 「でも」 memberi contoh ringan sehingga ajakan tidak memaksa.",
+      "SALAH: 「から」 menyatakan sebab atau titik awal."
+    ]
   },
   {
     "id": "b21-48",
@@ -1419,7 +1657,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "さむい adalah kata sifat-い, sehingga tidak boleh memakai だ sebelum と おもいます! Yang benar adalah さむいと おもいます."
+    "explain": "さむい adalah kata sifat-い, sehingga tidak boleh memakai だ sebelum と おもいます! Yang benar adalah さむいと おもいます.",
+    "quickAnswer": "Kata sifat-い seperti 「さむい」 tidak boleh memakai 「だ」 sebelum 「と おもいます」.",
+    "optionExplains": [
+      "BUKAN KUNCI: 「ふる」 adalah bentuk kamus kata kerja dan tepat sebelum 「と おもいます」.",
+      "BUKAN KUNCI: 「しんせつ」 adalah kata sifat-な sehingga 「だ」 justru wajib.",
+      "BUKAN KUNCI: 「たつ」 adalah bentuk kamus dari 「たちます」, tepat sebelum 「でしょう」.",
+      "KUNCI: 「さむいだ」 salah; kata sifat-い harus langsung menjadi 「さむいと おもいます」."
+    ]
   },
   {
     "id": "b21-49",
@@ -1448,7 +1693,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "むだ adalah kata sifat-な/kata benda, sehingga negatifnya adalah むだじゃない lalu diikuti と おもいます."
+    "explain": "むだ adalah kata sifat-な/kata benda, sehingga negatifnya adalah むだじゃない lalu diikuti と おもいます.",
+    "quickAnswer": "Negatif dari 「むだ」 (kata sifat-な/kata benda) adalah 「むだじゃない」, lalu diikuti 「と おもいます」.",
+    "optionExplains": [
+      "BENAR: 「むだじゃない」 adalah negatif yang benar, lalu diikuti 「と おもいます」.",
+      "SALAH: 「むだだ と おもいません」 menegatifkan 「おもいます」 dan bentuknya tidak sesuai maksud.",
+      "SALAH: 「むだくない」 salah karena kata sifat-な tidak memakai bentuk 「～くない」.",
+      "SALAH: 「むだじゃないだ」 kelebihan 「だ」 karena 「じゃない」 sudah negatif."
+    ]
   },
   {
     "id": "b21-50",
@@ -1477,7 +1729,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Konser adalah acara sehingga tempatnya memakai で, dan waktunya あした sehingga memakai ある + でしょう？"
+    "explain": "Konser adalah acara sehingga tempatnya memakai で, dan waktunya あした sehingga memakai ある + でしょう？",
+    "quickAnswer": "Konser adalah acara sehingga memakai 「で」, dan 「あした」 menuntut bentuk non-lampau 「ある でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「に」 salah untuk acara, dan 「あった」 adalah lampau padahal acaranya besok.",
+      "BENAR: 「で」 menandai tempat acara dan 「ある でしょう？」 sesuai waktu 「あした」.",
+      "SALAH: 「に」 salah untuk acara meskipun bentuk 「ある でしょう？」 sudah benar.",
+      "SALAH: 「あるだでしょう」 kelebihan 「だ」 sebelum 「でしょう」."
+    ]
   },
   {
     "id": "b21-51",
@@ -1506,7 +1765,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Sebelum と おもいます wajib memakai Bentuk Biasa tanpa だ untuk kata kerja: かちます → かつ."
+    "explain": "Sebelum と おもいます wajib memakai Bentuk Biasa tanpa だ untuk kata kerja: かちます → かつ.",
+    "quickAnswer": "Kata kerja sebelum 「と おもいます」 memakai Bentuk Kamus: 「かちます」 → 「かつ」.",
+    "optionExplains": [
+      "BENAR: 「かつ」 adalah bentuk kamus dari 「かちます」, tepat sebelum 「と おもいます」.",
+      "SALAH: 「かち」 adalah batang bentuk 「ます」, bukan bentuk kamus.",
+      "SALAH: 「かちます」 berbentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「かつだ」 kelebihan 「だ」 karena kata kerja tidak memakainya."
+    ]
   },
   {
     "id": "b21-52",
@@ -1535,7 +1801,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "たります adalah pengecualian Kelompok II, sehingga bentuk kamusnya adalah たりる (bukan たる) → たりると おもいます."
+    "explain": "たります adalah pengecualian Kelompok II, sehingga bentuk kamusnya adalah たりる (bukan たる) → たりると おもいます.",
+    "quickAnswer": "「たります」 termasuk kata kerja Kelompok II, sehingga bentuk kamusnya 「たりる」.",
+    "optionExplains": [
+      "SALAH: 「たる」 salah karena menganggap 「たります」 sebagai Kelompok I.",
+      "SALAH: 「たります」 berbentuk sopan, bukan bentuk kamus.",
+      "BENAR: 「たりる」 adalah bentuk kamus yang benar karena 「たります」 termasuk Kelompok II.",
+      "SALAH: 「たりるだ」 kelebihan 「だ」 karena kata kerja tidak memakainya."
+    ]
   },
   {
     "id": "b21-53",
@@ -1564,7 +1837,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "うごきます adalah Kelompok I (き → か + ない) menjadi うごかない, lalu diikuti と おもいます."
+    "explain": "うごきます adalah Kelompok I (き → か + ない) menjadi うごかない, lalu diikuti と おもいます.",
+    "quickAnswer": "「うごきます」 adalah Kelompok I: 「き」 → 「か」 + 「ない」, menjadi 「うごかない」.",
+    "optionExplains": [
+      "SALAH: 「うごきない」 salah karena 「き」 tidak diubah menjadi 「か」.",
+      "BENAR: 「うごかない」 adalah bentuk negatif Kelompok I yang tepat sebelum 「と おもいます」.",
+      "SALAH: 「うごくじゃない」 bukan bentuk negatif kata kerja.",
+      "SALAH: 「うごきません」 berbentuk sopan, bukan bentuk biasa."
+    ]
   },
   {
     "id": "b21-54",
@@ -1593,7 +1873,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata sifat-な positif non-lampau wajib memakai だ sebelum と おもいます → たいせつだと おもいます."
+    "explain": "Kata sifat-な positif non-lampau wajib memakai だ sebelum と おもいます → たいせつだと おもいます.",
+    "quickAnswer": "Kata sifat-な positif non-lampau wajib memakai 「だ」 sebelum 「と おもいます」: 「たいせつだ」.",
+    "optionExplains": [
+      "SALAH: 「たいせつ」 tanpa 「だ」 tidak gramatikal sebelum 「と おもいます」.",
+      "SALAH: 「たいせつな」 adalah bentuk atributif, bukan bentuk sebelum 「と」.",
+      "SALAH: 「たいせつです」 berbentuk sopan, bukan bentuk biasa.",
+      "BENAR: 「たいせつだ」 memakai 「だ」 yang wajib untuk kata sifat-な sebelum 「と おもいます」."
+    ]
   },
   {
     "id": "b21-55",
@@ -1622,7 +1909,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata Benda non-lampau positif wajib memakai だ sebelum と おもいます → ほんとうだと おもいます."
+    "explain": "Kata Benda non-lampau positif wajib memakai だ sebelum と おもいます → ほんとうだと おもいます.",
+    "quickAnswer": "Kata benda/kata sifat-な 「ほんとう」 positif non-lampau memakai 「だ」 sebelum 「と おもいます」.",
+    "optionExplains": [
+      "BENAR: 「ほんとうだ」 memakai 「だ」 yang wajib sebelum 「と おもいます」.",
+      "SALAH: 「ほんとう」 tanpa 「だ」 tidak bisa langsung diikuti 「と おもいます」.",
+      "SALAH: 「ほんとうな」 adalah bentuk atributif, bukan sebelum 「と」.",
+      "SALAH: 「ほんとうです」 berbentuk sopan, bukan bentuk biasa."
+    ]
   },
   {
     "id": "b21-56",
@@ -1651,7 +1945,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-い lampau dalam Bentuk Biasa cukup menjadi たのしかった (tanpa だ) sebelum と おもいます."
+    "explain": "KS-い lampau dalam Bentuk Biasa cukup menjadi たのしかった (tanpa だ) sebelum と おもいます.",
+    "quickAnswer": "Kata sifat-い lampau dalam bentuk biasa menjadi 「たのしかった」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「たのしいだ」 salah ganda: bukan lampau dan memakai 「だ」.",
+      "SALAH: 「たのしかっただ」 kelebihan 「だ」 karena bentuk lampau kata sifat-い tidak memakainya.",
+      "BENAR: 「たのしかった」 adalah bentuk biasa lampau yang tepat sebelum 「と おもいます」.",
+      "SALAH: 「たのしいだった」 bukan bentuk lampau kata sifat-い yang sah."
+    ]
   },
   {
     "id": "b21-57",
@@ -1680,7 +1981,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk biasa dari うそじゃ ありませんでした adalah うそじゃなかった, lalu langsung disambung と おもいます."
+    "explain": "Bentuk biasa dari うそじゃ ありませんでした adalah うそじゃなかった, lalu langsung disambung と おもいます.",
+    "quickAnswer": "Bentuk biasa lampau negatif kata benda adalah 「うそじゃなかった」.",
+    "optionExplains": [
+      "SALAH: 「うそじゃないだ」 kelebihan 「だ」 dan bentuknya non-lampau.",
+      "BENAR: 「うそじゃなかった」 adalah bentuk biasa lampau negatif yang tepat sebelum 「と おもいます」.",
+      "SALAH: 「うそくなかった」 salah karena kata benda tidak memakai bentuk 「～く」.",
+      "SALAH: 「うそなかった」 tidak gramatikal karena kurang 「じゃ」."
+    ]
   },
   {
     "id": "b21-58",
@@ -1709,7 +2017,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "そんなに berarti 'tidak begitu...' sehingga menuntut bentuk negatif: たかくないと おもいます."
+    "explain": "そんなに berarti 'tidak begitu...' sehingga menuntut bentuk negatif: たかくないと おもいます.",
+    "quickAnswer": "「そんなに」 menuntut bentuk negatif, dan kata sifat-い 「たかい」 → 「たかくない」.",
+    "optionExplains": [
+      "SALAH: 「たかいです」 positif dan berbentuk sopan.",
+      "SALAH: 「たかい」 positif, sehingga bertentangan dengan 「そんなに」.",
+      "SALAH: 「たかいじゃない」 bukan bentuk negatif kata sifat-い.",
+      "BENAR: 「たかくない」 adalah bentuk negatif kata sifat-い yang dituntut 「そんなに」."
+    ]
   },
   {
     "id": "b21-59",
@@ -1738,7 +2053,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "わたしも そう おもいます adalah ungkapan baku untuk menyetujui pendapat lawan bicara (tanpa partikel と setelah そう)."
+    "explain": "わたしも そう おもいます adalah ungkapan baku untuk menyetujui pendapat lawan bicara (tanpa partikel と setelah そう).",
+    "quickAnswer": "Untuk menyetujui pendapat dipakai 「わたしも そう おもいます」 tanpa partikel 「と」.",
+    "optionExplains": [
+      "BENAR: 「わたしも そう おもいます」 adalah ungkapan baku untuk menyetujui pendapat.",
+      "SALAH: 「わたしも そう いいました」 melaporkan ucapan, bukan menyatakan persetujuan.",
+      "SALAH: 「わたしは そう おもいません」 justru menolak pendapat.",
+      "SALAH: 「わたしも そうだ と おもいます」 menambahkan 「と」 dan 「だ」 sehingga tidak lazim untuk persetujuan langsung."
+    ]
   },
   {
     "id": "b21-60",
@@ -1767,7 +2089,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk memilih antara dua tim/pihak (日本[にほん]と ブラジルと), gunakan kata tanya どちらが."
+    "explain": "Untuk memilih antara dua tim/pihak (日本[にほん]と ブラジルと), gunakan kata tanya どちらが.",
+    "quickAnswer": "Untuk memilih di antara dua pihak dipakai 「どちらが」.",
+    "optionExplains": [
+      "SALAH: 「どれが」 dipakai untuk tiga pilihan atau lebih.",
+      "SALAH: 「だれが」 menanyakan orang, bukan pilihan tim.",
+      "BENAR: 「どちらが」 menanyakan 'yang mana' di antara dua pihak.",
+      "SALAH: 「どこが」 menanyakan tempat."
+    ]
   },
   {
     "id": "b21-61",
@@ -1796,7 +2125,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "すてき (bagus/indah) adalah KS-な, sehingga sebelum と おもいます wajib memakai だ → すてきだと おもいます."
+    "explain": "すてき (bagus/indah) adalah KS-な, sehingga sebelum と おもいます wajib memakai だ → すてきだと おもいます.",
+    "quickAnswer": "Kata sifat-な seperti 「すてき」 wajib memakai 「だ」 sebelum 「と おもいます」.",
+    "optionExplains": [
+      "BUKAN KUNCI: 「しゅしょう」 adalah kata benda sehingga 「だ」 tepat sebelum 「と おもいます」.",
+      "KUNCI: 「すてき」 adalah kata sifat-な, seharusnya 「すてきだと おもいます」.",
+      "BUKAN KUNCI: 「ふらない」 adalah bentuk negatif biasa yang tepat sebelum 「と おもいます」.",
+      "BUKAN KUNCI: 「くる」 adalah bentuk kamus yang tepat sebelum 「と おもいます」."
+    ]
   },
   {
     "id": "b21-62",
@@ -1825,7 +2161,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "たちます (Kelompok I: ち → つ) menjadi たつ, lalu langsung diikuti と おもいます (tanpa だ)."
+    "explain": "たちます (Kelompok I: ち → つ) menjadi たつ, lalu langsung diikuti と おもいます (tanpa だ).",
+    "quickAnswer": "「たちます」 adalah Kelompok I: 「ち」 → 「つ」, menjadi 「たつ」 lalu diikuti 「と おもいます」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「たちます」 berbentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「たつだ」 kelebihan 「だ」 karena kata kerja tidak memakainya.",
+      "SALAH: 「たてる」 adalah bentuk potensial ('bisa'), bukan bentuk kamus 「たつ」.",
+      "BENAR: 「たつ」 adalah bentuk kamus yang tepat sebelum 「と おもいます」."
+    ]
   },
   {
     "id": "b21-63",
@@ -1854,7 +2197,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Pendapat negatif 'saya rasa tidak akan berhenti' dinyatakan dengan やめないと おもいます (tidak menegatifkan ganda dengan おもいません)."
+    "explain": "Pendapat negatif 'saya rasa tidak akan berhenti' dinyatakan dengan やめないと おもいます (tidak menegatifkan ganda dengan おもいません).",
+    "quickAnswer": "Pendapat negatif memakai 「やめない」 di dalam klausa, bukan menegatifkan 「おもいます」.",
+    "optionExplains": [
+      "SALAH: 「やめると おもいます」 berarti 'saya rasa akan berhenti' (positif).",
+      "SALAH: 「やめないと おもいません」 menegatifkan ganda sehingga maksudnya kacau.",
+      "BENAR: 「やめない」 + 「と おもいます」 berarti 'saya rasa tidak akan berhenti'.",
+      "SALAH: 「やめるだ と おもいます」 kelebihan 「だ」 pada kata kerja."
+    ]
   },
   {
     "id": "b21-64",
@@ -1883,7 +2233,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Pada kutipan tidak langsung, KS-な positif non-lampau wajib memakai だ sebelum と いいました → べんりだと いいました."
+    "explain": "Pada kutipan tidak langsung, KS-な positif non-lampau wajib memakai だ sebelum と いいました → べんりだと いいました.",
+    "quickAnswer": "Kata sifat-な positif non-lampau pada kutipan tidak langsung wajib memakai 「だ」: 「べんりだ」.",
+    "optionExplains": [
+      "BENAR: 「べんりだ」 memakai 「だ」 yang wajib sebelum 「と いいました」.",
+      "SALAH: 「べんり」 tanpa 「だ」 tidak gramatikal untuk kata sifat-な di sini.",
+      "SALAH: 「べんりな」 adalah bentuk atributif, bukan sebelum 「と」.",
+      "SALAH: 「べんりです」 berbentuk sopan; kutipan tidak langsung memakai bentuk biasa."
+    ]
   },
   {
     "id": "b21-65",
@@ -1912,7 +2269,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "すごかったです dalam Bentuk Biasa menjadi すごかった (tanpa だ), lalu diikuti と いいました."
+    "explain": "すごかったです dalam Bentuk Biasa menjadi すごかった (tanpa だ), lalu diikuti と いいました.",
+    "quickAnswer": "Bentuk biasa dari 「すごかったです」 adalah 「すごかった」 tanpa 「だ」.",
+    "optionExplains": [
+      "SALAH: 「すごい」 adalah non-lampau, padahal isi kutipannya 「きのう」.",
+      "BENAR: 「すごかった」 adalah bentuk biasa lampau kata sifat-い, tepat sebelum 「と いいました」.",
+      "SALAH: 「すごかっただ」 kelebihan 「だ」 karena bentuk lampau kata sifat-い tidak memakainya.",
+      "SALAH: 「すごいだった」 salah bentuk; kata sifat-い tidak memakai 「だった」."
+    ]
   },
   {
     "id": "b21-66",
@@ -1941,7 +2305,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "テストじゃ ありません berubah menjadi テストじゃない (tanpa だ) sebelum と いいました."
+    "explain": "テストじゃ ありません berubah menjadi テストじゃない (tanpa だ) sebelum と いいました.",
+    "quickAnswer": "Bentuk biasa negatif non-lampau dari 「テストじゃ ありません」 adalah 「テストじゃない」.",
+    "optionExplains": [
+      "SALAH: 「テストだ」 adalah positif, bertentangan dengan kutipan negatif.",
+      "SALAH: 「テストじゃなかった」 adalah lampau, padahal isi kutipannya 「きょう」.",
+      "SALAH: 「テストじゃないだ」 kelebihan 「だ」 karena 「じゃない」 sudah negatif.",
+      "BENAR: 「テストじゃない」 adalah bentuk biasa negatif yang tepat sebelum 「と いいました」."
+    ]
   },
   {
     "id": "b21-67",
@@ -1970,7 +2341,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "あいます (Kelompok I: い → った) dalam bentuk lampau biasa adalah あった → あったと いいました."
+    "explain": "あいます (Kelompok I: い → った) dalam bentuk lampau biasa adalah あった → あったと いいました.",
+    "quickAnswer": "「あいます」 adalah Kelompok I: 「い」 → 「った」, sehingga bentuk lampaunya 「あった」.",
+    "optionExplains": [
+      "SALAH: 「あう」 adalah non-lampau, padahal isi kutipannya 「せんしゅう」.",
+      "SALAH: 「あいました」 berbentuk sopan, bukan bentuk biasa.",
+      "BENAR: 「あった」 adalah bentuk biasa lampau yang tepat sebelum 「と いいました」.",
+      "SALAH: 「あいた」 bukan bentuk lampau dari 「あう」."
+    ]
   },
   {
     "id": "b21-68",
@@ -1999,7 +2377,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "みます → みない → みなかった. Jadi みなかったと いいました."
+    "explain": "みます → みない → みなかった. Jadi みなかったと いいました.",
+    "quickAnswer": "「みます」 → 「みない」 → lampau negatif 「みなかった」.",
+    "optionExplains": [
+      "BENAR: 「みなかった」 adalah bentuk biasa lampau negatif yang tepat sebelum 「と いいました」.",
+      "SALAH: 「みない」 adalah non-lampau, padahal isi kutipannya 「きのう」.",
+      "SALAH: 「みません」 berbentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「みなかっただ」 kelebihan 「だ」 karena bentuk lampau negatif tidak memakainya."
+    ]
   },
   {
     "id": "b21-69",
@@ -2028,7 +2413,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata tanya pelaku di posisi subjek selalu menggunakan partikel が: だれが ～と いいましたか."
+    "explain": "Kata tanya pelaku di posisi subjek selalu menggunakan partikel が: だれが ～と いいましたか.",
+    "quickAnswer": "Kata tanya yang menjadi subjek memakai partikel 「が」: 「だれが ～と いいましたか」.",
+    "optionExplains": [
+      "SALAH: 「だれを」 menandai objek, bukan pelaku.",
+      "BENAR: 「だれが」 menandai pelaku yang melakukan 「いいました」.",
+      "SALAH: 「だれに」 menandai orang yang menjadi tujuan.",
+      "SALAH: 「だれの」 menandai pemilik."
+    ]
   },
   {
     "id": "b21-70",
@@ -2057,7 +2449,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "あした あめが ふります diubah ke kutipan tidak langsung menjadi あした あめが ふると いいました."
+    "explain": "あした あめが ふります diubah ke kutipan tidak langsung menjadi あした あめが ふると いいました.",
+    "quickAnswer": "Isi kutipan diubah ke bentuk biasa: 「ふります」 → 「ふる」.",
+    "optionExplains": [
+      "SALAH: 「ふります」 berbentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「ふった」 adalah lampau, padahal isi kutipannya 「あした」.",
+      "SALAH: 「ふるだ」 kelebihan 「だ」 karena kata kerja tidak memakainya.",
+      "BENAR: 「ふる」 adalah bentuk kamus yang tepat sebelum 「と いいました」."
+    ]
   },
   {
     "id": "b21-71",
@@ -2086,7 +2485,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "ひま adalah KS-な, sehingga pada kutipan tidak langsung non-lampau positif wajib memakai だ → ひまだと いいました."
+    "explain": "ひま adalah KS-な, sehingga pada kutipan tidak langsung non-lampau positif wajib memakai だ → ひまだと いいました.",
+    "quickAnswer": "Pada kutipan tidak langsung, kata sifat-な seperti 「ひま」 wajib memakai 「だ」: 「ひまだと いいました」.",
+    "optionExplains": [
+      "BUKAN KUNCI: kutipan langsung dengan 「…」 boleh mempertahankan bentuk sopan 「いきます」.",
+      "BUKAN KUNCI: 「いく」 adalah bentuk biasa yang tepat untuk kutipan tidak langsung.",
+      "KUNCI: 「ひま」 tanpa 「だ」 salah; seharusnya 「ひまだと いいました」.",
+      "BUKAN KUNCI: 「やすみ」 adalah kata benda sehingga 「だ」 tepat sebelum 「と いいました」."
+    ]
   },
   {
     "id": "b21-72",
@@ -2115,7 +2521,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "かえらない berarti tidak akan pulang, dan と いいました berarti 'berkata bahwa...'."
+    "explain": "かえらない berarti tidak akan pulang, dan と いいました berarti 'berkata bahwa...'.",
+    "quickAnswer": "「かえらない」 adalah bentuk negatif dan 「と いいました」 berarti 'berkata bahwa', bukan pendapat pembicara.",
+    "optionExplains": [
+      "BENAR: 「かえらない」 + 「と いいました」 berarti Sdr. Yamada berkata tidak akan pulang.",
+      "SALAH: 'menurut saya' akan memakai 「と おもいます」.",
+      "SALAH: kalimat ini bukan pertanyaan izin.",
+      "SALAH: 「らいげつ」 berarti bulan depan, bukan bulan lalu."
+    ]
   },
   {
     "id": "b21-73",
@@ -2144,7 +2557,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena mengonfirmasi kejadian kemarin (きのう), kata kerja berbentuk biasa lampau tanpa だ → みた でしょう？."
+    "explain": "Karena mengonfirmasi kejadian kemarin (きのう), kata kerja berbentuk biasa lampau tanpa だ → みた でしょう？.",
+    "quickAnswer": "Karena mengonfirmasi kejadian kemarin, kata kerja memakai bentuk biasa lampau tanpa 「だ」: 「みた でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「みる」 adalah non-lampau, padahal kejadiannya 「きのう」.",
+      "BENAR: 「みた」 adalah bentuk biasa lampau yang tepat sebelum 「でしょう？」.",
+      "SALAH: 「みます」 berbentuk sopan, bukan bentuk biasa.",
+      "SALAH: 「みただ」 kelebihan 「だ」 karena bentuk lampau kata kerja tidak memakainya."
+    ]
   },
   {
     "id": "b21-74",
@@ -2173,7 +2593,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Sebelum でしょう？, Kata Benda dan KS-な non-lampau menghapus だ → たいせつ でしょう？."
+    "explain": "Sebelum でしょう？, Kata Benda dan KS-な non-lampau menghapus だ → たいせつ でしょう？.",
+    "quickAnswer": "Sebelum 「でしょう？」, 「だ」 pada kata sifat-な non-lampau dihapus: 「たいせつ でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「たいせつだ」 kelebihan 「だ」 karena harus dihapus sebelum 「でしょう？」.",
+      "SALAH: 「たいせつな」 adalah bentuk atributif dan tidak dipakai sebelum 「でしょう」.",
+      "SALAH: 「たいせつです」 berbentuk sopan dan tidak dipakai sebelum 「でしょう」.",
+      "BENAR: 「たいせつ」 tanpa 「だ」 adalah bentuk yang tepat sebelum 「でしょう？」."
+    ]
   },
   {
     "id": "b21-75",
@@ -2202,7 +2629,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata Benda non-lampau langsung disambung でしょう？ tanpa だ atau の → たんじょうび でしょう？."
+    "explain": "Kata Benda non-lampau langsung disambung でしょう？ tanpa だ atau の → たんじょうび でしょう？.",
+    "quickAnswer": "Kata benda non-lampau langsung disambung 「でしょう？」 tanpa 「だ」 maupun 「の」.",
+    "optionExplains": [
+      "SALAH: 「だでしょう」 kelebihan 「だ」.",
+      "SALAH: 「のでしょう」 menambahkan 「の」 yang tidak diperlukan.",
+      "BENAR: 「でしょう」 langsung mengikuti 「たんじょうび」 tanpa 「だ」.",
+      "SALAH: 「なでしょう」 salah karena 「な」 bukan untuk kata benda."
+    ]
   },
   {
     "id": "b21-76",
@@ -2231,7 +2665,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk biasa lampau negatif Kata Benda adalah じゃなかった, lalu langsung disambung でしょう？ → やすみじゃなかった でしょう？."
+    "explain": "Bentuk biasa lampau negatif Kata Benda adalah じゃなかった, lalu langsung disambung でしょう？ → やすみじゃなかった でしょう？.",
+    "quickAnswer": "Bentuk biasa lampau negatif kata benda adalah 「じゃなかった」, lalu diikuti 「でしょう？」.",
+    "optionExplains": [
+      "BENAR: 「じゃなかった」 adalah bentuk biasa lampau negatif yang tepat sebelum 「でしょう？」.",
+      "SALAH: 「じゃないだ」 kelebihan 「だ」 dan bentuknya non-lampau.",
+      "SALAH: 「だったの」 adalah positif dan menambahkan 「の」.",
+      "SALAH: 「じゃありません」 berbentuk sopan, bukan bentuk biasa."
+    ]
   },
   {
     "id": "b21-77",
@@ -2260,7 +2701,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "KS-い langsung diikuti でしょう？ tanpa です atau だ → おもしろい でしょう？."
+    "explain": "KS-い langsung diikuti でしょう？ tanpa です atau だ → おもしろい でしょう？.",
+    "quickAnswer": "Kata sifat-い langsung diikuti 「でしょう？」 tanpa 「です」 atau 「だ」: 「おもしろい でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「おもしろいだ」 kelebihan 「だ」 karena kata sifat-い tidak memakainya.",
+      "BENAR: 「おもしろい」 adalah bentuk biasa kata sifat-い yang tepat sebelum 「でしょう？」.",
+      "SALAH: 「おもしろいな」 bukan bentuk yang sah untuk kata sifat-い.",
+      "SALAH: 「おもしろいです」 berbentuk sopan dan tidak dipakai sebelum 「でしょう」."
+    ]
   },
   {
     "id": "b21-78",
@@ -2289,7 +2737,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk biasa lampau KS-い adalah たのしかった, langsung diikuti でしょう？ → たのしかった でしょう？."
+    "explain": "Bentuk biasa lampau KS-い adalah たのしかった, langsung diikuti でしょう？ → たのしかった でしょう？.",
+    "quickAnswer": "Lampau kata sifat-い dalam bentuk biasa adalah 「たのしかった」, langsung diikuti 「でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「たのしい」 adalah non-lampau, padahal kejadiannya 「せんしゅう」.",
+      "SALAH: 「たのしいだった」 salah bentuk; kata sifat-い tidak memakai 「だった」.",
+      "SALAH: 「たのしかっただ」 kelebihan 「だ」 karena bentuk lampau kata sifat-い tidak memakainya.",
+      "BENAR: 「たのしかった」 adalah bentuk biasa lampau yang tepat sebelum 「でしょう？」."
+    ]
   },
   {
     "id": "b21-79",
@@ -2318,7 +2773,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Sebelum でしょう？, だ pada Kata Benda/KS-な non-lampau wajib dihapus → あしたは あめ でしょう？ (bukan あめだ でしょう？)."
+    "explain": "Sebelum でしょう？, だ pada Kata Benda/KS-な non-lampau wajib dihapus → あしたは あめ でしょう？ (bukan あめだ でしょう？).",
+    "quickAnswer": "Sebelum 「でしょう？」, 「だ」 pada kata benda/kata sifat-な non-lampau wajib dihapus.",
+    "optionExplains": [
+      "BUKAN KUNCI: 「にぎやか」 adalah kata sifat-な tanpa 「だ」, tepat sebelum 「でしょう？」.",
+      "BUKAN KUNCI: 「かんたんだった」 adalah lampau, dan 「だった」 memang dipertahankan.",
+      "KUNCI: 「あめだ でしょう？」 salah; seharusnya 「あめ でしょう？」 tanpa 「だ」.",
+      "BUKAN KUNCI: 「あまくない」 adalah bentuk negatif kata sifat-い yang tepat sebelum 「でしょう？」."
+    ]
   },
   {
     "id": "b21-80",
@@ -2347,7 +2809,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk meminta persetujuan ('...kan?'), pakai bentuk biasa + でしょう？ → おもしろい でしょう？."
+    "explain": "Untuk meminta persetujuan ('...kan?'), pakai bentuk biasa + でしょう？ → おもしろい でしょう？.",
+    "quickAnswer": "Konfirmasi dengan kata sifat-い memakai bentuk biasa + 「でしょう？」: 「おもしろい でしょう？」.",
+    "optionExplains": [
+      "BENAR: 「おもしろい でしょう？」 memakai bentuk biasa kata sifat-い tanpa 「だ」.",
+      "SALAH: 「おもしろいだ でしょう？」 kelebihan 「だ」.",
+      "SALAH: 「ですか」 adalah pertanyaan biasa, bukan konfirmasi '...kan?'.",
+      "SALAH: 「と おもいます」 menyatakan pendapat, bukan meminta persetujuan."
+    ]
   },
   {
     "id": "b21-81",
@@ -2376,7 +2845,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "たいへん adalah KS-な sehingga だ dibuang di depan でしょう？ → たいへん でしょう？."
+    "explain": "たいへん adalah KS-な sehingga だ dibuang di depan でしょう？ → たいへん でしょう？.",
+    "quickAnswer": "Kata sifat-な 「たいへん」 kehilangan 「だ」 di depan 「でしょう？」: 「たいへん でしょう？」.",
+    "optionExplains": [
+      "SALAH: 「たいへんだ でしょう？」 kelebihan 「だ」.",
+      "BENAR: 「たいへん でしょう？」 membuang 「だ」 sesuai aturan kata sifat-な sebelum 「でしょう？」.",
+      "SALAH: 「たいへんな でしょう？」 memakai bentuk atributif yang salah di sini.",
+      "SALAH: 「たいへんで でしょう？」 memakai bentuk て yang tidak tepat."
+    ]
   },
   {
     "id": "b21-82",
@@ -2405,7 +2881,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan konfirmasi 'Dingin, kan?' dijawab secara konsisten dengan ええ、とても さむいです ('Iya, dingin sekali')."
+    "explain": "Pertanyaan konfirmasi 'Dingin, kan?' dijawab secara konsisten dengan ええ、とても さむいです ('Iya, dingin sekali').",
+    "quickAnswer": "Pertanyaan konfirmasi 「さむい でしょう？」 dijawab setuju dengan 「ええ、とても さむいです」.",
+    "optionExplains": [
+      "SALAH: 「いいえ」 bertentangan, lalu 「さむいです」 tetap menyatakan dingin.",
+      "SALAH: 「はい」 tetapi 「さむくありません」 menyangkal dingin.",
+      "SALAH: 「いいえ、そう いいました」 tidak menjawab konfirmasi tentang cuaca.",
+      "BENAR: 「ええ、とても さむいです」 menerima konfirmasi secara konsisten."
+    ]
   },
   {
     "id": "b21-83",
@@ -2434,7 +2917,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan topik yang dibicarakan atau dibahas, gunakan pola [Kata Benda] + に ついて."
+    "explain": "Untuk menyatakan topik yang dibicarakan atau dibahas, gunakan pola [Kata Benda] + に ついて.",
+    "quickAnswer": "Topik pembicaraan ditandai pola 「[Kata Benda] + に ついて」.",
+    "optionExplains": [
+      "SALAH: 「で」 menandai tempat atau cara.",
+      "SALAH: 「を」 menandai objek.",
+      "BENAR: 「について」 berarti 'tentang/mengenai' topik pidato.",
+      "SALAH: 「から」 menandai asal atau sebab."
+    ]
   },
   {
     "id": "b21-84",
@@ -2463,7 +2953,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "日本[にほん]の こうつうに ついて レポートを かきます berarti menulis laporan mengenai transportasi Jepang."
+    "explain": "日本[にほん]の こうつうに ついて レポートを かきます berarti menulis laporan mengenai transportasi Jepang.",
+    "quickAnswer": "Untuk 'mengenai' dipakai 「～に ついて」 sebelum kata kerja seperti 「かきます」.",
+    "optionExplains": [
+      "BENAR: 「について」 menghubungkan topik 「こうつう」 dengan 「レポートを かきます」.",
+      "SALAH: 「と」 menyatakan 'dengan/dan', bukan 'mengenai'.",
+      "SALAH: 「より」 menyatakan perbandingan.",
+      "SALAH: 「でも」 menyatakan contoh atau penegasan."
+    ]
   },
   {
     "id": "b21-85",
@@ -2492,7 +2989,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "～に ついて berarti 'tentang ~' atau 'mengenai ~'."
+    "explain": "～に ついて berarti 'tentang ~' atau 'mengenai ~'.",
+    "quickAnswer": "「～に ついて」 berarti 'tentang' atau 'mengenai'.",
+    "optionExplains": [
+      "SALAH: 'bersama dengan' dinyatakan dengan 「と いっしょに」.",
+      "BENAR: 「～に ついて」 berarti 'tentang/mengenai'.",
+      "SALAH: 'setelah' dinyatakan dengan 「あとで」.",
+      "SALAH: 'hanya' dinyatakan dengan 「だけ」."
+    ]
   },
   {
     "id": "b21-86",
@@ -2521,7 +3025,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "～でも dipakai dalam ajakan (～ませんか) untuk menyebut satu contoh secara santai agar lawan bicara merasa ringan untuk menerima atau mengganti pilihan."
+    "explain": "～でも dipakai dalam ajakan (～ませんか) untuk menyebut satu contoh secara santai agar lawan bicara merasa ringan untuk menerima atau mengganti pilihan.",
+    "quickAnswer": "Ajakan ringan yang tidak memaksa memakai 「でも」: 「アイスクリームでも たべませんか」.",
+    "optionExplains": [
+      "SALAH: 「に」 menandai waktu atau tujuan.",
+      "SALAH: 「から」 menandai sebab atau titik awal.",
+      "SALAH: 「が」 menandai subjek.",
+      "BENAR: 「でも」 memberi contoh ringan sehingga ajakan terasa santai."
+    ]
   },
   {
     "id": "b21-87",
@@ -2550,7 +3061,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam pola [N] でも [V-ませんか], でも memberi contoh ringan ('kopi atau apa pun yang lain') supaya ajakan terasa ramah."
+    "explain": "Dalam pola [N] でも [V-ませんか], でも memberi contoh ringan ('kopi atau apa pun yang lain') supaya ajakan terasa ramah.",
+    "quickAnswer": "Dalam 「[N] でも [V-ませんか]」, 「でも」 memberi contoh ringan untuk ajakan santai.",
+    "optionExplains": [
+      "SALAH: kontras 'tetapi' adalah fungsi 「が」 atau 「けれど」, bukan 「でも」 di sini.",
+      "SALAH: 'hanya' dinyatakan dengan 「だけ」 atau 「しか」.",
+      "BENAR: 「でも」 di sini memberi contoh ringan ('kopi atau minuman lain').",
+      "SALAH: 'karena' dinyatakan dengan 「から」 atau 「ので」."
+    ]
   },
   {
     "id": "b21-88",
@@ -2579,7 +3097,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "おちゃでも のみませんか ('Bagaimana kalau minum teh atau sesuatu?') adalah ajakan standar Bab 21 yang dijawab ええ、いいですね."
+    "explain": "おちゃでも のみませんか ('Bagaimana kalau minum teh atau sesuatu?') adalah ajakan standar Bab 21 yang dijawab ええ、いいですね.",
+    "quickAnswer": "Ajakan dengan 「でも」 berbentuk 「[N] でも のみませんか」, dijawab 「ええ、いいですね」.",
+    "optionExplains": [
+      "BENAR: 「おちゃでも のみませんか」 adalah ajakan standar yang tepat.",
+      "SALAH: 「おちゃが のみませんか」 memakai 「が」 sehingga bukan ajakan yang lazim.",
+      "SALAH: 「のみましたか」 menanyakan lampau, bukan mengajak.",
+      "SALAH: 「おちゃと のみませんか」 memakai 「と」 ('dengan'), bukan 「でも」."
+    ]
   },
   {
     "id": "b21-89",
@@ -2782,7 +3307,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "きっと berarti 'pasti / tentu' dan sering dipasangkan dengan ～と おもいます. そんなに, あまり, dan いちども dipakai dengan bentuk negatif."
+    "explain": "きっと berarti 'pasti / tentu' dan sering dipasangkan dengan ～と おもいます. そんなに, あまり, dan いちども dipakai dengan bentuk negatif.",
+    "quickAnswer": "Kata keterangan 'pasti' yang lazim dengan 「と おもいます」 adalah 「きっと」.",
+    "optionExplains": [
+      "SALAH: 「そんなに」 menuntut bentuk negatif.",
+      "SALAH: 「あまり」 dipakai bersama bentuk negatif.",
+      "BENAR: 「きっと」 berarti 'pasti' dan lazim dipasangkan dengan 「と おもいます」.",
+      "SALAH: 「いちども」 berarti 'tidak sekali pun' dan butuh bentuk negatif."
+    ]
   },
   {
     "id": "b21-96",
@@ -2811,7 +3343,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 0,
-    "explain": "ひさしぶりですね (久[ひさ]しぶりですね) digunakan saat menyapa teman yang sudah lama tidak bertemu (\"Sudah lama ya\")."
+    "explain": "ひさしぶりですね (久[ひさ]しぶりですね) digunakan saat menyapa teman yang sudah lama tidak bertemu (\"Sudah lama ya\").",
+    "quickAnswer": "Ungkapan 'sudah lama tidak bertemu' adalah 「ひさしぶりですね」.",
+    "optionExplains": [
+      "BENAR: 「ひさしぶりですね」 dipakai saat menyapa orang yang sudah lama tidak bertemu.",
+      "SALAH: 「しかたが ありません」 berarti 'mau bagaimana lagi'.",
+      "SALAH: 「もちろん」 berarti 'tentu saja'.",
+      "SALAH: 「おだいじに」 dipakai untuk mendoakan orang sakit."
+    ]
   },
   {
     "id": "b21-97",
@@ -2840,7 +3379,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 1,
-    "explain": "もう かえらないと…… (dari かえらないと いけません) dipakai dalam percakapan untuk menyatakan \"saya sudah harus pulang...\"."
+    "explain": "もう かえらないと…… (dari かえらないと いけません) dipakai dalam percakapan untuk menyatakan \"saya sudah harus pulang...\".",
+    "quickAnswer": "Ungkapan 'sudah harus pulang' memakai 「V-ないと……」, di sini 「かえらないと……」.",
+    "optionExplains": [
+      "SALAH: 「かえりませんと」 bukan pola keharusan yang lazim dalam percakapan.",
+      "BENAR: 「かえらないと……」 menyatakan 'saya sudah harus pulang'.",
+      "SALAH: 「かえると」 berarti 'kalau pulang', bukan keharusan.",
+      "SALAH: 「かえったと」 adalah kutipan tentang kejadian lampau."
+    ]
   },
   {
     "id": "b21-98",
@@ -2898,7 +3444,14 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 2,
-    "explain": "Penyelenggaraan acara memakai kata kerja あります, dan sebelum と おもいます diubah ke bentuk kamus ある."
+    "explain": "Penyelenggaraan acara memakai kata kerja あります, dan sebelum と おもいます diubah ke bentuk kamus ある.",
+    "quickAnswer": "Acara memakai 「あります」, dan bentuk kamusnya 「ある」 sebelum 「と おもいます」.",
+    "optionExplains": [
+      "SALAH: 「います」 dipakai untuk makhluk hidup, bukan acara.",
+      "SALAH: 「いる」 dipakai untuk makhluk hidup, bukan acara.",
+      "BENAR: 「ある」 adalah bentuk kamus dari 「あります」 untuk penyelenggaraan acara.",
+      "SALAH: 「あっただ」 salah ganda: bentuk lampau ditambah 「だ」."
+    ]
   },
   {
     "id": "b21-100",
@@ -2927,6 +3480,13 @@ window.MNN_BANK[21] = [
       }
     ],
     "answer": 3,
-    "explain": "さいきん = akhir-akhir ini, ラッシュが すごい = jam sibuknya luar biasa, じどうしゃの こうつうも ふべんだと おもいます = menurut saya transportasi mobil juga tidak praktis."
+    "explain": "さいきん = akhir-akhir ini, ラッシュが すごい = jam sibuknya luar biasa, じどうしゃの こうつうも ふべんだと おもいます = menurut saya transportasi mobil juga tidak praktis.",
+    "quickAnswer": "Kalimat menyatakan kereta sangat padat, dan pembicara berpendapat transportasi mobil juga tidak praktis.",
+    "optionExplains": [
+      "SALAH: bertentangan dengan 「すごい」 yang di sini berarti 'luar biasa padat', bukan lancar.",
+      "SALAH: tidak ada saran naik mobil dalam kalimat ini.",
+      "SALAH: bukan ucapan teman, dan 「ふべん」 berarti 'tidak praktis', bukan 'praktis'.",
+      "BENAR: 「ラッシュが すごい」 + 「じどうしゃの こうつうも ふべんだと おもいます」 sesuai arti ini."
+    ]
   }
 ];
