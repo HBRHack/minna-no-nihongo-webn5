@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261202-v40";
+const CACHE_VERSION = "20261203-v41";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -20,6 +20,17 @@ const CORE_DATA_JS = [
   "kaiwa-16-20.js",
   "kaiwa-21-25.js",
   "kaiwa-kasual.js",
+  "choukai-01-05.js",
+  "choukai-06-10.js",
+  "choukai-11-15.js",
+  "choukai-16-20.js",
+  "choukai-21-25.js",
+  "dokkai-01-05.js",
+  "dokkai-06-10.js",
+  "dokkai-11-15.js",
+  "dokkai-16-20.js",
+  "dokkai-21-25.js",
+  "kanji-n5-deck.js",
   "mensetsu-32.js",
   "fondasi-dasar.js",
   "referensi-minna.js",

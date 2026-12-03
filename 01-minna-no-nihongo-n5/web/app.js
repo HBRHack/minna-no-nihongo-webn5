@@ -53,7 +53,11 @@
     buildCustomTownPool,
     buildLoopedDeck,
     queueRequeueItem,
-    getKanaRowGroups
+    getKanaRowGroups,
+    stripFuriganaBracketWords,
+    buildCombinedN5KanjiCatalog,
+    recordKanjiReadProgress,
+    buildN5KanjiQuizDeck
   } = window.MNN_SHARED || {};
 
   const STORAGE_PROFILES_V3 = "mnn_profiles_v3";
@@ -120,6 +124,9 @@
   }
   const KAIWA_CASUAL = Array.isArray(window.MNN_KAIWA_CASUAL) ? window.MNN_KAIWA_CASUAL : [];
   const KAIWA_BOOK_QUIZ = window.MNN_KAIWA_BOOK_QUIZ || {};
+  const CHOUKAI_BY_BAB = window.MNN_CHOUKAI || {};
+  const DOKKAI_BY_BAB = window.MNN_DOKKAI || {};
+  const KANJI_CORE_DECK = Array.isArray(window.MNN_N5_KANJI_DECK) ? window.MNN_N5_KANJI_DECK : [];
   const MENSETSU_DATA = window.MNN_MENSETSU || { meta: {}, categories: [], questions: [] };
   const FONDASI_DATA = window.MNN_FONDASI || { sections: [], tricks: [] };
   const EXTRA_Q = window.MNN_EXTRA_QUESTIONS || {};
@@ -440,6 +447,27 @@
     kanjiChar: "先",
     kanjiOutline: true,
     kanjiWriterMsg: "Pilih kata Kotoba berkanji lalu tulis tiap Kanji sesuai urutan goresan.",
+    kanjiSubMode: "cards", // 'cards' | 'quiz' | 'write'
+    kanjiPriorityFilter: "core", // 'core' | 'extra' | 'all'
+    kanjiBabFilter: "all",
+    kanjiSearch: "",
+    kanjiSelectedChars: [],
+    kanjiQuizScope: "core", // 'core' | 'extra' | 'all' | 'custom'
+    kanjiQuizType: "mix", // 'read' | 'meaning' | 'jukugo' | 'mix'
+    kanjiQuizCount: "10", // '10' | '20' | 'all'
+    kanjiQuizDeck: [],
+    kanjiQuizIdx: 0,
+    kanjiQuizPicked: null,
+    kanjiQuizCorrect: 0,
+    kanjiQuizActive: false,
+    dokkaiHideId: true,
+    dokkaiAnswers: {},
+    dokkaiPlaying: false,
+    choukaiIdx: 0,
+    choukaiAnswers: {},
+    choukaiShowTranscript: {},
+    choukaiPlaying: false,
+    choukaiPlayToken: 0,
     // Kotoba Flashcard & Kuis Akhir Kotoba state
     kotobaScope: "1",
     kotobaPoolFilter: "all", // 'all' | 'unmastered' | 'review'
@@ -555,7 +583,7 @@
     if (!ROUTER) return "";
     if (state.view === "chapter" && state.selectedNum) {
       const parts = ["bab", state.selectedNum];
-      if (state.activeTab === "kuis" || state.activeTab === "kaiwa") parts.push(state.activeTab);
+      if (state.activeTab === "kuis" || state.activeTab === "kaiwa" || state.activeTab === "dokkai" || state.activeTab === "choukai") parts.push(state.activeTab);
       return ROUTER.build(parts);
     }
     if (state.view === "kana") {
@@ -602,7 +630,7 @@
     try {
       if (head === "bab") {
         const num = Number(p[1]);
-        const tab = p[2] === "kuis" || p[2] === "kaiwa" ? p[2] : "materi";
+        const tab = ["kuis", "kaiwa", "dokkai", "choukai"].includes(p[2]) ? p[2] : "materi";
         if (getChapter(num)) openChapter(num, tab, { fromHistory: true });
         else renderOverview();
       } else if (head === "kana") {
@@ -1040,14 +1068,23 @@
         try { window.speechSynthesis.cancel(); } catch {}
       }
     }
-    const wasPlaying = state.kaiwaPlaying || state.kaiwaLineIdx !== -1;
+    const wasPlaying = state.kaiwaPlaying || state.kaiwaLineIdx !== -1 || state.choukaiPlaying || state.dokkaiPlaying;
     state.kaiwaPlaying = false;
     state.kaiwaLineIdx = -1;
     state.kaiwaRepeatPause = false;
+    state.choukaiPlaying = false;
+    state.dokkaiPlaying = false;
+    state.choukaiPlayToken += 1;
     if (rerender && wasPlaying) {
       if (state.view === "chapter" && state.activeTab === "kaiwa") {
         const ch = getChapter(state.selectedNum);
         if (ch) renderChapterKaiwa(ch);
+      } else if (state.view === "chapter" && state.activeTab === "dokkai") {
+        const ch = getChapter(state.selectedNum);
+        if (ch) renderChapterDokkai(ch);
+      } else if (state.view === "chapter" && state.activeTab === "choukai") {
+        const ch = getChapter(state.selectedNum);
+        if (ch) renderChapterChoukai(ch);
       } else if (state.view === "kaiwa_casual") {
         renderKaiwaCasualView();
       }
@@ -1688,6 +1725,10 @@
         ? `${indices.length} Soal Acak dari Bank ${ch.bankSize} Bab ${ch.num}`
         : `Semua ${ch.questions.length} Soal Murni Bab ${ch.num}`;
       resetQuiz(indices, quizLabel, false);
+      state.dokkaiAnswers = {};
+      state.choukaiIdx = 0;
+      state.choukaiAnswers = {};
+      state.choukaiShowTranscript = {};
     }
     updateCheatButtonLabel();
     renderSidebar();
@@ -1756,6 +1797,12 @@
           <button type="button" class="mode-tab ${state.activeTab === "kaiwa" ? "is-active" : ""}" id="tabKaiwa" role="tab" aria-selected="${state.activeTab === "kaiwa"}">
             5. 💬 Kaiwa (${KAIWA_BY_BAB[ch.num] ? `${KAIWA_BY_BAB[ch.num].lines.length} Baris` : "Belum Tersedia"})
           </button>
+          <button type="button" class="mode-tab ${state.activeTab === "dokkai" ? "is-active" : ""}" id="tabDokkai" role="tab" aria-selected="${state.activeTab === "dokkai"}">
+            6. 📖 Dokkai (${DOKKAI_BY_BAB[ch.num] ? `${DOKKAI_BY_BAB[ch.num].questions.length} Soal` : "-"})
+          </button>
+          <button type="button" class="mode-tab ${state.activeTab === "choukai" ? "is-active" : ""}" id="tabChoukai" role="tab" aria-selected="${state.activeTab === "choukai"}">
+            7. 🎧 Choukai (${CHOUKAI_BY_BAB[ch.num] ? `${CHOUKAI_BY_BAB[ch.num].questions.length} Soal` : "-"})
+          </button>
         </div>
       </section>
 
@@ -1785,11 +1832,25 @@
       state.activeTab = "kaiwa";
       renderChapterView();
     });
+    document.getElementById("tabDokkai").addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.activeTab = "dokkai";
+      renderChapterView();
+    });
+    document.getElementById("tabChoukai").addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.activeTab = "choukai";
+      renderChapterView();
+    });
 
     if (state.activeTab === "materi") {
       renderChapterMateri(ch);
     } else if (state.activeTab === "kaiwa") {
       renderChapterKaiwa(ch);
+    } else if (state.activeTab === "dokkai") {
+      renderChapterDokkai(ch);
+    } else if (state.activeTab === "choukai") {
+      renderChapterChoukai(ch);
     } else {
       renderQuizBody(ch);
     }
@@ -2258,6 +2319,404 @@
     });
   }
 
+  function playDesktopAudioLines(lines, onDone) {
+    if (!Array.isArray(lines) || lines.length === 0) return;
+    stopKaiwaPlayback();
+    const token = ++state.choukaiPlayToken;
+    const step = (idx) => {
+      if (token !== state.choukaiPlayToken) return;
+      if (idx >= lines.length) {
+        state.choukaiPlaying = false;
+        state.dokkaiPlaying = false;
+        if (typeof onDone === "function") onDone();
+        return;
+      }
+      const l = lines[idx];
+      const text = (l && (l.tts || l.jp)) || "";
+      const gender = (l && l.gender) || "female";
+      const roleSlot = Number(l && l.slot) || 0;
+      const cfg = resolveJapaneseVoice(gender, roleSlot);
+      let advanced = false;
+      const next = () => {
+        if (advanced || token !== state.choukaiPlayToken) return;
+        advanced = true;
+        if (kaiwaTimerId !== null) {
+          clearTimeout(kaiwaTimerId);
+          kaiwaTimerId = null;
+        }
+        kaiwaTimerId = setTimeout(() => step(idx + 1), 320);
+      };
+      kaiwaTimerId = setTimeout(next, calcSpeechSafetyTimeoutMs(text, cfg.rate));
+      speakJapanese(text, null, { gender, roleSlot, onEnd: next });
+    };
+    step(0);
+  }
+
+  function renderChapterDokkai(ch) {
+    const body = document.getElementById("chapterBody");
+    if (!body) return;
+    const dok = DOKKAI_BY_BAB[String(ch.num)] || DOKKAI_BY_BAB[ch.num];
+    if (!dok) {
+      body.innerHTML = `<section class="study-section"><div class="result-card"><p>Dokkai Bab ${ch.num} belum tersedia.</p></div></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const saved = prof.dokkai[ch.num];
+    const qs = dok.questions || [];
+    const ansMap = state.dokkaiAnswers || {};
+    const answeredCount = qs.filter((q) => Number.isInteger(ansMap[q.id])).length;
+    const correctCount = qs.filter((q) => ansMap[q.id] === q.answer).length;
+    const allDone = qs.length > 0 && answeredCount === qs.length;
+
+    body.innerHTML = `
+      <section class="study-section">
+        <div class="grammar-card dokkai-card">
+          <div class="chapter-header-top" style="margin-bottom:8px;">
+            <span class="zone-pill zone-green">📖 DOKKAI BAB ${ch.num} · ${qs.length} SOAL</span>
+            <span class="zone-pill zone-neutral">Fokus: ${formatJpHtml(dok.grammarFocus)}</span>
+            ${saved ? `<span class="zone-pill ${saved.bestPct >= 80 ? "zone-green" : "zone-amber"}">Skor Terbaik: ${saved.bestPct}%</span>` : ""}
+          </div>
+          <h2 class="study-section-title" style="margin:0 0 10px;">${esc(dok.title)}</h2>
+
+          <div class="kaiwa-toolbar" style="margin-bottom:14px;">
+            <div class="kotoba-setting-pills">
+              <button type="button" class="${state.dokkaiPlaying ? "btn-danger-soft" : "btn-primary"}" id="btnDokkaiPlayAll">
+                ${state.dokkaiPlaying ? "⏹️ Hentikan Audio Teks" : "▶️ Bacakan Seluruh Teks"}
+              </button>
+              <button type="button" class="pill-btn ${state.dokkaiHideId ? "pill-btn-accent" : ""}" id="btnDokkaiToggleId">
+                ${state.dokkaiHideId ? "👀 Tampilkan Terjemahan Bacaan" : "🙈 Sembunyikan Terjemahan Bacaan"}
+              </button>
+              <button type="button" class="pill-btn ${state.speechRate === 1.0 ? "pill-btn-accent" : ""}" data-dkrate="1">🔊 1.0×</button>
+              <button type="button" class="pill-btn ${state.speechRate === 0.75 ? "pill-btn-accent" : ""}" data-dkrate="0.75">🐢 0.75×</button>
+            </div>
+          </div>
+
+          <div class="dokkai-passage-box">
+            ${(dok.passage || []).map((line, li) => `
+              <div class="dokkai-line-row">
+                <div class="dokkai-line-num">${li + 1}</div>
+                <div style="flex:1; min-width:0;">
+                  <div class="kaiwa-jp">${formatJpHtml(line.jp)}</div>
+                  ${!state.dokkaiHideId ? `<div class="kaiwa-id" style="margin-top:3px;">${esc(line.id)}</div>` : ""}
+                </div>
+                ${ttsBtnHtml(line.jp, "tts-btn-sm", "female", 0, 0.94)}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="dokkai-q-list">
+          ${qs.map((q, qi) => {
+            const picked = ansMap[q.id];
+            const isAns = Number.isInteger(picked);
+            const isOk = isAns && picked === q.answer;
+            const optsId = Array.isArray(q.optionsId) ? q.optionsId : [];
+            const qaText = typeof getQuestionQuickAnswer === "function" ? getQuestionQuickAnswer(q) : q.quickAnswer;
+            return `
+              <article class="quiz-card" style="margin-bottom:14px;">
+                <div class="quiz-progress-row" style="margin-bottom:8px;">
+                  <span>Soal ${qi + 1} / ${qs.length}</span>
+                  ${ttsBtnHtml(q.prompt, "tts-btn-sm", "female", 0, 0.96)}
+                </div>
+                <div class="quiz-prompt">${formatPromptHtml(q.prompt)}</div>
+                ${isAns && q.promptId ? `<div class="kaiwa-id" style="margin-bottom:10px;">Arti soal: ${esc(q.promptId)}</div>` : ""}
+                <div class="options-grid">
+                  ${(q.options || []).map((opt, oi) => {
+                    let cls = "option-btn";
+                    if (isAns) {
+                      if (oi === q.answer) cls += " is-correct";
+                      else if (oi === picked) cls += " is-wrong";
+                    }
+                    return `
+                      <button type="button" class="${cls}" data-dkq="${esc(q.id)}" data-dkopt="${oi}" ${isAns ? "disabled" : ""}>
+                        <span class="opt-letter">${"ABCD"[oi]}</span>
+                        <div>
+                          <div class="jp">${formatJpHtml(opt)}</div>
+                          ${isAns && optsId[oi] ? `<div style="font-size:12px; color:var(--color-ink-muted); margin-top:2px;">${esc(optsId[oi])}</div>` : ""}
+                        </div>
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+                ${isAns ? `
+                  <div class="feedback-banner ${isOk ? "is-ok" : "is-bad"}" style="margin-top:12px;">
+                    ${isOk ? "✓ Jawaban Tepat!" : `✕ Jawaban Benar: ${"ABCD"[q.answer]}`}
+                  </div>
+                  ${qaText ? `<div class="quick-answer-box" style="margin-top:8px;"><strong>⚡ Jawaban Cepat:</strong> ${formatJpHtml(qaText)}</div>` : ""}
+                  ${renderOptionBreakdownHtml ? renderOptionBreakdownHtml(q, picked, { clsPrefix: "opt-exp", showRomaji: state.showRomaji }) : ""}
+                ` : ""}
+              </article>
+            `;
+          }).join("")}
+        </div>
+
+        ${allDone ? `
+          <div class="result-card">
+            <p class="eyebrow">HASIL DOKKAI BAB ${ch.num}</p>
+            <div class="result-score">${correctCount} / ${qs.length} (${Math.round((correctCount / qs.length) * 100)}%)</div>
+            <p class="result-msg">Skor Dokkai Bab ${ch.num} tersimpan di profil &amp; Statistik.</p>
+            <div class="result-actions">
+              <button type="button" class="btn-primary" id="btnDokkaiReset">🔄 Ulangi Dokkai Bab ${ch.num}</button>
+            </div>
+          </div>
+        ` : ""}
+      </section>
+    `;
+
+    document.getElementById("btnDokkaiPlayAll").addEventListener("click", () => {
+      if (state.dokkaiPlaying) {
+        stopKaiwaPlayback(true);
+      } else {
+        state.dokkaiPlaying = true;
+        renderChapterDokkai(ch);
+        playDesktopAudioLines((dok.passage || []).map((l) => ({ jp: l.jp, gender: "female", slot: 0 })), () => {
+          if (state.view === "chapter" && state.selectedNum === ch.num && state.activeTab === "dokkai") renderChapterDokkai(ch);
+        });
+      }
+    });
+    document.getElementById("btnDokkaiToggleId").addEventListener("click", () => {
+      state.dokkaiHideId = !state.dokkaiHideId;
+      renderChapterDokkai(ch);
+    });
+    body.querySelectorAll("[data-dkrate]").forEach((b) => b.addEventListener("click", () => {
+      state.speechRate = Number(b.dataset.dkrate) === 0.75 ? 0.75 : 1.0;
+      persistPrefs();
+      renderChapterDokkai(ch);
+    }));
+    body.querySelectorAll("[data-dkq]").forEach((btn) => btn.addEventListener("click", () => {
+      const qId = btn.dataset.dkq;
+      const oi = Number(btn.dataset.dkopt);
+      if (Number.isInteger(state.dokkaiAnswers[qId])) return;
+      state.dokkaiAnswers[qId] = oi;
+      const doneNow = qs.every((q) => Number.isInteger(state.dokkaiAnswers[q.id]));
+      if (doneNow) {
+        const right = qs.filter((q) => state.dokkaiAnswers[q.id] === q.answer).length;
+        const pct = Math.round((right / Math.max(1, qs.length)) * 100);
+        const prev = prof.dokkai[ch.num];
+        prof.dokkai[ch.num] = {
+          correct: !prev || pct >= prev.bestPct ? right : prev.correct,
+          total: qs.length,
+          bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+          attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
+        };
+        recordProfileHistory(prof, { kind: "dokkai", scope: `bab-${ch.num}`, label: `Dokkai Bab ${ch.num}`, correct: right, total: qs.length, pct });
+        persistProfiles();
+        renderSidebar();
+      }
+      renderChapterDokkai(ch);
+    }));
+    const btnR = document.getElementById("btnDokkaiReset");
+    if (btnR) btnR.addEventListener("click", () => { state.dokkaiAnswers = {}; renderChapterDokkai(ch); });
+  }
+
+  function renderChapterChoukai(ch) {
+    const body = document.getElementById("chapterBody");
+    if (!body) return;
+    const cho = CHOUKAI_BY_BAB[String(ch.num)] || CHOUKAI_BY_BAB[ch.num];
+    if (!cho || !Array.isArray(cho.questions) || cho.questions.length === 0) {
+      body.innerHTML = `<section class="study-section"><div class="result-card"><p>Choukai Bab ${ch.num} belum tersedia.</p></div></section>`;
+      return;
+    }
+
+    const prof = activeProfile();
+    ensureExtendedProfileFields(prof);
+    const saved = prof.choukai[ch.num];
+    const qs = cho.questions;
+
+    if (state.choukaiIdx >= qs.length) {
+      const right = qs.filter((q) => state.choukaiAnswers[q.id] === q.answer).length;
+      const pct = Math.round((right / qs.length) * 100);
+      body.innerHTML = `
+        <section class="study-section">
+          <div class="result-card">
+            <p class="eyebrow">HASIL CHOUKAI BAB ${ch.num}</p>
+            <div class="result-score">${right} / ${qs.length} (${pct}%)</div>
+            <p class="result-msg">${pct >= 75 ? "Mantap! Daya simak audio Bab " + ch.num + " sudah kuat." : "Coba ulangi dengarkan audio & periksa transkrip soal yang salah."}</p>
+            <div class="result-actions">
+              <button type="button" class="btn-primary" id="btnChoukaiRestart">🔄 Ulangi Choukai Bab ${ch.num}</button>
+            </div>
+          </div>
+        </section>
+      `;
+      document.getElementById("btnChoukaiRestart").addEventListener("click", () => {
+        stopKaiwaPlayback();
+        state.choukaiIdx = 0;
+        state.choukaiAnswers = {};
+        state.choukaiShowTranscript = {};
+        renderChapterChoukai(ch);
+      });
+      return;
+    }
+
+    const q = qs[state.choukaiIdx];
+    const picked = state.choukaiAnswers[q.id];
+    const isAns = Number.isInteger(picked);
+    const isOk = isAns && picked === q.answer;
+    const optsId = Array.isArray(q.optionsId) ? q.optionsId : [];
+    const qaText = typeof getQuestionQuickAnswer === "function" ? getQuestionQuickAnswer(q) : q.quickAnswer;
+    const showTrans = Boolean(isAns && state.choukaiShowTranscript[q.id] !== false);
+
+    body.innerHTML = `
+      <section class="study-section">
+        <div class="grammar-card">
+          <div class="chapter-header-top" style="margin-bottom:8px;">
+            <span class="zone-pill zone-green">🎧 CHOUKAI BAB ${ch.num} · SOAL ${state.choukaiIdx + 1}/${qs.length}</span>
+            <span class="zone-pill zone-neutral">${esc(q.mondaiLabel)}</span>
+            <span class="zone-pill zone-neutral">${formatJpHtml(cho.grammarFocus)}</span>
+            ${saved ? `<span class="zone-pill ${saved.bestPct >= 80 ? "zone-green" : "zone-amber"}">Terbaik: ${saved.bestPct}%</span>` : ""}
+          </div>
+          <h2 class="study-section-title" style="margin:0 0 6px;">${formatJpHtml(cho.title)}</h2>
+          <p class="section-sub" style="margin:0 0 12px;">Situasi: ${esc(q.situation)}</p>
+
+          <div class="choukai-audio-box">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+              <div>
+                <strong>${state.choukaiPlaying ? "🔊 Audio Percakapan Sedang Diputar..." : "🎧 Mode Uji Dengar Murni (Tanpa Teks)"}</strong>
+                <div style="font-size:12.5px; color:var(--color-ink-muted); margin-top:2px;">
+                  ${isAns ? "Kamu sudah menjawab — transkrip tersedia di bawah." : "Dengarkan percakapan lebih dulu sebelum memilih jawaban. Transkrip otomatis terbuka setelah menjawab."}
+                </div>
+              </div>
+              <div class="kotoba-setting-pills">
+                <button type="button" class="${state.choukaiPlaying ? "btn-danger-soft" : "btn-primary"}" id="btnChoukaiPlayAudio">
+                  ${state.choukaiPlaying ? "⏹️ Hentikan Audio" : "🎧 Putar Audio Soal"}
+                </button>
+                <button type="button" class="pill-btn ${state.speechRate === 1.0 ? "pill-btn-accent" : ""}" data-ckrate="1">🔊 1.0×</button>
+                <button type="button" class="pill-btn ${state.speechRate === 0.75 ? "pill-btn-accent" : ""}" data-ckrate="0.75">🐢 0.75×</button>
+                <button type="button" class="pill-btn ${state.voiceSwapGender ? "pill-btn-accent" : ""}" id="btnChoukaiSwapVoice">⇄ Tukar Suara</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quiz-prompt" style="margin-top:14px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span>${formatPromptHtml(q.prompt)}</span>
+              ${ttsBtnHtml(q.prompt, "tts-btn-sm", "female", 0, 0.95)}
+            </div>
+            ${isAns && q.promptId ? `<div class="kaiwa-id" style="margin-top:4px;">Arti pertanyaan: ${esc(q.promptId)}</div>` : ""}
+          </div>
+
+          <div class="options-grid" style="margin-top:12px;">
+            ${(q.options || []).map((opt, oi) => {
+              let cls = "option-btn";
+              if (isAns) {
+                if (oi === q.answer) cls += " is-correct";
+                else if (oi === picked) cls += " is-wrong";
+              }
+              return `
+                <button type="button" class="${cls}" data-ckopt="${oi}" ${isAns ? "disabled" : ""}>
+                  <span class="opt-letter">${"ABCD"[oi]}</span>
+                  <div>
+                    <div class="jp">${formatJpHtml(opt)}</div>
+                    ${isAns && optsId[oi] ? `<div style="font-size:12px; color:var(--color-ink-muted); margin-top:2px;">${esc(optsId[oi])}</div>` : ""}
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          ${isAns ? `
+            <div class="feedback-banner ${isOk ? "is-ok" : "is-bad"}" style="margin-top:12px;">
+              ${isOk ? "✓ Jawaban Tepat!" : `✕ Jawaban Benar: ${"ABCD"[q.answer]}`}
+            </div>
+            ${qaText ? `<div class="quick-answer-box" style="margin-top:8px;"><strong>⚡ Jawaban Cepat:</strong> ${formatJpHtml(qaText)}</div>` : ""}
+            ${renderOptionBreakdownHtml ? renderOptionBreakdownHtml(q, picked, { clsPrefix: "opt-exp", showRomaji: state.showRomaji }) : ""}
+
+            <div class="choukai-transcript-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <strong>📜 Transkrip &amp; Terjemahan Audio</strong>
+                <button type="button" class="pill-btn" id="btnChoukaiToggleTrans">${showTrans ? "Sembunyikan" : "Tampilkan"}</button>
+              </div>
+              ${showTrans ? `
+                <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px;">
+                  ${(q.audioLines || []).map((line) => `
+                    <div class="dokkai-line-row">
+                      <div style="flex:1;">
+                        <div style="font-size:12px; font-weight:700; color:var(--color-ink-muted);">${formatJpHtml(line.speaker)}</div>
+                        <div class="kaiwa-jp">${formatJpHtml(line.jp)}</div>
+                        <div class="kaiwa-id">${esc(line.id)}</div>
+                      </div>
+                      ${ttsBtnHtml(line.jp, "tts-btn-sm", line.gender || "female", line.slot || 0, 1.0)}
+                    </div>
+                  `).join("")}
+                </div>
+              ` : ""}
+            </div>
+
+            <div style="margin-top:14px; display:flex; justify-content:space-between; gap:8px;">
+              ${state.choukaiIdx > 0 ? `<button type="button" class="btn-secondary" id="btnChoukaiPrev">← Sebelumnya</button>` : `<span></span>`}
+              <button type="button" class="btn-primary" id="btnChoukaiNext">${state.choukaiIdx + 1 < qs.length ? "Soal Berikutnya →" : "Lihat Hasil Choukai →"}</button>
+            </div>
+          ` : `
+            <div style="margin-top:12px; display:flex; justify-content:flex-start;">
+              ${state.choukaiIdx > 0 ? `<button type="button" class="btn-secondary" id="btnChoukaiPrev">← Sebelumnya</button>` : ""}
+            </div>
+          `}
+        </div>
+      </section>
+    `;
+
+    document.getElementById("btnChoukaiPlayAudio").addEventListener("click", () => {
+      if (state.choukaiPlaying) {
+        stopKaiwaPlayback(true);
+      } else {
+        state.choukaiPlaying = true;
+        renderChapterChoukai(ch);
+        playDesktopAudioLines(q.audioLines || [], () => {
+          if (state.view === "chapter" && state.selectedNum === ch.num && state.activeTab === "choukai") renderChapterChoukai(ch);
+        });
+      }
+    });
+    body.querySelectorAll("[data-ckrate]").forEach((b) => b.addEventListener("click", () => {
+      state.speechRate = Number(b.dataset.ckrate) === 0.75 ? 0.75 : 1.0;
+      persistPrefs();
+      renderChapterChoukai(ch);
+    }));
+    document.getElementById("btnChoukaiSwapVoice").addEventListener("click", () => {
+      state.voiceSwapGender = !state.voiceSwapGender;
+      persistPrefs();
+      renderChapterChoukai(ch);
+    });
+    body.querySelectorAll("[data-ckopt]").forEach((btn) => btn.addEventListener("click", () => {
+      if (Number.isInteger(state.choukaiAnswers[q.id])) return;
+      state.choukaiAnswers[q.id] = Number(btn.dataset.ckopt);
+      const doneNow = qs.every((item) => Number.isInteger(state.choukaiAnswers[item.id]));
+      if (doneNow) {
+        const right = qs.filter((item) => state.choukaiAnswers[item.id] === item.answer).length;
+        const pct = Math.round((right / Math.max(1, qs.length)) * 100);
+        const prev = prof.choukai[ch.num];
+        prof.choukai[ch.num] = {
+          correct: !prev || pct >= prev.bestPct ? right : prev.correct,
+          total: qs.length,
+          bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+          attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
+        };
+        recordProfileHistory(prof, { kind: "choukai", scope: `bab-${ch.num}`, label: `Choukai Bab ${ch.num}`, correct: right, total: qs.length, pct });
+        persistProfiles();
+        renderSidebar();
+      }
+      renderChapterChoukai(ch);
+    }));
+    const btnTrans = document.getElementById("btnChoukaiToggleTrans");
+    if (btnTrans) btnTrans.addEventListener("click", () => {
+      state.choukaiShowTranscript[q.id] = !showTrans;
+      renderChapterChoukai(ch);
+    });
+    const btnPrev = document.getElementById("btnChoukaiPrev");
+    if (btnPrev) btnPrev.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.choukaiIdx = Math.max(0, state.choukaiIdx - 1);
+      renderChapterChoukai(ch);
+    });
+    const btnNext = document.getElementById("btnChoukaiNext");
+    if (btnNext) btnNext.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.choukaiIdx += 1;
+      renderChapterChoukai(ch);
+    });
+  }
+
   // ===== MATERI PER BAB (TERMASUK MERGED BAB 17 UTUH + AUDIO TTS!) =====
   function renderChapterMateri(ch) {
     const body = document.getElementById("chapterBody");
@@ -2715,7 +3174,7 @@
 
   function fetchLazyAsset(cacheField, urlPath, rerenderFn) {
     if (state[cacheField]) return Promise.resolve(state[cacheField]);
-    const ver = ASSET_VERSION || "20261202-v40";
+    const ver = ASSET_VERSION || "20261203-v41";
     state.lazyLoadingKey = cacheField;
     state.lazyErrorMsg = "";
     return fetch(`${urlPath}?v=${ver}`)
@@ -3399,7 +3858,7 @@
     const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
     if (!strokes || !hasEngine) {
       if (!hasEngine) {
-        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v40"}`, "HanziWriter")
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261203-v41"}`, "HanziWriter")
           .then(() => { if (state.kanaTab === "tulis" && state.lazyKanaStrokes) renderKanaView(); })
           .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
       }
@@ -3854,7 +4313,7 @@
     const hasEngine = typeof window !== "undefined" && !!window.HanziWriter;
     if (!kData || !kStrokes || !hasEngine) {
       if (!hasEngine) {
-        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261202-v40"}`, "HanziWriter")
+        loadVendorScriptOnce(`./vendor/hanzi-writer.min.js?v=${ASSET_VERSION || "20261203-v41"}`, "HanziWriter")
           .then(() => { if (state.kanaTab === "kanji" && state.lazyKanjiKotoba && state.lazyKanjiStrokes) renderKanaView(); })
           .catch((err) => { state.lazyErrorMsg = err && err.message ? err.message : "Gagal memuat hanzi-writer"; renderKanaView(); });
       }
@@ -3874,6 +4333,427 @@
 
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
+    const catalog = buildCombinedN5KanjiCatalog(KANJI_CORE_DECK, kData);
+    const coreCount = catalog.filter((x) => x.priority === "core").length;
+    const extraCount = catalog.filter((x) => x.priority === "extra").length;
+    const kanjiReadMap = prof.kanaProgress.kanjiRead || {};
+    const readMasteredCount = Object.values(kanjiReadMap).filter((x) => x && x.mastered).length;
+    const kanjiSum = summarizeKanaProgress(prof);
+    const pickedSet = new Set(Array.isArray(state.kanjiSelectedChars) ? state.kanjiSelectedChars : []);
+
+    const subTabsHtml = `
+      <div class="kotoba-filter-row" style="margin-top:16px;">
+        <div class="kotoba-setting-pills">
+          <button type="button" class="filter-chip ${state.kanjiSubMode === "cards" ? "is-active" : ""}" data-kjmode="cards">
+            🎴 Kartu &amp; Referensi (${coreCount} Inti + ${extraCount} Opsional)
+          </button>
+          <button type="button" class="filter-chip ${state.kanjiSubMode === "quiz" ? "is-active" : ""}" data-kjmode="quiz">
+            ⚡ Kuis Baca &amp; Arti Kanji
+          </button>
+          <button type="button" class="filter-chip ${state.kanjiSubMode === "write" ? "is-active" : ""}" data-kjmode="write">
+            ✍️ Latihan Goresan (${catalog.length})
+          </button>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <span class="zone-pill zone-green">Tulis: ${kanjiSum.kanjiMastered}/${kData.totalUniqueKanji || catalog.length}</span>
+          <span class="zone-pill zone-neutral">Baca Hafal: ${readMasteredCount}</span>
+        </div>
+      </div>
+    `;
+
+    const bindCommonKanjiMode = () => {
+      body.querySelectorAll("[data-kjmode]").forEach((btn) => btn.addEventListener("click", () => {
+        state.kanjiSubMode = btn.dataset.kjmode;
+        if (state.kanjiSubMode !== "quiz") state.kanjiQuizActive = false;
+        renderKanaView();
+      }));
+    };
+
+    const getFilteredCatalog = () => catalog.filter((it) => {
+      if (state.kanjiPriorityFilter === "core" && it.priority !== "core") return false;
+      if (state.kanjiPriorityFilter === "extra" && it.priority !== "extra") return false;
+      if (state.kanjiBabFilter !== "all") {
+        const bNum = Number(state.kanjiBabFilter);
+        if (!Array.isArray(it.babs) ? it.bab !== bNum : !it.babs.includes(bNum)) return false;
+      }
+      if (state.kanjiSearch.trim()) {
+        const q = state.kanjiSearch.trim().toLowerCase();
+        const hay = `${it.kanji} ${it.on} ${it.kun} ${it.arti} ${it.primaryWord} ${it.primaryReading}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const launchDesktopKanjiQuiz = (poolItems) => {
+      const generated = buildN5KanjiQuizDeck(poolItems, catalog, state.kanjiQuizType, state.kanjiQuizCount);
+      if (!generated.length) return;
+      state.kanjiSubMode = "quiz";
+      state.kanjiQuizDeck = generated;
+      state.kanjiQuizIdx = 0;
+      state.kanjiQuizPicked = null;
+      state.kanjiQuizCorrect = 0;
+      state.kanjiQuizActive = true;
+      renderKanaView();
+    };
+
+    if (state.kanjiSubMode === "cards") {
+      const filtered = getFilteredCatalog();
+      body.innerHTML = `
+        ${subTabsHtml}
+        <section class="grammar-card" style="margin-top:12px;">
+          <div class="kotoba-filter-row" style="margin-top:0;">
+            <div class="kotoba-setting-pills">
+              <button type="button" class="filter-chip ${state.kanjiPriorityFilter === "core" ? "is-active" : ""}" data-kjprio="core">
+                🎯 Inti JLPT N5 (${coreCount})
+              </button>
+              <button type="button" class="filter-chip ${state.kanjiPriorityFilter === "extra" ? "is-active" : ""}" data-kjprio="extra">
+                📚 Referensi Opsional · Non-Prioritas N5 (${extraCount} · Bantu N4)
+              </button>
+              <button type="button" class="filter-chip ${state.kanjiPriorityFilter === "all" ? "is-active" : ""}" data-kjprio="all">
+                🌐 Semua (${catalog.length})
+              </button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <select class="select-input" id="selKanjiBabFilter" aria-label="Filter Bab Kanji">
+                <option value="all" ${state.kanjiBabFilter === "all" ? "selected" : ""}>Semua Bab (1–25)</option>
+                ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => `<option value="${n}" ${String(state.kanjiBabFilter) === String(n) ? "selected" : ""}>Bab ${n}</option>`).join("")}
+              </select>
+              <input type="text" class="text-input" id="inpKanjiSearch" placeholder="Cari kanji / arti / bacaan..." value="${esc(state.kanjiSearch)}" style="min-width:190px;">
+            </div>
+          </div>
+
+          <div class="kanji-pick-tray">
+            <span>
+              <strong>Pilihan Kuis Manual:</strong> ${pickedSet.size} kanji dipilih
+              ${pickedSet.size > 0 ? `(${Array.from(pickedSet).slice(0, 12).join(" ")}${pickedSet.size > 12 ? "…" : ""})` : "— centang kanji di bawah (termasuk Referensi Non-Prioritas N5) bila ingin diuji khusus"}
+            </span>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${pickedSet.size > 0 ? `<button type="button" class="btn-primary" id="btnKanjiStartCustomQuiz">⚡ Uji ${pickedSet.size} Kanji Terpilih</button>` : ""}
+              ${filtered.length > 0 ? `<button type="button" class="btn-secondary" id="btnKanjiStartFilteredQuiz">🎯 Uji Filter Ini (${filtered.length})</button>` : ""}
+              ${pickedSet.size > 0 ? `<button type="button" class="pill-btn" id="btnKanjiClearPick">✕ Bersihkan</button>` : ""}
+            </div>
+          </div>
+
+          <div class="kanji-deck-grid">
+            ${filtered.length === 0 ? `<p style="margin:8px 0;">Tidak ada Kanji yang cocok dengan filter ini.</p>` : filtered.map((it) => {
+              const isPicked = pickedSet.has(it.kanji);
+              const isReadDone = kanjiReadMap[it.kanji] && kanjiReadMap[it.kanji].mastered;
+              return `
+                <article class="kanji-deck-card ${isPicked ? "is-picked" : ""}">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="display:flex; gap:10px; align-items:center;">
+                      <span class="jp" style="font-size:32px; font-weight:800; line-height:1;">${esc(it.kanji)}</span>
+                      <div>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                          <span class="zone-pill ${it.priority === "core" ? "zone-green" : "zone-amber"}">${it.priority === "core" ? "🎯 Inti N5" : "📚 Referensi Opsional"}</span>
+                          <span class="zone-pill zone-neutral">Bab ${it.bab}</span>
+                          ${isReadDone ? `<span class="zone-pill zone-green">✓ Hafal</span>` : ""}
+                        </div>
+                        <div style="font-size:13.5px; font-weight:700; margin-top:4px;">${esc(it.arti)}</div>
+                      </div>
+                    </div>
+                    <button type="button" class="pill-btn" data-speak="${esc(it.primaryReading || it.kanji)}">🔊</button>
+                  </div>
+
+                  <div style="font-size:12.5px; color:var(--color-ink-muted);">
+                    ${it.priority === "core"
+                      ? `<strong>On:</strong> <span class="jp">${esc(it.on || "—")}</span> · <strong>Kun:</strong> <span class="jp">${esc(it.kun || "—")}</span>`
+                      : `<strong>Bacaan Utama:</strong> <span class="jp">${esc(it.primaryWord)} (${esc(it.primaryReading)})</span>`
+                    }
+                  </div>
+
+                  ${(it.examples || []).slice(0, 2).map((ex) => `
+                    <div style="font-size:12.5px; display:flex; justify-content:space-between; gap:6px; align-items:center; background:var(--color-paper); padding:4px 8px; border-radius:8px;">
+                      <span><strong class="jp">${formatJpHtml(ex.jp)}</strong> · ${esc(ex.romaji || "")} = ${esc(ex.arti || "")}</span>
+                      <button type="button" class="pill-btn" style="padding:2px 6px; font-size:11px;" data-speak="${esc(ex.jp || ex.kana || "")}">🔊</button>
+                    </div>
+                  `).join("")}
+
+                  <div style="display:flex; gap:6px; margin-top:auto; padding-top:4px;">
+                    <button type="button" class="pill-btn ${isPicked ? "pill-btn-accent" : ""}" style="flex:1;" data-kjpick="${esc(it.kanji)}">
+                      ${isPicked ? "✓ Dipilih untuk Kuis" : "+ Pilih Kuis"}
+                    </button>
+                    <button type="button" class="pill-btn" data-kjwrite="${esc(it.kanji)}">✍️ Goresan</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `;
+
+      bindCommonKanjiMode();
+      body.querySelectorAll("[data-kjprio]").forEach((btn) => btn.addEventListener("click", () => {
+        state.kanjiPriorityFilter = btn.dataset.kjprio;
+        renderKanaView();
+      }));
+      const selBab = document.getElementById("selKanjiBabFilter");
+      if (selBab) selBab.addEventListener("change", () => {
+        state.kanjiBabFilter = selBab.value;
+        renderKanaView();
+      });
+      const inpS = document.getElementById("inpKanjiSearch");
+      if (inpS) inpS.addEventListener("input", () => {
+        state.kanjiSearch = inpS.value;
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-kjpick]").forEach((btn) => btn.addEventListener("click", () => {
+        const ch = btn.dataset.kjpick;
+        const cur = new Set(Array.isArray(state.kanjiSelectedChars) ? state.kanjiSelectedChars : []);
+        if (cur.has(ch)) cur.delete(ch);
+        else cur.add(ch);
+        state.kanjiSelectedChars = Array.from(cur);
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-kjwrite]").forEach((btn) => btn.addEventListener("click", () => {
+        const ch = btn.dataset.kjwrite;
+        const entry = catalog.find((x) => x.kanji === ch);
+        if (entry) {
+          state.kanjiBab = entry.bab || 1;
+          const bWords = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
+          const matchW = bWords.find((w) => Array.isArray(w.chars) && w.chars.includes(ch));
+          if (matchW) state.kanjiWordId = matchW.id;
+        }
+        state.kanjiChar = ch;
+        state.kanjiSubMode = "write";
+        renderKanaView();
+      }));
+      const btnCustomQ = document.getElementById("btnKanjiStartCustomQuiz");
+      if (btnCustomQ) btnCustomQ.addEventListener("click", () => {
+        state.kanjiQuizScope = "custom";
+        launchDesktopKanjiQuiz(catalog.filter((it) => pickedSet.has(it.kanji)));
+      });
+      const btnFiltQ = document.getElementById("btnKanjiStartFilteredQuiz");
+      if (btnFiltQ) btnFiltQ.addEventListener("click", () => {
+        state.kanjiQuizScope = state.kanjiPriorityFilter;
+        launchDesktopKanjiQuiz(filtered);
+      });
+      const btnClr = document.getElementById("btnKanjiClearPick");
+      if (btnClr) btnClr.addEventListener("click", () => {
+        state.kanjiSelectedChars = [];
+        renderKanaView();
+      });
+      return;
+    }
+
+    if (state.kanjiSubMode === "quiz") {
+      if (!state.kanjiQuizActive) {
+        const scopeItems = state.kanjiQuizScope === "core"
+          ? catalog.filter((x) => x.priority === "core")
+          : state.kanjiQuizScope === "extra"
+          ? catalog.filter((x) => x.priority === "extra")
+          : state.kanjiQuizScope === "custom"
+          ? catalog.filter((x) => pickedSet.has(x.kanji))
+          : catalog;
+        const customBrowsePool = getFilteredCatalog();
+
+        body.innerHTML = `
+          ${subTabsHtml}
+          <section class="grammar-card" style="margin-top:12px;">
+            <h2 class="study-section-title" style="margin:0 0 8px;">⚡ Konfigurasi Kuis Baca &amp; Arti Kanji N5</h2>
+            <p class="section-sub" style="margin:0 0 12px;">
+              Uji <strong>${coreCount} Kanji Inti JLPT N5</strong> atau pilih opsional <strong>${extraCount} Kanji Referensi Non-Prioritas</strong> (atau pilih kanji mana saja secara manual).
+            </p>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">1. Sumber Pool Kanji:</div>
+                <div class="kotoba-setting-pills">
+                  <button type="button" class="filter-chip ${state.kanjiQuizScope === "core" ? "is-active" : ""}" data-kjscope="core">🎯 Inti JLPT N5 (${coreCount})</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizScope === "extra" ? "is-active" : ""}" data-kjscope="extra">📚 Referensi Non-Prioritas (${extraCount})</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizScope === "all" ? "is-active" : ""}" data-kjscope="all">🌐 Semua (${catalog.length})</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizScope === "custom" ? "is-active" : ""}" data-kjscope="custom">✅ Pilihan Manual (${pickedSet.size})</button>
+                </div>
+              </div>
+
+              ${state.kanjiQuizScope === "custom" ? `
+                <div class="kanji-pick-tray" style="flex-direction:column; align-items:stretch;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <strong>Centang Kanji yang Ingin Diuji (${pickedSet.size} dipilih):</strong>
+                    <div class="kotoba-setting-pills">
+                      <button type="button" class="pill-btn ${state.kanjiPriorityFilter === "core" ? "pill-btn-accent" : ""}" data-kjprio="core">Inti (${coreCount})</button>
+                      <button type="button" class="pill-btn ${state.kanjiPriorityFilter === "extra" ? "pill-btn-accent" : ""}" data-kjprio="extra">Referensi (${extraCount})</button>
+                      <button type="button" class="pill-btn ${state.kanjiPriorityFilter === "all" ? "pill-btn-accent" : ""}" data-kjprio="all">Semua</button>
+                      ${pickedSet.size > 0 ? `<button type="button" class="pill-btn" id="btnKanjiQuizClearPick">✕ Bersihkan</button>` : ""}
+                    </div>
+                  </div>
+                  <div class="town-char-chips" style="max-height:190px; overflow:auto; padding:4px 0;">
+                    ${customBrowsePool.map((it) => `
+                      <button type="button" class="town-char-chip ${pickedSet.has(it.kanji) ? "is-picked" : ""}" data-kjpick="${esc(it.kanji)}" title="${esc(it.arti)} (${it.priorityLabel})">
+                        ${esc(it.kanji)}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">2. Tipe Pertanyaan:</div>
+                <div class="kotoba-setting-pills">
+                  <button type="button" class="filter-chip ${state.kanjiQuizType === "mix" ? "is-active" : ""}" data-kjtype="mix">🔀 Campur</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizType === "read" ? "is-active" : ""}" data-kjtype="read">🗣️ Baca Kanji (On/Kun)</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizType === "meaning" ? "is-active" : ""}" data-kjtype="meaning">📖 Arti Kanji</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizType === "jukugo" ? "is-active" : ""}" data-kjtype="jukugo">🧩 Baca Kata / Jukugo</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">3. Jumlah Soal (Pool Aktif: ${scopeItems.length} Kanji):</div>
+                <div class="kotoba-setting-pills">
+                  <button type="button" class="filter-chip ${state.kanjiQuizCount === "10" ? "is-active" : ""}" data-kjcnt="10">10 Soal</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizCount === "20" ? "is-active" : ""}" data-kjcnt="20">20 Soal</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizCount === "all" ? "is-active" : ""}" data-kjcnt="all">Semua (${scopeItems.length})</button>
+                </div>
+              </div>
+
+              <div>
+                <button type="button" class="btn-primary" id="btnKanjiQuizLaunch" ${scopeItems.length === 0 ? "disabled" : ""}>
+                  🚀 Mulai Kuis Kanji (${scopeItems.length === 0 ? "Pilih Minimal 1 Kanji" : `${state.kanjiQuizCount === "all" ? scopeItems.length : Math.min(Number(state.kanjiQuizCount), scopeItems.length)} Soal`})
+                </button>
+              </div>
+            </div>
+          </section>
+        `;
+
+        bindCommonKanjiMode();
+        body.querySelectorAll("[data-kjscope]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiQuizScope = btn.dataset.kjscope;
+          renderKanaView();
+        }));
+        body.querySelectorAll("[data-kjprio]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiPriorityFilter = btn.dataset.kjprio;
+          renderKanaView();
+        }));
+        body.querySelectorAll("[data-kjpick]").forEach((btn) => btn.addEventListener("click", () => {
+          const ch = btn.dataset.kjpick;
+          const cur = new Set(Array.isArray(state.kanjiSelectedChars) ? state.kanjiSelectedChars : []);
+          if (cur.has(ch)) cur.delete(ch);
+          else cur.add(ch);
+          state.kanjiSelectedChars = Array.from(cur);
+          renderKanaView();
+        }));
+        const btnQClr = document.getElementById("btnKanjiQuizClearPick");
+        if (btnQClr) btnQClr.addEventListener("click", () => { state.kanjiSelectedChars = []; renderKanaView(); });
+        body.querySelectorAll("[data-kjtype]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiQuizType = btn.dataset.kjtype;
+          renderKanaView();
+        }));
+        body.querySelectorAll("[data-kjcnt]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiQuizCount = btn.dataset.kjcnt;
+          renderKanaView();
+        }));
+        document.getElementById("btnKanjiQuizLaunch").addEventListener("click", () => launchDesktopKanjiQuiz(scopeItems));
+        return;
+      }
+
+      const deck = state.kanjiQuizDeck || [];
+      const total = deck.length;
+      if (state.kanjiQuizIdx >= total) {
+        const pct = total > 0 ? Math.round((state.kanjiQuizCorrect / total) * 100) : 0;
+        body.innerHTML = `
+          ${subTabsHtml}
+          <div class="result-card" style="margin-top:12px;">
+            <p class="eyebrow">HASIL KUIS BACA &amp; ARTI KANJI</p>
+            <div class="result-score">${state.kanjiQuizCorrect} / ${total} (${pct}%)</div>
+            <p class="result-msg">Progres penguasaan bacaan tiap Kanji telah dicatat ke profil &amp; Statistik.</p>
+            <div class="result-actions">
+              <button type="button" class="btn-primary" id="btnKanjiQuizAgain">🔄 Kuis Ulang</button>
+              <button type="button" class="btn-secondary" id="btnKanjiQuizBackCfg">⚙️ Ubah Pool / Pengaturan</button>
+            </div>
+          </div>
+        `;
+        bindCommonKanjiMode();
+        document.getElementById("btnKanjiQuizAgain").addEventListener("click", () => {
+          state.kanjiQuizActive = false;
+          const pool = state.kanjiQuizScope === "core"
+            ? catalog.filter((x) => x.priority === "core")
+            : state.kanjiQuizScope === "extra"
+            ? catalog.filter((x) => x.priority === "extra")
+            : state.kanjiQuizScope === "custom"
+            ? catalog.filter((x) => pickedSet.has(x.kanji))
+            : catalog;
+          launchDesktopKanjiQuiz(pool.length > 0 ? pool : catalog);
+        });
+        document.getElementById("btnKanjiQuizBackCfg").addEventListener("click", () => {
+          state.kanjiQuizActive = false;
+          renderKanaView();
+        });
+        return;
+      }
+
+      const q = deck[state.kanjiQuizIdx];
+      const answered = state.kanjiQuizPicked !== null;
+      const isOk = answered && state.kanjiQuizPicked === q.answer;
+      body.innerHTML = `
+        ${subTabsHtml}
+        <article class="quiz-card" style="margin-top:12px;">
+          <div class="quiz-progress-row">
+            <span>Soal ${state.kanjiQuizIdx + 1} / ${total} · Benar: ${state.kanjiQuizCorrect}</span>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="zone-pill ${q.priority === "core" ? "zone-green" : "zone-amber"}">${esc(q.priorityLabel)}</span>
+              <button type="button" class="pill-btn" id="btnKanjiQuizExit">← Kembali</button>
+            </div>
+          </div>
+          <div style="text-align:center; padding:18px 8px;">
+            <div class="jp" style="font-size:48px; font-weight:800; line-height:1.15;">${esc(q.promptJp)}</div>
+            <p class="section-sub" style="margin:6px 0 0;">${esc(q.promptSub)}</p>
+            ${answered ? `<button type="button" class="pill-btn" style="margin-top:8px;" data-speak="${esc(q.speakText || q.kanji)}">🔊 Dengarkan</button>` : ""}
+          </div>
+          <div class="options-grid">
+            ${(q.options || []).map((opt, oi) => {
+              let cls = "option-btn";
+              if (answered) {
+                if (oi === q.answer) cls += " is-correct";
+                else if (oi === state.kanjiQuizPicked) cls += " is-wrong";
+              }
+              return `<button type="button" class="${cls}" data-kjqopt="${oi}" ${answered ? "disabled" : ""}><span class="opt-letter">${"ABCD"[oi]}</span><span class="jp">${esc(opt)}</span></button>`;
+            }).join("")}
+          </div>
+          ${answered ? `
+            <div class="feedback-banner ${isOk ? "is-ok" : "is-bad"}" style="margin-top:12px;">
+              ${isOk ? "✓ Tepat!" : `✕ Kurang tepat · Jawaban: ${esc(q.options[q.answer])}`}
+            </div>
+            <div class="quick-answer-box" style="margin-top:8px;">💡 ${esc(q.explain)}</div>
+            <div style="margin-top:12px; display:flex; justify-content:flex-end;">
+              <button type="button" class="btn-primary" id="btnKanjiQuizNext">${state.kanjiQuizIdx + 1 < total ? "Soal Berikutnya →" : "Lihat Hasil →"}</button>
+            </div>
+          ` : ""}
+        </article>
+      `;
+
+      bindCommonKanjiMode();
+      document.getElementById("btnKanjiQuizExit").addEventListener("click", () => {
+        state.kanjiQuizActive = false;
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-kjqopt]").forEach((btn) => btn.addEventListener("click", () => {
+        if (state.kanjiQuizPicked !== null) return;
+        const pick = Number(btn.dataset.kjqopt);
+        const ok = pick === q.answer;
+        state.kanjiQuizPicked = pick;
+        if (ok) state.kanjiQuizCorrect += 1;
+        recordKanjiReadProgress(prof, q.kanji, ok);
+        if (state.kanjiQuizIdx + 1 >= total) {
+          recordProfileHistory(prof, {
+            kind: "kanji_read",
+            scope: state.kanjiQuizScope,
+            label: `Kuis Kanji (${state.kanjiQuizScope === "extra" ? "Referensi" : state.kanjiQuizScope === "custom" ? "Pilihan" : "Inti"})`,
+            correct: state.kanjiQuizCorrect,
+            total
+          });
+        }
+        persistProfiles();
+        renderKanaView();
+      }));
+      const btnNext = document.getElementById("btnKanjiQuizNext");
+      if (btnNext) btnNext.addEventListener("click", () => {
+        state.kanjiQuizIdx += 1;
+        state.kanjiQuizPicked = null;
+        renderKanaView();
+      });
+      return;
+    }
+
     const words = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
     let activeWord = words.find((w) => w.id === state.kanjiWordId) || words[0] || null;
     if (activeWord) {
@@ -3884,10 +4764,10 @@
       }
     }
     const masteredKanji = prof.kanaProgress.writtenKanji || {};
-    const kanjiSum = summarizeKanaProgress(prof);
 
     body.innerHTML = `
-      <div class="kotoba-filter-row" style="margin-top:16px;">
+      ${subTabsHtml}
+      <div class="kotoba-filter-row" style="margin-top:12px;">
         <div class="kotoba-setting-pills" style="flex-wrap:wrap;">
           ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => `
             <button type="button" class="filter-chip ${state.kanjiBab === n ? "is-active" : ""}" data-kbab="${n}">Bab ${n}</button>
@@ -3979,6 +4859,7 @@
       state.kanjiOutline = !state.kanjiOutline;
       renderKanaView();
     });
+    bindCommonKanjiMode();
 
     body.querySelectorAll("[data-kbab]").forEach((btn) => btn.addEventListener("click", () => {
       state.kanjiBab = Number(btn.dataset.kbab) || 1;
@@ -8070,6 +8951,9 @@
     const kanaSum = typeof summarizeKanaProgress === "function"
       ? summarizeKanaProgress(prof)
       : { hiraMastered: 0, kataMastered: 0, kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
+    const dokkaiDone = Object.values(prof.dokkai || {}).filter((x) => x && x.bestPct >= 75).length;
+    const choukaiDone = Object.values(prof.choukai || {}).filter((x) => x && x.bestPct >= 75).length;
+    const kanjiReadMastered = Object.values((prof.kanaProgress && prof.kanaProgress.kanjiRead) || {}).filter((x) => x && x.mastered).length;
     const filteredHistory = state.statsFilterKind === "all"
       ? history
       : history.filter((h) => h.kind === state.statsFilterKind);
@@ -8092,7 +8976,9 @@
         <div class="stats-kpi-card"><div class="stats-kpi-val">${(prof.mensetsu.practicedIds || []).length}/33</div><div class="stats-kpi-lbl">Mensetsu Dilatih</div></div>
         <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.hiraMastered}/46 · ${kanaSum.kataMastered}/46</div><div class="stats-kpi-lbl">Tulis Hira · Kata Hafal</div></div>
         <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.townDone}/16 · Baca ${kanaSum.readingDone}/5</div><div class="stats-kpi-lbl">Kana Town · Baca 10</div></div>
-        <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.kanjiMastered}</div><div class="stats-kpi-lbl">Kanji Kotoba Dikuasai</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.kanjiMastered} · Baca ${kanjiReadMastered}</div><div class="stats-kpi-lbl">Kanji Kotoba Dikuasai</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${dokkaiDone}/25</div><div class="stats-kpi-lbl">Dokkai Tuntas (≥75%)</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${choukaiDone}/25</div><div class="stats-kpi-lbl">Choukai Tuntas (≥75%)</div></div>
       </div>
 
       <article class="grammar-card" style="margin-bottom:18px;">
@@ -8535,7 +9421,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261202-v40").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261203-v41").catch(() => {});
       });
     }
   }

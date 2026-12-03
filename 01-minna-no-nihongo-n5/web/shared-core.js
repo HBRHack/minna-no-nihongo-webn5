@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261202-v40";
+  const ASSET_VERSION = "20261203-v41";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -150,6 +150,12 @@
     if (!prof.kaiwa || typeof prof.kaiwa !== "object" || Array.isArray(prof.kaiwa)) {
       prof.kaiwa = {};
     }
+    if (!prof.choukai || typeof prof.choukai !== "object" || Array.isArray(prof.choukai)) {
+      prof.choukai = {};
+    }
+    if (!prof.dokkai || typeof prof.dokkai !== "object" || Array.isArray(prof.dokkai)) {
+      prof.dokkai = {};
+    }
     if (!prof.mensetsu || typeof prof.mensetsu !== "object" || Array.isArray(prof.mensetsu)) {
       prof.mensetsu = { practicedIds: [], quizBest: null };
     } else {
@@ -157,10 +163,11 @@
       if (prof.mensetsu.quizBest === undefined) prof.mensetsu.quizBest = null;
     }
     if (!prof.kanaProgress || typeof prof.kanaProgress !== "object" || Array.isArray(prof.kanaProgress)) {
-      prof.kanaProgress = { writtenKana: {}, writtenKanji: {}, townPos: {}, readingDone: {} };
+      prof.kanaProgress = { writtenKana: {}, writtenKanji: {}, kanjiRead: {}, townPos: {}, readingDone: {} };
     } else {
       if (!prof.kanaProgress.writtenKana || typeof prof.kanaProgress.writtenKana !== "object") prof.kanaProgress.writtenKana = {};
       if (!prof.kanaProgress.writtenKanji || typeof prof.kanaProgress.writtenKanji !== "object") prof.kanaProgress.writtenKanji = {};
+      if (!prof.kanaProgress.kanjiRead || typeof prof.kanaProgress.kanjiRead !== "object") prof.kanaProgress.kanjiRead = {};
       if (!prof.kanaProgress.townPos || typeof prof.kanaProgress.townPos !== "object") prof.kanaProgress.townPos = {};
       if (!prof.kanaProgress.readingDone || typeof prof.kanaProgress.readingDone !== "object") prof.kanaProgress.readingDone = {};
     }
@@ -726,6 +733,245 @@
     ].filter((g) => g.chars.length > 0);
   }
 
+  function stripFuriganaBracketWords(jpStr) {
+    return String(jpStr || "").replace(/\[[^\]]*\]/g, "").trim();
+  }
+
+  function extractFuriganaReading(jpStr) {
+    const raw = String(jpStr || "").trim();
+    if (!raw) return "";
+    // Convert e.g. 日本[にほん] -> にほん, or 生[い]きる -> いきる
+    return raw.replace(/([\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー・]+)\]/g, "$2").trim();
+  }
+
+  function trimConciseMeaning(rawArti) {
+    const cleaned = String(rawArti || "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").trim();
+    const firstPart = cleaned.split(/[;/]/)[0].trim();
+    return firstPart.length > 56 ? `${firstPart.slice(0, 53).trim()}…` : firstPart || cleaned;
+  }
+
+  function buildCombinedN5KanjiCatalog(coreDeck, kanjiKotobaJson) {
+    const coreArr = Array.isArray(coreDeck) ? coreDeck : [];
+    const kotobaByBab = (kanjiKotobaJson && kanjiKotobaJson.byBab) || {};
+    const wordsByChar = {};
+    const babsByChar = {};
+
+    Object.keys(kotobaByBab).sort((a, b) => Number(a) - Number(b)).forEach((babKey) => {
+      const babNum = Number(babKey);
+      const list = Array.isArray(kotobaByBab[babKey]) ? kotobaByBab[babKey] : [];
+      list.forEach((w) => {
+        const chars = Array.isArray(w.chars) ? w.chars : [];
+        chars.forEach((ch) => {
+          if (!wordsByChar[ch]) wordsByChar[ch] = [];
+          if (!wordsByChar[ch].some((x) => x.kanji === w.kanji && x.kana === w.kana)) {
+            wordsByChar[ch].push({
+              bab: babNum,
+              kanji: w.kanji,
+              kana: stripKotobaMeta(w.kana),
+              rawKana: w.kana,
+              romaji: w.romaji || "",
+              arti: w.arti || ""
+            });
+          }
+          if (!babsByChar[ch]) babsByChar[ch] = new Set();
+          if (Number.isFinite(babNum) && babNum > 0) babsByChar[ch].add(babNum);
+        });
+      });
+    });
+
+    const coreMap = new Map();
+    const out = [];
+
+    coreArr.forEach((entry) => {
+      if (!entry || !entry.kanji || coreMap.has(entry.kanji)) return;
+      coreMap.set(entry.kanji, true);
+      const matchedWords = wordsByChar[entry.kanji] || [];
+      const babsSet = new Set([Number(entry.bab) || 1]);
+      if (babsByChar[entry.kanji]) babsByChar[entry.kanji].forEach((b) => babsSet.add(b));
+      const exList = Array.isArray(entry.examples) ? entry.examples : [];
+      const readingParts = [entry.kun, entry.on].filter((s) => typeof s === "string" && s.trim());
+      out.push({
+        id: entry.id || `kn5_core_${entry.kanji}`,
+        bab: Number(entry.bab) || 1,
+        babs: Array.from(babsSet).sort((a, b) => a - b),
+        kanji: entry.kanji,
+        priority: "core",
+        priorityLabel: "Inti JLPT N5",
+        on: entry.on || "",
+        kun: entry.kun || "",
+        arti: entry.arti || "",
+        readingSummary: readingParts.join(" · "),
+        primaryWord: exList[0] ? stripFuriganaBracketWords(exList[0].jp) : entry.kanji,
+        primaryReading: exList[0] ? extractFuriganaReading(exList[0].jp) : (entry.kun || entry.on || ""),
+        examples: exList,
+        kotobaWords: matchedWords.slice(0, 6)
+      });
+    });
+
+    const uniqueAll = Array.isArray(kanjiKotobaJson && kanjiKotobaJson.uniqueKanji)
+      ? kanjiKotobaJson.uniqueKanji
+      : Object.keys(wordsByChar);
+
+    uniqueAll.forEach((ch) => {
+      if (!ch || coreMap.has(ch)) return;
+      const wList = wordsByChar[ch] || [];
+      const babs = babsByChar[ch] ? Array.from(babsByChar[ch]).sort((a, b) => a - b) : [1];
+      const primary = wList[0] || { bab: babs[0] || 1, kanji: ch, kana: "", romaji: "", arti: "Kosakata Bab Minna" };
+      const primaryWordClean = stripKotobaMeta(primary.kanji || ch).split(/[（(]/)[0].trim() || primary.kanji || ch;
+      const primaryKana = String(primary.kana || "").split(/[（(／/]/)[0].trim();
+      const conciseArti = trimConciseMeaning(primary.arti);
+      out.push({
+        id: `kn5_ref_${ch}`,
+        bab: primary.bab || babs[0] || 1,
+        babs,
+        kanji: ch,
+        priority: "extra",
+        priorityLabel: "Referensi · Non-Prioritas N5",
+        on: "",
+        kun: "",
+        arti: conciseArti,
+        readingSummary: primaryKana,
+        primaryWord: primaryWordClean,
+        primaryReading: primaryKana,
+        examples: wList.slice(0, 3).map((w) => ({
+          jp: w.kanji,
+          kana: String(w.kana || "").split(/[（(]/)[0].trim(),
+          romaji: w.romaji || "",
+          arti: trimConciseMeaning(w.arti)
+        })),
+        kotobaWords: wList.slice(0, 6)
+      });
+    });
+
+    return out;
+  }
+
+  function recordKanjiReadProgress(prof, kanjiChar, isCorrect) {
+    if (!prof || !kanjiChar) return null;
+    ensureExtendedProfileFields(prof);
+    const cur = prof.kanaProgress.kanjiRead[kanjiChar] || { attempts: 0, correct: 0, mastered: false };
+    cur.attempts = (Number(cur.attempts) || 0) + 1;
+    if (isCorrect) cur.correct = (Number(cur.correct) || 0) + 1;
+    cur.mastered = cur.correct >= 2 || Boolean(cur.mastered && isCorrect);
+    prof.kanaProgress.kanjiRead[kanjiChar] = cur;
+    return cur;
+  }
+
+  function pickDistinctStrings(correctStr, candidatePool, targetCount) {
+    const cleanCorrect = String(correctStr || "").trim();
+    const out = [cleanCorrect];
+    const seen = new Set([cleanCorrect.toLowerCase()]);
+    for (const c of shuffleCopy(candidatePool)) {
+      const s = String(c || "").trim();
+      if (!s || seen.has(s.toLowerCase())) continue;
+      seen.add(s.toLowerCase());
+      out.push(s);
+      if (out.length >= targetCount) break;
+    }
+    return out;
+  }
+
+  function buildN5KanjiQuizDeck(poolItems, fullCatalog, quizMode, count) {
+    const pool = Array.isArray(poolItems) ? poolItems.filter(Boolean) : [];
+    const catalog = Array.isArray(fullCatalog) && fullCatalog.length > 0 ? fullCatalog : pool;
+    if (!pool.length) return [];
+
+    const limit = count === "all" ? pool.length : Math.min(pool.length, Math.max(1, Number(count) || 10));
+    const chosen = shuffleCopy(pool).slice(0, limit);
+    const modeCycle = ["read", "meaning", "jukugo"];
+
+    const allReadings = catalog.map((it) => it.readingSummary || it.primaryReading).filter(Boolean);
+    const allWordReadings = catalog.flatMap((it) => {
+      const arr = [];
+      if (it.primaryReading) arr.push(it.primaryReading);
+      (it.examples || []).forEach((ex) => {
+        const r = ex.kana || extractFuriganaReading(ex.jp);
+        if (r) arr.push(r);
+      });
+      return arr;
+    }).filter(Boolean);
+    const allMeanings = catalog.map((it) => it.arti).filter(Boolean);
+
+    return chosen.map((item, idx) => {
+      const targetMode = quizMode === "mix" ? modeCycle[idx % modeCycle.length] : quizMode;
+      let qType = targetMode;
+      let promptJp = item.kanji;
+      let promptSub = "";
+      let speakText = item.primaryReading || item.kanji;
+      let correctOpt = "";
+      let distractorPool = [];
+      let explain = "";
+
+      if (qType === "jukugo" && Array.isArray(item.examples) && item.examples.length > 0) {
+        const ex = item.examples[idx % item.examples.length];
+        const bareWord = stripFuriganaBracketWords(ex.jp) || item.primaryWord || item.kanji;
+        const exRead = ex.kana || extractFuriganaReading(ex.jp) || item.primaryReading;
+        if (exRead && bareWord) {
+          promptJp = bareWord;
+          promptSub = `Bab ${item.bab} · Apa cara baca kosakata/jukugo ini? (${ex.arti || item.arti})`;
+          speakText = exRead;
+          correctOpt = exRead;
+          distractorPool = allWordReadings;
+          explain = `${bareWord} dibaca 「${exRead}」 (${ex.arti || item.arti}).`;
+        } else {
+          qType = "read";
+        }
+      } else if (qType === "jukugo") {
+        qType = "read";
+      }
+
+      if (qType === "meaning") {
+        if (item.priority === "extra" && item.primaryWord && item.primaryWord !== item.kanji) {
+          promptJp = `${item.kanji} (${item.primaryWord})`;
+          promptSub = `Referensi Bab ${item.bab} · Apa arti kanji / kata ini?`;
+        } else {
+          promptJp = item.kanji;
+          promptSub = `Inti N5 Bab ${item.bab} · Apa arti kanji ini?`;
+        }
+        correctOpt = item.arti || "—";
+        distractorPool = allMeanings;
+        explain = `${item.kanji} berarti 「${item.arti}」${item.readingSummary ? ` (bacaan: ${item.readingSummary})` : ""}.`;
+      } else if (qType === "read") {
+        if (item.priority === "extra") {
+          const wShow = item.primaryWord || item.kanji;
+          promptJp = wShow;
+          promptSub = `Referensi Bab ${item.bab} (${item.kanji}) · Apa cara baca kata ini?`;
+          correctOpt = item.primaryReading || item.readingSummary || "—";
+          distractorPool = allWordReadings;
+          speakText = item.primaryReading || wShow;
+          explain = `${wShow} (kanji ${item.kanji}) dibaca 「${correctOpt}」 = ${item.arti}.`;
+        } else {
+          promptJp = item.kanji;
+          promptSub = `Inti N5 Bab ${item.bab} · Apa On/Kun kanji ini?`;
+          correctOpt = item.readingSummary || item.primaryReading || "—";
+          distractorPool = allReadings;
+          speakText = item.primaryReading || item.kanji;
+          explain = `Kanji ${item.kanji} (${item.arti}): On [${item.on || "—"}] / Kun [${item.kun || "—"}].`;
+        }
+      }
+
+      const rawOptions = pickDistinctStrings(correctOpt, distractorPool, 4);
+      const shuffledOptions = shuffleCopy(rawOptions);
+      const answerIdx = shuffledOptions.indexOf(correctOpt);
+
+      return {
+        id: `kq_${item.id}_${idx}`,
+        kanji: item.kanji,
+        priority: item.priority,
+        priorityLabel: item.priorityLabel,
+        bab: item.bab,
+        qType,
+        promptJp,
+        promptSub,
+        speakText,
+        options: shuffledOptions,
+        answer: Math.max(0, answerIdx),
+        explain,
+        quickAnswer: explain
+      };
+    });
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
@@ -773,6 +1019,11 @@
     buildCustomTownPool,
     buildLoopedDeck,
     queueRequeueItem,
-    getKanaRowGroups
+    getKanaRowGroups,
+    stripFuriganaBracketWords,
+    extractFuriganaReading,
+    buildCombinedN5KanjiCatalog,
+    recordKanjiReadProgress,
+    buildN5KanjiQuizDeck
   };
 })(typeof window !== "undefined" ? window : globalThis);
