@@ -9,3 +9,9 @@ node_modules/
 
 # Local Netlify folder
 .netlify
+
+# Repo ini khusus N5 — N4 & N3/N2 tidak boleh masuk.
+# File tetap ada di lokal, hanya tidak dilacak git.
+02-minna-no-nihongo-n4/
+03-extract-materi-n3-n2/
+.scratch/n4/
