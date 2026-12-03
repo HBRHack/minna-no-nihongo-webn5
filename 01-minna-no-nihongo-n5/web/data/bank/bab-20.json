@@ -460,7 +460,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk biasa positif non-lampau untuk kata kerja adalah Bentuk Kamus: かいます → かう."
+    "explain": "Bentuk biasa positif non-lampau untuk kata kerja adalah Bentuk Kamus: かいます → かう.",
+    "quickAnswer": "Bentuk biasa positif non-lampau kata kerja adalah bentuk kamus: かいます → かう.",
+    "optionExplains": [
+      "SALAH: かい adalah bentuk ます tanpa ます, bukan bentuk kamus.",
+      "SALAH: かった adalah bentuk lampau, bukan non-lampau.",
+      "BENAR: かう adalah bentuk kamus dari かいます.",
+      "SALAH: かいますだ salah karena bentuk sopan tidak ditambah だ."
+    ]
   },
   {
     "id": "b20-16",
@@ -576,7 +583,14 @@
       }
     ],
     "answer": 2,
-    "explain": "のみません → のまない, lalu い diganti かった menjadi のまなかった."
+    "explain": "のみません → のまない, lalu い diganti かった menjadi のまなかった.",
+    "quickAnswer": "のみません → のまない, lalu い diganti かった menjadi のまなかった.",
+    "optionExplains": [
+      "SALAH: のまない adalah negatif non-lampau, bukan lampau.",
+      "SALAH: のんだ adalah positif lampau, bukan negatif.",
+      "BENAR: のまなかった adalah bentuk biasa lampau negatif yang benar.",
+      "SALAH: のみなかった salah karena み tidak diubah menjadi ま."
+    ]
   },
   {
     "id": "b20-20",
@@ -605,7 +619,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pengecualian あります: bentuk -nai nya adalah ない, dan bentuk lampau negatifnya adalah なかった (bukan あらなかった)."
+    "explain": "Pengecualian あります: bentuk -nai nya adalah ない, dan bentuk lampau negatifnya adalah なかった (bukan あらなかった).",
+    "quickAnswer": "Bentuk -Nai dari あります adalah ない, sehingga lampau negatifnya なかった.",
+    "optionExplains": [
+      "SALAH: あらなかった bukan bentuk negatif dari あります.",
+      "SALAH: ないだった salah karena ない tidak ditambah だった.",
+      "SALAH: ありなかった salah karena あります memakai bentuk khusus ない.",
+      "BENAR: なかった adalah bentuk biasa lampau negatif dari あります."
+    ]
   },
   {
     "id": "b20-21",
@@ -692,7 +713,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat-い dalam bentuk biasa cukup membuang です tanpa menambahkan だ (おいしい, bukan おいしいだ)."
+    "explain": "Kata sifat-い dalam bentuk biasa cukup membuang です tanpa menambahkan だ (おいしい, bukan おいしいだ).",
+    "quickAnswer": "Kata sifat-い bentuk biasa positif cukup membuang です tanpa menambah だ.",
+    "optionExplains": [
+      "SALAH: おいしいだ salah karena kata sifat-い tidak memakai だ.",
+      "SALAH: おいしかった adalah lampau, bukan non-lampau.",
+      "BENAR: おいしい adalah bentuk biasa positif yang benar.",
+      "SALAH: おいしく adalah bentuk sambung, bukan bentuk akhir kalimat."
+    ]
   },
   {
     "id": "b20-24",
@@ -721,7 +749,14 @@
       }
     ],
     "answer": 3,
-    "explain": "KS-い negatif non-lampau biasa cukup membuang です: あつくないです → あつくない."
+    "explain": "KS-い negatif non-lampau biasa cukup membuang です: あつくないです → あつくない.",
+    "quickAnswer": "Kata sifat-い negatif non-lampau biasa cukup membuang です: あつくないです → あつくない.",
+    "optionExplains": [
+      "SALAH: あついじゃない memakai pola kata sifat-な atau kata benda.",
+      "SALAH: あつくなかった adalah lampau negatif, bukan non-lampau.",
+      "SALAH: あついだ salah karena kata sifat-い tidak memakai だ.",
+      "BENAR: あつくない adalah bentuk biasa negatif non-lampau yang benar."
+    ]
   },
   {
     "id": "b20-25",
@@ -808,7 +843,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いい berkonjugasi dari bentuk asalnya よい: negatif よくない, lampau positif よかった, lampau negatif よくなかった."
+    "explain": "いい berkonjugasi dari bentuk asalnya よい: negatif よくない, lampau positif よかった, lampau negatif よくなかった.",
+    "quickAnswer": "いい berkonjugasi dari dasar よい, sehingga lampaunya よかった.",
+    "optionExplains": [
+      "SALAH: いかった salah karena dasar lampau いい adalah よ, bukan い.",
+      "SALAH: いいだった salah karena いい tidak memakai だった.",
+      "BENAR: よかった adalah bentuk biasa lampau yang benar dari いい.",
+      "SALAH: いくなかった salah karena dasar negatif いい adalah よく, bukan いく."
+    ]
   },
   {
     "id": "b20-28",
@@ -866,7 +908,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な dan kata benda dalam kalimat pernyataan positif non-lampau mengganti です dengan だ: にぎやかです → にぎやかだ."
+    "explain": "Kata sifat-な dan kata benda dalam kalimat pernyataan positif non-lampau mengganti です dengan だ: にぎやかです → にぎやかだ.",
+    "quickAnswer": "Kata sifat-な dan kata benda positif non-lampau mengganti です dengan だ.",
+    "optionExplains": [
+      "BENAR: にぎやかだ adalah bentuk biasa yang benar.",
+      "SALAH: にぎやかな hanya dipakai sebelum kata benda, bukan di akhir kalimat.",
+      "SALAH: にぎやかだった adalah bentuk lampau, bukan non-lampau.",
+      "SALAH: にぎやかじゃない adalah bentuk negatif, bukan positif."
+    ]
   },
   {
     "id": "b20-30",
@@ -895,7 +944,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata benda dan KS-な negatif non-lampau berubah dari じゃ ありません menjadi じゃない."
+    "explain": "Kata benda dan KS-な negatif non-lampau berubah dari じゃ ありません menjadi じゃない.",
+    "quickAnswer": "Kata benda dan kata sifat-な negatif non-lampau mengubah じゃ ありません menjadi じゃない.",
+    "optionExplains": [
+      "SALAH: だ adalah bentuk positif, bukan negatif.",
+      "BENAR: じゃない adalah bentuk biasa negatif non-lampau yang benar.",
+      "SALAH: だった adalah lampau positif, bukan negatif.",
+      "SALAH: じゃなかった adalah lampau negatif, bukan non-lampau."
+    ]
   },
   {
     "id": "b20-31",
@@ -982,7 +1038,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pada kalimat tanya kasual kata benda dan KS-な, partikel か dan kopula だ harus dihilangkan lalu diucapkan dengan intonasi naik: あした、ひま？"
+    "explain": "Pada kalimat tanya kasual kata benda dan KS-な, partikel か dan kopula だ harus dihilangkan lalu diucapkan dengan intonasi naik: あした、ひま？",
+    "quickAnswer": "Pertanyaan kasual kata sifat-な dan kata benda membuang だ dan か, lalu intonasi naik.",
+    "optionExplains": [
+      "KUNCI: あした、ひま？ adalah pertanyaan kasual yang benar.",
+      "BUKAN KUNCI: ひまだ？ salah karena だ harus dibuang dalam pertanyaan kasual.",
+      "BUKAN KUNCI: ひまな？ salah karena な hanya dipakai sebelum kata benda.",
+      "BUKAN KUNCI: ひまか？ salah karena partikel か tidak dipakai dalam pertanyaan kasual."
+    ]
   },
   {
     "id": "b20-34",
@@ -1272,7 +1335,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat-い (おいしい) tidak boleh ditempeli だ! Bentuk yang benar adalah この りんごは おいしい."
+    "explain": "Kata sifat-い (おいしい) tidak boleh ditempeli だ! Bentuk yang benar adalah この りんごは おいしい.",
+    "quickAnswer": "Kata sifat-い tidak boleh ditempeli だ; bentuk biasa positifnya cukup おいしい.",
+    "optionExplains": [
+      "BUKAN KUNCI: あめだった benar karena kata benda lampau memakai だった.",
+      "BUKAN KUNCI: がっこうへ いく benar sebagai bentuk kamus.",
+      "KUNCI: おいしいだ salah karena kata sifat-い tidak memakai だ.",
+      "BUKAN KUNCI: ひまじゃない benar sebagai negatif kata sifat-な."
+    ]
   },
   {
     "id": "b20-44",
@@ -1301,7 +1371,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あります dalam negatif lampau bukan あらなかった, melainkan なかった (けさ ごはんが なかった)."
+    "explain": "あります dalam negatif lampau bukan あらなかった, melainkan なかった (けさ ごはんが なかった).",
+    "quickAnswer": "Negatif lampau あります adalah なかった, bukan あらなかった.",
+    "optionExplains": [
+      "BUKAN KUNCI: じかんが ない benar sebagai negatif non-lampau.",
+      "BUKAN KUNCI: さむかった benar sebagai lampau kata sifat-い.",
+      "BUKAN KUNCI: やすみじゃない benar sebagai negatif kata benda.",
+      "KUNCI: あらなかった salah; seharusnya なかった."
+    ]
   },
   {
     "id": "b20-45",
@@ -1330,7 +1407,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pada kalimat tanya kasual untuk kata benda/KS-な, だ wajib dibuang! Yang benar adalah その ひと、かいしゃいん？"
+    "explain": "Pada kalimat tanya kasual untuk kata benda/KS-な, だ wajib dibuang! Yang benar adalah その ひと、かいしゃいん？",
+    "quickAnswer": "Pertanyaan kasual kata benda membuang だ, jadi かいしゃいんだ？ salah.",
+    "optionExplains": [
+      "KUNCI: かいしゃいんだ？ salah karena だ harus dibuang menjadi かいしゃいん？.",
+      "BUKAN KUNCI: どこへ いった？ benar sebagai pertanyaan kasual kata kerja.",
+      "BUKAN KUNCI: おいしかった？ benar sebagai pertanyaan kasual kata sifat-い.",
+      "BUKAN KUNCI: いそがしい？ benar karena kata sifat-い tidak memakai だ."
+    ]
   },
   {
     "id": "b20-46",

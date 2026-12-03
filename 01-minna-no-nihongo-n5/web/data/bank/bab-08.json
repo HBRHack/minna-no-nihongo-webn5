@@ -460,7 +460,14 @@
       }
     ],
     "answer": 2,
-    "explain": "きれい adalah kata sifat-な, sehingga sebelum kata benda memakai な."
+    "explain": "きれい adalah kata sifat-な, sehingga sebelum kata benda memakai な.",
+    "quickAnswer": "きれい adalah kata sifat-な, jadi sebelum kata benda memakai な.",
+    "optionExplains": [
+      "SALAH: い hanya untuk kata sifat-い; きれい bukan kata sifat-い meski berakhiran i.",
+      "SALAH: の menghubungkan dua kata benda, bukan penanda kata sifat-な.",
+      "BENAR: きれいな はな berarti bunga yang indah; な wajib sebelum kata benda.",
+      "SALAH: で adalah bentuk sambung untuk kalimat, bukan untuk menerangkan kata benda."
+    ]
   },
   {
     "id": "b8-16",
@@ -489,7 +496,14 @@
       }
     ],
     "answer": 1,
-    "explain": "しずか adalah kata sifat-な, jadi bentuk sebelum benda adalah しずかな."
+    "explain": "しずか adalah kata sifat-な, jadi bentuk sebelum benda adalah しずかな.",
+    "quickAnswer": "しずか adalah kata sifat-な, sehingga bentuk sebelum まち adalah しずかな.",
+    "optionExplains": [
+      "SALAH: い bukan penanda kata sifat-な; しずか bukan kata sifat-い.",
+      "BENAR: しずかな まち berarti kota yang tenang; な menghubungkan しずか dengan まち.",
+      "SALAH: の menghubungkan dua kata benda, tidak dipakai setelah kata sifat-な.",
+      "SALAH: で dipakai untuk menyambung klausa, bukan menerangkan kata benda."
+    ]
   },
   {
     "id": "b8-17",
@@ -518,7 +532,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ゆうめい berakhiran i tetapi kata sifat-な, sehingga memakai な sebelum benda."
+    "explain": "ゆうめい berakhiran i tetapi kata sifat-な, sehingga memakai な sebelum benda.",
+    "quickAnswer": "ゆうめい termasuk kata sifat-な meski berakhiran i, jadi memakai な sebelum やま.",
+    "optionExplains": [
+      "SALAH: で bukan penghubung kata sifat-な dengan kata benda.",
+      "SALAH: の menghubungkan kata benda dengan kata benda, bukan kata sifat-な.",
+      "SALAH: い hanya untuk kata sifat-い; ゆうめい bukan kata sifat-い.",
+      "BENAR: ゆうめいな やま berarti gunung yang terkenal."
+    ]
   },
   {
     "id": "b8-18",
@@ -576,7 +597,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-い dinegatifkan dengan mengganti い menjadi くないです: たかくないです."
+    "explain": "Kata sifat-い dinegatifkan dengan mengganti い menjadi くないです: たかくないです.",
+    "quickAnswer": "Kata sifat-い dinegatifkan dengan mengganti い menjadi くないです.",
+    "optionExplains": [
+      "SALAH: たかいじゃありません mencampur kata sifat-い dengan pola じゃありません.",
+      "BENAR: たかい → たかくないです, bentuk negatif sopan yang benar.",
+      "SALAH: たかないです menghilangkan い tanpa mengubahnya menjadi く.",
+      "SALAH: たかではありません memakai pola kata benda atau kata sifat-な."
+    ]
   },
   {
     "id": "b8-20",
@@ -605,7 +633,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おおきい menjadi おおきくないです dengan mengubah い menjadi くないです."
+    "explain": "おおきい menjadi おおきくないです dengan mengubah い menjadi くないです.",
+    "quickAnswer": "おおきい dinegatifkan dengan mengganti い menjadi くないです.",
+    "optionExplains": [
+      "SALAH: おおきいじゃありません salah karena じゃありません bukan pola kata sifat-い.",
+      "SALAH: おおきないです tidak mengubah い menjadi く.",
+      "BENAR: おおきい → おおきくないです, sesuai aturan kata sifat-い.",
+      "SALAH: おおきではありません memakai pola kata benda atau kata sifat-な."
+    ]
   },
   {
     "id": "b8-21",
@@ -779,7 +814,14 @@
       }
     ],
     "answer": 3,
-    "explain": "いい berubah kembali ke dasar よい, sehingga negatifnya よくないです."
+    "explain": "いい berubah kembali ke dasar よい, sehingga negatifnya よくないです.",
+    "quickAnswer": "いい berubah tidak beraturan ke dasar よい, sehingga negatifnya よくないです.",
+    "optionExplains": [
+      "SALAH: よいないです tidak mengubah い menjadi く.",
+      "SALAH: いいじゃありません salah karena いい adalah kata sifat-い, bukan kata sifat-な.",
+      "SALAH: いくないです keliru karena dasar いい untuk bentuk negatif adalah よい.",
+      "BENAR: よくないです berasal dari よい + くないです."
+    ]
   },
   {
     "id": "b8-27",
@@ -837,7 +879,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-な dinegatifkan dengan じゃありません tanpa menambah な."
+    "explain": "Kata sifat-な dinegatifkan dengan じゃありません tanpa menambah な.",
+    "quickAnswer": "Kata sifat-な dinegatifkan dengan じゃありません tanpa menambahkan な.",
+    "optionExplains": [
+      "SALAH: な tidak dipakai pada bentuk negatif; な hanya muncul sebelum kata benda.",
+      "BENAR: しずかじゃありません adalah negatif sopan yang benar untuk kata sifat-な.",
+      "SALAH: しずかないです memakai pola くない yang khusus kata sifat-い.",
+      "SALAH: しずかくないです juga memakai pola kata sifat-い, bukan kata sifat-な."
+    ]
   },
   {
     "id": "b8-29",
@@ -895,7 +944,14 @@
       }
     ],
     "answer": 0,
-    "explain": "きれい termasuk kata sifat-な, sehingga negatifnya きれいじゃありません."
+    "explain": "きれい termasuk kata sifat-な, sehingga negatifnya きれいじゃありません.",
+    "quickAnswer": "きれい adalah kata sifat-な meski berakhiran i, jadi negatifnya きれいじゃありません.",
+    "optionExplains": [
+      "BENAR: きれいじゃありません adalah negatif sopan yang benar untuk kata sifat-な.",
+      "SALAH: きれいくないです memakai pola くない yang khusus kata sifat-い.",
+      "SALAH: きれくないです salah karena きれい tidak boleh dipotong menjadi きれ.",
+      "SALAH: きれいなじゃありません salah karena な tidak dipakai pada bentuk negatif."
+    ]
   },
   {
     "id": "b8-31",
@@ -1011,7 +1067,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な memakai な saat menerangkan kata benda: しずかな まち."
+    "explain": "Kata sifat-な memakai な saat menerangkan kata benda: しずかな まち.",
+    "quickAnswer": "Kata sifat-な memakai な saat menerangkan kata benda: しずかな まち.",
+    "optionExplains": [
+      "KUNCI: しずかな adalah bentuk tepat sebelum kata benda seperti まち.",
+      "BUKAN KUNCI: の menghubungkan dua kata benda, bukan mengubah kata sifat-な.",
+      "BUKAN KUNCI: しずかい bukan bentuk yang ada; い bukan penanda kata sifat-な.",
+      "BUKAN KUNCI: しずか tanpa な belum bisa langsung menerangkan まち."
+    ]
   },
   {
     "id": "b8-35",
@@ -1127,7 +1190,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あまり berarti tidak terlalu dan harus dipasangkan dengan bentuk negatif."
+    "explain": "あまり berarti tidak terlalu dan harus dipasangkan dengan bentuk negatif.",
+    "quickAnswer": "あまり berarti 'tidak terlalu' dan wajib diikuti bentuk negatif.",
+    "optionExplains": [
+      "SALAH: そして berarti 'lalu/dan', tidak menyatakan tingkat.",
+      "SALAH: どれ adalah kata tanya 'yang mana', tidak cocok di depan おもしろくないです.",
+      "SALAH: とても berarti 'sangat' dan biasanya dipakai dengan bentuk positif.",
+      "BENAR: あまり おもしろくないです berarti 'tidak terlalu menarik'."
+    ]
   },
   {
     "id": "b8-39",
@@ -1185,7 +1255,14 @@
       }
     ],
     "answer": 3,
-    "explain": "どんな wajib diikuti kata benda: どんな せんせい (guru yang seperti apa)."
+    "explain": "どんな wajib diikuti kata benda: どんな せんせい (guru yang seperti apa).",
+    "quickAnswer": "どんな wajib langsung diikuti kata benda untuk menanyakan sifat.",
+    "optionExplains": [
+      "SALAH: どう menanyakan keadaan dan tidak langsung diikuti kata benda.",
+      "SALAH: どれ menanyakan pilihan dari beberapa benda, bukan sifat せんせい.",
+      "SALAH: なに menanyakan benda atau hal, tidak menerangkan せんせい.",
+      "BENAR: どんな せんせい berarti 'guru yang seperti apa'."
+    ]
   },
   {
     "id": "b8-41",
@@ -1852,7 +1929,14 @@
       }
     ],
     "answer": 0,
-    "explain": "が menghubungkan dua klausa yang berlawanan atau memberi kesan kontras ('tetapi')."
+    "explain": "が menghubungkan dua klausa yang berlawanan atau memberi kesan kontras ('tetapi').",
+    "quickAnswer": "が menghubungkan dua klausa yang kontras, setara dengan 'tetapi'.",
+    "optionExplains": [
+      "BENAR: が menyambung やすいです dan いいです yang berlawanan kesannya.",
+      "SALAH: と menghubungkan benda atau syarat, bukan kontras.",
+      "SALAH: に menandai waktu, tempat, atau tujuan, bukan penghubung kontras.",
+      "SALAH: を menandai objek, bukan penghubung antar klausa."
+    ]
   },
   {
     "id": "b8-64",

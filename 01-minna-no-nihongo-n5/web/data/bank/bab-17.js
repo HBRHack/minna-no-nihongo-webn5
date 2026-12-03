@@ -30,12 +30,12 @@ window.MNN_BANK[17] = [
     ],
     "answer": 1,
     "explain": "のみます adalah kata kerja Kelompok I. Bunyi み (mi) sebelum ます berubah ke baris -a menjadi ま (ma), lalu ditambah ない → のまない. のみない salah karena tidak mengubah み.",
-    "quickAnswer": "Bentuk -Nai Kelompok I mengubah vokal baris -i sebelum ます ke baris -a: み menjadi ま + ない.",
+    "quickAnswer": "のみます Kelompok I: み berubah ke baris -a menjadi ま, lalu ditambah ない.",
     "optionExplains": [
-      "SALAH: のみない keliru karena vokal -i pada み belum diubah ke baris -a (ま).",
-      "BENAR: のみます termasuk Kelompok I, sehingga み berubah ke baris -a menjadi ま + ない → のまない.",
-      "SALAH: Akhiran わない hanya dipakai jika huruf sebelum ます adalah い (bukan み).",
-      "SALAH: のめない adalah bentuk potensial negatif ('tidak bisa minum'), bukan bentuk -Nai biasa."
+      "SALAH: のみない salah karena み tidak diubah ke baris -a.",
+      "BENAR: のまない berasal dari のみます dengan み → ま + ない.",
+      "SALAH: のわない salah karena み berubah menjadi ま, bukan わ.",
+      "SALAH: のめない memakai baris -e, bukan baris -a untuk bentuk -Nai."
     ]
   },
   {
@@ -67,12 +67,12 @@ window.MNN_BANK[17] = [
     ],
     "answer": 2,
     "explain": "Pada Kelompok I, jika huruf sebelum ます adalah い, perubahannya menjadi わ (BUKAN あ) + ない. Jadi はらいます → はらわない.",
-    "quickAnswer": "Pada Kelompok I berakhiran います, huruf い sebelum ます berubah menjadi わ (bukan あ) + ない.",
+    "quickAnswer": "Pada Kelompok I, bunyi い sebelum ます berubah menjadi わ lalu ditambah ない.",
     "optionExplains": [
-      "SALAH: Huruf い sebelum ます tidak pernah berubah menjadi あ; aturan khusus mengubahnya menjadi わ.",
-      "SALAH: はらいない salah karena い sebelum ます belum diubah ke baris -a/わ.",
-      "BENAR: Pada Kelompok I, akhiran います berubah menjadi わない, sehingga はらいます → はらわない.",
-      "SALAH: はらない menghilangkan huruf い secara keliru (bentuk -Nai dari はります)."
+      "SALAH: はらあない salah karena い berubah menjadi わ, bukan あ.",
+      "SALAH: はらいない salah karena い tidak dipertahankan.",
+      "BENAR: はらわない berasal dari はらいます dengan い → わ + ない.",
+      "SALAH: はらない menghilangkan い tanpa menggantinya menjadi わ."
     ]
   },
   {
@@ -104,12 +104,12 @@ window.MNN_BANK[17] = [
     ],
     "answer": 0,
     "explain": "かいます termasuk Kelompok I dengan い sebelum ます, sehingga い berubah menjadi わ + ない = かわない.",
-    "quickAnswer": "Kata kerja Kelompok I berakhiran います mengubah い menjadi わ lalu ditambah ない.",
+    "quickAnswer": "かいます Kelompok I dengan い sebelum ます berubah menjadi わ + ない.",
     "optionExplains": [
-      "BENAR: かいます adalah Kelompok I dengan い sebelum ます, jadi い berubah menjadi わ + ない → かわない.",
-      "SALAH: Huruf い sebelum ます tidak berubah menjadi あ, melainkan harus menjadi わ.",
-      "SALAH: かいない salah karena bentuk -i (い) tidak diubah terlebih dahulu sebelum ditambah ない.",
-      "SALAH: かない menghilangkan bunyi い/わ yang wajib ada pada perubahan います → わない."
+      "BENAR: かわない berasal dari かいます dengan い → わ + ない.",
+      "SALAH: かあない salah karena い berubah menjadi わ, bukan あ.",
+      "SALAH: かいない salah karena い tidak dipertahankan.",
+      "SALAH: かない menghilangkan い tanpa menggantinya menjadi わ."
     ]
   },
   {
@@ -141,12 +141,12 @@ window.MNN_BANK[17] = [
     ],
     "answer": 3,
     "explain": "Pengecualian mutlak: bentuk -Nai dari あります adalah ない (bukan あらない atau ありない).",
-    "quickAnswer": "あります memiliki bentuk -Nai pengecualian mutlak, yaitu ない (bukan あらない).",
+    "quickAnswer": "Pengecualian mutlak: bentuk -Nai dari あります adalah ない.",
     "optionExplains": [
-      "SALAH: Meskipun あります tampak seperti Kelompok I akhiran り, bentuk あらない tidak dipakai untuk makna 'tidak ada'.",
-      "SALAH: ありない salah karena tidak mengikuti aturan perubahan maupun bentuk pengecualiannya.",
-      "SALAH: あわない berasal dari あいます ('bertemu/cocok'), bukan dari あります.",
-      "BENAR: あります adalah kata kerja pengecualian yang bentuk -Nai-nya langsung menjadi ない."
+      "SALAH: あらない bukan bentuk yang ada untuk あります.",
+      "SALAH: ありない salah karena あります tidak memakai pola ini.",
+      "SALAH: あわない berasal dari kata lain dan bukan negatif あります.",
+      "BENAR: ない adalah bentuk -Nai khusus dari あります."
     ]
   },
   {
@@ -177,7 +177,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 1,
-    "explain": "きます (datang) adalah kata kerja Kelompok III sehingga berubah menjadi こない. Maka もって きます → もって こない."
+    "explain": "きます (datang) adalah kata kerja Kelompok III sehingga berubah menjadi こない. Maka もって きます → もって こない.",
+    "quickAnswer": "きます (datang) Kelompok III berubah menjadi こない, sehingga もって きます menjadi もって こない.",
+    "optionExplains": [
+      "SALAH: もって きない salah karena きます tidak mempertahankan き.",
+      "BENAR: もって こない adalah bentuk -Nai yang benar.",
+      "SALAH: もって かない salah karena きます berubah menjadi こない, bukan かない.",
+      "SALAH: もって しない salah karena します bukan kata kerja di sini."
+    ]
   },
   {
     "id": "b17-06",
@@ -207,7 +214,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 2,
-    "explain": "おぼえます berakhiran bunyi -e (え) sebelum ます (Kelompok II). Cukup buang ます lalu tempel ない → おぼえない."
+    "explain": "おぼえます berakhiran bunyi -e (え) sebelum ます (Kelompok II). Cukup buang ます lalu tempel ない → おぼえない.",
+    "quickAnswer": "おぼえます Kelompok II cukup membuang ます lalu menambah ない.",
+    "optionExplains": [
+      "SALAH: おぼらない memakai pola Kelompok I, bukan Kelompok II.",
+      "SALAH: おぼわわない salah bentuk dan tidak berasal dari おぼえます.",
+      "BENAR: おぼえない adalah bentuk -Nai yang benar untuk おぼえます.",
+      "SALAH: おぼわない salah karena え tidak berubah menjadi わ."
+    ]
   },
   {
     "id": "b17-07",
@@ -237,7 +251,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 0,
-    "explain": "ぬぎます adalah Kelompok I: ぎ (gi) turun ke baris -a menjadi が (ga) + ない → ぬがない. Jangan hilangkan dakuten menjadi か."
+    "explain": "ぬぎます adalah Kelompok I: ぎ (gi) turun ke baris -a menjadi が (ga) + ない → ぬがない. Jangan hilangkan dakuten menjadi か.",
+    "quickAnswer": "ぬぎます Kelompok I: ぎ turun ke baris -a menjadi が, lalu ditambah ない.",
+    "optionExplains": [
+      "BENAR: ぬがない adalah bentuk -Nai yang benar dengan dakuten tetap.",
+      "SALAH: ぬぎない salah karena ぎ tidak diubah ke baris -a.",
+      "SALAH: ぬかない salah karena dakuten hilang; ぎ berubah menjadi が, bukan か.",
+      "SALAH: ぬぐない salah karena ぎ berubah menjadi が, bukan ぐ."
+    ]
   },
   {
     "id": "b17-08",
@@ -267,7 +288,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 2,
-    "explain": "かえします (mengembalikan) adalah Kelompok I: し (shi) → さ (sa) + ない = かえさない. Catatan: かえらない berasal dari かえります (pulang)."
+    "explain": "かえします (mengembalikan) adalah Kelompok I: し (shi) → さ (sa) + ない = かえさない. Catatan: かえらない berasal dari かえります (pulang).",
+    "quickAnswer": "かえします Kelompok I: し berubah menjadi さ lalu ditambah ない.",
+    "optionExplains": [
+      "SALAH: かえしない salah karena し tidak diubah ke baris -a.",
+      "SALAH: かえらない berasal dari かえります, bukan かえします.",
+      "BENAR: かえさない adalah bentuk -Nai yang benar untuk かえします.",
+      "SALAH: かえない menghilangkan し tanpa menggantinya menjadi さ."
+    ]
   },
   {
     "id": "b17-09",
@@ -297,7 +325,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 3,
-    "explain": "みます adalah pengecualian Kelompok II (bunyi -i sebelum ます). Cukup buang ます dan tambah ない → みない, bukan まない."
+    "explain": "みます adalah pengecualian Kelompok II (bunyi -i sebelum ます). Cukup buang ます dan tambah ない → みない, bukan まない.",
+    "quickAnswer": "みます adalah Kelompok II, jadi cukup membuang ます dan menambah ない.",
+    "optionExplains": [
+      "SALAH: まない salah karena み tidak diubah ke baris -a.",
+      "SALAH: もわない salah bentuk dan tidak berasal dari みます.",
+      "SALAH: みらない memakai pola Kelompok I, bukan Kelompok II.",
+      "BENAR: みない adalah bentuk -Nai yang benar untuk みます."
+    ]
   },
   {
     "id": "b17-10",
@@ -387,7 +422,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 2,
-    "explain": "なくします adalah kata kerja Kelompok I (bukan ～します Kelompok III!), jadi し berubah menjadi さ → なくさない (bukan なくしない)."
+    "explain": "なくします adalah kata kerja Kelompok I (bukan ～します Kelompok III!), jadi し berubah menjadi さ → なくさない (bukan なくしない).",
+    "quickAnswer": "なくします adalah Kelompok I, sehingga bentuk -Nai-nya なくさない, bukan なくしない.",
+    "optionExplains": [
+      "BUKAN KUNCI: いきます → いかない benar karena いきます Kelompok I.",
+      "BUKAN KUNCI: でかけます → でかけない benar karena でかけます Kelompok II.",
+      "KUNCI: なくします → なくしない salah; seharusnya なくさない.",
+      "BUKAN KUNCI: まちます → またない benar karena まちます Kelompok I."
+    ]
   },
   {
     "id": "b17-13",
@@ -987,7 +1029,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 2,
-    "explain": "Mengumpulkan laporan (レポートを だします) adalah aksi sekali selesai dengan batas waktu, jadi wajib memakai までに. Bekerja atau belajar terus-menerus (termasuk rentang から～まで) memakai まで."
+    "explain": "Mengumpulkan laporan (レポートを だします) adalah aksi sekali selesai dengan batas waktu, jadi wajib memakai までに. Bekerja atau belajar terus-menerus (termasuk rentang から～まで) memakai まで.",
+    "quickAnswer": "Aksi sekali dengan batas waktu memakai までに; durasi terus-menerus memakai まで.",
+    "optionExplains": [
+      "BUKAN KUNCI: 9じまでに はたらきます salah karena bekerja berlangsung sampai pukul 9, seharusnya まで.",
+      "BUKAN KUNCI: まで untuk tenggat pembayaran salah; seharusnya までに.",
+      "KUNCI: きんようびまでに レポートを ださなければ なりません tepat karena ada tenggat.",
+      "BUKAN KUNCI: 9じから 12じまでに salah karena rentang berlangsung memakai まで."
+    ]
   },
   {
     "id": "b17-33",
@@ -1527,7 +1576,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 3,
-    "explain": "Rumus yang benar adalah mencoret い pada しない lalu menambah くても いいです → しなくても いいです. Pilihan lain tidak mencoret い, salah penutup なりません, atau salah memakai ないでも."
+    "explain": "Rumus yang benar adalah mencoret い pada しない lalu menambah くても いいです → しなくても いいです. Pilihan lain tidak mencoret い, salah penutup なりません, atau salah memakai ないでも.",
+    "quickAnswer": "Bentuk 'tidak perlu' adalah ～なくても いいです, berasal dari ない yang い-nya diganti くても.",
+    "optionExplains": [
+      "BUKAN KUNCI: しないくても salah karena い pada しない harus diganti く.",
+      "BUKAN KUNCI: しなくても なりません berarti 'harus', bukan 'tidak perlu'.",
+      "BUKAN KUNCI: しないでも bukan bentuk baku; yang benar しなくても.",
+      "KUNCI: しなくても いいです adalah bentuk 'tidak perlu' yang benar."
+    ]
   },
   {
     "id": "b17-51",

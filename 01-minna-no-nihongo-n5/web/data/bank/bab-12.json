@@ -344,7 +344,14 @@
       }
     ],
     "answer": 0,
-    "explain": "より berarti daripada dan menandai pembanding."
+    "explain": "より berarti daripada dan menandai pembanding.",
+    "quickAnswer": "より menandai pembanding dan berarti 'daripada'.",
+    "optionExplains": [
+      "BENAR: でんしゃより はやいです berarti lebih cepat daripada kereta.",
+      "SALAH: だけ berarti 'hanya', bukan pembanding.",
+      "SALAH: から menandai asal atau alasan, bukan pembanding.",
+      "SALAH: まで berarti 'sampai', bukan pembanding."
+    ]
   },
   {
     "id": "b12-12",
@@ -373,7 +380,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pola のほうが menyatakan pihak yang lebih disukai."
+    "explain": "Pola のほうが menyatakan pihak yang lebih disukai.",
+    "quickAnswer": "Pola のほうが menandai pihak yang lebih disukai.",
+    "optionExplains": [
+      "SALAH: は hanya menandai topik, tidak membentuk pola のほうが.",
+      "SALAH: に menandai waktu atau tujuan, bukan pihak yang lebih disukai.",
+      "SALAH: が tidak membentuk pola ほうが dengan benar di sini.",
+      "BENAR: コーヒーの ほうが すきです berarti lebih suka kopi."
+    ]
   },
   {
     "id": "b12-13",
@@ -402,7 +416,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk dua pilihan dipakai どちら, bukan どれ."
+    "explain": "Untuk dua pilihan dipakai どちら, bukan どれ.",
+    "quickAnswer": "Untuk dua pilihan dipakai どちら, bukan どれ.",
+    "optionExplains": [
+      "SALAH: どれ dipakai untuk tiga pilihan atau lebih.",
+      "SALAH: どこ menanyakan tempat, bukan pilihan.",
+      "SALAH: なに menanyakan benda atau hal, bukan pilihan.",
+      "BENAR: どちら menanyakan pilihan di antara dua hal."
+    ]
   },
   {
     "id": "b12-14",
@@ -576,7 +597,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata benda lampau positif memakai でした."
+    "explain": "Kata benda lampau positif memakai でした.",
+    "quickAnswer": "Kata benda lampau positif memakai でした.",
+    "optionExplains": [
+      "SALAH: かったです adalah lampau kata sifat-い, bukan kata benda.",
+      "SALAH: だったです tidak dipakai dalam bentuk sopan; yang benar でした.",
+      "BENAR: あめでした berarti 'kemarin hujan'.",
+      "SALAH: じゃありませんでした adalah lampau negatif, bukan positif."
+    ]
   },
   {
     "id": "b12-20",
@@ -605,7 +633,14 @@
       }
     ],
     "answer": 2,
-    "explain": "KS-な lampau negatif memakai じゃありませんでした."
+    "explain": "KS-な lampau negatif memakai じゃありませんでした.",
+    "quickAnswer": "Kata sifat-な lampau negatif memakai じゃありませんでした.",
+    "optionExplains": [
+      "SALAH: くなかったです adalah lampau negatif kata sifat-い.",
+      "SALAH: じゃありません adalah negatif non-lampau, bukan lampau.",
+      "BENAR: ひまじゃありませんでした berarti 'tidak senggang'.",
+      "SALAH: でした adalah lampau positif, bukan negatif."
+    ]
   },
   {
     "id": "b12-21",
@@ -721,7 +756,14 @@
       }
     ],
     "answer": 0,
-    "explain": "KS-い lampau positif: buang い lalu tambah かったです."
+    "explain": "KS-い lampau positif: buang い lalu tambah かったです.",
+    "quickAnswer": "Kata sifat-い lampau positif dibentuk dengan membuang い lalu menambah かったです.",
+    "optionExplains": [
+      "BENAR: あつい → あつかったです, lampau positif yang benar.",
+      "SALAH: いでした salah karena い tidak dipertahankan lalu ditambah でした.",
+      "SALAH: でした adalah pola kata benda atau kata sifat-な.",
+      "SALAH: くなかったです adalah lampau negatif, bukan positif."
+    ]
   },
   {
     "id": "b12-25",
@@ -953,7 +995,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いい berubah tidak beraturan menjadi よかったです."
+    "explain": "いい berubah tidak beraturan menjadi よかったです.",
+    "quickAnswer": "いい berubah tidak beraturan menjadi よかったです pada bentuk lampau.",
+    "optionExplains": [
+      "BENAR: よかったです adalah lampau positif yang benar dari いい.",
+      "SALAH: いいでした salah karena いい tidak memakai でした.",
+      "SALAH: いかったです salah karena dasar lampaunya adalah よ, bukan い.",
+      "SALAH: よいでした salah karena bentuk lampau よい adalah よかったです."
+    ]
   },
   {
     "id": "b12-33",
@@ -1069,7 +1118,14 @@
       }
     ],
     "answer": 3,
-    "explain": "きれい adalah KS-な meskipun berakhiran い, jadi lampaunya きれいでした."
+    "explain": "きれい adalah KS-な meskipun berakhiran い, jadi lampaunya きれいでした.",
+    "quickAnswer": "きれい adalah kata sifat-な meski berakhiran i, jadi lampaunya きれいでした.",
+    "optionExplains": [
+      "SALAH: きれいくなかったです memakai pola kata sifat-い.",
+      "SALAH: きれいかったでした salah karena きれい bukan kata sifat-い.",
+      "SALAH: きれいかったです juga salah kerena memakai pola かった kata sifat-い.",
+      "BENAR: きれいでした adalah lampau positif yang benar untuk kata sifat-な."
+    ]
   },
   {
     "id": "b12-37",
@@ -1330,7 +1386,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola A は B より [KS] です menyatakan A lebih ... daripada B."
+    "explain": "Pola A は B より [KS] です menyatakan A lebih ... daripada B.",
+    "quickAnswer": "Pola A は B より [KS] です menyatakan A lebih ... daripada B.",
+    "optionExplains": [
+      "KUNCI: じてんしゃは くるまより やすいです berarti sepeda lebih murah daripada mobil.",
+      "BUKAN KUNCI: くるまの ほうが やすいです justru berarti mobil lebih murah.",
+      "BUKAN KUNCI: ほど dipakai untuk 'tidak se...' dengan bentuk negatif.",
+      "BUKAN KUNCI: じてんしゃより くるまは やすいです berarti mobil lebih murah daripada sepeda."
+    ]
   },
   {
     "id": "b12-46",
@@ -1388,7 +1451,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pilihan yang disukai memakai のほうが dan pembandingnya memakai より."
+    "explain": "Pilihan yang disukai memakai のほうが dan pembandingnya memakai より.",
+    "quickAnswer": "Pilihan yang disukai memakai のほうが, sedangkan pembandingnya memakai より.",
+    "optionExplains": [
+      "BUKAN KUNCI: コーヒーの ほうが ... こうちゃより berarti lebih suka kopi.",
+      "KUNCI: こうちゃの ほうが コーヒーより すきです berarti lebih suka teh daripada kopi.",
+      "BUKAN KUNCI: ほど dengan すき tidak menyatakan 'lebih suka'; pola itu untuk perbandingan negatif.",
+      "BUKAN KUNCI: いちばん dipakai untuk superlatif, bukan perbandingan dua hal."
+    ]
   },
   {
     "id": "b12-48",
@@ -1475,7 +1545,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk dua pilihan dipakai どちら, bukan どれ."
+    "explain": "Untuk dua pilihan dipakai どちら, bukan どれ.",
+    "quickAnswer": "Untuk dua pilihan dipakai どちら, bukan どれ.",
+    "optionExplains": [
+      "BUKAN KUNCI: どこ menanyakan tempat, bukan pilihan toko.",
+      "BUKAN KUNCI: どれ dipakai untuk tiga pilihan atau lebih.",
+      "KUNCI: どちらが いいですか tepat untuk memilih satu dari dua toko.",
+      "BUKAN KUNCI: なに menanyakan benda atau hal, bukan pilihan di antara dua toko."
+    ]
   },
   {
     "id": "b12-51",
@@ -2693,7 +2770,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ゆうめい adalah KS-な sehingga tidak boleh dikonjugasi menjadi ゆうめいかったです, harus ゆうめいでした."
+    "explain": "ゆうめい adalah KS-な sehingga tidak boleh dikonjugasi menjadi ゆうめいかったです, harus ゆうめいでした.",
+    "quickAnswer": "ゆうめい adalah kata sifat-な, sehingga lampaunya ゆうめいでした, bukan ゆうめいかったです.",
+    "optionExplains": [
+      "BUKAN KUNCI: ゆうめいでした benar karena kata sifat-な memakai でした.",
+      "KUNCI: ゆうめいかったです salah karena ゆうめい adalah kata sifat-な, bukan kata sifat-い.",
+      "BUKAN KUNCI: おいしかったです benar karena おいしい adalah kata sifat-い.",
+      "BUKAN KUNCI: しずかじゃありませんでした benar sebagai lampau negatif kata sifat-な."
+    ]
   },
   {
     "id": "b12-93",

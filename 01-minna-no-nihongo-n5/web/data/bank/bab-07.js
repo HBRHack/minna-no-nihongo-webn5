@@ -346,7 +346,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "で menandai alat yang dipakai untuk melakukan tindakan, seperti はしで たべます."
+    "explain": "で menandai alat yang dipakai untuk melakukan tindakan, seperti はしで たべます.",
+    "quickAnswer": "Partikel で menandai alat yang dipakai untuk melakukan tindakan.",
+    "optionExplains": [
+      "SALAH: を menandai objek langsung, sedangkan はし adalah alat, bukan objek yang dimakan.",
+      "BENAR: で menandai alat, sehingga はしで たべます berarti makan dengan sumpit.",
+      "SALAH: と berarti 'dan/dengan', dipakai untuk menyebut teman atau menghubungkan benda, bukan alat.",
+      "SALAH: に menandai waktu, tempat keberadaan, atau penerima; bukan alat."
+    ]
   },
   {
     "id": "b7-12",
@@ -520,7 +527,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Pada あげます, orang yang menerima ditandai dengan に yang berarti 'kepada'."
+    "explain": "Pada あげます, orang yang menerima ditandai dengan に yang berarti 'kepada'.",
+    "quickAnswer": "Pada あげます, orang yang menerima ditandai partikel に.",
+    "optionExplains": [
+      "SALAH: で menandai alat atau tempat tindakan, bukan orang yang menerima bunga.",
+      "SALAH: を menandai objek yang diberikan (はな), bukan penerimanya.",
+      "SALAH: から menandai asal atau pemberi, padahal きむらさん adalah penerima.",
+      "BENAR: に menandai penerima pada あげます, jadi berarti 'kepada Sdr. Kimura'."
+    ]
   },
   {
     "id": "b7-18",
@@ -549,7 +563,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Pada もらいます, orang yang memberi ditandai dengan に yang berarti 'dari'."
+    "explain": "Pada もらいます, orang yang memberi ditandai dengan に yang berarti 'dari'.",
+    "quickAnswer": "Pada もらいます, pihak pemberi ditandai partikel に.",
+    "optionExplains": [
+      "SALAH: を menandai buku yang diterima, bukan orang yang memberinya.",
+      "BENAR: に menandai sumber pemberian pada もらいます, berarti 'dari Sdr. Yamada'.",
+      "SALAH: へ menandai arah gerak, tidak dipakai untuk pemberi pada もらいます.",
+      "SALAH: で menandai tempat atau alat, bukan orang yang memberikan buku."
+    ]
   },
   {
     "id": "b7-19",
@@ -578,7 +599,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Jika pemberinya institusi seperti bank atau perusahaan, dipakai から."
+    "explain": "Jika pemberinya institusi seperti bank atau perusahaan, dipakai から.",
+    "quickAnswer": "Jika sumber peminjaman berupa institusi seperti bank, gunakan から.",
+    "optionExplains": [
+      "BENAR: から menandai asal peminjaman, jadi 'meminjam uang dari bank'.",
+      "SALAH: で menandai tempat tindakan berlangsung, bukan asal pinjaman.",
+      "SALAH: を menandai objek yang dipinjam (おかね), bukan sumbernya.",
+      "SALAH: へ menandai arah menuju sesuatu, bukan asal pemberian."
+    ]
   },
   {
     "id": "b7-20",
@@ -1042,7 +1070,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena subjek memberi kepada ibu, kata kerja yang tepat adalah あげました."
+    "explain": "Karena subjek memberi kepada ibu, kata kerja yang tepat adalah あげました.",
+    "quickAnswer": "Karena subjek memberi kepada ibu, kata kerja yang tepat adalah あげました.",
+    "optionExplains": [
+      "BENAR: あげます berarti memberi; あげました sesuai arah pemberian dari saya ke ibu.",
+      "SALAH: もらいます berarti menerima, sehingga arahnya terbalik.",
+      "SALAH: ならいます berarti belajar atau menimba ilmu, bukan memberi bunga.",
+      "SALAH: かります berarti meminjam, tidak cocok dengan pemberian bunga."
+    ]
   },
   {
     "id": "b7-36",
@@ -1071,7 +1106,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena subjek menerima dari ayah, kata kerja yang tepat adalah もらいました."
+    "explain": "Karena subjek menerima dari ayah, kata kerja yang tepat adalah もらいました.",
+    "quickAnswer": "Karena subjek menerima dari ayah, kata kerja yang tepat adalah もらいました.",
+    "optionExplains": [
+      "SALAH: かします berarti meminjamkan, arahnya justru memberi.",
+      "SALAH: おしえます berarti mengajar atau memberitahu, bukan menerima jam.",
+      "BENAR: もらいます berarti menerima; ちちに もらいました berarti menerima dari ayah.",
+      "SALAH: あげます berarti memberi, sehingga arahnya terbalik."
+    ]
   },
   {
     "id": "b7-37",
@@ -1100,7 +1142,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "かします adalah meminjamkan, jadi bentuk lampaunya かしました."
+    "explain": "かします adalah meminjamkan, jadi bentuk lampaunya かしました.",
+    "quickAnswer": "かします berarti meminjamkan, sehingga bentuk lampaunya かしました.",
+    "optionExplains": [
+      "BENAR: かします adalah meminjamkan, jadi saya meminjamkan uang kepada Sdr. Lee.",
+      "SALAH: もらいます berarti menerima, bukan meminjamkan.",
+      "SALAH: ならいます berarti belajar, tidak berhubungan dengan meminjamkan uang.",
+      "SALAH: かります berarti meminjam (menerima pinjaman), arahnya terbalik."
+    ]
   },
   {
     "id": "b7-38",
@@ -1129,7 +1178,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "かります berarti meminjam, sehingga bentuk lampaunya かりました."
+    "explain": "かります berarti meminjam, sehingga bentuk lampaunya かりました.",
+    "quickAnswer": "かります berarti meminjam, sehingga bentuk lampaunya かりました.",
+    "optionExplains": [
+      "SALAH: おしえます berarti mengajar, bukan meminjam kamus.",
+      "SALAH: かします berarti meminjamkan, sedangkan di sini saya yang meminjam.",
+      "SALAH: あげます berarti memberi, bukan meminjam.",
+      "BENAR: かります berarti meminjam; せんせいに かりました berarti meminjam dari guru."
+    ]
   },
   {
     "id": "b7-39",
@@ -1912,7 +1968,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Jika Kimura memberi buku kepada Miller, maka dari sisi Miller ia menerimanya: もらいました."
+    "explain": "Jika Kimura memberi buku kepada Miller, maka dari sisi Miller ia menerimanya: もらいました.",
+    "quickAnswer": "Jika Kimura memberi kepada Miller, dari sisi Miller dipakai もらいました.",
+    "optionExplains": [
+      "BENAR: Dari sudut pandang Miller sebagai penerima, buku itu diterima dari Kimura.",
+      "SALAH: あげました akan berarti Miller memberi kepada Kimura, arahnya terbalik.",
+      "SALAH: かします berarti meminjamkan, bukan menerima pemberian.",
+      "SALAH: おしえます berarti mengajar, tidak sesuai konteks memberi buku."
+    ]
   },
   {
     "id": "b7-66",
@@ -2463,7 +2526,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "あげます tidak dipakai untuk pemberian orang lain kepada わたし; dari sudut pandang saya dipakai わたしは ～に もらいました."
+    "explain": "あげます tidak dipakai untuk pemberian orang lain kepada わたし; dari sudut pandang saya dipakai わたしは ～に もらいました.",
+    "quickAnswer": "Untuk pemberian dari orang lain kepada saya, gunakan わたしは ～に もらいました.",
+    "optionExplains": [
+      "BUKAN KUNCI: ともだちは わたしに あげました salah karena あげます tidak dipakai saat penerimanya わたし; seharusnya くれました.",
+      "KUNCI: わたしは ともだちに もらいました benar karena saya sebagai penerima memakai もらいます.",
+      "BUKAN KUNCI: わたしは ともだちを おみやげに あげました salah karena を menjadikan ともだち objek dan に salah pada おみやげ.",
+      "BUKAN KUNCI: ともだちは わたしを おみやげに もらいました salah karena partikel を dan に tertukar; わたし adalah penerima."
+    ]
   },
   {
     "id": "b7-85",
@@ -2869,7 +2939,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Pemberi (はは) ditandai に, sedangkan benda yang diterima (とけい) ditandai を."
+    "explain": "Pemberi (はは) ditandai に, sedangkan benda yang diterima (とけい) ditandai を.",
+    "quickAnswer": "Pemberi ditandai に, sedangkan benda yang diterima ditandai を.",
+    "optionExplains": [
+      "SALAH: を pada はは membuat ibu menjadi objek, padahal ibu adalah pemberi.",
+      "SALAH: で menandai alat atau tempat, bukan pemberi; を sudah benar untuk とけい.",
+      "SALAH: が menandai subjek, bukan pemberi pada もらいます.",
+      "BENAR: ははに menandai pemberi dan とけいを menandai benda yang diterima."
+    ]
   },
   {
     "id": "b7-99",
@@ -2898,7 +2975,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Alat tulis (ボールペン) ditandai で, sedangkan objek yang ditulis (てがみ) ditandai を."
+    "explain": "Alat tulis (ボールペン) ditandai で, sedangkan objek yang ditulis (てがみ) ditandai を.",
+    "quickAnswer": "Alat tulis ditandai で dan objek yang ditulis ditandai を.",
+    "optionExplains": [
+      "BENAR: ボールペンで menandai alat menulis dan てがみを menandai objek yang ditulis.",
+      "SALAH: に menandai waktu atau tujuan, bukan alat menulis.",
+      "SALAH: を pada ボールペン salah karena bolpoin adalah alat, bukan objek.",
+      "SALAH: と menghubungkan benda atau menandai teman, bukan alat menulis."
+    ]
   },
   {
     "id": "b7-100",

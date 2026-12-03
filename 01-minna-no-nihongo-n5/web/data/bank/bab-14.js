@@ -491,7 +491,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "いきます adalah satu-satunya kata kerja berakhiran -きます yang tidak menjadi いいて, melainkan いって."
+    "explain": "いきます adalah satu-satunya kata kerja berakhiran -きます yang tidak menjadi いいて, melainkan いって.",
+    "quickAnswer": "いきます adalah pengecualian: bentuk-て-nya いって, bukan いいて.",
+    "optionExplains": [
+      "SALAH: いいて salah karena いきます tidak mengikuti pola き → いて.",
+      "SALAH: いんで salah karena いきます bukan kata kerja berakhiran ぬ atau ぶ.",
+      "BENAR: いって adalah bentuk-て yang benar untuk いきます.",
+      "SALAH: いきて salah karena き pada いきます berubah menjadi っ."
+    ]
   },
   {
     "id": "b14-17",
@@ -520,7 +527,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "まちます adalah Kelompok I berakhiran ち, sehingga berubah menjadi まって (い・ち・り → って)."
+    "explain": "まちます adalah Kelompok I berakhiran ち, sehingga berubah menjadi まって (い・ち・り → って).",
+    "quickAnswer": "まちます Kelompok I berakhiran ち berubah menjadi まって.",
+    "optionExplains": [
+      "SALAH: まちて salah karena ち tidak dipertahankan.",
+      "SALAH: まいて salah karena まちます bukan kata kerja berakhiran く.",
+      "SALAH: まんで salah karena ち tidak berubah menjadi んで.",
+      "BENAR: まって adalah bentuk-て yang benar dari まちます."
+    ]
   },
   {
     "id": "b14-18",
@@ -549,7 +563,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "よびます adalah Kelompok I berakhiran び, sehingga berubah menjadi よんで (み・び・に → んで)."
+    "explain": "よびます adalah Kelompok I berakhiran び, sehingga berubah menjadi よんで (み・び・に → んで).",
+    "quickAnswer": "よびます Kelompok I berakhiran び berubah menjadi よんで.",
+    "optionExplains": [
+      "SALAH: よびて salah karena び tidak dipertahankan.",
+      "BENAR: よんで adalah bentuk-て yang benar dari よびます.",
+      "SALAH: よって salah karena び berubah menjadi んで, bukan って.",
+      "SALAH: よいで salah karena び berubah menjadi んで, bukan いで."
+    ]
   },
   {
     "id": "b14-19",
@@ -578,7 +599,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "かきます (Kelompok I berakhiran き, bukan いきます) berubah menjadi かいて (き → いて)."
+    "explain": "かきます (Kelompok I berakhiran き, bukan いきます) berubah menjadi かいて (き → いて).",
+    "quickAnswer": "かきます Kelompok I berakhiran き berubah menjadi かいて.",
+    "optionExplains": [
+      "BENAR: かいて adalah bentuk-て yang benar dari かきます.",
+      "SALAH: かって salah karena き berubah menjadi いて, bukan って.",
+      "SALAH: かいで salah karena き tidak menghasilkan bunyi dakuten.",
+      "SALAH: かきて salah karena き tidak dipertahankan."
+    ]
   },
   {
     "id": "b14-20",
@@ -607,7 +635,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "いそぎます (Kelompok I berakhiran ぎ) berubah menjadi いそいで (ぎ → いで)."
+    "explain": "いそぎます (Kelompok I berakhiran ぎ) berubah menjadi いそいで (ぎ → いで).",
+    "quickAnswer": "いそぎます Kelompok I berakhiran ぎ berubah menjadi いそいで.",
+    "optionExplains": [
+      "SALAH: いそいて salah karena ぎ berubah menjadi いで, bukan いて.",
+      "SALAH: いそって salah karena ぎ tidak berubah menjadi って.",
+      "BENAR: いそいで adalah bentuk-て yang benar dari いそぎます.",
+      "SALAH: いそんで salah karena ぎ berubah menjadi いで, bukan んで."
+    ]
   },
   {
     "id": "b14-21",
@@ -636,7 +671,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "はなします (Kelompok I berakhiran し) berubah menjadi はなして (し → して)."
+    "explain": "はなします (Kelompok I berakhiran し) berubah menjadi はなして (し → して).",
+    "quickAnswer": "はなします Kelompok I berakhiran し berubah menjadi はなして.",
+    "optionExplains": [
+      "SALAH: はなって salah karena し berubah menjadi して, bukan って.",
+      "SALAH: はないて salah karena し tidak dipertahankan.",
+      "SALAH: はなしって salah karena し dan って tidak digabung.",
+      "BENAR: はなして adalah bentuk-て yang benar dari はなします."
+    ]
   },
   {
     "id": "b14-22",
@@ -665,7 +707,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "おしえます adalah Kelompok II (berbunyi -e sebelum ます), sehingga cukup buang ます + て menjadi おしえて."
+    "explain": "おしえます adalah Kelompok II (berbunyi -e sebelum ます), sehingga cukup buang ます + て menjadi おしえて.",
+    "quickAnswer": "おしえます Kelompok II cukup membuang ます lalu menambah て.",
+    "optionExplains": [
+      "SALAH: おしえって salah karena Kelompok II tidak memakai perubahan って.",
+      "BENAR: おしえて adalah bentuk-て yang benar dari おしえます.",
+      "SALAH: おしえんで salah karena Kelompok II tidak memakai んで.",
+      "SALAH: おして berasal dari kata lain dan bukan bentuk-て dari おしえます."
+    ]
   },
   {
     "id": "b14-23",
@@ -694,7 +743,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "みます adalah kata kerja khusus Kelompok II (berbunyi -i), sehingga bentuk-て-nya adalah みて (buang ます + て)."
+    "explain": "みます adalah kata kerja khusus Kelompok II (berbunyi -i), sehingga bentuk-て-nya adalah みて (buang ます + て).",
+    "quickAnswer": "みます adalah Kelompok II, sehingga bentuk-て-nya みて.",
+    "optionExplains": [
+      "BENAR: みて adalah bentuk-て yang benar dari みます.",
+      "SALAH: みって salah karena Kelompok II tidak memakai って.",
+      "SALAH: みんで salah karena Kelompok II tidak memakai んで.",
+      "SALAH: みいて salah karena み tidak diubah menjadi みい."
+    ]
   },
   {
     "id": "b14-24",
@@ -723,7 +779,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata kerja します termasuk Kelompok III dan berubah menjadi して, sehingga コピーします menjadi コピーして."
+    "explain": "Kata kerja します termasuk Kelompok III dan berubah menjadi して, sehingga コピーします menjadi コピーして.",
+    "quickAnswer": "します termasuk Kelompok III dan berubah menjadi して, sehingga コピーします menjadi コピーして.",
+    "optionExplains": [
+      "SALAH: コピーしって salah karena します tidak memakai って.",
+      "SALAH: コピーすて salah karena する bukan す.",
+      "BENAR: コピーして adalah bentuk-て yang benar dari コピーします.",
+      "SALAH: コピーしまして adalah bentuk sopan lain, bukan bentuk-て."
+    ]
   },
   {
     "id": "b14-25",
@@ -752,7 +815,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "きます (datang) termasuk Kelompok III dan bentuk-て-nya adalah きて."
+    "explain": "きます (datang) termasuk Kelompok III dan bentuk-て-nya adalah きて.",
+    "quickAnswer": "きます (datang) termasuk Kelompok III dan bentuk-て-nya きて.",
+    "optionExplains": [
+      "SALAH: きって adalah bentuk-て dari きります (memotong), bukan きます.",
+      "SALAH: きいて adalah bentuk-て dari ききます (mendengar).",
+      "SALAH: くって bukan bentuk-て dari きます.",
+      "BENAR: きて adalah bentuk-て yang benar untuk きます (datang)."
+    ]
   },
   {
     "id": "b14-26",
@@ -1361,7 +1431,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "かえります (Kelompok I) → かえって adalah benar. かります (Kelompok II) harusnya かりて, かいます (Kelompok I) harusnya かって, dan あびます (Kelompok II) harusnya あびて."
+    "explain": "かえります (Kelompok I) → かえって adalah benar. かります (Kelompok II) harusnya かりて, かいます (Kelompok I) harusnya かって, dan あびます (Kelompok II) harusnya あびて.",
+    "quickAnswer": "かえります Kelompok I berubah menjadi かえって, sedangkan tiga pasangan lain salah kelompok.",
+    "optionExplains": [
+      "KUNCI: かえります → かえって benar karena termasuk Kelompok I.",
+      "BUKAN KUNCI: かります adalah Kelompok II, jadi bentuk-て-nya かりて, bukan かって.",
+      "BUKAN KUNCI: かいます adalah Kelompok I, jadi bentuk-て-nya かって, bukan かりて.",
+      "BUKAN KUNCI: あびます adalah Kelompok II, jadi bentuk-て-nya あびて, bukan あびって."
+    ]
   },
   {
     "id": "b14-47",
@@ -1941,7 +2018,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "きります (memotong) termasuk Kelompok I (り → って) menjadi きって, sedangkan きます (datang) termasuk Kelompok III menjadi きて."
+    "explain": "きります (memotong) termasuk Kelompok I (り → って) menjadi きって, sedangkan きます (datang) termasuk Kelompok III menjadi きて.",
+    "quickAnswer": "きります Kelompok I menjadi きって, sedangkan きます Kelompok III menjadi きて.",
+    "optionExplains": [
+      "BUKAN KUNCI: きて untuk きります salah karena きります bukan Kelompok III.",
+      "BUKAN KUNCI: きって untuk きます salah karena きます bukan Kelompok I.",
+      "BUKAN KUNCI: きいて adalah bentuk-て dari ききます (mendengar), bukan きります.",
+      "KUNCI: きって ／ きて adalah pasangan yang benar untuk きります dan きます."
+    ]
   },
   {
     "id": "b14-67",

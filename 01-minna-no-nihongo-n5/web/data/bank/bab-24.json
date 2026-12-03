@@ -431,7 +431,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Jika subjek pemberi adalah orang lain (サントスさんは) dan penerimanya adalah saya (わたしに), wajib memakai くれました."
+    "explain": "Jika subjek pemberi adalah orang lain (サントスさんは) dan penerimanya adalah saya (わたしに), wajib memakai くれました.",
+    "quickAnswer": "Jika pemberinya orang lain dan penerimanya わたし, kata kerja yang tepat adalah くれました.",
+    "optionExplains": [
+      "SALAH: あげました dipakai saat saya memberi kepada orang lain, bukan sebaliknya.",
+      "BENAR: くれました dipakai karena サントスさん memberi kepada saya.",
+      "SALAH: もらいました berarti saya menerima, tetapi subjek kalimat adalah サントスさん.",
+      "SALAH: しました berarti 'melakukan', tidak menyatakan pemberian."
+    ]
   },
   {
     "id": "b24-15",
@@ -460,7 +467,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Keluarga pembicara (いもうと = adik perempuan saya) termasuk pihak 'dalam/kita', sehingga jika orang lain memberi kepada keluarga saya, tetap wajib memakai くれました."
+    "explain": "Keluarga pembicara (いもうと = adik perempuan saya) termasuk pihak 'dalam/kita', sehingga jika orang lain memberi kepada keluarga saya, tetap wajib memakai くれました.",
+    "quickAnswer": "Jika orang lain memberi kepada keluarga pembicara, tetap dipakai くれました.",
+    "optionExplains": [
+      "SALAH: もらいました berarti いもうと menerima, tetapi subjeknya やまださん.",
+      "SALAH: あげました dipakai saat pihak dalam memberi kepada pihak luar.",
+      "BENAR: くれました dipakai karena やまださん memberi kepada adik saya.",
+      "SALAH: かりました berarti meminjam, tidak menyatakan pemberian boneka."
+    ]
   },
   {
     "id": "b24-16",
@@ -489,7 +503,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Jika SAYA (わたしは) yang memberi kepada orang lain (termasuk anggota keluarga saya sendiri seperti ははに), gunakan あげました."
+    "explain": "Jika SAYA (わたしは) yang memberi kepada orang lain (termasuk anggota keluarga saya sendiri seperti ははに), gunakan あげました.",
+    "quickAnswer": "Jika saya memberi kepada orang lain, termasuk anggota keluarga, dipakai あげました.",
+    "optionExplains": [
+      "SALAH: くれました dipakai saat orang lain memberi kepada saya atau keluarga saya.",
+      "SALAH: もらいました berarti saya menerima, padahal saya yang memberi.",
+      "SALAH: きました berarti 'datang', tidak menyatakan pemberian.",
+      "BENAR: あげました dipakai karena saya memberi bunga kepada ibu."
+    ]
   },
   {
     "id": "b24-17",
@@ -518,7 +539,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Subjek adalah わたしは dan saya melakukan kebaikan/jasa untuk orang lain (おばあさんに), jadi memakai V-てあげました: もって あげました."
+    "explain": "Subjek adalah わたしは dan saya melakukan kebaikan/jasa untuk orang lain (おばあさんに), jadi memakai V-てあげました: もって あげました.",
+    "quickAnswer": "Jika saya melakukan jasa untuk orang lain, dipakai V-てあげました.",
+    "optionExplains": [
+      "BENAR: もって あげました berarti saya membawakan barang untuk nenek.",
+      "SALAH: くれました dipakai saat orang lain memberi jasa kepada saya.",
+      "SALAH: もらいました berarti saya menerima jasa, bukan memberikannya.",
+      "SALAH: しました tidak menyatakan arah pemberian jasa."
+    ]
   },
   {
     "id": "b24-18",
@@ -547,7 +575,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Jika subjeknya わたしは dan menerima bantuan dari orang lain (たなかさんに), gunakan V-てもらいました: なおして もらいました."
+    "explain": "Jika subjeknya わたしは dan menerima bantuan dari orang lain (たなかさんに), gunakan V-てもらいました: なおして もらいました.",
+    "quickAnswer": "Jika saya menerima jasa dari orang lain, dipakai V-てもらいました.",
+    "optionExplains": [
+      "SALAH: あげました berarti saya memberikan jasa kepada Tanaka.",
+      "BENAR: なおして もらいました berarti saya menerima jasa perbaikan dari Tanaka.",
+      "SALAH: くれました dipakai saat Tanaka yang menjadi subjek pemberi jasa.",
+      "SALAH: しました tidak menyatakan arah penerimaan jasa."
+    ]
   },
   {
     "id": "b24-19",
@@ -576,7 +611,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Subjek adalah pemberi kebaikan (ちちが) dan penerimanya adalah saya (わたしに), sehingga memakai V-てくれました: かって くれました."
+    "explain": "Subjek adalah pemberi kebaikan (ちちが) dan penerimanya adalah saya (わたしに), sehingga memakai V-てくれました: かって くれました.",
+    "quickAnswer": "Jika orang lain (ayah) memberi jasa kepada saya, dipakai V-てくれました.",
+    "optionExplains": [
+      "SALAH: あげました berarti ayah memberi kepada pihak lain, bukan kepada saya.",
+      "SALAH: もらいました berarti saya menerima, tetapi subjeknya ちちが.",
+      "BENAR: かって くれました berarti ayah membelikan kamus untuk saya.",
+      "SALAH: しました tidak menyatakan arah pemberian jasa."
+    ]
   },
   {
     "id": "b24-20",
@@ -634,7 +676,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pada pola [Penerima] は [Pemberi jasa] に V-てもらいます, orang yang melakukan tindakan ditandai dengan partikel に."
+    "explain": "Pada pola [Penerima] は [Pemberi jasa] に V-てもらいます, orang yang melakukan tindakan ditandai dengan partikel に.",
+    "quickAnswer": "Pada pola V-てもらいます, orang yang memberi jasa ditandai partikel に.",
+    "optionExplains": [
+      "BENAR: やまださんに menandai orang yang melakukan jasa untuk saya.",
+      "SALAH: を menandai objek tindakan, bukan pemberi jasa.",
+      "SALAH: が menandai subjek, bukan pemberi jasa pada pola もらいます.",
+      "SALAH: へ menandai arah gerak, bukan pemberi jasa."
+    ]
   },
   {
     "id": "b24-22",
@@ -663,7 +712,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pada V-てくれます, orang yang memberikan kebaikan adalah subjek kalimat sehingga ditandai partikel が (atau は)."
+    "explain": "Pada V-てくれます, orang yang memberikan kebaikan adalah subjek kalimat sehingga ditandai partikel が (atau は).",
+    "quickAnswer": "Pada V-てくれます, orang yang memberi jasa adalah subjek dan ditandai が.",
+    "optionExplains": [
+      "SALAH: に menandai penerima atau pemberi pada pola lain, bukan subjek di sini.",
+      "BENAR: すずきさんが menandai Suzuki sebagai pemberi jasa.",
+      "SALAH: を menandai objek, bukan subjek pemberi jasa.",
+      "SALAH: から menandai asal, bukan subjek pemberi jasa pada くれます."
+    ]
   },
   {
     "id": "b24-23",
@@ -808,7 +864,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Jika pemberi dan penerima keduanya orang lain (bukan saya/keluarga saya), tidak boleh memakai くれました; gunakan あげました."
+    "explain": "Jika pemberi dan penerima keduanya orang lain (bukan saya/keluarga saya), tidak boleh memakai くれました; gunakan あげました.",
+    "quickAnswer": "Jika pemberi dan penerima sama-sama orang lain, dipakai あげました, bukan くれました.",
+    "optionExplains": [
+      "SALAH: くれました hanya dipakai jika penerimanya saya atau keluarga saya.",
+      "SALAH: もらいました berarti Tanaka menerima, padahal Tanaka yang memberi.",
+      "BENAR: あげました dipakai karena Tanaka memberi kepada Watt, keduanya pihak lain.",
+      "SALAH: とりました berarti 'mengambil', tidak menyatakan pemberian."
+    ]
   },
   {
     "id": "b24-28",
@@ -1214,7 +1277,14 @@
       }
     ],
     "answer": 0,
-    "explain": "'Yamada memperbaiki sepeda untuk saya' (やまださんが ～ なおして くれました) setara secara kejadian dengan 'Saya diperbaikikan sepeda oleh Yamada' (わたしは やまださんに ～ なおして もらいました)."
+    "explain": "'Yamada memperbaiki sepeda untuk saya' (やまださんが ～ なおして くれました) setara secara kejadian dengan 'Saya diperbaikikan sepeda oleh Yamada' (わたしは やまださんに ～ なおして もらいました).",
+    "quickAnswer": "やまださんが ～て くれました setara dengan わたしは やまださんに ～て もらいました.",
+    "optionExplains": [
+      "KUNCI: わたしは やまださんに なおして もらいました memiliki makna yang sama.",
+      "BUKAN KUNCI: なおして あげました berarti saya yang memperbaiki untuk Yamada, arahnya terbalik.",
+      "BUKAN KUNCI: やまださんは わたしに もらいました salah karena Yamada bukan penerima.",
+      "BUKAN KUNCI: kalimat itu tentang mengantar dengan sepeda, bukan memperbaiki sepeda."
+    ]
   },
   {
     "id": "b24-42",
@@ -1272,7 +1342,14 @@
       }
     ],
     "answer": 2,
-    "explain": "あげました TIDAK BOLEH dipakai jika penerimanya adalah わたしに! Harusnya: ミラーさんは わたしに ワインを くれました."
+    "explain": "あげました TIDAK BOLEH dipakai jika penerimanya adalah わたしに! Harusnya: ミラーさんは わたしに ワインを くれました.",
+    "quickAnswer": "あげました tidak boleh dipakai jika penerimanya わたしに; harus くれました.",
+    "optionExplains": [
+      "BUKAN KUNCI: わたしは ともだちに あげました benar karena saya memberi kepada teman.",
+      "BUKAN KUNCI: おばあちゃんは わたしに くれました benar karena orang lain memberi kepada saya.",
+      "KUNCI: ミラーさんは わたしに あげました salah; seharusnya くれました.",
+      "BUKAN KUNCI: わたしは せんせいに もらいました benar karena saya menerima dari guru."
+    ]
   },
   {
     "id": "b24-44",
@@ -1330,7 +1407,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Di etika bahasa Jepang, ～て あげましょうか kepada guru atau atasan terdengar sombong/pamer kebaikan. Untuk menawarkan bantuan dengan sopan, gunakan V-ましょうか: にもつを もちましょうか."
+    "explain": "Di etika bahasa Jepang, ～て あげましょうか kepada guru atau atasan terdengar sombong/pamer kebaikan. Untuk menawarkan bantuan dengan sopan, gunakan V-ましょうか: にもつを もちましょうか.",
+    "quickAnswer": "Menawarkan bantuan dengan sopan memakai ～ましょうか, bukan ～てあげましょうか yang terdengar sombong.",
+    "optionExplains": [
+      "KUNCI: にもつを もちましょうか adalah tawaran bantuan yang sopan.",
+      "BUKAN KUNCI: もって あげましょうか terdengar seperti memamerkan jasa kepada guru.",
+      "BUKAN KUNCI: もって くれませんか meminta guru melakukan sesuatu, bukan menawarkan bantuan.",
+      "BUKAN KUNCI: もって もらいましょうか salah karena meminta izin menerima bantuan, bukan menawarkan."
+    ]
   },
   {
     "id": "b24-46",

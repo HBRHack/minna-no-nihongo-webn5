@@ -520,7 +520,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "だけ berarti hanya dan menggantikan partikel を."
+    "explain": "だけ berarti hanya dan menggantikan partikel を.",
+    "quickAnswer": "だけ berarti 'hanya' dan menggantikan partikel を.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga', bukan 'hanya'.",
+      "SALAH: を menandai objek, tetapi posisinya sudah digantikan だけ.",
+      "BENAR: パンだけ たべました berarti hanya makan roti.",
+      "SALAH: に menandai waktu atau tujuan, tidak menyatakan 'hanya'."
+    ]
   },
   {
     "id": "b11-18",
@@ -578,7 +585,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "に menandai kurun waktu pada pola frekuensi: 1しゅうかんに 2かい."
+    "explain": "に menandai kurun waktu pada pola frekuensi: 1しゅうかんに 2かい.",
+    "quickAnswer": "に menandai kurun waktu pada pola frekuensi: 1しゅうかんに 2かい.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan kurun waktu frekuensi.",
+      "SALAH: と menghubungkan benda atau teman, bukan kurun waktu.",
+      "BENAR: 1しゅうかんに 2かい berarti dua kali dalam satu minggu.",
+      "SALAH: を menandai objek, bukan kurun waktu."
+    ]
   },
   {
     "id": "b11-20",
@@ -752,7 +766,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "1かい dibaca いっかい karena いち berubah menjadi いっ."
+    "explain": "1かい dibaca いっかい karena いち berubah menjadi いっ.",
+    "quickAnswer": "1かい dibaca いっかい karena いち berubah menjadi いっ.",
+    "optionExplains": [
+      "BENAR: いっかい adalah bacaan yang benar untuk 1かい.",
+      "SALAH: ひとつ adalah hitungan benda umum 'satu buah', bukan 'satu kali'.",
+      "SALAH: いちまい menghitung lembaran, bukan kali.",
+      "SALAH: いちかい bukan bacaan baku; いち berubah menjadi いっ sebelum かい."
+    ]
   },
   {
     "id": "b11-26",
@@ -868,7 +889,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Empat orang dibaca よにん, bukan よんにん."
+    "explain": "Empat orang dibaca よにん, bukan よんにん.",
+    "quickAnswer": "4にん dibaca よにん, bukan よんにん.",
+    "optionExplains": [
+      "SALAH: よったり bukan bacaan untuk empat orang.",
+      "SALAH: しにん berarti 'orang mati', bukan empat orang.",
+      "SALAH: よんにん bukan bacaan baku untuk 4にん.",
+      "BENAR: よにん adalah bacaan yang benar untuk empat orang."
+    ]
   },
   {
     "id": "b11-30",
@@ -984,7 +1012,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Sepuluh buah dibaca とお tanpa akhiran つ."
+    "explain": "Sepuluh buah dibaca とお tanpa akhiran つ.",
+    "quickAnswer": "Sepuluh buah dibaca とお tanpa akhiran つ.",
+    "optionExplains": [
+      "BENAR: 10 かいました dibaca とお かいました untuk sepuluh butir.",
+      "SALAH: ここのつ adalah sembilan, bukan sepuluh.",
+      "SALAH: じゅうつ bukan bentuk hitungan yang ada.",
+      "SALAH: とおつ salah karena とお tidak memakai akhiran つ."
+    ]
   },
   {
     "id": "b11-34",
@@ -1158,7 +1193,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Durasi enam bulan adalah ろっかげつ, sedangkan 6がつ berarti bulan Juni."
+    "explain": "Durasi enam bulan adalah ろっかげつ, sedangkan 6がつ berarti bulan Juni.",
+    "quickAnswer": "6かげつ dibaca ろっかげつ untuk durasi, sedangkan 6がつ adalah bulan Juni.",
+    "optionExplains": [
+      "SALAH: がつ dipakai untuk nama bulan, sehingga 6がつ berarti Juni.",
+      "BENAR: ろっかげつ berarti 'enam bulan' sebagai durasi.",
+      "SALAH: ねん menghitung tahun, bukan bulan.",
+      "SALAH: じかん menghitung jam, bukan bulan."
+    ]
   },
   {
     "id": "b11-40",
@@ -1303,7 +1345,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "じかん menyatakan durasi, sedangkan じ menyatakan pukul."
+    "explain": "じかん menyatakan durasi, sedangkan じ menyatakan pukul.",
+    "quickAnswer": "じかん menyatakan durasi, sedangkan じ menyatakan pukul.",
+    "optionExplains": [
+      "SALAH: keduanya tidak berarti dua hari; 'hari' adalah にち.",
+      "BENAR: 2じかん berarti selama dua jam, sedangkan 2じ berarti pukul dua.",
+      "SALAH: hanya 2じ yang berarti pukul dua.",
+      "SALAH: urutannya terbalik; 2じかん adalah durasi dan 2じ adalah pukul."
+    ]
   },
   {
     "id": "b11-45",
@@ -1999,7 +2048,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Benda yang dihitung dengan ひとつ・ふたつ・みっつ ditanyakan dengan いくつ."
+    "explain": "Benda yang dihitung dengan ひとつ・ふたつ・みっつ ditanyakan dengan いくつ.",
+    "quickAnswer": "Benda yang dihitung dengan ひとつ・ふたつ・みっつ ditanyakan dengan いくつ.",
+    "optionExplains": [
+      "SALAH: なんにん menanyakan jumlah orang, bukan buah jeruk.",
+      "BENAR: いくつ menanyakan jumlah みかん yang dihitung dengan みっつ.",
+      "SALAH: いくら menanyakan harga, bukan jumlah.",
+      "SALAH: なんまい menanyakan jumlah lembaran tipis, bukan buah."
+    ]
   },
   {
     "id": "b11-69",
@@ -2028,7 +2084,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "しゃしん adalah benda tipis sehingga jumlahnya ditanyakan dengan なんまい."
+    "explain": "しゃしん adalah benda tipis sehingga jumlahnya ditanyakan dengan なんまい.",
+    "quickAnswer": "しゃしん adalah benda tipis, sehingga jumlahnya ditanyakan dengan なんまい.",
+    "optionExplains": [
+      "SALAH: なんだい menanyakan jumlah mesin atau kendaraan.",
+      "SALAH: なんかい menanyakan berapa kali, bukan jumlah lembar.",
+      "BENAR: なんまい menanyakan jumlah lembar foto.",
+      "SALAH: なんにん menanyakan jumlah orang."
+    ]
   },
   {
     "id": "b11-70",
@@ -2057,7 +2120,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Mesin/elektronik seperti パソコン ditanyakan dengan なんだい."
+    "explain": "Mesin/elektronik seperti パソコン ditanyakan dengan なんだい.",
+    "quickAnswer": "Mesin atau elektronik seperti パソコン ditanyakan dengan なんだい.",
+    "optionExplains": [
+      "SALAH: なんまい menanyakan lembaran tipis, bukan unit komputer.",
+      "SALAH: なんかい menanyakan berapa kali, bukan jumlah unit.",
+      "SALAH: いくつ menanyakan jumlah benda umum, kurang tepat untuk unit mesin.",
+      "BENAR: なんだい menanyakan jumlah unit パソコン."
+    ]
   },
   {
     "id": "b11-71",
@@ -2695,7 +2765,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "くるま adalah kendaraan sehingga harus dihitung dengan ～だい (2だい), bukan ～まい."
+    "explain": "くるま adalah kendaraan sehingga harus dihitung dengan ～だい (2だい), bukan ～まい.",
+    "quickAnswer": "くるま adalah kendaraan, sehingga dihitung dengan ～だい, bukan ～まい.",
+    "optionExplains": [
+      "BUKAN KUNCI: 5まい benar untuk ふうとう (amplop) yang tipis.",
+      "KUNCI: くるまが 2まい salah; seharusnya 2だい karena くるま adalah kendaraan.",
+      "BUKAN KUNCI: よっつ benar untuk りんご yang dihitung dengan hitungan umum.",
+      "BUKAN KUNCI: 1だい benar untuk パソコン sebagai mesin."
+    ]
   },
   {
     "id": "b11-93",
@@ -2782,7 +2859,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Empat orang harus dibaca よにん, bukan よんにん."
+    "explain": "Empat orang harus dibaca よにん, bukan よんにん.",
+    "quickAnswer": "Empat orang dibaca よにん, bukan よんにん.",
+    "optionExplains": [
+      "KUNCI: よんにん salah; bacaan yang benar untuk empat orang adalah よにん.",
+      "BUKAN KUNCI: ひとり adalah bacaan benar untuk satu orang.",
+      "BUKAN KUNCI: ふたり adalah bacaan benar untuk dua orang.",
+      "BUKAN KUNCI: さんにん adalah bacaan benar untuk tiga orang."
+    ]
   },
   {
     "id": "b11-96",

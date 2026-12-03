@@ -462,7 +462,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "つかいます (Kelompok I: い → って) menjadi つかって, ditambah も いいですか menjadi つかっても いいですか (Bolehkah memakai?)."
+    "explain": "つかいます (Kelompok I: い → って) menjadi つかって, ditambah も いいですか menjadi つかっても いいですか (Bolehkah memakai?).",
+    "quickAnswer": "つかいます Kelompok I berubah menjadi つかって, lalu ditambah も いいですか.",
+    "optionExplains": [
+      "SALAH: つかいても salah karena bentuk-て dari つかいます adalah つかって.",
+      "BENAR: つかっても いいですか berarti 'bolehkah saya memakai?'.",
+      "SALAH: つかっては membentuk pola larangan, bukan izin.",
+      "SALAH: つかうても salah karena bentuk kamus tidak dipakai sebelum ても."
+    ]
   },
   {
     "id": "b15-16",
@@ -549,7 +556,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "Larangan menggunakan pola V-ては いけません. とります (り → って) menjadi とっては いけません (Dilarang mengambil foto)."
+    "explain": "Larangan menggunakan pola V-ては いけません. とります (り → って) menjadi とっては いけません (Dilarang mengambil foto).",
+    "quickAnswer": "Larangan memakai pola V-ては いけません; とります berubah menjadi とって.",
+    "optionExplains": [
+      "SALAH: とっても membentuk pola izin, bukan larangan.",
+      "SALAH: とりては salah karena bentuk-て dari とります adalah とって.",
+      "BENAR: とっては いけません berarti 'dilarang mengambil foto'.",
+      "SALAH: とんでは salah karena とります tidak berubah menjadi とんで."
+    ]
   },
   {
     "id": "b15-19",
@@ -636,7 +650,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola larangan wajib memakai は setelah Bentuk-て: V-ては いけません."
+    "explain": "Pola larangan wajib memakai は setelah Bentuk-て: V-ては いけません.",
+    "quickAnswer": "Pola larangan wajib memakai は setelah bentuk-て: V-ては いけません.",
+    "optionExplains": [
+      "BENAR: すっては いけません adalah pola larangan yang benar.",
+      "SALAH: も membentuk pola izin ても いいですか, bukan larangan.",
+      "SALAH: を menandai objek, bukan partikel larangan.",
+      "SALAH: に menandai waktu atau tujuan, bukan partikel larangan."
+    ]
   },
   {
     "id": "b15-22",
@@ -665,7 +686,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola meminta izin wajib memakai も setelah Bentuk-て: V-ても いいですか."
+    "explain": "Pola meminta izin wajib memakai も setelah Bentuk-て: V-ても いいですか.",
+    "quickAnswer": "Pola meminta izin wajib memakai も setelah bentuk-て: V-ても いいですか.",
+    "optionExplains": [
+      "SALAH: は membentuk pola larangan ては いけません.",
+      "SALAH: が menandai subjek, bukan partikel izin.",
+      "BENAR: もらっても いいですか berarti 'bolehkah saya menerima?'.",
+      "SALAH: を menandai objek, bukan partikel izin."
+    ]
   },
   {
     "id": "b15-23",
@@ -694,7 +722,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja tempat tinggal すんでいます selalu memakai partikel に (きょうとに すんで います), bukan で."
+    "explain": "Kata kerja tempat tinggal すんでいます selalu memakai partikel に (きょうとに すんで います), bukan で.",
+    "quickAnswer": "Kata kerja tempat tinggal すんで います selalu memakai partikel に.",
+    "optionExplains": [
+      "SALAH: で dipakai untuk tempat tindakan, bukan tempat tinggal.",
+      "BENAR: きょうとに すんで います berarti tinggal di Kyoto.",
+      "SALAH: を menandai objek atau lintasan, bukan tempat tinggal.",
+      "SALAH: へ menandai arah menuju, bukan tempat tinggal."
+    ]
   },
   {
     "id": "b15-24",
@@ -781,7 +816,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menanyakan apakah seseorang mengetahui sesuatu sekarang, gunakan bentuk keadaan しって いますか."
+    "explain": "Untuk menanyakan apakah seseorang mengetahui sesuatu sekarang, gunakan bentuk keadaan しって いますか.",
+    "quickAnswer": "Untuk menanyakan pengetahuan saat ini, gunakan bentuk keadaan しって いますか.",
+    "optionExplains": [
+      "SALAH: しりて います salah karena bentuk-て dari しります adalah しって.",
+      "SALAH: しります menanyakan tindakan 'akan mengetahui', bukan keadaan tahu.",
+      "BENAR: しって いますか berarti 'apakah Anda tahu?'.",
+      "SALAH: しんで います berasal dari しにます (mati), bukan しります."
+    ]
   },
   {
     "id": "b15-27",
@@ -810,7 +852,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Aturan wajib Bab 15: bentuk negatif dari しって います adalah しりません (BUKAN しって いません!)."
+    "explain": "Aturan wajib Bab 15: bentuk negatif dari しって います adalah しりません (BUKAN しって いません!).",
+    "quickAnswer": "Bentuk negatif dari しって います adalah しりません, bukan しって いません.",
+    "optionExplains": [
+      "SALAH: しって いません bukan bentuk negatif yang lazim untuk pengetahuan.",
+      "BENAR: しりません berarti 'tidak tahu'.",
+      "SALAH: しって ありません salah karena あります tidak dipakai dengan しって.",
+      "SALAH: しりて いません salah karena bentuk-て dari しります adalah しって."
+    ]
   },
   {
     "id": "b15-28",
@@ -984,7 +1033,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Titik tempat meletakkan benda dengan おきます memakai partikel に (つくえの うえに おきます)."
+    "explain": "Titik tempat meletakkan benda dengan おきます memakai partikel に (つくえの うえに おきます).",
+    "quickAnswer": "Titik tempat meletakkan benda dengan おきます memakai partikel に.",
+    "optionExplains": [
+      "SALAH: を menandai benda yang diletakkan (しりょう), bukan titik tempatnya.",
+      "SALAH: で menandai tempat tindakan berlangsung, bukan titik tujuan meletakkan.",
+      "SALAH: へ menandai arah gerak, kurang tepat untuk titik meletakkan.",
+      "BENAR: つくえの うえに おきます berarti meletakkan di atas meja."
+    ]
   },
   {
     "id": "b15-34",
@@ -1332,7 +1388,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "「ここに くるまを とめても いいですか。」 benar. Kalimat lain salah karena すみます memakai に (bukan で), negatif しっています harus しりません, dan larangan harus とっては いけません (wajib ada は)."
+    "explain": "「ここに くるまを とめても いいですか。」 benar. Kalimat lain salah karena すみます memakai に (bukan で), negatif しっています harus しりません, dan larangan harus とっては いけません (wajib ada は).",
+    "quickAnswer": "Kalimat benar adalah ここに くるまを とめても いいですか; すみます butuh に, negatif しっています adalah しりません, dan larangan butuh は.",
+    "optionExplains": [
+      "BUKAN KUNCI: おおさかで すんで います salah karena すみます memakai に.",
+      "BUKAN KUNCI: しって いません salah; bentuk negatifnya しりません.",
+      "KUNCI: ここに くるまを とめても いいですか adalah kalimat yang benar.",
+      "BUKAN KUNCI: とって いけません salah karena larangan wajib とっては いけません."
+    ]
   },
   {
     "id": "b15-46",
@@ -1390,7 +1453,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "すんで います selalu berpasangan dengan partikel に untuk menandai tempat tinggal."
+    "explain": "すんで います selalu berpasangan dengan partikel に untuk menandai tempat tinggal.",
+    "quickAnswer": "すんで います selalu memakai partikel に untuk tempat tinggal.",
+    "optionExplains": [
+      "BUKAN KUNCI: で salah karena すみます memakai に, bukan で.",
+      "BUKAN KUNCI: を salah karena tidak menandai tempat tinggal.",
+      "BUKAN KUNCI: へ menandai arah menuju, bukan tempat tinggal.",
+      "KUNCI: とうきょうに すんで います adalah jawaban yang benar."
+    ]
   },
   {
     "id": "b15-48",
@@ -1419,7 +1489,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "Berbeda dari しっています → しりません, kata kerja もって います (memiliki) dinegasikan secara normal menjadi もって いません (tidak memiliki)."
+    "explain": "Berbeda dari しっています → しりません, kata kerja もって います (memiliki) dinegasikan secara normal menjadi もって いません (tidak memiliki).",
+    "quickAnswer": "もって います dinegasikan secara normal menjadi もって いません, berbeda dengan しっています.",
+    "optionExplains": [
+      "BENAR: もって いません berarti 'tidak memiliki'.",
+      "SALAH: もちません adalah negatif dari もちます, bukan bentuk keadaan もって います.",
+      "SALAH: もって ありません salah karena あります tidak dipakai dengan もって.",
+      "SALAH: しりません berarti 'tidak tahu', bukan 'tidak memiliki'."
+    ]
   },
   {
     "id": "b15-49",
@@ -2521,7 +2598,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Izin menggunakan V-ても いいですか (のんでも いいですか), sedangkan larangan menggunakan V-ては いけません (のんでは いけません)."
+    "explain": "Izin menggunakan V-ても いいですか (のんでも いいですか), sedangkan larangan menggunakan V-ては いけません (のんでは いけません).",
+    "quickAnswer": "Izin memakai V-ても いいですか, sedangkan larangan memakai V-ては いけません.",
+    "optionExplains": [
+      "BUKAN KUNCI: のんでは いいですか salah karena izin memakai も, bukan は.",
+      "KUNCI: のんでも いいですか adalah kalimat izin yang benar.",
+      "BUKAN KUNCI: のんでも いけません salah karena larangan memakai は, bukan も.",
+      "BUKAN KUNCI: のみては salah karena bentuk-て dari のみます adalah のんで."
+    ]
   },
   {
     "id": "b15-87",

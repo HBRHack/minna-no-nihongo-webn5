@@ -344,7 +344,14 @@
       }
     ],
     "answer": 2,
-    "explain": "すきです memakai が untuk menandai objek yang disukai."
+    "explain": "すきです memakai が untuk menandai objek yang disukai.",
+    "quickAnswer": "すきです menandai objek yang disukai dengan partikel が.",
+    "optionExplains": [
+      "SALAH: に menandai waktu, tujuan, atau penerima, bukan objek kesukaan.",
+      "SALAH: で menandai tempat atau alat, tidak dipakai dengan すきです.",
+      "BENAR: おんがくが すきです berarti menyukai musik.",
+      "SALAH: を tidak dipakai dengan すきです meski dalam bahasa Indonesia terasa seperti objek."
+    ]
   },
   {
     "id": "b9-12",
@@ -373,7 +380,14 @@
       }
     ],
     "answer": 0,
-    "explain": "きらいです juga memakai が, bukan を."
+    "explain": "きらいです juga memakai が, bukan を.",
+    "quickAnswer": "きらいです juga memakai partikel が, bukan を.",
+    "optionExplains": [
+      "BENAR: やさいが きらいです berarti tidak suka sayur.",
+      "SALAH: を tidak dipakai dengan きらいです.",
+      "SALAH: へ menandai arah gerak, bukan objek ketidaksukaan.",
+      "SALAH: で menandai tempat atau alat, bukan objek ketidaksukaan."
+    ]
   },
   {
     "id": "b9-13",
@@ -402,7 +416,14 @@
       }
     ],
     "answer": 1,
-    "explain": "じょうずです menandai bidang yang dikuasai dengan が."
+    "explain": "じょうずです menandai bidang yang dikuasai dengan が.",
+    "quickAnswer": "じょうずです menandai bidang yang dikuasai dengan partikel が.",
+    "optionExplains": [
+      "SALAH: に tidak dipakai untuk bidang keahlian pada じょうずです.",
+      "BENAR: スポーツが じょうずです berarti pandai olahraga.",
+      "SALAH: と menghubungkan benda atau menandai teman, bukan bidang keahlian.",
+      "SALAH: を tidak dipakai dengan じょうずです."
+    ]
   },
   {
     "id": "b9-14",
@@ -460,7 +481,14 @@
       }
     ],
     "answer": 0,
-    "explain": "わかります memakai が untuk hal yang dimengerti."
+    "explain": "わかります memakai が untuk hal yang dimengerti.",
+    "quickAnswer": "わかります memakai partikel が untuk hal yang dimengerti.",
+    "optionExplains": [
+      "BENAR: にほんごが わかります berarti mengerti bahasa Jepang.",
+      "SALAH: に tidak dipakai untuk hal yang dimengerti pada わかります.",
+      "SALAH: を tidak dipakai dengan わかります meski terasa seperti objek.",
+      "SALAH: で menandai alat atau tempat, bukan hal yang dimengerti."
+    ]
   },
   {
     "id": "b9-16",
@@ -518,7 +546,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ありません juga memakai が: じかんが ありません."
+    "explain": "ありません juga memakai が: じかんが ありません.",
+    "quickAnswer": "ありません memakai が untuk benda atau hal yang tidak ada.",
+    "optionExplains": [
+      "BENAR: じかんが ありません berarti tidak ada waktu.",
+      "SALAH: を menandai objek tindakan, bukan keberadaan.",
+      "SALAH: で menandai tempat atau alat, bukan penanda keberadaan.",
+      "SALAH: に menandai waktu atau tempat keberadaan, bukan benda yang tidak ada."
+    ]
   },
   {
     "id": "b9-18",
@@ -547,7 +582,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Orang yang disukai juga ditandai が: カリナさんが すきです."
+    "explain": "Orang yang disukai juga ditandai が: カリナさんが すきです.",
+    "quickAnswer": "Orang yang disukai juga ditandai partikel が.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai dengan すきです.",
+      "BENAR: カリナさんが すきです berarti menyukai Karina.",
+      "SALAH: で menandai tempat atau alat, bukan orang yang disukai.",
+      "SALAH: と menandai teman atau penghubung, bukan objek kesukaan."
+    ]
   },
   {
     "id": "b9-19",
@@ -605,7 +647,14 @@
       }
     ],
     "answer": 0,
-    "explain": "から di akhir klausa pertama menyatakan alasan 'karena'."
+    "explain": "から di akhir klausa pertama menyatakan alasan 'karena'.",
+    "quickAnswer": "から di akhir klausa pertama menyatakan alasan 'karena'.",
+    "optionExplains": [
+      "BENAR: じかんが ありませんから berarti 'karena tidak ada waktu'.",
+      "SALAH: まで berarti 'sampai', bukan alasan.",
+      "SALAH: で menandai tempat atau alat, bukan penghubung alasan.",
+      "SALAH: と menghubungkan benda atau syarat, bukan alasan."
+    ]
   },
   {
     "id": "b9-21",
@@ -837,7 +886,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif あります adalah ありません, bukan あらないです."
+    "explain": "Bentuk negatif あります adalah ありません, bukan あらないです.",
+    "quickAnswer": "Bentuk negatif あります adalah ありません, bukan あらないです.",
+    "optionExplains": [
+      "SALAH: あらないです bukan bentuk yang ada; あります tidak mengikuti pola itu.",
+      "BENAR: ありません adalah bentuk negatif sopan dari あります.",
+      "SALAH: ありました adalah bentuk lampau positif, bukan negatif.",
+      "SALAH: あります adalah bentuk positif non-lampau."
+    ]
   },
   {
     "id": "b9-29",
@@ -982,7 +1038,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ぜんぜん harus diikuti bentuk negatif, yaitu わかりません."
+    "explain": "ぜんぜん harus diikuti bentuk negatif, yaitu わかりません.",
+    "quickAnswer": "ぜんぜん harus diikuti bentuk negatif, yaitu わかりません.",
+    "optionExplains": [
+      "BENAR: ぜんぜん わかりません berarti sama sekali tidak mengerti.",
+      "SALAH: すきです positif, tidak cocok dengan ぜんぜん.",
+      "SALAH: わかります positif, sehingga ぜんぜん わかります tidak lazim.",
+      "SALAH: じょうずです positif dan tidak berhubungan dengan mengerti."
+    ]
   },
   {
     "id": "b9-34",
@@ -1562,7 +1625,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ききます adalah kata kerja transitif yang memakai を, sedangkan すきです memakai が."
+    "explain": "ききます adalah kata kerja transitif yang memakai を, sedangkan すきです memakai が.",
+    "quickAnswer": "ききます adalah kata kerja transitif yang memakai を, sedangkan すきです memakai が.",
+    "optionExplains": [
+      "SALAH: が pada おんがく salah karena ききます butuh を.",
+      "SALAH: が pada おんがく salah, dan が pada クラシック justru benar; pasangan ini tertukar.",
+      "BENAR: おんがくを ききます dan クラシックが すきです keduanya tepat.",
+      "SALAH: を pada クラシック salah karena すきです memakai が."
+    ]
   },
   {
     "id": "b9-54",
@@ -1591,7 +1661,14 @@
       }
     ],
     "answer": 3,
-    "explain": "じょうずです memakai が untuk menandai keahlian, sedangkan します (bermain) memakai を."
+    "explain": "じょうずです memakai が untuk menandai keahlian, sedangkan します (bermain) memakai を.",
+    "quickAnswer": "じょうずです memakai が, sedangkan します (bermain) memakai を.",
+    "optionExplains": [
+      "SALAH: を pada やきゅう salah untuk じょうずです, dan が salah untuk します.",
+      "SALAH: が pada やきゅう します salah karena します butuh を.",
+      "SALAH: を pada じょうずです salah karena じょうずです memakai が.",
+      "BENAR: やきゅうが じょうずです dan やきゅうを します keduanya tepat."
+    ]
   },
   {
     "id": "b9-55",
@@ -2113,7 +2190,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Objek すき memakai が, dan すき adalah kata sifat-な sehingga bentuk negatifnya すきじゃありません bersama あまり."
+    "explain": "Objek すき memakai が, dan すき adalah kata sifat-な sehingga bentuk negatifnya すきじゃありません bersama あまり.",
+    "quickAnswer": "すき memakai が dan termasuk kata sifat-な, sehingga negatifnya すきじゃありません.",
+    "optionExplains": [
+      "BUKAN KUNCI: スポーツを すきじゃありません salah karena すき memakai が, bukan を.",
+      "KUNCI: スポーツが あまり すきじゃありません adalah terjemahan yang tepat.",
+      "BUKAN KUNCI: すきくないです salah karena すき adalah kata sifat-な, bukan kata sifat-い.",
+      "BUKAN KUNCI: とても すきじゃありません salah karena とても tidak cocok dengan negatif; yang tepat あまり."
+    ]
   },
   {
     "id": "b9-73",

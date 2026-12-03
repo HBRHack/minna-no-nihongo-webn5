@@ -460,7 +460,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Keberadaan statis memakai に untuk tempat, bukan で."
+    "explain": "Keberadaan statis memakai に untuk tempat, bukan で.",
+    "quickAnswer": "Keberadaan statis memakai に untuk tempat, bukan で.",
+    "optionExplains": [
+      "BENAR: へやに ベッドが あります menandai tempat keberadaan dengan に.",
+      "SALAH: で dipakai untuk tempat berlangsungnya tindakan, bukan keberadaan statis.",
+      "SALAH: を menandai objek tindakan, bukan tempat keberadaan.",
+      "SALAH: へ menandai arah gerak, bukan tempat keberadaan."
+    ]
   },
   {
     "id": "b10-16",
@@ -605,7 +612,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata posisi disambung dengan の: スーパーの となり."
+    "explain": "Kata posisi disambung dengan の: スーパーの となり.",
+    "quickAnswer": "Kata posisi disambung dengan の: スーパーの となり.",
+    "optionExplains": [
+      "BENAR: スーパーの となりに berarti 'di sebelah supermarket'.",
+      "SALAH: や menyebut contoh benda, bukan penghubung kata posisi.",
+      "SALAH: に menandai tempat keberadaan, bukan penghubung となり.",
+      "SALAH: と menghubungkan dua benda, bukan menempelkan となり pada スーパー."
+    ]
   },
   {
     "id": "b10-21",
@@ -634,7 +648,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pola A と B の あいだ memakai と untuk menghubungkan dua benda."
+    "explain": "Pola A と B の あいだ memakai と untuk menghubungkan dua benda.",
+    "quickAnswer": "Pola A と B の あいだ memakai と untuk menghubungkan dua benda.",
+    "optionExplains": [
+      "SALAH: や menyebut contoh sebagian, bukan pasangan batas あいだ.",
+      "SALAH: の hanya menghubungkan satu kata, tidak memisahkan A dan B.",
+      "BENAR: スーパーと ぎんこうの あいだ berarti 'di antara supermarket dan bank'.",
+      "SALAH: に menandai tempat, bukan penghubung dua benda."
+    ]
   },
   {
     "id": "b10-22",
@@ -663,7 +684,14 @@
       }
     ],
     "answer": 2,
-    "explain": "や berpasangan dengan など untuk menyebut sebagian contoh."
+    "explain": "や berpasangan dengan など untuk menyebut sebagian contoh.",
+    "quickAnswer": "や berpasangan dengan など untuk menyebut sebagian contoh.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga', bukan penanda daftar contoh.",
+      "SALAH: の menghubungkan kata benda, bukan menyebut contoh.",
+      "BENAR: てがみや しゃしんなど berarti 'surat, foto, dan lain-lain'.",
+      "SALAH: と menyebut daftar lengkap, bukan sebagian contoh."
+    ]
   },
   {
     "id": "b10-23",
@@ -808,7 +836,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Keberadaan benda mati memakai あります, sehingga negatifnya ありません (bukan いません)."
+    "explain": "Keberadaan benda mati memakai あります, sehingga negatifnya ありません (bukan いません).",
+    "quickAnswer": "Keberadaan benda mati memakai あります, sehingga negatifnya ありません.",
+    "optionExplains": [
+      "SALAH: じゃありません adalah negatif kata benda atau kata sifat-な, bukan untuk あります.",
+      "SALAH: あります positif, sedangkan kalimat membutuhkan negatif.",
+      "BENAR: テレビが ありません berarti tidak ada TV.",
+      "SALAH: いません dipakai untuk makhluk hidup seperti orang atau hewan."
+    ]
   },
   {
     "id": "b10-28",
@@ -924,7 +959,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いぬ adalah hewan (makhluk hidup), jadi memakai います."
+    "explain": "いぬ adalah hewan (makhluk hidup), jadi memakai います.",
+    "quickAnswer": "いぬ adalah makhluk hidup, sehingga memakai います.",
+    "optionExplains": [
+      "SALAH: いきます berarti 'pergi', tidak menyatakan keberadaan.",
+      "SALAH: あります dipakai untuk benda mati, bukan hewan.",
+      "BENAR: いぬが います berarti ada anjing.",
+      "SALAH: します berarti 'melakukan', tidak menyatakan keberadaan."
+    ]
   },
   {
     "id": "b10-32",
@@ -953,7 +995,14 @@
       }
     ],
     "answer": 3,
-    "explain": "つくえ adalah benda mati, jadi memakai あります."
+    "explain": "つくえ adalah benda mati, jadi memakai あります.",
+    "quickAnswer": "つくえ adalah benda mati, sehingga memakai あります.",
+    "optionExplains": [
+      "SALAH: きます berarti 'datang', tidak menyatakan keberadaan.",
+      "SALAH: います dipakai untuk makhluk hidup, bukan meja.",
+      "SALAH: します berarti 'melakukan', tidak menyatakan keberadaan.",
+      "BENAR: つくえが あります berarti ada meja."
+    ]
   },
   {
     "id": "b10-33",
@@ -1359,7 +1408,14 @@
       }
     ],
     "answer": 3,
-    "explain": "など dipasangkan dengan や untuk menutup daftar contoh."
+    "explain": "など dipasangkan dengan や untuk menutup daftar contoh.",
+    "quickAnswer": "など dipasangkan dengan や untuk menutup daftar contoh.",
+    "optionExplains": [
+      "SALAH: しか berarti 'hanya' dan menuntut bentuk negatif.",
+      "SALAH: より menandai pembanding, bukan penutup daftar.",
+      "SALAH: だけ berarti 'hanya', bukan 'dan lain-lain'.",
+      "BENAR: てがみや しゃしんなど berarti 'surat, foto, dan lain-lain'."
+    ]
   },
   {
     "id": "b10-47",
@@ -1446,7 +1502,14 @@
       }
     ],
     "answer": 3,
-    "explain": "だれ (orang) + も + negatif memakai いません."
+    "explain": "だれ (orang) + も + negatif memakai いません.",
+    "quickAnswer": "だれ (orang) + も + negatif memakai いません.",
+    "optionExplains": [
+      "SALAH: ありません dipakai untuk benda, bukan orang.",
+      "SALAH: あります positif dan dipakai untuk benda.",
+      "SALAH: います positif, sedangkan だれも menuntut negatif.",
+      "BENAR: だれも いません berarti tidak ada siapa pun."
+    ]
   },
   {
     "id": "b10-50",
@@ -1475,7 +1538,14 @@
       }
     ],
     "answer": 2,
-    "explain": "なに (benda) + も + negatif memakai ありません."
+    "explain": "なに (benda) + も + negatif memakai ありません.",
+    "quickAnswer": "なに (benda) + も + negatif memakai ありません.",
+    "optionExplains": [
+      "SALAH: あります positif, sedangkan なにも menuntut negatif.",
+      "SALAH: いません dipakai untuk orang, bukan benda.",
+      "BENAR: なにも ありません berarti tidak ada apa pun.",
+      "SALAH: います dipakai untuk orang atau hewan, bukan benda."
+    ]
   },
   {
     "id": "b10-51",
@@ -2490,7 +2560,14 @@
       }
     ],
     "answer": 2,
-    "explain": "や～など hanya menyebut contoh sebagian dari barang yang ada, sedangkan と menyebut daftar lengkap."
+    "explain": "や～など hanya menyebut contoh sebagian dari barang yang ada, sedangkan と menyebut daftar lengkap.",
+    "quickAnswer": "や～など menyebut sebagian contoh, sedangkan と menyebut seluruh daftar.",
+    "optionExplains": [
+      "SALAH: や～など justru menyiratkan masih ada barang lain, bukan hanya roti.",
+      "SALAH: と tidak berkaitan dengan jumlah barang; ia menyebut daftar lengkap.",
+      "BENAR: や～など menyebut contoh sebagian, sedangkan と menyebut semua yang dimaksud.",
+      "SALAH: keduanya berbeda; や～など tidak menyebut seluruh barang."
+    ]
   },
   {
     "id": "b10-86",
@@ -2722,7 +2799,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Tempat memakai に (bukan で), posisi memakai のまえ, dan ねこ memakai います (bukan あります)."
+    "explain": "Tempat memakai に (bukan で), posisi memakai のまえ, dan ねこ memakai います (bukan あります).",
+    "quickAnswer": "Tempat keberadaan memakai に, posisi memakai のまえ, dan ねこ memakai います.",
+    "optionExplains": [
+      "BUKAN KUNCI: あります salah karena ねこ adalah makhluk hidup; まえに sudah benar.",
+      "BUKAN KUNCI: で salah untuk keberadaan statis; seharusnya に, dan ねこ butuh います.",
+      "KUNCI: まどの まえに ねこが います adalah kalimat yang benar.",
+      "BUKAN KUNCI: まどに まえの ねこ salah karena まえ harus disambung の: まどの まえ."
+    ]
   },
   {
     "id": "b10-94",
