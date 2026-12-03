@@ -460,7 +460,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk merangkai aksi berurutan, kata kerja sebelum akhir diubah menjadi Bentuk-て. おきます (bangun, Kel. II) menjadi おきて."
+    "explain": "Untuk merangkai aksi berurutan, kata kerja sebelum akhir diubah menjadi Bentuk-て. おきます (bangun, Kel. II) menjadi おきて.",
+    "quickAnswer": "Kata kerja sebelum kata kerja terakhir dalam rangkaian aksi memakai Bentuk-て; おきます (Kelompok II) menjadi おきて.",
+    "optionExplains": [
+      "BENAR: おきて adalah Bentuk-て dari おきます (Kelompok II: buang ます lalu tambah て), sesuai urutan bangun lalu mandi.",
+      "SALAH: おいて adalah Bentuk-て dari kata kerja lain おきます yang berarti 'meletakkan/menaruh', bukan 'bangun'.",
+      "SALAH: おきました berbentuk lampau sopan, sehingga tidak bisa dirangkai dengan シャワーを あびて.",
+      "SALAH: おきます adalah bentuk ます non-lampau, bukan bentuk sambung untuk rangkaian aksi."
+    ]
   },
   {
     "id": "b16-16",
@@ -489,7 +496,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Dalam rangkaian V1-て、V2-て、V3, waktu (lampau/tidak) ditentukan oleh kata kerja PALING AKHIR. Karena ada きのう (kemarin), akhir kalimat wajib lampau: みました."
+    "explain": "Dalam rangkaian V1-て、V2-て、V3, waktu (lampau/tidak) ditentukan oleh kata kerja PALING AKHIR. Karena ada きのう (kemarin), akhir kalimat wajib lampau: みました.",
+    "quickAnswer": "Dalam rangkaian V-て, tense ditentukan kata kerja terakhir; karena ada きのう, penutupnya みました.",
+    "optionExplains": [
+      "SALAH: みます non-lampau, bertentangan dengan keterangan waktu きのう (kemarin).",
+      "SALAH: みて adalah Bentuk-て, sehingga kalimat tidak punya kata kerja penutup dan tense-nya menggantung.",
+      "BENAR: みました lampau sopan menutup rangkaian dan sesuai dengan きのう.",
+      "SALAH: みて います berarti 'sedang menonton', bukan kejadian lampau yang selesai."
+    ]
   },
   {
     "id": "b16-17",
@@ -518,7 +532,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pola 'setelah V1 selesai, barulah V2' memakai V-て + から. おわります (り → って) menjadi おわってから."
+    "explain": "Pola 'setelah V1 selesai, barulah V2' memakai V-て + から. おわります (り → って) menjadi おわってから.",
+    "quickAnswer": "Pola 'setelah V1, V2' memakai V-てから; おわります (Kelompok I: り → って) menjadi おわってから.",
+    "optionExplains": [
+      "SALAH: おわりますから berarti 'karena pekerjaan selesai', bukan 'setelah selesai'.",
+      "BENAR: おわってから benar: おわります → おわって, lalu ditambah から.",
+      "SALAH: おわりてから salah karena Kelompok I tidak sekadar menambah て pada bentuk ます.",
+      "SALAH: おわんでから salah; perubahan bunyi り pada Kelompok I bukan menjadi んで."
+    ]
   },
   {
     "id": "b16-18",
@@ -547,7 +568,14 @@
       }
     ],
     "answer": 3,
-    "explain": "かえります (Kelompok I: り → って) menjadi かえって + から = かえってから (setelah pulang)."
+    "explain": "かえります (Kelompok I: り → って) menjadi かえって + から = かえってから (setelah pulang).",
+    "quickAnswer": "かえります termasuk Kelompok I dengan perubahan り → って, jadi 'setelah pulang' adalah かえってから.",
+    "optionExplains": [
+      "SALAH: かえりますから berarti 'karena pulang', bukan 'setelah pulang'.",
+      "SALAH: かえりてから salah karena Kelompok I tidak memakai り + て.",
+      "SALAH: かえてから berasal dari kata lain かえます (mengganti), bukan かえります (pulang).",
+      "BENAR: かえってから benar: かえります → かえって + から."
+    ]
   },
   {
     "id": "b16-19",
@@ -576,7 +604,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyambung kata sifat-い, coret い lalu tambah くて: ひろい → ひろくて."
+    "explain": "Untuk menyambung kata sifat-い, coret い lalu tambah くて: ひろい → ひろくて.",
+    "quickAnswer": "Kata sifat-い disambung dengan membuang い lalu menambah くて: ひろい → ひろくて.",
+    "optionExplains": [
+      "BENAR: ひろくて benar: ひろい dibuang い-nya lalu ditambah くて.",
+      "SALAH: ひろいで salah karena kata sifat-い tidak disambung dengan で.",
+      "SALAH: ひろいくて salah karena い tidak dibuang sebelum くて.",
+      "SALAH: ひろで bukan bentuk sambung yang sah dari ひろい."
+    ]
   },
   {
     "id": "b16-20",
@@ -605,7 +640,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いい adalah pengecualian wajib: saat diubah ke bentuk sambung ～くて, いい menjadi よくて (bukan いくて atau いいくて)."
+    "explain": "いい adalah pengecualian wajib: saat diubah ke bentuk sambung ～くて, いい menjadi よくて (bukan いくて atau いいくて).",
+    "quickAnswer": "いい adalah pengecualian: bentuk sambung ～くて-nya adalah よくて, bukan いくて.",
+    "optionExplains": [
+      "SALAH: いくて salah karena いい tidak dikonjugasi dari batang い-.",
+      "SALAH: いいで salah karena で dipakai untuk kata sifat-な dan kata benda.",
+      "BENAR: よくて adalah bentuk sambung baku dari いい (berakar よ-).",
+      "SALAH: いいくて salah karena memakai いい utuh lalu menambah くて."
+    ]
   },
   {
     "id": "b16-21",
@@ -634,7 +676,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おいしい (KS-い) → coret い + くて menjadi おいしくて."
+    "explain": "おいしい (KS-い) → coret い + くて menjadi おいしくて.",
+    "quickAnswer": "おいしい adalah kata sifat-い; buang い lalu tambah くて menjadi おいしくて.",
+    "optionExplains": [
+      "SALAH: おいしいで salah karena kata sifat-い tidak memakai で.",
+      "BENAR: おいしくて benar: おいしい → おいし + くて.",
+      "SALAH: おいしいくて salah karena い tidak dibuang.",
+      "SALAH: おいしで bukan bentuk sambung yang sah dari おいしい."
+    ]
   },
   {
     "id": "b16-22",
@@ -663,7 +712,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menyambung kata sifat-な, langsung tambahkan で tanpa な: しずか → しずかで."
+    "explain": "Untuk menyambung kata sifat-な, langsung tambahkan で tanpa な: しずか → しずかで.",
+    "quickAnswer": "Kata sifat-な disambung dengan で tanpa な: しずか → しずかで.",
+    "optionExplains": [
+      "SALAH: しずかくて salah karena くて hanya untuk kata sifat-い.",
+      "SALAH: しずかなで salah karena な dan で tidak dipakai bersamaan.",
+      "SALAH: しずかに adalah bentuk adverbia (keterangan cara), bukan penghubung dua sifat.",
+      "BENAR: しずかで benar: kata sifat-な langsung ditambah で."
+    ]
   },
   {
     "id": "b16-23",
@@ -692,7 +748,14 @@
       }
     ],
     "answer": 0,
-    "explain": "しんせつ adalah kata sifat-な, sehingga disambung menjadi しんせつで."
+    "explain": "しんせつ adalah kata sifat-な, sehingga disambung menjadi しんせつで.",
+    "quickAnswer": "しんせつ adalah kata sifat-な, sehingga bentuk sambungnya しんせつで.",
+    "optionExplains": [
+      "BENAR: しんせつで benar: kata sifat-な ditambah で untuk menyambung sifat berikutnya.",
+      "SALAH: しんせつくて salah karena くて dipakai untuk kata sifat-い.",
+      "SALAH: しんせつなで salah karena な tidak diperlukan sebelum で.",
+      "SALAH: しんせつに adalah bentuk adverbia, bukan penghubung antarsifat."
+    ]
   },
   {
     "id": "b16-24",
@@ -721,7 +784,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata benda disambung dengan menambahkan で (bukan くて atau ですで): ちゅうごくじんで、かいしゃいんです."
+    "explain": "Kata benda disambung dengan menambahkan で (bukan くて atau ですで): ちゅうごくじんで、かいしゃいんです.",
+    "quickAnswer": "Kata benda disambung dengan で: ちゅうごくじん → ちゅうごくじんで.",
+    "optionExplains": [
+      "SALAH: ちゅうごくじんくて salah karena くて bukan penghubung kata benda.",
+      "SALAH: ちゅうごくじんだで salah karena だ dan で dipakai bersamaan.",
+      "BENAR: ちゅうごくじんで benar: kata benda ditambah で untuk menyambung klausa berikutnya.",
+      "SALAH: ちゅうごくじんに salah karena に menandai waktu/tujuan, bukan penghubung sifat."
+    ]
   },
   {
     "id": "b16-25",
@@ -750,7 +820,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dalam pola deskripsi bagian/ciri [Topik] は [Bagian] が [Kata Sifat] です, bagian tubuh memakai partikel が."
+    "explain": "Dalam pola deskripsi bagian/ciri [Topik] は [Bagian] が [Kata Sifat] です, bagian tubuh memakai partikel が.",
+    "quickAnswer": "Pola N1 は N2 が + sifat menandai bagian/ciri dengan が: かみが ながいです.",
+    "optionExplains": [
+      "SALAH: は akan menjadikan かみ topik baru dan memutus pola N1 は N2 が.",
+      "BENAR: が menandai bagian yang dijelaskan sifatnya, yaitu かみ (rambut).",
+      "SALAH: を menandai objek kata kerja, sedangkan ながい adalah kata sifat.",
+      "SALAH: で menandai alat atau tempat, bukan bagian tubuh yang bersifat panjang."
+    ]
   },
   {
     "id": "b16-26",
@@ -779,7 +856,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Keistimewaan suatu tempat memakai pola [Tempat] は [Hal] が [Sifat] です → おおさかは たべものが おいしいです."
+    "explain": "Keistimewaan suatu tempat memakai pola [Tempat] は [Hal] が [Sifat] です → おおさかは たべものが おいしいです.",
+    "quickAnswer": "Pola [tempat] は [hal] が [sifat] です: おおさかは たべものが おいしいです.",
+    "optionExplains": [
+      "BENAR: が menandai hal yang istimewa dari topik おおさか, yaitu たべもの.",
+      "SALAH: は akan membuat dua topik bertumpuk dan memutus pola N1 は N2 が.",
+      "SALAH: に menandai waktu, tujuan, atau penerima, tidak cocok di sini.",
+      "SALAH: を menandai objek kata kerja, padahal おいしい adalah kata sifat."
+    ]
   },
   {
     "id": "b16-27",
@@ -808,7 +892,14 @@
       }
     ],
     "answer": 3,
-    "explain": "どうやって berarti 'bagaimana caranya / lewat cara apa' untuk menanyakan metode atau rute."
+    "explain": "どうやって berarti 'bagaimana caranya / lewat cara apa' untuk menanyakan metode atau rute.",
+    "quickAnswer": "Untuk menanyakan cara atau rute ('bagaimana caranya'), dipakai どうやって.",
+    "optionExplains": [
+      "SALAH: どの harus langsung diikuti kata benda, sedangkan di sini tidak ada kata benda.",
+      "SALAH: どれ dipakai untuk memilih benda ('yang mana'), bukan menanyakan cara.",
+      "SALAH: どうして berarti 'mengapa', menanyakan alasan bukan cara pergi.",
+      "BENAR: どうやって menanyakan cara/metode, cocok dengan jawaban でんしゃで."
+    ]
   },
   {
     "id": "b16-28",
@@ -837,7 +928,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena langsung diikuti kata benda ひと (orang), gunakan どの (どの ひと = orang yang mana), bukan どれ."
+    "explain": "Karena langsung diikuti kata benda ひと (orang), gunakan どの (どの ひと = orang yang mana), bukan どれ.",
+    "quickAnswer": "Karena langsung diikuti kata benda ひと, dipakai どの; どれ tidak boleh diikuti kata benda.",
+    "optionExplains": [
+      "SALAH: どれ berdiri sendiri dan tidak boleh langsung diikuti ひと.",
+      "SALAH: どこ berarti 'di mana', menanyakan tempat bukan orang.",
+      "BENAR: どの + kata benda membentuk どの ひと (orang yang mana).",
+      "SALAH: どう berarti 'bagaimana', tidak bisa langsung diikuti ひと."
+    ]
   },
   {
     "id": "b16-29",
@@ -866,7 +964,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Jika berdiri sendiri sebelum です (tidak diikuti kata benda), gunakan どれ (yang mana)."
+    "explain": "Jika berdiri sendiri sebelum です (tidak diikuti kata benda), gunakan どれ (yang mana).",
+    "quickAnswer": "Jika tidak diikuti kata benda sebelum です, 'yang mana' dipakai どれ.",
+    "optionExplains": [
+      "SALAH: どの membutuhkan kata benda sesudahnya, misalnya どの かさ.",
+      "BENAR: どれ berdiri sendiri untuk memilih satu dari beberapa benda.",
+      "SALAH: どうやって menanyakan cara, bukan memilih benda.",
+      "SALAH: だれ menanyakan orang, sedangkan jawabannya adalah かさ (payung)."
+    ]
   },
   {
     "id": "b16-30",
@@ -895,7 +1000,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Naik kendaraan menggunakan partikel に (バスに のります), berbeda dari turun kendaraan yang memakai を."
+    "explain": "Naik kendaraan menggunakan partikel に (バスに のります), berbeda dari turun kendaraan yang memakai を.",
+    "quickAnswer": "Naik kendaraan memakai に: バスに のります.",
+    "optionExplains": [
+      "BENAR: に menandai kendaraan yang dinaiki pada のります.",
+      "SALAH: を dipakai pada kata kerja turun (おります), bukan naik.",
+      "SALAH: で menandai alat atau tempat tindakan, bukan kendaraan yang dinaiki.",
+      "SALAH: が menandai subjek, bukan kendaraan tujuan naik."
+    ]
   },
   {
     "id": "b16-31",
@@ -924,7 +1036,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Turun dari kendaraan wajib menggunakan partikel を (でんしゃを おります), bukan に atau から."
+    "explain": "Turun dari kendaraan wajib menggunakan partikel を (でんしゃを おります), bukan に atau から.",
+    "quickAnswer": "Turun dari kendaraan memakai を: でんしゃを おります.",
+    "optionExplains": [
+      "SALAH: に dipakai untuk naik (のります), bukan turun.",
+      "SALAH: で menandai tempat atau alat, tidak dipakai pada おります.",
+      "BENAR: を menandai kendaraan yang ditinggalkan pada おります.",
+      "SALAH: へ menandai arah menuju sesuatu, bukan kendaraan yang dituruninya."
+    ]
   },
   {
     "id": "b16-32",
@@ -953,7 +1072,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Masuk ke sekolah/universitas memakai partikel に (だいがくに はいります)."
+    "explain": "Masuk ke sekolah/universitas memakai partikel に (だいがくに はいります).",
+    "quickAnswer": "Masuk sekolah atau universitas memakai に: だいがくに はいります.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai pada はいります untuk menandai tempat yang dimasuki.",
+      "SALAH: で menandai tempat berlangsungnya tindakan, bukan tujuan masuk.",
+      "SALAH: が menandai subjek, bukan tempat yang dimasuki.",
+      "BENAR: に menandai tujuan masuk pada はいります."
+    ]
   },
   {
     "id": "b16-33",
@@ -982,7 +1108,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Keluar atau lulus dari sekolah/universitas menggunakan partikel を (だいがくを でます)."
+    "explain": "Keluar atau lulus dari sekolah/universitas menggunakan partikel を (だいがくを でます).",
+    "quickAnswer": "Keluar atau lulus dari sekolah memakai を: だいがくを でます.",
+    "optionExplains": [
+      "SALAH: に dipakai untuk masuk (はいります), bukan keluar.",
+      "BENAR: を menandai tempat yang ditinggalkan pada でます (keluar/lulus).",
+      "SALAH: で menandai tempat tindakan, bukan tempat asal yang ditinggalkan.",
+      "SALAH: へ menandai arah tujuan, padahal でます butuh titik asal."
+    ]
   },
   {
     "id": "b16-34",
@@ -1011,7 +1144,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いきます → いって, かります (Kel. II) → かりて, dan karena kejadian kemarin (きのう), kata kerja terakhir berbentuk lampau かえりました."
+    "explain": "いきます → いって, かります (Kel. II) → かりて, dan karena kejadian kemarin (きのう), kata kerja terakhir berbentuk lampau かえりました.",
+    "quickAnswer": "いきます → いって, かります → かりて, dan karena きのう kata kerja akhir harus かえりました.",
+    "optionExplains": [
+      "BENAR: urutannya tepat: いって, かりて, lalu ditutup かえりました sesuai きのう.",
+      "SALAH: いいて salah (いきます → いって), dan かって berarti 'membeli' bukan meminjam.",
+      "SALAH: かりて sudah benar, tetapi かえります non-lampau bertentangan dengan きのう.",
+      "SALAH: memakai tiga kalimat ました terpisah, bukan rangkaian Bentuk-て yang diminta."
+    ]
   },
   {
     "id": "b16-35",
@@ -1040,7 +1180,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Pola 'setelah ~' adalah V1-てから、V2. たべます (Kel. II) menjadi たべてから."
+    "explain": "Pola 'setelah ~' adalah V1-てから、V2. たべます (Kel. II) menjadi たべてから.",
+    "quickAnswer": "'Setelah makan siang' adalah たべてから; たべます (Kelompok II) → たべて + から.",
+    "optionExplains": [
+      "SALAH: たべますから berarti 'karena makan siang', bukan 'setelah makan siang'.",
+      "SALAH: のんでから di akhir membuat kalimat menggantung dan tidak menutup dengan のみます.",
+      "BENAR: たべてから、コーヒーを のみます adalah pola V-てから yang tepat.",
+      "SALAH: たべってから salah; たべます termasuk Kelompok II sehingga menjadi たべて."
+    ]
   },
   {
     "id": "b16-36",
@@ -1069,7 +1216,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Dua sifat positif yang searah (luas dan terang) disambung dengan Bentuk-くて dari kata sifat-い: ひろくて、あかるいです."
+    "explain": "Dua sifat positif yang searah (luas dan terang) disambung dengan Bentuk-くて dari kata sifat-い: ひろくて、あかるいです.",
+    "quickAnswer": "Dua sifat searah dari kata sifat-い disambung くて: ひろい → ひろくて.",
+    "optionExplains": [
+      "SALAH: ひろいで salah karena kata sifat-い tidak disambung dengan で.",
+      "SALAH: ひろいくて salah karena い tidak dibuang sebelum くて.",
+      "SALAH: ですが menyatakan kontras, padahal luas dan terang sama-sama positif.",
+      "BENAR: ひろくて、あかるいです benar untuk dua sifat searah."
+    ]
   },
   {
     "id": "b16-37",
@@ -1098,7 +1252,14 @@
       }
     ],
     "answer": 1,
-    "explain": "しずか adalah kata sifat-な sehingga disambung menggunakan で: しずかで、きれいです."
+    "explain": "しずか adalah kata sifat-な sehingga disambung menggunakan で: しずかで、きれいです.",
+    "quickAnswer": "しずか adalah kata sifat-な sehingga disambung dengan で: しずかで、きれいです.",
+    "optionExplains": [
+      "SALAH: しずかくて salah karena くて hanya untuk kata sifat-い.",
+      "BENAR: しずかで benar: kata sifat-な ditambah で.",
+      "SALAH: しずかなで salah karena な dan で tidak dipakai bersamaan.",
+      "SALAH: しずかに adalah bentuk adverbia, bukan penghubung dua sifat."
+    ]
   },
   {
     "id": "b16-38",
@@ -1127,7 +1288,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyebutkan ciri bagian tubuh secara alami, gunakan pola N1 は N2 が Adj → カリナさんは めが おおきいです."
+    "explain": "Untuk menyebutkan ciri bagian tubuh secara alami, gunakan pola N1 は N2 が Adj → カリナさんは めが おおきいです.",
+    "quickAnswer": "Ciri bagian tubuh memakai pola N1 は N2 が Adj: カリナさんは めが おおきいです.",
+    "optionExplains": [
+      "BENAR: めが おおきいです mengikuti pola N1 は N2 が Adj dengan tepat.",
+      "SALAH: めは memutus pola dan membuat め seolah topik baru.",
+      "SALAH: を menandai objek kata kerja, sedangkan おおきい adalah kata sifat.",
+      "SALAH: あります berarti 'ada', bukan menyatakan ukuran mata."
+    ]
   },
   {
     "id": "b16-39",
@@ -1156,7 +1324,14 @@
       }
     ],
     "answer": 2,
-    "explain": "まず = pertama-tama, キャッシュカードを いれて = masukkan kartu ATM, あんしょうばんごうを おします = tekan nomor PIN."
+    "explain": "まず = pertama-tama, キャッシュカードを いれて = masukkan kartu ATM, あんしょうばんごうを おします = tekan nomor PIN.",
+    "quickAnswer": "まず = pertama-tama, いれて = masukkan, おします = tekan; jadi masukkan kartu lalu tekan nomor PIN.",
+    "optionExplains": [
+      "SALAH: いれて berarti memasukkan, bukan mengambil; あんしょうばんごう juga bukan nomor telepon.",
+      "SALAH: いれて bukan 'mengeluarkan' (だします), dan おします bukan 'menulis'.",
+      "BENAR: sesuai makna まず, キャッシュカードを いれて, dan あんしょうばんごうを おします.",
+      "SALAH: まず bukan 'setelah', dan kalimat tidak menyebut tombol konfirmasi."
+    ]
   },
   {
     "id": "b16-40",
@@ -1185,7 +1360,14 @@
       }
     ],
     "answer": 3,
-    "explain": "みどりが おおい = banyak tanaman hijau / pepohonan; おおい (KS-い) berubah menjadi おおくて saat disambung."
+    "explain": "みどりが おおい = banyak tanaman hijau / pepohonan; おおい (KS-い) berubah menjadi おおくて saat disambung.",
+    "quickAnswer": "みどりが おおい = banyak tanaman hijau; おおい (KS-い) → おおくて menyambung ke きれいな まち.",
+    "optionExplains": [
+      "SALAH: kalimat tidak menyebut たべもの (makanan) maupun やすい (murah).",
+      "SALAH: tidak ada にぎやか (ramai) atau ゆうめい (terkenal) dalam kalimat.",
+      "SALAH: みどり bukan 'gelap', dan しずか tidak disebutkan.",
+      "BENAR: みどりが おおくて、きれいな まち = banyak tanaman hijau dan kota yang indah."
+    ]
   },
   {
     "id": "b16-41",
@@ -1214,7 +1396,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おろしてから = setelah menarik (uang), lalu いきました (bentuk lampau) = pergi berbelanja."
+    "explain": "おろしてから = setelah menarik (uang), lalu いきました (bentuk lampau) = pergi berbelanja.",
+    "quickAnswer": "おろしてから = setelah menarik uang; いきました = pergi berbelanja (bentuk lampau).",
+    "optionExplains": [
+      "SALAH: てから berarti 'setelah', bukan 'sebelum'; おろします juga menarik, bukan menabung.",
+      "BENAR: setelah menarik uang di bank, lalu pergi berbelanja.",
+      "SALAH: てから bukan 'karena', dan tidak ada penyangkalan dalam kalimat.",
+      "SALAH: urutannya terbalik; かいものに いきました terjadi setelah おろしてから."
+    ]
   },
   {
     "id": "b16-42",
@@ -1243,7 +1432,14 @@
       }
     ],
     "answer": 0,
-    "explain": "せが たかくて、わかい ひと = orang yang bertubuh tinggi dan muda."
+    "explain": "せが たかくて、わかい ひと = orang yang bertubuh tinggi dan muda.",
+    "quickAnswer": "せが たかくて、わかい ひと = orang yang badannya tinggi dan masih muda.",
+    "optionExplains": [
+      "BENAR: せが たかい (badan tinggi) dan わかい (muda) menjelaskan ひと.",
+      "SALAH: tidak ada あたまが いい (pintar) atau しんせつ (ramah) dalam kalimat.",
+      "SALAH: tidak ada かみが ながい (rambut panjang) atau あかるい (ceria).",
+      "SALAH: たかくて adalah bentuk sambung 'tinggi dan...', bukan pertanyaan 'apakah tinggi'."
+    ]
   },
   {
     "id": "b16-43",
@@ -1272,7 +1468,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata sifat いい selalu berkonjugasi dari akar よ-, sehingga bentuk ～くて-nya adalah よくて."
+    "explain": "Kata sifat いい selalu berkonjugasi dari akar よ-, sehingga bentuk ～くて-nya adalah よくて.",
+    "quickAnswer": "いい berakar よ-, sehingga bentuk ～くて-nya adalah よくて.",
+    "optionExplains": [
+      "SALAH: いくて salah karena bukan bentuk konjugasi dari いい.",
+      "SALAH: いいくて salah karena memakai いい utuh lalu menambah くて.",
+      "BENAR: よくて adalah bentuk sambung baku dari いい.",
+      "SALAH: いいで salah karena で dipakai untuk kata sifat-な dan kata benda."
+    ]
   },
   {
     "id": "b16-44",
@@ -1301,7 +1504,14 @@
       }
     ],
     "answer": 3,
-    "explain": "しずか adalah kata sifat-な, jadi cukup ditambah で tanpa な atau くて: しずかで、きれいな まちです."
+    "explain": "しずか adalah kata sifat-な, jadi cukup ditambah で tanpa な atau くて: しずかで、きれいな まちです.",
+    "quickAnswer": "しずか adalah kata sifat-な; bentuk sambung yang benar hanya しずかで.",
+    "optionExplains": [
+      "BUKAN KUNCI: しずかなで salah karena な dan で tidak dipakai bersamaan.",
+      "BUKAN KUNCI: しずかくて salah karena くて hanya untuk kata sifat-い.",
+      "BUKAN KUNCI: しずかいで bukan bentuk sambung yang sah.",
+      "KUNCI: しずかで、きれいな まちです adalah satu-satunya yang gramatikal."
+    ]
   },
   {
     "id": "b16-45",
@@ -1330,7 +1540,14 @@
       }
     ],
     "answer": 1,
-    "explain": "せまい (sempit, negatif) dan きれい (bersih, positif) berlawanan, jadi tidak boleh disambung dengan ～くて, melainkan memakai が (せまいですが、きれいです)."
+    "explain": "せまい (sempit, negatif) dan きれい (bersih, positif) berlawanan, jadi tidak boleh disambung dengan ～くて, melainkan memakai が (せまいですが、きれいです).",
+    "quickAnswer": "Sifat berlawanan (sempit tetapi bersih) dirangkai dengan が, bukan くて.",
+    "optionExplains": [
+      "SALAH: せまくて menyambung searah, sehingga kesan 'tetapi' hilang.",
+      "BENAR: せまいですが、きれいです menyatakan kontras sempit tetapi bersih.",
+      "SALAH: せまいで bukan bentuk sambung yang sah dari kata sifat-い.",
+      "SALAH: せまから bukan bentuk sah, dan から menyatakan sebab bukan kontras."
+    ]
   },
   {
     "id": "b16-46",
@@ -1359,7 +1576,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pindah naik dari satu kendaraan ke kereta berikutnya menggunakan partikel に (JRから ちかてつに のりかえます)."
+    "explain": "Pindah naik dari satu kendaraan ke kereta berikutnya menggunakan partikel に (JRから ちかてつに のりかえます).",
+    "quickAnswer": "Pindah kendaraan memakai に: ちかてつに のりかえます.",
+    "optionExplains": [
+      "BENAR: に menandai kendaraan tujuan perpindahan pada のりかえます.",
+      "SALAH: を dipakai saat turun kendaraan (おります), bukan saat pindah.",
+      "SALAH: で menandai alat atau tempat, bukan kendaraan yang dinaiki.",
+      "SALAH: が menandai subjek, bukan tujuan perpindahan kendaraan."
+    ]
   },
   {
     "id": "b16-47",
@@ -1388,7 +1612,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena B menjelaskan langkah-langkah transportasi secara berurutan, pertanyaan yang tepat adalah 「どうやって いきますか」 (Bagaimana caranya pergi ke Kyoto?)."
+    "explain": "Karena B menjelaskan langkah-langkah transportasi secara berurutan, pertanyaan yang tepat adalah 「どうやって いきますか」 (Bagaimana caranya pergi ke Kyoto?).",
+    "quickAnswer": "Jawaban berisi langkah-langkah rute, jadi pertanyaannya どうやって いきますか.",
+    "optionExplains": [
+      "SALAH: どの membutuhkan kata benda sesudahnya.",
+      "SALAH: どれ dipakai untuk memilih benda, bukan menanyakan cara.",
+      "BENAR: どうやって menanyakan cara pergi, sesuai jawaban rute B.",
+      "SALAH: どなた berarti 'siapa' (sopan), menanyakan orang."
+    ]
   },
   {
     "id": "b16-48",
@@ -1417,7 +1648,14 @@
       }
     ],
     "answer": 3,
-    "explain": "どれ berdiri sendiri dan TIDAK boleh langsung diikuti kata benda. Untuk menyebut 'orang yang mana', wajib memakai どの ひと (bukan どれ ひと)."
+    "explain": "どれ berdiri sendiri dan TIDAK boleh langsung diikuti kata benda. Untuk menyebut 'orang yang mana', wajib memakai どの ひと (bukan どれ ひと).",
+    "quickAnswer": "どれ tidak boleh langsung diikuti kata benda; untuk 'orang yang mana' wajib どの ひと.",
+    "optionExplains": [
+      "BUKAN KUNCI: どれですか benar karena どれ berdiri sendiri.",
+      "BUKAN KUNCI: どの かばん benar karena どの langsung diikuti kata benda.",
+      "BUKAN KUNCI: どの ひと benar untuk menanyakan orang.",
+      "KUNCI: どれ ひと salah karena どれ tidak boleh diikuti kata benda."
+    ]
   },
   {
     "id": "b16-49",
@@ -1446,7 +1684,14 @@
       }
     ],
     "answer": 1,
-    "explain": "V-てから berarti 'setelah V selesai', sedangkan V-ますから berarti 'karena V'."
+    "explain": "V-てから berarti 'setelah V selesai', sedangkan V-ますから berarti 'karena V'.",
+    "quickAnswer": "V-てから berarti 'setelah V selesai', sedangkan V-ますから berarti 'karena V'.",
+    "optionExplains": [
+      "SALAH: べんきょうしますから berarti 'karena belajar', bukan 'setelah belajar'.",
+      "BENAR: べんきょうしてから、テレビを みます berarti setelah belajar lalu menonton TV.",
+      "SALAH: べんきょうして いますから berarti 'karena sedang belajar'.",
+      "SALAH: べんきょうして くださいから tidak gramatikal karena ください tidak dirangkai begitu."
+    ]
   },
   {
     "id": "b16-50",
@@ -1475,7 +1720,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Saat dipuji 「すごいですね」 (Hebat ya!), jawaban merendah yang khas di Jepang adalah 「いいえ、まだまだです」 (Tidak, masih belum seberapa)."
+    "explain": "Saat dipuji 「すごいですね」 (Hebat ya!), jawaban merendah yang khas di Jepang adalah 「いいえ、まだまだです」 (Tidak, masih belum seberapa).",
+    "quickAnswer": "Saat dipuji, jawaban merendah yang lazim adalah いいえ、まだまだです.",
+    "optionExplains": [
+      "BENAR: まだまだです berarti 'masih belum seberapa', jawaban merendah yang sopan.",
+      "SALAH: すごいですよ justru membenarkan pujian dan tidak merendah.",
+      "SALAH: まず どうぞ berarti 'silakan dulu', dipakai untuk mempersilakan.",
+      "SALAH: つぎに おねがいします berarti 'mohon berikutnya', tidak nyambung dengan pujian."
+    ]
   },
   {
     "id": "b16-51",
@@ -1707,7 +1959,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk menggabungkan aksi berurutan, kata kerja sebelum akhir diubah menjadi Bentuk-て: します → して."
+    "explain": "Untuk menggabungkan aksi berurutan, kata kerja sebelum akhir diubah menjadi Bentuk-て: します → して.",
+    "quickAnswer": "します termasuk Kelompok III dan berubah menjadi して untuk merangkai aksi berurutan.",
+    "optionExplains": [
+      "SALAH: しって adalah Bentuk-て dari しります (tahu), bukan dari します.",
+      "BENAR: して adalah Bentuk-て dari します (Kelompok III).",
+      "SALAH: します adalah bentuk ます non-lampau, bukan bentuk sambung.",
+      "SALAH: すて bukan Bentuk-て yang sah dari します."
+    ]
   },
   {
     "id": "b16-59",
@@ -1736,7 +1995,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Meskipun kalimatnya lampau (きのう), kata kerja pertama dan kedua tetap Bentuk-て polos (たべて、みて); hanya kata kerja akhir yang berbentuk lampau."
+    "explain": "Meskipun kalimatnya lampau (きのう), kata kerja pertama dan kedua tetap Bentuk-て polos (たべて、みて); hanya kata kerja akhir yang berbentuk lampau.",
+    "quickAnswer": "Aksi sebelum kata kerja terakhir tetap Bentuk-て polos; hanya kata kerja akhir yang lampau.",
+    "optionExplains": [
+      "SALAH: たべました lampau, sehingga memutus rangkaian Bentuk-て.",
+      "SALAH: たべって salah karena たべます termasuk Kelompok II.",
+      "BENAR: たべて adalah Bentuk-て yang menyambung ke aksi berikutnya.",
+      "SALAH: たべます non-lampau dan bukan Bentuk-て, jadi tidak bisa menyambung."
+    ]
   },
   {
     "id": "b16-60",
@@ -1765,7 +2031,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena merupakan kebiasaan rutin (まいにち), kata kerja paling akhir menggunakan bentuk non-lampau sopan いきます."
+    "explain": "Karena merupakan kebiasaan rutin (まいにち), kata kerja paling akhir menggunakan bentuk non-lampau sopan いきます.",
+    "quickAnswer": "Karena まいにち menyatakan kebiasaan, kata kerja terakhir memakai bentuk non-lampau いきます.",
+    "optionExplains": [
+      "BENAR: いきます non-lampau sopan menutup rangkaian kebiasaan まいにち.",
+      "SALAH: いって membuat kalimat tanpa kata kerja penutup.",
+      "SALAH: いきました lampau, tidak cocok dengan kebiasaan まいにち.",
+      "SALAH: いいて salah; いきます berubah menjadi いって."
+    ]
   },
   {
     "id": "b16-61",
@@ -1794,7 +2067,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kalimat berantai V1-て、V2-て dapat ditutup dengan bentuk keinginan ～たいです: たべたいです (ingin pergi, melihat, lalu makan sushi)."
+    "explain": "Kalimat berantai V1-て、V2-て dapat ditutup dengan bentuk keinginan ～たいです: たべたいです (ingin pergi, melihat, lalu makan sushi).",
+    "quickAnswer": "Rangkaian V-て dapat ditutup dengan bentuk keinginan ～たいです.",
+    "optionExplains": [
+      "SALAH: たべて membuat kalimat menggantung tanpa penutup.",
+      "SALAH: たべました lampau, padahal なつやすみ menyatakan rencana yang belum terjadi.",
+      "SALAH: たべて います berarti 'sedang makan', bukan keinginan.",
+      "BENAR: たべたいです menutup rangkaian dengan makna 'ingin makan sushi'."
+    ]
   },
   {
     "id": "b16-62",
@@ -1823,7 +2103,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おします (Kelompok I: し → して) menjadi おして ください di akhir instruksi berurutan."
+    "explain": "おします (Kelompok I: し → して) menjadi おして ください di akhir instruksi berurutan.",
+    "quickAnswer": "おします (Kelompok I: し → して) ditambah ください untuk menutup instruksi berurutan.",
+    "optionExplains": [
+      "SALAH: おして tanpa ください menggantung dan bukan instruksi sopan yang lengkap.",
+      "BENAR: おして ください adalah instruksi sopan untuk menekan jumlah uang.",
+      "SALAH: おしました lampau, bukan instruksi.",
+      "SALAH: おって ください salah; bentuk itu dari おります, bukan おします."
+    ]
   },
   {
     "id": "b16-63",
@@ -1852,7 +2139,14 @@
       }
     ],
     "answer": 2,
-    "explain": "のりかえます adalah kata kerja Kelompok II, jadi bentuk-て-nya adalah のりかえて."
+    "explain": "のりかえます adalah kata kerja Kelompok II, jadi bentuk-て-nya adalah のりかえて.",
+    "quickAnswer": "のりかえます adalah Kelompok II, sehingga Bentuk-て-nya のりかえて.",
+    "optionExplains": [
+      "SALAH: のりかえって memakai pola Kelompok I, padahal のりかえます Kelompok II.",
+      "SALAH: のりかえます adalah bentuk ます yang tidak bisa menyambung aksi.",
+      "BENAR: のりかえて adalah Bentuk-て dari のりかえます.",
+      "SALAH: のりかえんで bukan bentuk sambung yang sah."
+    ]
   },
   {
     "id": "b16-64",
@@ -1881,7 +2175,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata kerja terakhir menentukan waktu seluruh kalimat. Karena ada きのう, gunakan bentuk lampau かいました."
+    "explain": "Kata kerja terakhir menentukan waktu seluruh kalimat. Karena ada きのう, gunakan bentuk lampau かいました.",
+    "quickAnswer": "Kata kerja terakhir menentukan tense; karena きのう, dipakai bentuk lampau かいました.",
+    "optionExplains": [
+      "BENAR: かいました lampau sopan menutup rangkaian sesuai きのう.",
+      "SALAH: かって membuat kalimat menggantung tanpa penutup.",
+      "SALAH: かいます non-lampau, bertentangan dengan きのう.",
+      "SALAH: かいて adalah Bentuk-て dari かきます (menulis), bukan かいます (membeli)."
+    ]
   },
   {
     "id": "b16-65",
@@ -1910,7 +2211,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あびます termasuk pengecualian Kelompok II, sehingga bentuk-て-nya あびて + から = あびてから (setelah mandi shower)."
+    "explain": "あびます termasuk pengecualian Kelompok II, sehingga bentuk-て-nya あびて + から = あびてから (setelah mandi shower).",
+    "quickAnswer": "あびます (Kelompok II) → あびて, lalu ditambah から menjadi あびてから.",
+    "optionExplains": [
+      "SALAH: あびってから salah karena memakai pola Kelompok I.",
+      "SALAH: あびますから berarti 'karena mandi', bukan 'setelah mandi'.",
+      "SALAH: あんでから bukan bentuk sambung yang sah dari あびます.",
+      "BENAR: あびてから berarti setelah mandi shower, lalu tidur."
+    ]
   },
   {
     "id": "b16-66",
@@ -1939,7 +2247,14 @@
       }
     ],
     "answer": 1,
-    "explain": "でます (Kelompok II) menjadi でて + から = でてから (setelah lulus/keluar)."
+    "explain": "でます (Kelompok II) menjadi でて + から = でてから (setelah lulus/keluar).",
+    "quickAnswer": "でます (Kelompok II) → でて, lalu ditambah から menjadi でてから.",
+    "optionExplains": [
+      "SALAH: でますから berarti 'karena lulus', bukan 'setelah lulus'.",
+      "BENAR: でてから berarti setelah lulus/keluar dari universitas.",
+      "SALAH: でってから salah karena でます tidak berubah menjadi って.",
+      "SALAH: でいてから bukan bentuk sambung yang sah."
+    ]
   },
   {
     "id": "b16-67",
@@ -1968,7 +2283,14 @@
       }
     ],
     "answer": 2,
-    "explain": "たべます (Kelompok II) menjadi たべて + から = たべてから (setelah makan)."
+    "explain": "たべます (Kelompok II) menjadi たべて + から = たべてから (setelah makan).",
+    "quickAnswer": "たべます (Kelompok II) → たべて, lalu ditambah から menjadi たべてから.",
+    "optionExplains": [
+      "SALAH: たべますから berarti 'karena makan', bukan 'setelah makan'.",
+      "SALAH: たべってから salah karena たべます termasuk Kelompok II.",
+      "BENAR: たべてから berarti setelah makan malam, lalu menonton TV.",
+      "SALAH: たべて いますから berarti 'karena sedang makan'."
+    ]
   },
   {
     "id": "b16-68",
@@ -1997,7 +2319,14 @@
       }
     ],
     "answer": 0,
-    "explain": "きます (Kelompok III) menjadi きて + から = きてから (setelah datang)."
+    "explain": "きます (Kelompok III) menjadi きて + から = きてから (setelah datang).",
+    "quickAnswer": "きます (Kelompok III) → きて, lalu ditambah から menjadi きてから.",
+    "optionExplains": [
+      "BENAR: きてから berarti setelah datang ke Jepang.",
+      "SALAH: きってから berasal dari きります (memotong), bukan きます (datang).",
+      "SALAH: きますから berarti 'karena datang', bukan 'setelah datang'.",
+      "SALAH: くてから bukan bentuk sambung yang sah dari きます."
+    ]
   },
   {
     "id": "b16-69",
@@ -2026,7 +2355,14 @@
       }
     ],
     "answer": 3,
-    "explain": "やめます (Kelompok II) menjadi やめて + から = やめてから (setelah berhenti)."
+    "explain": "やめます (Kelompok II) menjadi やめて + から = やめてから (setelah berhenti).",
+    "quickAnswer": "やめます (Kelompok II) → やめて, lalu ditambah から menjadi やめてから.",
+    "optionExplains": [
+      "SALAH: やめますから berarti 'karena berhenti', bukan 'setelah berhenti'.",
+      "SALAH: やめってから salah karena やめます termasuk Kelompok II.",
+      "SALAH: やみてから salah karena memakai pola Kelompok I.",
+      "BENAR: やめてから berarti setelah berhenti dari perusahaan."
+    ]
   },
   {
     "id": "b16-70",
@@ -2055,7 +2391,14 @@
       }
     ],
     "answer": 2,
-    "explain": "あたらしい (KS-い) → coret い + くて menjadi あたらしくて."
+    "explain": "あたらしい (KS-い) → coret い + くて menjadi あたらしくて.",
+    "quickAnswer": "あたらしい adalah kata sifat-い; buang い lalu tambah くて menjadi あたらしくて.",
+    "optionExplains": [
+      "SALAH: あたらしいで salah karena kata sifat-い tidak memakai で.",
+      "SALAH: あたらしいくて salah karena い tidak dibuang.",
+      "BENAR: あたらしくて benar: あたらしい → あたらし + くて.",
+      "SALAH: あたらしで bukan bentuk sambung yang sah."
+    ]
   },
   {
     "id": "b16-71",
@@ -2084,7 +2427,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ながい (KS-い) → coret い + くて menjadi ながくて."
+    "explain": "ながい (KS-い) → coret い + くて menjadi ながくて.",
+    "quickAnswer": "ながい adalah kata sifat-い; buang い lalu tambah くて menjadi ながくて.",
+    "optionExplains": [
+      "SALAH: ながいで salah karena kata sifat-い tidak memakai で.",
+      "BENAR: ながくて benar: ながい → なが + くて.",
+      "SALAH: ながいくて salah karena い tidak dibuang.",
+      "SALAH: ながで bukan bentuk sambung yang sah."
+    ]
   },
   {
     "id": "b16-72",
@@ -2113,7 +2463,14 @@
       }
     ],
     "answer": 0,
-    "explain": "わかい (KS-い) → coret い + くて menjadi わかくて."
+    "explain": "わかい (KS-い) → coret い + くて menjadi わかくて.",
+    "quickAnswer": "わかい adalah kata sifat-い; buang い lalu tambah くて menjadi わかくて.",
+    "optionExplains": [
+      "BENAR: わかくて benar: わかい → わか + くて.",
+      "SALAH: わかいで salah karena kata sifat-い tidak memakai で.",
+      "SALAH: わかいくて salah karena い tidak dibuang.",
+      "SALAH: わかで bukan bentuk sambung yang sah."
+    ]
   },
   {
     "id": "b16-73",
@@ -2142,7 +2499,14 @@
       }
     ],
     "answer": 3,
-    "explain": "かるい (KS-い) → coret い + くて menjadi かるくて."
+    "explain": "かるい (KS-い) → coret い + くて menjadi かるくて.",
+    "quickAnswer": "かるい adalah kata sifat-い; buang い lalu tambah くて menjadi かるくて.",
+    "optionExplains": [
+      "SALAH: かるいで salah karena kata sifat-い tidak memakai で.",
+      "SALAH: かるいくて salah karena い tidak dibuang.",
+      "SALAH: かるで bukan bentuk sambung yang sah.",
+      "BENAR: かるくて benar: かるい → かる + くて."
+    ]
   },
   {
     "id": "b16-74",
@@ -2171,7 +2535,14 @@
       }
     ],
     "answer": 2,
-    "explain": "きれい meskipun berakhiran い termasuk kata sifat-な, sehingga bentuk sambungnya wajib memakai で → きれいで (BUKAN きれいくて atau きれくて)."
+    "explain": "きれい meskipun berakhiran い termasuk kata sifat-な, sehingga bentuk sambungnya wajib memakai で → きれいで (BUKAN きれいくて atau きれくて).",
+    "quickAnswer": "きれい meski berakhiran い termasuk kata sifat-な, jadi bentuk sambungnya きれいで.",
+    "optionExplains": [
+      "SALAH: きれいくて salah karena きれい diperlakukan sebagai kata sifat-い.",
+      "SALAH: きれいなで salah karena な dan で tidak dipakai bersamaan.",
+      "BENAR: きれいで benar: kata sifat-な ditambah で.",
+      "SALAH: きれくて salah karena membuang い dari きれい."
+    ]
   },
   {
     "id": "b16-75",
@@ -2200,7 +2571,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ゆうめい adalah kata sifat-な, jadi disambung menggunakan で tanpa な → ゆうめいで."
+    "explain": "ゆうめい adalah kata sifat-な, jadi disambung menggunakan で tanpa な → ゆうめいで.",
+    "quickAnswer": "ゆうめい adalah kata sifat-な, jadi disambung dengan で menjadi ゆうめいで.",
+    "optionExplains": [
+      "SALAH: ゆうめいくて salah karena ゆうめい diperlakukan sebagai kata sifat-い.",
+      "BENAR: ゆうめいで benar: kata sifat-な ditambah で.",
+      "SALAH: ゆうめいなで salah karena な tidak diperlukan sebelum で.",
+      "SALAH: ゆうめくて salah karena membuang い dari ゆうめい."
+    ]
   },
   {
     "id": "b16-76",
@@ -2229,7 +2607,14 @@
       }
     ],
     "answer": 0,
-    "explain": "げんき adalah kata sifat-な, jadi disambung menjadi げんきで."
+    "explain": "げんき adalah kata sifat-な, jadi disambung menjadi げんきで.",
+    "quickAnswer": "げんき adalah kata sifat-な, sehingga bentuk sambungnya げんきで.",
+    "optionExplains": [
+      "BENAR: げんきで benar: kata sifat-な ditambah で.",
+      "SALAH: げんきくて salah karena くて hanya untuk kata sifat-い.",
+      "SALAH: げんきなで salah karena な dan で tidak dipakai bersamaan.",
+      "SALAH: げんきに adalah bentuk adverbia, bukan penghubung dua sifat."
+    ]
   },
   {
     "id": "b16-77",
@@ -2258,7 +2643,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata benda disambung langsung dengan で → にほんじんで、こうこうの せんせいです."
+    "explain": "Kata benda disambung langsung dengan で → にほんじんで、こうこうの せんせいです.",
+    "quickAnswer": "Kata benda disambung dengan で: にほんじん → にほんじんで.",
+    "optionExplains": [
+      "SALAH: にほんじんくて salah karena くて bukan penghubung kata benda.",
+      "SALAH: にほんじんだで salah karena だ dan で dipakai bersamaan.",
+      "SALAH: にほんじんに salah karena に menandai waktu/tujuan.",
+      "BENAR: にほんじんで benar: kata benda ditambah で."
+    ]
   },
   {
     "id": "b16-78",
@@ -2287,7 +2679,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kata benda waktu seperti にちようび juga disambung menggunakan で → にちようびで、いい てんきです."
+    "explain": "Kata benda waktu seperti にちようび juga disambung menggunakan で → にちようびで、いい てんきです.",
+    "quickAnswer": "Kata benda waktu seperti にちようび juga disambung dengan で.",
+    "optionExplains": [
+      "SALAH: にちようびくて salah karena くて bukan penghubung kata benda.",
+      "SALAH: にちようびだで salah karena だ dan で dipakai bersamaan.",
+      "BENAR: にちようびで benar: kata benda ditambah で.",
+      "SALAH: にちようびに salah karena に menandai waktu, bukan menyambung sifat."
+    ]
   },
   {
     "id": "b16-79",
@@ -2316,7 +2715,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Dua sifat dengan kesan berlawanan (ringan tetapi mahal) dihubungkan dengan が (かるいですが、たかいです), bukan ～くて."
+    "explain": "Dua sifat dengan kesan berlawanan (ringan tetapi mahal) dihubungkan dengan が (かるいですが、たかいです), bukan ～くて.",
+    "quickAnswer": "Kesan berlawanan (ringan tetapi mahal) dirangkai dengan が, bukan くて.",
+    "optionExplains": [
+      "SALAH: くて menyambung dua sifat searah, sehingga kontrasnya hilang.",
+      "BENAR: が menghubungkan dua klausa yang berlawanan: ringan tetapi mahal.",
+      "SALAH: で bukan penghubung kontras antarklausa.",
+      "SALAH: から menyatakan sebab, bukan pertentangan."
+    ]
   },
   {
     "id": "b16-80",
@@ -2345,7 +2751,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola ciri fisik menggunakan [Topik] は [Bagian] が [Sifat] です → ぞうは はなが ながいです (Gajah hidung/belalainya panjang)."
+    "explain": "Pola ciri fisik menggunakan [Topik] は [Bagian] が [Sifat] です → ぞうは はなが ながいです (Gajah hidung/belalainya panjang).",
+    "quickAnswer": "Ciri bagian tubuh memakai pola N1 は N2 が Adj: ぞうは はなが ながいです.",
+    "optionExplains": [
+      "BENAR: が menandai bagian はな (belalai) yang dijelaskan ながい.",
+      "SALAH: を menandai objek kata kerja, padahal ながい adalah kata sifat.",
+      "SALAH: は akan membuat はな menjadi topik baru dan memutus pola.",
+      "SALAH: で menandai alat atau tempat, bukan bagian tubuh."
+    ]
   },
   {
     "id": "b16-81",
@@ -2374,7 +2787,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Bagian tubuh pada pola N1 は N2 が Adj selalu ditandai partikel が → みみが おおきいです."
+    "explain": "Bagian tubuh pada pola N1 は N2 が Adj selalu ditandai partikel が → みみが おおきいです.",
+    "quickAnswer": "Pada pola N1 は N2 が Adj, bagian tubuh selalu ditandai が.",
+    "optionExplains": [
+      "SALAH: は memutus pola dan membuat みみ seolah topik baru.",
+      "SALAH: を menandai objek kata kerja, bukan bagian tubuh.",
+      "SALAH: に menandai waktu, tujuan, atau penerima.",
+      "BENAR: が menandai bagian みみ yang dijelaskan おおきい."
+    ]
   },
   {
     "id": "b16-82",
@@ -2403,7 +2823,14 @@
       }
     ],
     "answer": 2,
-    "explain": "あたまが いい (kepalanya bagus = pintar) mengikuti pola N1 は N2 が Adj dan memakai partikel が."
+    "explain": "あたまが いい (kepalanya bagus = pintar) mengikuti pola N1 は N2 が Adj dan memakai partikel が.",
+    "quickAnswer": "あたまが いい (pintar) mengikuti pola N1 は N2 が Adj dengan partikel が.",
+    "optionExplains": [
+      "SALAH: を menandai objek kata kerja, bukan bagian yang dijelaskan sifat.",
+      "SALAH: で menandai alat atau tempat, tidak cocok dengan あたま.",
+      "BENAR: が menandai あたま pada ungkapan あたまが いい.",
+      "SALAH: に menandai waktu, tujuan, atau penerima."
+    ]
   },
   {
     "id": "b16-83",
@@ -2432,7 +2859,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pada pola [Tempat] は [Hal] が [Sifat] です, tempat/topik ditandai dengan partikel は → にほんは やまが おおいです."
+    "explain": "Pada pola [Tempat] は [Hal] が [Sifat] です, tempat/topik ditandai dengan partikel は → にほんは やまが おおいです.",
+    "quickAnswer": "Tempat sebagai topik pada pola [tempat] は [hal] が [sifat] ditandai は.",
+    "optionExplains": [
+      "SALAH: を menandai objek kata kerja, bukan topik tempat.",
+      "BENAR: は menandai にほん sebagai topik: にほんは やまが おおいです.",
+      "SALAH: から menandai titik asal, bukan topik.",
+      "SALAH: まで menandai batas akhir, bukan topik."
+    ]
   },
   {
     "id": "b16-84",
@@ -2461,7 +2895,14 @@
       }
     ],
     "answer": 0,
-    "explain": "どうやって berarti 'bagaimana caranya', digunakan untuk menanyakan langkah atau prosedur melakukan sesuatu."
+    "explain": "どうやって berarti 'bagaimana caranya', digunakan untuk menanyakan langkah atau prosedur melakukan sesuatu.",
+    "quickAnswer": "Untuk menanyakan prosedur atau cara, dipakai どうやって.",
+    "optionExplains": [
+      "BENAR: どうやって menanyakan cara/prosedur, sesuai jawaban langkah ATM.",
+      "SALAH: どれ dipakai untuk memilih benda, bukan menanyakan cara.",
+      "SALAH: どの membutuhkan kata benda sesudahnya.",
+      "SALAH: どちら berarti 'yang mana' (dari dua) atau 'arah mana'."
+    ]
   },
   {
     "id": "b16-85",
@@ -2490,7 +2931,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena B menjawab urutan cara pulang, A bertanya menggunakan どうやって ('bagaimana caranya pulang ke rumah?')."
+    "explain": "Karena B menjawab urutan cara pulang, A bertanya menggunakan どうやって ('bagaimana caranya pulang ke rumah?').",
+    "quickAnswer": "Jawaban B berisi urutan cara pulang, jadi pertanyaannya どうやって かえりますか.",
+    "optionExplains": [
+      "SALAH: どの membutuhkan kata benda sesudahnya.",
+      "SALAH: どれ dipakai untuk memilih benda.",
+      "SALAH: どんな membutuhkan kata benda dan berarti 'seperti apa'.",
+      "BENAR: どうやって menanyakan cara pulang ke rumah."
+    ]
   },
   {
     "id": "b16-86",
@@ -2519,7 +2967,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena diikuti kata benda じんじゃ dan pilihannya banyak (たくさん), gunakan どの (どの じんじゃ = kuil Shinto yang mana)."
+    "explain": "Karena diikuti kata benda じんじゃ dan pilihannya banyak (たくさん), gunakan どの (どの じんじゃ = kuil Shinto yang mana).",
+    "quickAnswer": "Karena langsung diikuti kata benda じんじゃ, dipakai どの.",
+    "optionExplains": [
+      "SALAH: どれ berdiri sendiri dan tidak boleh diikuti kata benda.",
+      "SALAH: どちら dipakai untuk memilih dari dua hal.",
+      "BENAR: どの じんじゃ berarti 'kuil Shinto yang mana'.",
+      "SALAH: どうやって menanyakan cara, bukan memilih kuil."
+    ]
   },
   {
     "id": "b16-87",
@@ -2548,7 +3003,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Untuk memilih dari tiga atau lebih benda tanpa mengulang kata bendanya sebelum です, gunakan どれ."
+    "explain": "Untuk memilih dari tiga atau lebih benda tanpa mengulang kata bendanya sebelum です, gunakan どれ.",
+    "quickAnswer": "Untuk memilih dari tiga benda tanpa mengulang kata bendanya, dipakai どれ.",
+    "optionExplains": [
+      "SALAH: どの membutuhkan kata benda sesudahnya.",
+      "BENAR: どれ berdiri sendiri untuk memilih satu dari tiga かばん.",
+      "SALAH: どちら dipakai untuk memilih dari dua hal.",
+      "SALAH: どうやって menanyakan cara, bukan memilih benda."
+    ]
   },
   {
     "id": "b16-88",
@@ -2577,7 +3039,14 @@
       }
     ],
     "answer": 0,
-    "explain": "かいます (membeli) → かって, lalu ditutup dengan bentuk lampau のりました karena ada きのう (kemarin)."
+    "explain": "かいます (membeli) → かって, lalu ditutup dengan bentuk lampau のりました karena ada きのう (kemarin).",
+    "quickAnswer": "かいます → かって; karena きのう, kata kerja penutup harus のりました.",
+    "optionExplains": [
+      "KUNCI: かって + のりました benar: rangkaian Bentuk-て ditutup lampau.",
+      "BUKAN KUNCI: のります non-lampau, tidak cocok dengan きのう.",
+      "BUKAN KUNCI: dua kalimat ました terpisah, bukan rangkaian V-て.",
+      "BUKAN KUNCI: かいて adalah Bentuk-て dari かきます (menulis), bukan かいます (membeli)."
+    ]
   },
   {
     "id": "b16-89",
@@ -2606,7 +3075,14 @@
       }
     ],
     "answer": 3,
-    "explain": "きれい adalah kata sifat-な, jadi tidak boleh diubah menjadi きれいくて. Yang benar adalah きれいで."
+    "explain": "きれい adalah kata sifat-な, jadi tidak boleh diubah menjadi きれいくて. Yang benar adalah きれいで.",
+    "quickAnswer": "きれい adalah kata sifat-な, jadi bentuk きれいくて tidak boleh dipakai.",
+    "optionExplains": [
+      "BUKAN KUNCI: きれいで、しずかです benar karena kata sifat-な ditambah で.",
+      "BUKAN KUNCI: ひろくて、あかるいです benar karena kata sifat-い dibuang い lalu ditambah くて.",
+      "BUKAN KUNCI: わかくて、しんせつです benar dengan pola yang sama.",
+      "KUNCI: きれいくて salah karena きれい adalah kata sifat-な, seharusnya きれいで."
+    ]
   },
   {
     "id": "b16-90",
@@ -2635,7 +3111,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おります (turun kendaraan) memakai を (バスを おります). Sebaliknya, のります dan はいります memakai に."
+    "explain": "おります (turun kendaraan) memakai を (バスを おります). Sebaliknya, のります dan はいります memakai に.",
+    "quickAnswer": "おります memakai を, sedangkan のります dan はいります memakai に.",
+    "optionExplains": [
+      "BUKAN KUNCI: バスに おります salah; おります menuntut partikel を.",
+      "BUKAN KUNCI: でんしゃを のります salah; のります menuntut partikel に.",
+      "KUNCI: バスを おります benar karena turun kendaraan memakai を.",
+      "BUKAN KUNCI: だいがくを はいります salah; はいります menuntut partikel に."
+    ]
   },
   {
     "id": "b16-91",
@@ -2664,7 +3147,14 @@
       }
     ],
     "answer": 1,
-    "explain": "あびます (Kelompok II) menjadi あびて, lalu ditutup dengan kata kerja akhir sopan のみます."
+    "explain": "あびます (Kelompok II) menjadi あびて, lalu ditutup dengan kata kerja akhir sopan のみます.",
+    "quickAnswer": "あびます (Kelompok II) → あびて, lalu ditutup kata kerja sopan のみます.",
+    "optionExplains": [
+      "SALAH: あびって salah karena あびます tidak memakai pola って.",
+      "BENAR: あびて、コーヒーを のみます benar: Bentuk-て lalu penutup sopan.",
+      "SALAH: あびます tidak menyambung, sehingga urutan aksi tidak terbentuk.",
+      "SALAH: のんで di akhir menggantung dan bukan penutup sopan."
+    ]
   },
   {
     "id": "b16-92",
@@ -2693,7 +3183,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola 'setelah ~' adalah V1-てから、V2 → ばんごはんを たべてから、にほんごを べんきょうします."
+    "explain": "Pola 'setelah ~' adalah V1-てから、V2 → ばんごはんを たべてから、にほんごを べんきょうします.",
+    "quickAnswer": "Pola 'setelah ~' adalah V1-てから、V2: たべてから、べんきょうします.",
+    "optionExplains": [
+      "BENAR: たべてから、にほんごを べんきょうします sesuai pola V-てから.",
+      "SALAH: たべますから berarti 'karena makan', bukan 'setelah makan'.",
+      "SALAH: たべってから salah karena たべます termasuk Kelompok II.",
+      "SALAH: たべて いますから berarti 'karena sedang makan'."
+    ]
   },
   {
     "id": "b16-93",
@@ -2722,7 +3219,14 @@
       }
     ],
     "answer": 3,
-    "explain": "しんせつ (KS-な) disambung menjadi しんせつで, dan pintar = あたまが いいです."
+    "explain": "しんせつ (KS-な) disambung menjadi しんせつで, dan pintar = あたまが いいです.",
+    "quickAnswer": "しんせつ (KS-な) disambung で, lalu sifat kedua memakai あたまが いいです.",
+    "optionExplains": [
+      "SALAH: しんせつくて salah karena くて hanya untuk kata sifat-い.",
+      "SALAH: しんせつなで salah karena な dan で tidak dipakai bersamaan.",
+      "SALAH: ですが menyatakan kontras, padahal ramah dan pintar sama-sama positif.",
+      "BENAR: しんせつで、あたまが いいです benar untuk dua sifat searah."
+    ]
   },
   {
     "id": "b16-94",
@@ -2751,7 +3255,14 @@
       }
     ],
     "answer": 2,
-    "explain": "どうやって = bagaimana caranya, じんじゃ = kuil Shinto."
+    "explain": "どうやって = bagaimana caranya, じんじゃ = kuil Shinto.",
+    "quickAnswer": "'Bagaimana caranya' adalah どうやって, dan じんじゃ berarti kuil Shinto.",
+    "optionExplains": [
+      "SALAH: どの membutuhkan kata benda dan menanyakan pilihan, bukan cara.",
+      "SALAH: どれ tidak boleh langsung diikuti kata benda seperti じんじゃ.",
+      "BENAR: どうやって じんじゃへ いきますか menanyakan cara pergi ke kuil.",
+      "SALAH: どうして berarti 'mengapa', menanyakan alasan."
+    ]
   },
   {
     "id": "b16-95",
@@ -2780,7 +3291,14 @@
       }
     ],
     "answer": 1,
-    "explain": "あたらしくて = baru dan..., サービスが いいです = pelayanannya bagus."
+    "explain": "あたらしくて = baru dan..., サービスが いいです = pelayanannya bagus.",
+    "quickAnswer": "あたらしくて = baru dan..., lalu サービスが いいです = pelayanannya bagus.",
+    "optionExplains": [
+      "SALAH: あたらしくて bukan 'tetapi', dan いい tidak berarti buruk.",
+      "BENAR: hotel ini baru dan pelayanannya bagus.",
+      "SALAH: あたらしい berarti baru, bukan tua; kalimat juga tidak menyebut mahal.",
+      "SALAH: tidak ada ひろい (luas) atau たべもの (makanan) dalam kalimat."
+    ]
   },
   {
     "id": "b16-96",
@@ -2809,7 +3327,14 @@
       }
     ],
     "answer": 0,
-    "explain": "しごとを やめてから = setelah berhenti kerja, くにへ かえりました = pulang ke negara asal."
+    "explain": "しごとを やめてから = setelah berhenti kerja, くにへ かえりました = pulang ke negara asal.",
+    "quickAnswer": "しごとを やめてから = setelah berhenti kerja, lalu くにへ かえりました = pulang ke negara asal.",
+    "optionExplains": [
+      "BENAR: setelah berhenti bekerja, saya pulang ke negara asal.",
+      "SALAH: urutannya terbalik, dan kalimat tidak menyebut はじめる (memulai).",
+      "SALAH: てから bukan 'karena', dan kalimatnya afirmatif tanpa penyangkalan.",
+      "SALAH: tidak ada pola ながら (sambil) dalam kalimat."
+    ]
   },
   {
     "id": "b16-97",
@@ -2838,7 +3363,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あに = kakak laki-laki (sendiri), せが たかくて = badannya tinggi dan..., めが おおきいです = matanya besar."
+    "explain": "あに = kakak laki-laki (sendiri), せが たかくて = badannya tinggi dan..., めが おおきいです = matanya besar.",
+    "quickAnswer": "あに = kakak laki-laki; せが たかくて = badan tinggi dan..., めが おおきいです = mata besar.",
+    "optionExplains": [
+      "SALAH: あに adalah kakak laki-laki, dan kalimat tidak menyebut かみ atau みみ.",
+      "SALAH: あに bukan adik, dan tidak ada kata wajah tampan (かお) dalam kalimat.",
+      "SALAH: tidak ada みじかい (pendek) atau あし (kaki) dalam kalimat.",
+      "BENAR: kakak laki-laki saya badannya tinggi dan matanya besar."
+    ]
   },
   {
     "id": "b16-98",
@@ -2867,7 +3399,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Urutan kalimat: 6じに おきて (bangun jam 6) → ジョギングを しました (joging) → あさごはんを たべてから (setelah sarapan) → ちかてつに のって、だいがくへ いきました (naik kereta bawah tanah ke kampus)."
+    "explain": "Urutan kalimat: 6じに おきて (bangun jam 6) → ジョギングを しました (joging) → あさごはんを たべてから (setelah sarapan) → ちかてつに のって、だいがくへ いきました (naik kereta bawah tanah ke kampus).",
+    "quickAnswer": "Urutan kalimat: bangun jam 6 → joging → setelah sarapan → naik kereta bawah tanah ke kampus.",
+    "optionExplains": [
+      "SALAH: sarapan diletakkan paling awal, padahal disebut setelah ジョギングを しました.",
+      "SALAH: naik kereta diletakkan sebelum sarapan dan joging, urutannya kacau.",
+      "BENAR: bangun jam 6, joging, sarapan, lalu naik kereta bawah tanah ke kampus.",
+      "SALAH: bangun jam 6 diletakkan paling akhir, dan tidak ada 'pulang dari kampus'."
+    ]
   },
   {
     "id": "b16-99",
@@ -2896,7 +3435,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di bank, petugas menyapa nasabah di depan ATM dengan 「おひきだしですか」 (Apakah Anda mau menarik uang?)."
+    "explain": "Di bank, petugas menyapa nasabah di depan ATM dengan 「おひきだしですか」 (Apakah Anda mau menarik uang?).",
+    "quickAnswer": "Di bank, petugas menanyakan tujuan nasabah dengan おひきだしですか (mau menarik uang?).",
+    "optionExplains": [
+      "SALAH: おつり berarti 'uang kembalian', tidak ditanyakan sebelum transaksi.",
+      "BENAR: おひきだしですか berarti 'apakah Anda mau menarik uang?', khas di depan ATM.",
+      "SALAH: おでかけですか berarti 'apakah mau keluar/pergi?'.",
+      "SALAH: ごちゅうもんですか berarti 'apakah sudah memesan?', dipakai di restoran."
+    ]
   },
   {
     "id": "b16-100",
@@ -2925,6 +3471,13 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk menggabungkan dua sifat searah (muda dan tinggi) sebelum kata benda ひと, kata sifat-い pertama diubah ke ～くて → わかくて、せが たかい ひとです."
+    "explain": "Untuk menggabungkan dua sifat searah (muda dan tinggi) sebelum kata benda ひと, kata sifat-い pertama diubah ke ～くて → わかくて、せが たかい ひとです.",
+    "quickAnswer": "Dua sifat searah sebelum kata benda disambung くて: わかい → わかくて、せが たかい ひと.",
+    "optionExplains": [
+      "SALAH: わかい せが たかい salah karena わかい langsung diikuti frasa せが... tanpa sambungan.",
+      "SALAH: わかいで salah karena kata sifat-い tidak disambung dengan で.",
+      "SALAH: ですが menyatakan kontras, padahal muda dan tinggi sama-sama searah.",
+      "BENAR: わかくて、せが たかい ひと benar untuk menggabungkan dua sifat searah."
+    ]
   }
 ]
