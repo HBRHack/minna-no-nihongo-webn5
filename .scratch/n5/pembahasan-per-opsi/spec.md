@@ -1,6 +1,6 @@
 # Spec: Pembahasan per Opsi (`quickAnswer` + `optionExplains`) — N5
 
-Status: **sebagian** — 240 dari 2.125 soal (2026-12-03)
+Status: **sebagian** — 654 dari 2.125 soal (2026-12-03)
 
 ## Masalah
 
@@ -9,8 +9,8 @@ pembahasan **per opsi** hanya ada di sebagian kecil soal:
 
 | | Jumlah | Sudah | Bolong |
 | :--- | ---: | ---: | ---: |
-| Total bank | 2.125 | 240 (11,3%) | **1.885** |
-| Non-kosakata (pola/partikel/konjugasi) | 1.756 | 168 | 1.588 |
+| Total bank | 2.125 | 654 (30,8%) | **1.471** |
+| Non-kosakata (pola/partikel/konjugasi) | 1.756 | 582 | 1.174 |
 | Kosakata | 369 | 72 | 297 |
 
 Akibatnya UX kuis tidak konsisten: soal yang punya `optionExplains` menampilkan
@@ -18,8 +18,9 @@ umpan balik A–D, soal sebelahnya hanya menampilkan `explain`. Aplikasi tetap
 aman karena `web/shared-core.js` punya fallback ke `explain`, tetapi pengalaman
 belajarnya tambal-sulam.
 
-Sebaran bolongnya juga tidak merata: Bab 16, 21, 22, 23, 25 **nol** soal
-ber-pembahasan; Bab 18–19 hanya 4; Bab 1–6 hanya 4 per bab.
+Sebaran bolongnya juga tidak merata: Bab 16, 21, 22, 23, 25 semula **nol** soal
+ber-pembahasan (sejak Fase 1 sudah tuntas untuk non-kosakata); Bab 18–19 hanya 4;
+Bab 1–6 hanya 4 per bab.
 
 ## Keputusan
 
