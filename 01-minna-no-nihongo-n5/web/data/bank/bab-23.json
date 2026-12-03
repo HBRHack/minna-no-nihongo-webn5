@@ -460,7 +460,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Di depan とき, kata kerja memakai bentuk biasa (V-る / V-ない / V-た), bukan bentuk-ます atau bentuk-て. Karena berlaku sebelum/ketika akan meminjam, pakai かりる とき."
+    "explain": "Di depan とき, kata kerja memakai bentuk biasa (V-る / V-ない / V-た), bukan bentuk-ます atau bentuk-て. Karena berlaku sebelum/ketika akan meminjam, pakai かりる とき.",
+    "quickAnswer": "Di depan とき, kata kerja memakai bentuk biasa; karena tindakannya belum terjadi, pakai bentuk kamus かりる.",
+    "optionExplains": [
+      "SALAH: かります adalah bentuk sopan (bentuk-ます); di depan とき harus bentuk biasa かりる.",
+      "SALAH: かりて adalah bentuk-て, tidak bisa langsung diikuti とき.",
+      "BENAR: bentuk kamus かりる + とき menyatakan 'ketika akan meminjam'.",
+      "SALAH: かり adalah bentuk-ます tanpa ます, bukan bentuk yang dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-16",
@@ -489,7 +496,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Bentuk negatif biasa dari わかります adalah わからない, lalu langsung disambung ke とき: わからない とき."
+    "explain": "Bentuk negatif biasa dari わかります adalah わからない, lalu langsung disambung ke とき: わからない とき.",
+    "quickAnswer": "Bentuk negatif biasa dari わかります adalah わからない, lalu langsung disambung とき.",
+    "optionExplains": [
+      "SALAH: わかりません adalah bentuk sopan negatif; di depan とき harus bentuk biasa わからない.",
+      "SALAH: わからなくて adalah bentuk-て negatif, tidak dipakai sebelum とき.",
+      "SALAH: わかります termasuk Kelompok I, negatifnya わからない, bukan わかるない.",
+      "BENAR: negatif biasa わからない + とき berarti 'ketika tidak mengerti'."
+    ]
   },
   {
     "id": "b23-17",
@@ -518,7 +532,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い langsung disambung ke とき tanpa tambahan な atau の: いたい とき."
+    "explain": "Kata sifat-い langsung disambung ke とき tanpa tambahan な atau の: いたい とき.",
+    "quickAnswer": "Kata sifat-い langsung menempel pada とき tanpa な, の, atau perubahan bentuk.",
+    "optionExplains": [
+      "BENAR: いたい adalah KS-い dan langsung dipakai: いたい とき.",
+      "SALAH: な bukan penghubung KS-い ke とき; な dipakai untuk KS-な.",
+      "SALAH: の dipakai setelah kata benda, bukan setelah KS-い.",
+      "SALAH: bentuk いたく dipakai untuk adverb atau negatif, bukan sebelum とき."
+    ]
   },
   {
     "id": "b23-18",
@@ -547,7 +568,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ひま adalah kata sifat-な, sehingga sebelum kata benda とき wajib memakai な: ひまな とき."
+    "explain": "ひま adalah kata sifat-な, sehingga sebelum kata benda とき wajib memakai な: ひまな とき.",
+    "quickAnswer": "ひま adalah kata sifat-な, jadi sebelum とき wajib memakai な.",
+    "optionExplains": [
+      "SALAH: の dipakai setelah kata benda, sedangkan ひま adalah KS-な.",
+      "BENAR: ひまな とき adalah sambungan yang benar untuk KS-な.",
+      "SALAH: だ tidak bisa langsung diikuti とき; KS-な memakai な di depan とき.",
+      "SALAH: に bukan penghubung KS-な ke とき."
+    ]
   },
   {
     "id": "b23-19",
@@ -576,7 +604,14 @@
       }
     ],
     "answer": 2,
-    "explain": "こども adalah kata benda, sehingga sebelum とき wajib memakai の: こどもの とき."
+    "explain": "こども adalah kata benda, sehingga sebelum とき wajib memakai の: こどもの とき.",
+    "quickAnswer": "こども adalah kata benda, sehingga sebelum とき memakai の.",
+    "optionExplains": [
+      "SALAH: な dipakai untuk KS-な, bukan untuk kata benda こども.",
+      "SALAH: だ tidak dipakai di antara kata benda dan とき.",
+      "BENAR: こどもの とき berarti 'ketika masih anak-anak'.",
+      "SALAH: で menandai tempat atau alat, bukan penghubung kata benda ke とき."
+    ]
   },
   {
     "id": "b23-20",
@@ -605,7 +640,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あめ adalah kata benda sehingga menjadi あめの とき, sedangkan にぎやか adalah KS-な sehingga menjadi にぎやかな とき."
+    "explain": "あめ adalah kata benda sehingga menjadi あめの とき, sedangkan にぎやか adalah KS-な sehingga menjadi にぎやかな とき.",
+    "quickAnswer": "Kata benda memakai の sebelum とき, sedangkan kata sifat-な memakai な.",
+    "optionExplains": [
+      "SALAH: あめ adalah kata benda (butuh の) dan にぎやか adalah KS-な (butuh な); keduanya tertukar.",
+      "SALAH: だ tidak bisa langsung diikuti とき pada kedua bagian.",
+      "SALAH: に salah untuk あめ, sedangkan な benar untuk にぎやか.",
+      "BENAR: あめの とき dan にぎやかな とき adalah pasangan yang tepat."
+    ]
   },
   {
     "id": "b23-21",
@@ -634,7 +676,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena ucapan 'tadaima' dilakukan setelah tiba di rumah, gunakan bentuk lampau V-た + とき: かえった とき. (かえる とき berarti saat masih di jalan pulang)."
+    "explain": "Karena ucapan 'tadaima' dilakukan setelah tiba di rumah, gunakan bentuk lampau V-た + とき: かえった とき. (かえる とき berarti saat masih di jalan pulang).",
+    "quickAnswer": "Karena 「ただいま」 diucapkan setelah tiba di rumah, dipakai V-た + とき.",
+    "optionExplains": [
+      "BENAR: かえった とき berarti 'setelah pulang/tiba di rumah', tepat untuk ucapan ただいま.",
+      "SALAH: かえる とき berarti 'saat masih dalam perjalanan pulang', belum tiba.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan かえります tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-22",
@@ -663,7 +712,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena aksi membeli oleh-oleh terjadi di tengah perjalanan sebelum tiba di negara asal, gunakan bentuk kamus V-る + とき: かえる とき."
+    "explain": "Karena aksi membeli oleh-oleh terjadi di tengah perjalanan sebelum tiba di negara asal, gunakan bentuk kamus V-る + とき: かえる とき.",
+    "quickAnswer": "Karena membeli oleh-oleh terjadi di tengah perjalanan, dipakai V-る + とき.",
+    "optionExplains": [
+      "SALAH: かえった とき berarti setelah tiba, padahal membeli terjadi sebelum tiba.",
+      "BENAR: かえる とき berarti 'saat dalam perjalanan pulang', sesuai とちゅう.",
+      "SALAH: かえり adalah bentuk-ます tanpa ます, bukan bentuk sebelum とき.",
+      "SALAH: bentuk negatif 'kalau tidak pulang' tidak sesuai makna kalimat."
+    ]
   },
   {
     "id": "b23-23",
@@ -692,7 +748,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena 'itadakimasu' diucapkan sebelum mulai makan, gunakan V-る + とき: たべる とき. (たべた とき berarti setelah selesai makan, saatnya 'gochisousama')."
+    "explain": "Karena 'itadakimasu' diucapkan sebelum mulai makan, gunakan V-る + とき: たべる とき. (たべた とき berarti setelah selesai makan, saatnya 'gochisousama').",
+    "quickAnswer": "Karena 「いただきます」 diucapkan sebelum makan, dipakai V-る + とき.",
+    "optionExplains": [
+      "SALAH: たべた とき berarti setelah selesai makan (untuk ごちそうさま).",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "BENAR: たべる とき berarti 'sebelum/saat akan makan'.",
+      "SALAH: bentuk sopan たべます tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-24",
@@ -721,7 +784,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena bertemu teman di stasiun saat masih dalam perjalanan menuju perusahaan (belum tiba), gunakan V-る + とき: いく とき."
+    "explain": "Karena bertemu teman di stasiun saat masih dalam perjalanan menuju perusahaan (belum tiba), gunakan V-る + とき: いく とき.",
+    "quickAnswer": "Karena bertemu teman masih dalam perjalanan ke kantor, dipakai V-る + とき.",
+    "optionExplains": [
+      "SALAH: いった とき berarti setelah tiba di kantor.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan いきます tidak dipakai di depan とき.",
+      "BENAR: いく とき berarti 'saat dalam perjalanan pergi', sesuai konteks."
+    ]
   },
   {
     "id": "b23-25",
@@ -750,7 +820,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Pola kondisi otomatis memakai Bentuk Kamus + と. おします → おす + と = おすと."
+    "explain": "Pola kondisi otomatis memakai Bentuk Kamus + と. おします → おす + と = おすと.",
+    "quickAnswer": "Pola akibat pasti memakai bentuk kamus + と: おす + と = おすと.",
+    "optionExplains": [
+      "BENAR: おす adalah bentuk kamus dari おします, lalu ditambah と.",
+      "SALAH: おした adalah bentuk lampau; ～と akibat pasti memakai bentuk kamus.",
+      "SALAH: bentuk-て tidak bisa digabung dengan と seperti ini.",
+      "SALAH: bentuk sopan おします + と tidak dipakai dalam pola ini."
+    ]
   },
   {
     "id": "b23-26",
@@ -779,7 +856,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di depan と (hasil pasti/gejala alam), kata kerja selalu memakai Bentuk Kamus (なると) atau Bentuk-ない, TIDAK boleh bentuk-た."
+    "explain": "Di depan と (hasil pasti/gejala alam), kata kerja selalu memakai Bentuk Kamus (なると) atau Bentuk-ない, TIDAK boleh bentuk-た.",
+    "quickAnswer": "Di depan と untuk akibat pasti atau gejala alam, kata kerja memakai bentuk kamus なる, bukan bentuk lampau.",
+    "optionExplains": [
+      "SALAH: bentuk lampau なった tidak dipakai pada pola ～と akibat pasti.",
+      "BENAR: なると berarti 'kalau/begitu musim dingin tiba'.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti と.",
+      "SALAH: なり adalah bentuk-ます tanpa ます, bukan bentuk kamus."
+    ]
   },
   {
     "id": "b23-27",
@@ -808,7 +892,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Untuk kondisi negatif dengan ～と, pakai V-ない + と: まわします → まわさない + と = まわさないと."
+    "explain": "Untuk kondisi negatif dengan ～と, pakai V-ない + と: まわします → まわさない + と = まわさないと.",
+    "quickAnswer": "Kondisi negatif dengan と memakai V-ない + と: まわさない + と.",
+    "optionExplains": [
+      "SALAH: bentuk sopan negatif まわしません tidak dipakai pada pola ～ないと.",
+      "SALAH: bentuk lampau negatif tidak menyatakan kondisi 'kalau tidak'.",
+      "BENAR: まわさない + と berarti 'kalau tidak memutar'.",
+      "SALAH: bentuk-なくて tidak bisa langsung ditambah と."
+    ]
   },
   {
     "id": "b23-28",
@@ -837,7 +928,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja perpindahan ruang seperti あるきます, わたります, まがります memakai partikel を untuk tempat/jalan yang dilalui: みちを あるきます."
+    "explain": "Kata kerja perpindahan ruang seperti あるきます, わたります, まがります memakai partikel を untuk tempat/jalan yang dilalui: みちを あるきます.",
+    "quickAnswer": "Kata kerja perpindahan seperti あるきます memakai partikel を untuk tempat yang dilalui.",
+    "optionExplains": [
+      "SALAH: に menandai tujuan atau keberadaan, bukan jalan yang dilalui.",
+      "SALAH: で menandai tempat tindakan, bukan rute yang dilewati.",
+      "SALAH: へ menandai arah tujuan, bukan jalan yang dilalui.",
+      "BENAR: みちを あるきます berarti 'berjalan menyusuri jalan'."
+    ]
   },
   {
     "id": "b23-29",
@@ -866,7 +964,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Tempat berbelok dengan まがります memakai partikel を: かどを みぎへ まがります (belok kanan di tikungan)."
+    "explain": "Tempat berbelok dengan まがります memakai partikel を: かどを みぎへ まがります (belok kanan di tikungan).",
+    "quickAnswer": "Tempat berbelok pada まがります ditandai partikel を.",
+    "optionExplains": [
+      "BENAR: かどを みぎへ まがります berarti 'belok kanan di tikungan'.",
+      "SALAH: に tidak dipakai untuk titik tempat berbelok pada まがります.",
+      "SALAH: へ menandai arah tujuan みぎ, bukan titik tikungan.",
+      "SALAH: が menandai subjek, bukan tempat berbelok."
+    ]
   },
   {
     "id": "b23-30",
@@ -895,7 +1000,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kata kerja さわります (menyentuh) menandai objek yang disentuh dengan partikel に: きかいに さわらないで ください."
+    "explain": "Kata kerja さわります (menyentuh) menandai objek yang disentuh dengan partikel に: きかいに さわらないで ください.",
+    "quickAnswer": "さわります menandai benda yang disentuh dengan partikel に.",
+    "optionExplains": [
+      "SALAH: を adalah objek langsung, padahal さわります memakai に.",
+      "BENAR: きかいに さわらないで ください berarti 'jangan menyentuh mesin'.",
+      "SALAH: で menandai tempat atau alat, bukan sasaran sentuhan.",
+      "SALAH: へ menandai arah, bukan benda yang disentuh."
+    ]
   },
   {
     "id": "b23-31",
@@ -924,7 +1036,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ききます yang berarti 'bertanya kepada seseorang' memakai partikel に: ひとに ききます."
+    "explain": "ききます yang berarti 'bertanya kepada seseorang' memakai partikel に: ひとに ききます.",
+    "quickAnswer": "ききます yang berarti 'bertanya kepada' memakai partikel に.",
+    "optionExplains": [
+      "SALAH: を dipakai untuk ききます 'mendengar', bukan 'bertanya kepada'.",
+      "SALAH: で menandai tempat atau alat, bukan orang yang ditanyai.",
+      "BENAR: ひとに ききます berarti 'bertanya kepada orang'.",
+      "SALAH: へ menandai arah gerak, bukan penerima pertanyaan."
+    ]
   },
   {
     "id": "b23-32",
@@ -953,7 +1072,14 @@
       }
     ],
     "answer": 3,
-    "explain": "みっつ (tiga) + め (yang ke-) = みっつめ (yang ketiga). しんごう adalah lampu lalu lintas."
+    "explain": "みっつ (tiga) + め (yang ke-) = みっつめ (yang ketiga). しんごう adalah lampu lalu lintas.",
+    "quickAnswer": "みっつ (tiga) + め (yang ke-) menghasilkan みっつめ, yaitu 'yang ketiga'.",
+    "optionExplains": [
+      "SALAH: こうさてん tidak disebut dalam frasa; みっつめ hanya urutan ketiga.",
+      "SALAH: 'tikungan kedua' adalah ふたつめの かど.",
+      "SALAH: 'jembatan' adalah はし dan tidak ada dalam frasa ini.",
+      "BENAR: みっつめの しんごう berarti 'lampu lalu lintas yang ketiga'."
+    ]
   },
   {
     "id": "b23-33",
@@ -982,7 +1108,14 @@
       }
     ],
     "answer": 0,
-    "explain": "つまみ = kenop putar, みぎへ まわすと = kalau memutar ke kanan, おとが ちいさく なります = suaranya menjadi kecil."
+    "explain": "つまみ = kenop putar, みぎへ まわすと = kalau memutar ke kanan, おとが ちいさく なります = suaranya menjadi kecil.",
+    "quickAnswer": "つまみ = kenop, みぎへ まわすと = kalau diputar ke kanan, ちいさく なります = menjadi kecil.",
+    "optionExplains": [
+      "BENAR: arahnya ke kanan (みぎへ) dan hasilnya suara mengecil (ちいさく なります).",
+      "SALAH: arahnya みぎ (kanan) dan hasilnya mengecil, bukan kiri dan membesar.",
+      "SALAH: まわす berarti memutar, bukan menarik; suara mengecil, bukan mesin berhenti.",
+      "SALAH: tidak ada kata 'rusak' (こわれる) dalam kalimat."
+    ]
   },
   {
     "id": "b23-34",
@@ -1011,7 +1144,14 @@
       }
     ],
     "answer": 1,
-    "explain": "さびしい とき berarti ketika kesepian/sepi, dan かぞくに でんわします berarti menelepon keluarga."
+    "explain": "さびしい とき berarti ketika kesepian/sepi, dan かぞくに でんわします berarti menelepon keluarga.",
+    "quickAnswer": "さびしい とき berarti 'ketika kesepian' dan かぞくに でんわします berarti 'menelepon keluarga'.",
+    "optionExplains": [
+      "SALAH: さびしい bukan 'sibuk'; 'sibuk' adalah いそがしい.",
+      "BENAR: さびしい とき = ketika kesepian, lalu menelepon keluarga.",
+      "SALAH: でんわします adalah menelepon, bukan merasa sepi setelah pulang.",
+      "SALAH: urutan terbalik; menelepon dilakukan saat kesepian."
+    ]
   },
   {
     "id": "b23-35",
@@ -1040,7 +1180,14 @@
       }
     ],
     "answer": 2,
-    "explain": "はしを わたって = seberangi jembatan, まっすぐ 行[い]くと = lalu jalan lurus maka, ひだりに ぎんこうが あります = di sebelah kiri ada bank."
+    "explain": "はしを わたって = seberangi jembatan, まっすぐ 行[い]くと = lalu jalan lurus maka, ひだりに ぎんこうが あります = di sebelah kiri ada bank.",
+    "quickAnswer": "はしを わたって = menyeberangi jembatan, まっすぐ いくと = kalau jalan lurus, ひだりに = di sebelah kiri.",
+    "optionExplains": [
+      "SALAH: tidak ada まがって (belok), dan arah bank adalah ひだり (kiri).",
+      "SALAH: tidak ada こうさてん (perempatan), dan banknya di kiri, bukan kanan.",
+      "BENAR: menyeberangi jembatan lalu jalan lurus, bank ada di sebelah kiri.",
+      "SALAH: わたって bukan 'berjalan di jembatan', dan tidak ada belok kanan."
+    ]
   },
   {
     "id": "b23-36",
@@ -1069,7 +1216,14 @@
       }
     ],
     "answer": 3,
-    "explain": "しごとが いそがしい とき = ketika pekerjaan sibuk; よく タクシーで かえります = sering pulang dengan taksi."
+    "explain": "しごとが いそがしい とき = ketika pekerjaan sibuk; よく タクシーで かえります = sering pulang dengan taksi.",
+    "quickAnswer": "しごとが いそがしい とき = ketika pekerjaan sibuk; よく タクシーで かえります = sering pulang naik taksi.",
+    "optionExplains": [
+      "SALAH: いそがしい berarti sibuk, bukan 'sudah selesai'.",
+      "SALAH: kalimatnya positif いそがしい, bukan 'tidak sibuk'.",
+      "SALAH: tidak ada よびます (memanggil); かえります berarti pulang.",
+      "BENAR: ketika pekerjaan sibuk, sering pulang naik taksi."
+    ]
   },
   {
     "id": "b23-37",
@@ -1098,7 +1252,14 @@
       }
     ],
     "answer": 0,
-    "explain": "びょうき adalah kata benda, jadi memakai の sebelum とき: びょうきの とき."
+    "explain": "びょうき adalah kata benda, jadi memakai の sebelum とき: びょうきの とき.",
+    "quickAnswer": "びょうき adalah kata benda, jadi sebelum とき memakai の: びょうきの とき.",
+    "optionExplains": [
+      "BENAR: びょうきの とき adalah sambungan yang tepat untuk kata benda.",
+      "SALAH: な dipakai untuk KS-な, bukan untuk kata benda びょうき.",
+      "SALAH: だ tidak bisa langsung diikuti とき.",
+      "SALAH: と di sini salah; yang dimaksud adalah とき, bukan pola ～と."
+    ]
   },
   {
     "id": "b23-38",
@@ -1127,7 +1288,14 @@
       }
     ],
     "answer": 1,
-    "explain": "しんごうを (tempat belok pakai を), ひだりへ (ke kiri), まがると (bentuk kamus + と)."
+    "explain": "しんごうを (tempat belok pakai を), ひだりへ (ke kiri), まがると (bentuk kamus + と).",
+    "quickAnswer": "Tempat berbelok memakai を (しんごうを), arah memakai へ (ひだりへ), lalu bentuk kamus + と (まがると).",
+    "optionExplains": [
+      "SALAH: しんごうに salah, dan arahnya みぎ (kanan), bukan kiri.",
+      "BENAR: しんごうを ひだりへ まがると = kalau belok kiri di lampu lalu lintas itu.",
+      "SALAH: まがったと memakai bentuk lampau, sedangkan pola ～と butuh bentuk kamus.",
+      "SALAH: で salah untuk titik belok, dan arahnya kanan, bukan kiri."
+    ]
   },
   {
     "id": "b23-39",
@@ -1156,7 +1324,14 @@
       }
     ],
     "answer": 2,
-    "explain": "がくせいの とき (N + の + とき). Karena berbicara tentang masa lalu saat masih mahasiswa, kalimat utamanya memakai lampau すんでいました."
+    "explain": "がくせいの とき (N + の + とき). Karena berbicara tentang masa lalu saat masih mahasiswa, kalimat utamanya memakai lampau すんでいました.",
+    "quickAnswer": "がくせい adalah kata benda sehingga がくせいの とき; karena masa lalu, predikat memakai すんでいました.",
+    "optionExplains": [
+      "SALAH: がくせいな とき salah karena がくせい kata benda; harus memakai の.",
+      "SALAH: すみます bukan bentuk lampau, padahal cerita tentang masa lalu.",
+      "BENAR: がくせいの とき + きょうとに すんでいました.",
+      "SALAH: だった と salah; kata benda butuh の, dan bentuk lampau + と tidak sesuai."
+    ]
   },
   {
     "id": "b23-40",
@@ -1185,7 +1360,14 @@
       }
     ],
     "answer": 3,
-    "explain": "くるまに きを つけて = berhati-hati terhadap mobil; こうさてんを わたって ください = silakan menyeberangi perempatan."
+    "explain": "くるまに きを つけて = berhati-hati terhadap mobil; こうさてんを わたって ください = silakan menyeberangi perempatan.",
+    "quickAnswer": "くるまに きを つけて = berhati-hati terhadap mobil; こうさてんを わたって ください = menyeberangi perempatan.",
+    "optionExplains": [
+      "SALAH: tidak ada とめます (memarkir); きを つけます berarti berhati-hati.",
+      "SALAH: tidak ada まがります (belok) atau 'setelah mobil lewat'.",
+      "SALAH: さわります (menyentuh) tidak ada; わたって berarti menyeberangi.",
+      "BENAR: berhati-hatilah terhadap mobil saat menyeberangi perempatan."
+    ]
   },
   {
     "id": "b23-41",
@@ -1214,7 +1396,14 @@
       }
     ],
     "answer": 0,
-    "explain": "なんかいも = berkali-kali; よむと = kalau dibaca; おもしろく なります = menjadi menarik."
+    "explain": "なんかいも = berkali-kali; よむと = kalau dibaca; おもしろく なります = menjadi menarik.",
+    "quickAnswer": "なんかいも = berkali-kali, よむと = kalau dibaca, おもしろく なります = menjadi menarik.",
+    "optionExplains": [
+      "BENAR: novel ini kalau dibaca berkali-kali menjadi menarik.",
+      "SALAH: tidak ada kata 'sulit' atau 'tebal' dalam kalimat.",
+      "SALAH: tidak ada keterangan 'saat kecil' (こどもの とき).",
+      "SALAH: tidak ada かります (meminjam) atau としょかん (perpustakaan)."
+    ]
   },
   {
     "id": "b23-42",
@@ -1243,7 +1432,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Membaca koran di kereta terjadi DALAM PERJALANAN menuju Tokyo (belum sampai), jadi memakai bentuk kamus いく とき."
+    "explain": "Membaca koran di kereta terjadi DALAM PERJALANAN menuju Tokyo (belum sampai), jadi memakai bentuk kamus いく とき.",
+    "quickAnswer": "Membaca koran terjadi selama perjalanan menuju Tokyo, jadi memakai bentuk kamus いく とき.",
+    "optionExplains": [
+      "SALAH: いった とき berarti setelah tiba di Tokyo.",
+      "BENAR: いく とき berarti 'dalam perjalanan pergi', belum sampai.",
+      "SALAH: いく と adalah pola akibat pasti, bukan 'ketika'.",
+      "SALAH: いきます とき memakai bentuk sopan di depan とき."
+    ]
   },
   {
     "id": "b23-43",
@@ -1272,7 +1468,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Setelah ～と TIDAK BOLEH diikuti ajakan (～ませんか / ～ましょう), keinginan (～たい), atau perintah (～てください). Untuk ajakan/keinginan saat punya waktu, gunakan じかんが ある とき."
+    "explain": "Setelah ～と TIDAK BOLEH diikuti ajakan (～ませんか / ～ましょう), keinginan (～たい), atau perintah (～てください). Untuk ajakan/keinginan saat punya waktu, gunakan じかんが ある とき.",
+    "quickAnswer": "～と tidak boleh diikuti ajakan (～ましょう/～ませんか), keinginan (～たい), atau perintah (～てください).",
+    "optionExplains": [
+      "BUKAN KUNCI: なると → あたたかく なります adalah akibat alami, sehingga sah.",
+      "BUKAN KUNCI: おすと → でんきが つきます adalah akibat otomatis, sehingga sah.",
+      "KUNCI: じかんが あると + ～ませんか salah karena ajakan tidak boleh setelah ～と; seharusnya じかんが ある とき.",
+      "BUKAN KUNCI: いくと → たてものが あります adalah akibat dari arah jalan, sehingga sah."
+    ]
   },
   {
     "id": "b23-44",
@@ -1301,7 +1504,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ねむい とき benar (KS-い + とき). Yang lain salah karena: しずかだ seharusnya しずかな, にちようびな seharusnya にちようびの, つかれます seharusnya つかれた/つかれる."
+    "explain": "ねむい とき benar (KS-い + とき). Yang lain salah karena: しずかだ seharusnya しずかな, にちようびな seharusnya にちようびの, つかれます seharusnya つかれた/つかれる.",
+    "quickAnswer": "Sebelum とき: KS-い langsung, KS-な + な, kata benda + の, dan kata kerja bentuk biasa (bukan bentuk-ます).",
+    "optionExplains": [
+      "BUKAN KUNCI: しずかだ とき salah; しずか adalah KS-な sehingga harus しずかな とき.",
+      "BUKAN KUNCI: にちようびな とき salah; にちようび kata benda sehingga harus にちようびの とき.",
+      "BUKAN KUNCI: つかれます とき salah karena bentuk sopan; harus つかれた とき atau つかれる とき.",
+      "KUNCI: ねむい とき benar karena KS-い langsung menempel pada とき."
+    ]
   },
   {
     "id": "b23-45",
@@ -1330,7 +1540,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Untuk berbelok di tikungan (かど), kata kerja yang tepat adalah まがります → かどを みぎへ まがって ください."
+    "explain": "Untuk berbelok di tikungan (かど), kata kerja yang tepat adalah まがります → かどを みぎへ まがって ください.",
+    "quickAnswer": "Untuk berbelok di tikungan dipakai かどを みぎへ まがって ください.",
+    "optionExplains": [
+      "BENAR: まがって ください berarti 'silakan belok'.",
+      "SALAH: わたって berarti menyeberang, bukan berbelok.",
+      "SALAH: さわって berarti menyentuh, tidak cocok untuk tikungan.",
+      "SALAH: みぎを あるいて berarti 'berjalan di sisi kanan', bukan berbelok."
+    ]
   },
   {
     "id": "b23-46",
@@ -1359,7 +1576,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena diawali でも (tetapi) setelah memasukkan uang dan dilanjutkan mengajak bertanya ke petugas stasiun, tiketnya 'tidak keluar' = でません."
+    "explain": "Karena diawali でも (tetapi) setelah memasukkan uang dan dilanjutkan mengajak bertanya ke petugas stasiun, tiketnya 'tidak keluar' = でません.",
+    "quickAnswer": "Karena ada でも 'tetapi' setelah uang dimasukkan, tiketnya tidak keluar: でません.",
+    "optionExplains": [
+      "SALAH: でます adalah bentuk positif 'keluar', bertentangan dengan でも.",
+      "BENAR: でません adalah negatif sopan 'tidak keluar', sesuai konteks.",
+      "SALAH: まわします berarti memutar, tidak berhubungan dengan tiket.",
+      "SALAH: わたります berarti menyeberang, tidak cocok di konteks mesin tiket."
+    ]
   },
   {
     "id": "b23-47",
@@ -1388,7 +1612,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena dibeli sebelum berangkat/tiba di Amerika (まだ のる まえでした), gunakan V-る + とき: いく とき."
+    "explain": "Karena dibeli sebelum berangkat/tiba di Amerika (まだ のる まえでした), gunakan V-る + とき: いく とき.",
+    "quickAnswer": "Karena kamera dibeli sebelum naik pesawat (まだ のる まえ), dipakai bentuk kamus いく とき.",
+    "optionExplains": [
+      "SALAH: いった とき berarti setelah tiba di Amerika.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "BENAR: いく とき berarti 'saat akan/dalam perjalanan pergi'.",
+      "SALAH: bentuk sopan いきます tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-48",
@@ -1417,7 +1648,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan izin ～ても いいですか dijawab 'Tidak' dengan larangan ～ては いけません (tidak boleh digunakan saat ujian)."
+    "explain": "Pertanyaan izin ～ても いいですか dijawab 'Tidak' dengan larangan ～ては いけません (tidak boleh digunakan saat ujian).",
+    "quickAnswer": "Pertanyaan izin ～ても いいですか dijawab 'tidak' dengan larangan ～ては いけません.",
+    "optionExplains": [
+      "SALAH: つかわないと いけません berarti 'harus menggunakan', kebalikan dari jawaban 'tidak'.",
+      "SALAH: つかわなくても いいです berarti 'tidak perlu menggunakan', bukan larangan.",
+      "SALAH: つかっても いいです justru memberi izin, padahal jawabannya いいえ.",
+      "BENAR: つかっては いけません berarti 'tidak boleh menggunakan' saat ujian."
+    ]
   },
   {
     "id": "b23-49",
@@ -1446,7 +1684,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Tempat yang diseberangi/dilewati/dibeloki dengan わたります, まがります, dan あるきます wajib memakai partikel を, bukan に."
+    "explain": "Tempat yang diseberangi/dilewati/dibeloki dengan わたります, まがります, dan あるきます wajib memakai partikel を, bukan に.",
+    "quickAnswer": "Tempat yang dilewati わたります, まがります, dan あるきます memakai partikel を, bukan に.",
+    "optionExplains": [
+      "KUNCI: はしを わたって ください benar karena わたります memakai を.",
+      "BUKAN KUNCI: はしに わたって salah; に tidak dipakai untuk tempat yang diseberangi.",
+      "BUKAN KUNCI: かどに ... まがって salah; titik belok memakai を (かどを).",
+      "BUKAN KUNCI: みちに あるくと salah; jalan yang dilalui memakai を (みちを)."
+    ]
   },
   {
     "id": "b23-50",
@@ -1475,7 +1720,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif biasa dari KS-な/N adalah ～じゃ ない. Jadi di depan とき menjadi げんきじゃ ない とき."
+    "explain": "Bentuk negatif biasa dari KS-な/N adalah ～じゃ ない. Jadi di depan とき menjadi げんきじゃ ない とき.",
+    "quickAnswer": "Negatif biasa KS-な dan kata benda adalah ～じゃ ない, jadi げんきじゃ ない とき.",
+    "optionExplains": [
+      "SALAH: ありません adalah bentuk sopan; di depan とき harus bentuk biasa ない.",
+      "BENAR: げんきじゃ ない とき berarti 'ketika tidak sehat'.",
+      "SALAH: bentuk lampau + の tidak dipakai di depan とき pada kalimat ini.",
+      "SALAH: な bukan bentuk negatif; げんきじゃ な tidak bermakna."
+    ]
   },
   {
     "id": "b23-51",
@@ -1504,7 +1756,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena ucapan 'oyasuminasai' diucapkan sebelum tidur, kata kerja ねます memakai Bentuk Kamus sebelum とき: ねる とき."
+    "explain": "Karena ucapan 'oyasuminasai' diucapkan sebelum tidur, kata kerja ねます memakai Bentuk Kamus sebelum とき: ねる とき.",
+    "quickAnswer": "Karena 「おやすみなさい」 diucapkan sebelum tidur, dipakai bentuk kamus ねる とき.",
+    "optionExplains": [
+      "SALAH: ねた とき berarti setelah tidur.",
+      "BENAR: ねる とき berarti 'sebelum/saat akan tidur'.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan ねます tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-52",
@@ -1533,7 +1792,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Karena diucapkan sebelum berangkat meninggalkan rumah, gunakan Bentuk Kamus: うちを でる とき."
+    "explain": "Karena diucapkan sebelum berangkat meninggalkan rumah, gunakan Bentuk Kamus: うちを でる とき.",
+    "quickAnswer": "Karena 「いってきます」 diucapkan sebelum berangkat, dipakai bentuk kamus でる とき.",
+    "optionExplains": [
+      "SALAH: でた とき berarti setelah keluar rumah.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan でます tidak dipakai di depan とき.",
+      "BENAR: でる とき berarti 'saat akan meninggalkan rumah'."
+    ]
   },
   {
     "id": "b23-53",
@@ -1562,7 +1828,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Karena pulang dan mengucapkan 'osaki ni shitsurei shimasu' dilakukan setelah pekerjaan selesai, gunakan bentuk V-た + とき: おわった とき."
+    "explain": "Karena pulang dan mengucapkan 'osaki ni shitsurei shimasu' dilakukan setelah pekerjaan selesai, gunakan bentuk V-た + とき: おわった とき.",
+    "quickAnswer": "Karena pulang setelah pekerjaan selesai, dipakai V-た + とき: おわった とき.",
+    "optionExplains": [
+      "BENAR: おわった とき berarti 'setelah pekerjaan selesai'.",
+      "SALAH: おわる とき berarti sebelum pekerjaan selesai.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan おわります tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-54",
@@ -1591,7 +1864,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Melepas baju terjadi sebelum masuk ke bak mandi, sehingga wajib memakai Bentuk Kamus: はいる とき."
+    "explain": "Melepas baju terjadi sebelum masuk ke bak mandi, sehingga wajib memakai Bentuk Kamus: はいる とき.",
+    "quickAnswer": "Melepas pakaian terjadi sebelum masuk bak mandi, jadi dipakai bentuk kamus はいる とき.",
+    "optionExplains": [
+      "SALAH: はいった とき berarti setelah masuk.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "BENAR: はいる とき berarti 'sebelum/saat akan masuk'.",
+      "SALAH: bentuk sopan はいります tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-55",
@@ -1620,7 +1900,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena aksi memberi oleh-oleh kepada teman dilakukan setelah sampai di negara asal, gunakan V-た + とき: かえった とき."
+    "explain": "Karena aksi memberi oleh-oleh kepada teman dilakukan setelah sampai di negara asal, gunakan V-た + とき: かえった とき.",
+    "quickAnswer": "Karena memberi oleh-oleh dilakukan setelah tiba di negara asal, dipakai V-た + とき.",
+    "optionExplains": [
+      "SALAH: かえる とき berarti masih dalam perjalanan pulang.",
+      "BENAR: かえった とき berarti 'setelah tiba di kampung halaman'.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan かえります tidak dipakai di depan とき."
+    ]
   },
   {
     "id": "b23-56",
@@ -1649,7 +1936,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Mencuci tangan terjadi setelah selesai pulang dan tiba di rumah, sehingga memakai bentuk-た: かえった とき."
+    "explain": "Mencuci tangan terjadi setelah selesai pulang dan tiba di rumah, sehingga memakai bentuk-た: かえった とき.",
+    "quickAnswer": "Mencuci tangan dilakukan setelah tiba di rumah, jadi dipakai V-た + とき: かえった とき.",
+    "optionExplains": [
+      "SALAH: かえる とき berarti sebelum atau selama pulang.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: bentuk sopan かえります tidak dipakai di depan とき.",
+      "BENAR: かえった とき berarti 'setelah pulang/tiba di rumah'."
+    ]
   },
   {
     "id": "b23-57",
@@ -1678,7 +1972,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Mematikan lampu dilakukan sebelum tidur, jadi memakai Bentuk Kamus ねる とき."
+    "explain": "Mematikan lampu dilakukan sebelum tidur, jadi memakai Bentuk Kamus ねる とき.",
+    "quickAnswer": "Mematikan lampu dilakukan sebelum tidur, jadi dipakai bentuk kamus ねる とき.",
+    "optionExplains": [
+      "BENAR: ねる とき berarti 'sebelum/saat akan tidur'.",
+      "SALAH: ねた とき berarti setelah tidur.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "SALAH: negatif ねない berarti 'kalau tidak tidur', tidak sesuai konteks."
+    ]
   },
   {
     "id": "b23-58",
@@ -1707,7 +2008,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Ketika/saat meminum obat (proses minum), gunakan Bentuk Kamus: のむ とき."
+    "explain": "Ketika/saat meminum obat (proses minum), gunakan Bentuk Kamus: のむ とき.",
+    "quickAnswer": "Saat meminum obat dipakai bentuk kamus のむ とき.",
+    "optionExplains": [
+      "SALAH: bentuk sopan のみます tidak dipakai di depan とき.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき.",
+      "BENAR: のむ とき berarti 'ketika/saat minum obat'.",
+      "SALAH: のんだ とき berarti setelah minum."
+    ]
   },
   {
     "id": "b23-59",
@@ -1736,7 +2044,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena ujiannya masih besok (belum terjadi), gunakan Bentuk Kamus ある とき."
+    "explain": "Karena ujiannya masih besok (belum terjadi), gunakan Bentuk Kamus ある とき.",
+    "quickAnswer": "Karena ujiannya masih besok (belum terjadi), dipakai bentuk kamus ある とき.",
+    "optionExplains": [
+      "SALAH: あった とき berarti setelah ujian berlangsung.",
+      "BENAR: ある とき berarti 'ketika ujian akan berlangsung'.",
+      "SALAH: bentuk sopan あります tidak dipakai di depan とき.",
+      "SALAH: bentuk-て tidak bisa langsung diikuti とき."
+    ]
   },
   {
     "id": "b23-60",
@@ -1765,7 +2080,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Bentuk negatif biasa dari あります adalah ない (bukan あらない), sehingga menjadi おかねが ない とき."
+    "explain": "Bentuk negatif biasa dari あります adalah ない (bukan あらない), sehingga menjadi おかねが ない とき.",
+    "quickAnswer": "Negatif biasa dari あります adalah ない (bukan あらない), jadi おかねが ない とき.",
+    "optionExplains": [
+      "SALAH: ありません adalah bentuk sopan; di depan とき harus bentuk biasa ない.",
+      "SALAH: あらない tidak ada; negatif dari あります adalah ない.",
+      "SALAH: bentuk-て negatif なくて tidak dipakai sebelum とき.",
+      "BENAR: おかねが ない とき berarti 'ketika tidak punya uang'."
+    ]
   },
   {
     "id": "b23-61",
@@ -1794,7 +2116,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-い langsung disambung ke とき tanpa な atau の: さむい とき."
+    "explain": "Kata sifat-い langsung disambung ke とき tanpa な atau の: さむい とき.",
+    "quickAnswer": "Kata sifat-い langsung menempel pada とき tanpa な, の, atau perubahan bentuk.",
+    "optionExplains": [
+      "BENAR: さむい adalah KS-い dan langsung dipakai: さむい とき.",
+      "SALAH: な dipakai untuk KS-な, bukan untuk KS-い.",
+      "SALAH: の dipakai setelah kata benda, bukan setelah KS-い.",
+      "SALAH: さむく adalah bentuk adverb atau negatif, bukan sebelum とき."
+    ]
   },
   {
     "id": "b23-62",
@@ -1823,7 +2152,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif biasa dari KS-い いそがしい adalah いそがしくない, yang langsung menempel ke とき."
+    "explain": "Bentuk negatif biasa dari KS-い いそがしい adalah いそがしくない, yang langsung menempel ke とき.",
+    "quickAnswer": "Negatif biasa KS-い いそがしい adalah いそがしくない, lalu langsung menempel pada とき.",
+    "optionExplains": [
+      "SALAH: いそがしくありません adalah bentuk sopan negatif, bukan bentuk biasa.",
+      "SALAH: じゃない dipakai untuk KS-な atau kata benda, bukan KS-い.",
+      "BENAR: いそがしくない とき berarti 'ketika tidak sibuk'.",
+      "SALAH: bentuk-て negatif いそがしくなくて tidak dipakai sebelum とき."
+    ]
   },
   {
     "id": "b23-63",
@@ -1852,7 +2188,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Di depan ～と (akibat pasti), kata kerja harus dalam Bentuk Kamus (atau V-ない): ひきます → ひく + と = ひくと."
+    "explain": "Di depan ～と (akibat pasti), kata kerja harus dalam Bentuk Kamus (atau V-ない): ひきます → ひく + と = ひくと.",
+    "quickAnswer": "Pola akibat pasti memakai bentuk kamus + と: ひく + と = ひくと.",
+    "optionExplains": [
+      "SALAH: bentuk lampau ひいた tidak dipakai pada ～と akibat pasti.",
+      "BENAR: ひく adalah bentuk kamus dari ひきます, lalu ditambah と.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "SALAH: bentuk sopan ひきます + と tidak dipakai dalam pola ini."
+    ]
   },
   {
     "id": "b23-64",
@@ -1881,7 +2224,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk hasil otomatis mesin ('kalau menekan..., maka...'), pola yang tepat adalah V-る + と: おすと."
+    "explain": "Untuk hasil otomatis mesin ('kalau menekan..., maka...'), pola yang tepat adalah V-る + と: おすと.",
+    "quickAnswer": "Hasil otomatis mesin memakai bentuk kamus + と: おす + と = おすと.",
+    "optionExplains": [
+      "SALAH: おした tanpa と hanya bentuk lampau, tidak membentuk pola kondisi.",
+      "SALAH: おして tanpa と tidak menyatakan akibat pasti.",
+      "SALAH: bentuk sopan おします + と tidak dipakai dalam pola ini.",
+      "BENAR: おすと berarti 'kalau menekan, maka...'."
+    ]
   },
   {
     "id": "b23-65",
@@ -1910,7 +2260,14 @@
       }
     ],
     "answer": 0,
-    "explain": "まわします adalah Kelompok I berakhiran -します, bentuk kamusnya まわす, lalu ditambah と menjadi まわすと."
+    "explain": "まわします adalah Kelompok I berakhiran -します, bentuk kamusnya まわす, lalu ditambah と menjadi まわすと.",
+    "quickAnswer": "まわします adalah Kelompok I; bentuk kamusnya まわす, lalu + と = まわすと.",
+    "optionExplains": [
+      "BENAR: まわす adalah bentuk kamus dari まわします, lalu ditambah と.",
+      "SALAH: bentuk lampau まわした tidak dipakai pada ～と.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "SALAH: まわさないと berarti 'kalau tidak memutar', bertentangan dengan hasil membesar."
+    ]
   },
   {
     "id": "b23-66",
@@ -1939,7 +2296,14 @@
       }
     ],
     "answer": 2,
-    "explain": "いれます adalah Kelompok II → bentuk-ない nya いれない, lalu ditambah と menjadi いれないと ('kalau tidak memasukkan')."
+    "explain": "いれます adalah Kelompok II → bentuk-ない nya いれない, lalu ditambah と menjadi いれないと ('kalau tidak memasukkan').",
+    "quickAnswer": "いれます adalah Kelompok II; bentuk-ない いれない + と = いれないと.",
+    "optionExplains": [
+      "SALAH: いれると berarti 'kalau memasukkan', padahal jam tidak bergerak kalau tidak dimasukkan.",
+      "SALAH: bentuk sopan negatif いれません tidak dipakai pada pola ～ないと.",
+      "BENAR: いれないと berarti 'kalau tidak memasukkan'.",
+      "SALAH: bentuk lampau negatif いれなかった tidak menyatakan kondisi."
+    ]
   },
   {
     "id": "b23-67",
@@ -1968,7 +2332,14 @@
       }
     ],
     "answer": 1,
-    "explain": "みます adalah Kelompok II → bentuk-ない nya みない + と = みないと ('kalau tidak melihat')."
+    "explain": "みます adalah Kelompok II → bentuk-ない nya みない + と = みないと ('kalau tidak melihat').",
+    "quickAnswer": "みます adalah Kelompok II; bentuk-ない みない + と = みないと.",
+    "optionExplains": [
+      "SALAH: みると berarti 'kalau melihat', kebalikan dari makna yang dibutuhkan.",
+      "BENAR: みないと berarti 'kalau tidak melihat'.",
+      "SALAH: bentuk sopan negatif みません tidak dipakai pada pola ～ないと.",
+      "SALAH: bentuk-なくて みなくて tidak bisa langsung ditambah と."
+    ]
   },
   {
     "id": "b23-68",
@@ -1997,7 +2368,14 @@
       }
     ],
     "answer": 3,
-    "explain": "まがります (Kelompok I) bentuk kamusnya adalah まがる, diikuti と menjadi まがると."
+    "explain": "まがります (Kelompok I) bentuk kamusnya adalah まがる, diikuti と menjadi まがると.",
+    "quickAnswer": "まがります adalah Kelompok I; bentuk kamusnya まがる + と = まがると.",
+    "optionExplains": [
+      "SALAH: bentuk lampau まがった tidak dipakai pada ～と.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "SALAH: bentuk sopan まがります + と tidak dipakai dalam pola ini.",
+      "BENAR: まがると berarti 'kalau belok, maka...'."
+    ]
   },
   {
     "id": "b23-69",
@@ -2026,7 +2404,14 @@
       }
     ],
     "answer": 0,
-    "explain": "わたります (Kelompok I) bentuk kamusnya わたる + と = わたると."
+    "explain": "わたります (Kelompok I) bentuk kamusnya わたる + と = わたると.",
+    "quickAnswer": "わたります adalah Kelompok I; bentuk kamusnya わたる + と = わたると.",
+    "optionExplains": [
+      "BENAR: わたる adalah bentuk kamus dari わたります, lalu ditambah と.",
+      "SALAH: bentuk lampau わたった tidak dipakai pada ～と.",
+      "SALAH: わたらないと berarti 'kalau tidak menyeberang', tidak sesuai konteks.",
+      "SALAH: わたり adalah bentuk-ます tanpa ます, bukan bentuk kamus."
+    ]
   },
   {
     "id": "b23-70",
@@ -2055,7 +2440,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おきます adalah Kelompok II, sehingga bentuk kamusnya おきる + と = おきると."
+    "explain": "おきます adalah Kelompok II, sehingga bentuk kamusnya おきる + と = おきると.",
+    "quickAnswer": "おきます adalah Kelompok II; bentuk kamusnya おきる + と = おきると.",
+    "optionExplains": [
+      "SALAH: bentuk lampau おきた tidak dipakai pada ～と.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "BENAR: おきる adalah bentuk kamus dari おきます, lalu ditambah と.",
+      "SALAH: bentuk sopan おきます + と tidak dipakai dalam pola ini."
+    ]
   },
   {
     "id": "b23-71",
@@ -2084,7 +2476,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Gejala musiman/alam pasti memakai V-る + と: あたたかく なると."
+    "explain": "Gejala musiman/alam pasti memakai V-る + と: あたたかく なると.",
+    "quickAnswer": "Gejala alam atau musim memakai bentuk kamus + と: あたたかく なると.",
+    "optionExplains": [
+      "SALAH: bentuk lampau なった tidak dipakai pada pola ini.",
+      "BENAR: なると berarti 'begitu menjadi hangat, maka...'.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "SALAH: ならないと berarti 'kalau tidak menjadi hangat', tidak sesuai konteks."
+    ]
   },
   {
     "id": "b23-72",
@@ -2113,7 +2512,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Perubahan waktu rutin yang selalu membawa akibat tertentu (いつも ひとが おおいです) memakai V-る + と: ひるに なると."
+    "explain": "Perubahan waktu rutin yang selalu membawa akibat tertentu (いつも ひとが おおいです) memakai V-る + と: ひるに なると.",
+    "quickAnswer": "Perubahan waktu rutin dengan akibat tetap memakai bentuk kamus + と: ひるに なると.",
+    "optionExplains": [
+      "SALAH: bentuk sopan なります + と tidak dipakai pada pola ini.",
+      "SALAH: bentuk lampau なった tidak dipakai.",
+      "SALAH: なるときの bukan pola akibat pasti dan tidak menyelesaikan kalimat.",
+      "BENAR: ひるに なると berarti 'begitu siang tiba, maka...'."
+    ]
   },
   {
     "id": "b23-73",
@@ -2142,7 +2548,14 @@
       }
     ],
     "answer": 0,
-    "explain": "かえます (mengubah) adalah Kelompok II → bentuk kamus かえる + と = かえると."
+    "explain": "かえます (mengubah) adalah Kelompok II → bentuk kamus かえる + と = かえると.",
+    "quickAnswer": "かえます adalah Kelompok II; bentuk kamusnya かえる + と = かえると.",
+    "optionExplains": [
+      "BENAR: かえる adalah bentuk kamus dari かえます, lalu ditambah と.",
+      "SALAH: bentuk lampau かえた tidak dipakai pada ～と.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "SALAH: bentuk sopan かえます + と tidak dipakai dalam pola ini."
+    ]
   },
   {
     "id": "b23-74",
@@ -2171,7 +2584,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Setelah ～と tidak boleh ada perintah (～てください), keinginan (～たいです), atau ajakan (～ましょう). Hanya fakta akibat alami とても ねむく なります yang benar."
+    "explain": "Setelah ～と tidak boleh ada perintah (～てください), keinginan (～たいです), atau ajakan (～ましょう). Hanya fakta akibat alami とても ねむく なります yang benar.",
+    "quickAnswer": "Setelah ～と hanya boleh akibat alami; perintah ～てください, keinginan ～たい, dan ajakan ～ましょう tidak boleh.",
+    "optionExplains": [
+      "SALAH: ～てください adalah perintah dan tidak boleh setelah ～と.",
+      "SALAH: ～たいです adalah keinginan dan tidak boleh setelah ～と.",
+      "BENAR: とても ねむく なります adalah akibat alami yang sah.",
+      "SALAH: ～ましょう adalah ajakan dan tidak boleh setelah ～と."
+    ]
   },
   {
     "id": "b23-75",
@@ -2200,7 +2620,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bertanya kepada seseorang menggunakan partikel に: ひとに ききます."
+    "explain": "Bertanya kepada seseorang menggunakan partikel に: ひとに ききます.",
+    "quickAnswer": "ききます 'bertanya kepada' memakai partikel に untuk orang yang ditanyai.",
+    "optionExplains": [
+      "SALAH: を dipakai untuk ききます 'mendengar', bukan 'bertanya'.",
+      "BENAR: ひとに ききます berarti 'bertanya kepada orang'.",
+      "SALAH: で menandai tempat atau alat, bukan orang yang ditanyai.",
+      "SALAH: へ menandai arah gerak, bukan penerima pertanyaan."
+    ]
   },
   {
     "id": "b23-76",
@@ -2229,7 +2656,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja さわります (menyentuh) menandai objek yang disentuh dengan partikel に: おゆに さわらないで ください."
+    "explain": "Kata kerja さわります (menyentuh) menandai objek yang disentuh dengan partikel に: おゆに さわらないで ください.",
+    "quickAnswer": "さわります menandai benda yang disentuh dengan partikel に.",
+    "optionExplains": [
+      "SALAH: を adalah objek langsung, padahal さわります memakai に.",
+      "SALAH: で menandai tempat atau alat, bukan sasaran sentuhan.",
+      "SALAH: へ menandai arah, bukan benda yang disentuh.",
+      "BENAR: おゆに さわらないで ください berarti 'jangan menyentuh air panas'."
+    ]
   },
   {
     "id": "b23-77",
@@ -2258,7 +2692,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Ungkapan 'berhati-hati terhadap...' memakai partikel に: くるまに きを つけます."
+    "explain": "Ungkapan 'berhati-hati terhadap...' memakai partikel に: くるまに きを つけます.",
+    "quickAnswer": "Ungkapan きを つけます 'berhati-hati terhadap' memakai partikel に.",
+    "optionExplains": [
+      "BENAR: くるまに きを つけて ください berarti 'berhati-hatilah terhadap mobil'.",
+      "SALAH: を menandai objek き (perhatian), bukan sasaran くるま.",
+      "SALAH: で menandai tempat atau alat, bukan sasaran kewaspadaan.",
+      "SALAH: が menandai subjek, bukan sasaran kewaspadaan."
+    ]
   },
   {
     "id": "b23-78",
@@ -2287,7 +2728,14 @@
       }
     ],
     "answer": 2,
-    "explain": "たてものの まえ dihubungkan dengan の, lalu ruang/jalan yang dilalui dengan あるいて いく memakai partikel を: たてものの まえを あるいて いくと."
+    "explain": "たてものの まえ dihubungkan dengan の, lalu ruang/jalan yang dilalui dengan あるいて いく memakai partikel を: たてものの まえを あるいて いくと.",
+    "quickAnswer": "Kata benda + の untuk まえ, lalu jalan yang dilalui あるきます memakai を.",
+    "optionExplains": [
+      "SALAH: たてものに まえ salah; posisi まえ dihubungkan dengan の.",
+      "SALAH: まえに あるいて salah; jalan yang dilalui memakai を.",
+      "BENAR: たてものの まえを あるいて いくと adalah sambungan yang tepat.",
+      "SALAH: が dan で sama-sama tidak tepat untuk posisi dan rute."
+    ]
   },
   {
     "id": "b23-79",
@@ -2316,7 +2764,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Urutan untuk benda/tikungan/lampu lalu lintas memakai kata bilangan ひとつ・ふたつ・みっつ + め: ふたつめの かど (tikungan kedua)."
+    "explain": "Urutan untuk benda/tikungan/lampu lalu lintas memakai kata bilangan ひとつ・ふたつ・みっつ + め: ふたつめの かど (tikungan kedua).",
+    "quickAnswer": "Urutan benda atau tikungan memakai bilangan ひとつ, ふたつ, みっつ + め.",
+    "optionExplains": [
+      "SALAH: ふたつの hanya berarti 'dua'; tanpa め tidak berarti 'yang kedua'.",
+      "BENAR: ふたつめの かど berarti 'tikungan kedua'.",
+      "SALAH: に bukan bilangan; bentuk yang ada adalah ふたつめ.",
+      "SALAH: ふたり menghitung orang, bukan tikungan."
+    ]
   },
   {
     "id": "b23-80",
@@ -2403,7 +2858,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ごちそうさまでした diucapkan setelah selesai makan/minum untuk berterima kasih atas hidangannya (sebelum makan: いただきます)."
+    "explain": "ごちそうさまでした diucapkan setelah selesai makan/minum untuk berterima kasih atas hidangannya (sebelum makan: いただきます).",
+    "quickAnswer": "ごちそうさまでした diucapkan setelah selesai makan atau minum sebagai terima kasih.",
+    "optionExplains": [
+      "SALAH: sebelum mulai makan dipakai いただきます.",
+      "SALAH: tidak ada ungkapan khusus ごちそうさまでした saat baru masuk restoran.",
+      "BENAR: diucapkan setelah selesai makan atau minum untuk berterima kasih.",
+      "SALAH: meminta uang kembalian tidak berhubungan dengan ごちそうさまでした."
+    ]
   },
   {
     "id": "b23-83",
@@ -2490,7 +2952,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Membeli tas dilakukan sebelum berangkat ke luar negeri, jadi memakai Bentuk Kamus いく とき."
+    "explain": "Membeli tas dilakukan sebelum berangkat ke luar negeri, jadi memakai Bentuk Kamus いく とき.",
+    "quickAnswer": "Membeli tas dilakukan sebelum berangkat, jadi dipakai bentuk kamus いく とき.",
+    "optionExplains": [
+      "BENAR: がいこくへ いく とき berarti 'saat akan pergi ke luar negeri'.",
+      "SALAH: いった とき berarti setelah tiba di luar negeri.",
+      "SALAH: いく と adalah pola akibat pasti, bukan 'ketika'.",
+      "SALAH: いきます とき memakai bentuk sopan di depan とき."
+    ]
   },
   {
     "id": "b23-86",
@@ -2519,7 +2988,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Karena terjadi setelah sampai di perusahaan, gunakan V-た + とき: かいしゃへ きた とき (atau いった とき)."
+    "explain": "Karena terjadi setelah sampai di perusahaan, gunakan V-た + とき: かいしゃへ きた とき (atau いった とき).",
+    "quickAnswer": "Karena minum kopi terjadi setelah tiba di perusahaan, dipakai V-た + とき: きた とき.",
+    "optionExplains": [
+      "SALAH: くる とき berarti sebelum atau saat datang, belum tiba.",
+      "SALAH: きた と memakai pola akibat pasti, bukan とき.",
+      "BENAR: きた とき berarti 'setelah tiba di perusahaan'.",
+      "SALAH: きて とき salah karena bentuk-て tidak bisa langsung diikuti とき."
+    ]
   },
   {
     "id": "b23-87",
@@ -2548,7 +3024,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Jalan yang dilalui dengan あるきます memakai partikel を (みちを), lalu Bentuk Kamus あるく + と."
+    "explain": "Jalan yang dilalui dengan あるきます memakai partikel を (みちを), lalu Bentuk Kamus あるく + と.",
+    "quickAnswer": "Jalan yang dilalui あるきます memakai を, lalu bentuk kamus あるく + と = あるくと.",
+    "optionExplains": [
+      "SALAH: みちに あるくと salah; rute yang dilalui memakai を.",
+      "BENAR: みちを あるくと berarti 'kalau berjalan di jalan ini'.",
+      "SALAH: あるいたと memakai bentuk lampau, sedangkan pola ～と butuh bentuk kamus.",
+      "SALAH: みちで salah untuk rute, dan あるきる bukan bentuk yang tepat."
+    ]
   },
   {
     "id": "b23-88",
@@ -2577,7 +3060,14 @@
       }
     ],
     "answer": 3,
-    "explain": "こども adalah kata benda sehingga menjadi こどもの とき, dan karena menceritakan masa kecil, predikat utamanya memakai lampau すきじゃ ありませんでした."
+    "explain": "こども adalah kata benda sehingga menjadi こどもの とき, dan karena menceritakan masa kecil, predikat utamanya memakai lampau すきじゃ ありませんでした.",
+    "quickAnswer": "こども adalah kata benda sehingga こどもの とき; karena masa kecil, predikat memakai lampau ありませんでした.",
+    "optionExplains": [
+      "SALAH: こどもな とき salah karena kata benda butuh の.",
+      "SALAH: すきじゃ ありません bukan bentuk lampau, padahal cerita masa kecil.",
+      "SALAH: こどもだ とき salah karena kata benda butuh の sebelum とき.",
+      "BENAR: こどもの とき + すきじゃ ありませんでした."
+    ]
   },
   {
     "id": "b23-89",
@@ -2606,7 +3096,14 @@
       }
     ],
     "answer": 0,
-    "explain": "さむくて さびしい とき = ketika dingin dan kesepian; ははの りょうりを たべたく なります = jadi ingin makan masakan ibu."
+    "explain": "さむくて さびしい とき = ketika dingin dan kesepian; ははの りょうりを たべたく なります = jadi ingin makan masakan ibu.",
+    "quickAnswer": "さむくて さびしい とき = ketika dingin dan kesepian; たべたく なります = menjadi ingin makan.",
+    "optionExplains": [
+      "BENAR: ketika dingin dan kesepian, saya jadi ingin makan masakan ibu.",
+      "SALAH: subjeknya 'saya', bukan ibu, dan tidak ada つくります (memasak).",
+      "SALAH: tidak ada ～ても (meskipun); さむくて menghubungkan dua sifat.",
+      "SALAH: tidak ada かえります (pulang) atau rasa lapar dalam kalimat."
+    ]
   },
   {
     "id": "b23-90",
@@ -2635,7 +3132,14 @@
       }
     ],
     "answer": 2,
-    "explain": "まわさないと berarti 'kalau tidak memutar', dan おゆが でません berarti 'air panas tidak keluar'."
+    "explain": "まわさないと berarti 'kalau tidak memutar', dan おゆが でません berarti 'air panas tidak keluar'.",
+    "quickAnswer": "まわさないと = kalau tidak memutar; おゆが でません = air panas tidak keluar.",
+    "optionExplains": [
+      "SALAH: まわさない adalah negatif, dan hasilnya でません (tidak keluar), bukan berhenti.",
+      "SALAH: tidak ada bentuk lampau まわした atau makna 'air menjadi dingin'.",
+      "BENAR: kalau tidak memutar kenop ini, air panas tidak keluar.",
+      "SALAH: tidak ada larangan さわる atau pola ～ては いけません."
+    ]
   },
   {
     "id": "b23-91",
@@ -2664,7 +3168,14 @@
       }
     ],
     "answer": 1,
-    "explain": "あした つごうが わるい ときは = saat/jika besok berhalangan; きょう せんせいに いって ください = tolong katakan kepada guru hari ini."
+    "explain": "あした つごうが わるい ときは = saat/jika besok berhalangan; きょう せんせいに いって ください = tolong katakan kepada guru hari ini.",
+    "quickAnswer": "あした つごうが わるい ときは = jika besok berhalangan; きょう せんせいに いって ください = beri tahu guru hari ini.",
+    "optionExplains": [
+      "SALAH: tidak ada いそがしい (sibuk) dan bukan larangan berbicara.",
+      "BENAR: jika besok berhalangan, tolong beri tahu guru hari ini.",
+      "SALAH: つごうが わるい berarti berhalangan, dan 'besok' adalah waktunya.",
+      "SALAH: urutan waktunya terbalik dan いって ください berarti 'beri tahu'."
+    ]
   },
   {
     "id": "b23-92",
@@ -2693,7 +3204,14 @@
       }
     ],
     "answer": 3,
-    "explain": "さわります memakai partikel に (きかいに), lalu bentuk kamus さわる + と = さわると."
+    "explain": "さわります memakai partikel に (きかいに), lalu bentuk kamus さわる + と = さわると.",
+    "quickAnswer": "さわります memakai partikel に (きかいに), lalu bentuk kamus さわる + と = さわると.",
+    "optionExplains": [
+      "SALAH: きかいを さわると salah karena さわります memakai に.",
+      "SALAH: さわったと memakai bentuk lampau, sedangkan pola ～と butuh bentuk kamus.",
+      "SALAH: きかいで salah karena で bukan partikel untuk sasaran sentuhan.",
+      "BENAR: きかいに さわると berarti 'kalau menyentuh mesin ini'."
+    ]
   },
   {
     "id": "b23-93",
@@ -2722,7 +3240,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kalimat 「テストが おわると、いっしょに えいがを みに いきましょう」 salah karena ajakan ～ましょう tidak boleh mengikuti klausa ～と."
+    "explain": "Kalimat 「テストが おわると、いっしょに えいがを みに いきましょう」 salah karena ajakan ～ましょう tidak boleh mengikuti klausa ～と.",
+    "quickAnswer": "Klausa ～と tidak boleh diikuti ajakan ～ましょう, keinginan ～たい, atau perintah ～てください.",
+    "optionExplains": [
+      "KUNCI: おわると + いきましょう salah karena ajakan tidak boleh setelah ～と.",
+      "BUKAN KUNCI: ひくと → おゆが でます adalah akibat otomatis, sehingga sah.",
+      "BUKAN KUNCI: なると → しずかに なります adalah perubahan alami, sehingga sah.",
+      "BUKAN KUNCI: まがると → びょういんが あります adalah petunjuk arah, sehingga sah."
+    ]
   },
   {
     "id": "b23-94",
@@ -2751,7 +3276,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Opsi 3 benar (わからない とき). Opsi 1 salah memakai bentuk sopan ふりました; opsi 2 salah memakai だ sebelum とき (harus な); opsi 4 salah memakai な untuk kata benda びょうき (harus びょうきの)."
+    "explain": "Opsi 3 benar (わからない とき). Opsi 1 salah memakai bentuk sopan ふりました; opsi 2 salah memakai だ sebelum とき (harus な); opsi 4 salah memakai な untuk kata benda びょうき (harus びょうきの).",
+    "quickAnswer": "Sebelum とき: kata kerja bentuk biasa, KS-い langsung, KS-な + な, dan kata benda + の.",
+    "optionExplains": [
+      "BUKAN KUNCI: ふりました とき salah karena bentuk sopan; harus ふった とき.",
+      "BUKAN KUNCI: しんせつだ とき salah; しんせつ adalah KS-な sehingga harus しんせつな とき.",
+      "KUNCI: わからない とき benar karena bentuk negatif biasa + とき.",
+      "BUKAN KUNCI: びょうきな とき salah; びょうき kata benda sehingga harus びょうきの とき."
+    ]
   },
   {
     "id": "b23-95",
@@ -2780,7 +3312,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Karena makan bekal terjadi selama perjalanan menuju Kyoto (belum tiba di Kyoto), gunakan V-る + とき: いく とき."
+    "explain": "Karena makan bekal terjadi selama perjalanan menuju Kyoto (belum tiba di Kyoto), gunakan V-る + とき: いく とき.",
+    "quickAnswer": "Makan bekal terjadi selama perjalanan menuju Kyoto (belum tiba), jadi dipakai bentuk kamus いく とき.",
+    "optionExplains": [
+      "BUKAN KUNCI: いった とき berarti setelah tiba di Kyoto.",
+      "KUNCI: いく とき berarti 'dalam perjalanan menuju Kyoto'.",
+      "BUKAN KUNCI: いって とき salah; bentuk-て tidak bisa langsung diikuti とき.",
+      "BUKAN KUNCI: いきます とき salah karena bentuk sopan di depan とき."
+    ]
   },
   {
     "id": "b23-96",
@@ -2809,7 +3348,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Untuk kondisi pasti arah jalan ('kalau menyeberangi jembatan, ada di sebelah kiri'), gunakan Bentuk Kamus + と: わたると."
+    "explain": "Untuk kondisi pasti arah jalan ('kalau menyeberangi jembatan, ada di sebelah kiri'), gunakan Bentuk Kamus + と: わたると.",
+    "quickAnswer": "Petunjuk arah dengan akibat pasti memakai bentuk kamus + と: わたる + と = わたると.",
+    "optionExplains": [
+      "SALAH: bentuk lampau わたった tidak dipakai pada ～と.",
+      "SALAH: bentuk sopan わたります + と tidak dipakai dalam pola ini.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と.",
+      "BENAR: わたると berarti 'kalau menyeberang, maka...'."
+    ]
   },
   {
     "id": "b23-97",
@@ -2838,7 +3384,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Penjelasan fungsi otomatis mesin memakai Bentuk Kamus + と: みぎへ まわすと."
+    "explain": "Penjelasan fungsi otomatis mesin memakai Bentuk Kamus + と: みぎへ まわすと.",
+    "quickAnswer": "Penjelasan fungsi otomatis mesin memakai bentuk kamus + と: まわす + と = まわすと.",
+    "optionExplains": [
+      "BENAR: まわす adalah bentuk kamus dari まわします, lalu ditambah と.",
+      "SALAH: bentuk lampau まわした tidak dipakai pada ～と.",
+      "SALAH: bentuk sopan まわします + と tidak dipakai dalam pola ini.",
+      "SALAH: bentuk-て tidak bisa langsung ditambah と."
+    ]
   },
   {
     "id": "b23-98",
@@ -2867,7 +3420,14 @@
       }
     ],
     "answer": 2,
-    "explain": "さびしい adalah KS-い, sehingga langsung menempel pada とき tanpa の, だ, atau perubahan -く: さびしい とき."
+    "explain": "さびしい adalah KS-い, sehingga langsung menempel pada とき tanpa の, だ, atau perubahan -く: さびしい とき.",
+    "quickAnswer": "さびしい adalah KS-い, jadi langsung menempel pada とき tanpa の, だ, atau く.",
+    "optionExplains": [
+      "SALAH: さびしく とき salah; bentuk く tidak dipakai sebelum とき.",
+      "SALAH: さびしいの とき salah; の dipakai setelah kata benda.",
+      "BENAR: さびしい とき adalah sambungan yang tepat untuk KS-い.",
+      "SALAH: さびしいだ とき salah; だ tidak bisa langsung diikuti とき."
+    ]
   },
   {
     "id": "b23-99",
@@ -2896,7 +3456,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Orang yang ditanyai memakai partikel に dengan kata kerja ききます: でんきやに ききます (bertanya kepada teknisi/toko elektronik)."
+    "explain": "Orang yang ditanyai memakai partikel に dengan kata kerja ききます: でんきやに ききます (bertanya kepada teknisi/toko elektronik).",
+    "quickAnswer": "Orang yang ditanyai ditandai partikel に dengan kata kerja ききます.",
+    "optionExplains": [
+      "SALAH: でんきやを みます berarti melihat, bukan bertanya; を juga salah untuk orang.",
+      "SALAH: でんきやを ききます salah karena 'bertanya kepada' memakai に, bukan を.",
+      "BENAR: でんきやに ききます berarti 'bertanya kepada teknisi/toko elektronik'.",
+      "SALAH: でんきやで さわります salah karena さわります berarti menyentuh dan memakai に."
+    ]
   },
   {
     "id": "b23-100",
@@ -2925,6 +3492,13 @@
       }
     ],
     "answer": 3,
-    "explain": "となりに ちゅうしゃじょうが あります = di sebelahnya ada tempat parkir; よる １０じに なると = begitu tiba pukul 10 malam; くるまを とめる ことが できません = tidak bisa memarkir mobil."
+    "explain": "となりに ちゅうしゃじょうが あります = di sebelahnya ada tempat parkir; よる １０じに なると = begitu tiba pukul 10 malam; くるまを とめる ことが できません = tidak bisa memarkir mobil.",
+    "quickAnswer": "よる １０じに なると = begitu pukul 10 malam tiba; とめる ことが できません = tidak bisa memarkir.",
+    "optionExplains": [
+      "SALAH: tidak ada はし (jembatan) atau keterangan 'selalu ramai'.",
+      "SALAH: maknanya terbalik; setelah pukul 10 justru tidak bisa memarkir.",
+      "SALAH: kalimatnya できません (tidak bisa), bukan 'bisa'.",
+      "BENAR: ada tempat parkir di sebelah gedung, tetapi setelah pukul 10 tidak bisa memarkir."
+    ]
   }
 ]
