@@ -14,6 +14,60 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b7-05": {
+    qa: "Kata kerja おしえます berarti mengajar atau memberitahu.",
+    oe: [
+      "SALAH: 'menelepon' adalah でんわを かけます, bukan おしえます.",
+      "BENAR: おしえます berarti mengajar atau memberitahu kepada orang lain.",
+      "SALAH: 'mengirim' adalah おくります, bukan おしえます.",
+      "SALAH: 'belajar dari orang' adalah ならいます, kebalikan dari おしえます."
+    ]
+  },
+  "b7-06": {
+    qa: "Kata kerja ならいます berarti belajar sesuatu dari seseorang.",
+    oe: [
+      "BENAR: ならいます berarti belajar dari seseorang, seperti せんせいに ならいます.",
+      "SALAH: 'mengajar' adalah おしえます, kebalikan dari ならいます.",
+      "SALAH: 'meminjam' adalah かります, bukan ならいます.",
+      "SALAH: 'memberi' adalah あげます, bukan ならいます."
+    ]
+  },
+  "b7-07": {
+    qa: "Ungkapan でんわを かけます berarti menelepon.",
+    oe: [
+      "SALAH: 'memotong' adalah きります, bukan makna かけます di ungkapan ini.",
+      "SALAH: 'mengirim surat' adalah てがみを おくります, bukan でんわを かけます.",
+      "BENAR: でんわを かけます adalah ungkapan tetap yang berarti menelepon.",
+      "SALAH: 'menerima' adalah もらいます atau うけます, bukan でんわを かけます."
+    ]
+  },
+  "b7-08": {
+    qa: "Kata benda プレゼント berarti hadiah atau kado.",
+    oe: [
+      "SALAH: 'uang' adalah おかね, bukan プレゼント.",
+      "SALAH: 'barang bawaan' adalah にもつ, bukan プレゼント.",
+      "BENAR: プレゼント berarti hadiah, sering dipakai bersama あげます atau もらいます.",
+      "SALAH: 'tiket' adalah きっぷ atau チケット, bukan プレゼント."
+    ]
+  },
+  "b7-09": {
+    qa: "Kata benda にもつ berarti barang bawaan atau paket.",
+    oe: [
+      "SALAH: 'hadiah' adalah プレゼント, bukan にもつ.",
+      "SALAH: 'uang' adalah おかね, bukan にもつ.",
+      "BENAR: にもつ berarti barang atau paket yang dibawa atau dikirim.",
+      "SALAH: 'surat' adalah てがみ, bukan にもつ."
+    ]
+  },
+  "b7-10": {
+    qa: "もう berarti 'sudah', sedangkan まだ berarti 'belum'.",
+    oe: [
+      "BENAR: もう berarti 'sudah' dan まだ berarti 'belum'.",
+      "SALAH: urutannya terbalik; もう adalah 'sudah' dan まだ adalah 'belum'.",
+      "SALAH: まだ tidak berarti 'sudah'; artinya 'belum'.",
+      "SALAH: もう tidak berarti 'belum'; artinya 'sudah'."
+    ]
+  },
   "b7-12": {
     qa: "Alat seperti ナイフ ditandai partikel で.",
     oe: [
@@ -236,7 +290,7 @@ const DATA = {
       "SALAH: おくりません negatif, tidak berarti 'sudah mengirim'.",
       "SALAH: まだ tidak cocok dengan bentuk positif lampau.",
       "BENAR: もう にもつを おくりました = 'sudah mengirim paket'.",
-      "SALAH: まだ～ませんでした berarti 'belum mengirim', bukan 'sudah'."
+      "SALAH: まだ～ませんでした tidak alami/tidak sah di N5 Bab 7 untuk 'belum' (pakai まだです), lagi pula soal meminta 'sudah' (もう～ました)."
     ]
   },
   "b7-44": {
@@ -311,6 +365,15 @@ const DATA = {
       "SALAH: と menandai penyerta, bukan alat."
     ]
   },
+  "b7-52": {
+    qa: "Alat makan pasangan garpu (フォーク) adalah pisau (ナイフ).",
+    oe: [
+      "SALAH: はさみ berarti 'gunting' (alat memotong kertas/kain), bukan alat makan.",
+      "SALAH: けしゴム berarti 'penghapus karet', bukan alat makan.",
+      "BENAR: ナイフ berarti 'pisau' dan berpasangan dengan フォーク (garpu) untuk makan daging.",
+      "SALAH: ホッチキス berarti 'stapler/steples', bukan alat makan."
+    ]
+  },
   "b7-53": {
     qa: "パソコン adalah sarana, jadi memakai で.",
     oe: [
@@ -345,6 +408,60 @@ const DATA = {
       "SALAH: てに bukan penanda alat.",
       "BENAR: てで たべます = 'makan dengan tangan'.",
       "SALAH: てと berarti 'bersama tangan'."
+    ]
+  },
+  "b7-57": {
+    qa: "Sarana pengiriman laporan secara elektronik adalah メール (surel).",
+    oe: [
+      "BENAR: メール berarti 'surel (email)', sarana untuk mengirim laporan ke kantor.",
+      "SALAH: はさみ berarti 'gunting', bukan sarana mengirim laporan.",
+      "SALAH: けしゴム berarti 'penghapus karet', bukan sarana pengiriman.",
+      "SALAH: スプーン berarti 'sendok', bukan sarana mengirim laporan."
+    ]
+  },
+  "b7-58": {
+    qa: "Kata benda ホッチキス berarti stapler atau steples.",
+    oe: [
+      "SALAH: 'penghapus karet' adalah けしゴム, bukan ホッチキス.",
+      "BENAR: ホッチキス berarti stapler atau steples untuk menjepit kertas.",
+      "SALAH: 'pelubang kertas' adalah パンチ, bukan ホッチキス.",
+      "SALAH: 'selotip' adalah セロテープ, bukan ホッチキス."
+    ]
+  },
+  "b7-59": {
+    qa: "Kata benda けしゴム berarti penghapus karet.",
+    oe: [
+      "SALAH: 'kertas' adalah かみ, bukan けしゴム.",
+      "SALAH: 'gunting' adalah はさみ, bukan けしゴム.",
+      "SALAH: 'pelubang kertas' adalah パンチ, bukan けしゴム.",
+      "BENAR: けしゴム berarti penghapus karet."
+    ]
+  },
+  "b7-60": {
+    qa: "Kata benda セロテープ berarti selotip atau lakban bening.",
+    oe: [
+      "BENAR: セロテープ berarti selotip atau lakban bening.",
+      "SALAH: 'kertas' adalah かみ, bukan セロテープ.",
+      "SALAH: 'stapler' adalah ホッチキス, bukan セロテープ.",
+      "SALAH: 'pengolah kata' bukan arti セロテープ (alat perekat kertas)."
+    ]
+  },
+  "b7-61": {
+    qa: "Kata benda ねんがじょう berarti kartu ucapan Tahun Baru.",
+    oe: [
+      "SALAH: 'kartu nama' adalah めいし, bukan ねんがじょう.",
+      "BENAR: ねんがじょう adalah kartu ucapan Tahun Baru di Jepang.",
+      "SALAH: 'oleh-oleh' adalah おみやげ, bukan ねんがじょう.",
+      "SALAH: 'surat' secara umum adalah てがみ, bukan ねんがじょう."
+    ]
+  },
+  "b7-62": {
+    qa: "りょこうを します berarti melakukan perjalanan atau berwisata.",
+    oe: [
+      "SALAH: 'mengirim surat' akan memakai てがみを おくりました, bukan りょこうを しました.",
+      "SALAH: 'bekerja' akan memakai はたらきました, bukan りょこうを しました.",
+      "BENAR: ヨーロッパへ りょこうを しました berarti 'Saya berwisata ke Eropa'.",
+      "SALAH: 'menerima oleh-oleh' akan memakai おみやげを もらいました, bukan りょこうを しました."
     ]
   },
   "b7-63": {
@@ -405,7 +522,7 @@ const DATA = {
     qa: "Ibu orang lain disebut おかあさん.",
     oe: [
       "SALAH: はは berarti 'ibu saya'.",
-      "SALAH: おとうさん berarti 'ayah'.",
+      "SALAH: おとうさん berarti 'ayah Anda/orang lain' (berbeda dari ちち 'ayah saya'), bukan ibu.",
       "BENAR: おかあさん = 'ibu Anda' (sopan).",
       "SALAH: ちち berarti 'ayah saya'."
     ]
@@ -530,10 +647,10 @@ const DATA = {
   "b7-85": {
     qa: "Jawaban 'belum' atas もう～ましたか adalah いいえ、まだです.",
     oe: [
-      "SALAH: かきませんでした tidak lazim sebagai jawaban もう～ましたか.",
-      "SALAH: いいえ lalu もう かきました saling bertentangan.",
-      "BENAR: いいえ、まだです = 'belum'.",
-      "SALAH: はい、まだです bertentangan karena はい membenarkan."
+      "BUKAN KUNCI: かきませんでした tidak lazim sebagai jawaban pertanyaan もう～ましたか.",
+      "BUKAN KUNCI: いいえ lalu もう かきました saling bertentangan ('tidak, sudah menulis').",
+      "KUNCI: いいえ、まだです adalah jawaban baku untuk menyatakan 'belum' atas もう～ましたか.",
+      "BUKAN KUNCI: はい、まだです bertentangan karena はい membenarkan, sedangkan まだです berarti 'belum'."
     ]
   },
   "b7-86": {
@@ -584,7 +701,7 @@ const DATA = {
   "b7-91": {
     qa: "Menawarkan minuman memakai いかがですか.",
     oe: [
-      "BENAR: コーヒーは いかがですか = 'Bagaimana kalau kopi?'.",
+      "BENAR: コーヒーは いかがですか dipakai untuk menawarkan kopi kepada tamu ('Bagaimana kalau kopi?').",
       "SALAH: ごちそうさまでした diucapkan setelah makan.",
       "SALAH: しつれいします dipakai saat masuk atau pamit.",
       "SALAH: おめでとうございます dipakai untuk memberi selamat."
@@ -604,7 +721,7 @@ const DATA = {
     oe: [
       "SALAH: なんですか menanyakan benda.",
       "SALAH: だれですか menanyakan orang.",
-      "BENAR: おちゃは いかがですか = 'Bagaimana kalau teh?'.",
+      "BENAR: おちゃは いかがですか dipakai untuk menawarkan teh kepada tamu ('Bagaimana kalau teh?').",
       "SALAH: どこですか menanyakan tempat."
     ]
   },
@@ -630,7 +747,7 @@ const DATA = {
     qa: "おくりました = mengirim; カリナさんに = kepada Karina.",
     oe: [
       "SALAH: 'menerima' adalah もらいました.",
-      "SALAH: 'bersama' memakai と, bukan に.",
+      "SALAH: 'bersama' memakai と (bukan に), dan kata kerja 'menulis' (かきました) salah karena soal memakai おくりました (mengirim).",
       "SALAH: Subjeknya わたし, jadi sayalah yang mengirim.",
       "BENAR: わたしは カリナさんに メールを おくりました = 'Saya mengirim email kepada Karina'."
     ]
@@ -668,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {
