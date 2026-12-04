@@ -382,7 +382,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Alat seperti ナイフ ditandai dengan で, bukan に atau を."
+    "explain": "Alat seperti ナイフ ditandai dengan で, bukan に atau を.",
+    "quickAnswer": "Alat seperti ナイフ ditandai partikel で.",
+    "optionExplains": [
+      "SALAH: を menandai objek; パンを sudah menjadi objek kalimat.",
+      "SALAH: へ menandai arah tujuan, bukan alat.",
+      "SALAH: に menandai waktu/tujuan/penerima, bukan alat.",
+      "BENAR: で menandai alat, sehingga ナイフで きります."
+    ]
   },
   {
     "id": "b7-13",
@@ -411,7 +418,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Bahasa yang dipakai untuk menulis atau berbicara ditandai dengan で."
+    "explain": "Bahasa yang dipakai untuk menulis atau berbicara ditandai dengan で.",
+    "quickAnswer": "Bahasa pengantar ditandai partikel で.",
+    "optionExplains": [
+      "SALAH: に menandai waktu/tujuan/penerima, bukan bahasa.",
+      "SALAH: を menandai objek; レポートを sudah menjadi objek.",
+      "BENAR: にほんごで かきます = 'menulis dalam bahasa Jepang'.",
+      "SALAH: と menandai teman/penyerta, bukan bahasa."
+    ]
   },
   {
     "id": "b7-14",
@@ -440,7 +454,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "えいごで はなします memakai で karena bahasa adalah sarana berbicara."
+    "explain": "えいごで はなします memakai で karena bahasa adalah sarana berbicara.",
+    "quickAnswer": "Bahasa yang dipakai berbicara ditandai で.",
+    "optionExplains": [
+      "SALAH: に bukan penanda bahasa percakapan.",
+      "SALAH: へ menandai arah gerak.",
+      "BENAR: えいごで はなします = 'berbicara dalam bahasa Inggris'.",
+      "SALAH: が menandai subjek, bukan sarana bahasa."
+    ]
   },
   {
     "id": "b7-15",
@@ -469,7 +490,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Email adalah sarana, sehingga dipakai メールで おくります."
+    "explain": "Email adalah sarana, sehingga dipakai メールで おくります.",
+    "quickAnswer": "Sarana pengiriman seperti メール ditandai で.",
+    "optionExplains": [
+      "SALAH: を menandai objek; しゃしんを sudah menjadi objek.",
+      "SALAH: に menandai penerima/tujuan, bukan sarana.",
+      "BENAR: メールで おくります = 'mengirim lewat email'.",
+      "SALAH: と menandai penyerta ('bersama'), bukan sarana."
+    ]
   },
   {
     "id": "b7-16",
@@ -498,7 +526,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Telepon adalah sarana komunikasi, jadi memakai でんわで."
+    "explain": "Telepon adalah sarana komunikasi, jadi memakai でんわで.",
+    "quickAnswer": "Sarana komunikasi seperti でんわ ditandai で.",
+    "optionExplains": [
+      "BENAR: でんわで はなします = 'berbicara lewat telepon'.",
+      "SALAH: へ menandai arah, bukan sarana.",
+      "SALAH: を menandai objek, bukan sarana komunikasi.",
+      "SALAH: に menandai penerima/tujuan, bukan sarana."
+    ]
   },
   {
     "id": "b7-17",
@@ -635,7 +670,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Penerima pada あげます ditandai に, sehingga menjadi ともだちに あげます."
+    "explain": "Penerima pada あげます ditandai に, sehingga menjadi ともだちに あげます.",
+    "quickAnswer": "Penerima pada あげます ditandai に.",
+    "optionExplains": [
+      "SALAH: を menandai objek; プレゼントを sudah menjadi objek.",
+      "SALAH: から menandai asal/pemberi, bukan penerima.",
+      "BENAR: ともだちに あげます = 'memberi kepada teman'.",
+      "SALAH: で menandai alat atau tempat, bukan penerima."
+    ]
   },
   {
     "id": "b7-21",
@@ -664,7 +706,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Surat adalah objek yang dikirim, sehingga ditandai dengan を."
+    "explain": "Surat adalah objek yang dikirim, sehingga ditandai dengan を.",
+    "quickAnswer": "Barang yang dikirim ditandai を.",
+    "optionExplains": [
+      "BENAR: てがみを おくります = 'mengirim surat'.",
+      "SALAH: と menandai penyerta, bukan objek.",
+      "SALAH: に sudah dipakai untuk penerima はは.",
+      "SALAH: で menandai sarana, bukan objek."
+    ]
   },
   {
     "id": "b7-22",
@@ -693,7 +742,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Gabungan alat tetap ditandai で di akhir, yaitu はしと スプーンで."
+    "explain": "Gabungan alat tetap ditandai で di akhir, yaitu はしと スプーンで.",
+    "quickAnswer": "Gabungan alat tetap diakhiri partikel で.",
+    "optionExplains": [
+      "SALAH: を menandai objek; ごはんを sudah menjadi objek.",
+      "SALAH: と di sini hanya menghubungkan dua alat, belum menandai pemakaiannya.",
+      "SALAH: に bukan penanda alat.",
+      "BENAR: はしと スプーンで たべます = 'makan dengan sumpit dan sendok'."
+    ]
   },
   {
     "id": "b7-23",
@@ -722,7 +778,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "かします termasuk kelompok memberi, sehingga penerima ditandai に."
+    "explain": "かします termasuk kelompok memberi, sehingga penerima ditandai に.",
+    "quickAnswer": "Penerima pinjaman pada かします ditandai に.",
+    "optionExplains": [
+      "SALAH: で menandai alat atau tempat, bukan penerima.",
+      "BENAR: リーさんに かしました = 'meminjamkan kepada Sdr. Lee'.",
+      "SALAH: を menandai objek; かさを sudah menjadi objek.",
+      "SALAH: から menandai asal, bukan tujuan pemberian."
+    ]
   },
   {
     "id": "b7-24",
@@ -751,7 +814,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "ならいます memakai に untuk orang yang menjadi sumber belajar."
+    "explain": "ならいます memakai に untuk orang yang menjadi sumber belajar.",
+    "quickAnswer": "Sumber belajar pada ならいます ditandai に.",
+    "optionExplains": [
+      "SALAH: へ menandai arah gerak, bukan sumber belajar.",
+      "SALAH: を menandai objek; にほんごを sudah menjadi objek.",
+      "BENAR: せんせいに ならいました = 'belajar dari guru'.",
+      "SALAH: で menandai alat atau tempat aksi."
+    ]
   },
   {
     "id": "b7-25",
@@ -780,7 +850,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "V-ます menjadi V-ました untuk bentuk lampau sopan: あげました."
+    "explain": "V-ます menjadi V-ました untuk bentuk lampau sopan: あげました.",
+    "quickAnswer": "Bentuk lampau sopan あげます adalah あげました.",
+    "optionExplains": [
+      "SALAH: あげて adalah bentuk て, bukan lampau sopan.",
+      "BENAR: ます diganti ました sehingga menjadi あげました.",
+      "SALAH: あげません adalah negatif non-lampau.",
+      "SALAH: あげます masih bentuk non-lampau."
+    ]
   },
   {
     "id": "b7-26",
@@ -809,7 +886,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "もらいます berubah menjadi もらいました dengan membuang ます lalu menambah ました."
+    "explain": "もらいます berubah menjadi もらいました dengan membuang ます lalu menambah ました.",
+    "quickAnswer": "Bentuk lampau sopan もらいます adalah もらいました.",
+    "optionExplains": [
+      "SALAH: もらいます masih bentuk non-lampau.",
+      "SALAH: もらました kehilangan suku い dari もらい.",
+      "SALAH: もらって adalah bentuk て, bukan lampau sopan.",
+      "BENAR: もらいました = 'sudah menerima'."
+    ]
   },
   {
     "id": "b7-27",
@@ -838,7 +922,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "かします menjadi かしました; bentuk かしりました tidak ada."
+    "explain": "かします menjadi かしました; bentuk かしりました tidak ada.",
+    "quickAnswer": "Bentuk lampau sopan かします adalah かしました.",
+    "optionExplains": [
+      "SALAH: かして adalah bentuk て, bukan lampau sopan.",
+      "BENAR: かしました = 'sudah meminjamkan'.",
+      "SALAH: かしりました tidak ada; ます langsung diganti ました.",
+      "SALAH: かします masih bentuk non-lampau."
+    ]
   },
   {
     "id": "b7-28",
@@ -867,7 +958,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "かりました adalah bentuk lampau sopan dari かります."
+    "explain": "かりました adalah bentuk lampau sopan dari かります.",
+    "quickAnswer": "Bentuk lampau sopan かります adalah かりました.",
+    "optionExplains": [
+      "SALAH: かります masih bentuk non-lampau.",
+      "BENAR: かりました = 'sudah meminjam'.",
+      "SALAH: かりて adalah bentuk て, bukan lampau sopan.",
+      "SALAH: かました salah karena suku り hilang."
+    ]
   },
   {
     "id": "b7-29",
@@ -896,7 +994,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "おしえます menjadi おしえました dengan pola ます → ました."
+    "explain": "おしえます menjadi おしえました dengan pola ます → ました.",
+    "quickAnswer": "Bentuk lampau sopan おしえます adalah おしえました.",
+    "optionExplains": [
+      "SALAH: おしえて adalah bentuk て, bukan lampau sopan.",
+      "SALAH: おししました salah; ます diganti ました tanpa membuang え.",
+      "BENAR: おしえました = 'sudah mengajar'.",
+      "SALAH: おしえます masih bentuk non-lampau."
+    ]
   },
   {
     "id": "b7-30",
@@ -925,7 +1030,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "ならいます menjadi ならいました; ならいましだ salah karena memakai だ."
+    "explain": "ならいます menjadi ならいました; ならいましだ salah karena memakai だ.",
+    "quickAnswer": "Bentuk lampau sopan ならいます adalah ならいました.",
+    "optionExplains": [
+      "SALAH: ならって adalah bentuk て, bukan lampau sopan.",
+      "SALAH: ならいましだ salah karena memakai だ, bukan た.",
+      "SALAH: ならいます masih bentuk non-lampau.",
+      "BENAR: ならいました = 'sudah belajar dari orang'."
+    ]
   },
   {
     "id": "b7-31",
@@ -954,7 +1066,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "おくります menjadi おくりました, bukan おくました."
+    "explain": "おくります menjadi おくりました, bukan おくました.",
+    "quickAnswer": "Bentuk lampau sopan おくります adalah おくりました.",
+    "optionExplains": [
+      "SALAH: おくります masih bentuk non-lampau.",
+      "BENAR: おくりました = 'sudah mengirim'.",
+      "SALAH: おくって adalah bentuk て, bukan lampau sopan.",
+      "SALAH: おくました salah karena suku り hilang."
+    ]
   },
   {
     "id": "b7-32",
@@ -983,7 +1102,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "きります menjadi きりました dengan pola ます → ました."
+    "explain": "きります menjadi きりました dengan pola ます → ました.",
+    "quickAnswer": "Bentuk lampau sopan きります adalah きりました.",
+    "optionExplains": [
+      "BENAR: きりました = 'sudah memotong'.",
+      "SALAH: きります masih bentuk non-lampau.",
+      "SALAH: きって adalah bentuk て, bukan lampau sopan.",
+      "SALAH: きりません adalah negatif non-lampau."
+    ]
   },
   {
     "id": "b7-33",
@@ -1012,7 +1138,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "かけます menjadi かけました; かきました berasal dari かきます (menulis)."
+    "explain": "かけます menjadi かけました; かきました berasal dari かきます (menulis).",
+    "quickAnswer": "Bentuk lampau sopan かけます adalah かけました.",
+    "optionExplains": [
+      "BENAR: かけました = 'sudah menelepon'.",
+      "SALAH: かけて adalah bentuk て, bukan lampau sopan.",
+      "SALAH: かけます masih bentuk non-lampau.",
+      "SALAH: かきました berasal dari かきます (menulis), bukan かけます."
+    ]
   },
   {
     "id": "b7-34",
@@ -1041,7 +1174,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau negatif sopan dibentuk dari ません + でした: おくりませんでした."
+    "explain": "Bentuk lampau negatif sopan dibentuk dari ません + でした: おくりませんでした.",
+    "quickAnswer": "Lampau negatif sopan おくります adalah おくりませんでした.",
+    "optionExplains": [
+      "SALAH: おくります adalah positif non-lampau.",
+      "SALAH: おくりません adalah negatif non-lampau.",
+      "BENAR: ません + でした membentuk おくりませんでした.",
+      "SALAH: おくりました adalah positif lampau."
+    ]
   },
   {
     "id": "b7-35",
@@ -1214,7 +1354,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena subjek mengajari orang lain, dipakai おしえました."
+    "explain": "Karena subjek mengajari orang lain, dipakai おしえました.",
+    "quickAnswer": "Subjek mengajari orang lain, jadi dipakai おしえました.",
+    "optionExplains": [
+      "BENAR: ともだちに にほんごを おしえました = 'mengajari teman bahasa Jepang'.",
+      "SALAH: もらいました berarti 'menerima', arahnya terbalik.",
+      "SALAH: かりました berarti 'meminjam', bukan mengajari.",
+      "SALAH: ならいました berarti 'belajar dari', bukan mengajari."
+    ]
   },
   {
     "id": "b7-40",
@@ -1243,7 +1390,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena subjek belajar dari Sdr. Wang, kata kerja yang tepat adalah ならいました."
+    "explain": "Karena subjek belajar dari Sdr. Wang, kata kerja yang tepat adalah ならいました.",
+    "quickAnswer": "Subjek belajar dari Sdr. Wang, jadi dipakai ならいました.",
+    "optionExplains": [
+      "SALAH: おしえました berarti 'mengajari', arahnya terbalik.",
+      "BENAR: ワンさんに ちゅうごくごを ならいました = 'belajar bahasa Mandarin dari Sdr. Wang'.",
+      "SALAH: かしました berarti 'meminjamkan', bukan belajar.",
+      "SALAH: あげました berarti 'memberi', bukan belajar."
+    ]
   },
   {
     "id": "b7-41",
@@ -1272,7 +1426,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Jawaban 'sudah' memakai はい、もう V-ました, yaitu もう たべました."
+    "explain": "Jawaban 'sudah' memakai はい、もう V-ました, yaitu もう たべました.",
+    "quickAnswer": "Jawaban 'sudah makan' adalah はい、もう たべました.",
+    "optionExplains": [
+      "SALAH: たべません adalah negatif non-lampau.",
+      "BENAR: もう + たべました menyatakan sudah makan.",
+      "SALAH: まだ tidak dipasangkan dengan bentuk positif lampau.",
+      "SALAH: まだです berarti 'belum', bertentangan dengan はい."
+    ]
   },
   {
     "id": "b7-42",
@@ -1301,7 +1462,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk 'belum' dipakai いいえ、まだです, bukan bentuk lampau negatif."
+    "explain": "Untuk 'belum' dipakai いいえ、まだです, bukan bentuk lampau negatif.",
+    "quickAnswer": "Untuk 'belum' dipakai いいえ、まだです.",
+    "optionExplains": [
+      "SALAH: もうです bukan bentuk yang sah; もう tidak diikuti です begitu.",
+      "SALAH: かきませんでした menyatakan 'tidak menulis', bukan jawaban もう～ましたか.",
+      "SALAH: そうです berarti 'ya, begitu', bertentangan dengan いいえ.",
+      "BENAR: まだです = 'belum', lalu dilanjutkan これから かきます."
+    ]
   },
   {
     "id": "b7-43",
@@ -1330,7 +1498,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "もう berarti sudah dan dipasangkan dengan bentuk lampau おくりました."
+    "explain": "もう berarti sudah dan dipasangkan dengan bentuk lampau おくりました.",
+    "quickAnswer": "'Sudah mengirim' dibentuk dengan もう + おくりました.",
+    "optionExplains": [
+      "SALAH: おくりません negatif, tidak berarti 'sudah mengirim'.",
+      "SALAH: まだ tidak cocok dengan bentuk positif lampau.",
+      "BENAR: もう にもつを おくりました = 'sudah mengirim paket'.",
+      "SALAH: まだ～ませんでした berarti 'belum mengirim', bukan 'sudah'."
+    ]
   },
   {
     "id": "b7-44",
@@ -1359,7 +1534,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Belum mengirim dijawab いいえ、まだです, lalu dilanjutkan rencana これから おくります."
+    "explain": "Belum mengirim dijawab いいえ、まだです, lalu dilanjutkan rencana これから おくります.",
+    "quickAnswer": "Keadaan belum mengirim dijawab いいえ、まだです.",
+    "optionExplains": [
+      "SALAH: はい、もう おくりました menyatakan sudah mengirim.",
+      "SALAH: いいえ lalu もう おくりました saling bertentangan.",
+      "SALAH: はい、まだです bertentangan karena はい membenarkan.",
+      "BENAR: いいえ、まだです。これから おくります = 'Belum, akan mengirim sekarang'."
+    ]
   },
   {
     "id": "b7-45",
@@ -1388,7 +1570,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena jawabannya nama orang, kata tanya yang tepat adalah だれ (siapa)."
+    "explain": "Karena jawabannya nama orang, kata tanya yang tepat adalah だれ (siapa).",
+    "quickAnswer": "Karena jawabannya nama orang, kata tanyanya だれ.",
+    "optionExplains": [
+      "BENAR: だれに もらいましたか = 'dari siapa menerima'.",
+      "SALAH: いつ menanyakan waktu.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: なに menanyakan benda."
+    ]
   },
   {
     "id": "b7-46",
@@ -1417,7 +1606,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena jawabannya benda (しゃしん), kata tanya yang tepat adalah なに."
+    "explain": "Karena jawabannya benda (しゃしん), kata tanya yang tepat adalah なに.",
+    "quickAnswer": "Karena jawabannya benda, kata tanyanya なに.",
+    "optionExplains": [
+      "BENAR: なにを おくりましたか = 'mengirim apa'.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: いつ menanyakan waktu."
+    ]
   },
   {
     "id": "b7-47",
@@ -1446,7 +1642,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "あげました berarti memberi, dan カリナさんに menandai penerimanya."
+    "explain": "あげました berarti memberi, dan カリナさんに menandai penerimanya.",
+    "quickAnswer": "あげました = memberi; カリナさんに = kepada Karina.",
+    "optionExplains": [
+      "SALAH: Subjeknya わたし, jadi sayalah yang memberi.",
+      "BENAR: わたしは カリナさんに はなを あげました = 'Saya memberi bunga kepada Karina'.",
+      "SALAH: あげました bukan 'meminjam'.",
+      "SALAH: 'menerima' adalah もらいました."
+    ]
   },
   {
     "id": "b7-48",
@@ -1475,7 +1678,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "もらいました berarti menerima, dan やまださんに menandai pemberinya."
+    "explain": "もらいました berarti menerima, dan やまださんに menandai pemberinya.",
+    "quickAnswer": "もらいました = menerima; やまださんに = dari Sdr. Yamada.",
+    "optionExplains": [
+      "BENAR: わたしは やまださんに ほんを もらいました = 'Saya menerima buku dari Sdr. Yamada'.",
+      "SALAH: Subjeknya わたし, bukan Sdr. Yamada.",
+      "SALAH: 'memberi' adalah あげました.",
+      "SALAH: 'meminjamkan' adalah かしました."
+    ]
   },
   {
     "id": "b7-49",
@@ -1504,7 +1714,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "かしました berarti meminjamkan, dan ミラーさんに menandai orang yang dipinjami."
+    "explain": "かしました berarti meminjamkan, dan ミラーさんに menandai orang yang dipinjami.",
+    "quickAnswer": "かしました = meminjamkan; ミラーさんに = kepada Sdr. Miller.",
+    "optionExplains": [
+      "SALAH: 'memberi' adalah あげました, bukan かしました.",
+      "SALAH: Subjeknya わたし, jadi sayalah yang meminjamkan.",
+      "SALAH: 'meminjam' adalah かりました.",
+      "BENAR: わたしは ミラーさんに かさを かしました = 'Saya meminjamkan payung kepada Sdr. Miller'."
+    ]
   },
   {
     "id": "b7-50",
@@ -1533,7 +1750,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola 「X」は [bahasa] で なんですか memakai で untuk bahasa."
+    "explain": "Pola 「X」は [bahasa] で なんですか memakai で untuk bahasa.",
+    "quickAnswer": "Pola [bahasa] で なんですか memakai で.",
+    "optionExplains": [
+      "SALAH: の menyatakan milik atau menghubungkan kata benda.",
+      "SALAH: に menandai waktu/tujuan/penerima.",
+      "SALAH: を menandai objek.",
+      "BENAR: えいごで なんですか = 'dalam bahasa Inggris apa'."
+    ]
   },
   {
     "id": "b7-51",
@@ -1562,7 +1786,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Partikel で menandai alat yang digunakan, sehingga 'dengan apa' adalah なにで."
+    "explain": "Partikel で menandai alat yang digunakan, sehingga 'dengan apa' adalah なにで.",
+    "quickAnswer": "'Dengan apa' untuk menanyakan alat adalah なにで.",
+    "optionExplains": [
+      "BENAR: なにで きりますか = 'memotong dengan apa'.",
+      "SALAH: を menandai objek; かみを sudah menjadi objek.",
+      "SALAH: に bukan penanda alat.",
+      "SALAH: と menandai penyerta, bukan alat."
+    ]
   },
   {
     "id": "b7-52",
@@ -1620,7 +1851,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "パソコン (komputer/laptop) adalah sarana untuk menulis email, sehingga memakai で."
+    "explain": "パソコン (komputer/laptop) adalah sarana untuk menulis email, sehingga memakai で.",
+    "quickAnswer": "パソコン adalah sarana, jadi memakai で.",
+    "optionExplains": [
+      "SALAH: を menandai objek; メールを sudah menjadi objek.",
+      "BENAR: パソコンで メールを かきます = 'menulis email dengan laptop'.",
+      "SALAH: に bukan penanda sarana.",
+      "SALAH: へ menandai arah, bukan sarana."
+    ]
   },
   {
     "id": "b7-54",
@@ -1649,7 +1887,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Bahasa yang digunakan sebagai sarana menulis ditandai partikel で: えいごで."
+    "explain": "Bahasa yang digunakan sebagai sarana menulis ditandai partikel で: えいごで.",
+    "quickAnswer": "Bahasa sebagai sarana menulis ditandai で.",
+    "optionExplains": [
+      "SALAH: えいごに bukan penanda bahasa; に menandai tujuan/waktu.",
+      "SALAH: えいごを menjadikan bahasa objek, padahal objeknya てがみ.",
+      "BENAR: えいごで てがみを かきます = 'menulis surat dalam bahasa Inggris'.",
+      "SALAH: えいごと berarti 'bersama bahasa Inggris'."
+    ]
   },
   {
     "id": "b7-55",
@@ -1678,7 +1923,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "'Terima kasih' dalam bahasa Jepang adalah ありがとう."
+    "explain": "'Terima kasih' dalam bahasa Jepang adalah ありがとう.",
+    "quickAnswer": "'Terima kasih' dalam bahasa Jepang adalah ありがとう.",
+    "optionExplains": [
+      "BENAR: 「ありがとう」です = 'Terima kasih'.",
+      "SALAH: すみません berarti 'maaf/permisi'.",
+      "SALAH: さようなら berarti 'selamat tinggal'.",
+      "SALAH: いただきます diucapkan sebelum makan."
+    ]
   },
   {
     "id": "b7-56",
@@ -1707,7 +1959,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "て (tangan) berfungsi sebagai alat/cara makan, sehingga memakai てで."
+    "explain": "て (tangan) berfungsi sebagai alat/cara makan, sehingga memakai てで.",
+    "quickAnswer": "Tangan sebagai alat makan ditandai で: てで.",
+    "optionExplains": [
+      "SALAH: てを menjadikan tangan objek, padahal objeknya パン.",
+      "SALAH: てに bukan penanda alat.",
+      "BENAR: てで たべます = 'makan dengan tangan'.",
+      "SALAH: てと berarti 'bersama tangan'."
+    ]
   },
   {
     "id": "b7-57",
@@ -1910,7 +2169,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Bahasa yang dipakai menulis ditandai で (にほんごで). Alat juga memakai で (はしで), penerima memakai に, teman memakai と."
+    "explain": "Bahasa yang dipakai menulis ditandai で (にほんごで). Alat juga memakai で (はしで), penerima memakai に, teman memakai と.",
+    "quickAnswer": "Penggunaan で yang benar adalah penanda bahasa: にほんごで メールを かきました.",
+    "optionExplains": [
+      "BUKAN KUNCI: はしに salah; alat makan memakai で (はしで).",
+      "KUNCI: にほんごで メールを かきました benar karena で menandai bahasa.",
+      "BUKAN KUNCI: きむらさんで salah; penerima memakai に.",
+      "BUKAN KUNCI: ともだちで salah; 'bersama teman' memakai と."
+    ]
   },
   {
     "id": "b7-64",
@@ -1939,7 +2205,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Alat (ナイフ) ditandai で, sedangkan objek yang dipotong (くだもの) ditandai を."
+    "explain": "Alat (ナイフ) ditandai で, sedangkan objek yang dipotong (くだもの) ditandai を.",
+    "quickAnswer": "Alat ナイフ ditandai で, objek くだもの ditandai を.",
+    "optionExplains": [
+      "SALAH: dua を membuat ナイフ seolah objek, padahal itu alat.",
+      "SALAH: ナイフに bukan penanda alat.",
+      "SALAH: terbalik; くだもの adalah objek, bukan alat.",
+      "BENAR: ナイフで くだものを きります = 'memotong buah dengan pisau'."
+    ]
   },
   {
     "id": "b7-65",
@@ -2004,7 +2277,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Karina meminjamkan CD kepada Watt berarti Watt meminjam CD dari Karina: かりました."
+    "explain": "Karina meminjamkan CD kepada Watt berarti Watt meminjam CD dari Karina: かりました.",
+    "quickAnswer": "Karina meminjamkan, maka Watt meminjam: かりました.",
+    "optionExplains": [
+      "SALAH: あげました berarti 'memberi', bukan meminjam.",
+      "BENAR: ワットさんは カリナさんに CDを かりました = Watt meminjam CD dari Karina.",
+      "SALAH: おしえました berarti 'mengajari'.",
+      "SALAH: かしました berarti 'meminjamkan', arahnya terbalik."
+    ]
   },
   {
     "id": "b7-67",
@@ -2033,7 +2313,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Yamada mengajari Lee berarti Lee belajar dari Yamada: ならいました."
+    "explain": "Yamada mengajari Lee berarti Lee belajar dari Yamada: ならいました.",
+    "quickAnswer": "Yamada mengajari, maka Lee belajar: ならいました.",
+    "optionExplains": [
+      "SALAH: かしました berarti 'meminjamkan'.",
+      "SALAH: あげました berarti 'memberi'.",
+      "BENAR: イーさんは やまださんに にほんごを ならいました = Lee belajar dari Yamada.",
+      "SALAH: おしえました mengulang sudut pandang pengajar."
+    ]
   },
   {
     "id": "b7-68",
@@ -2062,7 +2349,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Lee meminjam kamus dari Santos berarti Santos meminjamkan kamus kepada Lee: かしました."
+    "explain": "Lee meminjam kamus dari Santos berarti Santos meminjamkan kamus kepada Lee: かしました.",
+    "quickAnswer": "Lee meminjam, maka Santos meminjamkan: かしました.",
+    "optionExplains": [
+      "SALAH: もらいました berarti 'menerima', bukan meminjamkan.",
+      "SALAH: ならいました berarti 'belajar'.",
+      "SALAH: かりました berarti 'meminjam', arahnya terbalik.",
+      "BENAR: サントスさんは リーさんに じしょを かしました = Santos meminjamkan kamus kepada Lee."
+    ]
   },
   {
     "id": "b7-69",
@@ -2091,7 +2385,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk menyebut ayah sendiri kepada orang lain dipakai ちち; おとうさん dipakai untuk ayah orang lain."
+    "explain": "Untuk menyebut ayah sendiri kepada orang lain dipakai ちち; おとうさん dipakai untuk ayah orang lain.",
+    "quickAnswer": "Ayah sendiri disebut ちち saat berbicara dengan orang lain.",
+    "optionExplains": [
+      "BENAR: ちち = 'ayah saya' kepada orang lain.",
+      "SALAH: おとうさん dipakai untuk ayah orang lain.",
+      "SALAH: はは berarti 'ibu saya'.",
+      "SALAH: おかあさん berarti 'ibu Anda/orang lain'."
+    ]
   },
   {
     "id": "b7-70",
@@ -2120,7 +2421,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyebut ibu orang lain dipakai bentuk sopan おかあさん."
+    "explain": "Untuk menyebut ibu orang lain dipakai bentuk sopan おかあさん.",
+    "quickAnswer": "Ibu orang lain disebut おかあさん.",
+    "optionExplains": [
+      "SALAH: はは berarti 'ibu saya'.",
+      "SALAH: おとうさん berarti 'ayah'.",
+      "BENAR: おかあさん = 'ibu Anda' (sopan).",
+      "SALAH: ちち berarti 'ayah saya'."
+    ]
   },
   {
     "id": "b7-71",
@@ -2149,7 +2457,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Pemberi pinjaman ditandai は, penerima ditandai に, objek ditandai を, dan kata kerjanya かしました."
+    "explain": "Pemberi pinjaman ditandai は, penerima ditandai に, objek ditandai を, dan kata kerjanya かしました.",
+    "quickAnswer": "Santos sebagai pemberi pinjaman memakai かしました.",
+    "optionExplains": [
+      "SALAH: かりました berarti Santos meminjam, arahnya terbalik.",
+      "BENAR: サントスさんは やまださんに くるまを かしました = Santos meminjamkan mobil kepada Yamada.",
+      "SALAH: partikelnya tertukar; やまださん harus に dan くるま harus を.",
+      "SALAH: やまださんで salah; penerima memakai に."
+    ]
   },
   {
     "id": "b7-72",
@@ -2178,7 +2493,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Subjek yang menerima (わたし) ditandai は, pemberinya (カリナさん) ditandai に, dan kata kerjanya もらいました."
+    "explain": "Subjek yang menerima (わたし) ditandai は, pemberinya (カリナさん) ditandai に, dan kata kerjanya もらいました.",
+    "quickAnswer": "'Menerima dari Karina' = カリナさんに もらいました.",
+    "optionExplains": [
+      "SALAH: あげました berarti 'memberi', arahnya terbalik.",
+      "SALAH: partikel tertukar; pemberi memakai に.",
+      "BENAR: わたしは カリナさんに チョコレートを もらいました = 'Saya menerima cokelat dari Karina'.",
+      "SALAH: subjeknya Karina, jadi artinya Karina menerima dari saya."
+    ]
   },
   {
     "id": "b7-73",
@@ -2207,7 +2529,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Pihak tempat kita meminjam ditandai に (atau から), dan meminjam adalah かりました."
+    "explain": "Pihak tempat kita meminjam ditandai に (atau から), dan meminjam adalah かりました.",
+    "quickAnswer": "Pihak tempat meminjam ditandai に, kata kerjanya かりました.",
+    "optionExplains": [
+      "SALAH: かしました berarti 'meminjamkan', arahnya terbalik.",
+      "SALAH: ともだちと berarti 'bersama teman'.",
+      "SALAH: ともだちで salah; で bukan penanda sumber pinjaman.",
+      "BENAR: わたしは ともだちに カメラを かりました = 'Saya meminjam kamera dari teman'."
+    ]
   },
   {
     "id": "b7-74",
@@ -2236,7 +2565,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "ならいます berarti belajar dari seseorang, dengan sumber belajar ditandai に."
+    "explain": "ならいます berarti belajar dari seseorang, dengan sumber belajar ditandai に.",
+    "quickAnswer": "Belajar dari Pak Watt = ワットさんに ならいました.",
+    "optionExplains": [
+      "BENAR: わたしは ワットさんに にほんごを ならいました = 'Saya belajar bahasa Jepang dari Pak Watt'.",
+      "SALAH: おしえました berarti 'mengajari', arahnya terbalik.",
+      "SALAH: ワットさんを にほんごに salah; sumber belajar memakai に.",
+      "SALAH: ワットさんで salah; で bukan penanda sumber belajar."
+    ]
   },
   {
     "id": "b7-75",
@@ -2265,7 +2601,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Jika pemberinya berupa institusi seperti かいしゃ, partikel yang tepat adalah から."
+    "explain": "Jika pemberinya berupa institusi seperti かいしゃ, partikel yang tepat adalah から.",
+    "quickAnswer": "Pemberi berupa institusi ditandai から.",
+    "optionExplains": [
+      "SALAH: を menandai objek; パソコンを sudah menjadi objek.",
+      "BENAR: かいしゃから もらいました = 'menerima dari perusahaan'.",
+      "SALAH: で menandai alat atau tempat.",
+      "SALAH: へ menandai arah."
+    ]
   },
   {
     "id": "b7-76",
@@ -2294,7 +2637,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena penerima ditandai に, maka pertanyaan 'kepada siapa' memakai だれに."
+    "explain": "Karena penerima ditandai に, maka pertanyaan 'kepada siapa' memakai だれに.",
+    "quickAnswer": "Penerima ditanyakan dengan だれに.",
+    "optionExplains": [
+      "SALAH: だれを salah; を menandai objek.",
+      "SALAH: だれで salah; で menandai alat.",
+      "BENAR: だれに あげましたか = 'memberi kepada siapa'.",
+      "SALAH: だれへ salah; へ menandai arah, bukan penerima."
+    ]
   },
   {
     "id": "b7-77",
@@ -2323,7 +2673,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Saat barang kita dipuji, wajar menjelaskan bahwa barang itu diterima dari seseorang: ははに もらいました."
+    "explain": "Saat barang kita dipuji, wajar menjelaskan bahwa barang itu diterima dari seseorang: ははに もらいました.",
+    "quickAnswer": "Dasi itu diterima dari ibu: ははに もらいました.",
+    "optionExplains": [
+      "SALAH: あげました berarti 'memberi kepada ibu', arahnya terbalik.",
+      "BENAR: ははに もらいました = 'menerima dari ibu'.",
+      "SALAH: おしえました berarti 'mengajari ibu'.",
+      "SALAH: かけました berarti 'menelepon/menggantung'."
+    ]
   },
   {
     "id": "b7-78",
@@ -2352,7 +2709,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena menerima bolpoin dari guru, jawabannya せんせいに もらいました."
+    "explain": "Karena menerima bolpoin dari guru, jawabannya せんせいに もらいました.",
+    "quickAnswer": "Bolpoin diterima dari guru: せんせいに もらいました.",
+    "optionExplains": [
+      "SALAH: あげました berarti 'memberi kepada guru'.",
+      "SALAH: おしえました berarti 'mengajari guru'.",
+      "SALAH: おくりました berarti 'mengirim', bukan menerima.",
+      "BENAR: せんせいに もらいました = 'menerima dari guru'."
+    ]
   },
   {
     "id": "b7-79",
@@ -2381,7 +2745,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "Orang yang ditelepon pada pola でんわを かけます ditandai partikel に."
+    "explain": "Orang yang ditelepon pada pola でんわを かけます ditandai partikel に.",
+    "quickAnswer": "Orang yang ditelepon ditandai に.",
+    "optionExplains": [
+      "BENAR: かぞくに でんわを かけます = 'menelepon keluarga'.",
+      "SALAH: を menandai objek; でんわを sudah menjadi objek.",
+      "SALAH: で menandai alat atau sarana.",
+      "SALAH: から menandai asal, bukan tujuan panggilan."
+    ]
   },
   {
     "id": "b7-80",
@@ -2410,7 +2781,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "Ayah sendiri disebut ちち, penerima panggilan ditandai に, dan menelepon adalah でんわを かけました."
+    "explain": "Ayah sendiri disebut ちち, penerima panggilan ditandai に, dan menelepon adalah でんわを かけました.",
+    "quickAnswer": "Ayah sendiri = ちち, menelepon = でんわを かけました.",
+    "optionExplains": [
+      "SALAH: おとうさん dipakai untuk ayah orang lain, dan かきました berarti 'menulis'.",
+      "BENAR: ちちに でんわを かけました = 'menelepon ayah saya'.",
+      "SALAH: partikel tertukar; ちち harus に dan でんわ harus を.",
+      "SALAH: あげました berarti 'memberi', bukan menelepon."
+    ]
   },
   {
     "id": "b7-81",
@@ -2439,7 +2817,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "かします (meminjamkan) berubah menjadi かしません untuk bentuk negatif non-lampau."
+    "explain": "かします (meminjamkan) berubah menjadi かしません untuk bentuk negatif non-lampau.",
+    "quickAnswer": "Negatif sopan かします adalah かしません.",
+    "optionExplains": [
+      "SALAH: かりません berasal dari かります (meminjam).",
+      "SALAH: かしませんでした adalah negatif lampau.",
+      "SALAH: かしました adalah positif lampau.",
+      "BENAR: かしません = 'tidak meminjamkan'."
+    ]
   },
   {
     "id": "b7-82",
@@ -2468,7 +2853,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau negatif dari ならいます adalah ならいませんでした."
+    "explain": "Bentuk lampau negatif dari ならいます adalah ならいませんでした.",
+    "quickAnswer": "Lampau negatif ならいます adalah ならいませんでした.",
+    "optionExplains": [
+      "SALAH: ならいません adalah negatif non-lampau.",
+      "SALAH: ならいました adalah positif lampau.",
+      "BENAR: ならいませんでした = 'dulu tidak belajar'.",
+      "SALAH: おしえませんでした berasal dari おしえます (mengajari)."
+    ]
   },
   {
     "id": "b7-83",
@@ -2497,7 +2889,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk rencana masa depan (あした), dipakai bentuk non-lampau かけます."
+    "explain": "Untuk rencana masa depan (あした), dipakai bentuk non-lampau かけます.",
+    "quickAnswer": "Rencana あした memakai bentuk non-lampau かけます.",
+    "optionExplains": [
+      "SALAH: かけました adalah lampau, tidak cocok dengan あした.",
+      "SALAH: かけませんでした adalah lampau negatif.",
+      "SALAH: かきました berasal dari かきます (menulis).",
+      "BENAR: あした でんわを かけます = 'besok akan menelepon'."
+    ]
   },
   {
     "id": "b7-84",
@@ -2562,7 +2961,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menjawab 'belum' atas pertanyaan もう V-ましたか, wajib memakai いいえ、まだです."
+    "explain": "Untuk menjawab 'belum' atas pertanyaan もう V-ましたか, wajib memakai いいえ、まだです.",
+    "quickAnswer": "Jawaban 'belum' atas もう～ましたか adalah いいえ、まだです.",
+    "optionExplains": [
+      "SALAH: かきませんでした tidak lazim sebagai jawaban もう～ましたか.",
+      "SALAH: いいえ lalu もう かきました saling bertentangan.",
+      "BENAR: いいえ、まだです = 'belum'.",
+      "SALAH: はい、まだです bertentangan karena はい membenarkan."
+    ]
   },
   {
     "id": "b7-86",
@@ -2591,7 +2997,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Jawaban 'ya, sudah' memakai pola はい、もう V-ました."
+    "explain": "Jawaban 'ya, sudah' memakai pola はい、もう V-ました.",
+    "quickAnswer": "'Ya, sudah makan' = はい、もう たべました.",
+    "optionExplains": [
+      "SALAH: まだです berarti 'belum'.",
+      "SALAH: たべません adalah negatif non-lampau.",
+      "SALAH: たべます adalah non-lampau, belum menyatakan selesai.",
+      "BENAR: もう たべました = 'sudah makan'."
+    ]
   },
   {
     "id": "b7-87",
@@ -2620,7 +3033,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "これから berarti 'mulai sekarang / sebentar lagi' dan sering mengikuti まだです."
+    "explain": "これから berarti 'mulai sekarang / sebentar lagi' dan sering mengikuti まだです.",
+    "quickAnswer": "'Sebentar lagi' dinyatakan dengan これから.",
+    "optionExplains": [
+      "BENAR: これから かいます = 'akan membeli mulai sekarang'.",
+      "SALAH: もう berarti 'sudah', tidak cocok setelah まだです.",
+      "SALAH: きのう berarti 'kemarin'.",
+      "SALAH: おととい berarti 'kemarin dulu'."
+    ]
   },
   {
     "id": "b7-88",
@@ -2649,7 +3069,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "もう berpasangan dengan bentuk lampau untuk menyatakan aksi yang sudah selesai."
+    "explain": "もう berpasangan dengan bentuk lampau untuk menyatakan aksi yang sudah selesai.",
+    "quickAnswer": "'Sudah' sebelum bentuk lampau adalah もう.",
+    "optionExplains": [
+      "SALAH: まだ berarti 'belum'.",
+      "BENAR: もう しました = 'sudah melakukannya'.",
+      "SALAH: これから berarti 'mulai sekarang'.",
+      "SALAH: ちょっと berarti 'sedikit/sebentar'."
+    ]
   },
   {
     "id": "b7-89",
@@ -2678,7 +3105,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "'Belum' adalah まだです, dan 'sebentar lagi akan menelepon' adalah これから でんわを かけます."
+    "explain": "'Belum' adalah まだです, dan 'sebentar lagi akan menelepon' adalah これから でんわを かけます.",
+    "quickAnswer": "'Belum' = まだです; 'sebentar lagi menelepon' = これから でんわを かけます.",
+    "optionExplains": [
+      "SALAH: もうです bukan bentuk sah untuk 'belum'.",
+      "SALAH: まだ かけませんでした tidak sesuai pola jawaban もう～ましたか.",
+      "BENAR: まだです。これから でんわを かけます = 'Belum. Sebentar lagi saya menelepon'.",
+      "SALAH: きのう かけました berarti 'kemarin sudah menelepon'."
+    ]
   },
   {
     "id": "b7-90",
@@ -2707,7 +3141,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "Karena akan pergi minggu depan (belum pergi saat ini), jawabannya いいえ、まだです."
+    "explain": "Karena akan pergi minggu depan (belum pergi saat ini), jawabannya いいえ、まだです.",
+    "quickAnswer": "Belum pergi dijawab いいえ、まだです.",
+    "optionExplains": [
+      "SALAH: はい、もう いきました berarti 'sudah pergi'.",
+      "SALAH: いきませんでした tidak sesuai pola jawaban もう～ましたか.",
+      "SALAH: はい、まだです bertentangan karena はい membenarkan.",
+      "BENAR: いいえ、まだです = 'belum pergi'."
+    ]
   },
   {
     "id": "b7-91",
@@ -2736,7 +3177,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "［～は］いかがですか dipakai saat menawarkan minuman atau makanan kepada tamu dengan sopan."
+    "explain": "［～は］いかがですか dipakai saat menawarkan minuman atau makanan kepada tamu dengan sopan.",
+    "quickAnswer": "Menawarkan minuman memakai いかがですか.",
+    "optionExplains": [
+      "BENAR: コーヒーは いかがですか = 'Bagaimana kalau kopi?'.",
+      "SALAH: ごちそうさまでした diucapkan setelah makan.",
+      "SALAH: しつれいします dipakai saat masuk atau pamit.",
+      "SALAH: おめでとうございます dipakai untuk memberi selamat."
+    ]
   },
   {
     "id": "b7-92",
@@ -2765,7 +3213,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "どうぞ おあがり ください digunakan tuan rumah untuk mempersilakan tamu masuk ke rumah."
+    "explain": "どうぞ おあがり ください digunakan tuan rumah untuk mempersilakan tamu masuk ke rumah.",
+    "quickAnswer": "Tuan rumah mempersilakan masuk dengan どうぞ おあがり ください.",
+    "optionExplains": [
+      "SALAH: いただきます diucapkan sebelum makan.",
+      "BENAR: どうぞ おあがり ください = 'silakan masuk'.",
+      "SALAH: ごちそうさまでした diucapkan setelah makan.",
+      "SALAH: はじめまして dipakai saat berkenalan."
+    ]
   },
   {
     "id": "b7-93",
@@ -2794,7 +3249,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "[～は] いかがですか adalah ungkapan sopan untuk menawarkan makanan atau minuman."
+    "explain": "[～は] いかがですか adalah ungkapan sopan untuk menawarkan makanan atau minuman.",
+    "quickAnswer": "Menawarkan teh memakai いかがですか.",
+    "optionExplains": [
+      "SALAH: なんですか menanyakan benda.",
+      "SALAH: だれですか menanyakan orang.",
+      "BENAR: おちゃは いかがですか = 'Bagaimana kalau teh?'.",
+      "SALAH: どこですか menanyakan tempat."
+    ]
   },
   {
     "id": "b7-94",
@@ -2823,7 +3285,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "ごちそうさまでした diucapkan setelah selesai makan atau minum sebagai tanda terima kasih atas hidangan."
+    "explain": "ごちそうさまでした diucapkan setelah selesai makan atau minum sebagai tanda terima kasih atas hidangan.",
+    "quickAnswer": "Setelah makan diucapkan ごちそうさまでした.",
+    "optionExplains": [
+      "SALAH: いただきます diucapkan sebelum makan.",
+      "SALAH: おあがり ください diucapkan tuan rumah kepada tamu.",
+      "SALAH: しつれいします dipakai saat masuk atau pamit.",
+      "BENAR: ごちそうさまでした = 'terima kasih atas hidangannya'."
+    ]
   },
   {
     "id": "b7-95",
@@ -2852,7 +3321,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 0,
-    "explain": "しつれいします diucapkan tamu sebagai permisi saat melangkah masuk ke rumah orang lain."
+    "explain": "しつれいします diucapkan tamu sebagai permisi saat melangkah masuk ke rumah orang lain.",
+    "quickAnswer": "Tamu menjawab persilaan masuk dengan しつれいします.",
+    "optionExplains": [
+      "BENAR: しつれいします = 'permisi' saat masuk rumah orang.",
+      "SALAH: いらっしゃい adalah sapaan tuan rumah.",
+      "SALAH: ごめんください diucapkan tamu saat tiba di pintu, bukan jawaban persilaan.",
+      "SALAH: どう いたしまして = 'terima kasih kembali'."
+    ]
   },
   {
     "id": "b7-96",
@@ -2881,7 +3357,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 3,
-    "explain": "おくりました berarti mengirim, dan カリナさんに menandai penerimanya."
+    "explain": "おくりました berarti mengirim, dan カリナさんに menandai penerimanya.",
+    "quickAnswer": "おくりました = mengirim; カリナさんに = kepada Karina.",
+    "optionExplains": [
+      "SALAH: 'menerima' adalah もらいました.",
+      "SALAH: 'bersama' memakai と, bukan に.",
+      "SALAH: Subjeknya わたし, jadi sayalah yang mengirim.",
+      "BENAR: わたしは カリナさんに メールを おくりました = 'Saya mengirim email kepada Karina'."
+    ]
   },
   {
     "id": "b7-97",
@@ -2910,7 +3393,14 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 2,
-    "explain": "ならいました berarti belajar dari seseorang, dan きむらさんに menandai orang yang mengajar."
+    "explain": "ならいました berarti belajar dari seseorang, dan きむらさんに menandai orang yang mengajar.",
+    "quickAnswer": "ならいました = belajar; きむらさんに = dari Kimura.",
+    "optionExplains": [
+      "SALAH: 'memberi' adalah あげました.",
+      "SALAH: 'menerima' adalah もらいました.",
+      "BENAR: わたしは きむらさんに はなを ならいました = 'Saya belajar merangkai bunga dari Kimura'.",
+      "SALAH: 'mengajari' adalah おしえました."
+    ]
   },
   {
     "id": "b7-98",
@@ -3011,6 +3501,13 @@ window.MNN_BANK[7] = [
       }
     ],
     "answer": 1,
-    "explain": "メール adalah sarana pengiriman, sehingga memakai partikel で."
+    "explain": "メール adalah sarana pengiriman, sehingga memakai partikel で.",
+    "quickAnswer": "Sarana pengiriman メール ditandai で.",
+    "optionExplains": [
+      "SALAH: に menandai penerima/tujuan.",
+      "BENAR: メールで おくりました = 'mengirim lewat email'.",
+      "SALAH: を menandai objek; レポートを sudah menjadi objek.",
+      "SALAH: へ menandai arah."
+    ]
   }
 ];
