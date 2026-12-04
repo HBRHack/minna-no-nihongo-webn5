@@ -170,7 +170,14 @@
       }
     ],
     "answer": 0,
-    "explain": "やめます memakai partikel を untuk menyatakan hal/tempat kerja yang ditinggalkan: かいしゃを やめます."
+    "explain": "やめます memakai partikel を untuk menyatakan hal/tempat kerja yang ditinggalkan: かいしゃを やめます.",
+    "quickAnswer": "Tempat kerja yang ditinggalkan pada やめます memakai partikel を: かいしゃを やめます.",
+    "optionExplains": [
+      "BENAR: かいしゃを やめます tepat untuk menyatakan berhenti/keluar dari perusahaan.",
+      "SALAH: に tidak dipakai untuk menandai pekerjaan yang ditinggalkan pada やめます.",
+      "SALAH: が menandai subjek, bukan perusahaan tempat berhenti.",
+      "SALAH: で menandai tempat aktivitas, bukan objek pelepasan pada やめます."
+    ]
   },
   {
     "id": "b21-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 1,
-    "explain": "きを つけます berarti berhati-hati atau waspada (dengan objek yang diwaspadai memakai partikel に)."
+    "explain": "きを つけます berarti berhati-hati atau waspada (dengan objek yang diwaspadai memakai partikel に).",
+    "quickAnswer": "'Berhati-hati terhadap mobil' memakai きを つけます: くるまに きを つけて ください.",
+    "optionExplains": [
+      "SALAH: やくに たつ berarti berguna/bermanfaat, bukan berhati-hati.",
+      "BENAR: きを つけて adalah ungkapan berhati-hati/waspada.",
+      "SALAH: いけんを いう berarti menyampaikan pendapat, tidak cocok untuk bahaya mobil.",
+      "SALAH: しあいを する berarti bertanding, tidak masuk akal untuk peringatan mobil."
+    ]
   },
   {
     "id": "b21-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ふべん［な］ berarti tidak praktis atau merepotkan (lawan dari べんり［な］). むだ berarti sia-sia/boros."
+    "explain": "ふべん［な］ berarti tidak praktis atau merepotkan (lawan dari べんり［な］). むだ berarti sia-sia/boros.",
+    "quickAnswer": "ふべん［な］ berarti tidak praktis / merepotkan (karena jauh dari stasiun).",
+    "optionExplains": [
+      "SALAH: むだ berarti sia-sia/boros, bukan tidak praktisnya jarak rumah.",
+      "SALAH: すごい berarti hebat/luar biasa, bertentangan dengan konteks jauh dari stasiun.",
+      "BENAR: ふべんです tepat berarti 'tidak praktis / merepotkan'.",
+      "SALAH: おなじ berarti 'sama', tidak menggambarkan ketidaknyamanan lokasi."
+    ]
   },
   {
     "id": "b21-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 3,
-    "explain": "むだ berarti kesia-siaan atau pemborosan, sehingga じかんの むだ berarti membuang-buang waktu."
+    "explain": "むだ berarti kesia-siaan atau pemborosan, sehingga じかんの むだ berarti membuang-buang waktu.",
+    "quickAnswer": "むだ berarti kesia-siaan/pemborosan; じかんの むだ = pemborosan waktu.",
+    "optionExplains": [
+      "SALAH: 'kekurangan waktu' lebih dekat ke じかんが たりない, bukan むだ.",
+      "SALAH: 'penghematan' berlawanan makna dengan むだ (sia-sia).",
+      "SALAH: 'ketepatan waktu' bukan arti dari むだ.",
+      "BENAR: じかんの むだ berarti pemborosan atau kesia-siaan waktu."
+    ]
   },
   {
     "id": "b21-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ラッシュ (rush hour) berarti jam sibuk atau jam padat penumpang/lalu lintas."
+    "explain": "ラッシュ (rush hour) berarti jam sibuk atau jam padat penumpang/lalu lintas.",
+    "quickAnswer": "ラッシュ (rush hour) berarti jam sibuk atau kepadatan penumpang/lalu lintas.",
+    "optionExplains": [
+      "BENAR: ラッシュ berarti jam sibuk/padat penumpang kereta pada pagi hari.",
+      "SALAH: デザイン berarti desain/rancangan, bukan kepadatan kereta.",
+      "SALAH: ニュース berarti berita, bukan kondisi padat penumpang.",
+      "SALAH: ユーモア berarti humor, tidak sesuai dengan konteks kereta jam 8 pagi."
+    ]
   },
   {
     "id": "b21-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ユーモア berarti humor. じょうだん (candaan) berhubungan dengan rasa humor."
+    "explain": "ユーモア berarti humor. じょうだん (candaan) berhubungan dengan rasa humor.",
+    "quickAnswer": "ユーモア berarti rasa humor (cocok dengan konteks sering melontarkan candaan/じょうだん).",
+    "optionExplains": [
+      "SALAH: せいじ berarti politik, tidak nyambung dengan melontarkan candaan lucu.",
+      "BENAR: ユーモア berarti selera humor.",
+      "SALAH: ほうそう berarti siaran TV/radio, bukan sifat suka bercanda.",
+      "SALAH: こうつう berarti lalu lintas/transportasi."
+    ]
   },
   {
     "id": "b21-11",
@@ -344,7 +386,14 @@
       }
     ],
     "answer": 2,
-    "explain": "しゅしょう (首相[しゅしょう]) berarti perdana menteri, sedangkan だいとうりょう (大統領[だいとうりょう]) berarti presiden."
+    "explain": "しゅしょう (首相[しゅしょう]) berarti perdana menteri, sedangkan だいとうりょう (大統領[だいとうりょう]) berarti presiden.",
+    "quickAnswer": "しゅしょう berarti perdana menteri dan だいとうりょう berarti presiden.",
+    "optionExplains": [
+      "SALAH: 'jenius' adalah てんさい dan bukan arti dari しゅしょう / だいとうりょう.",
+      "SALAH: 'politik' adalah せいじ dan 'berita' adalah ニュース.",
+      "BENAR: しゅしょう adalah perdana menteri dan だいとうりょう adalah presiden.",
+      "SALAH: 'pidato' adalah スピーチ dan 'pendapat' adalah いけん."
+    ]
   },
   {
     "id": "b21-12",
@@ -373,7 +422,14 @@
       }
     ],
     "answer": 3,
-    "explain": "おなじ berarti sama (dipakai sebagai おなじです atau langsung diikuti kata benda tanpa な, misalnya おなじ ほん)."
+    "explain": "おなじ berarti sama (dipakai sebagai おなじです atau langsung diikuti kata benda tanpa な, misalnya おなじ ほん).",
+    "quickAnswer": "おなじ berarti 'sama' (わたしと おなじです = sama dengan saya).",
+    "optionExplains": [
+      "SALAH: うそ berarti kebohongan/bohong.",
+      "SALAH: ゆめ berarti mimpi atau cita-cita.",
+      "SALAH: てんさい berarti orang jenius.",
+      "BENAR: おなじ berarti 'sama'."
+    ]
   },
   {
     "id": "b21-13",
@@ -402,7 +458,14 @@
       }
     ],
     "answer": 0,
-    "explain": "たぶん (mungkin/barangkali) dan きっと (pasti) sangat sering dipakai bersama ～と おもいます atau ～でしょう."
+    "explain": "たぶん (mungkin/barangkali) dan きっと (pasti) sangat sering dipakai bersama ～と おもいます atau ～でしょう.",
+    "quickAnswer": "たぶん ('mungkin/barangkali') cocok dipakai untuk perkiraan dengan ～と おもいます.",
+    "optionExplains": [
+      "BENAR: たぶん berarti 'mungkin' untuk menyatakan dugaan pada ～と おもいます.",
+      "SALAH: そんなに berarti 'tidak begitu', biasa dipakai bersama bentuk negatif.",
+      "SALAH: ひさしぶり berarti 'sudah lama tidak bertemu', tidak cocok di kalimat cuaca.",
+      "SALAH: うそ berarti 'bohong', bukan kata keterangan dugaan."
+    ]
   },
   {
     "id": "b21-14",
@@ -3131,7 +3194,14 @@
       }
     ],
     "answer": 1,
-    "explain": "まけます berarti kalah (lawan katanya かちます = menang). Karena kalah 0-3 dan merasa ざんねんでした, jawabannya まけました."
+    "explain": "まけます berarti kalah (lawan katanya かちます = menang). Karena kalah 0-3 dan merasa ざんねんでした, jawabannya まけました.",
+    "quickAnswer": "Skor 0-3 dan merasa ざんねん (sayang sekali) berarti kalah: まけました.",
+    "optionExplains": [
+      "SALAH: かちました berarti 'menang', bertentangan dengan skor 0-3.",
+      "BENAR: まけました berarti 'kalah' sesuai skor 0-3.",
+      "SALAH: たりました berarti 'cukup', tidak dipakai untuk hasil menang/kalah.",
+      "SALAH: うごきました berarti 'bergerak', bukan kalah pertandingan."
+    ]
   },
   {
     "id": "b21-90",
@@ -3160,7 +3230,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ほうそう (放送[ほうそう]) berarti siaran atau penyiaran (TV/radio)."
+    "explain": "ほうそう (放送[ほうそう]) berarti siaran atau penyiaran (TV/radio).",
+    "quickAnswer": "ほうそう berarti siaran (TV atau radio).",
+    "optionExplains": [
+      "SALAH: 'pertandingan' adalah しあい, bukan ほうそう.",
+      "SALAH: 'pendapat' adalah いけん, bukan ほうそう.",
+      "SALAH: 'pidato' adalah スピーチ, bukan ほうそう.",
+      "BENAR: ほうそう berarti siaran."
+    ]
   },
   {
     "id": "b21-91",
@@ -3189,7 +3266,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ゆめ (夢[ゆめ]) berarti mimpi atau cita-cita."
+    "explain": "ゆめ (夢[ゆめ]) berarti mimpi atau cita-cita.",
+    "quickAnswer": "ゆめ berarti mimpi atau cita-cita.",
+    "optionExplains": [
+      "SALAH: 'pendapat' adalah いけん, bukan ゆめ.",
+      "SALAH: 'humor' adalah ユーモア, bukan ゆめ.",
+      "BENAR: ゆめ berarti mimpi atau cita-cita.",
+      "SALAH: 'berita' adalah ニュース, bukan ゆめ."
+    ]
   },
   {
     "id": "b21-92",
@@ -3218,7 +3302,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ちきゅう (地球[ちきゅう]) berarti bumi dan つき (月[つき]) berarti bulan."
+    "explain": "ちきゅう (地球[ちきゅう]) berarti bumi dan つき (月[つき]) berarti bulan.",
+    "quickAnswer": "ちきゅう berarti bumi dan つき berarti bulan.",
+    "optionExplains": [
+      "BENAR: ちきゅう berarti bumi dan つき berarti bulan.",
+      "SALAH: 'matahari' adalah たいよう dan 'bintang' adalah ほし.",
+      "SALAH: 'langit' adalah そら dan 'awan' adalah くも.",
+      "SALAH: 'laut' adalah うみ dan 'gunung' adalah やま."
+    ]
   },
   {
     "id": "b21-93",
@@ -3247,7 +3338,14 @@
       }
     ],
     "answer": 1,
-    "explain": "いけん (意見[いけん]) berarti pendapat atau opini."
+    "explain": "いけん (意見[いけん]) berarti pendapat atau opini.",
+    "quickAnswer": "いけん berarti pendapat atau opini (いけんを ききました = mendengarkan pendapat).",
+    "optionExplains": [
+      "SALAH: せいじ berarti politik, bukan pendapat semua peserta rapat.",
+      "BENAR: いけん berarti pendapat atau opini.",
+      "SALAH: ゆめ berarti mimpi/cita-cita.",
+      "SALAH: うそ berarti kebohongan."
+    ]
   },
   {
     "id": "b21-94",
@@ -3276,7 +3374,14 @@
       }
     ],
     "answer": 3,
-    "explain": "アルバイト berarti kerja paruh waktu (part-time job)."
+    "explain": "アルバイト berarti kerja paruh waktu (part-time job).",
+    "quickAnswer": "アルバイト berarti kerja paruh waktu (biasa dilakukan mahasiswa di konbini).",
+    "optionExplains": [
+      "SALAH: スピーチ berarti berpidato, bukan bekerja di konbini setelah kuliah.",
+      "SALAH: しあい berarti bertanding olahraga.",
+      "SALAH: ほうそう berarti siaran TV/radio.",
+      "BENAR: アルバイト berarti kerja paruh waktu."
+    ]
   },
   {
     "id": "b21-95",
@@ -3413,7 +3518,14 @@
       }
     ],
     "answer": 3,
-    "explain": "もちろん berarti 'tentu saja' untuk menjawab dengan yakin dan tegas."
+    "explain": "もちろん berarti 'tentu saja' untuk menjawab dengan yakin dan tegas.",
+    "quickAnswer": "もちろん berarti 'tentu saja' untuk menjawab ajakan dengan yakin.",
+    "optionExplains": [
+      "SALAH: そんなに biasa diikuti kalimat negatif ('tidak sebegitunya').",
+      "SALAH: たぶん berarti 'mungkin', kurang tegas dibanding penekanan '(Tentu saja saya pergi!)'.",
+      "SALAH: しかたが ありません berarti 'mau bagaimana lagi / tidak ada pilihan'.",
+      "BENAR: もちろん berarti 'tentu saja'."
+    ]
   },
   {
     "id": "b21-99",
