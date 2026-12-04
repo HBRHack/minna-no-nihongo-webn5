@@ -14,6 +14,96 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b20-05": {
+    qa: "Padanan kasual untuk こちら adalah こっち.",
+    oe: [
+      "BENAR: こっち adalah bentuk kasual dari こちら ('sebelah sini').",
+      "SALAH: そっち adalah bentuk kasual dari そちら ('sebelah situ'), bukan こちら.",
+      "SALAH: あっち adalah bentuk kasual dari あちら ('sebelah sana'), bukan こちら.",
+      "SALAH: どっち adalah bentuk kasual dari どちら ('yang mana'), bukan こちら."
+    ]
+  },
+  "b20-06": {
+    qa: "Menanyakan pilihan antara dua hal dalam gaya kasual memakai どっち.",
+    oe: [
+      "SALAH: こっち berarti 'sebelah sini' (kasual dari こちら), bukan kata tanya pilihan.",
+      "BENAR: どっち (kasual dari どちら) menanyakan pilihan antara dua hal: コーヒーと こうちゃ.",
+      "SALAH: そっち berarti 'sebelah situ' (kasual dari そちら), bukan kata tanya pilihan.",
+      "SALAH: あっち berarti 'sebelah sana' (kasual dari あちら), bukan kata tanya pilihan."
+    ]
+  },
+  "b20-07": {
+    qa: "Padanan kasual わたし untuk pembicara laki-laki adalah ぼく.",
+    oe: [
+      "SALAH: きみ adalah bentuk kasual dari あなた ('kamu'), bukan わたし.",
+      "SALAH: ～くん adalah akhiran panggilan akrab pengganti ～さん, bukan kata ganti 'saya'.",
+      "BENAR: ぼく dipakai laki-laki sebagai bentuk kasual dari わたし ('saya').",
+      "SALAH: みんな berarti 'semuanya / semua orang', bukan わたし."
+    ]
+  },
+  "b20-08": {
+    qa: "きみ berarti 'kamu' dalam gaya akrab/setara (padanan あなた).",
+    oe: [
+      "SALAH: 'dia (laki-laki)' adalah かれ, bukan きみ.",
+      "SALAH: 'saya (laki-laki)' adalah ぼく, bukan きみ.",
+      "SALAH: 'kita semua / semua orang' adalah みんな, bukan きみ.",
+      "BENAR: きみ adalah bentuk kasual dari あなた ('kamu') untuk teman sebaya atau yang lebih muda."
+    ]
+  },
+  "b20-09": {
+    qa: "このあいだ berarti belum lama ini / beberapa hari yang lalu.",
+    oe: [
+      "BENAR: このあいだ berarti 'belum lama ini / beberapa hari lalu' (selalu berpasangan dengan lampau).",
+      "SALAH: 'sebentar lagi' adalah もうすぐ, bukan このあいだ.",
+      "SALAH: 'setiap hari' adalah まいにち, bukan このあいだ.",
+      "SALAH: 'tahun depan' adalah らいねん, bukan このあいだ."
+    ]
+  },
+  "b20-10": {
+    qa: "はじめ berarti awal atau permulaan.",
+    oe: [
+      "SALAH: おわり berarti akhir/selesai, kebalikan dari konteks awal bulan Juli sebelum おわります.",
+      "BENAR: はじめ berarti awal/permulaan, cocok dengan なつやすみの はじめは 7がつです.",
+      "SALAH: あいだ berarti antara/selang waktu, tidak sesuai dengan konteks permulaan liburan.",
+      "SALAH: ことば berarti kata/bahasa, bukan awal liburan."
+    ]
+  },
+  "b20-11": {
+    qa: "みんなで berarti bersama-sama; とったよ berarti sudah memotret, lho.",
+    oe: [
+      "SALAH: 'sendirian' adalah ひとりで, sedangkan みんなで berarti bersama-sama.",
+      "SALAH: tidak ada keterangan tempat 'di depan kelas' dalam kalimat.",
+      "BENAR: みんなで ('bersama-sama') + しゃしんを とったよ ('berfoto, lho').",
+      "SALAH: とった adalah lampau positif ('sudah memotret'), bukan 'belum berfoto'."
+    ]
+  },
+  "b20-12": {
+    qa: "よかったら berarti 'kalau mau / kalau berkenan'.",
+    oe: [
+      "SALAH: このあいだ berarti 'beberapa hari lalu', tidak cocok untuk mengajak makan.",
+      "SALAH: みんなで berarti 'bersama-sama', kurang tepat menggantikan 'kalau berkenan' di awal tawaran.",
+      "SALAH: いろいろ berarti 'bermacam-macam', bukan ungkapan menawarkan.",
+      "BENAR: よかったら berarti 'kalau mau / kalau berkenan' saat menawarkan sesuatu secara akrab."
+    ]
+  },
+  "b20-13": {
+    qa: "Jawaban ううん ('tidak') atas ajakan makan diisi おなかが いっぱい ('sudah kenyang').",
+    oe: [
+      "BENAR: おなかが いっぱい (tanpa です dalam gaya kasual) berarti 'perut sudah kenyang'.",
+      "SALAH: おなかが すいた berarti 'perut lapar', bertentangan dengan penolakan ううん.",
+      "SALAH: おなかが いない tidak wajar karena います dipakai untuk makhluk hidup.",
+      "SALAH: おなかが ほしかった ('dulu ingin perut') tidak bermakna."
+    ]
+  },
+  "b20-14": {
+    qa: "しゅうりする (bentuk biasa しゅうりします) berarti mereparasi/memperbaiki.",
+    oe: [
+      "SALAH: しらべる berarti memeriksa/mencari tahu, kurang tepat untuk laptop yang rusak (よくない).",
+      "BENAR: しゅうりする berarti mereparasi/memperbaiki dan memakai non-lampau karena waktunya あした.",
+      "SALAH: でんわした berarti 'menelepon' dalam bentuk lampau, tidak cocok dengan あした.",
+      "SALAH: いらない berarti 'tidak butuh', tidak sesuai konteks memperbaiki laptop."
+    ]
+  },
   "b20-16": {
     qa: "Bentuk biasa negatif non-lampau dari みます adalah みない.",
     oe: [
@@ -51,7 +141,7 @@ const DATA = {
     ]
   },
   "b20-22": {
-    qa: "あります adalah pengecualian: lampau positifnya あった.",
+    qa: "あります → あった mengikuti aturan reguler Kelompok I (ります → った); pengecualiannya hanya pada bentuk negatif (ない/なかった).",
     oe: [
       "SALAH: ある adalah bentuk kamus (non-lampau).",
       "BENAR: ありました menjadi あった (bentuk biasa lampau dari あります).",
@@ -134,9 +224,9 @@ const DATA = {
   "b20-37": {
     qa: "の？ menandai pertanyaan kasual: 'Sudah mau pulang ke negara asal?'.",
     oe: [
-      "BENAR: もう くにへ かえるの？ berarti 'Sudah mau pulang ke negara asal?'.",
+      "BENAR: akhiran の？ menandai tanya kasual dengan intonasi ingin tahu, artinya 'Sudah mau pulang ke negara asal?'.",
       "SALAH: 'kapan' memerlukan いつ.",
-      "SALAH: bentuk negatifnya かえらないの？.",
+      "SALAH: bentuk negatifnya かえらないの？",
       "SALAH: 'bagaimana caranya' memerlukan どうやって."
     ]
   },
@@ -154,7 +244,7 @@ const DATA = {
     oe: [
       "SALAH: 'sudah selesai dan lega' bukan makna どう しようかな.",
       "SALAH: ini bukan penolakan, melainkan sedang berpikir.",
-      "BENAR: 'Harus bagaimana ya enaknya?' saat bingung memilih.",
+      "BENAR: どう しようかな (bentuk maksud + かな) mengungkapkan kebingungan menimbang pilihan: 'Harus bagaimana ya enaknya?'.",
       "SALAH: tidak ada ajakan pulang dalam ungkapan ini."
     ]
   },
@@ -189,7 +279,7 @@ const DATA = {
     qa: "このあいだ berarti beberapa hari lalu; かった berarti membeli (lampau).",
     oe: [
       "SALAH: かった adalah lampau, bukan 'nanti mau membeli'.",
-      "BENAR: 'Beberapa hari lalu aku membeli kimono, dan indah sekali'.",
+      "BENAR: このあいだ ('beberapa hari lalu') + かった (lampau) + きれいだったよ (KS-な lampau + よ): 'Beberapa hari lalu aku membeli kimono, dan indah sekali, lho'.",
       "SALAH: かった berarti 'membeli', bukan 'memperbaiki'.",
       "SALAH: kalimatnya positif, bukan 'tidak jadi membeli'."
     ]
@@ -199,7 +289,7 @@ const DATA = {
     oe: [
       "SALAH: ぼくは いった justru berarti 'aku pergi'.",
       "SALAH: こなかった berarti 'tidak datang', bukan 'datang'.",
-      "BENAR: 'Aku pergi, tapi kamu tidak datang, ya'.",
+      "BENAR: いった (lampau positif) + けど ('tapi') + こなかったね (lampau negatif + ね): 'Aku pergi, tapi kamu tidak datang, ya'.",
       "SALAH: いった adalah lampau, bukan 'akan pergi'."
     ]
   },
@@ -215,7 +305,7 @@ const DATA = {
   "b20-49": {
     qa: "Kata benda + きのう menuntut lampau negatif あめじゃなかった.",
     oe: [
-      "BENAR: きのうは あめじゃなかった berarti 'kemarin tidak hujan'.",
+      "BENAR: kata benda あめ memakai lampau negatif biasa じゃなかった agar cocok dengan きのう ('kemarin tidak hujan').",
       "SALAH: あめじゃない adalah negatif non-lampau.",
       "SALAH: あめだった adalah positif lampau.",
       "SALAH: あめじゃありませんでした masih bentuk sopan."
@@ -234,7 +324,7 @@ const DATA = {
     qa: "かえります (Kel. I) menjadi かえらない.",
     oe: [
       "BENAR: かえります menjadi かえらない (り berubah menjadi ら + ない).",
-      "SALAH: かえない berasal dari かいます (membeli).",
+      "SALAH: かえない bukan bentuk-ない dari かえります; Kelompok I mengubah り menjadi ら (かえらない).",
       "SALAH: かえりない keliru karena かえります bukan Kelompok II.",
       "SALAH: かえらなかった adalah lampau negatif."
     ]
@@ -416,14 +506,14 @@ const DATA = {
       "SALAH: だ tidak dipakai dalam tanya kasual kata benda.",
       "SALAH: か tidak dipakai dalam tanya kasual akrab.",
       "BENAR: きょうは やすみ？ dengan intonasi naik.",
-      "SALAH: penambahan の setelah kata benda tidak sesuai pola tanya kasual di sini."
+      "SALAH: やすみの？ tidak gramatikal karena setelah kata benda atau KS-な wajib disisipi な sebelum の (やすみなの？)."
     ]
   },
   "b20-72": {
     qa: "Tanya kasual lampau KS-な mempertahankan だった: たいへんだった？",
     oe: [
       "BENAR: きのうの テスト menuntut たいへんだった？ (だった + intonasi naik).",
-      "SALAH: たいへんだ？ adalah non-lampau.",
+      "SALAH: たいへんだ？ adalah non-lampau, dan tanya kasual KS-な non-lampau seharusnya membuang だ (たいへん？).",
       "SALAH: か tidak dipakai dalam tanya kasual akrab.",
       "SALAH: たいへんかった keliru; KS-な memakai だった, bukan かった."
     ]
@@ -551,7 +641,61 @@ const DATA = {
       "SALAH: すんだ adalah lampau ('dulu tinggal').",
       "SALAH: すむ adalah bentuk kamus, bukan 'sedang tinggal'.",
       "SALAH: すまない adalah negatif.",
-      "BENAR: すんで います menjadi すんでる？"
+      "BENAR: すんで いますか membuang い pada ～ている dan menghilangkan か menjadi すんでる？ dengan intonasi naik."
+    ]
+  },
+  "b20-87": {
+    qa: "そっち merujuk pada tempat atau sisi lawan bicara (kasual dari そちら).",
+    oe: [
+      "SALAH: こっち merujuk pada sisi pembicara, bukan tempat lawan bicara (ほっかいどう).",
+      "SALAH: どっち berarti 'yang mana', bukan 'di tempatmu/di situ'.",
+      "BENAR: そっち (kasual dari そちら) menanyakan kondisi di tempat lawan bicara.",
+      "SALAH: あっち merujuk pada tempat jauh dari pembicara dan lawan bicara."
+    ]
+  },
+  "b20-88": {
+    qa: "おわり berarti akhir atau selesai.",
+    oe: [
+      "BENAR: おわり berarti 'akhir / selesai' (きょうの じゅぎょうは これで おわりだ).",
+      "SALAH: 'awal / permulaan' adalah はじめ, kebalikan dari おわり.",
+      "SALAH: 'tengah / antara' adalah まんなか atau あいだ, bukan おわり.",
+      "SALAH: 'libur / istirahat' adalah やすみ, bukan おわり."
+    ]
+  },
+  "b20-89": {
+    qa: "ことば berarti kata, kosakata, atau bahasa.",
+    oe: [
+      "SALAH: 'huruf kanji' adalah かんじ, bukan ことば.",
+      "BENAR: ことば berarti kata atau kosakata (あたらしい ことばを おぼえた = menghafal kosakata baru).",
+      "SALAH: 'pekerjaan rumah' adalah しゅくだい, bukan ことば.",
+      "SALAH: 'kalimat panjang' adalah ながい ぶん, bukan ことば."
+    ]
+  },
+  "b20-90": {
+    qa: "まえに berarti sebelum; ビザが いるよ berarti memerlukan visa, lho.",
+    oe: [
+      "SALAH: いく まえに berarti 'sebelum pergi' (bukan setelah), dan いる berarti perlu.",
+      "SALAH: ビザが いる berarti 'memerlukan visa', bukan 'kehilangan visa' (なくした).",
+      "SALAH: kata yang dipakai adalah ビザ (visa), bukan paspor, dan waktunya 'sebelum pergi'.",
+      "BENAR: いく まえに ('sebelum pergi') + ビザが いるよ ('perlu visa, lho')."
+    ]
+  },
+  "b20-91": {
+    qa: "～くん adalah akhiran panggilan akrab untuk laki-laki sebaya atau lebih muda.",
+    oe: [
+      "SALAH: ぼく adalah kata ganti orang pertama ('saya') untuk laki-laki, bukan akhiran panggilan.",
+      "SALAH: きみ adalah kata ganti orang kedua ('kamu'), bukan akhiran pengganti ～さん.",
+      "BENAR: ～くん adalah akhiran panggilan akrab pengganti ～さん untuk laki-laki sebaya atau bawahan.",
+      "SALAH: みんな berarti 'semuanya / semua orang', bukan akhiran nama."
+    ]
+  },
+  "b20-92": {
+    qa: "ぶっか berarti harga barang, けど berarti tetapi, べんりだ berarti praktis.",
+    oe: [
+      "BENAR: ぶっかが たかい ('harga barang mahal') + けど ('tetapi') + べんりだ ('praktis').",
+      "SALAH: たかい berarti mahal (bukan murah) dan べんりだ positif berarti praktis.",
+      "SALAH: ぶっか berarti harga barang, bukan makanan.",
+      "SALAH: tidak ada kata pekerjaan maupun gaji dalam kalimat."
     ]
   },
   "b20-93": {
@@ -602,10 +746,10 @@ const DATA = {
   "b20-98": {
     qa: "Tanya kasual membuang だ dan か; jawaban positif memakai うん + ひまだよ.",
     oe: [
-      "SALAH: ひまだ？ keliru karena だ dibuang, dan jawaban ひま tanpa だ kurang lengkap.",
+      "SALAH: ひまだ？ keliru tidak membuang だ pada tanya kasual, dan konteks 'senggang kok' menuntut penegasan ひまだよ.",
       "SALAH: ひまか？ keliru karena か tidak dipakai dalam tanya kasual.",
       "SALAH: ううん berarti 'tidak', bertentangan dengan ひまだよ.",
-      "BENAR: あした、ひま？ lalu うん、ひまだよ。"
+      "BENAR: ひま？ membuang だ dan か untuk tanya kasual, lalu うん、ひまだよ menambahkan よ sebagai penegasan."
     ]
   },
   "b20-99": {
@@ -613,7 +757,7 @@ const DATA = {
     oe: [
       "SALAH: ううん、まだ berarti belum makan.",
       "SALAH: tidak ada pernyataan tidak suka apel.",
-      "BENAR: B belum makan dan mengajak A makan bersama kalau mau.",
+      "BENAR: ううん、まだ berarti belum makan, lalu よかったら + たべない？ (negatif tanya) mengajak makan bersama.",
       "SALAH: tidak ada permintaan membeli apel lagi."
     ]
   },
@@ -623,7 +767,7 @@ const DATA = {
       "SALAH: tidak ada pertanyaan 'pergi ke mana' maupun jawaban pulang.",
       "SALAH: tidak ada pertanyaan 'kapan mulai'.",
       "SALAH: どう するの？ bukan tentang tahun lalu.",
-      "BENAR: 'Liburan musim panas nanti mau ngapain?' lalu 'Hmm, bagaimana ya... belum tahu'."
+      "BENAR: どう するの？ menanyakan rencana ('mau ngapain?') dan どう しようかな menyatakan menimbang-nimbang sendiri."
     ]
   }
 };
@@ -641,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {
