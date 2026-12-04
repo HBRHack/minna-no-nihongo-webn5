@@ -498,7 +498,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "あけます adalah Kelompok II, sehingga bentuk-て-nya あけて + も いいですか → あけても いいですか."
+    "explain": "あけます adalah Kelompok II, sehingga bentuk-て-nya あけて + も いいですか → あけても いいですか.",
+    "quickAnswer": "あけます Kelompok II, jadi あけて + も いいですか.",
+    "optionExplains": [
+      "SALAH: あけます Kelompok II, bentuk-て-nya あけて, bukan あけって.",
+      "SALAH: あけては membentuk larangan ～ては いけません, tidak cocok dengan いいですか.",
+      "SALAH: あきても berasal dari あきます (terbuka), bukan kata kerja yang diminta.",
+      "BENAR: あけて + も いいですか menjadi あけても いいですか."
+    ]
   },
   {
     "id": "b15-17",
@@ -527,7 +534,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "すわります (Kelompok I: り → って) menjadi すわって + も いいですか → すわっても いいですか."
+    "explain": "すわります (Kelompok I: り → って) menjadi すわって + も いいですか → すわっても いいですか.",
+    "quickAnswer": "すわります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "BENAR: すわります Kelompok I, り menjadi って, lalu + も いいですか.",
+      "SALAH: すわりても tidak mengubah り menjadi って.",
+      "SALAH: すわっては membentuk larangan, bukan permintaan izin.",
+      "SALAH: すわってもは memakai も dan は sekaligus, tidak ada pola itu."
+    ]
   },
   {
     "id": "b15-18",
@@ -592,7 +606,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "たべます (Kelompok II) menjadi たべて + は いけません → たべては いけません."
+    "explain": "たべます (Kelompok II) menjadi たべて + は いけません → たべては いけません.",
+    "quickAnswer": "たべます Kelompok II, jadi たべて + は いけません.",
+    "optionExplains": [
+      "SALAH: たべても menyatakan izin, bukan larangan.",
+      "BENAR: たべて + は いけません menjadi たべては いけません.",
+      "SALAH: たべます Kelompok II tidak memakai って.",
+      "SALAH: ます tidak bisa langsung diikuti partikel は."
+    ]
   },
   {
     "id": "b15-20",
@@ -621,7 +642,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "はいります adalah Kelompok I (り → って), sehingga bentuk-て-nya はいって + は いけません → はいっては いけません."
+    "explain": "はいります adalah Kelompok I (り → って), sehingga bentuk-て-nya はいって + は いけません → はいっては いけません.",
+    "quickAnswer": "はいります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "SALAH: はいりては tidak mengubah り menjadi って.",
+      "SALAH: はいっても menyatakan izin, bukan larangan.",
+      "SALAH: はいては berasal dari はきます (memakai), bukan はいります.",
+      "BENAR: はいります Kelompok I, り menjadi って, lalu + は いけません."
+    ]
   },
   {
     "id": "b15-21",
@@ -758,7 +786,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Status pernikahan yang berlanjut sampai sekarang dinyatakan dengan けっこんして います."
+    "explain": "Status pernikahan yang berlanjut sampai sekarang dinyatakan dengan けっこんして います.",
+    "quickAnswer": "Status menikah yang berlanjut dinyatakan けっこんして います.",
+    "optionExplains": [
+      "SALAH: けっこんします berarti akan menikah, bukan status saat ini.",
+      "SALAH: けっこんして ください meminta orang lain menikah.",
+      "SALAH: けっこんします Kelompok III, bentuk-て-nya けっこんして, bukan けっこんしって.",
+      "BENAR: けっこんして います menyatakan status sudah menikah."
+    ]
   },
   {
     "id": "b15-25",
@@ -787,7 +822,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "もちます (ち → って) menjadi もって います untuk menyatakan keadaan memiliki sesuatu."
+    "explain": "もちます (ち → って) menjadi もって います untuk menyatakan keadaan memiliki sesuatu.",
+    "quickAnswer": "もちます Kelompok I, ち berubah menjadi って.",
+    "optionExplains": [
+      "BENAR: もちます Kelompok I, ち menjadi って, lalu います.",
+      "SALAH: もちて tidak mengubah ち menjadi って.",
+      "SALAH: もんで salah karena ち bukan berubah menjadi ん.",
+      "SALAH: もっていますか adalah pertanyaan, sedangkan prompt berupa pernyataan."
+    ]
   },
   {
     "id": "b15-26",
@@ -888,7 +930,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "はたらきます (き → いて) menjadi はたらいて います untuk menyatakan pekerjaan tetap."
+    "explain": "はたらきます (き → いて) menjadi はたらいて います untuk menyatakan pekerjaan tetap.",
+    "quickAnswer": "はたらきます Kelompok I, き berubah menjadi いて.",
+    "optionExplains": [
+      "SALAH: はたらきって tidak mengubah き menjadi いて.",
+      "SALAH: はたらいで salah karena き menjadi いて, bukan いで.",
+      "SALAH: はたらきて tidak mengubah き menjadi いて.",
+      "BENAR: はたらきます Kelompok I, き menjadi いて, lalu います."
+    ]
   },
   {
     "id": "b15-29",
@@ -917,7 +966,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "うります (Kelompok I: り → って) menjadi うって います untuk barang yang biasa dijual di toko."
+    "explain": "うります (Kelompok I: り → って) menjadi うって います untuk barang yang biasa dijual di toko.",
+    "quickAnswer": "うります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "BENAR: うります Kelompok I, り menjadi って, lalu います.",
+      "SALAH: うりて tidak mengubah り menjadi って.",
+      "SALAH: うんで salah karena り bukan berubah menjadi ん.",
+      "SALAH: ういて tidak mengubah り menjadi って."
+    ]
   },
   {
     "id": "b15-30",
@@ -946,7 +1002,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "つくります (Kelompok I: り → って) menjadi つくって います."
+    "explain": "つくります (Kelompok I: り → って) menjadi つくって います.",
+    "quickAnswer": "つくります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "SALAH: つくりて tidak mengubah り menjadi って.",
+      "SALAH: つくんで salah karena り bukan berubah menjadi ん.",
+      "BENAR: つくります Kelompok I, り menjadi って, lalu います.",
+      "SALAH: つくいて tidak mengubah り menjadi って."
+    ]
   },
   {
     "id": "b15-31",
@@ -975,7 +1038,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "けんきゅうします (Kelompok III) menjadi けんきゅうして います (sedang/tengah meneliti)."
+    "explain": "けんきゅうします (Kelompok III) menjadi けんきゅうして います (sedang/tengah meneliti).",
+    "quickAnswer": "けんきゅうします Kelompok III, jadi けんきゅうして います.",
+    "optionExplains": [
+      "SALAH: けんきゅうしって salah karena します menjadi して, bukan しって.",
+      "BENAR: けんきゅうします Kelompok III menjadi けんきゅうして います.",
+      "SALAH: けんきゅうしまして います tidak dipakai dalam pola ～て います.",
+      "SALAH: けんきゅうすて bukan bentuk-て dari けんきゅうします."
+    ]
   },
   {
     "id": "b15-32",
@@ -1004,7 +1074,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "おしえます (Kelompok II) menjadi おしえて います untuk menyatakan profesi sebagai pengajar."
+    "explain": "おしえます (Kelompok II) menjadi おしえて います untuk menyatakan profesi sebagai pengajar.",
+    "quickAnswer": "おしえます Kelompok II, jadi おしえて います.",
+    "optionExplains": [
+      "BENAR: おしえます Kelompok II, cukup buang ます lalu tambah て います.",
+      "SALAH: おしえって salah karena Kelompok II tidak memakai って.",
+      "SALAH: おして berasal dari おします (menekan), bukan おしえます.",
+      "SALAH: おしえます います memakai ます dua kali, tidak valid."
+    ]
   },
   {
     "id": "b15-33",
@@ -1069,7 +1146,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "かえります (Kelompok I: り → って) menjadi かえって + も いいですか → いま かえっても いいですか."
+    "explain": "かえります (Kelompok I: り → って) menjadi かえって + も いいですか → いま かえっても いいですか.",
+    "quickAnswer": "かえります Kelompok I, り menjadi って + も いいですか.",
+    "optionExplains": [
+      "SALAH: かえっては いけませんか menanyakan larangan, bukan meminta izin.",
+      "SALAH: かえって ください meminta orang pulang, bukan minta izin.",
+      "BENAR: かえります Kelompok I, り menjadi って, lalu + も いいですか.",
+      "SALAH: かえりても tidak mengubah り menjadi って."
+    ]
   },
   {
     "id": "b15-35",
@@ -1098,7 +1182,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "くるまを とめます (Kelompok II) menjadi とめて + は いけません → えきの まえに くるまを とめては いけません."
+    "explain": "くるまを とめます (Kelompok II) menjadi とめて + は いけません → えきの まえに くるまを とめては いけません.",
+    "quickAnswer": "とめます Kelompok II, jadi とめて + は いけません.",
+    "optionExplains": [
+      "SALAH: とめても いいです justru memberi izin memarkir.",
+      "BENAR: とめます Kelompok II, とめて + は いけません menyatakan larangan.",
+      "SALAH: とまっては berasal dari とまります (berhenti), bukan とめます.",
+      "SALAH: とめっては salah karena Kelompok II tidak memakai って."
+    ]
   },
   {
     "id": "b15-36",
@@ -1127,7 +1218,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "Tempat tinggal tetap memakai partikel に dan bentuk keadaan すんで います → ジャカルタに すんで います."
+    "explain": "Tempat tinggal tetap memakai partikel に dan bentuk keadaan すんで います → ジャカルタに すんで います.",
+    "quickAnswer": "Tempat tinggal memakai に + すんで います.",
+    "optionExplains": [
+      "BENAR: すんで います menyatakan keadaan tinggal, dan tempatnya memakai に.",
+      "SALAH: で dipakai untuk lokasi aksi, bukan tempat tinggal tetap.",
+      "SALAH: すみます berarti akan tinggal, bukan keadaan sekarang.",
+      "SALAH: を menandai objek, tidak dipakai untuk tempat tinggal."
+    ]
   },
   {
     "id": "b15-37",
@@ -1156,7 +1254,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Mengenal seseorang memakai objek を + しって いますか → きむらさんを しって いますか."
+    "explain": "Mengenal seseorang memakai objek を + しって いますか → きむらさんを しって いますか.",
+    "quickAnswer": "Mengenal seseorang: を + しって いますか.",
+    "optionExplains": [
+      "SALAH: しりますか bukan bentuk lazim untuk menanyakan apakah sudah mengenal.",
+      "SALAH: に しって いますか salah partikel; objek yang dikenal memakai を.",
+      "SALAH: おもいだしますか berarti ingat kembali, bukan mengenal.",
+      "BENAR: きむらさんを しって いますか berarti apakah Anda mengenal Sdr. Kimura."
+    ]
   },
   {
     "id": "b15-38",
@@ -1185,7 +1290,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "かりても いいですか adalah bentuk meminta izin dari かります (meminjam)."
+    "explain": "かりても いいですか adalah bentuk meminta izin dari かります (meminjam).",
+    "quickAnswer": "かりても いいですか berarti bolehkah saya meminjam.",
+    "optionExplains": [
+      "SALAH: tidak boleh meminjam adalah かりては いけません.",
+      "SALAH: tolong pinjamkan adalah かして ください.",
+      "BENAR: かりても いいですか meminta izin untuk meminjam.",
+      "SALAH: apakah Anda mempunyai kamus adalah じしょを もって いますか."
+    ]
   },
   {
     "id": "b15-39",
@@ -1214,7 +1326,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "V-ては いけません menyatakan larangan: Tidak boleh makan di sini."
+    "explain": "V-ては いけません menyatakan larangan: Tidak boleh makan di sini.",
+    "quickAnswer": "たべては いけません menyatakan larangan makan.",
+    "optionExplains": [
+      "SALAH: boleh makan adalah たべても いいです.",
+      "BENAR: ～ては いけません berarti tidak boleh makan di sini.",
+      "SALAH: sedang makan adalah たべて います.",
+      "SALAH: tolong makan adalah たべて ください."
+    ]
   },
   {
     "id": "b15-40",
@@ -1243,7 +1362,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "おとうと = adik laki-laki, はたらいて います = bekerja (pekerjaan tetap saat ini)."
+    "explain": "おとうと = adik laki-laki, はたらいて います = bekerja (pekerjaan tetap saat ini).",
+    "quickAnswer": "おとうと = adik laki-laki, はたらいて います = bekerja.",
+    "optionExplains": [
+      "BENAR: おとうと adalah adik laki-laki dan はたらいて います menyatakan pekerjaan tetap.",
+      "SALAH: すんで います berarti tinggal, bukan bekerja.",
+      "SALAH: kakak laki-laki adalah あに, bukan おとうと.",
+      "SALAH: mencari perusahaan adalah かいしゃを さがして います, tidak ada di kalimat."
+    ]
   },
   {
     "id": "b15-41",
@@ -1272,7 +1398,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "しりません adalah bentuk negatif dari しっています (tahu), yang berarti tidak tahu."
+    "explain": "しりません adalah bentuk negatif dari しっています (tahu), yang berarti tidak tahu.",
+    "quickAnswer": "しりません adalah bentuk negatif dari しって います (tahu).",
+    "optionExplains": [
+      "SALAH: tidak ingat adalah おもいだせません, bukan しりません.",
+      "SALAH: tidak tinggal adalah すんで いません.",
+      "SALAH: tidak boleh menulis adalah かいては いけません.",
+      "BENAR: しりません berarti tidak tahu alamatnya."
+    ]
   },
   {
     "id": "b15-42",
@@ -1301,7 +1434,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "せんもん = bidang keahlian, けいざい = ekonomi, とくに = khususnya, けんきゅうして います = meneliti."
+    "explain": "せんもん = bidang keahlian, けいざい = ekonomi, とくに = khususnya, けんきゅうして います = meneliti.",
+    "quickAnswer": "せんもん = bidang keahlian, けんきゅうして います = sedang meneliti.",
+    "optionExplains": [
+      "BUKAN KUNCI: kalimat tidak menyebut mencari pekerjaan.",
+      "BUKAN KUNCI: tidak ada keterangan mengajar bahasa di SMA.",
+      "KUNCI: せんもん adalah ekonomi dan pembicara meneliti ekonomi Asia.",
+      "BUKAN KUNCI: けんきゅうして います justru menunjukkan pembicara meneliti, bukan belum tahu."
+    ]
   },
   {
     "id": "b15-43",
@@ -1330,7 +1470,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk mengizinkan pertanyaan ～ても いいですか, jawaban yang sopan dan alami adalah 「ええ、いいですよ。どうぞ。」."
+    "explain": "Untuk mengizinkan pertanyaan ～ても いいですか, jawaban yang sopan dan alami adalah 「ええ、いいですよ。どうぞ。」.",
+    "quickAnswer": "Untuk mengizinkan, jawab ええ、いいですよ。どうぞ。",
+    "optionExplains": [
+      "SALAH: いいえ、すわりません menolak, bukan mengizinkan.",
+      "BENAR: ええ、いいですよ。どうぞ。 adalah izin yang ramah.",
+      "SALAH: ええ + すわっては いけません bertentangan: setuju tetapi melarang.",
+      "SALAH: しりません berarti tidak tahu, tidak menjawab permintaan izin."
+    ]
   },
   {
     "id": "b15-44",
@@ -1359,7 +1506,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "Saat menolak permintaan izin secara halus dan sopan, orang Jepang sering menggunakan 「すみません、ちょっと……」 (Maaf, agak sulit/kurang memungkinkan...)."
+    "explain": "Saat menolak permintaan izin secara halus dan sopan, orang Jepang sering menggunakan 「すみません、ちょっと……」 (Maaf, agak sulit/kurang memungkinkan...).",
+    "quickAnswer": "Penolakan izin secara halus memakai ちょっと…….",
+    "optionExplains": [
+      "BENAR: すみません、ちょっと…… menolak dengan halus.",
+      "SALAH: いいですよ justru mengizinkan.",
+      "SALAH: どうぞ justru mempersilakan.",
+      "SALAH: しりません tidak relevan dengan permintaan izin."
+    ]
   },
   {
     "id": "b15-45",
@@ -1424,7 +1578,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "おきます yang berarti 'meletakkan' (置[お]きます) adalah Kelompok I, jadi bentuk-て-nya adalah おいて (き → いて). Sedangkan おきて berasal dari おきます (bangun tidur, Kelompok II)."
+    "explain": "おきます yang berarti 'meletakkan' (置[お]きます) adalah Kelompok I, jadi bentuk-て-nya adalah おいて (き → いて). Sedangkan おきて berasal dari おきます (bangun tidur, Kelompok II).",
+    "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて.",
+    "optionExplains": [
+      "SALAH: おきて berasal dari おきます (bangun tidur) Kelompok II.",
+      "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて.",
+      "SALAH: おって bukan bentuk-て dari おきます.",
+      "SALAH: おいで bukan bentuk-て yang diminta."
+    ]
   },
   {
     "id": "b15-47",
@@ -1525,7 +1686,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Jika belum menikah, dapat dijawab dengan 「いいえ、けっこんして いません」 atau 「いいえ、まだ どくしんです」 (masih lajang)."
+    "explain": "Jika belum menikah, dapat dijawab dengan 「いいえ、けっこんして いません」 atau 「いいえ、まだ どくしんです」 (masih lajang).",
+    "quickAnswer": "Belum menikah dapat dijawab まだ どくしんです.",
+    "optionExplains": [
+      "SALAH: せんもんです berarti bidang keahlian, tidak menjawab status pernikahan.",
+      "SALAH: しりょうです berarti dokumen, tidak relevan.",
+      "SALAH: けっこんします berarti akan menikah, tidak cocok dengan まだ.",
+      "BENAR: どくしんです berarti masih lajang, sejalan dengan まだ."
+    ]
   },
   {
     "id": "b15-50",
@@ -1554,7 +1722,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menjawab 「いいえ」 terhadap pertanyaan izin ～ても いいですか dan melarangnya, gunakan V-ては いけません → コピーしては いけません."
+    "explain": "Untuk menjawab 「いいえ」 terhadap pertanyaan izin ～ても いいですか dan melarangnya, gunakan V-ては いけません → コピーしては いけません.",
+    "quickAnswer": "Menolak izin dengan いいえ memakai ～ては いけません.",
+    "optionExplains": [
+      "SALAH: コピーしても いいです justru mengizinkan.",
+      "BENAR: コピーしては いけません melarang memfotokopi.",
+      "SALAH: コピーして ください justru meminta memfotokopi.",
+      "SALAH: コピーして います menyatakan sedang memfotokopi."
+    ]
   },
   {
     "id": "b15-51",
@@ -1670,7 +1845,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "すみます (Kelompok I berakhiran -み → んで) menjadi すんで います, dan しやくしょ (市役所[しやくしょ]) berarti kantor balai kota."
+    "explain": "すみます (Kelompok I berakhiran -み → んで) menjadi すんで います, dan しやくしょ (市役所[しやくしょ]) berarti kantor balai kota.",
+    "quickAnswer": "すみます Kelompok I, み berubah menjadi んで.",
+    "optionExplains": [
+      "BENAR: すみます Kelompok I, み menjadi んで, lalu います.",
+      "SALAH: すって berasal dari すいます (merokok), bukan すみます.",
+      "SALAH: すいて berasal dari すきます (kosong), bukan すみます.",
+      "SALAH: すみて tidak mengubah み menjadi んで."
+    ]
   },
   {
     "id": "b15-55",
@@ -1757,7 +1939,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "みます (Kelompok II) menjadi みて + も いいですか = みても いいですか (Bolehkah melihat jadwal ini?)."
+    "explain": "みます (Kelompok II) menjadi みて + も いいですか = みても いいですか (Bolehkah melihat jadwal ini?).",
+    "quickAnswer": "みます Kelompok II, jadi みて + も いいですか.",
+    "optionExplains": [
+      "SALAH: みては membentuk larangan, bukan permintaan izin.",
+      "SALAH: みっても salah karena Kelompok II tidak memakai って.",
+      "SALAH: みますも tidak valid; ます tidak langsung diikuti も.",
+      "BENAR: みます Kelompok II, みて + も いいですか."
+    ]
   },
   {
     "id": "b15-58",
@@ -1786,7 +1975,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "けします (Kelompok I: し → して) menjadi けして + も いいですか = けしても いいですか."
+    "explain": "けします (Kelompok I: し → して) menjadi けして + も いいですか = けしても いいですか.",
+    "quickAnswer": "けします Kelompok I, し berubah menjadi して.",
+    "optionExplains": [
+      "SALAH: けしては membentuk larangan, bukan permintaan izin.",
+      "BENAR: けします Kelompok I, し menjadi して, lalu + も いいですか.",
+      "SALAH: けっても salah karena し menjadi して, bukan って.",
+      "SALAH: けいては bukan bentuk-て dari けします."
+    ]
   },
   {
     "id": "b15-59",
@@ -1815,7 +2011,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "かきます (Kelompok I: き → いて) menjadi かいて + も いいですか = かいても いいですか."
+    "explain": "かきます (Kelompok I: き → いて) menjadi かいて + も いいですか = かいても いいですか.",
+    "quickAnswer": "かきます Kelompok I, き berubah menjadi いて.",
+    "optionExplains": [
+      "SALAH: かいては membentuk larangan, bukan permintaan izin.",
+      "SALAH: かっても salah karena き menjadi いて, bukan って.",
+      "BENAR: かきます Kelompok I, き menjadi いて, lalu + も いいですか.",
+      "SALAH: かきても tidak mengubah き menjadi いて."
+    ]
   },
   {
     "id": "b15-60",
@@ -1844,7 +2047,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "やすみます (Kelompok I: み → んで) menjadi やすんで + も いいですか = やすんでも いいですか."
+    "explain": "やすみます (Kelompok I: み → んで) menjadi やすんで + も いいですか = やすんでも いいですか.",
+    "quickAnswer": "やすみます Kelompok I, み berubah menjadi んで.",
+    "optionExplains": [
+      "BENAR: やすみます Kelompok I, み menjadi んで, lalu + も いいですか.",
+      "SALAH: やすみても tidak mengubah み menjadi んで.",
+      "SALAH: やすんでは membentuk larangan, bukan permintaan izin.",
+      "SALAH: やすっても salah karena み menjadi んで, bukan って."
+    ]
   },
   {
     "id": "b15-61",
@@ -1873,7 +2083,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "おきます (meletakkan, Kelompok I: き → いて) menjadi おいて + も いいですか = おいても いいですか."
+    "explain": "おきます (meletakkan, Kelompok I: き → いて) menjadi おいて + も いいですか = おいても いいですか.",
+    "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて + も.",
+    "optionExplains": [
+      "SALAH: おきても tidak mengubah き menjadi いて.",
+      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "SALAH: おいては membentuk larangan, bukan permintaan izin.",
+      "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + も いいですか."
+    ]
   },
   {
     "id": "b15-62",
@@ -1902,7 +2119,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "でんわを かけます (Kelompok II) menjadi かけて + も いいですか = かけても いいですか."
+    "explain": "でんわを かけます (Kelompok II) menjadi かけて + も いいですか = かけても いいですか.",
+    "quickAnswer": "かけます Kelompok II, jadi かけても いいですか.",
+    "optionExplains": [
+      "SALAH: かけては membentuk larangan, bukan permintaan izin.",
+      "BENAR: かけます Kelompok II, かけて + も いいですか.",
+      "SALAH: かけっても salah karena Kelompok II tidak memakai って.",
+      "SALAH: かかっても berasal dari かかります (membutuhkan waktu), bukan かけます."
+    ]
   },
   {
     "id": "b15-63",
@@ -1931,7 +2155,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "はいります (Kelompok I: り → って) menjadi はいって + も いいですか = はいっても いいですか."
+    "explain": "はいります (Kelompok I: り → って) menjadi はいって + も いいですか = はいっても いいですか.",
+    "quickAnswer": "はいります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "SALAH: はいりても tidak mengubah り menjadi って.",
+      "SALAH: はいっては membentuk larangan, bukan permintaan izin.",
+      "BENAR: はいります Kelompok I, り menjadi って, lalu + も いいですか.",
+      "SALAH: はいても berasal dari はきます (memakai), bukan はいります."
+    ]
   },
   {
     "id": "b15-64",
@@ -1960,7 +2191,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "すわります (Kelompok I: り → って) menjadi すわって + は いけません = すわっては いけません."
+    "explain": "すわります (Kelompok I: り → って) menjadi すわって + は いけません = すわっては いけません.",
+    "quickAnswer": "すわります Kelompok I, り menjadi って + は いけません.",
+    "optionExplains": [
+      "BENAR: すわります Kelompok I, り menjadi って, lalu + は いけません.",
+      "SALAH: すわっても menyatakan izin, bukan larangan.",
+      "SALAH: すわりては tidak mengubah り menjadi って.",
+      "SALAH: すわいては bukan bentuk-て dari すわります."
+    ]
   },
   {
     "id": "b15-65",
@@ -1989,7 +2227,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "のみます (Kelompok I: み → んで) menjadi のんで + は いけません = のんでは いけません."
+    "explain": "のみます (Kelompok I: み → んで) menjadi のんで + は いけません = のんでは いけません.",
+    "quickAnswer": "のみます Kelompok I, み berubah menjadi んで.",
+    "optionExplains": [
+      "SALAH: のみては tidak mengubah み menjadi んで.",
+      "SALAH: のんでも menyatakan izin, bukan larangan.",
+      "SALAH: のっては salah karena み menjadi んで, bukan って.",
+      "BENAR: のみます Kelompok I, み menjadi んで, lalu + は いけません."
+    ]
   },
   {
     "id": "b15-66",
@@ -2018,7 +2263,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "はなします (Kelompok I: し → して) menjadi はなして + は いけません = はなしては いけません."
+    "explain": "はなします (Kelompok I: し → して) menjadi はなして + は いけません = はなしては いけません.",
+    "quickAnswer": "はなします Kelompok I, し berubah menjadi して.",
+    "optionExplains": [
+      "SALAH: はなしても menyatakan izin, bukan larangan.",
+      "BENAR: はなします Kelompok I, し menjadi して, lalu + は いけません.",
+      "SALAH: はなっては salah karena し menjadi して, bukan って.",
+      "SALAH: はないては bukan bentuk-て dari はなします."
+    ]
   },
   {
     "id": "b15-67",
@@ -2047,7 +2299,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "あけます (Kelompok II) menjadi あけて + は いけません = あけては いけません."
+    "explain": "あけます (Kelompok II) menjadi あけて + は いけません = あけては いけません.",
+    "quickAnswer": "あけます Kelompok II, jadi あけて + は いけません.",
+    "optionExplains": [
+      "SALAH: あけても menyatakan izin, bukan larangan.",
+      "SALAH: あけっては salah karena Kelompok II tidak memakai って.",
+      "BENAR: あけます Kelompok II, あけて + は いけません.",
+      "SALAH: あいては berasal dari あきます (terbuka), bukan あけます."
+    ]
   },
   {
     "id": "b15-68",
@@ -2076,7 +2335,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "つかいます (Kelompok I: い → って) menjadi つかって + は いけません = つかっては いけません."
+    "explain": "つかいます (Kelompok I: い → って) menjadi つかって + は いけません = つかっては いけません.",
+    "quickAnswer": "つかいます Kelompok I, い berubah menjadi って.",
+    "optionExplains": [
+      "BENAR: つかいます Kelompok I, い menjadi って, lalu + は いけません.",
+      "SALAH: つかいては tidak mengubah い menjadi って.",
+      "SALAH: つかっても menyatakan izin, bukan larangan.",
+      "SALAH: つかては kurang bunyi っ sehingga salah."
+    ]
   },
   {
     "id": "b15-69",
@@ -2105,7 +2371,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "おきます (meletakkan, Kelompok I: き → いて) menjadi おいて + は いけません = おいては いけません."
+    "explain": "おきます (meletakkan, Kelompok I: き → いて) menjadi おいて + は いけません = おいては いけません.",
+    "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて + は.",
+    "optionExplains": [
+      "SALAH: おきては berasal dari おきます (bangun tidur) Kelompok II.",
+      "SALAH: おいても menyatakan izin, bukan larangan.",
+      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + は いけません."
+    ]
   },
   {
     "id": "b15-70",
@@ -2134,7 +2407,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "でます (Kelompok II) menjadi でて + は いけません = でては いけません."
+    "explain": "でます (Kelompok II) menjadi でて + は いけません = でては いけません.",
+    "quickAnswer": "でます Kelompok II, jadi でて + は いけません.",
+    "optionExplains": [
+      "SALAH: でても menyatakan izin, bukan larangan.",
+      "BENAR: でます Kelompok II, でて + は いけません.",
+      "SALAH: でっては salah karena Kelompok II tidak memakai って.",
+      "SALAH: でいては bukan bentuk-て dari でます."
+    ]
   },
   {
     "id": "b15-71",
@@ -2163,7 +2443,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "すみます (Kelompok I: み → んで) menjadi すんで います untuk menyatakan tempat tinggal saat ini."
+    "explain": "すみます (Kelompok I: み → んで) menjadi すんで います untuk menyatakan tempat tinggal saat ini.",
+    "quickAnswer": "すみます Kelompok I, jadi すんで います.",
+    "optionExplains": [
+      "SALAH: すみって salah; すみます bukan Kelompok I berakhiran り.",
+      "SALAH: すみて tidak mengubah み menjadi んで.",
+      "BENAR: すみます Kelompok I, み menjadi んで, lalu います.",
+      "SALAH: すんで あります tidak dipakai untuk menyatakan tempat tinggal."
+    ]
   },
   {
     "id": "b15-72",
@@ -2192,7 +2479,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "もちます (ち → って) menjadi もって います untuk menanyakan apakah seseorang memiliki suatu barang."
+    "explain": "もちます (ち → って) menjadi もって います untuk menanyakan apakah seseorang memiliki suatu barang.",
+    "quickAnswer": "もちます Kelompok I, ち berubah menjadi って.",
+    "optionExplains": [
+      "BENAR: もちます Kelompok I, ち menjadi って, lalu います.",
+      "SALAH: もちて tidak mengubah ち menjadi って.",
+      "SALAH: もいて bukan bentuk-て dari もちます.",
+      "SALAH: もんで salah karena ち bukan berubah menjadi ん."
+    ]
   },
   {
     "id": "b15-73",
@@ -2221,7 +2515,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Status pernikahan dinyatakan dengan けっこんして います (sudah menikah)."
+    "explain": "Status pernikahan dinyatakan dengan けっこんして います (sudah menikah).",
+    "quickAnswer": "Status menikah ditanyakan けっこんして いますか.",
+    "optionExplains": [
+      "SALAH: けっこんしって salah; します menjadi して, bukan しって.",
+      "SALAH: けっこんして ください meminta orang menikah.",
+      "SALAH: けっこんしまして います tidak dipakai dalam pola ini.",
+      "BENAR: けっこんして いますか menanyakan status sudah menikah."
+    ]
   },
   {
     "id": "b15-74",
@@ -2250,7 +2551,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Status けっこんして います dinegasikan menjadi けっこんして いません (belum menikah)."
+    "explain": "Status けっこんして います dinegasikan menjadi けっこんして いません (belum menikah).",
+    "quickAnswer": "Negatif dari けっこんして います adalah けっこんして いません.",
+    "optionExplains": [
+      "SALAH: けっこんしません berarti tidak akan menikah, bukan negasi status.",
+      "BENAR: けっこんして いません berarti belum menikah.",
+      "SALAH: けっこんして ありません bukan bentuk negatif yang valid.",
+      "SALAH: しりません berarti tidak tahu, tidak menjawab status pernikahan."
+    ]
   },
   {
     "id": "b15-75",
@@ -2308,7 +2616,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif dari しって います wajib memakai しりません, bukan しって いません."
+    "explain": "Bentuk negatif dari しって います wajib memakai しりません, bukan しって いません.",
+    "quickAnswer": "Bentuk negatif dari しって います adalah しりません.",
+    "optionExplains": [
+      "BENAR: しりません adalah bentuk negatif khusus dari しって います.",
+      "SALAH: しって いません salah; bentuk negatifnya wajib しりません.",
+      "SALAH: しって ありません bukan bentuk negatif yang valid.",
+      "SALAH: しりて いません salah konjugasi."
+    ]
   },
   {
     "id": "b15-77",
@@ -2337,7 +2652,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "うります (Kelompok I: り → って) menjadi うって います untuk menyatakan barang yang biasa dijual."
+    "explain": "うります (Kelompok I: り → って) menjadi うって います untuk menyatakan barang yang biasa dijual.",
+    "quickAnswer": "うります Kelompok I, り berubah menjadi って.",
+    "optionExplains": [
+      "SALAH: うりて tidak mengubah り menjadi って.",
+      "SALAH: うんで salah karena り bukan berubah menjadi ん.",
+      "SALAH: ういて tidak mengubah り menjadi って.",
+      "BENAR: うります Kelompok I, り menjadi って, lalu います."
+    ]
   },
   {
     "id": "b15-78",
@@ -2366,7 +2688,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "つくります (Kelompok I: り → って) menjadi つくって います."
+    "explain": "つくります (Kelompok I: り → って) menjadi つくって います.",
+    "quickAnswer": "つくります Kelompok I, jadi つくって います.",
+    "optionExplains": [
+      "SALAH: つくりて tidak mengubah り menjadi って.",
+      "BENAR: つくります Kelompok I, り menjadi って, lalu います.",
+      "SALAH: つくんで salah karena り bukan berubah menjadi ん.",
+      "SALAH: つくいて tidak mengubah り menjadi って."
+    ]
   },
   {
     "id": "b15-79",
@@ -2395,7 +2724,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "はたらきます (Kelompok I: き → いて) menjadi はたらいて います."
+    "explain": "はたらきます (Kelompok I: き → いて) menjadi はたらいて います.",
+    "quickAnswer": "はたらきます Kelompok I, き berubah menjadi いて.",
+    "optionExplains": [
+      "SALAH: はたらきて tidak mengubah き menjadi いて.",
+      "SALAH: はたらって salah karena き menjadi いて, bukan って.",
+      "BENAR: はたらきます Kelompok I, き menjadi いて, lalu います.",
+      "SALAH: はたらいで salah karena き menjadi いて, bukan いで."
+    ]
   },
   {
     "id": "b15-80",
@@ -2424,7 +2760,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "おしえます (Kelompok II) menjadi おしえて います."
+    "explain": "おしえます (Kelompok II) menjadi おしえて います.",
+    "quickAnswer": "おしえます Kelompok II, jadi おしえて います.",
+    "optionExplains": [
+      "BENAR: おしえます Kelompok II, おしえて + います.",
+      "SALAH: おしえって salah karena Kelompok II tidak memakai って.",
+      "SALAH: おして berasal dari おします (menekan), bukan おしえます.",
+      "SALAH: おしえます います memakai ます dua kali, tidak valid."
+    ]
   },
   {
     "id": "b15-81",
@@ -2453,7 +2796,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "べんきょうします (Kelompok III) menjadi べんきょうして います (sedang kuliah/menempuh studi ekonomi)."
+    "explain": "べんきょうします (Kelompok III) menjadi べんきょうして います (sedang kuliah/menempuh studi ekonomi).",
+    "quickAnswer": "べんきょうします Kelompok III, jadi べんきょうして います.",
+    "optionExplains": [
+      "SALAH: べんきょうしって salah; します menjadi して, bukan しって.",
+      "SALAH: べんきょうすて bukan bentuk-て dari べんきょうします.",
+      "SALAH: べんきょうしまして います tidak dipakai dalam pola ini.",
+      "BENAR: べんきょうします Kelompok III, べんきょうして います."
+    ]
   },
   {
     "id": "b15-82",
@@ -2482,7 +2832,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "Hal atau tempat yang diketahui/dikenal dengan しって います ditandai partikel を (にっぽんばしを しって いますか)."
+    "explain": "Hal atau tempat yang diketahui/dikenal dengan しって います ditandai partikel を (にっぽんばしを しって いますか).",
+    "quickAnswer": "Objek yang dikenal dengan しって います ditandai partikel を.",
+    "optionExplains": [
+      "SALAH: に menandai tempat, waktu, atau tujuan.",
+      "BENAR: を menandai objek yang diketahui atau dikenal.",
+      "SALAH: が menandai subjek, bukan objek yang dikenal.",
+      "SALAH: で menandai lokasi aksi."
+    ]
   },
   {
     "id": "b15-83",
@@ -2511,7 +2868,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "Berbeda dengan すんでいます (yang memakai に), lokasi melakukan pekerjaan はたらいています memakai partikel で."
+    "explain": "Berbeda dengan すんでいます (yang memakai に), lokasi melakukan pekerjaan はたらいています memakai partikel で.",
+    "quickAnswer": "Lokasi aksi はたらいて います memakai partikel で.",
+    "optionExplains": [
+      "SALAH: に dipakai untuk tempat tinggal すんで います.",
+      "SALAH: を menandai objek.",
+      "BENAR: で menandai lokasi tempat melakukan pekerjaan.",
+      "SALAH: へ menandai arah, bukan lokasi aksi."
+    ]
   },
   {
     "id": "b15-84",
@@ -2540,7 +2904,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "いらっしゃいます adalah bentuk hormat dari います, sehingga tempat keberadaan ditandai dengan partikel に."
+    "explain": "いらっしゃいます adalah bentuk hormat dari います, sehingga tempat keberadaan ditandai dengan partikel に.",
+    "quickAnswer": "いらっしゃいます adalah bentuk hormat います, tempatnya memakai に.",
+    "optionExplains": [
+      "BENAR: に menandai tempat keberadaan untuk いらっしゃいます.",
+      "SALAH: で menandai lokasi aksi, bukan keberadaan.",
+      "SALAH: を menandai objek.",
+      "SALAH: が menandai subjek."
+    ]
   },
   {
     "id": "b15-85",
@@ -2569,7 +2940,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "「しって いません」 salah karena bentuk negatif dari しって います wajib memakai しりません."
+    "explain": "「しって いません」 salah karena bentuk negatif dari しって います wajib memakai しりません.",
+    "quickAnswer": "Yang salah adalah しって いません; negatifnya しりません.",
+    "optionExplains": [
+      "BUKAN KUNCI: もって いません adalah negatif yang benar dari もって います.",
+      "BUKAN KUNCI: けっこんして いません adalah negatif yang benar dari けっこんして います.",
+      "BUKAN KUNCI: しりません adalah bentuk negatif yang benar.",
+      "KUNCI: しって いません salah; bentuk negatif しって います adalah しりません."
+    ]
   },
   {
     "id": "b15-86",
@@ -2634,7 +3012,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "おきます (meletakkan) termasuk Kelompok I, jadi bentuk-て-nya おいて → おいては いけません (Tidak boleh meletakkan)."
+    "explain": "おきます (meletakkan) termasuk Kelompok I, jadi bentuk-て-nya おいて → おいては いけません (Tidak boleh meletakkan).",
+    "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて + は いけません.",
+    "optionExplains": [
+      "SALAH: おきては berasal dari おきます (bangun tidur) Kelompok II.",
+      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + は いけません.",
+      "SALAH: おいても menyatakan izin, bukan larangan."
+    ]
   },
   {
     "id": "b15-88",
@@ -2663,7 +3048,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "つけます (menyalakan, Kelompok II) menjadi つけて + も いいですか = つけても いいですか."
+    "explain": "つけます (menyalakan, Kelompok II) menjadi つけて + も いいですか = つけても いいですか.",
+    "quickAnswer": "つけます Kelompok II, jadi つけても いいですか.",
+    "optionExplains": [
+      "BENAR: つけます Kelompok II, つけて + も いいですか.",
+      "SALAH: つけては いけませんか menanyakan larangan, bukan meminta izin.",
+      "SALAH: つけって ください salah konjugasi.",
+      "SALAH: ついて いますか berasal dari つきます (menyala), bukan つけます."
+    ]
   },
   {
     "id": "b15-89",
@@ -2692,7 +3084,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Lokasi aksi merokok memakai partikel で (この へやで), dan すいます → すって + は いけません = すっては いけません."
+    "explain": "Lokasi aksi merokok memakai partikel で (この へやで), dan すいます → すって + は いけません = すっては いけません.",
+    "quickAnswer": "Lokasi merokok memakai で, dan すいます menjadi すって.",
+    "optionExplains": [
+      "SALAH: すっても いいです justru memberi izin merokok.",
+      "SALAH: すいては berasal dari すきます (kosong), bukan すいます.",
+      "SALAH: この へやに salah partikel; lokasi aksi memakai で.",
+      "BENAR: この へやで + すっては いけません menyatakan larangan merokok."
+    ]
   },
   {
     "id": "b15-90",
@@ -2721,7 +3120,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "'Bersama keluarga' menggunakan と (かぞくと), dan tempat tinggal memakai partikel に + すんで います."
+    "explain": "'Bersama keluarga' menggunakan と (かぞくと), dan tempat tinggal memakai partikel に + すんで います.",
+    "quickAnswer": "Bersama keluarga = かぞくと, tempat tinggal memakai に.",
+    "optionExplains": [
+      "SALAH: インドネシアで salah partikel untuk tempat tinggal.",
+      "SALAH: かぞくに dan を salah; bersama keluarga memakai と.",
+      "BENAR: かぞくと + インドネシアに + すんで います.",
+      "SALAH: すみます berarti akan tinggal, bukan keadaan sekarang."
+    ]
   },
   {
     "id": "b15-91",
@@ -2750,7 +3156,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "しやくしょ = balai kota, dan bentuk negatif 'tidak tahu' wajib menggunakan しりません."
+    "explain": "しやくしょ = balai kota, dan bentuk negatif 'tidak tahu' wajib menggunakan しりません.",
+    "quickAnswer": "Tidak tahu wajib memakai しりません.",
+    "optionExplains": [
+      "SALAH: しって いません salah; negatif しって います adalah しりません.",
+      "BENAR: しりません berarti tidak tahu nomor telepon.",
+      "SALAH: おもいだします berarti ingat kembali, bukan tidak tahu.",
+      "SALAH: もって いません berarti tidak memiliki, bukan tidak tahu."
+    ]
   },
   {
     "id": "b15-92",
@@ -2779,7 +3192,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "とめても いいですか adalah bentuk meminta izin dari くるまを とめます (memarkir mobil)."
+    "explain": "とめても いいですか adalah bentuk meminta izin dari くるまを とめます (memarkir mobil).",
+    "quickAnswer": "とめても いいですか berarti bolehkah saya memarkir.",
+    "optionExplains": [
+      "BENAR: とめても いいですか meminta izin memarkir mobil.",
+      "SALAH: tidak boleh memarkir adalah とめては いけません.",
+      "SALAH: tolong parkirkan adalah とめて ください.",
+      "SALAH: apakah Anda punya mobil adalah くるまを もって いますか."
+    ]
   },
   {
     "id": "b15-93",
@@ -2808,7 +3228,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "しりょう = bahan/dokumen, コピーしても いいですか = bolehkah saya memfotokopi?"
+    "explain": "しりょう = bahan/dokumen, コピーしても いいですか = bolehkah saya memfotokopi?",
+    "quickAnswer": "コピーしても いいですか berarti bolehkah saya memfotokopi.",
+    "optionExplains": [
+      "SALAH: tidak boleh memfotokopi adalah コピーしては いけません.",
+      "SALAH: tolong fotokopikan adalah コピーして ください.",
+      "SALAH: sedang memfotokopi adalah コピーして います.",
+      "BENAR: コピーしても いいですか meminta izin memfotokopi."
+    ]
   },
   {
     "id": "b15-94",
@@ -2837,7 +3264,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "つかっては いけません adalah larangan dari つかいます (memakai)."
+    "explain": "つかっては いけません adalah larangan dari つかいます (memakai).",
+    "quickAnswer": "つかっては いけません menyatakan larangan memakai.",
+    "optionExplains": [
+      "SALAH: boleh memakai adalah つかっても いいです.",
+      "SALAH: tidak mempunyai komputer adalah もって いません.",
+      "BENAR: つかっては いけません berarti tidak boleh memakai.",
+      "SALAH: tolong pakai adalah つかって ください."
+    ]
   },
   {
     "id": "b15-95",
@@ -2866,7 +3300,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "あに = kakak laki-laki (sendiri), しやくしょ (市役所[しやくしょ]) = kantor balai kota, はたらいて います = bekerja."
+    "explain": "あに = kakak laki-laki (sendiri), しやくしょ (市役所[しやくしょ]) = kantor balai kota, はたらいて います = bekerja.",
+    "quickAnswer": "あに = kakak laki-laki, はたらいて います = bekerja.",
+    "optionExplains": [
+      "SALAH: すんで います berarti tinggal, bukan bekerja.",
+      "BENAR: あには しやくしょで はたらいて います berarti kakak laki-laki bekerja di balai kota.",
+      "SALAH: adik laki-laki adalah おとうと, bukan あに.",
+      "SALAH: sedang belajar adalah べんきょうして います."
+    ]
   },
   {
     "id": "b15-96",
@@ -2895,7 +3336,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "どくしん = lajang/belum menikah, おおさかに すんで います = tinggal di Osaka, ソフトを つくって います = membuat software."
+    "explain": "どくしん = lajang/belum menikah, おおさかに すんで います = tinggal di Osaka, ソフトを つくって います = membuat software.",
+    "quickAnswer": "どくしん = lajang, すんで います = tinggal, つくって います = membuat.",
+    "optionExplains": [
+      "KUNCI: pembicara lajang, tinggal di Osaka, dan membuat software.",
+      "BUKAN KUNCI: どくしん dan つくって います bertentangan dengan sudah menikah dan menjual pakaian.",
+      "BUKAN KUNCI: tidak ada keterangan meneliti ekonomi atau SMA.",
+      "BUKAN KUNCI: alamat kantor tidak dibahas dalam bacaan."
+    ]
   },
   {
     "id": "b15-97",
@@ -2924,7 +3372,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menjawab di mana keluarga sendiri berada, gunakan bentuk sopan netral います (bukan いらっしゃいます): 「インドネシアに います。」."
+    "explain": "Untuk menjawab di mana keluarga sendiri berada, gunakan bentuk sopan netral います (bukan いらっしゃいます): 「インドネシアに います。」.",
+    "quickAnswer": "Untuk keluarga sendiri dipakai います: インドネシアに います.",
+    "optionExplains": [
+      "SALAH: はい、しって います menjawab tahu, bukan tempat.",
+      "SALAH: いいえ、どくしんです tidak menjawab pertanyaan tempat.",
+      "SALAH: すみません、ちょっと…… tidak relevan.",
+      "BENAR: インドネシアに います menjawab tempat keberadaan keluarga sendiri."
+    ]
   },
   {
     "id": "b15-98",
@@ -2953,7 +3408,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "Saat menolak permintaan izin dengan alasan ('karena sedang dipakai'), gunakan penolakan halus 「ちょっと……」 (agak sulit / tidak bisa saat ini...)."
+    "explain": "Saat menolak permintaan izin dengan alasan ('karena sedang dipakai'), gunakan penolakan halus 「ちょっと……」 (agak sulit / tidak bisa saat ini...).",
+    "quickAnswer": "Menolak dengan alasan memakai ちょっと…….",
+    "optionExplains": [
+      "SALAH: いいですよ justru mengizinkan.",
+      "SALAH: どうぞ justru mempersilakan.",
+      "BENAR: ちょっと…… menolak dengan halus karena sedang dipakai.",
+      "SALAH: しりません tidak relevan dengan permintaan izin."
+    ]
   },
   {
     "id": "b15-99",
@@ -3011,6 +3473,13 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola V-ては いけません selalu menyatakan larangan (tidak boleh melakukan sesuatu)."
+    "explain": "Pola V-ては いけません selalu menyatakan larangan (tidak boleh melakukan sesuatu).",
+    "quickAnswer": "～ては いけません selalu menyatakan larangan.",
+    "optionExplains": [
+      "SALAH: permintaan tolong memakai ～て ください.",
+      "SALAH: izin memakai ～ても いいです.",
+      "SALAH: keadaan sedang memakai ～て います.",
+      "BENAR: ～ては いけません menyatakan larangan keras."
+    ]
   }
 ];
