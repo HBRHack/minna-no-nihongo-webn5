@@ -440,7 +440,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata tanya なに menjadi subjek pola ほしい sehingga memakai が."
+    "explain": "Kata tanya なに menjadi subjek pola ほしい sehingga memakai が.",
+    "quickAnswer": "Kata tanya なに menjadi subjek pola ほしい, sehingga memakai が.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan subjek keinginan.",
+      "BENAR: なにが いちばん ほしいですか berarti 'apa yang paling ingin Anda miliki?'.",
+      "SALAH: へ menandai arah gerak, bukan subjek keinginan.",
+      "SALAH: を menandai objek kata kerja, tidak dipakai dengan ほしい."
+    ]
   },
   {
     "id": "b13-15",
@@ -505,7 +512,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "ともだち adalah objek dari むかえます sehingga memakai を."
+    "explain": "ともだち adalah objek dari むかえます sehingga memakai を.",
+    "quickAnswer": "ともだち adalah objek dari むかえに いきます, sehingga memakai を.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan orang yang dijemput.",
+      "SALAH: に menandai waktu atau tujuan, bukan objek penjemputan.",
+      "BENAR: ともだちを むかえに いきます berarti pergi menjemput teman.",
+      "SALAH: が menandai subjek, bukan orang yang dijemput."
+    ]
   },
   {
     "id": "b13-17",
@@ -570,7 +584,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Kegiatan tujuan べんきょう ditandai に sebelum 来[き]ました."
+    "explain": "Kegiatan tujuan べんきょう ditandai に sebelum 来[き]ました.",
+    "quickAnswer": "Kegiatan tujuan べんきょう ditandai に sebelum きました.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan tujuan kegiatan.",
+      "SALAH: を menandai objek kata kerja, bukan tujuan datang.",
+      "SALAH: へ menandai arah menuju tempat, bukan isi kegiatan.",
+      "BENAR: べんきょうに きました berarti datang untuk belajar."
+    ]
   },
   {
     "id": "b13-19",
@@ -599,7 +620,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Tempat tujuan pergerakan ditandai partikel へ."
+    "explain": "Tempat tujuan pergerakan ditandai partikel へ.",
+    "quickAnswer": "Tempat tujuan pergerakan いきたい ditandai partikel へ.",
+    "optionExplains": [
+      "SALAH: で menandai tempat berlangsungnya tindakan, bukan arah tujuan.",
+      "SALAH: を menandai objek atau tempat yang dilalui, bukan tujuan.",
+      "SALAH: が menandai subjek, bukan arah tujuan.",
+      "BENAR: どこへ いきたいですか berarti 'ingin pergi ke mana?'."
+    ]
   },
   {
     "id": "b13-20",
@@ -628,7 +656,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata benda kegiatan かいもの ditambah に untuk menyatakan tujuan."
+    "explain": "Kata benda kegiatan かいもの ditambah に untuk menyatakan tujuan.",
+    "quickAnswer": "Kata benda kegiatan かいもの ditambah に untuk menyatakan tujuan pergi.",
+    "optionExplains": [
+      "SALAH: を menandai objek kata kerja, bukan tujuan kegiatan.",
+      "SALAH: で menandai tempat atau alat, bukan tujuan.",
+      "BENAR: かいものに いきます berarti pergi untuk berbelanja.",
+      "SALAH: が menandai subjek, bukan tujuan kegiatan."
+    ]
   },
   {
     "id": "b13-21",
@@ -693,7 +728,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "のみます → のみ + たいです menjadi のみたいです."
+    "explain": "のみます → のみ + たいです menjadi のみたいです.",
+    "quickAnswer": "のみます → のみ + たいです menjadi のみたいです.",
+    "optionExplains": [
+      "SALAH: のみますたいです keliru karena ます harus dibuang lebih dulu.",
+      "SALAH: のむたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "SALAH: のみたいでした keliru karena たい membentuk lampau dengan かった.",
+      "BENAR: のみたいです berarti 'ingin minum'."
+    ]
   },
   {
     "id": "b13-23",
@@ -722,7 +764,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "いきます → いき + たいです menjadi いきたいです."
+    "explain": "いきます → いき + たいです menjadi いきたいです.",
+    "quickAnswer": "いきます → いき + たいです menjadi いきたいです.",
+    "optionExplains": [
+      "SALAH: いってたいです keliru karena いって adalah bentuk-て, bukan batang ます.",
+      "SALAH: いきますたいです keliru karena ます belum dibuang.",
+      "SALAH: いくたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "BENAR: いきたいです berarti 'ingin pergi'."
+    ]
   },
   {
     "id": "b13-24",
@@ -751,7 +800,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "かいます → かい + たいです menjadi かいたいです."
+    "explain": "かいます → かい + たいです menjadi かいたいです.",
+    "quickAnswer": "かいます → かい + たいです menjadi かいたいです.",
+    "optionExplains": [
+      "SALAH: かうたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "SALAH: かいますたいです keliru karena ます harus dibuang.",
+      "SALAH: かってたいです keliru karena かって adalah bentuk-て.",
+      "BENAR: かいたいです berarti 'ingin membeli'."
+    ]
   },
   {
     "id": "b13-25",
@@ -780,7 +836,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "あいます → あい + たいです menjadi あいたいです."
+    "explain": "あいます → あい + たいです menjadi あいたいです.",
+    "quickAnswer": "あいます → あい + たいです menjadi あいたいです.",
+    "optionExplains": [
+      "SALAH: あいますたいです keliru karena ます belum dibuang.",
+      "BENAR: あいたいです berarti 'ingin bertemu'.",
+      "SALAH: あうたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "SALAH: あってたいです keliru karena あって adalah bentuk-て."
+    ]
   },
   {
     "id": "b13-26",
@@ -809,7 +872,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "ねます → ね + たいです menjadi ねたいです."
+    "explain": "ねます → ね + たいです menjadi ねたいです.",
+    "quickAnswer": "ねます → ね + たいです menjadi ねたいです.",
+    "optionExplains": [
+      "SALAH: ねてたいです keliru karena ねて adalah bentuk-て.",
+      "BENAR: ねたいです berarti 'ingin tidur'.",
+      "SALAH: ねますたいです keliru karena ます harus dibuang.",
+      "SALAH: ねるたいです keliru karena bentuk kamus tidak dipakai sebelum たい."
+    ]
   },
   {
     "id": "b13-27",
@@ -838,7 +908,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "みます → み + たいです menjadi みたいです."
+    "explain": "みます → み + たいです menjadi みたいです.",
+    "quickAnswer": "みます → み + たいです menjadi みたいです.",
+    "optionExplains": [
+      "SALAH: みますたいです keliru karena ます belum dibuang.",
+      "BENAR: みたいです berarti 'ingin menonton'.",
+      "SALAH: みるたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "SALAH: みてたいです keliru karena みて adalah bentuk-て."
+    ]
   },
   {
     "id": "b13-28",
@@ -867,7 +944,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "します → し + たいです menjadi したいです."
+    "explain": "します → し + たいです menjadi したいです.",
+    "quickAnswer": "します → し + たいです menjadi したいです.",
+    "optionExplains": [
+      "SALAH: してたいです keliru karena して adalah bentuk-て.",
+      "SALAH: しますたいです keliru karena ます harus dibuang.",
+      "SALAH: するたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "BENAR: したいです berarti 'ingin melakukan'."
+    ]
   },
   {
     "id": "b13-29",
@@ -932,7 +1016,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "いきます → いき + たくないです menjadi いきたくないです."
+    "explain": "いきます → いき + たくないです menjadi いきたくないです.",
+    "quickAnswer": "いきます → いき + たくないです menjadi いきたくないです.",
+    "optionExplains": [
+      "BENAR: いきたくないです berarti 'tidak ingin pergi'.",
+      "SALAH: いきませんたいです keliru karena ません dan たい tidak digabung begitu.",
+      "SALAH: いきたいじゃありません keliru karena negatif たい memakai たくない.",
+      "SALAH: いかなくないです keliru karena itu negatif biasa, bukan negatif keinginan."
+    ]
   },
   {
     "id": "b13-31",
@@ -997,7 +1088,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "かいます → かい + たかったです menjadi かいたかったです."
+    "explain": "かいます → かい + たかったです menjadi かいたかったです.",
+    "quickAnswer": "かいます → かい + たかったです menjadi かいたかったです.",
+    "optionExplains": [
+      "BENAR: かいたかったです berarti 'dulu ingin membeli'.",
+      "SALAH: かいたいでした keliru karena lampau たい memakai かった, bukan でした.",
+      "SALAH: かいたくなかったです justru berarti 'dulu tidak ingin membeli'.",
+      "SALAH: かいましたたいです keliru karena bentuk ました dan たい tidak digabung."
+    ]
   },
   {
     "id": "b13-33",
@@ -1026,7 +1124,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "Lampau negatif たい menjadi たくなかったです."
+    "explain": "Lampau negatif たい menjadi たくなかったです.",
+    "quickAnswer": "ねます → ね + たくなかったです menjadi ねたくなかったです.",
+    "optionExplains": [
+      "BENAR: ねたくなかったです berarti 'dulu tidak ingin tidur'.",
+      "SALAH: ねませんでしたたいです keliru karena ませんでした dan たい tidak digabung.",
+      "SALAH: ねたかったじゃありません keliru karena たかった adalah bentuk positif lampau.",
+      "SALAH: ねたくないでした keliru karena negatif lampau memakai くなかったです."
+    ]
   },
   {
     "id": "b13-34",
@@ -1091,7 +1196,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "Lampau ほしい menjadi ほしかったです."
+    "explain": "Lampau ほしい menjadi ほしかったです.",
+    "quickAnswer": "ほしい adalah kata sifat-i, jadi lampaunya ほしかったです.",
+    "optionExplains": [
+      "SALAH: ほしくかったです keliru karena ほしい berubah menjadi ほしかった, bukan ほしくかった.",
+      "BENAR: ほしかったです berarti 'dulu ingin'.",
+      "SALAH: ほしかったでした keliru karena かった sudah mengandung makna lampau.",
+      "SALAH: ほしいでした keliru karena kata sifat-i tidak dilampaukan dengan でした."
+    ]
   },
   {
     "id": "b13-36",
@@ -1120,7 +1232,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Lampau negatif ほしい menjadi ほしくなかったです."
+    "explain": "Lampau negatif ほしい menjadi ほしくなかったです.",
+    "quickAnswer": "Lampau negatif ほしい adalah ほしくなかったです.",
+    "optionExplains": [
+      "SALAH: ほしかったじゃありません keliru karena ほしかった adalah bentuk positif lampau.",
+      "SALAH: ほしくなかったでした keliru karena くなかった sudah bermakna lampau.",
+      "SALAH: ほしくないでした keliru karena negatif lampau memakai くなかったです.",
+      "BENAR: ほしくなかったです berarti 'dulu tidak ingin'."
+    ]
   },
   {
     "id": "b13-37",
@@ -1149,7 +1268,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "N が ほしいです menyatakan keinginan memiliki kamera baru."
+    "explain": "N が ほしいです menyatakan keinginan memiliki kamera baru.",
+    "quickAnswer": "Pola [benda] が ほしいです menyatakan ingin memiliki kamera baru.",
+    "optionExplains": [
+      "SALAH: Kalimat ini positif, bukan 'tidak ingin'.",
+      "BENAR: あたらしい カメラが ほしいです berarti 'saya ingin kamera baru'.",
+      "SALAH: かいました berarti 'sudah membeli', bukan keinginan.",
+      "SALAH: かりたい berarti 'ingin meminjam', bukan ingin memiliki."
+    ]
   },
   {
     "id": "b13-38",
@@ -1178,7 +1304,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "たべたくないです menyatakan tidak ingin makan."
+    "explain": "たべたくないです menyatakan tidak ingin makan.",
+    "quickAnswer": "たべたくないです menyatakan 'tidak ingin makan'.",
+    "optionExplains": [
+      "SALAH: 'tidak suka' dinyatakan dengan きらいです, bukan たくない.",
+      "BENAR: たべたくないです berarti 'tidak ingin makan natto'.",
+      "SALAH: Kalimat ini negatif, bukan 'ingin makan'.",
+      "SALAH: 'sudah makan' dinyatakan dengan たべました."
+    ]
   },
   {
     "id": "b13-39",
@@ -1207,7 +1340,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "みたかったです menyatakan keinginan menonton pada masa lampau."
+    "explain": "みたかったです menyatakan keinginan menonton pada masa lampau.",
+    "quickAnswer": "みたかったです menyatakan keinginan menonton pada masa lampau.",
+    "optionExplains": [
+      "SALAH: 'sudah menonton' dinyatakan dengan みました, bukan みたかったです.",
+      "BENAR: きのう、えいがを みたかったです berarti 'kemarin saya ingin menonton film'.",
+      "SALAH: Bentuk negatifnya adalah みたくなかったです.",
+      "SALAH: きのう menandakan lampau, bukan keinginan sekarang."
+    ]
   },
   {
     "id": "b13-40",
@@ -1236,7 +1376,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "なにか のみたいですか menanyakan apakah ingin minum sesuatu."
+    "explain": "なにか のみたいですか menanyakan apakah ingin minum sesuatu.",
+    "quickAnswer": "なにか のみたいですか menanyakan apakah ingin minum sesuatu.",
+    "optionExplains": [
+      "SALAH: たべたい berarti 'ingin makan', bukan minum.",
+      "BENAR: なにか のみたいですか berarti 'apakah Anda ingin minum sesuatu?'.",
+      "SALAH: Bentuk negatifnya adalah なにも のみたくないですか.",
+      "SALAH: 'sudah minum' dinyatakan dengan のみました."
+    ]
   },
   {
     "id": "b13-41",
@@ -1301,7 +1448,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "かります → かり + に 行[い]きます menjadi かりに 行[い]きます."
+    "explain": "かります → かり + に 行[い]きます menjadi かりに 行[い]きます.",
+    "quickAnswer": "かります → かり + に いきます menyatakan tujuan meminjam.",
+    "optionExplains": [
+      "SALAH: かりますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "SALAH: かりてに keliru karena かりて adalah bentuk-て.",
+      "SALAH: かりるに keliru karena bentuk kamus tidak dipakai pada pola tujuan ini.",
+      "BENAR: ほんを かりに いきます berarti pergi untuk meminjam buku."
+    ]
   },
   {
     "id": "b13-43",
@@ -1330,7 +1484,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "たべます → たべ + に 行[い]きます menjadi たべに 行[い]きます."
+    "explain": "たべます → たべ + に 行[い]きます menjadi たべに 行[い]きます.",
+    "quickAnswer": "たべます → たべ + に いきます menyatakan tujuan makan.",
+    "optionExplains": [
+      "SALAH: たべてに keliru karena たべて adalah bentuk-て.",
+      "BENAR: ひるごはんを たべに いきます berarti pergi untuk makan siang.",
+      "SALAH: たべるに keliru karena bentuk kamus tidak dipakai pada pola tujuan ini.",
+      "SALAH: たべますに keliru karena bentuk ます tidak langsung ditambah に."
+    ]
   },
   {
     "id": "b13-44",
@@ -1359,7 +1520,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata benda kegiatan べんきょう memakai に untuk menyatakan tujuan."
+    "explain": "Kata benda kegiatan べんきょう memakai に untuk menyatakan tujuan.",
+    "quickAnswer": "Kata benda kegiatan べんきょう langsung ditambah に untuk tujuan.",
+    "optionExplains": [
+      "BENAR: にほんごの べんきょうに きました berarti datang untuk belajar bahasa Jepang.",
+      "SALAH: べんきょうで keliru karena で menandai tempat atau alat.",
+      "SALAH: べんきょうを keliru karena を menandai objek kata kerja.",
+      "SALAH: べんきょうするに keliru karena kata benda kegiatan tidak perlu ditambah する."
+    ]
   },
   {
     "id": "b13-45",
@@ -1388,7 +1556,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "さんぽ adalah kata benda kegiatan sehingga memakai さんぽに."
+    "explain": "さんぽ adalah kata benda kegiatan sehingga memakai さんぽに.",
+    "quickAnswer": "さんぽ adalah kata benda kegiatan, sehingga memakai さんぽに.",
+    "optionExplains": [
+      "SALAH: さんぽで keliru karena で menandai tempat atau alat.",
+      "BENAR: こうえんへ さんぽに いきませんか berarti 'mau pergi ke taman untuk jalan-jalan?'.",
+      "SALAH: さんぽするに keliru karena kata benda kegiatan tidak perlu ditambah する.",
+      "SALAH: さんぽを keliru karena を menandai objek kata kerja."
+    ]
   },
   {
     "id": "b13-46",
@@ -1417,7 +1592,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "かいもの adalah kata benda kegiatan sehingga memakai かいものに."
+    "explain": "かいもの adalah kata benda kegiatan sehingga memakai かいものに.",
+    "quickAnswer": "かいもの adalah kata benda kegiatan, sehingga memakai かいものに.",
+    "optionExplains": [
+      "SALAH: かいものするに keliru karena kata benda kegiatan tidak perlu ditambah する.",
+      "SALAH: かいものを keliru karena を menandai objek kata kerja.",
+      "SALAH: かいもので keliru karena で menandai tempat atau alat.",
+      "BENAR: スーパーへ かいものに いきます berarti pergi ke supermarket untuk berbelanja."
+    ]
   },
   {
     "id": "b13-47",
@@ -1446,7 +1628,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "みます → み + に 行[い]きます menjadi みに 行[い]きます."
+    "explain": "みます → み + に 行[い]きます menjadi みに 行[い]きます.",
+    "quickAnswer": "みます → み + に いきます menyatakan tujuan menonton.",
+    "optionExplains": [
+      "SALAH: みてに keliru karena みて adalah bentuk-て.",
+      "SALAH: みますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "BENAR: えいがを みに いきます berarti pergi untuk menonton film.",
+      "SALAH: みるに keliru karena bentuk kamus tidak dipakai pada pola tujuan ini."
+    ]
   },
   {
     "id": "b13-48",
@@ -1475,7 +1664,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "むかえます → むかえ + に 行[い]きます menjadi むかえに 行[い]きます."
+    "explain": "むかえます → むかえ + に 行[い]きます menjadi むかえに 行[い]きます.",
+    "quickAnswer": "むかえます → むかえ + に いきます menyatakan tujuan menjemput.",
+    "optionExplains": [
+      "SALAH: むかえてに keliru karena むかえて adalah bentuk-て.",
+      "SALAH: むかえるに keliru karena bentuk kamus tidak dipakai pada pola tujuan ini.",
+      "BENAR: ともだちを むかえに いきます berarti pergi menjemput teman.",
+      "SALAH: むかえますに keliru karena bentuk ます tidak langsung ditambah に."
+    ]
   },
   {
     "id": "b13-49",
@@ -1504,7 +1700,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "Pertanyaan 行[い]きたいですか dijawab dengan bentuk 行[い]きたいです."
+    "explain": "Pertanyaan 行[い]きたいですか dijawab dengan bentuk 行[い]きたいです.",
+    "quickAnswer": "Jawaban mengikuti pertanyaan いきたいですか, sehingga memakai いきたいです.",
+    "optionExplains": [
+      "SALAH: いきますたいです keliru karena ます harus dibuang sebelum たい.",
+      "SALAH: いくたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
+      "BENAR: おきなわへ いきたいです berarti 'saya ingin pergi ke Okinawa'.",
+      "SALAH: いきたいでした keliru karena keinginan sekarang memakai たいです."
+    ]
   },
   {
     "id": "b13-50",
@@ -1533,7 +1736,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "Pertanyaan たべたいですか dijawab dengan たべたいです."
+    "explain": "Pertanyaan たべたいですか dijawab dengan たべたいです.",
+    "quickAnswer": "Jawaban mengikuti pertanyaan たべたいですか, sehingga memakai たべたいです.",
+    "optionExplains": [
+      "SALAH: たべたいでした keliru karena bentuk sekarang memakai たいです.",
+      "BENAR: すしが たべたいです berarti 'saya ingin makan sushi'.",
+      "SALAH: たべますたいです keliru karena ます harus dibuang sebelum たい.",
+      "SALAH: たべるたいです keliru karena bentuk kamus tidak dipakai sebelum たい."
+    ]
   },
   {
     "id": "b13-51",
@@ -1562,7 +1772,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "のどが かわきました berarti '(saya) haus' (secara harfiah: tenggorokan sudah kering)."
+    "explain": "のどが かわきました berarti '(saya) haus' (secara harfiah: tenggorokan sudah kering).",
+    "quickAnswer": "のどが かわきました berarti 'saya haus' (tenggorokan kering).",
+    "optionExplains": [
+      "BENAR: のどが かわきました secara harfiah berarti tenggorokan menjadi kering, yaitu haus.",
+      "SALAH: 'saya lapar' adalah おなかが すきました.",
+      "SALAH: 'saya kenyang' adalah おなかが いっぱいです.",
+      "SALAH: 'saya lelah' adalah つかれました."
+    ]
   },
   {
     "id": "b13-52",
@@ -1591,7 +1808,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "おなかが すきました berarti '(saya) lapar'; lawannya おなかが いっぱいです (kenyang)."
+    "explain": "おなかが すきました berarti '(saya) lapar'; lawannya おなかが いっぱいです (kenyang).",
+    "quickAnswer": "おなかが すきました berarti 'saya lapar'.",
+    "optionExplains": [
+      "SALAH: 'saya haus' adalah のどが かわきました.",
+      "BENAR: おなかが すきました berarti perut menjadi kosong, yaitu lapar.",
+      "SALAH: 'saya kenyang' adalah おなかが いっぱいです.",
+      "SALAH: 'saya kesepian' adalah さびしいです."
+    ]
   },
   {
     "id": "b13-53",
@@ -1815,7 +2039,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "Menginginkan kata benda memakai pola [N] が ほしいです."
+    "explain": "Menginginkan kata benda memakai pola [N] が ほしいです.",
+    "quickAnswer": "Menginginkan benda memakai pola [benda] が ほしいです.",
+    "optionExplains": [
+      "KUNCI: わたしは おおきい くるまが ほしいです sudah benar dengan partikel が.",
+      "BUKAN KUNCI: くるまを ほしいです keliru karena ほしい memakai が, bukan を.",
+      "BUKAN KUNCI: くるまが たいです keliru karena たい menempel pada kata kerja, bukan kata benda.",
+      "BUKAN KUNCI: くるまに ほしいです keliru karena に bukan partikel objek keinginan."
+    ]
   },
   {
     "id": "b13-60",
@@ -1844,7 +2075,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "あまり diikuti bentuk negatif; negatif dari ほしい adalah ほしくないです."
+    "explain": "あまり diikuti bentuk negatif; negatif dari ほしい adalah ほしくないです.",
+    "quickAnswer": "あまり diikuti bentuk negatif; negatif ほしい adalah ほしくないです.",
+    "optionExplains": [
+      "SALAH: ほしいじゃありません keliru karena pola じゃありません untuk kata benda atau kata sifat-な.",
+      "BENAR: ほしくないです berarti 'tidak (terlalu) menginginkannya'.",
+      "SALAH: ほしたくないです keliru karena たい tidak menempel pada ほしい.",
+      "SALAH: ほしかったです adalah bentuk positif lampau, bukan negatif."
+    ]
   },
   {
     "id": "b13-61",
@@ -1873,7 +2111,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "きのう dan なにも membentuk lampau negatif keinginan: たべたくなかったです."
+    "explain": "きのう dan なにも membentuk lampau negatif keinginan: たべたくなかったです.",
+    "quickAnswer": "きのう menuntut bentuk lampau, sehingga memakai たべたくなかったです.",
+    "optionExplains": [
+      "SALAH: たべたくないです adalah bentuk sekarang, tidak sesuai きのう.",
+      "SALAH: たべたかったです justru berarti 'dulu ingin makan'.",
+      "BENAR: たべたくなかったです berarti 'dulu tidak ingin makan'.",
+      "SALAH: たべませんでしたたいです keliru karena ませんでした dan たい tidak digabung."
+    ]
   },
   {
     "id": "b13-62",
@@ -1902,7 +2147,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "あいます → あい + に かえります menjadi あいに かえります."
+    "explain": "あいます → あい + に かえります menjadi あいに かえります.",
+    "quickAnswer": "あいます → あい + に かえります menyatakan tujuan bertemu keluarga.",
+    "optionExplains": [
+      "SALAH: あいますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "SALAH: あいたいに keliru karena たい tidak dipakai pada pola tujuan ini.",
+      "SALAH: あいを keliru karena を menandai objek, bukan tujuan.",
+      "BENAR: かぞくに あいに かえります berarti pulang untuk bertemu keluarga."
+    ]
   },
   {
     "id": "b13-63",
@@ -1931,7 +2183,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "あそびます → あそび + に きます menjadi あそびに きます."
+    "explain": "あそびます → あそび + に きます menjadi あそびに きます.",
+    "quickAnswer": "あそびます → あそび + に きます menyatakan tujuan bermain.",
+    "optionExplains": [
+      "BENAR: あそびに きます berarti datang untuk bermain.",
+      "SALAH: あそびたいに keliru karena たい tidak dipakai pada pola tujuan ini.",
+      "SALAH: あそびますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "SALAH: あそびを keliru karena を menandai objek, bukan tujuan."
+    ]
   },
   {
     "id": "b13-64",
@@ -1960,7 +2219,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "およぎます → およぎ + に いきます menjadi およぎに いきます."
+    "explain": "およぎます → およぎ + に いきます menjadi およぎに いきます.",
+    "quickAnswer": "およぎます → およぎ + に いきます menyatakan tujuan berenang.",
+    "optionExplains": [
+      "SALAH: およぎたいに keliru karena たい tidak dipakai pada pola tujuan ini.",
+      "BENAR: プールへ およぎに いきます berarti pergi ke kolam untuk berenang.",
+      "SALAH: およぎますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "SALAH: およぎを keliru karena を menandai objek, bukan tujuan."
+    ]
   },
   {
     "id": "b13-65",
@@ -1989,7 +2255,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "つり adalah kata benda kegiatan, sehingga tujuannya memakai かわへ つりに いきます."
+    "explain": "つり adalah kata benda kegiatan, sehingga tujuannya memakai かわへ つりに いきます.",
+    "quickAnswer": "Tujuan tempat memakai へ dan kegiatan つり memakai に.",
+    "optionExplains": [
+      "BUKAN KUNCI: つりを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
+      "BUKAN KUNCI: かわで つりに いきます keliru karena で bukan penanda tujuan tempat.",
+      "KUNCI: かわへ つりに いきます berarti pergi ke sungai untuk memancing.",
+      "BUKAN KUNCI: つりしに いきます keliru karena つり adalah kata benda kegiatan, tanpa し."
+    ]
   },
   {
     "id": "b13-66",
@@ -2018,7 +2291,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk kata benda kegiatan seperti かいもの・しょくじ・さんぽ, langsung ditambah に tanpa し."
+    "explain": "Untuk kata benda kegiatan seperti かいもの・しょくじ・さんぽ, langsung ditambah に tanpa し.",
+    "quickAnswer": "Kata benda kegiatan かいもの langsung ditambah に, tanpa し.",
+    "optionExplains": [
+      "SALAH: かいものしに keliru karena kata benda kegiatan tidak perlu ditambah し.",
+      "SALAH: かいものを keliru karena を menandai objek kata kerja.",
+      "SALAH: かいものしますに keliru karena bentuk ます tidak langsung ditambah に.",
+      "BENAR: デパートへ かいものに いきませんか berarti 'mau pergi ke department store untuk berbelanja?'."
+    ]
   },
   {
     "id": "b13-67",
@@ -2105,7 +2385,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 2,
-    "explain": "ごろ dipakai setelah titik waktu ('kira-kira pukul 12'), sedangkan ぐらい dipakai untuk durasi/jumlah."
+    "explain": "ごろ dipakai setelah titik waktu ('kira-kira pukul 12'), sedangkan ぐらい dipakai untuk durasi/jumlah.",
+    "quickAnswer": "ごろ dipakai setelah titik waktu untuk 'kira-kira pukul 12'.",
+    "optionExplains": [
+      "SALAH: ぐらい dipakai untuk durasi atau jumlah, bukan titik waktu.",
+      "SALAH: だけ berarti 'hanya', tidak menyatakan perkiraan waktu.",
+      "BENAR: 12じごろ berarti 'kira-kira pukul 12'.",
+      "SALAH: より berarti 'daripada', bukan perkiraan waktu."
+    ]
   },
   {
     "id": "b13-70",
@@ -2134,7 +2421,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Tujuan tempat memakai へ dan kegiatan tujuan memakai スキーに."
+    "explain": "Tujuan tempat memakai へ dan kegiatan tujuan memakai スキーに.",
+    "quickAnswer": "Tujuan tempat memakai へ dan kegiatan スキー memakai に.",
+    "optionExplains": [
+      "BUKAN KUNCI: スキーを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
+      "BUKAN KUNCI: やまで スキーに いきます keliru karena で bukan penanda tujuan tempat.",
+      "BUKAN KUNCI: スキーしますに いきます keliru karena bentuk ます tidak langsung ditambah に.",
+      "KUNCI: やまへ スキーに いきます berarti pergi ke gunung untuk bermain ski."
+    ]
   },
   {
     "id": "b13-71",
@@ -2163,7 +2457,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 0,
-    "explain": "Benda yang diinginkan pada pola ほしい memakai partikel が, bukan を atau に."
+    "explain": "Benda yang diinginkan pada pola ほしい memakai partikel が, bukan を atau に.",
+    "quickAnswer": "Benda yang diinginkan pada pola ほしい memakai partikel が.",
+    "optionExplains": [
+      "KUNCI: しろい じてんしゃが ほしいです sudah benar dengan partikel が.",
+      "BUKAN KUNCI: じてんしゃを ほしいです keliru karena ほしい memakai が, bukan を.",
+      "BUKAN KUNCI: じてんしゃに ほしいです keliru karena に bukan partikel objek keinginan.",
+      "BUKAN KUNCI: ほしたいです keliru karena ほしい tidak berubah menjadi ほしたい."
+    ]
   },
   {
     "id": "b13-72",
@@ -2192,7 +2493,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola tujuan harus memakai akar bentuk-ます (およぎに), bukan およぎますに."
+    "explain": "Pola tujuan harus memakai akar bentuk-ます (およぎに), bukan およぎますに.",
+    "quickAnswer": "Bentuk tujuan yang salah adalah およぎますに, seharusnya およぎに.",
+    "optionExplains": [
+      "BUKAN KUNCI: プールへ およぎに いきました sudah benar memakai batang ます + に.",
+      "KUNCI: プールへ およぎますに いきました salah karena bentuk ます tidak langsung ditambah に.",
+      "BUKAN KUNCI: こうえんへ あそびに いきました sudah benar memakai batang ます + に.",
+      "BUKAN KUNCI: レストランへ しょくじに いきました sudah benar karena しょくじ kata benda kegiatan + に."
+    ]
   },
   {
     "id": "b13-73",
@@ -2257,7 +2565,14 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat ditanya ごちゅうもんは？ ('mau pesan apa?'), sebutkan pesanan diikuti おねがいします."
+    "explain": "Saat ditanya ごちゅうもんは？ ('mau pesan apa?'), sebutkan pesanan diikuti おねがいします.",
+    "quickAnswer": "Saat ditanya ごちゅうもんは, sebutkan pesanan lalu おねがいします.",
+    "optionExplains": [
+      "SALAH: おなかが いっぱいです berarti 'saya kenyang', bukan jawaban pesanan.",
+      "SALAH: ごちそうさまでした diucapkan setelah selesai makan.",
+      "SALAH: ていしょくが ほしいでした salah bentuk dan bukan cara memesan di restoran.",
+      "BENAR: ていしょくと ぎゅうどんを おねがいします berarti 'saya pesan set menu dan gyudon'."
+    ]
   },
   {
     "id": "b13-75",
@@ -2286,6 +2601,13 @@ window.MNN_BANK[13] = [
       }
     ],
     "answer": 3,
-    "explain": "そう しましょう ('ya, ayo lakukan begitu / baiklah') dipakai untuk menyetujui ajakan atau usulan."
+    "explain": "そう しましょう ('ya, ayo lakukan begitu / baiklah') dipakai untuk menyetujui ajakan atau usulan.",
+    "quickAnswer": "そう しましょう dipakai untuk menyetujui ajakan atau usulan.",
+    "optionExplains": [
+      "SALAH: いいえ、まだです berarti 'belum', tidak menyetujui ajakan.",
+      "SALAH: しょうしょう おまち ください adalah ungkapan pelayan, bukan jawaban ajakan.",
+      "SALAH: べつべつに おねがいします berarti 'tolong dipisah', tidak nyambung dengan ajakan.",
+      "BENAR: ええ、そう しましょう berarti 'ya, ayo lakukan begitu'."
+    ]
   }
 ];
