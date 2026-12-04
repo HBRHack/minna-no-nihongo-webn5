@@ -856,7 +856,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 2,
-    "explain": "げんきん (現金[げんきん]) berarti uang tunai."
+    "explain": "げんきん (現金[げんきん]) berarti uang tunai.",
+    "quickAnswer": "げんきん berarti uang tunai.",
+    "optionExplains": [
+      "SALAH: 'kartu kredit' adalah クレジットカード, bukan げんきん.",
+      "SALAH: 'buku harian' adalah にっき, bukan げんきん.",
+      "BENAR: げんきん berarti uang tunai.",
+      "SALAH: 'kunci mobil' memakai かぎ, bukan げんきん."
+    ]
   },
   {
     "id": "b18-25",
@@ -997,9 +1004,9 @@ window.MNN_BANK[18] = [
     "quickAnswer": "Menanyakan hobi memakai しゅみは なんですか.",
     "optionExplains": [
       "SALAH: どこ menanyakan tempat, bukan isi hobi.",
-      "SALAH: だれ menanyakan orang.",
-      "BENAR: なん menanyakan 'apa' hobinya.",
-      "SALAH: いつ menanyakan waktu."
+      "SALAH: だれ menanyakan orang, bukan kegiatan hobi.",
+      "BENAR: なん menanyakan 'apa' isi hobinya.",
+      "SALAH: いつ menanyakan waktu, bukan jenis hobi."
     ]
   },
   {
@@ -1137,7 +1144,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 3,
-    "explain": "あつめます (あつめる) artinya mengumpulkan atau mengoleksi; ふるい とけい artinya jam tua/lama."
+    "explain": "あつめます (あつめる) artinya mengumpulkan atau mengoleksi; ふるい とけい artinya jam tua/lama.",
+    "quickAnswer": "ふるい とけいを あつめる ことです berarti mengoleksi/mengumpulkan jam tua.",
+    "optionExplains": [
+      "SALAH: 'memperbaiki' adalah なおします, bukan あつめます.",
+      "SALAH: 'menjual' adalah うります, bukan あつめます.",
+      "SALAH: 'membuang' adalah すてます, bukan あつめます.",
+      "BENAR: あつめます berarti mengumpulkan atau mengoleksi jam tua."
+    ]
   },
   {
     "id": "b18-33",
@@ -1562,7 +1576,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam kosakata Bab 18: かちょう = kepala seksi, ぶちょう = kepala bagian/manajer, しゃちょう = presiden direktur / direktur utama."
+    "explain": "Dalam kosakata Bab 18: かちょう = kepala seksi, ぶちょう = kepala bagian/manajer, しゃちょう = presiden direktur / direktur utama.",
+    "quickAnswer": "Jabatan tertinggi direktur utama / presiden direktur adalah しゃちょう.",
+    "optionExplains": [
+      "BENAR: しゃちょう berarti presiden direktur / direktur utama.",
+      "SALAH: かいちょう berarti ketua umum/ketua dewan, di luar urutan inti Bab 18.",
+      "SALAH: しゃいん berarti karyawan perusahaan biasa, bukan pimpinan tertinggi.",
+      "SALAH: てんいん berarti pelayan toko, bukan jabatan pimpinan perusahaan."
+    ]
   },
   {
     "id": "b18-45",
@@ -1591,7 +1612,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 1,
-    "explain": "けんがくします (見学[けんがく]します) artinya meninjau atau berkunjung untuk belajar/observasi (misalnya ke pabrik atau museum)."
+    "explain": "けんがくします (見学[けんがく]します) artinya meninjau atau berkunjung untuk belajar/observasi (misalnya ke pabrik atau museum).",
+    "quickAnswer": "けんがくします berarti meninjau atau berkunjung untuk belajar.",
+    "optionExplains": [
+      "SALAH: 'memperbaiki mesin' memakai なおします, bukan けんがくします.",
+      "BENAR: けんがくします berarti berkunjung untuk meninjau / belajar di lokasi.",
+      "SALAH: 'memesan' memakai ちゅうもんします / よやくします, bukan けんがくします.",
+      "SALAH: 'menyetir' adalah うんてんします, bukan けんがくします."
+    ]
   },
   {
     "id": "b18-46",
@@ -1620,7 +1648,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 3,
-    "explain": "どうぶつ (動物[どうぶつ]) berarti hewan/binatang, dan うま (馬[うま]) berarti kuda."
+    "explain": "どうぶつ (動物[どうぶつ]) berarti hewan/binatang, dan うま (馬[うま]) berarti kuda.",
+    "quickAnswer": "どうぶつ berarti hewan dan うま berarti kuda.",
+    "optionExplains": [
+      "SALAH: 'bunga' adalah はな dan tumbuhan adalah しょくぶつ, bukan どうぶつ / うま.",
+      "SALAH: 'peternakan' dan 'sapi' (うし) bukan arti dari どうぶつ / うま.",
+      "SALAH: 'burung' adalah とり dan 'ikan' adalah さかな, bukan どうぶつ / うま.",
+      "BENAR: どうぶつ berarti hewan dan うま berarti kuda."
+    ]
   },
   {
     "id": "b18-47",
@@ -1685,7 +1720,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 0,
-    "explain": "とくに (特[とく]に) berarti 'terutama / khususnya' (misalnya: とくに ビートルズが すきです)."
+    "explain": "とくに (特[とく]に) berarti 'terutama / khususnya' (misalnya: とくに ビートルズが すきです).",
+    "quickAnswer": "とくに berarti 'terutama / khususnya'.",
+    "optionExplains": [
+      "BENAR: とくに berarti 'terutama / khususnya'.",
+      "SALAH: 'sebentar lagi' adalah もうすぐ, bukan とくに.",
+      "SALAH: 'sekali pun tidak' adalah いちども + negatif, bukan とくに.",
+      "SALAH: 'berangsur-angsur' adalah だんだん, bukan とくに."
+    ]
   },
   {
     "id": "b18-49",
@@ -1714,7 +1756,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 1,
-    "explain": "すてます berarti membuang. あつめます = mengumpulkan, かえます = menukar, あらいます = mencuci."
+    "explain": "すてます berarti membuang. あつめます = mengumpulkan, かえます = menukar, あらいます = mencuci.",
+    "quickAnswer": "Kata yang berarti 'membuang' adalah すてます.",
+    "optionExplains": [
+      "SALAH: あつめます berarti mengumpulkan, bukan membuang.",
+      "BENAR: すてます berarti membuang.",
+      "SALAH: かえます berarti menukar/mengganti, bukan membuang.",
+      "SALAH: あらいます berarti mencuci, bukan membuang."
+    ]
   },
   {
     "id": "b18-50",
@@ -2104,7 +2153,7 @@ window.MNN_BANK[18] = [
     ],
     "answer": 2,
     "explain": "あります (Kelompok I: り → る) menjadi ある, dan います (Kelompok II) menjadi いる.",
-    "quickAnswer": "あります (Kelompok I: り → る) menjadi ある, dan います (Kelompok II) menjadi いる.",
+    "quickAnswer": "Perhatikan bedanya: あります adalah Kelompok I (り → る = ある), sedangkan います adalah Kelompok II (ます → る = いる).",
     "optionExplains": [
       "SALAH: ありる salah karena menambah る pada Kelompok I.",
       "SALAH: い salah; bentuk kamus います adalah いる.",
@@ -2396,7 +2445,7 @@ window.MNN_BANK[18] = [
     "optionExplains": [
       "BENAR: かく ことが できます benar: bentuk kamus + ことが できます.",
       "SALAH: かき adalah batang ます, bukan bentuk kamus.",
-      "SALAH: かいて adalah Bentuk-て.",
+      "SALAH: かいて adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます.",
       "SALAH: かかない negatif, mengubah makna kalimat."
     ]
   },
@@ -2433,7 +2482,7 @@ window.MNN_BANK[18] = [
       "SALAH: いれ adalah batang ます tanpa る.",
       "BENAR: いれる benar: いれます (Kelompok II) → buang ます + る.",
       "SALAH: いれます bentuk sopan, tidak bisa langsung diikuti こと.",
-      "SALAH: いれて adalah Bentuk-て."
+      "SALAH: いれて adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます."
     ]
   },
   {
@@ -2611,7 +2660,7 @@ window.MNN_BANK[18] = [
     "quickAnswer": "Jawaban kemampuan memakai bentuk kamus + ことが できます: つくる ことが できます.",
     "optionExplains": [
       "SALAH: つくり adalah batang ます, bukan bentuk kamus.",
-      "SALAH: つくって adalah Bentuk-て.",
+      "SALAH: つくって adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます.",
       "SALAH: ものが できます salah karena もの tidak dipakai untuk aktivitas.",
       "BENAR: つくる ことが できます benar: bentuk kamus + ことが できます."
     ]
@@ -2683,8 +2732,8 @@ window.MNN_BANK[18] = [
     "quickAnswer": "Sebelum ことです dipakai bentuk kamus: みます → みる.",
     "optionExplains": [
       "BENAR: みる ことです benar: みます (Kelompok II) → みる + ことです.",
-      "SALAH: み adalah batang ます tanpa る.",
-      "SALAH: みて adalah Bentuk-て.",
+      "SALAH: み adalah batang ます tanpa る, belum menjadi bentuk kamus.",
+      "SALAH: みて adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
       "SALAH: みます bentuk sopan, tidak boleh langsung diikuti ことです."
     ]
   },
@@ -2720,7 +2769,7 @@ window.MNN_BANK[18] = [
     "optionExplains": [
       "SALAH: さんぽしる salah karena menambah る pada し.",
       "BENAR: さんぽする benar: します (Kelompok III) → する.",
-      "SALAH: さんぽして adalah Bentuk-て.",
+      "SALAH: さんぽして adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
       "SALAH: さんぽします bentuk sopan, tidak langsung diikuti ことです."
     ]
   },
@@ -2752,11 +2801,11 @@ window.MNN_BANK[18] = [
     ],
     "answer": 3,
     "explain": "ひきます (Kelompok I: き → く) menjadi ひく sebelum ことです.",
-    "quickAnswer": "ひきます (Kelompok I: き → く) menjadi ひく sebelum ことです.",
+    "quickAnswer": "Sebelum ことです wajib bentuk kamus, jadi ひきます (Kelompok I: き → く) menjadi ひく.",
     "optionExplains": [
       "SALAH: ひきます bentuk sopan, tidak bisa langsung diikuti ことです.",
-      "SALAH: ひいて adalah Bentuk-て.",
-      "SALAH: ひき adalah batang ます tanpa く.",
+      "SALAH: ひいて adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
+      "SALAH: ひき adalah batang ます tanpa く, bukan bentuk kamus.",
       "BENAR: ひく ことです benar: ひきます → ひく + ことです."
     ]
   },
@@ -2935,7 +2984,7 @@ window.MNN_BANK[18] = [
     "quickAnswer": "Pola 'sebelum V' memakai bentuk kamus: のみます → のむ まえに.",
     "optionExplains": [
       "SALAH: のみます bentuk sopan, tidak bisa sebelum まえに.",
-      "SALAH: のんで adalah Bentuk-て.",
+      "SALAH: のんで adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum まえに.",
       "BENAR: のむ まえに benar: bentuk kamus のむ + まえに.",
       "SALAH: のまない negatif, mengubah makna menjadi 'sebelum tidak minum'."
     ]
@@ -3008,7 +3057,7 @@ window.MNN_BANK[18] = [
     "optionExplains": [
       "SALAH: いきました lampau, padahal まえに menuntut bentuk kamus.",
       "BENAR: いく adalah bentuk kamus yang wajib sebelum まえに.",
-      "SALAH: いって adalah Bentuk-て.",
+      "SALAH: いって adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum まえに.",
       "SALAH: いきます bentuk sopan, bukan bentuk kamus."
     ]
   },
@@ -3363,7 +3412,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 2,
-    "explain": "おいのり (お祈[いの]り) artinya doa, dan おいのりを します artinya berdoa."
+    "explain": "おいのり (お祈[いの]り) artinya doa, dan おいのりを します artinya berdoa.",
+    "quickAnswer": "おいのり berarti doa (おいのりを します = berdoa).",
+    "optionExplains": [
+      "SALAH: 'olahraga' adalah スポーツ / うんどう, bukan おいのり.",
+      "SALAH: 'mandi' memakai シャワーを あびます, bukan おいのり.",
+      "BENAR: おいのり berarti doa.",
+      "SALAH: 'buku harian' adalah にっき, bukan おいのり."
+    ]
   },
   {
     "id": "b18-96",
@@ -3392,7 +3448,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 0,
-    "explain": "にっき (日記[にっき]) berarti buku harian, dan かえます (換[か]えます) berarti menukar atau mengganti (seperti menukar uang)."
+    "explain": "にっき (日記[にっき]) berarti buku harian, dan かえます (換[か]えます) berarti menukar atau mengganti (seperti menukar uang).",
+    "quickAnswer": "にっき berarti buku harian dan かえます berarti menukar/mengganti.",
+    "optionExplains": [
+      "BENAR: にっき adalah buku harian dan かえます adalah menukar/mengganti.",
+      "SALAH: 'surat kabar' adalah しんぶん dan 'mengembalikan' adalah かえします.",
+      "SALAH: 'uang tunai' adalah げんきん dan 'membuang' adalah すてます.",
+      "SALAH: peternakan bukan arti dari にっき, dan 'mencuci' adalah あらいます."
+    ]
   },
   {
     "id": "b18-97",
@@ -3421,7 +3484,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 1,
-    "explain": "ふるさと (故郷[ふるさと]) berarti kampung halaman, dan インターネット berarti internet."
+    "explain": "ふるさと (故郷[ふるさと]) berarti kampung halaman, dan インターネット berarti internet.",
+    "quickAnswer": "ふるさと berarti kampung halaman dan インターネット berarti internet.",
+    "optionExplains": [
+      "SALAH: 'pabrik' adalah こうじょう dan 'televisi' adalah テレビ.",
+      "BENAR: ふるさと berarti kampung halaman dan インターネット berarti internet.",
+      "SALAH: 'taman' adalah こうえん dan 'kantor pos' adalah ゆうびんきょく.",
+      "SALAH: 'kuil' adalah じんじゃ / おてら dan 'surat kabar' adalah しんぶん."
+    ]
   },
   {
     "id": "b18-98",
@@ -3450,7 +3520,14 @@ window.MNN_BANK[18] = [
       }
     ],
     "answer": 3,
-    "explain": "メートル adalah kata serapan untuk satuan panjang 'meter'."
+    "explain": "メートル adalah kata serapan untuk satuan panjang 'meter'.",
+    "quickAnswer": "メートル berarti meter (satuan panjang).",
+    "optionExplains": [
+      "SALAH: 'menit' adalah ふん / ぷん, bukan メートル.",
+      "SALAH: 'kali' adalah かい, bukan メートル.",
+      "SALAH: 'orang' adalah にん, bukan メートル.",
+      "BENAR: メートル berarti meter."
+    ]
   },
   {
     "id": "b18-99",

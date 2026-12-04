@@ -214,9 +214,9 @@ const DATA = {
     qa: "Menanyakan hobi memakai しゅみは なんですか.",
     oe: [
       "SALAH: どこ menanyakan tempat, bukan isi hobi.",
-      "SALAH: だれ menanyakan orang.",
-      "BENAR: なん menanyakan 'apa' hobinya.",
-      "SALAH: いつ menanyakan waktu."
+      "SALAH: だれ menanyakan orang, bukan kegiatan hobi.",
+      "BENAR: なん menanyakan 'apa' isi hobinya.",
+      "SALAH: いつ menanyakan waktu, bukan jenis hobi."
     ]
   },
   "b18-29": {
@@ -259,8 +259,8 @@ const DATA = {
     qa: "Sebelum ことです dipakai bentuk kamus: みます → みる.",
     oe: [
       "BENAR: みる ことです benar: みます (Kelompok II) → みる + ことです.",
-      "SALAH: み adalah batang ます tanpa る.",
-      "SALAH: みて adalah Bentuk-て.",
+      "SALAH: み adalah batang ます tanpa る, belum menjadi bentuk kamus.",
+      "SALAH: みて adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
       "SALAH: みます bentuk sopan, tidak boleh langsung diikuti ことです."
     ]
   },
@@ -269,16 +269,16 @@ const DATA = {
     oe: [
       "SALAH: さんぽしる salah karena menambah る pada し.",
       "BENAR: さんぽする benar: します (Kelompok III) → する.",
-      "SALAH: さんぽして adalah Bentuk-て.",
+      "SALAH: さんぽして adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
       "SALAH: さんぽします bentuk sopan, tidak langsung diikuti ことです."
     ]
   },
   "b18-78": {
-    qa: "ひきます (Kelompok I: き → く) menjadi ひく sebelum ことです.",
+    qa: "Sebelum ことです wajib bentuk kamus, jadi ひきます (Kelompok I: き → く) menjadi ひく.",
     oe: [
       "SALAH: ひきます bentuk sopan, tidak bisa langsung diikuti ことです.",
-      "SALAH: ひいて adalah Bentuk-て.",
-      "SALAH: ひき adalah batang ます tanpa く.",
+      "SALAH: ひいて adalah Bentuk-て, tidak bisa langsung diikuti ことです.",
+      "SALAH: ひき adalah batang ます tanpa く, bukan bentuk kamus.",
       "BENAR: ひく ことです benar: ひきます → ひく + ことです."
     ]
   },
@@ -396,7 +396,7 @@ const DATA = {
     qa: "Pola 'sebelum V' memakai bentuk kamus: のみます → のむ まえに.",
     oe: [
       "SALAH: のみます bentuk sopan, tidak bisa sebelum まえに.",
-      "SALAH: のんで adalah Bentuk-て.",
+      "SALAH: のんで adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum まえに.",
       "BENAR: のむ まえに benar: bentuk kamus のむ + まえに.",
       "SALAH: のまない negatif, mengubah makna menjadi 'sebelum tidak minum'."
     ]
@@ -415,7 +415,7 @@ const DATA = {
     oe: [
       "SALAH: いきました lampau, padahal まえに menuntut bentuk kamus.",
       "BENAR: いく adalah bentuk kamus yang wajib sebelum まえに.",
-      "SALAH: いって adalah Bentuk-て.",
+      "SALAH: いって adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum まえに.",
       "SALAH: いきます bentuk sopan, bukan bentuk kamus."
     ]
   },
@@ -557,7 +557,7 @@ const DATA = {
     ]
   },
   "b18-60": {
-    qa: "あります (Kelompok I: り → る) menjadi ある, dan います (Kelompok II) menjadi いる.",
+    qa: "Perhatikan bedanya: あります adalah Kelompok I (り → る = ある), sedangkan います adalah Kelompok II (ます → る = いる).",
     oe: [
       "SALAH: ありる salah karena menambah る pada Kelompok I.",
       "SALAH: い salah; bentuk kamus います adalah いる.",
@@ -633,7 +633,7 @@ const DATA = {
     oe: [
       "BENAR: かく ことが できます benar: bentuk kamus + ことが できます.",
       "SALAH: かき adalah batang ます, bukan bentuk kamus.",
-      "SALAH: かいて adalah Bentuk-て.",
+      "SALAH: かいて adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます.",
       "SALAH: かかない negatif, mengubah makna kalimat."
     ]
   },
@@ -643,7 +643,7 @@ const DATA = {
       "SALAH: いれ adalah batang ます tanpa る.",
       "BENAR: いれる benar: いれます (Kelompok II) → buang ます + る.",
       "SALAH: いれます bentuk sopan, tidak bisa langsung diikuti こと.",
-      "SALAH: いれて adalah Bentuk-て."
+      "SALAH: いれて adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます."
     ]
   },
   "b18-70": {
@@ -686,7 +686,7 @@ const DATA = {
     qa: "Jawaban kemampuan memakai bentuk kamus + ことが できます: つくる ことが できます.",
     oe: [
       "SALAH: つくり adalah batang ます, bukan bentuk kamus.",
-      "SALAH: つくって adalah Bentuk-て.",
+      "SALAH: つくって adalah Bentuk-て, bukan bentuk kamus yang wajib sebelum ことが できます.",
       "SALAH: ものが できます salah karena もの tidak dipakai untuk aktivitas.",
       "BENAR: つくる ことが できます benar: bentuk kamus + ことが できます."
     ]
@@ -781,6 +781,107 @@ const DATA = {
       "SALAH: まえに di sini bukan 'sebelum pulang', dan tidak ada makna 'harus'.",
       "SALAH: kalimat justru menyatakan sudah belajar sebelum datang ke Jepang.",
       "BENAR: sebelum datang sudah belajar, tetapi belum kunjung lancar berbicara."
+    ]
+  },
+
+  // ===== Kosakata Bab 18 (11 soal) =====
+  "b18-24": {
+    qa: "げんきん berarti uang tunai.",
+    oe: [
+      "SALAH: 'kartu kredit' adalah クレジットカード, bukan げんきん.",
+      "SALAH: 'buku harian' adalah にっき, bukan げんきん.",
+      "BENAR: げんきん berarti uang tunai.",
+      "SALAH: 'kunci mobil' memakai かぎ, bukan げんきん."
+    ]
+  },
+  "b18-32": {
+    qa: "ふるい とけいを あつめる ことです berarti mengoleksi/mengumpulkan jam tua.",
+    oe: [
+      "SALAH: 'memperbaiki' adalah なおします, bukan あつめます.",
+      "SALAH: 'menjual' adalah うります, bukan あつめます.",
+      "SALAH: 'membuang' adalah すてます, bukan あつめます.",
+      "BENAR: あつめます berarti mengumpulkan atau mengoleksi jam tua."
+    ]
+  },
+  "b18-44": {
+    qa: "Jabatan tertinggi direktur utama / presiden direktur adalah しゃちょう.",
+    oe: [
+      "BENAR: しゃちょう berarti presiden direktur / direktur utama.",
+      "SALAH: かいちょう berarti ketua umum/ketua dewan, di luar urutan inti Bab 18.",
+      "SALAH: しゃいん berarti karyawan perusahaan biasa, bukan pimpinan tertinggi.",
+      "SALAH: てんいん berarti pelayan toko, bukan jabatan pimpinan perusahaan."
+    ]
+  },
+  "b18-45": {
+    qa: "けんがくします berarti meninjau atau berkunjung untuk belajar.",
+    oe: [
+      "SALAH: 'memperbaiki mesin' memakai なおします, bukan けんがくします.",
+      "BENAR: けんがくします berarti berkunjung untuk meninjau / belajar di lokasi.",
+      "SALAH: 'memesan' memakai ちゅうもんします / よやくします, bukan けんがくします.",
+      "SALAH: 'menyetir' adalah うんてんします, bukan けんがくします."
+    ]
+  },
+  "b18-46": {
+    qa: "どうぶつ berarti hewan dan うま berarti kuda.",
+    oe: [
+      "SALAH: 'bunga' adalah はな dan tumbuhan adalah しょくぶつ, bukan どうぶつ / うま.",
+      "SALAH: 'peternakan' dan 'sapi' (うし) bukan arti dari どうぶつ / うま.",
+      "SALAH: 'burung' adalah とり dan 'ikan' adalah さかな, bukan どうぶつ / うま.",
+      "BENAR: どうぶつ berarti hewan dan うま berarti kuda."
+    ]
+  },
+  "b18-48": {
+    qa: "とくに berarti 'terutama / khususnya'.",
+    oe: [
+      "BENAR: とくに berarti 'terutama / khususnya'.",
+      "SALAH: 'sebentar lagi' adalah もうすぐ, bukan とくに.",
+      "SALAH: 'sekali pun tidak' adalah いちども + negatif, bukan とくに.",
+      "SALAH: 'berangsur-angsur' adalah だんだん, bukan とくに."
+    ]
+  },
+  "b18-49": {
+    qa: "Kata yang berarti 'membuang' adalah すてます.",
+    oe: [
+      "SALAH: あつめます berarti mengumpulkan, bukan membuang.",
+      "BENAR: すてます berarti membuang.",
+      "SALAH: かえます berarti menukar/mengganti, bukan membuang.",
+      "SALAH: あらいます berarti mencuci, bukan membuang."
+    ]
+  },
+  "b18-95": {
+    qa: "おいのり berarti doa (おいのりを します = berdoa).",
+    oe: [
+      "SALAH: 'olahraga' adalah スポーツ / うんどう, bukan おいのり.",
+      "SALAH: 'mandi' memakai シャワーを あびます, bukan おいのり.",
+      "BENAR: おいのり berarti doa.",
+      "SALAH: 'buku harian' adalah にっき, bukan おいのり."
+    ]
+  },
+  "b18-96": {
+    qa: "にっき berarti buku harian dan かえます berarti menukar/mengganti.",
+    oe: [
+      "BENAR: にっき adalah buku harian dan かえます adalah menukar/mengganti.",
+      "SALAH: 'surat kabar' adalah しんぶん dan 'mengembalikan' adalah かえします.",
+      "SALAH: 'uang tunai' adalah げんきん dan 'membuang' adalah すてます.",
+      "SALAH: peternakan bukan arti dari にっき, dan 'mencuci' adalah あらいます."
+    ]
+  },
+  "b18-97": {
+    qa: "ふるさと berarti kampung halaman dan インターネット berarti internet.",
+    oe: [
+      "SALAH: 'pabrik' adalah こうじょう dan 'televisi' adalah テレビ.",
+      "BENAR: ふるさと berarti kampung halaman dan インターネット berarti internet.",
+      "SALAH: 'taman' adalah こうえん dan 'kantor pos' adalah ゆうびんきょく.",
+      "SALAH: 'kuil' adalah じんじゃ / おてら dan 'surat kabar' adalah しんぶん."
+    ]
+  },
+  "b18-98": {
+    qa: "メートル berarti meter (satuan panjang).",
+    oe: [
+      "SALAH: 'menit' adalah ふん / ぷん, bukan メートル.",
+      "SALAH: 'kali' adalah かい, bukan メートル.",
+      "SALAH: 'orang' adalah にん, bukan メートル.",
+      "BENAR: メートル berarti meter."
     ]
   }
 };
