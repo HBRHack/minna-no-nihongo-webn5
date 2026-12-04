@@ -170,7 +170,14 @@
       }
     ],
     "answer": 0,
-    "explain": "せつめいします (説明[せつめい]します) berarti menjelaskan (misalnya menjelaskan arti atau cara memakai)."
+    "explain": "せつめいします (説明[せつめい]します) berarti menjelaskan (misalnya menjelaskan arti atau cara memakai).",
+    "quickAnswer": "せつめいします berarti menjelaskan.",
+    "optionExplains": [
+      "BENAR: せつめいします berarti menjelaskan (misalnya いみを せつめいします).",
+      "SALAH: 'mempersiapkan' adalah じゅんびします (atau よういします), bukan せつめいします.",
+      "SALAH: 'mengingat' adalah おぼえます, bukan せつめいします.",
+      "SALAH: 'mengirimkan' adalah おくります, bukan せつめいします."
+    ]
   },
   {
     "id": "b24-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 1,
-    "explain": "つれて いきます (連[つ]れて 行[い]きます) berarti mengajak atau membawa pergi seseorang (atau hewan) ke suatu tempat."
+    "explain": "つれて いきます (連[つ]れて 行[い]きます) berarti mengajak atau membawa pergi seseorang (atau hewan) ke suatu tempat.",
+    "quickAnswer": "つれて いきます berarti mengajak atau membawa pergi seseorang (atau hewan).",
+    "optionExplains": [
+      "SALAH: 'mengirimkan hadiah' memakai おくります, bukan つれて いきます.",
+      "BENAR: つれて いきます berarti mengajak atau membawa pergi seseorang ke suatu tempat.",
+      "SALAH: 'menjemput' adalah むかえます / むかえに いきます, bukan つれて いきます.",
+      "SALAH: 'mengajari cara pergi' adalah いきかたを おしえます, bukan つれて いきます."
+    ]
   },
   {
     "id": "b24-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おくります dengan objek orang (ひとを おくります) berarti mengantar seseorang ke stasiun/bandara/rumah."
+    "explain": "おくります dengan objek orang (ひとを おくります) berarti mengantar seseorang ke stasiun/bandara/rumah.",
+    "quickAnswer": "ひとを おくります berarti mengantar seseorang (sampai stasiun/rumah/bandara).",
+    "optionExplains": [
+      "SALAH: 'menunggu' adalah まちます, sedangkan おくります berarti mengantar.",
+      "SALAH: 'mengajak pergi' adalah つれて いきます, bukan おくります.",
+      "BENAR: ともだちを えきまで おくります berarti mengantar teman sampai stasiun.",
+      "SALAH: 'menjemput' adalah むかえに いきます, kebalikan dari mengantar (おくります)."
+    ]
   },
   {
     "id": "b24-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ひっこし (引[ひ]っ越[こ]し) berarti pindahan rumah. じゅんび berarti persiapan."
+    "explain": "ひっこし (引[ひ]っ越[こ]し) berarti pindahan rumah. じゅんび berarti persiapan.",
+    "quickAnswer": "ひっこし berarti pindah rumah.",
+    "optionExplains": [
+      "SALAH: じゅんび berarti persiapan, bukan pindah rumah.",
+      "SALAH: ホームステイ berarti homestay (tinggal bersama keluarga angkat), bukan pindah rumah.",
+      "SALAH: おべんとう berarti nasi bekal, bukan pindah rumah.",
+      "BENAR: ひっこし berarti pindahan atau pindah rumah."
+    ]
   },
   {
     "id": "b24-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 0,
-    "explain": "じぶんで (自分[じぶん]で) berarti 'oleh diri sendiri' atau 'melakukannya sendiri tanpa bantuan orang lain'."
+    "explain": "じぶんで (自分[じぶん]で) berarti 'oleh diri sendiri' atau 'melakukannya sendiri tanpa bantuan orang lain'.",
+    "quickAnswer": "じぶんで berarti sendiri atau oleh diri sendiri.",
+    "optionExplains": [
+      "BENAR: じぶんで berarti 'sendiri / oleh diri sendiri' tanpa bantuan orang lain.",
+      "SALAH: 'semuanya' adalah ぜんぶ, bukan じぶんで.",
+      "SALAH: 'bersama keluarga' adalah かぞくと いっしょに, bukan じぶんで.",
+      "SALAH: 'selain itu' adalah ほかに, bukan じぶんで."
+    ]
   },
   {
     "id": "b24-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ぜんぶ (全部[ぜんぶ]) berarti semuanya atau seluruhnya. ほかに berarti selain itu."
+    "explain": "ぜんぶ (全部[ぜんぶ]) berarti semuanya atau seluruhnya. ほかに berarti selain itu.",
+    "quickAnswer": "ぜんぶ berarti semuanya atau seluruhnya.",
+    "optionExplains": [
+      "SALAH: 'selain itu' adalah ほかに, bukan ぜんぶ.",
+      "BENAR: ぜんぶ berarti semuanya atau seluruhnya.",
+      "SALAH: 'persiapan' adalah じゅんび, bukan ぜんぶ.",
+      "SALAH: 'camilan' adalah おかし, bukan ぜんぶ."
+    ]
   },
   {
     "id": "b24-11",
@@ -344,7 +386,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おかし (お菓子[かし]) berarti kue-kue, permen, atau camilan. おべんとう berarti nasi bekal."
+    "explain": "おかし (お菓子[かし]) berarti kue-kue, permen, atau camilan. おべんとう berarti nasi bekal.",
+    "quickAnswer": "おかし berarti kue, permen, atau camilan.",
+    "optionExplains": [
+      "SALAH: おゆ berarti air panas, bukan kue/camilan.",
+      "SALAH: おべんとう berarti nasi bekal, bukan kue/camilan.",
+      "BENAR: おかし berarti kue-kue, permen, atau camilan.",
+      "SALAH: おみやげ berarti oleh-oleh, bukan kue/camilan."
+    ]
   },
   {
     "id": "b24-12",
@@ -373,7 +422,14 @@
       }
     ],
     "answer": 3,
-    "explain": "じゅんび (準備[じゅんび]) berarti persiapan; じゅんびします berarti mempersiapkan."
+    "explain": "じゅんび (準備[じゅんび]) berarti persiapan; じゅんびします berarti mempersiapkan.",
+    "quickAnswer": "じゅんび berarti persiapan.",
+    "optionExplains": [
+      "SALAH: いみ berarti arti/makna, bukan persiapan.",
+      "SALAH: ほかに berarti selain itu, bukan persiapan.",
+      "SALAH: ひっこし berarti pindah rumah, bukan persiapan.",
+      "BENAR: じゅんび berarti persiapan (じゅんびします = mempersiapkan)."
+    ]
   },
   {
     "id": "b24-13",
@@ -402,7 +458,14 @@
       }
     ],
     "answer": 0,
-    "explain": "コーヒーを いれます (atau おちゃを いれます) berarti menyeduh atau membuatkan kopi/teh."
+    "explain": "コーヒーを いれます (atau おちゃを いれます) berarti menyeduh atau membuatkan kopi/teh.",
+    "quickAnswer": "コーヒーを いれます berarti menyeduh atau membuatkan kopi.",
+    "optionExplains": [
+      "BENAR: コーヒーを いれます berarti menyeduh atau membuatkan kopi (juga dipakai untuk おちゃ).",
+      "SALAH: 'membeli' adalah かいます, sedangkan いれます berarti menyeduh.",
+      "SALAH: 'mengirimkan' adalah おくります, bukan いれます.",
+      "SALAH: 'meminum' adalah のみます, bukan いれます."
+    ]
   },
   {
     "id": "b24-14",
@@ -650,7 +713,7 @@
     "explain": "Pada V-てくれます, penerima jasa (わたしに) sering dihilangkan karena sudah jelas tertuju kepada pembicara.",
     "quickAnswer": "おとうとが membantu saya, jadi memakai てつだって くれました.",
     "optionExplains": [
-      "SALAH: あげました dipakai bila saya yang menolong orang lain.",
+      "SALAH: あげました berarti おとうとが menolong orang lain (bukan pembicara); jika menolong saya wajib くれました.",
       "SALAH: もらいました dipakai bila saya penerima dan pemberinya ditandai に.",
       "SALAH: いきました tidak membentuk pola pemberian jasa.",
       "BENAR: てつだって くれました berarti adik membantu saya."
@@ -794,7 +857,7 @@
     "explain": "Pola pemberian jasa memakai Bentuk-て. よみます (Kel. I) → よんで + あげました.",
     "quickAnswer": "Pola ～て あげます memakai bentuk-て: よんで あげました.",
     "optionExplains": [
-      "SALAH: よんでて tidak membentuk pola ini.",
+      "SALAH: よんでて menggandakan て secara tidak baku; pola ini memakai bentuk-て tunggal よんで + あげました.",
       "SALAH: よみ adalah bentuk masu tanpa ます.",
       "SALAH: よむ adalah bentuk kamus.",
       "BENAR: よみます menjadi よんで + あげました."
@@ -866,7 +929,7 @@
     "explain": "おしえます adalah kata kerja Kelompok II, sehingga bentuk-て nya adalah おしえて.",
     "quickAnswer": "おしえます (Kel. II) bentuk-て nya おしえて.",
     "optionExplains": [
-      "SALAH: おしえてて tidak dipakai dalam pola ini.",
+      "SALAH: おしえてて menggandakan て secara tidak baku; pola ini memakai bentuk-て tunggal おしえて + もらいます.",
       "BENAR: おしえます menjadi おしえて + もらいます.",
       "SALAH: おしえた adalah bentuk lampau biasa.",
       "SALAH: おしえって keliru; Kelompok II cukup ditambah て."
@@ -975,7 +1038,7 @@
     "quickAnswer": "あねが membuatkan untuk saya, jadi つくって くれました.",
     "optionExplains": [
       "BENAR: あねが (pemberi) つくって くれました untuk saya.",
-      "SALAH: あげました dipakai bila saya memberi kepada orang lain.",
+      "SALAH: あげました berarti あねが membuatkan untuk orang lain (bukan pembicara); untuk saya wajib くれました.",
       "SALAH: もらいました menempatkan saya sebagai penerima dengan pemberi ditandai に.",
       "SALAH: しました tidak membentuk pola pemberian jasa."
     ]
@@ -1118,9 +1181,9 @@
     "explain": "わたしは せんせいに ～を なおして もらいました berarti saya menerima jasa koreksi dari guru (= karangan saya dikoreksi oleh guru).",
     "quickAnswer": "わたしは せんせいに ～て もらいました berarti saya menerima jasa koreksi dari guru.",
     "optionExplains": [
-      "BENAR: karangan saya dikoreksi oleh guru.",
+      "BENAR: わたしは せんせいに ～を なおして もらいました berarti menerima jasa koreksi dari guru ('karangan saya dikoreksi oleh guru').",
       "SALAH: itu akan memakai あげました, yang berarti saya membantu guru.",
-      "SALAH: tidak ada permintaan menulis karangan.",
+      "SALAH: なおして berarti 'mengoreksi', bukan meminta menulis karangan.",
       "SALAH: もらいました menandakan bantuan dari orang lain."
     ]
   },
@@ -1263,7 +1326,7 @@
     "quickAnswer": "Ibu (pemberi) membuatkan untuk saya, jadi つくって くれました.",
     "optionExplains": [
       "BENAR: ははが つくって くれました berarti ibu membuatkan untuk saya.",
-      "SALAH: あげました dipakai bila saya yang memberi.",
+      "SALAH: あげました berarti ははが membuatkan untuk orang lain (bukan pembicara); untuk saya wajib くれました.",
       "SALAH: もらいました menempatkan ibu sebagai penerima.",
       "SALAH: ははに salah karena pemberi harus bertanda が."
     ]
@@ -1300,7 +1363,7 @@
     "optionExplains": [
       "SALAH: くれました dipakai bila Kimura yang berbuat untuk saya.",
       "BENAR: わたしは きむらさんに ～て あげました.",
-      "SALAH: きむらさんが ... もらいました membalik arah pemberian.",
+      "SALAH: pada もらいました pemberi harus bertanda に (きむらさんに, bukan が), dan もらいました membalik arah menjadi saya yang menerima.",
       "SALAH: subjeknya jadi Kimura, bukan saya."
     ]
   },
@@ -1335,7 +1398,7 @@
     "quickAnswer": "Saya menerima penjelasan dari Sato, jadi ～て もらいました.",
     "optionExplains": [
       "SALAH: あげました berarti saya yang menjelaskan.",
-      "SALAH: わたしは ... さとうさんが ... くれました menyisipkan subjek ganda dan tidak sesuai pola もらいます.",
+      "SALAH: pola わたしは ... さとうさんが ... くれました bentrok subjek/topik; dengan topik わたしは pakai さとうさんに ～ もらいました, atau さとうさんが わたしに ～ くれました.",
       "BENAR: わたしは さとうさんに ～て もらいました berarti saya menerima penjelasan.",
       "SALAH: subjeknya さとうさんは, jadi arahnya terbalik."
     ]
@@ -1373,7 +1436,7 @@
       "SALAH: kue dibuatkan teman, bukan saya.",
       "SALAH: jus disiapkan sendiri, bukan oleh teman.",
       "SALAH: arahnya terbalik; saya tidak membuatkan untuk teman.",
-      "BENAR: teman membuatkan kue, saya menyiapkan jus sendiri."
+      "BENAR: ともだちに つくって もらいました ('dibuatkan teman') dan じぶんで よういしました ('menyiapkan sendiri')."
     ]
   },
   {
@@ -1406,10 +1469,10 @@
     "explain": "'Yamada memperbaiki sepeda untuk saya' (やまださんが ～ なおして くれました) setara secara kejadian dengan 'Saya diperbaikikan sepeda oleh Yamada' (わたしは やまださんに ～ なおして もらいました).",
     "quickAnswer": "やまださんが ～て くれました setara dengan わたしは やまださんに ～て もらいました.",
     "optionExplains": [
-      "KUNCI: わたしは やまださんに なおして もらいました memiliki makna yang sama.",
-      "BUKAN KUNCI: なおして あげました berarti saya yang memperbaiki untuk Yamada, arahnya terbalik.",
-      "BUKAN KUNCI: やまださんは わたしに もらいました salah karena Yamada bukan penerima.",
-      "BUKAN KUNCI: kalimat itu tentang mengantar dengan sepeda, bukan memperbaiki sepeda."
+      "BENAR: わたしは やまださんに なおして もらいました memiliki makna yang sama karena pembicara (わたし) menerima perbaikan sepeda dari Yamada (に).",
+      "SALAH: なおして あげました berarti saya yang memperbaiki untuk Yamada, arahnya terbalik.",
+      "SALAH: やまださんは わたしに もらいました salah karena Yamada bukan penerima.",
+      "SALAH: kalimat itu tentang mengantar dengan sepeda, bukan memperbaiki sepeda."
     ]
   },
   {
@@ -1512,10 +1575,10 @@
     ],
     "answer": 3,
     "explain": "わたしは やまださんに ～ くれました salah total karena subjeknya わたし dan penerimanya orang lain (やまださん). Harusnya memakai あげました.",
-    "quickAnswer": "くれます dipakai bila pemberi bukan pembicara; わたしは ... くれました salah.",
+    "quickAnswer": "くれます dipakai bila pemberi bukan pembicara DAN penerima pembicara/keluarganya; わたしは ... くれました salah.",
     "optionExplains": [
       "BUKAN KUNCI: あにが わたしに くれました benar, kakak memberi kepada saya.",
-      "BUKAN KUNCI: せんせいが わたしに かして くれました benar.",
+      "BUKAN KUNCI: せんせいが (pemberi pihak lain) + わたしに (penerima pembicara) + かして くれました sudah benar.",
       "BUKAN KUNCI: ともだちが いもうとに くれました benar karena いもうと keluarga pembicara.",
       "KUNCI: わたしは ... くれました salah; seharusnya あげました."
     ]
@@ -1658,8 +1721,8 @@
     "explain": "Karena menceritakan pesta kemarin (きのう), tense wajib lampau, dan subjeknya やまださんが untuk kami, jadi memakai つくって くれました.",
     "quickAnswer": "Kisah きのう menuntut lampau; やまださんが untuk kami, jadi くれました.",
     "optionExplains": [
-      "SALAH: あげました berarti kami yang membuat untuk Yamada.",
-      "SALAH: もらいました menempatkan kami sebagai penerima dengan に, bukan が.",
+      "SALAH: dengan subjek やまださんが (pihak lain) dan penerima kami, あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: subjek やまださんが + もらいました berarti Yamada yang menerima masakan dari orang lain, bukan membuatkan untuk kami.",
       "SALAH: くれます adalah non-lampau, padahal きのう.",
       "BENAR: つくって くれました berarti Yamada membuatkan untuk kami."
     ]
@@ -1766,7 +1829,7 @@
     "explain": "Karena subjeknya adalah kakek (orang lain yang memberi) dan penerimanya adalah saya (わたしに), wajib memakai くれます (tidak boleh あげます).",
     "quickAnswer": "Kakek memberi kepada saya (わたしに), jadi くれます.",
     "optionExplains": [
-      "SALAH: あげます dipakai bila pemberinya saya atau keluarga saya.",
+      "SALAH: あげます dipakai bila penerimanya bukan pembicara; karena penerimanya わたしに wajib memakai くれます.",
       "SALAH: もらいます menempatkan kakek sebagai penerima.",
       "BENAR: おじいちゃんは わたしに くれます.",
       "SALAH: します bukan kata kerja pemberian."
@@ -1804,7 +1867,7 @@
     "optionExplains": [
       "BENAR: Miller memberi kepada adik saya, jadi くれました.",
       "SALAH: あげました dipakai bila penerimanya orang luar.",
-      "SALAH: もらいました menempatkan adik sebagai penerima dengan に.",
+      "SALAH: もらいました menjadikan ミラーさんは sebagai penerima dan おとうとに sebagai pemberi (arah pemberian terbalik).",
       "SALAH: かりました berarti 'meminjam', bukan 'memberi'."
     ]
   },
@@ -1979,7 +2042,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Penerima dari あげます memakai partikel に, dan dalam kalimat negatif 'tidak kepada siapa pun' menjadi だれにも ～ませんでした."
+    "explain": "Penerima dari あげます memakai partikel に, dan dalam kalimat negatif 'tidak kepada siapa pun' menjadi だれにも ～ませんでした.",
+    "quickAnswer": "Penerima memakai に; bentuk negatif 'tidak kepada siapa pun' memakai だれにも.",
+    "optionExplains": [
+      "SALAH: が menandai subjek, bukan penerima pada あげませんでした.",
+      "SALAH: を menandai benda yang diberikan (はなを), bukan penerima.",
+      "SALAH: で menandai tempat/alat, bukan penerima.",
+      "BENAR: penerima pada あげます memakai に, lalu + も dalam kalimat negatif menjadi だれにも."
+    ]
   },
   {
     "id": "b24-58",
@@ -2008,7 +2078,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おべんとう (nasi bekal) adalah makanan yang cocok dengan kata kerja つくって あげました."
+    "explain": "おべんとう (nasi bekal) adalah makanan yang cocok dengan kata kerja つくって あげました.",
+    "quickAnswer": "おべんとう (nasi bekal) cocok sebagai objek kata kerja つくって あげました ('membuatkan').",
+    "optionExplains": [
+      "SALAH: ひっこし berarti pindahan rumah, bukan benda yang dibuat dengan つくります.",
+      "BENAR: おべんとう ('nasi bekal') cocok sebagai hadiah makanan yang dibuatkan untuk ibu.",
+      "SALAH: ホームステイ berarti homestay, tidak cocok sebagai objek つくります.",
+      "SALAH: いみ berarti arti/makna, bukan sesuatu yang dibuat untuk ibu."
+    ]
   },
   {
     "id": "b24-59",
@@ -2112,7 +2189,7 @@
     "explain": "Jika pemberinya orang lain dan penerimanya わたしに, wajib memakai くれました.",
     "quickAnswer": "Pemberi orang lain dan penerima わたしに, jadi くれました.",
     "optionExplains": [
-      "SALAH: あげました dipakai bila pemberinya pembicara.",
+      "SALAH: あげました dipakai bila penerimanya orang lain (bukan pembicara); karena penerimanya わたしに wajib くれました.",
       "SALAH: もらいました menempatkan istri Santos sebagai penerima.",
       "SALAH: いきました bukan kata kerja pemberian.",
       "BENAR: わたしに はなを くれました berarti 'memberi bunga kepada saya'."
@@ -2509,9 +2586,9 @@
     "quickAnswer": "あねは (pemberi) membawa わたしを, jadi つれて いって くれました.",
     "optionExplains": [
       "BENAR: kakak mengajak saya ke kafe, jadi くれました.",
-      "SALAH: あげました berarti saya yang mengajak kakak.",
-      "SALAH: つれて きて もらいました berarti saya meminta datang, arahnya keliru.",
-      "SALAH: もらいました menempatkan kakak sebagai penerima."
+      "SALAH: subjeknya あねは (pihak lain) dan penerimanya わたしを, sehingga あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: subjek あねは + もらいました menjadikan kakak sebagai penerima, dan わたしを salah partikel (pemberi pada もらいます bertanda に) serta つれて きて berarti membawa datang.",
+      "SALAH: subjek あねは + もらいました menjadikan kakak sebagai penerima (dan わたしを tidak cocok sebagai pemberi pada もらいます)."
     ]
   },
   {
@@ -2547,7 +2624,7 @@
       "SALAH: うんてんした adalah bentuk lampau biasa.",
       "SALAH: うんてんする adalah bentuk kamus.",
       "SALAH: うんてん adalah kata benda.",
-      "BENAR: うんてんして もらって berarti 'minta diantar dengan mobil'."
+      "BENAR: うんてんして (bentuk-て) + もらって (bentuk-て penyambung) berarti 'disetirkan mobilnya oleh Sdr. Kimura, lalu pergi ke stasiun'."
     ]
   },
   {
@@ -2613,7 +2690,14 @@
       }
     ],
     "answer": 2,
-    "explain": "じぶんで berarti 'oleh diri sendiri / sendirian tanpa bantuan orang lain'."
+    "explain": "じぶんで berarti 'oleh diri sendiri / sendirian tanpa bantuan orang lain'.",
+    "quickAnswer": "じぶんで berarti 'oleh diri sendiri' (sesuai dengan tidak dibantu siapa pun).",
+    "optionExplains": [
+      "SALAH: ほかに berarti 'selain itu', tidak sesuai konteks mengerjakan tanpa bantuan.",
+      "SALAH: ぜんぶで berarti 'semuanya total', dipakai untuk jumlah/harga, bukan 'sendiri'.",
+      "BENAR: じぶんで ('sendiri') selaras dengan だれにも てつだって もらいませんでした ('tidak dibantu siapa pun').",
+      "SALAH: だれかに berarti 'oleh seseorang', bertentangan dengan kalimat kedua bahwa tidak ada yang membantu."
+    ]
   },
   {
     "id": "b24-76",
@@ -2683,7 +2767,7 @@
     "optionExplains": [
       "SALAH: あげました berarti Tanaka memandu orang lain, bukan saya.",
       "SALAH: もらいました menempatkan Tanaka sebagai penerima.",
-      "SALAH: たなかさんに わたしは ... くれました salah karena くれました butuh pemberi bertanda が.",
+      "SALAH: たなかさんに わたしは ... くれました membalik partikel; pemberi wajib bertanda が (たなかさんが) dan penerima わたしに, karena わたしは tidak bisa menjadi subjek くれます.",
       "BENAR: たなかさんが わたしに あんないして くれました."
     ]
   },
@@ -2790,8 +2874,8 @@
     "quickAnswer": "Miller meminjamkan payung kepada saya, jadi かして くれました.",
     "optionExplains": [
       "BENAR: かして くれました berarti 'meminjamkan untuk saya'.",
-      "SALAH: あげました berarti saya meminjamkan kepada Miller.",
-      "SALAH: ミラーさんに わたしは ... くれました salah karena pemberi harus bertanda が.",
+      "SALAH: subjeknya ミラーさんが (pihak lain) dan penerimanya わたしに, sehingga あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: ミラーさんに わたしは ... くれました membalik partikel; pemberi wajib ミラーさんが dan penerima わたしに, karena わたしは tidak bisa menjadi subjek くれます.",
       "SALAH: かりて berarti 'meminjam', bukan 'meminjamkan'."
     ]
   },
@@ -2862,7 +2946,7 @@
     "quickAnswer": "やまださんが ～て くれました berarti Yamada berbaik hati membawakan barang saya.",
     "optionExplains": [
       "SALAH: tidak ada kata 'meminjam' dalam kalimat.",
-      "BENAR: Yamada membawakan barang-barang saya dengan mobil.",
+      "BENAR: やまださんが (subjek pemberi) + くるまで ('dengan mobil') + もって いって くれました ('membawakan untuk saya').",
       "SALAH: subjeknya Yamada, bukan saya.",
       "SALAH: tidak ada kata 'menjual'."
     ]
@@ -2899,7 +2983,7 @@
     "optionExplains": [
       "SALAH: もらっています menandakan saya penerima, bukan pemberi.",
       "SALAH: tidak ada permintaan menulis ulang.",
-      "BENAR: karangan saya dikoreksi guru setiap minggu.",
+      "BENAR: まいしゅう + なおして もらっています berarti rutin setiap minggu karangan saya dikoreksi oleh guru (せんせいに).",
       "SALAH: せんせいに menandakan gurunya yang mengoreksi."
     ]
   },
@@ -2972,7 +3056,7 @@
       "SALAH: arahnya terbalik; ini menanyakan yang membantu, bukan yang dibantu.",
       "SALAH: ほかに di sini berarti 'selain itu', bukan 'persiapan apa lagi'.",
       "SALAH: tidak ada pertanyaan apakah sudah selesai.",
-      "BENAR: 'selain itu, siapa lagi yang membantu persiapan pesta?'."
+      "BENAR: ほかに ('selain itu') + だれが てつだって くれましたか ('siapa yang membantu kami'): 'Selain itu, siapa lagi yang membantu persiapan pesta?'."
     ]
   },
   {
@@ -3079,7 +3163,7 @@
     "optionExplains": [
       "BENAR: わたしは ワットさんに かいて もらいました.",
       "SALAH: あげました berarti saya yang menggambar untuk Watt.",
-      "SALAH: わたしは ... くれました salah karena くれました butuh pemberi bertanda が.",
+      "SALAH: わたしは ... くれました dilarang karena わたし tidak bisa menjadi subjek くれます untuk memberi kepada orang lain (ワットさんに); seharusnya もらいました.",
       "SALAH: ワットさんは ... もらいました menempatkan Watt sebagai penerima."
     ]
   },
@@ -3116,7 +3200,7 @@
       "BUKAN KUNCI: あげました salah karena guru berbuat baik kepada saya; seharusnya くれました.",
       "BUKAN KUNCI: くれました salah karena subjeknya わたし; seharusnya あげました.",
       "BUKAN KUNCI: ともだちが salah; pada もらいます pemberi bertanda に.",
-      "KUNCI: さとうさんが わたしに てつだって くれました sudah benar."
+      "KUNCI: pemberi pihak lain (さとうさんが) + penerima pembicara (わたしに) + てつだって くれました sudah tepat."
     ]
   },
   {
@@ -3149,10 +3233,10 @@
     "explain": "ミラーさんは サントスさんに ～ くれました salah karena baik Miller maupun Santos adalah orang lain (bukan pembicara/keluarga pembicara). Harusnya あげました.",
     "quickAnswer": "くれました salah bila pemberi dan penerima sama-sama orang luar.",
     "optionExplains": [
-      "BUKAN KUNCI: わたしは おじいさんに あげました benar.",
+      "BUKAN KUNCI: subjek わたしは memberi kepada おじいさんに memakai ～て あげました sudah benar.",
       "KUNCI: ミラーさんは サントスさんに くれました salah; seharusnya あげました.",
       "BUKAN KUNCI: たなかさんが わたしの いもうとに くれました benar karena いもうと keluarga pembicara.",
-      "BUKAN KUNCI: かいしゃから もらいました benar."
+      "BUKAN KUNCI: わたしは + かいしゃから (asal organisasi) + もらいました sudah benar."
     ]
   },
   {
@@ -3185,8 +3269,8 @@
     "explain": "Jika orang lain (ともだち) berbuat baik kepada saya (わたしに), TIDAK BOLEH memakai あげました; wajib memakai くれました.",
     "quickAnswer": "Bila orang lain berbuat baik kepada saya, tidak boleh memakai あげました.",
     "optionExplains": [
-      "BUKAN KUNCI: ともだちが わたしを おくって くれました benar.",
-      "BUKAN KUNCI: わたしは やまださんに ～て もらいました benar.",
+      "BUKAN KUNCI: subjek ともだちが + penerima わたしを + おくって くれました sudah benar.",
+      "BUKAN KUNCI: わたしは (penerima) + やまださんに (pemberi) + ～て もらいました sudah benar.",
       "KUNCI: ともだちは わたしに あげました salah; seharusnya くれました.",
       "BUKAN KUNCI: あねは じぶんで つくりました benar, tidak ada arah pemberian."
     ]
@@ -3222,9 +3306,9 @@
     "quickAnswer": "Penerima pada かします ditandai に, jadi やまださんを salah.",
     "optionExplains": [
       "KUNCI: やまださんを salah; seharusnya やまださんに かして あげました.",
-      "BUKAN KUNCI: すずきさんに なおして もらいました benar.",
-      "BUKAN KUNCI: わたしに おしえて くれました benar.",
-      "BUKAN KUNCI: わたしに くれました benar."
+      "BUKAN KUNCI: わたしは + すずきさんに (pemberi bertanda に) + なおして もらいました sudah benar.",
+      "BUKAN KUNCI: きむらさんが (pemberi) + わたしに (penerima bertanda に) + おしえて くれました sudah benar.",
+      "BUKAN KUNCI: おばあちゃんは (pemberi) + わたしに (penerima bertanda に) + くれました sudah benar."
     ]
   },
   {
@@ -3257,9 +3341,9 @@
     "explain": "Pola ～て あげましょうか kepada atasan atau guru dianggap tidak sopan karena bernuansa pamer/merendahkan. Gunakan V-ましょうか.",
     "quickAnswer": "～て あげましょうか kepada guru terasa kurang sopan; pakai ～ましょうか.",
     "optionExplains": [
-      "BUKAN KUNCI: もちましょうか sopan.",
-      "BUKAN KUNCI: よびましょうか sopan.",
-      "BUKAN KUNCI: いれましょうか sopan.",
+      "BUKAN KUNCI: pola V-ましょうか (もちましょうか) sopan dipakai kepada guru tanpa あげる.",
+      "BUKAN KUNCI: pola V-ましょうか (よびましょうか) sopan dipakai kepada guru tanpa あげる.",
+      "BUKAN KUNCI: pola V-ましょうか (いれましょうか) sopan dipakai kepada guru tanpa あげる.",
       "KUNCI: おしえて あげましょうか kurang sopan karena terkesan merendahkan."
     ]
   },
@@ -3402,9 +3486,9 @@
     "quickAnswer": "Jawaban はい dengan ともだちが diisi ぜんぶ てつだって くれました.",
     "optionExplains": [
       "SALAH: itu berarti tidak ada yang membantu, bertentangan dengan はい.",
-      "SALAH: あげました berarti teman menerima bantuan, arahnya salah.",
-      "SALAH: ひっこしを もらいました tidak wajar.",
-      "BENAR: teman kantor membantu semuanya."
+      "SALAH: あんないします berarti memandu (bukan membantu pindahan), dan あげました berarti memberi sehingga dilarang bila ともだちが menolong pembicara.",
+      "SALAH: ひっこしを もらいました tidak gramatikal; menerima bantuan tindakan memakai V-て もらいました (てつだって もらいました), dan subjeknya ともだちが.",
+      "BENAR: dengan subjek かいしゃの ともだちが dan jawaban はい, dipakai ぜんぶ てつだって くれました ('membantu semuanya')."
     ]
   },
   {
@@ -3437,7 +3521,7 @@
     "explain": "Karena diawali subjek わたしが (saya yang membuatnya), kalimat yang logis dan alami adalah じぶんで つくりました ('saya membuatnya sendiri').",
     "quickAnswer": "Subjek わたしが dan jawaban 'tidak' diisi じぶんで つくりました.",
     "optionExplains": [
-      "SALAH: ともだちに つくって くれました salah karena pemberi harus bertanda が.",
+      "SALAH: くれました tidak boleh dipakai saat subjeknya わたし dan penerimanya orang lain (ともだちに); untuk 'saya membuatkan teman' harusnya あげました.",
       "BENAR: じぶんで つくりました berarti 'saya membuatnya sendiri'.",
       "SALAH: ともだちに つくって あげました berarti saya membuatkan untuk teman.",
       "SALAH: ははに つくって もらいました berarti ibu yang membuatkan, bukan saya."
@@ -3473,10 +3557,10 @@
     "explain": "Subjek adalah おじいちゃんが (orang lain) dan penerimanya わたしを, sehingga memakai つれて いって くれました.",
     "quickAnswer": "おじいちゃんが membawa わたしを ke kuil, jadi つれて いって くれました.",
     "optionExplains": [
-      "SALAH: あげました berarti saya yang mengajak kakek.",
+      "SALAH: subjeknya おじいちゃんが (pihak lain) dan penerimanya わたしを, sehingga あげました tidak boleh dipakai; wajib くれました.",
       "SALAH: つれて きて もらいました arahnya terbalik.",
-      "BENAR: kakek mengajak saya ke kuil.",
-      "SALAH: おくって あげました berarti saya mengantar kakek."
+      "BENAR: subjek おじいちゃんが (pihak lain) + わたしを + つれて いって くれました berarti kakek berbaik hati mengajak saya ke kuil.",
+      "SALAH: おくって berarti mengantar pulang (bukan mengajak ke kuil), dan subjek おじいちゃんが kepada わたしを tidak boleh memakai あげました."
     ]
   },
   {

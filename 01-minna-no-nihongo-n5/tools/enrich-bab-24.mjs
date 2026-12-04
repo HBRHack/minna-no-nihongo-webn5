@@ -14,10 +14,91 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b24-05": {
+    qa: "せつめいします berarti menjelaskan.",
+    oe: [
+      "BENAR: せつめいします berarti menjelaskan (misalnya いみを せつめいします).",
+      "SALAH: 'mempersiapkan' adalah じゅんびします (atau よういします), bukan せつめいします.",
+      "SALAH: 'mengingat' adalah おぼえます, bukan せつめいします.",
+      "SALAH: 'mengirimkan' adalah おくります, bukan せつめいします."
+    ]
+  },
+  "b24-06": {
+    qa: "つれて いきます berarti mengajak atau membawa pergi seseorang (atau hewan).",
+    oe: [
+      "SALAH: 'mengirimkan hadiah' memakai おくります, bukan つれて いきます.",
+      "BENAR: つれて いきます berarti mengajak atau membawa pergi seseorang ke suatu tempat.",
+      "SALAH: 'menjemput' adalah むかえます / むかえに いきます, bukan つれて いきます.",
+      "SALAH: 'mengajari cara pergi' adalah いきかたを おしえます, bukan つれて いきます."
+    ]
+  },
+  "b24-07": {
+    qa: "ひとを おくります berarti mengantar seseorang (sampai stasiun/rumah/bandara).",
+    oe: [
+      "SALAH: 'menunggu' adalah まちます, sedangkan おくります berarti mengantar.",
+      "SALAH: 'mengajak pergi' adalah つれて いきます, bukan おくります.",
+      "BENAR: ともだちを えきまで おくります berarti mengantar teman sampai stasiun.",
+      "SALAH: 'menjemput' adalah むかえに いきます, kebalikan dari mengantar (おくります)."
+    ]
+  },
+  "b24-08": {
+    qa: "ひっこし berarti pindah rumah.",
+    oe: [
+      "SALAH: じゅんび berarti persiapan, bukan pindah rumah.",
+      "SALAH: ホームステイ berarti homestay (tinggal bersama keluarga angkat), bukan pindah rumah.",
+      "SALAH: おべんとう berarti nasi bekal, bukan pindah rumah.",
+      "BENAR: ひっこし berarti pindahan atau pindah rumah."
+    ]
+  },
+  "b24-09": {
+    qa: "じぶんで berarti sendiri atau oleh diri sendiri.",
+    oe: [
+      "BENAR: じぶんで berarti 'sendiri / oleh diri sendiri' tanpa bantuan orang lain.",
+      "SALAH: 'semuanya' adalah ぜんぶ, bukan じぶんで.",
+      "SALAH: 'bersama keluarga' adalah かぞくと いっしょに, bukan じぶんで.",
+      "SALAH: 'selain itu' adalah ほかに, bukan じぶんで."
+    ]
+  },
+  "b24-10": {
+    qa: "ぜんぶ berarti semuanya atau seluruhnya.",
+    oe: [
+      "SALAH: 'selain itu' adalah ほかに, bukan ぜんぶ.",
+      "BENAR: ぜんぶ berarti semuanya atau seluruhnya.",
+      "SALAH: 'persiapan' adalah じゅんび, bukan ぜんぶ.",
+      "SALAH: 'camilan' adalah おかし, bukan ぜんぶ."
+    ]
+  },
+  "b24-11": {
+    qa: "おかし berarti kue, permen, atau camilan.",
+    oe: [
+      "SALAH: おゆ berarti air panas, bukan kue/camilan.",
+      "SALAH: おべんとう berarti nasi bekal, bukan kue/camilan.",
+      "BENAR: おかし berarti kue-kue, permen, atau camilan.",
+      "SALAH: おみやげ berarti oleh-oleh, bukan kue/camilan."
+    ]
+  },
+  "b24-12": {
+    qa: "じゅんび berarti persiapan.",
+    oe: [
+      "SALAH: いみ berarti arti/makna, bukan persiapan.",
+      "SALAH: ほかに berarti selain itu, bukan persiapan.",
+      "SALAH: ひっこし berarti pindah rumah, bukan persiapan.",
+      "BENAR: じゅんび berarti persiapan (じゅんびします = mempersiapkan)."
+    ]
+  },
+  "b24-13": {
+    qa: "コーヒーを いれます berarti menyeduh atau membuatkan kopi.",
+    oe: [
+      "BENAR: コーヒーを いれます berarti menyeduh atau membuatkan kopi (juga dipakai untuk おちゃ).",
+      "SALAH: 'membeli' adalah かいます, sedangkan いれます berarti menyeduh.",
+      "SALAH: 'mengirimkan' adalah おくります, bukan いれます.",
+      "SALAH: 'meminum' adalah のみます, bukan いれます."
+    ]
+  },
   "b24-20": {
     qa: "おとうとが membantu saya, jadi memakai てつだって くれました.",
     oe: [
-      "SALAH: あげました dipakai bila saya yang menolong orang lain.",
+      "SALAH: あげました berarti おとうとが menolong orang lain (bukan pembicara); jika menolong saya wajib くれました.",
       "SALAH: もらいました dipakai bila saya penerima dan pemberinya ditandai に.",
       "SALAH: いきました tidak membentuk pola pemberian jasa.",
       "BENAR: てつだって くれました berarti adik membantu saya."
@@ -35,7 +116,7 @@ const DATA = {
   "b24-24": {
     qa: "Pola ～て あげます memakai bentuk-て: よんで あげました.",
     oe: [
-      "SALAH: よんでて tidak membentuk pola ini.",
+      "SALAH: よんでて menggandakan て secara tidak baku; pola ini memakai bentuk-て tunggal よんで + あげました.",
       "SALAH: よみ adalah bentuk masu tanpa ます.",
       "SALAH: よむ adalah bentuk kamus.",
       "BENAR: よみます menjadi よんで + あげました."
@@ -53,7 +134,7 @@ const DATA = {
   "b24-26": {
     qa: "おしえます (Kel. II) bentuk-て nya おしえて.",
     oe: [
-      "SALAH: おしえてて tidak dipakai dalam pola ini.",
+      "SALAH: おしえてて menggandakan て secara tidak baku; pola ini memakai bentuk-て tunggal おしえて + もらいます.",
       "BENAR: おしえます menjadi おしえて + もらいます.",
       "SALAH: おしえた adalah bentuk lampau biasa.",
       "SALAH: おしえって keliru; Kelompok II cukup ditambah て."
@@ -72,7 +153,7 @@ const DATA = {
     qa: "あねが membuatkan untuk saya, jadi つくって くれました.",
     oe: [
       "BENAR: あねが (pemberi) つくって くれました untuk saya.",
-      "SALAH: あげました dipakai bila saya memberi kepada orang lain.",
+      "SALAH: あげました berarti あねが membuatkan untuk orang lain (bukan pembicara); untuk saya wajib くれました.",
       "SALAH: もらいました menempatkan saya sebagai penerima dengan pemberi ditandai に.",
       "SALAH: しました tidak membentuk pola pemberian jasa."
     ]
@@ -107,9 +188,9 @@ const DATA = {
   "b24-33": {
     qa: "わたしは せんせいに ～て もらいました berarti saya menerima jasa koreksi dari guru.",
     oe: [
-      "BENAR: karangan saya dikoreksi oleh guru.",
+      "BENAR: わたしは せんせいに ～を なおして もらいました berarti menerima jasa koreksi dari guru ('karangan saya dikoreksi oleh guru').",
       "SALAH: itu akan memakai あげました, yang berarti saya membantu guru.",
-      "SALAH: tidak ada permintaan menulis karangan.",
+      "SALAH: なおして berarti 'mengoreksi', bukan meminta menulis karangan.",
       "SALAH: もらいました menandakan bantuan dari orang lain."
     ]
   },
@@ -144,7 +225,7 @@ const DATA = {
     qa: "Ibu (pemberi) membuatkan untuk saya, jadi つくって くれました.",
     oe: [
       "BENAR: ははが つくって くれました berarti ibu membuatkan untuk saya.",
-      "SALAH: あげました dipakai bila saya yang memberi.",
+      "SALAH: あげました berarti ははが membuatkan untuk orang lain (bukan pembicara); untuk saya wajib くれました.",
       "SALAH: もらいました menempatkan ibu sebagai penerima.",
       "SALAH: ははに salah karena pemberi harus bertanda が."
     ]
@@ -154,7 +235,7 @@ const DATA = {
     oe: [
       "SALAH: くれました dipakai bila Kimura yang berbuat untuk saya.",
       "BENAR: わたしは きむらさんに ～て あげました.",
-      "SALAH: きむらさんが ... もらいました membalik arah pemberian.",
+      "SALAH: pada もらいました pemberi harus bertanda に (きむらさんに, bukan が), dan もらいました membalik arah menjadi saya yang menerima.",
       "SALAH: subjeknya jadi Kimura, bukan saya."
     ]
   },
@@ -162,7 +243,7 @@ const DATA = {
     qa: "Saya menerima penjelasan dari Sato, jadi ～て もらいました.",
     oe: [
       "SALAH: あげました berarti saya yang menjelaskan.",
-      "SALAH: わたしは ... さとうさんが ... くれました menyisipkan subjek ganda dan tidak sesuai pola もらいます.",
+      "SALAH: pola わたしは ... さとうさんが ... くれました bentrok subjek/topik; dengan topik わたしは pakai さとうさんに ～ もらいました, atau さとうさんが わたしに ～ くれました.",
       "BENAR: わたしは さとうさんに ～て もらいました berarti saya menerima penjelasan.",
       "SALAH: subjeknya さとうさんは, jadi arahnya terbalik."
     ]
@@ -173,7 +254,7 @@ const DATA = {
       "SALAH: kue dibuatkan teman, bukan saya.",
       "SALAH: jus disiapkan sendiri, bukan oleh teman.",
       "SALAH: arahnya terbalik; saya tidak membuatkan untuk teman.",
-      "BENAR: teman membuatkan kue, saya menyiapkan jus sendiri."
+      "BENAR: ともだちに つくって もらいました ('dibuatkan teman') dan じぶんで よういしました ('menyiapkan sendiri')."
     ]
   },
   "b24-42": {
@@ -186,10 +267,10 @@ const DATA = {
     ]
   },
   "b24-44": {
-    qa: "くれます dipakai bila pemberi bukan pembicara; わたしは ... くれました salah.",
+    qa: "くれます dipakai bila pemberi bukan pembicara DAN penerima pembicara/keluarganya; わたしは ... くれました salah.",
     oe: [
       "BUKAN KUNCI: あにが わたしに くれました benar, kakak memberi kepada saya.",
-      "BUKAN KUNCI: せんせいが わたしに かして くれました benar.",
+      "BUKAN KUNCI: せんせいが (pemberi pihak lain) + わたしに (penerima pembicara) + かして くれました sudah benar.",
       "BUKAN KUNCI: ともだちが いもうとに くれました benar karena いもうと keluarga pembicara.",
       "KUNCI: わたしは ... くれました salah; seharusnya あげました."
     ]
@@ -215,8 +296,8 @@ const DATA = {
   "b24-48": {
     qa: "Kisah きのう menuntut lampau; やまださんが untuk kami, jadi くれました.",
     oe: [
-      "SALAH: あげました berarti kami yang membuat untuk Yamada.",
-      "SALAH: もらいました menempatkan kami sebagai penerima dengan に, bukan が.",
+      "SALAH: dengan subjek やまださんが (pihak lain) dan penerima kami, あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: subjek やまださんが + もらいました berarti Yamada yang menerima masakan dari orang lain, bukan membuatkan untuk kami.",
       "SALAH: くれます adalah non-lampau, padahal きのう.",
       "BENAR: つくって くれました berarti Yamada membuatkan untuk kami."
     ]
@@ -242,7 +323,7 @@ const DATA = {
   "b24-51": {
     qa: "Kakek memberi kepada saya (わたしに), jadi くれます.",
     oe: [
-      "SALAH: あげます dipakai bila pemberinya saya atau keluarga saya.",
+      "SALAH: あげます dipakai bila penerimanya bukan pembicara; karena penerimanya わたしに wajib memakai くれます.",
       "SALAH: もらいます menempatkan kakek sebagai penerima.",
       "BENAR: おじいちゃんは わたしに くれます.",
       "SALAH: します bukan kata kerja pemberian."
@@ -253,7 +334,7 @@ const DATA = {
     oe: [
       "BENAR: Miller memberi kepada adik saya, jadi くれました.",
       "SALAH: あげました dipakai bila penerimanya orang luar.",
-      "SALAH: もらいました menempatkan adik sebagai penerima dengan に.",
+      "SALAH: もらいました menjadikan ミラーさんは sebagai penerima dan おとうとに sebagai pemberi (arah pemberian terbalik).",
       "SALAH: かりました berarti 'meminjam', bukan 'memberi'."
     ]
   },
@@ -293,6 +374,24 @@ const DATA = {
       "SALAH: で menandai tempat/alat."
     ]
   },
+  "b24-57": {
+    qa: "Penerima memakai に; bentuk negatif 'tidak kepada siapa pun' memakai だれにも.",
+    oe: [
+      "SALAH: が menandai subjek, bukan penerima pada あげませんでした.",
+      "SALAH: を menandai benda yang diberikan (はなを), bukan penerima.",
+      "SALAH: で menandai tempat/alat, bukan penerima.",
+      "BENAR: penerima pada あげます memakai に, lalu + も dalam kalimat negatif menjadi だれにも."
+    ]
+  },
+  "b24-58": {
+    qa: "おべんとう (nasi bekal) cocok sebagai objek kata kerja つくって あげました ('membuatkan').",
+    oe: [
+      "SALAH: ひっこし berarti pindahan rumah, bukan benda yang dibuat dengan つくります.",
+      "BENAR: おべんとう ('nasi bekal') cocok sebagai hadiah makanan yang dibuatkan untuk ibu.",
+      "SALAH: ホームステイ berarti homestay, tidak cocok sebagai objek つくります.",
+      "SALAH: いみ berarti arti/makna, bukan sesuatu yang dibuat untuk ibu."
+    ]
+  },
   "b24-59": {
     qa: "Pemberi ちちが kepada わたしに, jadi くれた; sebelum kata benda dipakai bentuk biasa.",
     oe: [
@@ -314,7 +413,7 @@ const DATA = {
   "b24-61": {
     qa: "Pemberi orang lain dan penerima わたしに, jadi くれました.",
     oe: [
-      "SALAH: あげました dipakai bila pemberinya pembicara.",
+      "SALAH: あげました dipakai bila penerimanya orang lain (bukan pembicara); karena penerimanya わたしに wajib くれました.",
       "SALAH: もらいました menempatkan istri Santos sebagai penerima.",
       "SALAH: いきました bukan kata kerja pemberian.",
       "BENAR: わたしに はなを くれました berarti 'memberi bunga kepada saya'."
@@ -414,9 +513,9 @@ const DATA = {
     qa: "あねは (pemberi) membawa わたしを, jadi つれて いって くれました.",
     oe: [
       "BENAR: kakak mengajak saya ke kafe, jadi くれました.",
-      "SALAH: あげました berarti saya yang mengajak kakak.",
-      "SALAH: つれて きて もらいました berarti saya meminta datang, arahnya keliru.",
-      "SALAH: もらいました menempatkan kakak sebagai penerima."
+      "SALAH: subjeknya あねは (pihak lain) dan penerimanya わたしを, sehingga あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: subjek あねは + もらいました menjadikan kakak sebagai penerima, dan わたしを salah partikel (pemberi pada もらいます bertanda に) serta つれて きて berarti membawa datang.",
+      "SALAH: subjek あねは + もらいました menjadikan kakak sebagai penerima (dan わたしを tidak cocok sebagai pemberi pada もらいます)."
     ]
   },
   "b24-73": {
@@ -425,7 +524,7 @@ const DATA = {
       "SALAH: うんてんした adalah bentuk lampau biasa.",
       "SALAH: うんてんする adalah bentuk kamus.",
       "SALAH: うんてん adalah kata benda.",
-      "BENAR: うんてんして もらって berarti 'minta diantar dengan mobil'."
+      "BENAR: うんてんして (bentuk-て) + もらって (bentuk-て penyambung) berarti 'disetirkan mobilnya oleh Sdr. Kimura, lalu pergi ke stasiun'."
     ]
   },
   "b24-74": {
@@ -435,6 +534,15 @@ const DATA = {
       "BENAR: かきます menjadi かいて + くれました.",
       "SALAH: かきて keliru; きます menjadi いて, bukan きて.",
       "SALAH: かいた adalah bentuk lampau biasa."
+    ]
+  },
+  "b24-75": {
+    qa: "じぶんで berarti 'oleh diri sendiri' (sesuai dengan tidak dibantu siapa pun).",
+    oe: [
+      "SALAH: ほかに berarti 'selain itu', tidak sesuai konteks mengerjakan tanpa bantuan.",
+      "SALAH: ぜんぶで berarti 'semuanya total', dipakai untuk jumlah/harga, bukan 'sendiri'.",
+      "BENAR: じぶんで ('sendiri') selaras dengan だれにも てつだって もらいませんでした ('tidak dibantu siapa pun').",
+      "SALAH: だれかに berarti 'oleh seseorang', bertentangan dengan kalimat kedua bahwa tidak ada yang membantu."
     ]
   },
   "b24-76": {
@@ -451,7 +559,7 @@ const DATA = {
     oe: [
       "SALAH: あげました berarti Tanaka memandu orang lain, bukan saya.",
       "SALAH: もらいました menempatkan Tanaka sebagai penerima.",
-      "SALAH: たなかさんに わたしは ... くれました salah karena くれました butuh pemberi bertanda が.",
+      "SALAH: たなかさんに わたしは ... くれました membalik partikel; pemberi wajib bertanda が (たなかさんが) dan penerima わたしに, karena わたしは tidak bisa menjadi subjek くれます.",
       "BENAR: たなかさんが わたしに あんないして くれました."
     ]
   },
@@ -477,8 +585,8 @@ const DATA = {
     qa: "Miller meminjamkan payung kepada saya, jadi かして くれました.",
     oe: [
       "BENAR: かして くれました berarti 'meminjamkan untuk saya'.",
-      "SALAH: あげました berarti saya meminjamkan kepada Miller.",
-      "SALAH: ミラーさんに わたしは ... くれました salah karena pemberi harus bertanda が.",
+      "SALAH: subjeknya ミラーさんが (pihak lain) dan penerimanya わたしに, sehingga あげました tidak boleh dipakai; wajib くれました.",
+      "SALAH: ミラーさんに わたしは ... くれました membalik partikel; pemberi wajib ミラーさんが dan penerima わたしに, karena わたしは tidak bisa menjadi subjek くれます.",
       "SALAH: かりて berarti 'meminjam', bukan 'meminjamkan'."
     ]
   },
@@ -495,7 +603,7 @@ const DATA = {
     qa: "やまださんが ～て くれました berarti Yamada berbaik hati membawakan barang saya.",
     oe: [
       "SALAH: tidak ada kata 'meminjam' dalam kalimat.",
-      "BENAR: Yamada membawakan barang-barang saya dengan mobil.",
+      "BENAR: やまださんが (subjek pemberi) + くるまで ('dengan mobil') + もって いって くれました ('membawakan untuk saya').",
       "SALAH: subjeknya Yamada, bukan saya.",
       "SALAH: tidak ada kata 'menjual'."
     ]
@@ -505,7 +613,7 @@ const DATA = {
     oe: [
       "SALAH: もらっています menandakan saya penerima, bukan pemberi.",
       "SALAH: tidak ada permintaan menulis ulang.",
-      "BENAR: karangan saya dikoreksi guru setiap minggu.",
+      "BENAR: まいしゅう + なおして もらっています berarti rutin setiap minggu karangan saya dikoreksi oleh guru (せんせいに).",
       "SALAH: せんせいに menandakan gurunya yang mengoreksi."
     ]
   },
@@ -524,7 +632,7 @@ const DATA = {
       "SALAH: arahnya terbalik; ini menanyakan yang membantu, bukan yang dibantu.",
       "SALAH: ほかに di sini berarti 'selain itu', bukan 'persiapan apa lagi'.",
       "SALAH: tidak ada pertanyaan apakah sudah selesai.",
-      "BENAR: 'selain itu, siapa lagi yang membantu persiapan pesta?'."
+      "BENAR: ほかに ('selain itu') + だれが てつだって くれましたか ('siapa yang membantu kami'): 'Selain itu, siapa lagi yang membantu persiapan pesta?'."
     ]
   },
   "b24-86": {
@@ -550,7 +658,7 @@ const DATA = {
     oe: [
       "BENAR: わたしは ワットさんに かいて もらいました.",
       "SALAH: あげました berarti saya yang menggambar untuk Watt.",
-      "SALAH: わたしは ... くれました salah karena くれました butuh pemberi bertanda が.",
+      "SALAH: わたしは ... くれました dilarang karena わたし tidak bisa menjadi subjek くれます untuk memberi kepada orang lain (ワットさんに); seharusnya もらいました.",
       "SALAH: ワットさんは ... もらいました menempatkan Watt sebagai penerima."
     ]
   },
@@ -560,23 +668,23 @@ const DATA = {
       "BUKAN KUNCI: あげました salah karena guru berbuat baik kepada saya; seharusnya くれました.",
       "BUKAN KUNCI: くれました salah karena subjeknya わたし; seharusnya あげました.",
       "BUKAN KUNCI: ともだちが salah; pada もらいます pemberi bertanda に.",
-      "KUNCI: さとうさんが わたしに てつだって くれました sudah benar."
+      "KUNCI: pemberi pihak lain (さとうさんが) + penerima pembicara (わたしに) + てつだって くれました sudah tepat."
     ]
   },
   "b24-90": {
     qa: "くれました salah bila pemberi dan penerima sama-sama orang luar.",
     oe: [
-      "BUKAN KUNCI: わたしは おじいさんに あげました benar.",
+      "BUKAN KUNCI: subjek わたしは memberi kepada おじいさんに memakai ～て あげました sudah benar.",
       "KUNCI: ミラーさんは サントスさんに くれました salah; seharusnya あげました.",
       "BUKAN KUNCI: たなかさんが わたしの いもうとに くれました benar karena いもうと keluarga pembicara.",
-      "BUKAN KUNCI: かいしゃから もらいました benar."
+      "BUKAN KUNCI: わたしは + かいしゃから (asal organisasi) + もらいました sudah benar."
     ]
   },
   "b24-91": {
     qa: "Bila orang lain berbuat baik kepada saya, tidak boleh memakai あげました.",
     oe: [
-      "BUKAN KUNCI: ともだちが わたしを おくって くれました benar.",
-      "BUKAN KUNCI: わたしは やまださんに ～て もらいました benar.",
+      "BUKAN KUNCI: subjek ともだちが + penerima わたしを + おくって くれました sudah benar.",
+      "BUKAN KUNCI: わたしは (penerima) + やまださんに (pemberi) + ～て もらいました sudah benar.",
       "KUNCI: ともだちは わたしに あげました salah; seharusnya くれました.",
       "BUKAN KUNCI: あねは じぶんで つくりました benar, tidak ada arah pemberian."
     ]
@@ -585,17 +693,17 @@ const DATA = {
     qa: "Penerima pada かします ditandai に, jadi やまださんを salah.",
     oe: [
       "KUNCI: やまださんを salah; seharusnya やまださんに かして あげました.",
-      "BUKAN KUNCI: すずきさんに なおして もらいました benar.",
-      "BUKAN KUNCI: わたしに おしえて くれました benar.",
-      "BUKAN KUNCI: わたしに くれました benar."
+      "BUKAN KUNCI: わたしは + すずきさんに (pemberi bertanda に) + なおして もらいました sudah benar.",
+      "BUKAN KUNCI: きむらさんが (pemberi) + わたしに (penerima bertanda に) + おしえて くれました sudah benar.",
+      "BUKAN KUNCI: おばあちゃんは (pemberi) + わたしに (penerima bertanda に) + くれました sudah benar."
     ]
   },
   "b24-93": {
     qa: "～て あげましょうか kepada guru terasa kurang sopan; pakai ～ましょうか.",
     oe: [
-      "BUKAN KUNCI: もちましょうか sopan.",
-      "BUKAN KUNCI: よびましょうか sopan.",
-      "BUKAN KUNCI: いれましょうか sopan.",
+      "BUKAN KUNCI: pola V-ましょうか (もちましょうか) sopan dipakai kepada guru tanpa あげる.",
+      "BUKAN KUNCI: pola V-ましょうか (よびましょうか) sopan dipakai kepada guru tanpa あげる.",
+      "BUKAN KUNCI: pola V-ましょうか (いれましょうか) sopan dipakai kepada guru tanpa あげる.",
       "KUNCI: おしえて あげましょうか kurang sopan karena terkesan merendahkan."
     ]
   },
@@ -630,15 +738,15 @@ const DATA = {
     qa: "Jawaban はい dengan ともだちが diisi ぜんぶ てつだって くれました.",
     oe: [
       "SALAH: itu berarti tidak ada yang membantu, bertentangan dengan はい.",
-      "SALAH: あげました berarti teman menerima bantuan, arahnya salah.",
-      "SALAH: ひっこしを もらいました tidak wajar.",
-      "BENAR: teman kantor membantu semuanya."
+      "SALAH: あんないします berarti memandu (bukan membantu pindahan), dan あげました berarti memberi sehingga dilarang bila ともだちが menolong pembicara.",
+      "SALAH: ひっこしを もらいました tidak gramatikal; menerima bantuan tindakan memakai V-て もらいました (てつだって もらいました), dan subjeknya ともだちが.",
+      "BENAR: dengan subjek かいしゃの ともだちが dan jawaban はい, dipakai ぜんぶ てつだって くれました ('membantu semuanya')."
     ]
   },
   "b24-98": {
     qa: "Subjek わたしが dan jawaban 'tidak' diisi じぶんで つくりました.",
     oe: [
-      "SALAH: ともだちに つくって くれました salah karena pemberi harus bertanda が.",
+      "SALAH: くれました tidak boleh dipakai saat subjeknya わたし dan penerimanya orang lain (ともだちに); untuk 'saya membuatkan teman' harusnya あげました.",
       "BENAR: じぶんで つくりました berarti 'saya membuatnya sendiri'.",
       "SALAH: ともだちに つくって あげました berarti saya membuatkan untuk teman.",
       "SALAH: ははに つくって もらいました berarti ibu yang membuatkan, bukan saya."
@@ -647,10 +755,10 @@ const DATA = {
   "b24-99": {
     qa: "おじいちゃんが membawa わたしを ke kuil, jadi つれて いって くれました.",
     oe: [
-      "SALAH: あげました berarti saya yang mengajak kakek.",
+      "SALAH: subjeknya おじいちゃんが (pihak lain) dan penerimanya わたしを, sehingga あげました tidak boleh dipakai; wajib くれました.",
       "SALAH: つれて きて もらいました arahnya terbalik.",
-      "BENAR: kakek mengajak saya ke kuil.",
-      "SALAH: おくって あげました berarti saya mengantar kakek."
+      "BENAR: subjek おじいちゃんが (pihak lain) + わたしを + つれて いって くれました berarti kakek berbaik hati mengajak saya ke kuil.",
+      "SALAH: おくって berarti mengantar pulang (bukan mengajak ke kuil), dan subjek おじいちゃんが kepada わたしを tidak boleh memakai あげました."
     ]
   },
   "b24-100": {
@@ -677,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {
