@@ -14,6 +14,96 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b10-05": {
+    qa: "まえ berarti 'depan', kebalikan dari うしろ.",
+    oe: [
+      "SALAH: 'belakang' adalah うしろ, bukan まえ.",
+      "BENAR: まえ berarti 'depan'.",
+      "SALAH: 'luar' adalah そと, bukan まえ.",
+      "SALAH: 'dalam' adalah なか, bukan まえ."
+    ]
+  },
+  "b10-06": {
+    qa: "うしろ berarti 'belakang', kebalikan dari まえ.",
+    oe: [
+      "SALAH: 'depan' adalah まえ, bukan うしろ.",
+      "SALAH: 'atas' adalah うえ, bukan うしろ.",
+      "BENAR: うしろ berarti 'belakang'.",
+      "SALAH: 'bawah' adalah した, bukan うしろ."
+    ]
+  },
+  "b10-07": {
+    qa: "みぎ berarti 'kanan', kebalikan dari ひだり.",
+    oe: [
+      "SALAH: 'kiri' adalah ひだり, bukan みぎ.",
+      "BENAR: みぎ berarti 'kanan'.",
+      "SALAH: 'antara' adalah あいだ, bukan みぎ.",
+      "SALAH: 'dekat' adalah ちかく, bukan みぎ."
+    ]
+  },
+  "b10-08": {
+    qa: "ひだり berarti 'kiri', kebalikan dari みぎ.",
+    oe: [
+      "SALAH: 'sebelah' adalah となり, bukan ひだり.",
+      "SALAH: 'luar' adalah そと, bukan ひだり.",
+      "SALAH: 'kanan' adalah みぎ, bukan ひだり.",
+      "BENAR: ひだり berarti 'kiri'."
+    ]
+  },
+  "b10-09": {
+    qa: "なか berarti 'dalam', kebalikan dari そと.",
+    oe: [
+      "BENAR: なか berarti 'dalam'.",
+      "SALAH: 'bawah' adalah した, bukan なか.",
+      "SALAH: 'luar' adalah そと, bukan なか.",
+      "SALAH: 'atas' adalah うえ, bukan なか."
+    ]
+  },
+  "b10-10": {
+    qa: "そと berarti 'luar', kebalikan dari なか.",
+    oe: [
+      "SALAH: 'depan' adalah まえ, bukan そと.",
+      "SALAH: 'dalam' adalah なか, bukan そと.",
+      "SALAH: 'belakang' adalah うしろ, bukan そと.",
+      "BENAR: そと berarti 'luar'."
+    ]
+  },
+  "b10-11": {
+    qa: "となり berarti 'sebelah' (persis berdampingan).",
+    oe: [
+      "SALAH: 'antara' adalah あいだ, bukan となり.",
+      "BENAR: となり berarti 'sebelah'.",
+      "SALAH: 'dalam' adalah なか, bukan となり.",
+      "SALAH: 'dekat' adalah ちかく, bukan となり."
+    ]
+  },
+  "b10-12": {
+    qa: "ちかく berarti 'dekat' atau sekitar.",
+    oe: [
+      "SALAH: 'jauh' adalah とおい, bukan ちかく.",
+      "SALAH: 'sebelah' adalah となり, bukan ちかく.",
+      "BENAR: ちかく berarti 'dekat' atau sekitar.",
+      "SALAH: 'antara' adalah あいだ, bukan ちかく."
+    ]
+  },
+  "b10-13": {
+    qa: "あいだ berarti 'antara', dipakai dalam pola A と B の あいだ.",
+    oe: [
+      "SALAH: 'sebelah' adalah となり, bukan あいだ.",
+      "SALAH: 'luar' adalah そと, bukan あいだ.",
+      "SALAH: 'dekat' adalah ちかく, bukan あいだ.",
+      "BENAR: あいだ berarti 'antara'."
+    ]
+  },
+  "b10-14": {
+    qa: "はこ berarti 'kotak'.",
+    oe: [
+      "SALAH: 'baterai' adalah でんち, bukan はこ.",
+      "SALAH: 'pintu' adalah ドア, bukan はこ.",
+      "BENAR: はこ berarti 'kotak'.",
+      "SALAH: 'rak' adalah たな, bukan はこ."
+    ]
+  },
   "b10-16": {
     qa: "Posisi うえ diikuti に untuk menyatakan tempat benda berada.",
     oe: [
@@ -100,7 +190,7 @@ const DATA = {
     oe: [
       "SALAH: あります adalah bentuk sekarang positif.",
       "BENAR: ありました adalah lampau sopan あります.",
-      "SALAH: ありましょう adalah bentuk ajakan.",
+      "SALAH: ありましょう bukan bentuk lampau, dan bentuk volisional dari あります ini tidak dipakai.",
       "SALAH: ありません adalah negatif sekarang."
     ]
   },
@@ -236,7 +326,7 @@ const DATA = {
       "SALAH: なります berarti 'menjadi', bukan 'ada'.",
       "SALAH: します berarti 'melakukan', bukan 'ada'.",
       "SALAH: います untuk makhluk hidup, sedangkan でんわ benda mati.",
-      "BENAR: でんわは つくえの うえに あります."
+      "BENAR: あります dipakai karena でんわ adalah benda mati di atas meja."
     ]
   },
   "b10-48": {
@@ -246,6 +336,60 @@ const DATA = {
       "BENAR: います menjawab pertanyaan yang memakai います.",
       "SALAH: あります untuk benda mati, bukan orang.",
       "SALAH: します berarti 'melakukan', bukan 'ada'."
+    ]
+  },
+  "b10-51": {
+    qa: "いろいろ[な] adalah kata sifat-な yang berarti 'bermacam-macam / berbagai'.",
+    oe: [
+      "BENAR: いろいろ[な] berarti 'bermacam-macam / berbagai'.",
+      "SALAH: 'sedikit' adalah すこし atau すくない, bukan いろいろ.",
+      "SALAH: 'sama sekali' adalah ぜんぜん, bukan いろいろ.",
+      "SALAH: 'sangat' adalah とても, bukan いろいろ."
+    ]
+  },
+  "b10-52": {
+    qa: "でんち berarti 'baterai'.",
+    oe: [
+      "SALAH: 'sakelar' adalah スイッチ, bukan でんち.",
+      "BENAR: でんち berarti 'baterai'.",
+      "SALAH: 'kulkas' adalah れいぞうこ, bukan でんち.",
+      "SALAH: 'kotak pos' adalah ポスト, bukan でんち."
+    ]
+  },
+  "b10-53": {
+    qa: "れいぞうこ berarti 'kulkas / lemari es'.",
+    oe: [
+      "SALAH: 'rak buku' adalah ほんだな, bukan れいぞうこ.",
+      "SALAH: 'meja makan' adalah テーブル, bukan れいぞうこ.",
+      "BENAR: れいぞうこ berarti 'kulkas / lemari es'.",
+      "SALAH: 'tempat tidur' adalah ベッド, bukan れいぞうこ."
+    ]
+  },
+  "b10-54": {
+    qa: "きっさてん berarti 'kedai kopi / kafe'.",
+    oe: [
+      "SALAH: 'minimarket' adalah コンビニ, bukan きっさてん.",
+      "SALAH: 'toko buku' adalah ほんや, bukan きっさてん.",
+      "SALAH: 'taman' adalah こうえん, bukan きっさてん.",
+      "BENAR: きっさてん berarti 'kedai kopi / kafe'."
+    ]
+  },
+  "b10-55": {
+    qa: "おとこの こ berarti 'anak laki-laki'.",
+    oe: [
+      "BENAR: おとこの こ berarti 'anak laki-laki'.",
+      "SALAH: 'pria dewasa' adalah おとこの ひと, bukan おとこの こ.",
+      "SALAH: 'anak perempuan' adalah おんなの こ, bukan おとこの こ.",
+      "SALAH: 'wanita dewasa' adalah おんなの ひと, bukan おとこの こ."
+    ]
+  },
+  "b10-56": {
+    qa: "のりば berarti 'tempat naik / pangkalan', jadi タクシーのりば adalah pangkalan taksi.",
+    oe: [
+      "SALAH: 'tiket' adalah きっぷ, bukan のりば.",
+      "BENAR: タクシーのりば berarti 'tempat naik / pangkalan taksi'.",
+      "SALAH: のりば berarti tempat naik, bukan sopir taksi.",
+      "SALAH: 'perusahaan' adalah かいしゃ, bukan のりば."
     ]
   },
   "b10-57": {
@@ -522,18 +666,18 @@ const DATA = {
     qa: "Di sebelah kanan kulkas adalah れいぞうこの みぎに.",
     oe: [
       "BUKAN KUNCI: ひだり berarti 'kiri', bukan 'kanan'.",
-      "KUNCI: れいぞうこの みぎに テーブルが あります benar.",
-      "BUKAN KUNCI: subjek dan posisinya terbalik.",
+      "KUNCI: れいぞうこの みぎに (di sebelah kanan kulkas) dan テーブルが あります (ada meja) tepat.",
+      "BUKAN KUNCI: Posisi dan bendanya terbalik menjadi 'di sebelah kanan meja ada kulkas'.",
       "BUKAN KUNCI: います untuk meja salah; テーブル benda mati."
     ]
   },
   "b10-89": {
     qa: "Pola [benda] は [tempat] に あります dipakai untuk 'kunci ada di dalam kotak'.",
     oe: [
-      "BUKAN KUNCI: かぎは ... います salah karena kunci benda mati.",
-      "BUKAN KUNCI: かぎに はこの なかが salah susunan partikelnya.",
-      "KUNCI: かぎは はこの なかに あります benar untuk 'kunci ada di dalam kotak'.",
-      "BUKAN KUNCI: かぎを ... で あります salah partikel dan kata kerjanya."
+      "BUKAN KUNCI: かぎは ... います salah karena kunci benda mati, seharusnya あります.",
+      "BUKAN KUNCI: Partikel に dan が tertukar; topik かぎ memakai は dan lokasi はこの なか memakai に.",
+      "KUNCI: かぎは はこの なかに あります tepat memakai は untuk topik, に untuk lokasi, dan あります untuk benda mati.",
+      "BUKAN KUNCI: あります sudah tepat untuk benda mati, tetapi partikelnya salah (seharusnya は dan に, bukan を dan で)."
     ]
   },
   "b10-90": {
@@ -541,8 +685,8 @@ const DATA = {
     oe: [
       "BUKAN KUNCI: あります salah karena anak laki-laki dan anjing adalah makhluk hidup; seharusnya います.",
       "BUKAN KUNCI: こうえんで salah untuk keberadaan; seharusnya に.",
-      "BUKAN KUNCI: こうえんは ... に います salah susunannya.",
-      "KUNCI: こうえんに おとこの こと いぬが います benar."
+      "BUKAN KUNCI: Partikel は dan に tertukar; tempat harus ditandai に dan subjek dengan が.",
+      "KUNCI: Tempat memakai に, subjek ditandai が, dan makhluk hidup memakai います."
     ]
   },
   "b10-91": {
@@ -551,16 +695,16 @@ const DATA = {
       "KUNCI: うちの ちかくに はなやが あります benar untuk 'di dekat rumah'.",
       "BUKAN KUNCI: となり berarti 'sebelah', bukan 'dekat'.",
       "BUKAN KUNCI: ちかくで dan います salah; harus ちかくに あります.",
-      "BUKAN KUNCI: susunannya terbalik."
+      "BUKAN KUNCI: Partikel に dan が tertukar antara posisi (うちの ちかく) dan benda (はなや)."
     ]
   },
   "b10-92": {
     qa: "Di belakang kursi adalah いすの うしろに.",
     oe: [
       "BUKAN KUNCI: まえ berarti 'depan', bukan 'belakang'.",
-      "KUNCI: いすの うしろに かばんが あります benar.",
+      "KUNCI: いすの うしろに (di belakang kursi) dan かばんが あります (ada tas) tepat.",
       "BUKAN KUNCI: います untuk tas salah; tas benda mati.",
-      "BUKAN KUNCI: subjek dan posisinya terbalik."
+      "BUKAN KUNCI: Posisi dan bendanya terbalik menjadi 'di belakang tas ada kursi'."
     ]
   },
   "b10-94": {
@@ -569,23 +713,23 @@ const DATA = {
       "BUKAN KUNCI: へやで あります salah; keberadaan memakai に.",
       "BUKAN KUNCI: テレビを あります salah; あります memakai が.",
       "BUKAN KUNCI: テレビが います salah; TV benda mati.",
-      "KUNCI: へやに おおきい テレビが あります benar."
+      "KUNCI: Memakai へやに (lokasi), テレビが (benda yang ada), dan あります (benda mati)."
     ]
   },
   "b10-95": {
     qa: "だれも wajib diikuti bentuk negatif, jadi だれも います salah.",
     oe: [
       "KUNCI: だれも います salah karena だれも menuntut negatif.",
-      "BUKAN KUNCI: だれも いません benar.",
-      "BUKAN KUNCI: ミラーさんが います benar.",
-      "BUKAN KUNCI: パソコンが あります benar."
+      "BUKAN KUNCI: Kalimat ini benar karena だれも berpasangan dengan bentuk negatif いません.",
+      "BUKAN KUNCI: Kalimat ini benar karena ミラーさん adalah orang dan memakai が います.",
+      "BUKAN KUNCI: Kalimat ini benar karena パソコン benda mati dan memakai が あります."
     ]
   },
   "b10-96": {
     qa: "Kata benda dan posisi dihubungkan の, lalu に あります.",
     oe: [
       "BUKAN KUNCI: スーパー となりに kurang の.",
-      "KUNCI: スーパーの となりに ぎんこうが あります benar.",
+      "KUNCI: Kata benda dan posisi dihubungkan の, lokasi ditandai に, dan bank memakai あります.",
       "BUKAN KUNCI: となりで salah; keberadaan memakai に.",
       "BUKAN KUNCI: ぎんこうが います salah; bank benda mati."
     ]
@@ -593,10 +737,10 @@ const DATA = {
   "b10-97": {
     qa: "なにも wajib diikuti bentuk negatif, jadi なにも あります salah.",
     oe: [
-      "BUKAN KUNCI: なにも ありません benar.",
-      "BUKAN KUNCI: しゃしんが あります benar.",
+      "BUKAN KUNCI: Kalimat ini benar karena なにも berpasangan dengan bentuk negatif ありません.",
+      "BUKAN KUNCI: Kalimat ini benar karena しゃしん benda mati dan memakai が あります.",
       "KUNCI: なにも あります salah karena なにも menuntut negatif.",
-      "BUKAN KUNCI: しゃしんや てがみなどが あります benar."
+      "BUKAN KUNCI: Kalimat ini benar memakai や ... など untuk daftar benda dengan が あります."
     ]
   },
   "b10-98": {
@@ -623,7 +767,7 @@ const DATA = {
       "SALAH: となりに います salah karena コンビニ adalah bangunan.",
       "BENAR: えきの となりに あります menjawab keberadaan benda dengan あります.",
       "SALAH: となりで あります salah; keberadaan memakai に.",
-      "SALAH: となりは あります salah susunan partikelnya."
+      "SALAH: となりは salah; lokasi keberadaan tempat harus memakai partikel に, bukan は."
     ]
   }
 };
@@ -641,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

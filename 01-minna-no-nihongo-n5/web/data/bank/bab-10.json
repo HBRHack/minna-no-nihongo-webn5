@@ -170,7 +170,14 @@
       }
     ],
     "answer": 1,
-    "explain": "まえ berarti 'depan'; lawannya うしろ (belakang)."
+    "explain": "まえ berarti 'depan'; lawannya うしろ (belakang).",
+    "quickAnswer": "まえ berarti 'depan', kebalikan dari うしろ.",
+    "optionExplains": [
+      "SALAH: 'belakang' adalah うしろ, bukan まえ.",
+      "BENAR: まえ berarti 'depan'.",
+      "SALAH: 'luar' adalah そと, bukan まえ.",
+      "SALAH: 'dalam' adalah なか, bukan まえ."
+    ]
   },
   {
     "id": "b10-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 2,
-    "explain": "うしろ berarti 'belakang'; lawannya まえ (depan)."
+    "explain": "うしろ berarti 'belakang'; lawannya まえ (depan).",
+    "quickAnswer": "うしろ berarti 'belakang', kebalikan dari まえ.",
+    "optionExplains": [
+      "SALAH: 'depan' adalah まえ, bukan うしろ.",
+      "SALAH: 'atas' adalah うえ, bukan うしろ.",
+      "BENAR: うしろ berarti 'belakang'.",
+      "SALAH: 'bawah' adalah した, bukan うしろ."
+    ]
   },
   {
     "id": "b10-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 1,
-    "explain": "みぎ berarti 'kanan'; lawannya ひだり (kiri)."
+    "explain": "みぎ berarti 'kanan'; lawannya ひだり (kiri).",
+    "quickAnswer": "みぎ berarti 'kanan', kebalikan dari ひだり.",
+    "optionExplains": [
+      "SALAH: 'kiri' adalah ひだり, bukan みぎ.",
+      "BENAR: みぎ berarti 'kanan'.",
+      "SALAH: 'antara' adalah あいだ, bukan みぎ.",
+      "SALAH: 'dekat' adalah ちかく, bukan みぎ."
+    ]
   },
   {
     "id": "b10-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 3,
-    "explain": "ひだり berarti 'kiri'; lawannya みぎ (kanan)."
+    "explain": "ひだり berarti 'kiri'; lawannya みぎ (kanan).",
+    "quickAnswer": "ひだり berarti 'kiri', kebalikan dari みぎ.",
+    "optionExplains": [
+      "SALAH: 'sebelah' adalah となり, bukan ひだり.",
+      "SALAH: 'luar' adalah そと, bukan ひだり.",
+      "SALAH: 'kanan' adalah みぎ, bukan ひだり.",
+      "BENAR: ひだり berarti 'kiri'."
+    ]
   },
   {
     "id": "b10-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 0,
-    "explain": "なか berarti 'dalam'; lawannya そと (luar)."
+    "explain": "なか berarti 'dalam'; lawannya そと (luar).",
+    "quickAnswer": "なか berarti 'dalam', kebalikan dari そと.",
+    "optionExplains": [
+      "BENAR: なか berarti 'dalam'.",
+      "SALAH: 'bawah' adalah した, bukan なか.",
+      "SALAH: 'luar' adalah そと, bukan なか.",
+      "SALAH: 'atas' adalah うえ, bukan なか."
+    ]
   },
   {
     "id": "b10-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 3,
-    "explain": "そと berarti 'luar'; lawannya なか (dalam)."
+    "explain": "そと berarti 'luar'; lawannya なか (dalam).",
+    "quickAnswer": "そと berarti 'luar', kebalikan dari なか.",
+    "optionExplains": [
+      "SALAH: 'depan' adalah まえ, bukan そと.",
+      "SALAH: 'dalam' adalah なか, bukan そと.",
+      "SALAH: 'belakang' adalah うしろ, bukan そと.",
+      "BENAR: そと berarti 'luar'."
+    ]
   },
   {
     "id": "b10-11",
@@ -344,7 +386,14 @@
       }
     ],
     "answer": 1,
-    "explain": "となり berarti 'sebelah' (persis berdampingan)."
+    "explain": "となり berarti 'sebelah' (persis berdampingan).",
+    "quickAnswer": "となり berarti 'sebelah' (persis berdampingan).",
+    "optionExplains": [
+      "SALAH: 'antara' adalah あいだ, bukan となり.",
+      "BENAR: となり berarti 'sebelah'.",
+      "SALAH: 'dalam' adalah なか, bukan となり.",
+      "SALAH: 'dekat' adalah ちかく, bukan となり."
+    ]
   },
   {
     "id": "b10-12",
@@ -373,7 +422,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ちかく berarti 'dekat / sekitar'."
+    "explain": "ちかく berarti 'dekat / sekitar'.",
+    "quickAnswer": "ちかく berarti 'dekat' atau sekitar.",
+    "optionExplains": [
+      "SALAH: 'jauh' adalah とおい, bukan ちかく.",
+      "SALAH: 'sebelah' adalah となり, bukan ちかく.",
+      "BENAR: ちかく berarti 'dekat' atau sekitar.",
+      "SALAH: 'antara' adalah あいだ, bukan ちかく."
+    ]
   },
   {
     "id": "b10-13",
@@ -402,7 +458,14 @@
       }
     ],
     "answer": 3,
-    "explain": "あいだ berarti 'antara', dipakai dalam pola AとBのあいだ."
+    "explain": "あいだ berarti 'antara', dipakai dalam pola AとBのあいだ.",
+    "quickAnswer": "あいだ berarti 'antara', dipakai dalam pola A と B の あいだ.",
+    "optionExplains": [
+      "SALAH: 'sebelah' adalah となり, bukan あいだ.",
+      "SALAH: 'luar' adalah そと, bukan あいだ.",
+      "SALAH: 'dekat' adalah ちかく, bukan あいだ.",
+      "BENAR: あいだ berarti 'antara'."
+    ]
   },
   {
     "id": "b10-14",
@@ -431,7 +494,14 @@
       }
     ],
     "answer": 2,
-    "explain": "はこ berarti 'kotak'; でんち berarti baterai."
+    "explain": "はこ berarti 'kotak'; でんち berarti baterai.",
+    "quickAnswer": "はこ berarti 'kotak'.",
+    "optionExplains": [
+      "SALAH: 'baterai' adalah でんち, bukan はこ.",
+      "SALAH: 'pintu' adalah ドア, bukan はこ.",
+      "BENAR: はこ berarti 'kotak'.",
+      "SALAH: 'rak' adalah たな, bukan はこ."
+    ]
   },
   {
     "id": "b10-15",
@@ -969,7 +1039,7 @@
     "optionExplains": [
       "SALAH: あります adalah bentuk sekarang positif.",
       "BENAR: ありました adalah lampau sopan あります.",
-      "SALAH: ありましょう adalah bentuk ajakan.",
+      "SALAH: ありましょう bukan bentuk lampau, dan bentuk volisional dari あります ini tidak dipakai.",
       "SALAH: ありません adalah negatif sekarang."
     ]
   },
@@ -1618,7 +1688,7 @@
       "SALAH: なります berarti 'menjadi', bukan 'ada'.",
       "SALAH: します berarti 'melakukan', bukan 'ada'.",
       "SALAH: います untuk makhluk hidup, sedangkan でんわ benda mati.",
-      "BENAR: でんわは つくえの うえに あります."
+      "BENAR: あります dipakai karena でんわ adalah benda mati di atas meja."
     ]
   },
   {
@@ -1756,7 +1826,14 @@
       }
     ],
     "answer": 0,
-    "explain": "いろいろ[な] adalah kata sifat-な yang berarti bermacam-macam atau berbagai."
+    "explain": "いろいろ[な] adalah kata sifat-な yang berarti bermacam-macam atau berbagai.",
+    "quickAnswer": "いろいろ[な] adalah kata sifat-な yang berarti 'bermacam-macam / berbagai'.",
+    "optionExplains": [
+      "BENAR: いろいろ[な] berarti 'bermacam-macam / berbagai'.",
+      "SALAH: 'sedikit' adalah すこし atau すくない, bukan いろいろ.",
+      "SALAH: 'sama sekali' adalah ぜんぜん, bukan いろいろ.",
+      "SALAH: 'sangat' adalah とても, bukan いろいろ."
+    ]
   },
   {
     "id": "b10-52",
@@ -1785,7 +1862,14 @@
       }
     ],
     "answer": 1,
-    "explain": "でんち berarti baterai, sedangkan sakelar adalah スイッチ."
+    "explain": "でんち berarti baterai, sedangkan sakelar adalah スイッチ.",
+    "quickAnswer": "でんち berarti 'baterai'.",
+    "optionExplains": [
+      "SALAH: 'sakelar' adalah スイッチ, bukan でんち.",
+      "BENAR: でんち berarti 'baterai'.",
+      "SALAH: 'kulkas' adalah れいぞうこ, bukan でんち.",
+      "SALAH: 'kotak pos' adalah ポスト, bukan でんち."
+    ]
   },
   {
     "id": "b10-53",
@@ -1814,7 +1898,14 @@
       }
     ],
     "answer": 2,
-    "explain": "れいぞうこ berarti kulkas atau lemari es."
+    "explain": "れいぞうこ berarti kulkas atau lemari es.",
+    "quickAnswer": "れいぞうこ berarti 'kulkas / lemari es'.",
+    "optionExplains": [
+      "SALAH: 'rak buku' adalah ほんだな, bukan れいぞうこ.",
+      "SALAH: 'meja makan' adalah テーブル, bukan れいぞうこ.",
+      "BENAR: れいぞうこ berarti 'kulkas / lemari es'.",
+      "SALAH: 'tempat tidur' adalah ベッド, bukan れいぞうこ."
+    ]
   },
   {
     "id": "b10-54",
@@ -1843,7 +1934,14 @@
       }
     ],
     "answer": 3,
-    "explain": "きっさてん berarti kedai kopi atau kafe."
+    "explain": "きっさてん berarti kedai kopi atau kafe.",
+    "quickAnswer": "きっさてん berarti 'kedai kopi / kafe'.",
+    "optionExplains": [
+      "SALAH: 'minimarket' adalah コンビニ, bukan きっさてん.",
+      "SALAH: 'toko buku' adalah ほんや, bukan きっさてん.",
+      "SALAH: 'taman' adalah こうえん, bukan きっさてん.",
+      "BENAR: きっさてん berarti 'kedai kopi / kafe'."
+    ]
   },
   {
     "id": "b10-55",
@@ -1872,7 +1970,14 @@
       }
     ],
     "answer": 0,
-    "explain": "おとこの こ berarti anak laki-laki, sedangkan おとこの ひと berarti pria dewasa."
+    "explain": "おとこの こ berarti anak laki-laki, sedangkan おとこの ひと berarti pria dewasa.",
+    "quickAnswer": "おとこの こ berarti 'anak laki-laki'.",
+    "optionExplains": [
+      "BENAR: おとこの こ berarti 'anak laki-laki'.",
+      "SALAH: 'pria dewasa' adalah おとこの ひと, bukan おとこの こ.",
+      "SALAH: 'anak perempuan' adalah おんなの こ, bukan おとこの こ.",
+      "SALAH: 'wanita dewasa' adalah おんなの ひと, bukan おとこの こ."
+    ]
   },
   {
     "id": "b10-56",
@@ -1901,7 +2006,14 @@
       }
     ],
     "answer": 1,
-    "explain": "のりば berarti tempat naik atau pangkalan kendaraan seperti taksi dan bus."
+    "explain": "のりば berarti tempat naik atau pangkalan kendaraan seperti taksi dan bus.",
+    "quickAnswer": "のりば berarti 'tempat naik / pangkalan', jadi タクシーのりば adalah pangkalan taksi.",
+    "optionExplains": [
+      "SALAH: 'tiket' adalah きっぷ, bukan のりば.",
+      "BENAR: タクシーのりば berarti 'tempat naik / pangkalan taksi'.",
+      "SALAH: のりば berarti tempat naik, bukan sopir taksi.",
+      "SALAH: 'perusahaan' adalah かいしゃ, bukan のりば."
+    ]
   },
   {
     "id": "b10-57",
@@ -3050,8 +3162,8 @@
     "quickAnswer": "Di sebelah kanan kulkas adalah れいぞうこの みぎに.",
     "optionExplains": [
       "BUKAN KUNCI: ひだり berarti 'kiri', bukan 'kanan'.",
-      "KUNCI: れいぞうこの みぎに テーブルが あります benar.",
-      "BUKAN KUNCI: subjek dan posisinya terbalik.",
+      "KUNCI: れいぞうこの みぎに (di sebelah kanan kulkas) dan テーブルが あります (ada meja) tepat.",
+      "BUKAN KUNCI: Posisi dan bendanya terbalik menjadi 'di sebelah kanan meja ada kulkas'.",
       "BUKAN KUNCI: います untuk meja salah; テーブル benda mati."
     ]
   },
@@ -3085,10 +3197,10 @@
     "explain": "Pola [Benda] は [Tempat] に あります dipakai saat benda sudah menjadi topik pembicaraan.",
     "quickAnswer": "Pola [benda] は [tempat] に あります dipakai untuk 'kunci ada di dalam kotak'.",
     "optionExplains": [
-      "BUKAN KUNCI: かぎは ... います salah karena kunci benda mati.",
-      "BUKAN KUNCI: かぎに はこの なかが salah susunan partikelnya.",
-      "KUNCI: かぎは はこの なかに あります benar untuk 'kunci ada di dalam kotak'.",
-      "BUKAN KUNCI: かぎを ... で あります salah partikel dan kata kerjanya."
+      "BUKAN KUNCI: かぎは ... います salah karena kunci benda mati, seharusnya あります.",
+      "BUKAN KUNCI: Partikel に dan が tertukar; topik かぎ memakai は dan lokasi はこの なか memakai に.",
+      "KUNCI: かぎは はこの なかに あります tepat memakai は untuk topik, に untuk lokasi, dan あります untuk benda mati.",
+      "BUKAN KUNCI: あります sudah tepat untuk benda mati, tetapi partikelnya salah (seharusnya は dan に, bukan を dan で)."
     ]
   },
   {
@@ -3123,8 +3235,8 @@
     "optionExplains": [
       "BUKAN KUNCI: あります salah karena anak laki-laki dan anjing adalah makhluk hidup; seharusnya います.",
       "BUKAN KUNCI: こうえんで salah untuk keberadaan; seharusnya に.",
-      "BUKAN KUNCI: こうえんは ... に います salah susunannya.",
-      "KUNCI: こうえんに おとこの こと いぬが います benar."
+      "BUKAN KUNCI: Partikel は dan に tertukar; tempat harus ditandai に dan subjek dengan が.",
+      "KUNCI: Tempat memakai に, subjek ditandai が, dan makhluk hidup memakai います."
     ]
   },
   {
@@ -3160,7 +3272,7 @@
       "KUNCI: うちの ちかくに はなやが あります benar untuk 'di dekat rumah'.",
       "BUKAN KUNCI: となり berarti 'sebelah', bukan 'dekat'.",
       "BUKAN KUNCI: ちかくで dan います salah; harus ちかくに あります.",
-      "BUKAN KUNCI: susunannya terbalik."
+      "BUKAN KUNCI: Partikel に dan が tertukar antara posisi (うちの ちかく) dan benda (はなや)."
     ]
   },
   {
@@ -3194,9 +3306,9 @@
     "quickAnswer": "Di belakang kursi adalah いすの うしろに.",
     "optionExplains": [
       "BUKAN KUNCI: まえ berarti 'depan', bukan 'belakang'.",
-      "KUNCI: いすの うしろに かばんが あります benar.",
+      "KUNCI: いすの うしろに (di belakang kursi) dan かばんが あります (ada tas) tepat.",
       "BUKAN KUNCI: います untuk tas salah; tas benda mati.",
-      "BUKAN KUNCI: subjek dan posisinya terbalik."
+      "BUKAN KUNCI: Posisi dan bendanya terbalik menjadi 'di belakang tas ada kursi'."
     ]
   },
   {
@@ -3268,7 +3380,7 @@
       "BUKAN KUNCI: へやで あります salah; keberadaan memakai に.",
       "BUKAN KUNCI: テレビを あります salah; あります memakai が.",
       "BUKAN KUNCI: テレビが います salah; TV benda mati.",
-      "KUNCI: へやに おおきい テレビが あります benar."
+      "KUNCI: Memakai へやに (lokasi), テレビが (benda yang ada), dan あります (benda mati)."
     ]
   },
   {
@@ -3302,9 +3414,9 @@
     "quickAnswer": "だれも wajib diikuti bentuk negatif, jadi だれも います salah.",
     "optionExplains": [
       "KUNCI: だれも います salah karena だれも menuntut negatif.",
-      "BUKAN KUNCI: だれも いません benar.",
-      "BUKAN KUNCI: ミラーさんが います benar.",
-      "BUKAN KUNCI: パソコンが あります benar."
+      "BUKAN KUNCI: Kalimat ini benar karena だれも berpasangan dengan bentuk negatif いません.",
+      "BUKAN KUNCI: Kalimat ini benar karena ミラーさん adalah orang dan memakai が います.",
+      "BUKAN KUNCI: Kalimat ini benar karena パソコン benda mati dan memakai が あります."
     ]
   },
   {
@@ -3338,7 +3450,7 @@
     "quickAnswer": "Kata benda dan posisi dihubungkan の, lalu に あります.",
     "optionExplains": [
       "BUKAN KUNCI: スーパー となりに kurang の.",
-      "KUNCI: スーパーの となりに ぎんこうが あります benar.",
+      "KUNCI: Kata benda dan posisi dihubungkan の, lokasi ditandai に, dan bank memakai あります.",
       "BUKAN KUNCI: となりで salah; keberadaan memakai に.",
       "BUKAN KUNCI: ぎんこうが います salah; bank benda mati."
     ]
@@ -3373,10 +3485,10 @@
     "explain": "なにも wajib diikuti bentuk negatif (ありません), bukan bentuk positif あります.",
     "quickAnswer": "なにも wajib diikuti bentuk negatif, jadi なにも あります salah.",
     "optionExplains": [
-      "BUKAN KUNCI: なにも ありません benar.",
-      "BUKAN KUNCI: しゃしんが あります benar.",
+      "BUKAN KUNCI: Kalimat ini benar karena なにも berpasangan dengan bentuk negatif ありません.",
+      "BUKAN KUNCI: Kalimat ini benar karena しゃしん benda mati dan memakai が あります.",
       "KUNCI: なにも あります salah karena なにも menuntut negatif.",
-      "BUKAN KUNCI: しゃしんや てがみなどが あります benar."
+      "BUKAN KUNCI: Kalimat ini benar memakai や ... など untuk daftar benda dengan が あります."
     ]
   },
   {
@@ -3484,7 +3596,7 @@
       "SALAH: となりに います salah karena コンビニ adalah bangunan.",
       "BENAR: えきの となりに あります menjawab keberadaan benda dengan あります.",
       "SALAH: となりで あります salah; keberadaan memakai に.",
-      "SALAH: となりは あります salah susunan partikelnya."
+      "SALAH: となりは salah; lokasi keberadaan tempat harus memakai partikel に, bukan は."
     ]
   }
 ]
