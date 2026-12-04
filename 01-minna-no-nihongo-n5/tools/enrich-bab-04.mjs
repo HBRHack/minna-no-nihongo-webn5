@@ -370,8 +370,62 @@ const DATA = {
     oe: [
       "SALAH: きのう berarti kemarin, bukan まいあさ.",
       "SALAH: おきます positif, bukan negatif.",
-      "BENAR: 'Saya setiap pagi bangun jam 6.'.",
+      "BENAR: まいあさ (setiap pagi) + 6じに (pada jam 6) + おきます (bangun) cocok seluruhnya.",
       "SALAH: おきます berarti bangun, bukan tidur."
+    ]
+  },
+  "b4-05": {
+    qa: "べんきょうします berarti belajar.",
+    oe: [
+      "SALAH: 'bekerja' adalah はたらきます, bukan べんきょうします.",
+      "SALAH: 'tidur' adalah ねます, bukan べんきょうします.",
+      "BENAR: べんきょうします berarti belajar.",
+      "SALAH: 'selesai' adalah おわります, bukan べんきょうします."
+    ]
+  },
+  "b4-06": {
+    qa: "おわります berarti selesai.",
+    oe: [
+      "SALAH: 'bangun tidur' adalah おきます, bukan おわります.",
+      "SALAH: 'belajar' adalah べんきょうします, bukan おわります.",
+      "SALAH: 'bekerja' adalah はたらきます, bukan おわります.",
+      "BENAR: おわります berarti selesai."
+    ]
+  },
+  "b4-07": {
+    qa: "いま berarti sekarang.",
+    oe: [
+      "SALAH: 'besok' adalah あした, bukan いま.",
+      "BENAR: いま berarti sekarang.",
+      "SALAH: 'setiap hari' adalah まいにち, bukan いま.",
+      "SALAH: 'kemarin' adalah きのう, bukan いま."
+    ]
+  },
+  "b4-08": {
+    qa: "ごご berarti siang/sore setelah tengah hari (PM).",
+    oe: [
+      "SALAH: 'sekarang' adalah いま, bukan ごご.",
+      "SALAH: 'kemarin' adalah きのう, bukan ごご.",
+      "BENAR: ごご berarti siang/sore (PM), kebalikan dari ごぜん (AM).",
+      "SALAH: 'pagi (AM)' adalah ごぜん, bukan ごご."
+    ]
+  },
+  "b4-09": {
+    qa: "きのう berarti kemarin.",
+    oe: [
+      "SALAH: 'besok' adalah あした, bukan きのう.",
+      "SALAH: 'setiap hari' adalah まいにち, bukan きのう.",
+      "SALAH: 'hari ini' adalah きょう, bukan きのう.",
+      "BENAR: きのう berarti kemarin."
+    ]
+  },
+  "b4-10": {
+    qa: "「setiap pagi」 dalam bahasa Jepang adalah まいあさ.",
+    oe: [
+      "SALAH: まいばん berarti setiap malam, bukan setiap pagi.",
+      "BENAR: まいあさ berarti setiap pagi (まい = setiap + あさ = pagi).",
+      "SALAH: ごぜん berarti pagi/sebelum tengah hari (AM).",
+      "SALAH: まいにち berarti setiap hari, bukan setiap pagi."
     ]
   }
 };
@@ -389,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

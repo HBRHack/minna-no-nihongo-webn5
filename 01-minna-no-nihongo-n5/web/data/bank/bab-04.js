@@ -172,7 +172,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "べんきょうします berarti belajar."
+    "explain": "べんきょうします berarti belajar.",
+    "quickAnswer": "べんきょうします berarti belajar.",
+    "optionExplains": [
+      "SALAH: 'bekerja' adalah はたらきます, bukan べんきょうします.",
+      "SALAH: 'tidur' adalah ねます, bukan べんきょうします.",
+      "BENAR: べんきょうします berarti belajar.",
+      "SALAH: 'selesai' adalah おわります, bukan べんきょうします."
+    ]
   },
   {
     "id": "b4-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "おわります berarti selesai."
+    "explain": "おわります berarti selesai.",
+    "quickAnswer": "おわります berarti selesai.",
+    "optionExplains": [
+      "SALAH: 'bangun tidur' adalah おきます, bukan おわります.",
+      "SALAH: 'belajar' adalah べんきょうします, bukan おわります.",
+      "SALAH: 'bekerja' adalah はたらきます, bukan おわります.",
+      "BENAR: おわります berarti selesai."
+    ]
   },
   {
     "id": "b4-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "いま berarti sekarang."
+    "explain": "いま berarti sekarang.",
+    "quickAnswer": "いま berarti sekarang.",
+    "optionExplains": [
+      "SALAH: 'besok' adalah あした, bukan いま.",
+      "BENAR: いま berarti sekarang.",
+      "SALAH: 'setiap hari' adalah まいにち, bukan いま.",
+      "SALAH: 'kemarin' adalah きのう, bukan いま."
+    ]
   },
   {
     "id": "b4-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "ごご berarti siang atau sore (PM), sedangkan ごぜん adalah AM."
+    "explain": "ごご berarti siang atau sore (PM), sedangkan ごぜん adalah AM.",
+    "quickAnswer": "ごご berarti siang/sore setelah tengah hari (PM).",
+    "optionExplains": [
+      "SALAH: 'sekarang' adalah いま, bukan ごご.",
+      "SALAH: 'kemarin' adalah きのう, bukan ごご.",
+      "BENAR: ごご berarti siang/sore (PM), kebalikan dari ごぜん (AM).",
+      "SALAH: 'pagi (AM)' adalah ごぜん, bukan ごご."
+    ]
   },
   {
     "id": "b4-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "きのう berarti kemarin."
+    "explain": "きのう berarti kemarin.",
+    "quickAnswer": "きのう berarti kemarin.",
+    "optionExplains": [
+      "SALAH: 'besok' adalah あした, bukan きのう.",
+      "SALAH: 'setiap hari' adalah まいにち, bukan きのう.",
+      "SALAH: 'hari ini' adalah きょう, bukan きのう.",
+      "BENAR: きのう berarti kemarin."
+    ]
   },
   {
     "id": "b4-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "まいあさ berarti setiap pagi."
+    "explain": "まいあさ berarti setiap pagi.",
+    "quickAnswer": "「setiap pagi」 dalam bahasa Jepang adalah まいあさ.",
+    "optionExplains": [
+      "SALAH: まいばん berarti setiap malam, bukan setiap pagi.",
+      "BENAR: まいあさ berarti setiap pagi (まい = setiap + あさ = pagi).",
+      "SALAH: ごぜん berarti pagi/sebelum tengah hari (AM).",
+      "SALAH: まいにち berarti setiap hari, bukan setiap pagi."
+    ]
   },
   {
     "id": "b4-11",
@@ -1755,7 +1797,7 @@ window.MNN_BANK[4] = [
     "optionExplains": [
       "SALAH: きのう berarti kemarin, bukan まいあさ.",
       "SALAH: おきます positif, bukan negatif.",
-      "BENAR: 'Saya setiap pagi bangun jam 6.'.",
+      "BENAR: まいあさ (setiap pagi) + 6じに (pada jam 6) + おきます (bangun) cocok seluruhnya.",
       "SALAH: おきます berarti bangun, bukan tidur."
     ]
   }
