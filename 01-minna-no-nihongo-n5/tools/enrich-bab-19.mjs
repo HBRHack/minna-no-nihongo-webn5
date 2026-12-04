@@ -270,7 +270,7 @@ const DATA = {
       "SALAH: さむい belum diubah dan tidak bisa langsung diikuti なります.",
       "SALAH: さむいに mencampur い dengan に yang bukan untuk kata sifat-い.",
       "SALAH: さむに salah karena membuang い tanpa menambah く.",
-      "BENAR: さむい → さむく なります."
+      "BENAR: さむく mengganti い → く pada kata sifat-い sebelum なります."
     ]
   },
   "b19-33": {
@@ -314,7 +314,7 @@ const DATA = {
     oe: [
       "SALAH: ねむい belum diubah sebelum なりました.",
       "SALAH: ねむに salah karena membuang い tanpa menambah く.",
-      "BENAR: ねむい → ねむく なりました.",
+      "BENAR: ねむく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: ねむいに mencampur bentuk い dengan に."
     ]
   },
@@ -331,7 +331,7 @@ const DATA = {
     qa: "よわい adalah kata sifat-い, sehingga menjadi よわく sebelum なりました.",
     oe: [
       "SALAH: よわいに mencampur bentuk い dengan に.",
-      "BENAR: よわい → よわく なりました.",
+      "BENAR: よわく なりました mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: よわい なりました salah karena い tidak diubah menjadi く.",
       "SALAH: よわな なりました salah karena な bukan bentuk sambung kata sifat-い."
     ]
@@ -636,7 +636,7 @@ const DATA = {
     qa: "あいます berakhiran い sehingga menjadi あった, lalu ditambah り.",
     oe: [
       "SALAH: あいたり memakai いた, padahal akhiran い berubah menjadi った.",
-      "BENAR: あった + り = あったり.",
+      "BENAR: あったり benar karena pola ～たり memakai Bentuk -Ta (あった) + り.",
       "SALAH: あんだり salah karena akhiran い tidak berubah menjadi んだ.",
       "SALAH: あうり salah karena り ditempel pada bentuk kamus."
     ]
@@ -646,7 +646,7 @@ const DATA = {
     oe: [
       "SALAH: つくりたり salah karena り tidak berubah menjadi りた.",
       "SALAH: つくって adalah Bentuk -て tanpa り.",
-      "BENAR: つくった + り = つくったり.",
+      "BENAR: つくったり benar karena pola ～たり memakai Bentuk -Ta (つくった) + り.",
       "SALAH: つくるり salah karena り ditempel pada bentuk kamus."
     ]
   },
@@ -684,7 +684,7 @@ const DATA = {
     oe: [
       "SALAH: おおきい belum diubah sebelum なります.",
       "SALAH: おおきいに mencampur bentuk い dengan に.",
-      "BENAR: おおきい → おおきく なりました.",
+      "BENAR: おおきく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: おおきに salah karena membuang い tanpa menambah く."
     ]
   },
@@ -694,13 +694,13 @@ const DATA = {
       "SALAH: あかるいに mencampur bentuk い dengan に.",
       "SALAH: あかるい belum diubah sebelum なります.",
       "SALAH: あかるな salah karena な khusus untuk kata sifat-な.",
-      "BENAR: あかるい → あかるく なりました."
+      "BENAR: あかるく mengganti い → く pada kata sifat-い sebelum なりました."
     ]
   },
   "b19-83": {
     qa: "みじかい adalah kata sifat-い, jadi bentuknya みじかく なります.",
     oe: [
-      "BENAR: みじかい → みじかく なります.",
+      "BENAR: みじかく mengganti い → く pada kata sifat-い sebelum なります.",
       "SALAH: みじかに memakai に yang bukan untuk kata sifat-い.",
       "SALAH: みじかいに mencampur bentuk い dengan に.",
       "SALAH: みじかい belum diubah sebelum なります."
@@ -746,7 +746,7 @@ const DATA = {
     qa: "わるい adalah kata sifat-い, jadi bentuknya わるく なりました.",
     oe: [
       "SALAH: わるいに mencampur bentuk い dengan に.",
-      "BENAR: わるい → わるく なりました.",
+      "BENAR: わるく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: わるな salah karena な khusus untuk kata sifat-な.",
       "SALAH: わるい belum diubah sebelum なりました."
     ]
@@ -815,6 +815,89 @@ const DATA = {
       "SALAH: Kalimat menyatakan belum pernah, bukan pernah sekali bulan lalu.",
       "BENAR: Belum pernah menonton sumo, karena itu ingin pergi menonton bulan depan."
     ]
+  },
+
+  // ===== Kosakata Bab 19 (9 soal) =====
+  "b19-39": {
+    qa: "Lawan kata dari つよい (kuat) adalah よわい (lemah).",
+    oe: [
+      "BENAR: よわい berarti lemah, lawan dari つよい (kuat).",
+      "SALAH: ねむい berarti mengantuk, bukan lawan dari kuat.",
+      "SALAH: わるい berarti buruk/jelek, lawan dari いい.",
+      "SALAH: あぶない berarti berbahaya, bukan lawan dari kuat."
+    ]
+  },
+  "b19-43": {
+    qa: "'Tidak baik untuk tubuh' adalah からだに よくないです.",
+    oe: [
+      "BENAR: よくないです adalah bentuk negatif dari いいです ('tidak baik').",
+      "SALAH: いいです berarti baik, berlawanan dengan 'tidak baik'.",
+      "SALAH: なります berarti 'menjadi', tidak menyatakan sifat baik/buruk di sini.",
+      "SALAH: ちがいます berarti 'berbeda/salah', tidak cocok dengan からだに."
+    ]
+  },
+  "b19-44": {
+    qa: "じつは berarti 'sebenarnya' dan しかし berarti 'tetapi'.",
+    oe: [
+      "SALAH: 'sebentar lagi' adalah もうすぐ dan 'berkali-kali' adalah なんかいも.",
+      "BENAR: じつは berarti 'sebenarnya' dan しかし berarti 'tetapi'.",
+      "SALAH: 'berangsur-angsur' adalah だんだん dan 'sekali' adalah いちど.",
+      "SALAH: 'bersulang' adalah かんぱい, bukan じつは."
+    ]
+  },
+  "b19-50": {
+    qa: "むりな しごと = memaksakan diri bekerja berlebihan, ちょうしが わるく なりました = kondisi menjadi buruk.",
+    oe: [
+      "SALAH: むり berarti memaksakan diri, bukan 'santai', dan わるい berarti buruk, bukan sehat.",
+      "SALAH: kalimat menyatakan akibat dari kerja berlebihan, bukan tidak pernah bekerja.",
+      "SALAH: tidak ada keterangan selesai kerja atau pulang cepat dalam kalimat.",
+      "BENAR: bekerja berlebihan membuat kondisi tubuh menjadi buruk."
+    ]
+  },
+  "b19-92": {
+    qa: "れんしゅう berarti latihan (れんしゅうを します = berlatih).",
+    oe: [
+      "SALAH: 'pertandingan' adalah しあい, bukan れんしゅう.",
+      "BENAR: れんしゅう berarti latihan.",
+      "SALAH: 'kondisi' adalah ちょうし, bukan れんしゅう.",
+      "SALAH: 'diet' adalah ダイエット, bukan れんしゅう."
+    ]
+  },
+  "b19-94": {
+    qa: "ちょうし berarti kondisi tubuh/mesin (からだの ちょうしが わるいです).",
+    oe: [
+      "SALAH: ひ berarti hari atau api, tidak membentuk ungkapan kondisi tubuh.",
+      "SALAH: むり berarti paksaan/berlebihan, bukan kondisi tubuh.",
+      "SALAH: しゅみ berarti hobi, tidak cocok dengan sakit kepala dan demam.",
+      "BENAR: ちょうしが tepat untuk ungkapan からだの ちょうしが わるい (kondisi badan buruk)."
+    ]
+  },
+  "b19-95": {
+    qa: "ねむい berarti mengantuk (cocok karena hanya tidur 3 jam).",
+    oe: [
+      "BENAR: ねむい berarti mengantuk.",
+      "SALAH: つよい berarti kuat, tidak sesuai konteks kurang tidur.",
+      "SALAH: よわい berarti lemah, bukan perasaan ingin tidur.",
+      "SALAH: いたい berarti sakit, bukan mengantuk."
+    ]
+  },
+  "b19-97": {
+    qa: "のぼります = mendaki gunung, とまります = menginap di hotel.",
+    oe: [
+      "SALAH: tidak ada とります (memotret) maupun かえります (pulang ke rumah).",
+      "SALAH: のぼります berarti mendaki (bukan melihat), dan とまります berarti menginap di hotel (bukan beristirahat di rumah).",
+      "BENAR: mendaki Gunung Fuji lalu menginap di hotel gunung.",
+      "SALAH: tidak ada そうじします (membersihkan) dalam kalimat."
+    ]
+  },
+  "b19-98": {
+    qa: "すもう berarti gulat sumo dan おちゃ (Bab 19) berarti upacara minum teh.",
+    oe: [
+      "SALAH: 'renang' adalah すいえい dan 'kopi' adalah コーヒー, bukan すもう / おちゃ.",
+      "SALAH: 'golf' adalah ゴルフ dan 'teh hitam' adalah こうちゃ, bukan makna di Bab 19.",
+      "SALAH: 'tenis' adalah テニス dan 'kue' adalah ケーキ.",
+      "BENAR: すもう berarti gulat sumo dan おちゃ berarti upacara minum teh."
+    ]
   }
 };
 
@@ -847,10 +930,6 @@ for (const [key, val] of Object.entries(DATA)) {
   const q = data.find((x) => x.id === key);
   if (!q) {
     errors.push(`${key}: soal tidak ditemukan`);
-    continue;
-  }
-  if (String(q.badge || "").includes("Kosakata")) {
-    errors.push(`${key}: soal kosakata tidak boleh disentuh`);
     continue;
   }
   if (!Array.isArray(q.options) || q.options.length !== 4) {

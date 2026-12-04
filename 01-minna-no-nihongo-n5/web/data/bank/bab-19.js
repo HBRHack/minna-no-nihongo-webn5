@@ -1150,7 +1150,7 @@ window.MNN_BANK[19] = [
       "SALAH: さむい belum diubah dan tidak bisa langsung diikuti なります.",
       "SALAH: さむいに mencampur い dengan に yang bukan untuk kata sifat-い.",
       "SALAH: さむに salah karena membuang い tanpa menambah く.",
-      "BENAR: さむい → さむく なります."
+      "BENAR: さむく mengganti い → く pada kata sifat-い sebelum なります."
     ]
   },
   {
@@ -1329,7 +1329,7 @@ window.MNN_BANK[19] = [
     "optionExplains": [
       "SALAH: ねむい belum diubah sebelum なりました.",
       "SALAH: ねむに salah karena membuang い tanpa menambah く.",
-      "BENAR: ねむい → ねむく なりました.",
+      "BENAR: ねむく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: ねむいに mencampur bentuk い dengan に."
     ]
   },
@@ -1396,7 +1396,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 0,
-    "explain": "つよい (kuat) berlawanan dengan よわい (lemah). ねむい = mengantuk, わるい = buruk, あぶない = berbahaya."
+    "explain": "つよい (kuat) berlawanan dengan よわい (lemah). ねむい = mengantuk, わるい = buruk, あぶない = berbahaya.",
+    "quickAnswer": "Lawan kata dari つよい (kuat) adalah よわい (lemah).",
+    "optionExplains": [
+      "BENAR: よわい berarti lemah, lawan dari つよい (kuat).",
+      "SALAH: ねむい berarti mengantuk, bukan lawan dari kuat.",
+      "SALAH: わるい berarti buruk/jelek, lawan dari いい.",
+      "SALAH: あぶない berarti berbahaya, bukan lawan dari kuat."
+    ]
   },
   {
     "id": "b19-40",
@@ -1429,7 +1436,7 @@ window.MNN_BANK[19] = [
     "quickAnswer": "よわい adalah kata sifat-い, sehingga menjadi よわく sebelum なりました.",
     "optionExplains": [
       "SALAH: よわいに mencampur bentuk い dengan に.",
-      "BENAR: よわい → よわく なりました.",
+      "BENAR: よわく なりました mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: よわい なりました salah karena い tidak diubah menjadi く.",
       "SALAH: よわな なりました salah karena な bukan bentuk sambung kata sifat-い."
     ]
@@ -1533,7 +1540,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 0,
-    "explain": "からだに いい artinya baik untuk tubuh; kebalikannya 'tidak baik untuk tubuh' adalah からだに よくないです (dari いい → よくない)."
+    "explain": "からだに いい artinya baik untuk tubuh; kebalikannya 'tidak baik untuk tubuh' adalah からだに よくないです (dari いい → よくない).",
+    "quickAnswer": "'Tidak baik untuk tubuh' adalah からだに よくないです.",
+    "optionExplains": [
+      "BENAR: よくないです adalah bentuk negatif dari いいです ('tidak baik').",
+      "SALAH: いいです berarti baik, berlawanan dengan 'tidak baik'.",
+      "SALAH: なります berarti 'menjadi', tidak menyatakan sifat baik/buruk di sini.",
+      "SALAH: ちがいます berarti 'berbeda/salah', tidak cocok dengan からだに."
+    ]
   },
   {
     "id": "b19-44",
@@ -1562,7 +1576,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 1,
-    "explain": "じつは (実[じつ]は) berarti 'sebenarnya / sejujurnya', dan しかし berarti 'tetapi / namun'."
+    "explain": "じつは (実[じつ]は) berarti 'sebenarnya / sejujurnya', dan しかし berarti 'tetapi / namun'.",
+    "quickAnswer": "じつは berarti 'sebenarnya' dan しかし berarti 'tetapi'.",
+    "optionExplains": [
+      "SALAH: 'sebentar lagi' adalah もうすぐ dan 'berkali-kali' adalah なんかいも.",
+      "BENAR: じつは berarti 'sebenarnya' dan しかし berarti 'tetapi'.",
+      "SALAH: 'berangsur-angsur' adalah だんだん dan 'sekali' adalah いちど.",
+      "SALAH: 'bersulang' adalah かんぱい, bukan じつは."
+    ]
   },
   {
     "id": "b19-45",
@@ -1771,7 +1792,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 3,
-    "explain": "むり［な］ berarti berlebihan/memaksakan diri, ちょうしが わるく なりました berarti kondisinya menjadi buruk."
+    "explain": "むり［な］ berarti berlebihan/memaksakan diri, ちょうしが わるく なりました berarti kondisinya menjadi buruk.",
+    "quickAnswer": "むりな しごと = memaksakan diri bekerja berlebihan, ちょうしが わるく なりました = kondisi menjadi buruk.",
+    "optionExplains": [
+      "SALAH: むり berarti memaksakan diri, bukan 'santai', dan わるい berarti buruk, bukan sehat.",
+      "SALAH: kalimat menyatakan akibat dari kerja berlebihan, bukan tidak pernah bekerja.",
+      "SALAH: tidak ada keterangan selesai kerja atau pulang cepat dalam kalimat.",
+      "BENAR: bekerja berlebihan membuat kondisi tubuh menjadi buruk."
+    ]
   },
   {
     "id": "b19-51",
@@ -2704,7 +2732,7 @@ window.MNN_BANK[19] = [
     "quickAnswer": "あいます berakhiran い sehingga menjadi あった, lalu ditambah り.",
     "optionExplains": [
       "SALAH: あいたり memakai いた, padahal akhiran い berubah menjadi った.",
-      "BENAR: あった + り = あったり.",
+      "BENAR: あったり benar karena pola ～たり memakai Bentuk -Ta (あった) + り.",
       "SALAH: あんだり salah karena akhiran い tidak berubah menjadi んだ.",
       "SALAH: あうり salah karena り ditempel pada bentuk kamus."
     ]
@@ -2741,7 +2769,7 @@ window.MNN_BANK[19] = [
     "optionExplains": [
       "SALAH: つくりたり salah karena り tidak berubah menjadi りた.",
       "SALAH: つくって adalah Bentuk -て tanpa り.",
-      "BENAR: つくった + り = つくったり.",
+      "BENAR: つくったり benar karena pola ～たり memakai Bentuk -Ta (つくった) + り.",
       "SALAH: つくるり salah karena り ditempel pada bentuk kamus."
     ]
   },
@@ -2885,7 +2913,7 @@ window.MNN_BANK[19] = [
     "optionExplains": [
       "SALAH: おおきい belum diubah sebelum なります.",
       "SALAH: おおきいに mencampur bentuk い dengan に.",
-      "BENAR: おおきい → おおきく なりました.",
+      "BENAR: おおきく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: おおきに salah karena membuang い tanpa menambah く."
     ]
   },
@@ -2922,7 +2950,7 @@ window.MNN_BANK[19] = [
       "SALAH: あかるいに mencampur bentuk い dengan に.",
       "SALAH: あかるい belum diubah sebelum なります.",
       "SALAH: あかるな salah karena な khusus untuk kata sifat-な.",
-      "BENAR: あかるい → あかるく なりました."
+      "BENAR: あかるく mengganti い → く pada kata sifat-い sebelum なりました."
     ]
   },
   {
@@ -2955,7 +2983,7 @@ window.MNN_BANK[19] = [
     "explain": "みじかい adalah Kata Sifat-い: coret い + く → みじかく なります.",
     "quickAnswer": "みじかい adalah kata sifat-い, jadi bentuknya みじかく なります.",
     "optionExplains": [
-      "BENAR: みじかい → みじかく なります.",
+      "BENAR: みじかく mengganti い → く pada kata sifat-い sebelum なります.",
       "SALAH: みじかに memakai に yang bukan untuk kata sifat-い.",
       "SALAH: みじかいに mencampur bentuk い dengan に.",
       "SALAH: みじかい belum diubah sebelum なります."
@@ -3136,7 +3164,7 @@ window.MNN_BANK[19] = [
     "quickAnswer": "わるい adalah kata sifat-い, jadi bentuknya わるく なりました.",
     "optionExplains": [
       "SALAH: わるいに mencampur bentuk い dengan に.",
-      "BENAR: わるい → わるく なりました.",
+      "BENAR: わるく mengganti い → く pada kata sifat-い sebelum なりました.",
       "SALAH: わるな salah karena な khusus untuk kata sifat-な.",
       "SALAH: わるい belum diubah sebelum なりました."
     ]
@@ -3276,7 +3304,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 1,
-    "explain": "れんしゅう (練習[れんしゅう]) berarti latihan; れんしゅうを します berarti berlatih."
+    "explain": "れんしゅう (練習[れんしゅう]) berarti latihan; れんしゅうを します berarti berlatih.",
+    "quickAnswer": "れんしゅう berarti latihan (れんしゅうを します = berlatih).",
+    "optionExplains": [
+      "SALAH: 'pertandingan' adalah しあい, bukan れんしゅう.",
+      "BENAR: れんしゅう berarti latihan.",
+      "SALAH: 'kondisi' adalah ちょうし, bukan れんしゅう.",
+      "SALAH: 'diet' adalah ダイエット, bukan れんしゅう."
+    ]
   },
   {
     "id": "b19-93",
@@ -3341,7 +3376,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 3,
-    "explain": "ちょうし (調子[ちょうし]) berarti kondisi. からだの ちょうしが わるいです berarti kondisi tubuh sedang buruk."
+    "explain": "ちょうし (調子[ちょうし]) berarti kondisi. からだの ちょうしが わるいです berarti kondisi tubuh sedang buruk.",
+    "quickAnswer": "ちょうし berarti kondisi tubuh/mesin (からだの ちょうしが わるいです).",
+    "optionExplains": [
+      "SALAH: ひ berarti hari atau api, tidak membentuk ungkapan kondisi tubuh.",
+      "SALAH: むり berarti paksaan/berlebihan, bukan kondisi tubuh.",
+      "SALAH: しゅみ berarti hobi, tidak cocok dengan sakit kepala dan demam.",
+      "BENAR: ちょうしが tepat untuk ungkapan からだの ちょうしが わるい (kondisi badan buruk)."
+    ]
   },
   {
     "id": "b19-95",
@@ -3370,7 +3412,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 0,
-    "explain": "ねむい (眠[ねむ]い) berarti mengantuk."
+    "explain": "ねむい (眠[ねむ]い) berarti mengantuk.",
+    "quickAnswer": "ねむい berarti mengantuk (cocok karena hanya tidur 3 jam).",
+    "optionExplains": [
+      "BENAR: ねむい berarti mengantuk.",
+      "SALAH: つよい berarti kuat, tidak sesuai konteks kurang tidur.",
+      "SALAH: よわい berarti lemah, bukan perasaan ingin tidur.",
+      "SALAH: いたい berarti sakit, bukan mengantuk."
+    ]
   },
   {
     "id": "b19-96",
@@ -3435,7 +3484,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 2,
-    "explain": "のぼります berarti mendaki/naik, dan とまります berarti menginap."
+    "explain": "のぼります berarti mendaki/naik, dan とまります berarti menginap.",
+    "quickAnswer": "のぼります = mendaki gunung, とまります = menginap di hotel.",
+    "optionExplains": [
+      "SALAH: tidak ada とります (memotret) maupun かえります (pulang ke rumah).",
+      "SALAH: のぼります berarti mendaki (bukan melihat), dan とまります berarti menginap di hotel (bukan beristirahat di rumah).",
+      "BENAR: mendaki Gunung Fuji lalu menginap di hotel gunung.",
+      "SALAH: tidak ada そうじします (membersihkan) dalam kalimat."
+    ]
   },
   {
     "id": "b19-98",
@@ -3464,7 +3520,14 @@ window.MNN_BANK[19] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam Bab 19, すもう (相撲[すもう]) adalah gulat sumo, dan おちゃ merujuk pada upacara minum teh tradisional Jepang."
+    "explain": "Dalam Bab 19, すもう (相撲[すもう]) adalah gulat sumo, dan おちゃ merujuk pada upacara minum teh tradisional Jepang.",
+    "quickAnswer": "すもう berarti gulat sumo dan おちゃ (Bab 19) berarti upacara minum teh.",
+    "optionExplains": [
+      "SALAH: 'renang' adalah すいえい dan 'kopi' adalah コーヒー, bukan すもう / おちゃ.",
+      "SALAH: 'golf' adalah ゴルフ dan 'teh hitam' adalah こうちゃ, bukan makna di Bab 19.",
+      "SALAH: 'tenis' adalah テニス dan 'kue' adalah ケーキ.",
+      "BENAR: すもう berarti gulat sumo dan おちゃ berarti upacara minum teh."
+    ]
   },
   {
     "id": "b19-99",
