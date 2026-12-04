@@ -100,7 +100,7 @@ const DATA = {
     oe: [
       "SALAH: わたしの ほんです berarti 'buku saya'; kalimat ini menegaskan kepemilikan dengan わたしのです.",
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
-      "SALAH: tidak ada negatif.",
+      "SALAH: kalimat diakhiri です (positif), bukan bentuk negatif じゃありません.",
       "BENAR: この ほんは わたしのです = 'Buku ini milik saya'."
     ]
   },
@@ -119,7 +119,7 @@ const DATA = {
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
       "BENAR: あの かぎは キムラさんのです = 'Kunci itu milik Sdr. Kimura'.",
       "SALAH: あの menunjuk jauh, bukan 'ini'.",
-      "SALAH: tidak ada negatif."
+      "SALAH: kalimat diakhiri です (positif), bukan bentuk negatif じゃありません."
     ]
   },
   "b2-17": {
@@ -251,7 +251,7 @@ const DATA = {
   "b2-41": {
     qa: "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller.",
     oe: [
-      "BENAR: 'Apakah majalah itu milik Anda? ...Tidak, salah. Milik Sdr. Miller.'.",
+      "BENAR: その ざっし (majalah itu) dan いいえ、ちがいます。ミラーさんのです (Tidak, salah. Milik Sdr. Miller) cocok dengan terjemahan ini.",
       "SALAH: pertanyaannya tentang 'Anda', bukan Sdr. Miller.",
       "SALAH: jawabannya いいえ, bukan はい.",
       "SALAH: その berarti 'itu', bukan 'ini'."
@@ -262,7 +262,7 @@ const DATA = {
     oe: [
       "SALAH: あれ bukan 'ini'.",
       "SALAH: なん bukan 'siapa'.",
-      "BENAR: 'Apa itu? ...Itu kamus.'.",
+      "BENAR: あれは なんですか menanyakan 'Apa itu?' dan じしょです menjawab 'Itu kamus'.",
       "SALAH: なん bukan 'di mana'."
     ]
   },
@@ -272,7 +272,7 @@ const DATA = {
       "SALAH: あなたの berarti milik Anda.",
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
       "SALAH: 'itu' memakai それ/あれ.",
-      "BENAR: 'Ini jam saya.'."
+      "BENAR: これは わたしの とけいです menggabungkan これ (ini) + わたしの とけい (jam saya)."
     ]
   },
   "b2-44": {
@@ -280,14 +280,14 @@ const DATA = {
     oe: [
       "SALAH: はい bukan 'tidak'.",
       "SALAH: その berarti 'itu', bukan 'ini'.",
-      "BENAR: 'Apakah kunci itu milik Anda? ...Ya, milik saya.'.",
+      "BENAR: その かぎは あなたのですか dijawab はい、わたしのです yang berarti 'Ya, milik saya'.",
       "SALAH: nama yang disebut tidak ada dalam dialog."
     ]
   },
   "b2-45": {
     qa: "この しんぶん = koran ini; だれの = milik siapa.",
     oe: [
-      "BENAR: 'Koran ini milik siapa? ...Milik Sdr. Yan.'.",
+      "BENAR: この しんぶんは だれのですか berarti 'Koran ini milik siapa?' dan dijawab ヤンさんのです (Milik Sdr. Yan).",
       "SALAH: だれの menanyakan pemilik, bukan jenis.",
       "SALAH: この berarti 'ini', bukan 'itu'.",
       "SALAH: だれの menanyakan pemilik, bukan tempat."
@@ -298,7 +298,7 @@ const DATA = {
     oe: [
       "SALAH: あの berarti 'itu', bukan 'ini'; jawabannya juga negatif.",
       "SALAH: いいえ berarti tidak, bukan ya.",
-      "BENAR: 'Apakah buku catatan itu milik Anda? ...Tidak, bukan.'.",
+      "BENAR: あの ノートは あなたのですか dijawab いいえ、そうじゃありません yang berarti 'Tidak, bukan'.",
       "SALAH: nama Sdr. Miller tidak ada dalam dialog."
     ]
   },
@@ -314,7 +314,7 @@ const DATA = {
   "b2-48": {
     qa: "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda.",
     oe: [
-      "BENAR: それは サントスさんの かさです.",
+      "BENAR: それ menunjuk benda dekat lawan bicara dan サントスさんの かさ menyatakan milik Sdr. Santos.",
       "SALAH: は pada サントスさん salah; kepemilikan butuh の.",
       "SALAH: ですか menjadikannya pertanyaan.",
       "SALAH: あれ menunjuk benda jauh, bukan dekat lawan bicara."
@@ -324,7 +324,7 @@ const DATA = {
     qa: "あの + kata benda, lalu わたしのです untuk kepemilikan.",
     oe: [
       "SALAH: あれ tidak boleh langsung diikuti kata benda.",
-      "BENAR: あの くるまは わたしのです.",
+      "BENAR: あの くるま menunjuk mobil yang jauh dan わたしのです menandai kepemilikan 'milik saya'.",
       "SALAH: tanpa の, kalimat berarti 'mobil itu adalah saya'.",
       "SALAH: この menunjuk dekat pembicara, bukan jauh."
     ]
@@ -336,6 +336,96 @@ const DATA = {
       "SALAH: と menghubungkan benda, bukan pola pilihan.",
       "BENAR: ざっしですか、しんぶんですか = 'majalah atau koran?'.",
       "SALAH: が menandai subjek, bukan pilihan."
+    ]
+  },
+  "b2-27": {
+    qa: "「buku」 dalam bahasa Jepang adalah ほん.",
+    oe: [
+      "SALAH: じしょ berarti kamus, bukan buku.",
+      "BENAR: ほん berarti buku.",
+      "SALAH: しんぶん berarti koran, bukan buku.",
+      "SALAH: ざっし berarti majalah, bukan buku."
+    ]
+  },
+  "b2-28": {
+    qa: "「kamus」 dalam bahasa Jepang adalah じしょ.",
+    oe: [
+      "BENAR: じしょ berarti kamus.",
+      "SALAH: ノート berarti buku catatan, bukan kamus.",
+      "SALAH: ざっし berarti majalah, bukan kamus.",
+      "SALAH: ほん berarti buku, bukan kamus."
+    ]
+  },
+  "b2-29": {
+    qa: "「majalah」 dalam bahasa Jepang adalah ざっし.",
+    oe: [
+      "SALAH: ほん berarti buku, bukan majalah.",
+      "SALAH: しんぶん berarti koran, bukan majalah.",
+      "BENAR: ざっし berarti majalah.",
+      "SALAH: じしょ berarti kamus, bukan majalah."
+    ]
+  },
+  "b2-30": {
+    qa: "「koran」 dalam bahasa Jepang adalah しんぶん.",
+    oe: [
+      "SALAH: ざっし berarti majalah, bukan koran.",
+      "SALAH: ノート berarti buku catatan, bukan koran.",
+      "BENAR: しんぶん berarti koran.",
+      "SALAH: じしょ berarti kamus, bukan koran."
+    ]
+  },
+  "b2-31": {
+    qa: "「buku catatan」 dalam bahasa Jepang adalah ノート.",
+    oe: [
+      "BENAR: ノート berarti buku catatan.",
+      "SALAH: ざっし berarti majalah, bukan buku catatan.",
+      "SALAH: ほん berarti buku, bukan buku catatan.",
+      "SALAH: しんぶん berarti koran, bukan buku catatan."
+    ]
+  },
+  "b2-32": {
+    qa: "「tas」 dalam bahasa Jepang adalah かばん.",
+    oe: [
+      "SALAH: かさ berarti payung, bukan tas.",
+      "BENAR: かばん berarti tas.",
+      "SALAH: かぎ berarti kunci, bukan tas.",
+      "SALAH: とけい berarti jam, bukan tas."
+    ]
+  },
+  "b2-33": {
+    qa: "「kunci」 dalam bahasa Jepang adalah かぎ.",
+    oe: [
+      "SALAH: かさ berarti payung, bukan kunci.",
+      "BENAR: かぎ berarti kunci.",
+      "SALAH: とけい berarti jam, bukan kunci.",
+      "SALAH: かばん berarti tas, bukan kunci."
+    ]
+  },
+  "b2-34": {
+    qa: "「jam」 dalam bahasa Jepang adalah とけい.",
+    oe: [
+      "SALAH: かさ berarti payung, bukan jam.",
+      "SALAH: かぎ berarti kunci, bukan jam.",
+      "SALAH: くるま berarti mobil, bukan jam.",
+      "BENAR: とけい berarti jam (jam tangan/dinding)."
+    ]
+  },
+  "b2-35": {
+    qa: "「payung」 dalam bahasa Jepang adalah かさ.",
+    oe: [
+      "BENAR: かさ berarti payung.",
+      "SALAH: かぎ berarti kunci, bukan payung.",
+      "SALAH: かばん berarti tas, bukan payung.",
+      "SALAH: とけい berarti jam, bukan payung."
+    ]
+  },
+  "b2-36": {
+    qa: "「mobil」 dalam bahasa Jepang adalah くるま.",
+    oe: [
+      "SALAH: かさ berarti payung, bukan mobil.",
+      "BENAR: くるま berarti mobil.",
+      "SALAH: とけい berarti jam, bukan mobil.",
+      "SALAH: かばん berarti tas, bukan mobil."
     ]
   }
 };
@@ -353,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

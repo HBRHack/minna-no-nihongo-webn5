@@ -501,7 +501,7 @@ window.MNN_BANK[2] = [
     "optionExplains": [
       "SALAH: わたしの ほんです berarti 'buku saya'; kalimat ini menegaskan kepemilikan dengan わたしのです.",
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
-      "SALAH: tidak ada negatif.",
+      "SALAH: kalimat diakhiri です (positif), bukan bentuk negatif じゃありません.",
       "BENAR: この ほんは わたしのです = 'Buku ini milik saya'."
     ]
   },
@@ -574,7 +574,7 @@ window.MNN_BANK[2] = [
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
       "BENAR: あの かぎは キムラさんのです = 'Kunci itu milik Sdr. Kimura'.",
       "SALAH: あの menunjuk jauh, bukan 'ini'.",
-      "SALAH: tidak ada negatif."
+      "SALAH: kalimat diakhiri です (positif), bukan bentuk negatif じゃありません."
     ]
   },
   {
@@ -964,7 +964,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "ほん = buku."
+    "explain": "ほん = buku.",
+    "quickAnswer": "「buku」 dalam bahasa Jepang adalah ほん.",
+    "optionExplains": [
+      "SALAH: じしょ berarti kamus, bukan buku.",
+      "BENAR: ほん berarti buku.",
+      "SALAH: しんぶん berarti koran, bukan buku.",
+      "SALAH: ざっし berarti majalah, bukan buku."
+    ]
   },
   {
     "id": "b2-28",
@@ -993,7 +1000,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "じしょ = kamus."
+    "explain": "じしょ = kamus.",
+    "quickAnswer": "「kamus」 dalam bahasa Jepang adalah じしょ.",
+    "optionExplains": [
+      "BENAR: じしょ berarti kamus.",
+      "SALAH: ノート berarti buku catatan, bukan kamus.",
+      "SALAH: ざっし berarti majalah, bukan kamus.",
+      "SALAH: ほん berarti buku, bukan kamus."
+    ]
   },
   {
     "id": "b2-29",
@@ -1022,7 +1036,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "ざっし = majalah."
+    "explain": "ざっし = majalah.",
+    "quickAnswer": "「majalah」 dalam bahasa Jepang adalah ざっし.",
+    "optionExplains": [
+      "SALAH: ほん berarti buku, bukan majalah.",
+      "SALAH: しんぶん berarti koran, bukan majalah.",
+      "BENAR: ざっし berarti majalah.",
+      "SALAH: じしょ berarti kamus, bukan majalah."
+    ]
   },
   {
     "id": "b2-30",
@@ -1051,7 +1072,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "しんぶん = koran."
+    "explain": "しんぶん = koran.",
+    "quickAnswer": "「koran」 dalam bahasa Jepang adalah しんぶん.",
+    "optionExplains": [
+      "SALAH: ざっし berarti majalah, bukan koran.",
+      "SALAH: ノート berarti buku catatan, bukan koran.",
+      "BENAR: しんぶん berarti koran.",
+      "SALAH: じしょ berarti kamus, bukan koran."
+    ]
   },
   {
     "id": "b2-31",
@@ -1080,7 +1108,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "ノート = buku catatan."
+    "explain": "ノート = buku catatan.",
+    "quickAnswer": "「buku catatan」 dalam bahasa Jepang adalah ノート.",
+    "optionExplains": [
+      "BENAR: ノート berarti buku catatan.",
+      "SALAH: ざっし berarti majalah, bukan buku catatan.",
+      "SALAH: ほん berarti buku, bukan buku catatan.",
+      "SALAH: しんぶん berarti koran, bukan buku catatan."
+    ]
   },
   {
     "id": "b2-32",
@@ -1109,7 +1144,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "かばん = tas."
+    "explain": "かばん = tas.",
+    "quickAnswer": "「tas」 dalam bahasa Jepang adalah かばん.",
+    "optionExplains": [
+      "SALAH: かさ berarti payung, bukan tas.",
+      "BENAR: かばん berarti tas.",
+      "SALAH: かぎ berarti kunci, bukan tas.",
+      "SALAH: とけい berarti jam, bukan tas."
+    ]
   },
   {
     "id": "b2-33",
@@ -1138,7 +1180,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "かぎ = kunci."
+    "explain": "かぎ = kunci.",
+    "quickAnswer": "「kunci」 dalam bahasa Jepang adalah かぎ.",
+    "optionExplains": [
+      "SALAH: かさ berarti payung, bukan kunci.",
+      "BENAR: かぎ berarti kunci.",
+      "SALAH: とけい berarti jam, bukan kunci.",
+      "SALAH: かばん berarti tas, bukan kunci."
+    ]
   },
   {
     "id": "b2-34",
@@ -1167,7 +1216,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "とけい = jam (benda)."
+    "explain": "とけい = jam (benda).",
+    "quickAnswer": "「jam」 dalam bahasa Jepang adalah とけい.",
+    "optionExplains": [
+      "SALAH: かさ berarti payung, bukan jam.",
+      "SALAH: かぎ berarti kunci, bukan jam.",
+      "SALAH: くるま berarti mobil, bukan jam.",
+      "BENAR: とけい berarti jam (jam tangan/dinding)."
+    ]
   },
   {
     "id": "b2-35",
@@ -1196,7 +1252,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "かさ = payung."
+    "explain": "かさ = payung.",
+    "quickAnswer": "「payung」 dalam bahasa Jepang adalah かさ.",
+    "optionExplains": [
+      "BENAR: かさ berarti payung.",
+      "SALAH: かぎ berarti kunci, bukan payung.",
+      "SALAH: かばん berarti tas, bukan payung.",
+      "SALAH: とけい berarti jam, bukan payung."
+    ]
   },
   {
     "id": "b2-36",
@@ -1225,7 +1288,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "くるま = mobil."
+    "explain": "くるま = mobil.",
+    "quickAnswer": "「mobil」 dalam bahasa Jepang adalah くるま.",
+    "optionExplains": [
+      "SALAH: かさ berarti payung, bukan mobil.",
+      "BENAR: くるま berarti mobil.",
+      "SALAH: とけい berarti jam, bukan mobil.",
+      "SALAH: かばん berarti tas, bukan mobil."
+    ]
   },
   {
     "id": "b2-37",
@@ -1401,7 +1471,7 @@ window.MNN_BANK[2] = [
     "explain": "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller.",
     "quickAnswer": "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller.",
     "optionExplains": [
-      "BENAR: 'Apakah majalah itu milik Anda? ...Tidak, salah. Milik Sdr. Miller.'.",
+      "BENAR: その ざっし (majalah itu) dan いいえ、ちがいます。ミラーさんのです (Tidak, salah. Milik Sdr. Miller) cocok dengan terjemahan ini.",
       "SALAH: pertanyaannya tentang 'Anda', bukan Sdr. Miller.",
       "SALAH: jawabannya いいえ, bukan はい.",
       "SALAH: その berarti 'itu', bukan 'ini'."
@@ -1439,7 +1509,7 @@ window.MNN_BANK[2] = [
     "optionExplains": [
       "SALAH: あれ bukan 'ini'.",
       "SALAH: なん bukan 'siapa'.",
-      "BENAR: 'Apa itu? ...Itu kamus.'.",
+      "BENAR: あれは なんですか menanyakan 'Apa itu?' dan じしょです menjawab 'Itu kamus'.",
       "SALAH: なん bukan 'di mana'."
     ]
   },
@@ -1476,7 +1546,7 @@ window.MNN_BANK[2] = [
       "SALAH: あなたの berarti milik Anda.",
       "SALAH: tidak ada か, jadi bukan pertanyaan.",
       "SALAH: 'itu' memakai それ/あれ.",
-      "BENAR: 'Ini jam saya.'."
+      "BENAR: これは わたしの とけいです menggabungkan これ (ini) + わたしの とけい (jam saya)."
     ]
   },
   {
@@ -1511,7 +1581,7 @@ window.MNN_BANK[2] = [
     "optionExplains": [
       "SALAH: はい bukan 'tidak'.",
       "SALAH: その berarti 'itu', bukan 'ini'.",
-      "BENAR: 'Apakah kunci itu milik Anda? ...Ya, milik saya.'.",
+      "BENAR: その かぎは あなたのですか dijawab はい、わたしのです yang berarti 'Ya, milik saya'.",
       "SALAH: nama yang disebut tidak ada dalam dialog."
     ]
   },
@@ -1545,7 +1615,7 @@ window.MNN_BANK[2] = [
     "explain": "この しんぶん = koran ini; だれの = milik siapa.",
     "quickAnswer": "この しんぶん = koran ini; だれの = milik siapa.",
     "optionExplains": [
-      "BENAR: 'Koran ini milik siapa? ...Milik Sdr. Yan.'.",
+      "BENAR: この しんぶんは だれのですか berarti 'Koran ini milik siapa?' dan dijawab ヤンさんのです (Milik Sdr. Yan).",
       "SALAH: だれの menanyakan pemilik, bukan jenis.",
       "SALAH: この berarti 'ini', bukan 'itu'.",
       "SALAH: だれの menanyakan pemilik, bukan tempat."
@@ -1583,7 +1653,7 @@ window.MNN_BANK[2] = [
     "optionExplains": [
       "SALAH: あの berarti 'itu', bukan 'ini'; jawabannya juga negatif.",
       "SALAH: いいえ berarti tidak, bukan ya.",
-      "BENAR: 'Apakah buku catatan itu milik Anda? ...Tidak, bukan.'.",
+      "BENAR: あの ノートは あなたのですか dijawab いいえ、そうじゃありません yang berarti 'Tidak, bukan'.",
       "SALAH: nama Sdr. Miller tidak ada dalam dialog."
     ]
   },
@@ -1653,7 +1723,7 @@ window.MNN_BANK[2] = [
     "explain": "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda.",
     "quickAnswer": "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda.",
     "optionExplains": [
-      "BENAR: それは サントスさんの かさです.",
+      "BENAR: それ menunjuk benda dekat lawan bicara dan サントスさんの かさ menyatakan milik Sdr. Santos.",
       "SALAH: は pada サントスさん salah; kepemilikan butuh の.",
       "SALAH: ですか menjadikannya pertanyaan.",
       "SALAH: あれ menunjuk benda jauh, bukan dekat lawan bicara."
@@ -1690,7 +1760,7 @@ window.MNN_BANK[2] = [
     "quickAnswer": "あの + kata benda, lalu わたしのです untuk kepemilikan.",
     "optionExplains": [
       "SALAH: あれ tidak boleh langsung diikuti kata benda.",
-      "BENAR: あの くるまは わたしのです.",
+      "BENAR: あの くるま menunjuk mobil yang jauh dan わたしのです menandai kepemilikan 'milik saya'.",
       "SALAH: tanpa の, kalimat berarti 'mobil itu adalah saya'.",
       "SALAH: この menunjuk dekat pembicara, bukan jauh."
     ]
