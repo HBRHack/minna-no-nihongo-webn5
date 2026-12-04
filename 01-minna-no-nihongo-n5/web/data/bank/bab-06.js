@@ -172,7 +172,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "Olahraga dan permainan memakai を bersama kata kerja します."
+    "explain": "Olahraga dan permainan memakai を bersama kata kerja します.",
+    "quickAnswer": "Olahraga dan permainan memakai を bersama します.",
+    "optionExplains": [
+      "BENAR: テニスを します = 'bermain tenis'.",
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: が menandai subjek.",
+      "SALAH: と berarti 'bersama'."
+    ]
   },
   {
     "id": "b6-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "で menandai tempat terjadinya aksi aktif seperti makan."
+    "explain": "で menandai tempat terjadinya aksi aktif seperti makan.",
+    "quickAnswer": "で menandai tempat terjadinya aksi aktif.",
+    "optionExplains": [
+      "SALAH: を menandai objek.",
+      "SALAH: に menandai waktu/keberadaan.",
+      "BENAR: しょくどうで たべます = 'makan di kantin'.",
+      "SALAH: へ menandai arah."
+    ]
   },
   {
     "id": "b6-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Membaca adalah aksi aktif, jadi tempatnya ditandai で."
+    "explain": "Membaca adalah aksi aktif, jadi tempatnya ditandai で.",
+    "quickAnswer": "Membaca adalah aksi aktif, jadi tempatnya ditandai で.",
+    "optionExplains": [
+      "SALAH: を menandai objek (ほん).",
+      "BENAR: としょかんで よみます = 'membaca di perpustakaan'.",
+      "SALAH: に menandai keberadaan, bukan tempat aksi.",
+      "SALAH: が menandai subjek."
+    ]
   },
   {
     "id": "b6-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "スーパーで 買[か]います: で menandai tempat aksi membeli."
+    "explain": "スーパーで 買[か]います: で menandai tempat aksi membeli.",
+    "quickAnswer": "で menandai tempat aksi membeli.",
+    "optionExplains": [
+      "SALAH: と berarti 'bersama'.",
+      "SALAH: に menandai keberadaan/waktu.",
+      "BENAR: スーパーで かいます = 'membeli di supermarket'.",
+      "SALAH: へ menandai arah."
+    ]
   },
   {
     "id": "b6-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "Mengambil foto adalah aksi aktif, jadi tempatnya ditandai で."
+    "explain": "Mengambil foto adalah aksi aktif, jadi tempatnya ditandai で.",
+    "quickAnswer": "Mengambil foto adalah aksi aktif, jadi tempatnya ditandai で.",
+    "optionExplains": [
+      "SALAH: に menandai keberadaan.",
+      "SALAH: へ menandai arah.",
+      "BENAR: にわで とりました = 'mengambil foto di halaman'.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b6-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja 会[あ]います memakai に untuk orang yang ditemui."
+    "explain": "Kata kerja 会[あ]います memakai に untuk orang yang ditemui.",
+    "quickAnswer": "Kata kerja あいます memakai に untuk orang yang ditemui.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai pada あいます.",
+      "SALAH: へ menandai arah.",
+      "SALAH: で menandai tempat (えきで sudah memakainya).",
+      "BENAR: ミラーさんに あいました = 'bertemu Sdr. Miller'."
+    ]
   },
   {
     "id": "b6-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "ともだちに 会[あ]います: orang yang ditemui ditandai に, bukan を."
+    "explain": "ともだちに 会[あ]います: orang yang ditemui ditandai に, bukan を.",
+    "quickAnswer": "Orang yang ditemui ditandai に, bukan を.",
+    "optionExplains": [
+      "SALAH: へ menandai arah.",
+      "SALAH: を tidak dipakai pada あいます.",
+      "SALAH: で menandai tempat.",
+      "BENAR: ともだちに あいます = 'bertemu teman'."
+    ]
   },
   {
     "id": "b6-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "なにも + bentuk negatif berarti 'tidak ... apa pun'."
+    "explain": "なにも + bentuk negatif berarti 'tidak ... apa pun'.",
+    "quickAnswer": "なにも + bentuk negatif = 'tidak ... apa pun'.",
+    "optionExplains": [
+      "SALAH: なんも bukan bentuk baku di sini.",
+      "BENAR: なにも たべませんでした = 'tidak makan apa pun'.",
+      "SALAH: なにか berarti 'sesuatu' (positif).",
+      "SALAH: なにを menanyakan objek, bukan penyangkalan."
+    ]
   },
   {
     "id": "b6-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Sebelum partikel を dipakai なに, bukan なん."
+    "explain": "Sebelum partikel を dipakai なに, bukan なん.",
+    "quickAnswer": "Sebelum partikel を dipakai なに, bukan なん.",
+    "optionExplains": [
+      "SALAH: なんを salah; sebelum を dipakai なに.",
+      "BENAR: なにを たべますか = 'makan apa?'.",
+      "SALAH: なにに menanyakan tujuan/waktu.",
+      "SALAH: なにが menandai subjek."
+    ]
   },
   {
     "id": "b6-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "たばこを すいます: を menandai objek langsung."
+    "explain": "たばこを すいます: を menandai objek langsung.",
+    "quickAnswer": "を menandai objek langsung: たばこを すいます.",
+    "optionExplains": [
+      "SALAH: に menandai waktu/tujuan.",
+      "SALAH: で menandai tempat/alat.",
+      "BENAR: たばこを すいます = 'merokok'.",
+      "SALAH: が menandai subjek."
+    ]
   },
   {
     "id": "b6-15",
@@ -462,7 +532,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk negatif sopan dari 食[た]べます adalah 食[た]べません."
+    "explain": "Bentuk negatif sopan dari 食[た]べます adalah 食[た]べません.",
+    "quickAnswer": "Negatif sopan dari たべます adalah たべません.",
+    "optionExplains": [
+      "SALAH: たべませんでした negatif lampau.",
+      "BENAR: たべません = negatif non-lampau.",
+      "SALAH: たべました positif lampau.",
+      "SALAH: たべます positif non-lampau."
+    ]
   },
   {
     "id": "b6-16",
@@ -491,7 +568,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk lampau sopan dari 食[た]べます adalah 食[た]べました."
+    "explain": "Bentuk lampau sopan dari 食[た]べます adalah 食[た]べました.",
+    "quickAnswer": "Lampau sopan dari たべます adalah たべました.",
+    "optionExplains": [
+      "SALAH: たべます non-lampau.",
+      "SALAH: たべません negatif.",
+      "SALAH: たべませんでした negatif lampau.",
+      "BENAR: たべました = lampau positif."
+    ]
   },
   {
     "id": "b6-17",
@@ -520,7 +604,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk lampau negatif sopan dari 食[た]べます adalah 食[た]べませんでした."
+    "explain": "Bentuk lampau negatif sopan dari 食[た]べます adalah 食[た]べませんでした.",
+    "quickAnswer": "Lampau negatif sopan dari たべます adalah たべませんでした.",
+    "optionExplains": [
+      "SALAH: たべます positif non-lampau.",
+      "BENAR: たべませんでした = lampau negatif.",
+      "SALAH: たべました positif lampau.",
+      "SALAH: たべません negatif non-lampau."
+    ]
   },
   {
     "id": "b6-18",
@@ -549,7 +640,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk ます tanpa ます + ましょう menyatakan ajakan 'ayo'."
+    "explain": "Bentuk ます tanpa ます + ましょう menyatakan ajakan 'ayo'.",
+    "quickAnswer": "Bentuk ajakan 'ayo' dibentuk ます → ましょう.",
+    "optionExplains": [
+      "SALAH: のみません negatif.",
+      "SALAH: のみました lampau positif.",
+      "SALAH: のみませんか adalah pertanyaan ajakan, bukan 'ayo'.",
+      "BENAR: のみましょう = 'ayo minum'."
+    ]
   },
   {
     "id": "b6-19",
@@ -578,7 +676,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Ajakan sopan memakai V-ませんか, bukan V-ましょう."
+    "explain": "Ajakan sopan memakai V-ませんか, bukan V-ましょう.",
+    "quickAnswer": "Ajakan sopan 'maukah' memakai V-ませんか.",
+    "optionExplains": [
+      "SALAH: のみましょう berarti 'ayo minum'.",
+      "BENAR: のみませんか = 'maukah minum?'.",
+      "SALAH: のみましたか menanyakan lampau.",
+      "SALAH: のみません hanyalah negatif."
+    ]
   },
   {
     "id": "b6-20",
@@ -607,7 +712,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "見[み]ます → 見[み]ましょう (ayo menonton)."
+    "explain": "見[み]ます → 見[み]ましょう (ayo menonton).",
+    "quickAnswer": "みます → みましょう (ayo menonton).",
+    "optionExplains": [
+      "SALAH: みません negatif.",
+      "SALAH: みます non-lampau.",
+      "BENAR: みましょう = 'ayo menonton'.",
+      "SALAH: みました lampau positif."
+    ]
   },
   {
     "id": "b6-21",
@@ -636,7 +748,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "買[か]います → 買[か]いましょう (ayo membeli)."
+    "explain": "買[か]います → 買[か]いましょう (ayo membeli).",
+    "quickAnswer": "かいます → かいましょう (ayo membeli).",
+    "optionExplains": [
+      "SALAH: かいました lampau positif.",
+      "SALAH: かいません negatif.",
+      "SALAH: かいます non-lampau.",
+      "BENAR: かいましょう = 'ayo membeli'."
+    ]
   },
   {
     "id": "b6-22",
@@ -665,7 +784,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "来[き]ます → 来[き]ましょう (ayo datang)."
+    "explain": "来[き]ます → 来[き]ましょう (ayo datang).",
+    "quickAnswer": "きます → きましょう (ayo datang).",
+    "optionExplains": [
+      "BENAR: きましょう = 'ayo datang'.",
+      "SALAH: きません negatif.",
+      "SALAH: きました lampau positif.",
+      "SALAH: きます non-lampau."
+    ]
   },
   {
     "id": "b6-23",
@@ -984,7 +1110,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Sebelum です dipakai なん: なんですか."
+    "explain": "Sebelum です dipakai なん: なんですか.",
+    "quickAnswer": "Sebelum です dipakai なん: なんですか.",
+    "optionExplains": [
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: なに dipakai sebelum partikel, bukan sebelum です.",
+      "BENAR: なんですか menanyakan benda."
+    ]
   },
   {
     "id": "b6-34",
@@ -1013,7 +1146,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "Sebelum の dipakai なん: なんの 本[ほん]."
+    "explain": "Sebelum の dipakai なん: なんの 本[ほん].",
+    "quickAnswer": "Sebelum の dipakai なん: なんの ほん.",
+    "optionExplains": [
+      "BENAR: なんの ほん = 'buku apa'.",
+      "SALAH: だれの menanyakan pemilik.",
+      "SALAH: どこの menanyakan asal.",
+      "SALAH: なにの salah; sebelum の dipakai なん."
+    ]
   },
   {
     "id": "b6-35",
@@ -1042,7 +1182,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Sebelum partikel を dipakai なに: なにを しますか."
+    "explain": "Sebelum partikel を dipakai なに: なにを しますか.",
+    "quickAnswer": "Sebelum partikel を dipakai なに: なにを しますか.",
+    "optionExplains": [
+      "SALAH: なんが salah; sebelum が dipakai なに.",
+      "BENAR: なにを しますか = 'melakukan apa?'.",
+      "SALAH: なにが menandai subjek.",
+      "SALAH: なんを salah; sebelum を dipakai なに."
+    ]
   },
   {
     "id": "b6-36",
@@ -1071,7 +1218,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "なに dipakai sebelum を: なにを 買[か]いましたか."
+    "explain": "なに dipakai sebelum を: なにを 買[か]いましたか.",
+    "quickAnswer": "なに dipakai sebelum を: なにを かいましたか.",
+    "optionExplains": [
+      "SALAH: なにが menandai subjek.",
+      "SALAH: なんを salah; sebelum を dipakai なに.",
+      "BENAR: なにを かいましたか = 'membeli apa?'.",
+      "SALAH: なにに menanyakan tujuan/waktu."
+    ]
   },
   {
     "id": "b6-37",
@@ -1100,7 +1254,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "なんの 本[ほん] menanyakan isi atau tema buku."
+    "explain": "なんの 本[ほん] menanyakan isi atau tema buku.",
+    "quickAnswer": "なんの ほん menanyakan isi atau tema buku.",
+    "optionExplains": [
+      "BENAR: 'Ini buku tentang apa?'.",
+      "SALAH: 'yang mana' memakai どの.",
+      "SALAH: 'siapa' memakai だれの.",
+      "SALAH: harga memakai いくら."
+    ]
   },
   {
     "id": "b6-38",
@@ -1129,7 +1290,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "V-ませんか adalah ajakan sopan 'maukah ~?', bukan larangan."
+    "explain": "V-ませんか adalah ajakan sopan 'maukah ~?', bukan larangan.",
+    "quickAnswer": "V-ませんか adalah ajakan sopan 'maukah ~?', bukan larangan.",
+    "optionExplains": [
+      "SALAH: bentuk lampau negatif, bukan ajakan.",
+      "SALAH: bukan larangan; larangan memakai ないでください.",
+      "BENAR: 'Maukah minum kopi bersama?'.",
+      "SALAH: subjeknya 'kita', bukan 'saya'."
+    ]
   },
   {
     "id": "b6-39",
@@ -1158,7 +1326,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "Ajakan sopan 'maukah' memakai V-ませんか."
+    "explain": "Ajakan sopan 'maukah' memakai V-ませんか.",
+    "quickAnswer": "Ajakan sopan 'maukah' memakai V-ませんか.",
+    "optionExplains": [
+      "SALAH: いきません hanyalah negatif.",
+      "SALAH: いきましょう berarti 'ayo pergi' (ajakan langsung).",
+      "BENAR: いきませんか = 'maukah pergi?'.",
+      "SALAH: いきましたか menanyakan lampau."
+    ]
   },
   {
     "id": "b6-40",
@@ -1187,7 +1362,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "Tempat aksi memakai で dan ajakan sopan memakai ませんか."
+    "explain": "Tempat aksi memakai で dan ajakan sopan memakai ませんか.",
+    "quickAnswer": "Tempat aksi memakai で dan ajakan sopan memakai ませんか.",
+    "optionExplains": [
+      "BENAR: しょくどうで ... たべませんか = 'maukah makan di kantin?'.",
+      "SALAH: たべません hanyalah negatif.",
+      "SALAH: しょくどうに salah; tempat aksi memakai で.",
+      "SALAH: たべましょう berarti 'ayo makan', bukan 'maukah'."
+    ]
   },
   {
     "id": "b6-41",
@@ -1216,7 +1398,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "V-ましょう menyatakan ajakan langsung 'ayo ~'."
+    "explain": "V-ましょう menyatakan ajakan langsung 'ayo ~'.",
+    "quickAnswer": "V-ましょう menyatakan ajakan langsung 'ayo ~'.",
+    "optionExplains": [
+      "SALAH: 'maukah' memakai ませんか.",
+      "SALAH: ました menyatakan lampau.",
+      "SALAH: bukan larangan.",
+      "BENAR: やすみましょう = 'ayo istirahat'."
+    ]
   },
   {
     "id": "b6-42",
@@ -1245,7 +1434,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "Persetujuan atas ませんか dijawab dengan ましょう."
+    "explain": "Persetujuan atas ませんか dijawab dengan ましょう.",
+    "quickAnswer": "Persetujuan atas ませんか dijawab dengan ましょう.",
+    "optionExplains": [
+      "BENAR: ええ、のみましょう = 'Ya, ayo minum'.",
+      "SALAH: のみません negatif, bukan persetujuan.",
+      "SALAH: のみませんでした negatif lampau.",
+      "SALAH: のみました menyatakan sudah minum."
+    ]
   },
   {
     "id": "b6-43",
@@ -1274,7 +1470,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "Ajakan langsung memakai ましょう dan tempat aksi memakai で."
+    "explain": "Ajakan langsung memakai ましょう dan tempat aksi memakai で.",
+    "quickAnswer": "Ajakan langsung memakai ましょう dan tempat aksi memakai で.",
+    "optionExplains": [
+      "SALAH: うちに salah; tempat aksi memakai で.",
+      "SALAH: みました adalah lampau, bukan ajakan.",
+      "BENAR: うちで ... みましょう = 'ayo menonton di rumah saya'.",
+      "SALAH: みます hanyalah non-lampau, bukan ajakan."
+    ]
   },
   {
     "id": "b6-44",
@@ -1303,7 +1506,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Tempat aksi memakai で dan それから berarti 'setelah itu'."
+    "explain": "Tempat aksi memakai で dan それから berarti 'setelah itu'.",
+    "quickAnswer": "Tempat aksi memakai で dan それから berarti 'setelah itu'.",
+    "optionExplains": [
+      "SALAH: デパートに salah; tempat aksi memakai で.",
+      "SALAH: しかし berarti 'tetapi', tidak menyatakan urutan.",
+      "SALAH: いつも berarti 'selalu', tidak menyatakan urutan.",
+      "BENAR: デパートで ... それから ... = 'beli sepatu, setelah itu nonton'."
+    ]
   },
   {
     "id": "b6-45",
@@ -1332,7 +1542,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Tempat aksi ditanyakan dengan どこで."
+    "explain": "Tempat aksi ditanyakan dengan どこで.",
+    "quickAnswer": "Tempat aksi ditanyakan dengan どこで.",
+    "optionExplains": [
+      "SALAH: どこに menanyakan tujuan/keberadaan.",
+      "SALAH: なにで menanyakan alat.",
+      "SALAH: だれで bukan kata tanya yang sah.",
+      "BENAR: どこで かいますか = 'membeli di mana?'."
+    ]
   },
   {
     "id": "b6-46",
@@ -1361,7 +1578,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "Orang yang ditemui ditanyakan dengan だれに."
+    "explain": "Orang yang ditemui ditanyakan dengan だれに.",
+    "quickAnswer": "Orang yang ditemui ditanyakan dengan だれに.",
+    "optionExplains": [
+      "SALAH: なにに menanyakan benda/tujuan.",
+      "SALAH: どこに menanyakan tempat/keberadaan.",
+      "SALAH: だれを tidak dipakai pada あいます.",
+      "BENAR: だれに あいましたか = 'bertemu siapa?'."
+    ]
   },
   {
     "id": "b6-47",
@@ -1390,7 +1614,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "なにも + bentuk negatif menyatakan 'tidak ... apa pun'."
+    "explain": "なにも + bentuk negatif menyatakan 'tidak ... apa pun'.",
+    "quickAnswer": "なにも + bentuk negatif menyatakan 'tidak ... apa pun'.",
+    "optionExplains": [
+      "BENAR: けさ なにも たべませんでした.",
+      "SALAH: なにを menanyakan objek, bukan penyangkalan.",
+      "SALAH: たべました positif, bertentangan dengan なにも.",
+      "SALAH: なんも bukan bentuk baku di sini."
+    ]
   },
   {
     "id": "b6-48",
@@ -1419,7 +1650,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "えきで = di stasiun, しんぶんを 買[か]いました = membeli koran."
+    "explain": "えきで = di stasiun, しんぶんを 買[か]いました = membeli koran.",
+    "quickAnswer": "えきで = di stasiun; しんぶんを かいました = membeli koran.",
+    "optionExplains": [
+      "SALAH: えき berarti stasiun, bukan sekolah.",
+      "SALAH: しんぶん berarti koran, bukan majalah.",
+      "BENAR: 'Saya membeli koran di stasiun.'.",
+      "SALAH: かいました berarti membeli, bukan membaca."
+    ]
   },
   {
     "id": "b6-49",
@@ -1448,7 +1686,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Partikel を ditulis 'wo' tetapi dibaca 'o'."
+    "explain": "Partikel を ditulis 'wo' tetapi dibaca 'o'.",
+    "quickAnswer": "Partikel を ditulis wo tetapi dibaca o.",
+    "optionExplains": [
+      "SALAH: e adalah bacaan partikel へ.",
+      "BENAR: partikel を dibaca o.",
+      "SALAH: wo adalah tulisan, bukan bunyi yang diucapkan.",
+      "SALAH: wa adalah bacaan partikel は."
+    ]
   },
   {
     "id": "b6-50",
@@ -1477,6 +1722,13 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "Tempat aksi memakai で, objek memakai を, dan ajakan memakai ましょう."
+    "explain": "Tempat aksi memakai で, objek memakai を, dan ajakan memakai ましょう.",
+    "quickAnswer": "Tempat aksi memakai で, objek memakai を, ajakan memakai ましょう.",
+    "optionExplains": [
+      "SALAH: ほんが salah; objek memakai を.",
+      "BENAR: としょかんで ほんを よみましょう.",
+      "SALAH: よむましょう tidak sah; bentuk ajakan dari よみます adalah よみましょう.",
+      "SALAH: としょかんに salah; tempat aksi memakai で."
+    ]
   }
 ];
