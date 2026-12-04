@@ -498,7 +498,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "みます adalah kata kerja Kelompok II, sehingga bentuk -nai nya adalah みない (tanpa だ)."
+    "explain": "みます adalah kata kerja Kelompok II, sehingga bentuk -nai nya adalah みない (tanpa だ).",
+    "quickAnswer": "Bentuk biasa negatif non-lampau dari みます adalah みない.",
+    "optionExplains": [
+      "SALAH: みない sudah bentuk negatif; menambah だ keliru karena kata kerja tidak memakai だ.",
+      "SALAH: みます adalah Kelompok II, jadi negatifnya みない, bukan みらない.",
+      "SALAH: みなかった adalah lampau negatif, padahal konteksnya あした (nanti).",
+      "BENAR: みます (Kel. II) menjadi みない, tanpa だ."
+    ]
   },
   {
     "id": "b20-17",
@@ -527,7 +534,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "いります (memerlukan) adalah kata kerja Kelompok I, bukan Kelompok II! Jadi bentuk -nai nya adalah いらない, bukan いりない atau いない."
+    "explain": "いります (memerlukan) adalah kata kerja Kelompok I, bukan Kelompok II! Jadi bentuk -nai nya adalah いらない, bukan いりない atau いない.",
+    "quickAnswer": "いります termasuk Kelompok I, jadi bentuk biasa negatifnya いらない.",
+    "optionExplains": [
+      "BENAR: いります (Kel. I) menjadi いらない; り berubah menjadi ら + ない.",
+      "SALAH: いない berasal dari います (ada), bukan いります (memerlukan).",
+      "SALAH: いりない keliru karena いります bukan Kelompok II.",
+      "SALAH: いらなかった adalah lampau negatif, padahal konteksnya rencana nanti."
+    ]
   },
   {
     "id": "b20-18",
@@ -556,7 +570,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Lampau positif bentuk biasa untuk kata kerja memakai Bentuk -Ta: でんわしました → でんわした."
+    "explain": "Lampau positif bentuk biasa untuk kata kerja memakai Bentuk -Ta: でんわしました → でんわした.",
+    "quickAnswer": "きのう menuntut bentuk lampau biasa でんわした.",
+    "optionExplains": [
+      "SALAH: でんわする adalah bentuk kamus (non-lampau).",
+      "BENAR: でんわしました menjadi でんわした (bentuk biasa lampau).",
+      "SALAH: でんわして adalah bentuk-て, bukan penutup kalimat.",
+      "SALAH: でんわしない adalah negatif non-lampau."
+    ]
   },
   {
     "id": "b20-19",
@@ -657,7 +678,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "きます berubah menjadi こない di bentuk -nai, sehingga lampau negatifnya menjadi こなかった."
+    "explain": "きます berubah menjadi こない di bentuk -nai, sehingga lampau negatifnya menjadi こなかった.",
+    "quickAnswer": "きます berubah menjadi こない, sehingga lampau negatifnya こなかった.",
+    "optionExplains": [
+      "BENAR: きませんでした menjadi こなかった (きます, こない, こなかった).",
+      "SALAH: きなかった keliru karena akar きます berubah menjadi こ, bukan き.",
+      "SALAH: こない adalah negatif non-lampau, bukan lampau.",
+      "SALAH: きた adalah positif lampau ('datang')."
+    ]
   },
   {
     "id": "b20-22",
@@ -686,7 +714,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "あります berubah menjadi ある (non-lampau) dan あった (lampau positif)."
+    "explain": "あります berubah menjadi ある (non-lampau) dan あった (lampau positif).",
+    "quickAnswer": "あります adalah pengecualian: lampau positifnya あった.",
+    "optionExplains": [
+      "SALAH: ある adalah bentuk kamus (non-lampau).",
+      "BENAR: ありました menjadi あった (bentuk biasa lampau dari あります).",
+      "SALAH: ない adalah negatif non-lampau.",
+      "SALAH: あるだった keliru karena kata kerja tidak memakai だ."
+    ]
   },
   {
     "id": "b20-23",
@@ -787,7 +822,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "KS-い lampau positif biasa langsung membuang です: おもしろかったです → おもしろかった."
+    "explain": "KS-い lampau positif biasa langsung membuang です: おもしろかったです → おもしろかった.",
+    "quickAnswer": "KS-い lampau positif biasa cukup membuang です: おもしろかった.",
+    "optionExplains": [
+      "BENAR: おもしろかったです menjadi おもしろかった.",
+      "SALAH: KS-い tidak memakai だった; だった hanya untuk KS-な dan kata benda.",
+      "SALAH: おもしろくなかった adalah lampau negatif.",
+      "SALAH: おもしろい adalah bentuk non-lampau."
+    ]
   },
   {
     "id": "b20-26",
@@ -816,7 +858,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "むずかしくなかったです → むずかしくなかった (hanya membuang です, tanpa だ)."
+    "explain": "むずかしくなかったです → むずかしくなかった (hanya membuang です, tanpa だ).",
+    "quickAnswer": "Lampau negatif KS-い biasa: むずかしくなかった, tanpa だ.",
+    "optionExplains": [
+      "SALAH: menambah だ setelah なかった keliru; KS-い tidak memakai だ.",
+      "BENAR: むずかしくなかったです menjadi むずかしくなかった.",
+      "SALAH: むずかしくないだった keliru; だった tidak dipakai pada KS-い.",
+      "SALAH: むずかしくない adalah negatif non-lampau."
+    ]
   },
   {
     "id": "b20-27",
@@ -881,7 +930,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Bentuk negatif dari いい adalah よくない (berasal dari よい), bukan いくない atau いいじゃない."
+    "explain": "Bentuk negatif dari いい adalah よくない (berasal dari よい), bukan いくない atau いいじゃない.",
+    "quickAnswer": "Negatif dari いい memakai akar よい: よくない.",
+    "optionExplains": [
+      "SALAH: いくない keliru; いい berkonjugasi dengan akar よい.",
+      "SALAH: いいじゃない bukan bentuk negatif baku dari いい; bentuknya よくない.",
+      "SALAH: いかった keliru; lampau positifnya よかった.",
+      "BENAR: よくないです menjadi よくない."
+    ]
   },
   {
     "id": "b20-29",
@@ -982,7 +1038,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "でした berubah menjadi だった pada bentuk biasa lampau positif KS-な dan kata benda."
+    "explain": "でした berubah menjadi だった pada bentuk biasa lampau positif KS-な dan kata benda.",
+    "quickAnswer": "KS-な lampau positif biasa memakai だった: しずかだった.",
+    "optionExplains": [
+      "SALAH: しずかだ adalah non-lampau positif.",
+      "SALAH: しずかじゃない adalah negatif non-lampau.",
+      "BENAR: しずかでした menjadi しずかだった (きのう = lampau).",
+      "SALAH: しずかじゃなかった adalah lampau negatif."
+    ]
   },
   {
     "id": "b20-32",
@@ -1011,7 +1074,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "じゃ ありませんでした berubah menjadi じゃなかった pada bentuk biasa."
+    "explain": "じゃ ありませんでした berubah menjadi じゃなかった pada bentuk biasa.",
+    "quickAnswer": "Kata benda lampau negatif biasa: じゃなかった.",
+    "optionExplains": [
+      "SALAH: だった adalah lampau positif.",
+      "SALAH: じゃない adalah negatif non-lampau.",
+      "SALAH: じゃありません masih bentuk sopan, bukan bentuk biasa.",
+      "BENAR: やすみじゃ ありませんでした menjadi やすみじゃなかった."
+    ]
   },
   {
     "id": "b20-33",
@@ -1076,7 +1146,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam percakapan santai, huruf い pada ～ている sering dihilangkan sehingga して いる menjadi してる."
+    "explain": "Dalam percakapan santai, huruf い pada ～ている sering dihilangkan sehingga して いる menjadi してる.",
+    "quickAnswer": "Dalam percakapan santai して いる disingkat menjadi してる.",
+    "optionExplains": [
+      "SALAH: した adalah lampau ('tadi'), tidak sesuai いま.",
+      "BENAR: して いる menjadi してる, bentuk progresif kasual 'sedang melakukan'.",
+      "SALAH: する adalah bentuk kamus, bukan 'sedang'.",
+      "SALAH: しない adalah negatif."
+    ]
   },
   {
     "id": "b20-35",
@@ -1105,7 +1182,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam obrolan akrab, partikel を dan か dihilangkan: おさけ、のむ？ (intonasi naik)."
+    "explain": "Dalam obrolan akrab, partikel を dan か dihilangkan: おさけ、のむ？ (intonasi naik).",
+    "quickAnswer": "Tanya kasual membuang partikel を dan か: おさけ、のむ？",
+    "optionExplains": [
+      "SALAH: か tidak dipakai dalam tanya kasual akrab.",
+      "SALAH: のみます adalah bentuk sopan, tidak cocok dengan jawaban kasual のまない.",
+      "BENAR: のむ (bentuk kamus) + intonasi naik berarti 'minum?'.",
+      "SALAH: kata kerja tidak memakai だ di akhir."
+    ]
   },
   {
     "id": "b20-36",
@@ -1134,7 +1218,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "けど adalah padanan kasual dari partikel penyambung が yang berarti 'tetapi'."
+    "explain": "けど adalah padanan kasual dari partikel penyambung が yang berarti 'tetapi'.",
+    "quickAnswer": "けど adalah penghubung kasual bermakna 'tetapi'.",
+    "optionExplains": [
+      "SALAH: から berarti 'karena', bukan pertentangan.",
+      "SALAH: と berarti 'dan/dengan', bukan pertentangan.",
+      "SALAH: も berarti 'juga'.",
+      "BENAR: せまいけど、きれいだ berarti 'sempit, tetapi cantik'."
+    ]
   },
   {
     "id": "b20-37",
@@ -1163,7 +1254,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "Akhiran の？ dalam bahasa kasual dipakai untuk bertanya dengan nuansa akrab dan ingin tahu: 'Sudah mau pulang ke negara asal?'."
+    "explain": "Akhiran の？ dalam bahasa kasual dipakai untuk bertanya dengan nuansa akrab dan ingin tahu: 'Sudah mau pulang ke negara asal?'.",
+    "quickAnswer": "の？ menandai pertanyaan kasual: 'Sudah mau pulang ke negara asal?'.",
+    "optionExplains": [
+      "BENAR: もう くにへ かえるの？ berarti 'Sudah mau pulang ke negara asal?'.",
+      "SALAH: 'kapan' memerlukan いつ.",
+      "SALAH: bentuk negatifnya かえらないの？.",
+      "SALAH: 'bagaimana caranya' memerlukan どうやって."
+    ]
   },
   {
     "id": "b20-38",
@@ -1192,7 +1290,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "どう するの？ berarti 'Mau bagaimana?' atau 'Apa yang akan kamu lakukan?' dalam percakapan santai."
+    "explain": "どう するの？ berarti 'Mau bagaimana?' atau 'Apa yang akan kamu lakukan?' dalam percakapan santai.",
+    "quickAnswer": "どう するの？ berarti 'mau bagaimana / mau ngapain?'.",
+    "optionExplains": [
+      "SALAH: どこ menanyakan tempat, tidak cocok dengan する.",
+      "BENAR: ひるごはん、どう するの？ berarti 'makan siang mau bagaimana?'.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: どちら menanyakan pilihan arah, bukan cara."
+    ]
   },
   {
     "id": "b20-39",
@@ -1221,7 +1326,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "どう しようかな dipakai saat berbicara pada diri sendiri atau teman dekat ketika menimbang-nimbang pilihan: 'Aku harus bagaimana ya?'."
+    "explain": "どう しようかな dipakai saat berbicara pada diri sendiri atau teman dekat ketika menimbang-nimbang pilihan: 'Aku harus bagaimana ya?'.",
+    "quickAnswer": "どう しようかな mengungkapkan kebingungan saat menimbang pilihan.",
+    "optionExplains": [
+      "SALAH: 'sudah selesai dan lega' bukan makna どう しようかな.",
+      "SALAH: ini bukan penolakan, melainkan sedang berpikir.",
+      "BENAR: 'Harus bagaimana ya enaknya?' saat bingung memilih.",
+      "SALAH: tidak ada ajakan pulang dalam ungkapan ini."
+    ]
   },
   {
     "id": "b20-40",
@@ -1250,7 +1362,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "うん (satu う) berarti 'ya' dalam bahasa kasual, sedangkan ううん (dua う) berarti 'tidak'."
+    "explain": "うん (satu う) berarti 'ya' dalam bahasa kasual, sedangkan ううん (dua う) berarti 'tidak'.",
+    "quickAnswer": "うん berarti 'ya' kasual, sedangkan ううん berarti 'tidak'.",
+    "optionExplains": [
+      "SALAH: ううん berarti 'tidak', bertentangan dengan いくよ.",
+      "SALAH: いいえ adalah bentuk sopan, tidak cocok dengan gaya kasual.",
+      "SALAH: ちがう berarti 'salah/bukan', bukan 'ya'.",
+      "BENAR: うん berarti 'ya', sesuai いくよ."
+    ]
   },
   {
     "id": "b20-41",
@@ -1279,7 +1398,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena pertanyaannya lampau (きのうの えいが) dan jawabannya ううん (tidak), harus memakai bentuk biasa lampau negatif: おもしろくなかった."
+    "explain": "Karena pertanyaannya lampau (きのうの えいが) dan jawabannya ううん (tidak), harus memakai bentuk biasa lampau negatif: おもしろくなかった.",
+    "quickAnswer": "Pertanyaan lampau dan jawaban ううん menuntut lampau negatif おもしろくなかった.",
+    "optionExplains": [
+      "BENAR: きのうの えいが menuntut lampau negatif おもしろくなかった.",
+      "SALAH: おもしろくない adalah negatif non-lampau.",
+      "SALAH: おもしろかった positif, bertentangan dengan ううん.",
+      "SALAH: おもしろいじゃない bukan bentuk baku KS-い."
+    ]
   },
   {
     "id": "b20-42",
@@ -1308,7 +1434,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyatakan tahu sekarang dipakai しって います, dan dalam obrolan santai disingkat menjadi しってる."
+    "explain": "Untuk menyatakan tahu sekarang dipakai しって います, dan dalam obrolan santai disingkat menjadi しってる.",
+    "quickAnswer": "'Tahu sekarang' dinyatakan しって います, disingkat しってる.",
+    "optionExplains": [
+      "SALAH: しる adalah bentuk kamus; untuk 'tahu sekarang' dipakai しって いる.",
+      "BENAR: しって います menjadi しってる (bentuk kasual).",
+      "SALAH: しった berarti 'tadi tahu', bukan keadaan sekarang.",
+      "SALAH: しらない berarti 'tidak tahu', bertentangan dengan これだよ."
+    ]
   },
   {
     "id": "b20-43",
@@ -1445,7 +1578,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "このあいだ = beberapa hari lalu, かった = membeli (lampau), きれいだった = indah (lampau)."
+    "explain": "このあいだ = beberapa hari lalu, かった = membeli (lampau), きれいだった = indah (lampau).",
+    "quickAnswer": "このあいだ berarti beberapa hari lalu; かった berarti membeli (lampau).",
+    "optionExplains": [
+      "SALAH: かった adalah lampau, bukan 'nanti mau membeli'.",
+      "BENAR: 'Beberapa hari lalu aku membeli kimono, dan indah sekali'.",
+      "SALAH: かった berarti 'membeli', bukan 'memperbaiki'.",
+      "SALAH: kalimatnya positif, bukan 'tidak jadi membeli'."
+    ]
   },
   {
     "id": "b20-47",
@@ -1474,7 +1614,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "ぼくは いった (aku pergi/lampau), けど (tapi), きみは こなかった (kamu tidak datang/lampau)."
+    "explain": "ぼくは いった (aku pergi/lampau), けど (tapi), きみは こなかった (kamu tidak datang/lampau).",
+    "quickAnswer": "いった berarti pergi (lampau); こなかった berarti tidak datang (lampau).",
+    "optionExplains": [
+      "SALAH: ぼくは いった justru berarti 'aku pergi'.",
+      "SALAH: こなかった berarti 'tidak datang', bukan 'datang'.",
+      "BENAR: 'Aku pergi, tapi kamu tidak datang, ya'.",
+      "SALAH: いった adalah lampau, bukan 'akan pergi'."
+    ]
   },
   {
     "id": "b20-48",
@@ -1503,7 +1650,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "せんしゅう (minggu lalu) menuntut bentuk lampau, dan dalam gaya kasual negatif lampau menjadi べんきょうしなかった."
+    "explain": "せんしゅう (minggu lalu) menuntut bentuk lampau, dan dalam gaya kasual negatif lampau menjadi べんきょうしなかった.",
+    "quickAnswer": "せんしゅう menuntut lampau; negatif kasualnya べんきょうしなかった.",
+    "optionExplains": [
+      "SALAH: べんきょうしない adalah negatif non-lampau.",
+      "SALAH: べんきょうした adalah positif lampau.",
+      "SALAH: べんきょうしませんでした masih bentuk sopan.",
+      "BENAR: べんきょうしなかった berarti 'tidak belajar' (lampau, kasual)."
+    ]
   },
   {
     "id": "b20-49",
@@ -1532,7 +1686,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "あめ adalah kata benda, dan untuk waktu kemarin (きのう) negatif bentuk biasanya adalah あめじゃなかった."
+    "explain": "あめ adalah kata benda, dan untuk waktu kemarin (きのう) negatif bentuk biasanya adalah あめじゃなかった.",
+    "quickAnswer": "Kata benda + きのう menuntut lampau negatif あめじゃなかった.",
+    "optionExplains": [
+      "BENAR: きのうは あめじゃなかった berarti 'kemarin tidak hujan'.",
+      "SALAH: あめじゃない adalah negatif non-lampau.",
+      "SALAH: あめだった adalah positif lampau.",
+      "SALAH: あめじゃありませんでした masih bentuk sopan."
+    ]
   },
   {
     "id": "b20-50",
@@ -1561,7 +1722,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "いる？ (butuh?) dijawab 'Enggak, enggak butuh' = ううん、いらない。 (いります adalah Kel. I sehingga negatifnya いらない)."
+    "explain": "いる？ (butuh?) dijawab 'Enggak, enggak butuh' = ううん、いらない。 (いります adalah Kel. I sehingga negatifnya いらない).",
+    "quickAnswer": "Jawaban 'enggak, enggak butuh' adalah ううん、いらない.",
+    "optionExplains": [
+      "SALAH: うん berarti 'ya', bertentangan dengan 'enggak'.",
+      "BENAR: ううん ('tidak') + いらない ('tidak butuh').",
+      "SALAH: いない berasal dari います (ada), bukan いります.",
+      "SALAH: いらなかった adalah lampau, padahal pertanyaannya sekarang."
+    ]
   },
   {
     "id": "b20-51",
@@ -1590,7 +1758,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "かえります termasuk Kelompok I (り → ら + ない), sehingga bentuk biasa negatif non-lampau adalah かえらない."
+    "explain": "かえります termasuk Kelompok I (り → ら + ない), sehingga bentuk biasa negatif non-lampau adalah かえらない.",
+    "quickAnswer": "かえります (Kel. I) menjadi かえらない.",
+    "optionExplains": [
+      "BENAR: かえります menjadi かえらない (り berubah menjadi ら + ない).",
+      "SALAH: かえない berasal dari かいます (membeli).",
+      "SALAH: かえりない keliru karena かえります bukan Kelompok II.",
+      "SALAH: かえらなかった adalah lampau negatif."
+    ]
   },
   {
     "id": "b20-52",
@@ -1619,7 +1794,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "します → しない → しなかった pada bentuk biasa lampau negatif."
+    "explain": "します → しない → しなかった pada bentuk biasa lampau negatif.",
+    "quickAnswer": "します menjadi しない lalu しなかった (lampau negatif biasa).",
+    "optionExplains": [
+      "SALAH: しない adalah negatif non-lampau.",
+      "SALAH: した adalah positif lampau.",
+      "BENAR: しませんでした menjadi しなかった.",
+      "SALAH: しますなかった tidak ada; bentuknya しなかった."
+    ]
   },
   {
     "id": "b20-53",
@@ -1648,7 +1830,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "きます adalah Kelompok III, bentuk biasa non-lampau positifnya (Bentuk Kamus) adalah くる."
+    "explain": "きます adalah Kelompok III, bentuk biasa non-lampau positifnya (Bentuk Kamus) adalah くる.",
+    "quickAnswer": "きます (Kel. III) bentuk kamusnya くる.",
+    "optionExplains": [
+      "SALAH: きる adalah kata kerja lain ('memakai/memotong').",
+      "BENAR: きます menjadi くる (bentuk kamus).",
+      "SALAH: きた adalah lampau positif.",
+      "SALAH: こない adalah negatif."
+    ]
   },
   {
     "id": "b20-54",
@@ -1677,7 +1866,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "います (ada) adalah Kelompok II sehingga bentuk -nai-nya いない. (いらない berasal dari いります = memerlukan)."
+    "explain": "います (ada) adalah Kelompok II sehingga bentuk -nai-nya いない. (いらない berasal dari いります = memerlukan).",
+    "quickAnswer": "います (ada) termasuk Kelompok II, jadi negatifnya いない.",
+    "optionExplains": [
+      "SALAH: いらない berasal dari いります (memerlukan).",
+      "SALAH: いなかった adalah lampau negatif, padahal いま.",
+      "SALAH: いる adalah positif.",
+      "BENAR: いません menjadi いない; だれも いない berarti 'tidak ada siapa pun'."
+    ]
   },
   {
     "id": "b20-55",
@@ -1706,7 +1902,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "かきます (き → いた) berubah menjadi かいた pada bentuk biasa lampau positif. (かった berasal dari かいます 'membeli')."
+    "explain": "かきます (き → いた) berubah menjadi かいた pada bentuk biasa lampau positif. (かった berasal dari かいます 'membeli').",
+    "quickAnswer": "かきます (き menjadi いた) berubah menjadi かいた pada lampau biasa.",
+    "optionExplains": [
+      "BENAR: かきました menjadi かいた.",
+      "SALAH: かった berasal dari かいます (membeli).",
+      "SALAH: かく adalah bentuk kamus.",
+      "SALAH: かかない adalah negatif."
+    ]
   },
   {
     "id": "b20-56",
@@ -1735,7 +1938,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "まちます → またない → またなかった (lampau negatif bentuk biasa)."
+    "explain": "まちます → またない → またなかった (lampau negatif bentuk biasa).",
+    "quickAnswer": "まちます menjadi またない lalu またなかった.",
+    "optionExplains": [
+      "SALAH: またない adalah negatif non-lampau.",
+      "SALAH: まらなかった keliru; まちます berubah menjadi また, bukan まら.",
+      "BENAR: まちませんでした menjadi またなかった.",
+      "SALAH: まちなかった keliru karena ち berubah menjadi た."
+    ]
   },
   {
     "id": "b20-57",
@@ -1764,7 +1974,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "わかります adalah Kelompok I, sehingga bentuk negatif biasanya adalah わからない (tanpa だ)."
+    "explain": "わかります adalah Kelompok I, sehingga bentuk negatif biasanya adalah わからない (tanpa だ).",
+    "quickAnswer": "わかります (Kel. I) menjadi わからない, tanpa だ.",
+    "optionExplains": [
+      "SALAH: kata kerja tidak memakai だ di akhir.",
+      "BENAR: わかります menjadi わからない.",
+      "SALAH: わからなかった adalah lampau negatif.",
+      "SALAH: わかりない keliru karena わかります bukan Kelompok II."
+    ]
   },
   {
     "id": "b20-58",
@@ -1793,7 +2010,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "しらべます (Kelompok II) bentuk biasa lampau positifnya adalah しらべた."
+    "explain": "しらべます (Kelompok II) bentuk biasa lampau positifnya adalah しらべた.",
+    "quickAnswer": "しらべます (Kel. II) lampau biasanya しらべた.",
+    "optionExplains": [
+      "SALAH: しらべる adalah bentuk kamus.",
+      "SALAH: しらべない adalah negatif.",
+      "SALAH: しらべった keliru; Kelompok II cukup ditambah た.",
+      "BENAR: しらべました menjadi しらべた."
+    ]
   },
   {
     "id": "b20-59",
@@ -1822,7 +2046,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "なおします adalah Kelompok I berakhiran し, sehingga bentuk biasa non-lampau positifnya adalah なおす."
+    "explain": "なおします adalah Kelompok I berakhiran し, sehingga bentuk biasa non-lampau positifnya adalah なおす.",
+    "quickAnswer": "なおします (Kel. I) bentuk kamusnya なおす.",
+    "optionExplains": [
+      "BENAR: なおします menjadi なおす.",
+      "SALAH: なおしる tidak ada; Kelompok I tidak memakai しる.",
+      "SALAH: なおした adalah lampau, padahal あとで (nanti).",
+      "SALAH: なおさない adalah negatif."
+    ]
   },
   {
     "id": "b20-60",
@@ -1851,7 +2082,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "～たい berkonjugasi seperti KS-い: cukup buang です pada たべたくなかったです → たべたくなかった."
+    "explain": "～たい berkonjugasi seperti KS-い: cukup buang です pada たべたくなかったです → たべたくなかった.",
+    "quickAnswer": "～たい berkonjugasi seperti KS-い; たべたくなかったです menjadi たべたくなかった.",
+    "optionExplains": [
+      "SALAH: たべたい adalah positif non-lampau.",
+      "SALAH: たべたくない adalah negatif non-lampau.",
+      "BENAR: たべたくなかった berarti 'tidak ingin makan' (lampau).",
+      "SALAH: たべたかった adalah positif lampau."
+    ]
   },
   {
     "id": "b20-61",
@@ -1880,7 +2118,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "ふって いません diubah ke bentuk biasa menjadi ふって いない (atau disingkat ふってない dalam obrolan akrab)."
+    "explain": "ふって いません diubah ke bentuk biasa menjadi ふって いない (atau disingkat ふってない dalam obrolan akrab).",
+    "quickAnswer": "ふって いません menjadi ふって いない (negatif progresif biasa).",
+    "optionExplains": [
+      "SALAH: ～て ある bukan bentuk progresif negatif.",
+      "BENAR: ふって いません menjadi ふって いない.",
+      "SALAH: ふって いた adalah positif lampau.",
+      "SALAH: ふらなかった berarti 'tidak turun (sekali)', bukan 'sedang tidak turun'."
+    ]
   },
   {
     "id": "b20-62",
@@ -1909,7 +2154,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Konjugasi いい memakai akar よい: negatif lampau bentuk biasanya adalah よくなかった."
+    "explain": "Konjugasi いい memakai akar よい: negatif lampau bentuk biasanya adalah よくなかった.",
+    "quickAnswer": "いい memakai akar よい: lampau negatifnya よくなかった.",
+    "optionExplains": [
+      "SALAH: いくなかった keliru; いい berkonjugasi dengan よい.",
+      "SALAH: いいじゃなかった bukan bentuk baku.",
+      "SALAH: よかった adalah positif lampau.",
+      "BENAR: よくなかったです menjadi よくなかった."
+    ]
   },
   {
     "id": "b20-63",
@@ -1938,7 +2190,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-い negatif non-lampau biasa cukup membuang です: さむくないです → さむくない."
+    "explain": "KS-い negatif non-lampau biasa cukup membuang です: さむくないです → さむくない.",
+    "quickAnswer": "Negatif non-lampau KS-い biasa: さむくない, tanpa だ.",
+    "optionExplains": [
+      "SALAH: KS-い tidak memakai だ.",
+      "SALAH: さむくなかった adalah lampau negatif.",
+      "BENAR: さむくないです menjadi さむくない.",
+      "SALAH: さむいじゃない bukan bentuk baku KS-い."
+    ]
   },
   {
     "id": "b20-64",
@@ -1967,7 +2226,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "KS-い lampau positif biasa langsung membuang です: いそがしかったです → いそがしかった."
+    "explain": "KS-い lampau positif biasa langsung membuang です: いそがしかったです → いそがしかった.",
+    "quickAnswer": "KS-い lampau positif biasa: いそがしかった.",
+    "optionExplains": [
+      "BENAR: いそがしかったです menjadi いそがしかった.",
+      "SALAH: KS-い tidak memakai だった.",
+      "SALAH: いそがしくなかった adalah lampau negatif.",
+      "SALAH: いそがしい adalah non-lampau."
+    ]
   },
   {
     "id": "b20-65",
@@ -1996,7 +2262,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "きれい adalah KS-な sehingga bentuk biasa non-lampau positifnya mengganti です dengan だ → きれいだ."
+    "explain": "きれい adalah KS-な sehingga bentuk biasa non-lampau positifnya mengganti です dengan だ → きれいだ.",
+    "quickAnswer": "KS-な positif non-lampau biasa: です diganti だ, jadi きれいだ.",
+    "optionExplains": [
+      "SALAH: きれいじゃない adalah negatif.",
+      "BENAR: きれいです menjadi きれいだ.",
+      "SALAH: きれいだった adalah lampau.",
+      "SALAH: きれいな hanya bentuk sebelum kata benda."
+    ]
   },
   {
     "id": "b20-66",
@@ -2025,7 +2298,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "きらい (benci/tidak suka) adalah KS-な, sehingga bentuk biasa negatif non-lampaunya adalah きらいじゃない (bukan きらいくない)."
+    "explain": "きらい (benci/tidak suka) adalah KS-な, sehingga bentuk biasa negatif non-lampaunya adalah きらいじゃない (bukan きらいくない).",
+    "quickAnswer": "きらい adalah KS-な, jadi negatifnya きらいじゃない.",
+    "optionExplains": [
+      "SALAH: きらいくない keliru; KS-な tidak memakai く.",
+      "SALAH: きらいだ adalah positif.",
+      "SALAH: きらいじゃなかった adalah lampau negatif.",
+      "BENAR: きらいじゃ ありません menjadi きらいじゃない."
+    ]
   },
   {
     "id": "b20-67",
@@ -2054,7 +2334,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "じゃ ありませんでした pada KS-な dan Kata Benda berubah menjadi じゃなかった → べんりじゃなかった."
+    "explain": "じゃ ありませんでした pada KS-な dan Kata Benda berubah menjadi じゃなかった → べんりじゃなかった.",
+    "quickAnswer": "KS-な lampau negatif biasa: べんりじゃなかった.",
+    "optionExplains": [
+      "SALAH: べんりだった adalah lampau positif.",
+      "SALAH: べんりじゃない adalah negatif non-lampau.",
+      "BENAR: べんりじゃ ありませんでした menjadi べんりじゃなかった.",
+      "SALAH: べんりくなかった keliru; KS-な tidak memakai く."
+    ]
   },
   {
     "id": "b20-68",
@@ -2083,7 +2370,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata Benda + でした berubah menjadi + だった pada bentuk biasa → びょうきだった."
+    "explain": "Kata Benda + でした berubah menjadi + だった pada bentuk biasa → びょうきだった.",
+    "quickAnswer": "Kata benda + でした menjadi だった: びょうきだった.",
+    "optionExplains": [
+      "BENAR: びょうきでした menjadi びょうきだった (せんしゅう = lampau).",
+      "SALAH: びょうきだ adalah non-lampau.",
+      "SALAH: びょうきじゃない adalah negatif non-lampau.",
+      "SALAH: びょうきじゃなかった adalah lampau negatif."
+    ]
   },
   {
     "id": "b20-69",
@@ -2112,7 +2406,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Pada kalimat pernyataan non-lampau positif, Kata Benda + です menjadi + だ → かいしゃいんだ."
+    "explain": "Pada kalimat pernyataan non-lampau positif, Kata Benda + です menjadi + だ → かいしゃいんだ.",
+    "quickAnswer": "Kata benda positif non-lampau biasa: です diganti だ.",
+    "optionExplains": [
+      "SALAH: かいしゃいんだった adalah lampau.",
+      "BENAR: かいしゃいんです menjadi かいしゃいんだ.",
+      "SALAH: かいしゃいんの bukan penutup predikat.",
+      "SALAH: かいしゃいんじゃない adalah negatif."
+    ]
   },
   {
     "id": "b20-70",
@@ -2141,7 +2442,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam gaya kasual, ～た ことが ありますか menjadi ～た こと ある？ (tanpa が dan か, intonasi naik)."
+    "explain": "Dalam gaya kasual, ～た ことが ありますか menjadi ～た こと ある？ (tanpa が dan か, intonasi naik).",
+    "quickAnswer": "Tanya kasual pengalaman: ～た こと ある？",
+    "optionExplains": [
+      "SALAH: こと あります masih bentuk sopan.",
+      "SALAH: ことが あった adalah lampau; pertanyaannya pengalaman umum.",
+      "SALAH: こと だ tidak membentuk pola pengalaman.",
+      "BENAR: たべた こと ある？ berarti 'pernah makan?' (kasual)."
+    ]
   },
   {
     "id": "b20-71",
@@ -2170,7 +2478,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "Pada kalimat tanya kasual Kata Benda non-lampau, だ dan か dihilangkan lalu diucapkan dengan intonasi naik: きょうは やすみ？"
+    "explain": "Pada kalimat tanya kasual Kata Benda non-lampau, だ dan か dihilangkan lalu diucapkan dengan intonasi naik: きょうは やすみ？",
+    "quickAnswer": "Tanya kasual kata benda membuang だ dan か: やすみ？",
+    "optionExplains": [
+      "SALAH: だ tidak dipakai dalam tanya kasual kata benda.",
+      "SALAH: か tidak dipakai dalam tanya kasual akrab.",
+      "BENAR: きょうは やすみ？ dengan intonasi naik.",
+      "SALAH: penambahan の setelah kata benda tidak sesuai pola tanya kasual di sini."
+    ]
   },
   {
     "id": "b20-72",
@@ -2199,7 +2514,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "Yang dihilangkan pada tanya kasual hanya だ (non-lampau); bentuk lampau だった tetap dipertahankan dan か dihilangkan → たいへんだった？"
+    "explain": "Yang dihilangkan pada tanya kasual hanya だ (non-lampau); bentuk lampau だった tetap dipertahankan dan か dihilangkan → たいへんだった？",
+    "quickAnswer": "Tanya kasual lampau KS-な mempertahankan だった: たいへんだった？",
+    "optionExplains": [
+      "BENAR: きのうの テスト menuntut たいへんだった？ (だった + intonasi naik).",
+      "SALAH: たいへんだ？ adalah non-lampau.",
+      "SALAH: か tidak dipakai dalam tanya kasual akrab.",
+      "SALAH: たいへんかった keliru; KS-な memakai だった, bukan かった."
+    ]
   },
   {
     "id": "b20-73",
@@ -2228,7 +2550,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "すき adalah KS-な sehingga pada kalimat tanya kasual non-lampau, だ dan か dibuang → すき？"
+    "explain": "すき adalah KS-な sehingga pada kalimat tanya kasual non-lampau, だ dan か dibuang → すき？",
+    "quickAnswer": "すき adalah KS-な; tanya kasual non-lampau membuang だ dan か.",
+    "optionExplains": [
+      "SALAH: だ dibuang dalam tanya kasual.",
+      "BENAR: りょうり、すき？ berarti 'suka masakan Jepang?'.",
+      "SALAH: か tidak dipakai dalam tanya kasual akrab.",
+      "SALAH: すきな hanya bentuk sebelum kata benda."
+    ]
   },
   {
     "id": "b20-74",
@@ -2257,7 +2586,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Kalimat tanya kasual memakai Bentuk Biasa (いく) tanpa か dan tanpa だ, dengan intonasi naik → いく？"
+    "explain": "Kalimat tanya kasual memakai Bentuk Biasa (いく) tanpa か dan tanpa だ, dengan intonasi naik → いく？",
+    "quickAnswer": "Tanya kasual kata kerja memakai bentuk biasa tanpa か: いく？",
+    "optionExplains": [
+      "SALAH: か tidak dipakai dalam tanya kasual.",
+      "SALAH: kata kerja tidak memakai だ.",
+      "SALAH: いきます adalah bentuk sopan.",
+      "BENAR: いく？ dengan intonasi naik."
+    ]
   },
   {
     "id": "b20-75",
@@ -2286,7 +2622,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "Ajakan sopan ～ませんか dalam gaya kasual berubah menjadi bentuk -ない berintonasi naik → コーヒー のまない？"
+    "explain": "Ajakan sopan ～ませんか dalam gaya kasual berubah menjadi bentuk -ない berintonasi naik → コーヒー のまない？",
+    "quickAnswer": "Ajakan kasual ～ませんか menjadi bentuk -ない: のまない？",
+    "optionExplains": [
+      "SALAH: のむか bukan pola ajakan.",
+      "SALAH: のみます adalah bentuk sopan.",
+      "BENAR: コーヒー のまない？ berarti 'mau minum kopi?' (ajakan kasual).",
+      "SALAH: のんだ adalah lampau, bukan ajakan."
+    ]
   },
   {
     "id": "b20-76",
@@ -2315,7 +2658,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "Menanyakan kejadian pagi tadi (けさ) memakai bentuk biasa lampau tanpa か → たべた？"
+    "explain": "Menanyakan kejadian pagi tadi (けさ) memakai bentuk biasa lampau tanpa か → たべた？",
+    "quickAnswer": "けさ menuntut lampau; tanya kasual tanpa か: たべた？",
+    "optionExplains": [
+      "BENAR: けさ、あさごはん たべた？ berarti 'pagi ini sudah makan?'.",
+      "SALAH: たべる adalah non-lampau.",
+      "SALAH: たべない adalah negatif.",
+      "SALAH: か tidak dipakai dalam tanya kasual."
+    ]
   },
   {
     "id": "b20-77",
@@ -2344,7 +2694,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Pada kalimat tanya kasual non-lampau Kata Benda/KS-な, だ harus dihilangkan → これ、きみの かばん？"
+    "explain": "Pada kalimat tanya kasual non-lampau Kata Benda/KS-な, だ harus dihilangkan → これ、きみの かばん？",
+    "quickAnswer": "Tanya kasual kata benda membuang だ: これ、きみの かばん？",
+    "optionExplains": [
+      "BUKAN KUNCI: たべた？ sudah benar, kata kerja bentuk biasa tanpa か.",
+      "KUNCI: かばんだ？ salah karena だ harus dibuang pada tanya kasual kata benda.",
+      "BUKAN KUNCI: さむい？ sudah benar, KS-い tanpa だ.",
+      "BUKAN KUNCI: しずかだった？ sudah benar, lampau KS-な mempertahankan だった."
+    ]
   },
   {
     "id": "b20-78",
@@ -2373,7 +2730,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Dalam percakapan akrab, partikel subjek/topik/objek ringan (は, を, が) sering dihilangkan, sedangkan partikel penunjuk makna khusus seperti で/から/まで umumnya tetap dipakai."
+    "explain": "Dalam percakapan akrab, partikel subjek/topik/objek ringan (は, を, が) sering dihilangkan, sedangkan partikel penunjuk makna khusus seperti で/から/まで umumnya tetap dipakai.",
+    "quickAnswer": "Partikel ringan は, を, dan が paling sering dihilangkan dalam percakapan kasual.",
+    "optionExplains": [
+      "SALAH: に, で, へ menandai tempat/waktu dan umumnya tetap dipakai.",
+      "SALAH: から, まで, より tetap dipakai karena maknanya penting.",
+      "SALAH: と, や, の bukan kelompok yang paling sering hilang.",
+      "BENAR: は (topik), を (objek), dan が (subjek) sering dihilangkan."
+    ]
   },
   {
     "id": "b20-79",
@@ -2402,7 +2766,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "Partikel で (penanda sarana/alat transportasi) tetap dipertahankan dalam percakapan kasual: なにで いく？"
+    "explain": "Partikel で (penanda sarana/alat transportasi) tetap dipertahankan dalam percakapan kasual: なにで いく？",
+    "quickAnswer": "Partikel で penanda alat transportasi tetap dipakai: なにで いく？",
+    "optionExplains": [
+      "SALAH: が menandai subjek, bukan alat.",
+      "SALAH: を menandai objek.",
+      "BENAR: なにで いく？ berarti 'pergi dengan apa?'.",
+      "SALAH: は menandai topik, bukan alat."
+    ]
   },
   {
     "id": "b20-80",
@@ -2431,7 +2802,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "ううん (dengan dua う) adalah bentuk kasual dari いいえ ('tidak / enggak')."
+    "explain": "ううん (dengan dua う) adalah bentuk kasual dari いいえ ('tidak / enggak').",
+    "quickAnswer": "ううん (dua う) adalah 'tidak' kasual.",
+    "optionExplains": [
+      "BENAR: ううん berarti 'tidak', sesuai ぜんぜん わからない.",
+      "SALAH: うん berarti 'ya', bertentangan dengan わからない.",
+      "SALAH: はい adalah bentuk sopan.",
+      "SALAH: そう berarti 'begitu', bukan 'tidak'."
+    ]
   },
   {
     "id": "b20-81",
@@ -2460,7 +2838,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "うん (satu う) adalah bentuk kasual dari はい ('ya / iya')."
+    "explain": "うん (satu う) adalah bentuk kasual dari はい ('ya / iya').",
+    "quickAnswer": "うん (satu う) adalah 'ya' kasual.",
+    "optionExplains": [
+      "SALAH: ううん berarti 'tidak', bertentangan dengan いくよ.",
+      "BENAR: うん berarti 'ya', sesuai あさ 9じに いくよ.",
+      "SALAH: いいえ adalah bentuk sopan.",
+      "SALAH: だめ berarti 'tidak boleh'."
+    ]
   },
   {
     "id": "b20-82",
@@ -2489,7 +2874,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "けど berarti 'tetapi / namun' dalam gaya percakapan biasa (padanan dari が): ふるいけど、しずかだ."
+    "explain": "けど berarti 'tetapi / namun' dalam gaya percakapan biasa (padanan dari が): ふるいけど、しずかだ.",
+    "quickAnswer": "けど berarti 'tetapi' dalam gaya kasual.",
+    "optionExplains": [
+      "SALAH: から berarti 'karena'.",
+      "SALAH: と berarti 'dan/dengan'.",
+      "SALAH: より berarti 'daripada'.",
+      "BENAR: ふるいけど、しずかだ berarti 'tua, tetapi tenang'."
+    ]
   },
   {
     "id": "b20-83",
@@ -2518,7 +2910,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-い tidak memakai だ; が diubah menjadi けど sehingga menjadi にほんごは むずかしいけど、おもしろい."
+    "explain": "KS-い tidak memakai だ; が diubah menjadi けど sehingga menjadi にほんごは むずかしいけど、おもしろい.",
+    "quickAnswer": "KS-い tidak memakai だ; が kasual menjadi けど.",
+    "optionExplains": [
+      "SALAH: KS-い tidak memakai だ, dan が diganti けど.",
+      "SALAH: から berarti 'karena', bukan 'tetapi'.",
+      "BENAR: むずかしいけど、おもしろい (tanpa だ).",
+      "SALAH: おもしろいだ keliru karena KS-い tidak memakai だ."
+    ]
   },
   {
     "id": "b20-84",
@@ -2547,7 +2946,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "～たい けど menghubungkan keinginan dengan kenyataan yang berlawanan secara kasual."
+    "explain": "～たい けど menghubungkan keinginan dengan kenyataan yang berlawanan secara kasual.",
+    "quickAnswer": "けど menghubungkan keinginan dengan kenyataan yang berlawanan.",
+    "optionExplains": [
+      "BENAR: かえりたいけど、おかねが ない berarti 'ingin pulang, tapi tidak ada uang'.",
+      "SALAH: から berarti 'karena', bukan pertentangan.",
+      "SALAH: に menandai waktu/tempat/tujuan.",
+      "SALAH: で menandai tempat/alat."
+    ]
   },
   {
     "id": "b20-85",
@@ -2576,7 +2982,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam percakapan kasual, みて いる sering disingkat dengan menghilangkan huruf い menjadi みてる."
+    "explain": "Dalam percakapan kasual, みて いる sering disingkat dengan menghilangkan huruf い menjadi みてる.",
+    "quickAnswer": "みて いる disingkat menjadi みてる dalam percakapan kasual.",
+    "optionExplains": [
+      "SALAH: みる adalah bentuk kamus, bukan 'sedang'.",
+      "BENAR: テレビを みてる berarti 'sedang menonton TV'.",
+      "SALAH: みた adalah lampau.",
+      "SALAH: みない adalah negatif."
+    ]
   },
   {
     "id": "b20-86",
@@ -2605,7 +3018,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "すんで いますか dalam obrolan akrab menjadi すんでる？ (dengan intonasi naik)."
+    "explain": "すんで いますか dalam obrolan akrab menjadi すんでる？ (dengan intonasi naik).",
+    "quickAnswer": "すんで いますか menjadi すんでる？ dalam gaya kasual.",
+    "optionExplains": [
+      "SALAH: すんだ adalah lampau ('dulu tinggal').",
+      "SALAH: すむ adalah bentuk kamus, bukan 'sedang tinggal'.",
+      "SALAH: すまない adalah negatif.",
+      "BENAR: すんで います menjadi すんでる？"
+    ]
   },
   {
     "id": "b20-87",
@@ -2808,7 +3228,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "Dalam percakapan kasual dengan teman akrab, V-て ください cukup disingkat menjadi V-て → これ みて！."
+    "explain": "Dalam percakapan kasual dengan teman akrab, V-て ください cukup disingkat menjadi V-て → これ みて！.",
+    "quickAnswer": "V-て ください kasual cukup V-て: これ みて！",
+    "optionExplains": [
+      "SALAH: みる bukan bentuk permintaan.",
+      "BENAR: みて！ berarti 'lihat ini!' (permintaan kasual).",
+      "SALAH: みた adalah lampau.",
+      "SALAH: みない adalah negatif."
+    ]
   },
   {
     "id": "b20-94",
@@ -2837,7 +3264,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "しずか adalah KS-な, bukan KS-い! Jadi negatif lampaunya adalah しずかじゃなかった (bukan しずかくなかった)."
+    "explain": "しずか adalah KS-な, bukan KS-い! Jadi negatif lampaunya adalah しずかじゃなかった (bukan しずかくなかった).",
+    "quickAnswer": "しずか adalah KS-な, jadi negatif lampaunya しずかじゃなかった.",
+    "optionExplains": [
+      "BUKAN KUNCI: にぎやかだった benar, KS-な lampau positif.",
+      "BUKAN KUNCI: たかくなかった benar, KS-い lampau negatif.",
+      "BUKAN KUNCI: がくせいじゃない benar, kata benda negatif.",
+      "KUNCI: しずかくなかった salah; KS-な memakai しずかじゃなかった."
+    ]
   },
   {
     "id": "b20-95",
@@ -2866,7 +3300,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif dari いい adalah よくない (bukan いくない)."
+    "explain": "Bentuk negatif dari いい adalah よくない (bukan いくない).",
+    "quickAnswer": "いい berkonjugasi dengan akar よい, jadi いくない salah.",
+    "optionExplains": [
+      "BUKAN KUNCI: よくない benar (negatif).",
+      "BUKAN KUNCI: よかった benar (lampau positif).",
+      "KUNCI: いくない salah; bentuk negatifnya よくない.",
+      "BUKAN KUNCI: よくなかった benar (lampau negatif)."
+    ]
   },
   {
     "id": "b20-96",
@@ -2895,7 +3336,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 0,
-    "explain": "きょうは ('hari ini') memakai non-lampau negatif dari いい, yaitu よくない."
+    "explain": "きょうは ('hari ini') memakai non-lampau negatif dari いい, yaitu よくない.",
+    "quickAnswer": "きょう (hari ini) memakai negatif non-lampau よくない.",
+    "optionExplains": [
+      "BENAR: あまり よくない berarti 'tidak begitu bagus' (sekarang).",
+      "SALAH: いくない keliru; いい memakai akar よい.",
+      "SALAH: いいじゃない bukan bentuk baku negatif いい.",
+      "SALAH: よくなかった adalah lampau, padahal きょう."
+    ]
   },
   {
     "id": "b20-97",
@@ -2924,7 +3372,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 1,
-    "explain": "きのう (kemarin) + memperbaiki = しゅうりした."
+    "explain": "きのう (kemarin) + memperbaiki = しゅうりした.",
+    "quickAnswer": "きのう menuntut lampau positif: しゅうりした.",
+    "optionExplains": [
+      "SALAH: しゅうりする adalah non-lampau.",
+      "BENAR: しゅうりしました menjadi しゅうりした.",
+      "SALAH: しゅうりしない adalah negatif non-lampau.",
+      "SALAH: しゅうりしなかった adalah lampau negatif."
+    ]
   },
   {
     "id": "b20-98",
@@ -2953,7 +3408,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan kasual membuang だ dan か (ひま？), sedangkan jawaban positifnya adalah うん ('ya') diikuti ひまだよ."
+    "explain": "Pertanyaan kasual membuang だ dan か (ひま？), sedangkan jawaban positifnya adalah うん ('ya') diikuti ひまだよ.",
+    "quickAnswer": "Tanya kasual membuang だ dan か; jawaban positif memakai うん + ひまだよ.",
+    "optionExplains": [
+      "SALAH: ひまだ？ keliru karena だ dibuang, dan jawaban ひま tanpa だ kurang lengkap.",
+      "SALAH: ひまか？ keliru karena か tidak dipakai dalam tanya kasual.",
+      "SALAH: ううん berarti 'tidak', bertentangan dengan ひまだよ.",
+      "BENAR: あした、ひま？ lalu うん、ひまだよ。"
+    ]
   },
   {
     "id": "b20-99",
@@ -2982,7 +3444,14 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 2,
-    "explain": "ううん、まだ berarti belum; よかったら berarti kalau mau/berkenan; いっしょに たべない？ adalah ajakan makan bersama."
+    "explain": "ううん、まだ berarti belum; よかったら berarti kalau mau/berkenan; いっしょに たべない？ adalah ajakan makan bersama.",
+    "quickAnswer": "ううん、まだ berarti belum; いっしょに たべない？ adalah ajakan makan bersama.",
+    "optionExplains": [
+      "SALAH: ううん、まだ berarti belum makan.",
+      "SALAH: tidak ada pernyataan tidak suka apel.",
+      "BENAR: B belum makan dan mengajak A makan bersama kalau mau.",
+      "SALAH: tidak ada permintaan membeli apel lagi."
+    ]
   },
   {
     "id": "b20-100",
@@ -3011,6 +3480,13 @@ window.MNN_BANK[20] = [
       }
     ],
     "answer": 3,
-    "explain": "どう するの？ menanyakan rencana ('mau bagaimana / mau ngapain?'), dan どう しようかな berarti menimbang-nimbang sendiri ('harus bagaimana ya enaknya')."
+    "explain": "どう するの？ menanyakan rencana ('mau bagaimana / mau ngapain?'), dan どう しようかな berarti menimbang-nimbang sendiri ('harus bagaimana ya enaknya').",
+    "quickAnswer": "どう するの？ menanyakan rencana; どう しようかな berarti 'bagaimana ya enaknya'.",
+    "optionExplains": [
+      "SALAH: tidak ada pertanyaan 'pergi ke mana' maupun jawaban pulang.",
+      "SALAH: tidak ada pertanyaan 'kapan mulai'.",
+      "SALAH: どう するの？ bukan tentang tahun lalu.",
+      "BENAR: 'Liburan musim panas nanti mau ngapain?' lalu 'Hmm, bagaimana ya... belum tahu'."
+    ]
   }
 ];
