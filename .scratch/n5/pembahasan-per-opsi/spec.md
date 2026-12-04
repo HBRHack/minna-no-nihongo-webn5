@@ -1,29 +1,29 @@
 # Spec: Pembahasan per Opsi (`quickAnswer` + `optionExplains`) — N5
 
-Status: **sebagian** — 1.966 dari 2.125 soal (2026-12-04)
+Status: **100% terisi** — 2.125 dari 2.125 soal (2026-12-04; menunggu Fase 6 smoke test UI & README)
 
 ## Masalah
 
 Bank soal N5 sudah punya `explain` (satu paragraf) di semua soal, tetapi
-pembahasan **per opsi** hanya ada di sebagian kecil soal:
+pembahasan **per opsi** awalnya hanya ada di sebagian kecil soal. Kini seluruh
+**2.125 soal (100%)** telah dilengkapi `quickAnswer` + 4 `optionExplains`:
 
 | | Jumlah | Sudah | Bolong |
 | :--- | ---: | ---: | ---: |
-| Total bank | 2.125 | 1.966 (92,5%) | **159** |
+| Total bank | 2.125 | 2.125 (100%) | **0** |
 | Non-kosakata (pola/partikel/konjugasi) | 1.756 | 1.756 (100%) | **0** |
-| Kosakata | 369 | 210 (56,9%) | **159** |
+| Kosakata | 369 | 369 (100%) | **0** |
 
 Akibatnya UX kuis tidak konsisten: soal yang punya `optionExplains` menampilkan
 umpan balik A–D, soal sebelahnya hanya menampilkan `explain`. Aplikasi tetap
 aman karena `web/shared-core.js` punya fallback ke `explain`, tetapi pengalaman
 belajarnya tambal-sulam.
 
-Sebaran bolongnya juga tidak merata: Bab 16, 21, 22, 23, 25 semula **nol** soal
+Sebaran bolongnya semula tidak merata: Bab 16, 21, 22, 23, 25 **nol** soal
 ber-pembahasan (Fase 1 tuntas + kosakata dilengkapi = 100/100 per bab); Bab 18–19
 semula hanya 4 (Fase 2 tuntas + kosakata dilengkapi = 100/100 per bab); Bab 1–6
 semula hanya 4 per bab (Fase 3 tuntas + audit kualitas + 52 kosakata dilengkapi = 50/50 per bab);
-Fase 4 (Bab 07–15, 17, 20, 24) non-kosakata juga telah tuntas 100%, sehingga
-sisa 159 bolong hanya berupa soal kosakata di 12 bab tersebut.
+Fase 4 (Bab 07–15, 17, 20, 24) telah diaudit & dipoles beserta Fase 5 (+159 kosakata) sehingga **seluruh 25 bab kini 100% terisi (0 bolong)**.
 
 ## Keputusan
 
