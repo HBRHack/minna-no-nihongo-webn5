@@ -289,7 +289,7 @@ const DATA = {
     oe: [
       "SALAH: はい bukan 'bukan'.",
       "SALAH: 'Saya' tidak disebut; subjek mengikuti pertanyaan.",
-      "BENAR: 'Ya, (dia) orang Brasil'.",
+      "BENAR: はい membenarkan dan ブラジルじんです berarti '(dia) orang Brasil'.",
       "SALAH: tidak ada か, jadi bukan pertanyaan."
     ]
   },
@@ -334,7 +334,7 @@ const DATA = {
     oe: [
       "SALAH: インドネシアじん berarti orang Indonesia.",
       "SALAH: pertanyaan memerlukan か.",
-      "BENAR: 'Saya orang Jepang'.",
+      "BENAR: わたしは にほんじんです adalah kalimat positif (です) yang berarti 'Saya orang Jepang'.",
       "SALAH: negatif memerlukan じゃありません."
     ]
   },
@@ -373,6 +373,60 @@ const DATA = {
       "SALAH: くないです dipakai untuk kata sifat-i, bukan kata benda.",
       "BENAR: では ありません menyangkal kata benda secara formal."
     ]
+  },
+  "b1-38": {
+    qa: "「dokter」 dalam bahasa Jepang adalah いしゃ.",
+    oe: [
+      "SALAH: けんきゅうしゃ berarti peneliti, bukan dokter.",
+      "SALAH: せんせい berarti guru atau dosen, bukan dokter.",
+      "SALAH: ぎんこういん berarti pegawai bank, bukan dokter.",
+      "BENAR: いしゃ berarti dokter."
+    ]
+  },
+  "b1-39": {
+    qa: "「pegawai bank」 dalam bahasa Jepang adalah ぎんこういん.",
+    oe: [
+      "SALAH: いしゃ berarti dokter, bukan pegawai bank.",
+      "SALAH: がくせい berarti mahasiswa atau pelajar.",
+      "BENAR: ぎんこういん berarti pegawai bank (ぎんこう = bank + いん = anggota/staf).",
+      "SALAH: かいしゃいん berarti pegawai perusahaan secara umum."
+    ]
+  },
+  "b1-40": {
+    qa: "「peneliti」 dalam bahasa Jepang adalah けんきゅうしゃ.",
+    oe: [
+      "SALAH: いしゃ berarti dokter, bukan peneliti.",
+      "SALAH: きょうし berarti guru/pengajar (untuk diri sendiri).",
+      "BENAR: けんきゅうしゃ berarti peneliti.",
+      "SALAH: しゃいん berarti pegawai perusahaan (dipakai bersama nama perusahaan)."
+    ]
+  },
+  "b1-41": {
+    qa: "Profesi 「guru」 untuk menyebut diri sendiri adalah きょうし.",
+    oe: [
+      "SALAH: せんぱい berarti senior, bukan guru.",
+      "SALAH: せんせい berarti guru saat memanggil atau menyebut orang lain.",
+      "BENAR: きょうし dipakai untuk menyebut profesi guru bagi diri sendiri.",
+      "SALAH: がくせい berarti mahasiswa/pelajar, bukan guru."
+    ]
+  },
+  "b1-42": {
+    qa: "「universitas」 dalam bahasa Jepang adalah だいがく.",
+    oe: [
+      "BENAR: だいがく berarti universitas.",
+      "SALAH: ぎんこう berarti bank, bukan universitas.",
+      "SALAH: びょういん berarti rumah sakit, bukan universitas.",
+      "SALAH: かいしゃ berarti perusahaan, bukan universitas."
+    ]
+  },
+  "b1-43": {
+    qa: "「rumah sakit」 dalam bahasa Jepang adalah びょういん.",
+    oe: [
+      "SALAH: かいぎしつ berarti ruang rapat, bukan rumah sakit.",
+      "SALAH: ぎんこう berarti bank, bukan rumah sakit.",
+      "SALAH: だいがく berarti universitas, bukan rumah sakit.",
+      "BENAR: びょういん berarti rumah sakit."
+    ]
   }
 };
 
@@ -389,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

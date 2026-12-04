@@ -1257,7 +1257,7 @@ window.MNN_BANK[1] = [
     "optionExplains": [
       "SALAH: はい bukan 'bukan'.",
       "SALAH: 'Saya' tidak disebut; subjek mengikuti pertanyaan.",
-      "BENAR: 'Ya, (dia) orang Brasil'.",
+      "BENAR: はい membenarkan dan ブラジルじんです berarti '(dia) orang Brasil'.",
       "SALAH: tidak ada か, jadi bukan pertanyaan."
     ]
   },
@@ -1360,7 +1360,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "いしゃ berarti dokter."
+    "explain": "いしゃ berarti dokter.",
+    "quickAnswer": "「dokter」 dalam bahasa Jepang adalah いしゃ.",
+    "optionExplains": [
+      "SALAH: けんきゅうしゃ berarti peneliti, bukan dokter.",
+      "SALAH: せんせい berarti guru atau dosen, bukan dokter.",
+      "SALAH: ぎんこういん berarti pegawai bank, bukan dokter.",
+      "BENAR: いしゃ berarti dokter."
+    ]
   },
   {
     "id": "b1-39",
@@ -1389,7 +1396,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "ぎんこういん berarti pegawai bank."
+    "explain": "ぎんこういん berarti pegawai bank.",
+    "quickAnswer": "「pegawai bank」 dalam bahasa Jepang adalah ぎんこういん.",
+    "optionExplains": [
+      "SALAH: いしゃ berarti dokter, bukan pegawai bank.",
+      "SALAH: がくせい berarti mahasiswa atau pelajar.",
+      "BENAR: ぎんこういん berarti pegawai bank (ぎんこう = bank + いん = anggota/staf).",
+      "SALAH: かいしゃいん berarti pegawai perusahaan secara umum."
+    ]
   },
   {
     "id": "b1-40",
@@ -1418,7 +1432,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "けんきゅうしゃ berarti peneliti."
+    "explain": "けんきゅうしゃ berarti peneliti.",
+    "quickAnswer": "「peneliti」 dalam bahasa Jepang adalah けんきゅうしゃ.",
+    "optionExplains": [
+      "SALAH: いしゃ berarti dokter, bukan peneliti.",
+      "SALAH: きょうし berarti guru/pengajar (untuk diri sendiri).",
+      "BENAR: けんきゅうしゃ berarti peneliti.",
+      "SALAH: しゃいん berarti pegawai perusahaan (dipakai bersama nama perusahaan)."
+    ]
   },
   {
     "id": "b1-41",
@@ -1447,7 +1468,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "きょうし dipakai untuk menyebut profesi sendiri; せんせい untuk orang lain."
+    "explain": "きょうし dipakai untuk menyebut profesi sendiri; せんせい untuk orang lain.",
+    "quickAnswer": "Profesi 「guru」 untuk menyebut diri sendiri adalah きょうし.",
+    "optionExplains": [
+      "SALAH: せんぱい berarti senior, bukan guru.",
+      "SALAH: せんせい berarti guru saat memanggil atau menyebut orang lain.",
+      "BENAR: きょうし dipakai untuk menyebut profesi guru bagi diri sendiri.",
+      "SALAH: がくせい berarti mahasiswa/pelajar, bukan guru."
+    ]
   },
   {
     "id": "b1-42",
@@ -1476,7 +1504,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "だいがく berarti universitas."
+    "explain": "だいがく berarti universitas.",
+    "quickAnswer": "「universitas」 dalam bahasa Jepang adalah だいがく.",
+    "optionExplains": [
+      "BENAR: だいがく berarti universitas.",
+      "SALAH: ぎんこう berarti bank, bukan universitas.",
+      "SALAH: びょういん berarti rumah sakit, bukan universitas.",
+      "SALAH: かいしゃ berarti perusahaan, bukan universitas."
+    ]
   },
   {
     "id": "b1-43",
@@ -1505,7 +1540,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "びょういん berarti rumah sakit."
+    "explain": "びょういん berarti rumah sakit.",
+    "quickAnswer": "「rumah sakit」 dalam bahasa Jepang adalah びょういん.",
+    "optionExplains": [
+      "SALAH: かいぎしつ berarti ruang rapat, bukan rumah sakit.",
+      "SALAH: ぎんこう berarti bank, bukan rumah sakit.",
+      "SALAH: だいがく berarti universitas, bukan rumah sakit.",
+      "BENAR: びょういん berarti rumah sakit."
+    ]
   },
   {
     "id": "b1-44",
@@ -1611,7 +1653,7 @@ window.MNN_BANK[1] = [
     "optionExplains": [
       "SALAH: インドネシアじん berarti orang Indonesia.",
       "SALAH: pertanyaan memerlukan か.",
-      "BENAR: 'Saya orang Jepang'.",
+      "BENAR: わたしは にほんじんです adalah kalimat positif (です) yang berarti 'Saya orang Jepang'.",
       "SALAH: negatif memerlukan じゃありません."
     ]
   },
