@@ -172,7 +172,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "どなた adalah bentuk sopan dari だれ dan cocok dengan あのかた."
+    "explain": "どなた adalah bentuk sopan dari だれ dan cocok dengan あのかた.",
+    "quickAnswer": "どなた adalah bentuk sopan dari だれ, cocok untuk あのかた.",
+    "optionExplains": [
+      "SALAH: どこ menanyakan tempat ('di mana'), bukan orang.",
+      "BENAR: どなた menanyakan orang secara sopan, sepadan dengan あのかた.",
+      "SALAH: なんさい menanyakan umur, bukan identitas.",
+      "SALAH: なに menanyakan benda ('apa'), bukan orang secara sopan."
+    ]
   },
   {
     "id": "b1-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "Umur 20 tahun dibaca はたち (hatachi), bukan にじゅっさい."
+    "explain": "Umur 20 tahun dibaca はたち (hatachi), bukan にじゅっさい.",
+    "quickAnswer": "Umur 20 tahun dibaca はたち, bukan にじゅうさい.",
+    "optionExplains": [
+      "SALAH: はたつ bukan bacaan untuk 20歳[はたち].",
+      "SALAH: にじゅうさい berarti 'dua puluh tahun' biasa, bukan bacaan khusus はたち.",
+      "BENAR: 20歳[はたち] dibaca はたち.",
+      "SALAH: にじゅっさい masih 'dua puluh tahun' biasa, bukan bacaan khusus はたち."
+    ]
   },
   {
     "id": "b1-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "そうです berarti 'ya, benar begitu'."
+    "explain": "そうです berarti 'ya, benar begitu'.",
+    "quickAnswer": "そうです berarti 'ya, benar begitu' sebagai jawaban singkat.",
+    "optionExplains": [
+      "BENAR: そう + です membentuk そうです, jawaban 'ya, benar'.",
+      "SALAH: どの adalah kata penunjuk 'yang mana', tidak membentuk jawaban.",
+      "SALAH: あの adalah kata penunjuk 'itu', tidak cocok setelah はい.",
+      "SALAH: なん berarti 'apa', tidak dipakai sebagai jawaban konfirmasi."
+    ]
   },
   {
     "id": "b1-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "Kalimat kata benda positif non-lampau ditutup dengan です."
+    "explain": "Kalimat kata benda positif non-lampau ditutup dengan です.",
+    "quickAnswer": "Kalimat kata benda positif non-lampau ditutup です.",
+    "optionExplains": [
+      "SALAH: じゃありません adalah negatif, bertentangan dengan 'Saya adalah'.",
+      "BENAR: です menutup kalimat positif kata benda.",
+      "SALAH: でしたか adalah bentuk lampau tanya, tidak sesuai kalimat positif sekarang.",
+      "SALAH: ません hanya menempel pada kata kerja, bukan kata benda."
+    ]
   },
   {
     "id": "b1-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "の menghubungkan institusi dengan orangnya: さくらだいがくの ワットさん."
+    "explain": "の menghubungkan institusi dengan orangnya: さくらだいがくの ワットさん.",
+    "quickAnswer": "の menghubungkan institusi dengan orang: さくらだいがくの ワットさん.",
+    "optionExplains": [
+      "SALAH: は menandai topik, tidak menghubungkan universitas dengan orangnya.",
+      "BENAR: の menghubungkan さくらだいがく dengan ワットさん.",
+      "SALAH: を menandai objek, tidak dipakai untuk afiliasi.",
+      "SALAH: も berarti 'juga', tidak menyatakan afiliasi."
+    ]
   },
   {
     "id": "b1-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "も dipakai karena predikatnya sama dengan kalimat sebelumnya."
+    "explain": "も dipakai karena predikatnya sama dengan kalimat sebelumnya.",
+    "quickAnswer": "も dipakai saat predikatnya sama dengan kalimat sebelumnya ('juga').",
+    "optionExplains": [
+      "SALAH: に menandai waktu/tempat/tujuan, bukan 'juga'.",
+      "SALAH: は hanya menandai topik, tidak menambahkan makna 'juga'.",
+      "SALAH: の menyatakan milik, bukan 'juga'.",
+      "BENAR: も menggantikan は untuk menyatakan 'Yan juga mahasiswa'."
+    ]
   },
   {
     "id": "b1-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "ミラー adalah karyawan IMC (bukan pegawai bank); negatif kata benda non-lampau memakai じゃありません."
+    "explain": "ミラー adalah karyawan IMC (bukan pegawai bank); negatif kata benda non-lampau memakai じゃありません.",
+    "quickAnswer": "Negatif kata benda non-lampau memakai じゃありません.",
+    "optionExplains": [
+      "BENAR: じゃありません menyangkal ぎんこういん.",
+      "SALAH: です justru positif, bertentangan dengan 'BUKAN'.",
+      "SALAH: でした adalah positif lampau, bukan negatif.",
+      "SALAH: ません menempel pada kata kerja, tidak pada kata benda."
+    ]
   },
   {
     "id": "b1-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "Profesi adalah kata benda, jadi kalimat positifnya ditutup dengan です."
+    "explain": "Profesi adalah kata benda, jadi kalimat positifnya ditutup dengan です.",
+    "quickAnswer": "Profesi adalah kata benda, jadi positifnya ditutup です.",
+    "optionExplains": [
+      "SALAH: でした adalah lampau ('adalah dulu'), tidak sesuai konteks sekarang.",
+      "SALAH: ません tidak bisa menempel pada kata benda.",
+      "SALAH: じゃありません negatif, bertentangan dengan 'adalah'.",
+      "BENAR: です menutup kalimat positif kata benda."
+    ]
   },
   {
     "id": "b1-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "Jawaban negatif lengkap: せんせいじゃありません."
+    "explain": "Jawaban negatif lengkap: せんせいじゃありません.",
+    "quickAnswer": "Jawaban negatif lengkap: いいえ、せんせいじゃありません.",
+    "optionExplains": [
+      "SALAH: そうですか berarti 'oh, begitu ya', bukan jawaban menyangkal.",
+      "BENAR: いいえ + せんせいじゃありません menyangkal bahwa saya guru.",
+      "SALAH: せんせいですか adalah pertanyaan, bukan jawaban.",
+      "SALAH: せんせいです justru mengiyakan, bertentangan dengan いいえ."
+    ]
   },
   {
     "id": "b1-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "そうです dipakai untuk membenarkan pertanyaan kata benda."
+    "explain": "そうです dipakai untuk membenarkan pertanyaan kata benda.",
+    "quickAnswer": "そうです membenarkan pertanyaan kata benda.",
+    "optionExplains": [
+      "SALAH: そうじゃありません menyangkal, bertentangan dengan はい.",
+      "BENAR: はい、そうです berarti 'ya, benar'.",
+      "SALAH: そうですか adalah pertanyaan balik, bukan jawaban.",
+      "SALAH: ちがいます berarti 'salah/tidak', bertentangan dengan はい."
+    ]
   },
   {
     "id": "b1-15",
@@ -462,7 +532,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam bahasa Jepang, 'nama' ditanyakan memakai なん (apa — sama seperti bahasa Inggris 'What is your name?'), BUKAN だれ (siapa) seperti pola bahasa Indonesia. だれ/どなた hanya untuk menanyakan orang (mis. あのかたは どなたですか)."
+    "explain": "Dalam bahasa Jepang, 'nama' ditanyakan memakai なん (apa — sama seperti bahasa Inggris 'What is your name?'), BUKAN だれ (siapa) seperti pola bahasa Indonesia. だれ/どなた hanya untuk menanyakan orang (mis. あのかたは どなたですか).",
+    "quickAnswer": "Nama ditanyakan dengan なん: おなまえは なんですか.",
+    "optionExplains": [
+      "BENAR: なん dipakai dalam pola おなまえは なんですか ('nama Anda apa').",
+      "SALAH: だれ menanyakan orang, bukan nama; polanya bukan おなまえは だれですか.",
+      "SALAH: どなた juga menanyakan orang secara sopan, bukan nama.",
+      "SALAH: どこ menanyakan tempat, bukan nama."
+    ]
   },
   {
     "id": "b1-16",
@@ -491,7 +568,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "Menanyakan umur kepada orang yang dihormati (あのかた) memakai bentuk sopan おいくつですか (bukan なん/だれ)."
+    "explain": "Menanyakan umur kepada orang yang dihormati (あのかた) memakai bentuk sopan おいくつですか (bukan なん/だれ).",
+    "quickAnswer": "Umur orang yang dihormati ditanyakan dengan おいくつ.",
+    "optionExplains": [
+      "SALAH: なん menanyakan benda/isi, bukan umur.",
+      "SALAH: だれ menanyakan orang, bukan umur.",
+      "BENAR: おいくつ adalah bentuk sopan untuk menanyakan umur.",
+      "SALAH: いくら menanyakan harga, bukan umur."
+    ]
   },
   {
     "id": "b1-17",
@@ -520,7 +604,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "8歳[はっさい] dibaca はっさい (hassai), dengan bunyi っ."
+    "explain": "8歳[はっさい] dibaca はっさい (hassai), dengan bunyi っ.",
+    "quickAnswer": "8歳[はっさい] dibaca はっさい dengan bunyi っ.",
+    "optionExplains": [
+      "BENAR: 8歳[はっさい] dibaca はっさい.",
+      "SALAH: やっさい bukan bacaan 8歳[はっさい]; やっつ adalah 'delapan' untuk benda.",
+      "SALAH: はちさい tidak memakai bunyi rangkap っ.",
+      "SALAH: はちゅうさい tidak ada; akhiran さい tidak berubah seperti itu."
+    ]
   },
   {
     "id": "b1-18",
@@ -549,7 +640,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "1歳[いっさい] dibaca いっさい (issai)."
+    "explain": "1歳[いっさい] dibaca いっさい (issai).",
+    "quickAnswer": "1歳[いっさい] dibaca いっさい.",
+    "optionExplains": [
+      "SALAH: ひとつ berarti 'satu buah', bukan 'satu tahun'.",
+      "SALAH: いちさい tidak memakai bunyi rangkap っ.",
+      "SALAH: いっつ bukan bacaan umur; bentuk itu tidak dipakai untuk さい.",
+      "BENAR: 1歳[いっさい] dibaca いっさい."
+    ]
   },
   {
     "id": "b1-19",
@@ -578,7 +676,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "10歳[じゅっさい] dibaca じゅっさい (jussai) atau じっさい (jissai), dengan bunyi rangkap っ (tidak boleh dibaca じゅさい/じゅうさい)."
+    "explain": "10歳[じゅっさい] dibaca じゅっさい (jussai) atau じっさい (jissai), dengan bunyi rangkap っ (tidak boleh dibaca じゅさい/じゅうさい).",
+    "quickAnswer": "10歳[じゅっさい] dibaca じゅっさい (atau じっさい).",
+    "optionExplains": [
+      "BENAR: 10歳[じゅっさい] dibaca じゅっさい.",
+      "SALAH: とおさい bukan bacaan 10歳[じゅっさい]; とお adalah 'sepuluh' untuk benda.",
+      "SALAH: じゅうさい kurang tepat karena tidak memakai bunyi rangkap っ.",
+      "SALAH: じゅさい tidak ada; jumlah mora-nya kurang."
+    ]
   },
   {
     "id": "b1-20",
@@ -607,7 +712,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "Kebangsaan memakai ～じん, bukan ～ご (～ご = bahasa)."
+    "explain": "Kebangsaan memakai ～じん, bukan ～ご (～ご = bahasa).",
+    "quickAnswer": "Kebangsaan memakai ～じん, bukan ～ご.",
+    "optionExplains": [
+      "SALAH: インドネシアご berarti 'bahasa Indonesia', bukan orangnya.",
+      "SALAH: ですか menjadikannya pertanyaan, bukan pernyataan.",
+      "SALAH: じゃありません negatif, bertentangan dengan 'Saya orang Indonesia'.",
+      "BENAR: インドネシアじん + です menyatakan kebangsaan secara positif."
+    ]
   },
   {
     "id": "b1-21",
@@ -636,7 +748,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "も berarti 'juga', dan せんせい berarti guru."
+    "explain": "も berarti 'juga', dan せんせい berarti guru.",
+    "quickAnswer": "も berarti 'juga', dan せんせい berarti guru.",
+    "optionExplains": [
+      "SALAH: がくせい berarti mahasiswa, bukan guru.",
+      "SALAH: じゃありません negatif, sedangkan yang diminta pernyataan positif.",
+      "BENAR: キムラさんも せんせいです berarti 'Sdr. Kimura juga guru'.",
+      "SALAH: ですか menjadikannya pertanyaan."
+    ]
   },
   {
     "id": "b1-22",
@@ -665,7 +784,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "か di akhir kalimat mengubah pernyataan menjadi pertanyaan."
+    "explain": "か di akhir kalimat mengubah pernyataan menjadi pertanyaan.",
+    "quickAnswer": "か di akhir kalimat mengubah pernyataan menjadi pertanyaan.",
+    "optionExplains": [
+      "BENAR: あなたは ぎんこういんですか berarti 'apakah Anda pegawai bank?'.",
+      "SALAH: も berarti 'juga' dan tanpa か, jadi bukan pertanyaan.",
+      "SALAH: です tanpa か hanyalah pernyataan.",
+      "SALAH: じゃありません adalah negatif, bukan pertanyaan."
+    ]
   },
   {
     "id": "b1-23",
@@ -694,7 +820,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "じゃありません adalah negatif dari です."
+    "explain": "じゃありません adalah negatif dari です.",
+    "quickAnswer": "じゃありません adalah negatif dari です ('bukan').",
+    "optionExplains": [
+      "SALAH: 'Apakah dokter?' memerlukan ですか.",
+      "SALAH: 'juga' memerlukan も.",
+      "BENAR: じゃありません menyangkal, jadi 'bukan dokter'.",
+      "SALAH: 'adalah dokter' adalah bentuk positif です."
+    ]
   },
   {
     "id": "b1-24",
@@ -723,7 +856,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "どなた adalah bentuk sopan dari だれ."
+    "explain": "どなた adalah bentuk sopan dari だれ.",
+    "quickAnswer": "どなた adalah bentuk sopan dari だれ ('siapa').",
+    "optionExplains": [
+      "SALAH: menanyakan umur memakai なんさい/おいくつ.",
+      "BENAR: あのかたは どなたですか = 'Beliau siapa?'.",
+      "SALAH: どなた justru bentuk sopan, bukan bentuk biasa.",
+      "SALAH: 'di mana' memakai どこ."
+    ]
   },
   {
     "id": "b1-25",
@@ -752,7 +892,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "あのかた adalah bentuk sopan dari あのひと."
+    "explain": "あのかた adalah bentuk sopan dari あのひと.",
+    "quickAnswer": "あのかた adalah bentuk sopan dari あのひと.",
+    "optionExplains": [
+      "SALAH: あちら berarti 'ke arah sana / di sana', bukan orang.",
+      "BENAR: あのかた adalah bentuk sopan あのひと.",
+      "SALAH: どなた berarti 'siapa (sopan)', bukan 'orang itu'.",
+      "SALAH: だれ berarti 'siapa (biasa)', bukan 'orang itu'."
+    ]
   },
   {
     "id": "b1-26",
@@ -781,7 +928,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "Jangan memakai ～さん, ～ちゃん, atau ～くん untuk nama sendiri."
+    "explain": "Jangan memakai ～さん, ～ちゃん, atau ～くん untuk nama sendiri.",
+    "quickAnswer": "Jangan memakai ～さん, ～くん, atau ～ちゃん untuk nama sendiri.",
+    "optionExplains": [
+      "KUNCI: わたしは ミラーです sudah benar; nama sendiri tanpa gelar.",
+      "BUKAN KUNCI: ～くん tidak dipakai untuk menyebut diri sendiri.",
+      "BUKAN KUNCI: ～さん tidak dipakai untuk nama sendiri.",
+      "BUKAN KUNCI: ～ちゃん tidak dipakai untuk diri sendiri dalam perkenalan formal."
+    ]
   },
   {
     "id": "b1-27",
@@ -810,7 +964,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "Partikel は ditulis 'ha' tetapi dibaca 'wa'."
+    "explain": "Partikel は ditulis 'ha' tetapi dibaca 'wa'.",
+    "quickAnswer": "Partikel は ditulis ha tetapi dibaca wa.",
+    "optionExplains": [
+      "SALAH: ha adalah bacaan biasa huruf は, bukan saat menjadi partikel.",
+      "BENAR: partikel は dibaca wa.",
+      "SALAH: o adalah bacaan partikel を.",
+      "SALAH: e adalah bacaan partikel へ."
+    ]
   },
   {
     "id": "b1-28",
@@ -839,7 +1000,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "どなた adalah bentuk sopan dari だれ."
+    "explain": "どなた adalah bentuk sopan dari だれ.",
+    "quickAnswer": "どなた adalah bentuk sopan dari だれ.",
+    "optionExplains": [
+      "SALAH: どれ berarti 'yang mana', bukan 'siapa'.",
+      "BENAR: どなた adalah bentuk sopan だれ.",
+      "SALAH: どこ berarti 'di mana'.",
+      "SALAH: いくら berarti 'berapa (harga)'."
+    ]
   },
   {
     "id": "b1-29",
@@ -868,7 +1036,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "おいくつ adalah bentuk sopan untuk menanyakan umur."
+    "explain": "おいくつ adalah bentuk sopan untuk menanyakan umur.",
+    "quickAnswer": "おいくつ adalah bentuk sopan untuk menanyakan umur.",
+    "optionExplains": [
+      "BENAR: おいくつ adalah bentuk sopan dari なんさい.",
+      "SALAH: いつつ berarti 'lima buah', bukan pertanyaan umur.",
+      "SALAH: いくら menanyakan harga.",
+      "SALAH: どちら berarti 'yang mana / arah mana'."
+    ]
   },
   {
     "id": "b1-30",
@@ -897,7 +1072,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "Organisasi の status: IMC の しゃいん."
+    "explain": "Organisasi の status: IMC の しゃいん.",
+    "quickAnswer": "Organisasi dihubungkan dengan の: IMC の しゃいん.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga', bukan penghubung afiliasi.",
+      "SALAH: は menandai topik, bukan pemilik/asal.",
+      "BENAR: の menghubungkan IMC dengan しゃいん.",
+      "SALAH: urutannya terbalik; しゃいんの IMC berarti 'IMC milik pegawai'."
+    ]
   },
   {
     "id": "b1-31",
@@ -926,7 +1108,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "Institusi の orang: さくらだいがくの がくせい."
+    "explain": "Institusi の orang: さくらだいがくの がくせい.",
+    "quickAnswer": "Institusi dihubungkan dengan の: さくらだいがくの がくせい.",
+    "optionExplains": [
+      "SALAH: は menandai topik, bukan afiliasi.",
+      "BENAR: の menghubungkan universitas dengan mahasiswanya.",
+      "SALAH: urutannya terbalik: 'universitas milik mahasiswa'.",
+      "SALAH: も berarti 'juga', bukan penghubung afiliasi."
+    ]
   },
   {
     "id": "b1-32",
@@ -955,7 +1144,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "Institusi の orang: さくらだいがくの せんせい."
+    "explain": "Institusi の orang: さくらだいがくの せんせい.",
+    "quickAnswer": "Institusi dihubungkan dengan の: さくらだいがくの せんせい.",
+    "optionExplains": [
+      "BENAR: の menghubungkan universitas dengan dosennya.",
+      "SALAH: がくせい berarti mahasiswa, bukan dosen.",
+      "SALAH: も berarti 'juga', bukan penghubung afiliasi.",
+      "SALAH: urutannya terbalik: 'universitas milik dosen'."
+    ]
   },
   {
     "id": "b1-33",
@@ -984,7 +1180,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "じゃありません menyatakan negatif."
+    "explain": "じゃありません menyatakan negatif.",
+    "quickAnswer": "じゃありません menyatakan negatif.",
+    "optionExplains": [
+      "BENAR: がくせいじゃありません = 'bukan mahasiswa'.",
+      "SALAH: 'juga' memerlukan も.",
+      "SALAH: pertanyaan memerlukan か.",
+      "SALAH: positif memakai です."
+    ]
   },
   {
     "id": "b1-34",
@@ -1013,7 +1216,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "か di akhir kalimat menandakan pertanyaan."
+    "explain": "か di akhir kalimat menandakan pertanyaan.",
+    "quickAnswer": "か di akhir kalimat menandakan pertanyaan.",
+    "optionExplains": [
+      "SALAH: 'bukan' memerlukan じゃありません.",
+      "SALAH: 'juga' memerlukan も.",
+      "BENAR: か menjadikannya pertanyaan 'apakah orang Brasil?'.",
+      "SALAH: tanpa か hanyalah pernyataan."
+    ]
   },
   {
     "id": "b1-35",
@@ -1042,7 +1252,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "はい membenarkan, dan ブラジルじん berarti orang Brasil."
+    "explain": "はい membenarkan, dan ブラジルじん berarti orang Brasil.",
+    "quickAnswer": "はい membenarkan, ブラジルじん = orang Brasil.",
+    "optionExplains": [
+      "SALAH: はい bukan 'bukan'.",
+      "SALAH: 'Saya' tidak disebut; subjek mengikuti pertanyaan.",
+      "BENAR: 'Ya, (dia) orang Brasil'.",
+      "SALAH: tidak ada か, jadi bukan pertanyaan."
+    ]
   },
   {
     "id": "b1-36",
@@ -1071,7 +1288,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "いいえ = tidak, そうじゃありません = bukan begitu."
+    "explain": "いいえ = tidak, そうじゃありません = bukan begitu.",
+    "quickAnswer": "いいえ = tidak; そうじゃありません = bukan begitu.",
+    "optionExplains": [
+      "SALAH: 'oh, begitu ya' adalah そうですか.",
+      "BENAR: いいえ、そうじゃありません = 'Tidak, bukan begitu'.",
+      "SALAH: 'ya' adalah はい, bukan いいえ.",
+      "SALAH: pertanyaan memerlukan か."
+    ]
   },
   {
     "id": "b1-37",
@@ -1100,7 +1324,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "Dengan intonasi turun, そうですか berarti 'oh, begitu ya'."
+    "explain": "Dengan intonasi turun, そうですか berarti 'oh, begitu ya'.",
+    "quickAnswer": "Dengan intonasi turun, そうですか berarti 'oh, begitu ya'.",
+    "optionExplains": [
+      "SALAH: 'apakah begitu?' memakai intonasi naik.",
+      "SALAH: 'bukan begitu' adalah そうじゃありません.",
+      "SALAH: 'ya, begitu' adalah そうです.",
+      "BENAR: intonasi turun menandakan paham, 'oh, begitu ya'."
+    ]
   },
   {
     "id": "b1-38",
@@ -1303,7 +1534,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 1,
-    "explain": "も menambahkan makna 'juga'."
+    "explain": "も menambahkan makna 'juga'.",
+    "quickAnswer": "も menambahkan makna 'juga'.",
+    "optionExplains": [
+      "SALAH: 'bukan' memerlukan じゃありません.",
+      "BENAR: も membuat 'Sdr. Tanaka juga pegawai bank'.",
+      "SALAH: tanpa も kalimatnya hanya 'pegawai bank'.",
+      "SALAH: pertanyaan memerlukan か."
+    ]
   },
   {
     "id": "b1-45",
@@ -1332,7 +1570,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "か di akhir kalimat membuatnya menjadi pertanyaan."
+    "explain": "か di akhir kalimat membuatnya menjadi pertanyaan.",
+    "quickAnswer": "か di akhir kalimat membuatnya pertanyaan.",
+    "optionExplains": [
+      "SALAH: 'bukan' memerlukan じゃありません.",
+      "SALAH: 'juga' memerlukan も.",
+      "SALAH: tanpa か hanyalah pernyataan.",
+      "BENAR: か menandakan 'apakah Anda orang Jepang?'."
+    ]
   },
   {
     "id": "b1-46",
@@ -1361,7 +1606,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "にほんじん = orang Jepang; です = adalah."
+    "explain": "にほんじん = orang Jepang; です = adalah.",
+    "quickAnswer": "にほんじん = orang Jepang; です = adalah.",
+    "optionExplains": [
+      "SALAH: インドネシアじん berarti orang Indonesia.",
+      "SALAH: pertanyaan memerlukan か.",
+      "BENAR: 'Saya orang Jepang'.",
+      "SALAH: negatif memerlukan じゃありません."
+    ]
   },
   {
     "id": "b1-47",
@@ -1390,7 +1642,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 0,
-    "explain": "じゃありません menyangkal predikat."
+    "explain": "じゃありません menyangkal predikat.",
+    "quickAnswer": "じゃありません menyangkal predikat.",
+    "optionExplains": [
+      "BENAR: アメリカじんじゃありません = 'bukan orang Amerika'.",
+      "SALAH: 'juga' memerlukan も.",
+      "SALAH: positif memakai です.",
+      "SALAH: pertanyaan memerlukan か."
+    ]
   },
   {
     "id": "b1-48",
@@ -1419,7 +1678,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 2,
-    "explain": "だれ = siapa; あのひと = orang itu (biasa)."
+    "explain": "だれ = siapa; あのひと = orang itu (biasa).",
+    "quickAnswer": "だれ = siapa; あのひと = orang itu (biasa).",
+    "optionExplains": [
+      "SALAH: umur ditanyakan なんさい/おいくつ.",
+      "SALAH: tempat ditanyakan どこ.",
+      "BENAR: だれ menanyakan orang; あのひと adalah bentuk biasa.",
+      "SALAH: bentuk sopan memakai あのかたは どなたですか."
+    ]
   },
   {
     "id": "b1-49",
@@ -1448,7 +1714,14 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "おいくつ adalah bentuk paling sopan untuk menanyakan umur."
+    "explain": "おいくつ adalah bentuk paling sopan untuk menanyakan umur.",
+    "quickAnswer": "おいくつ adalah bentuk paling sopan untuk menanyakan umur.",
+    "optionExplains": [
+      "SALAH: どちら menanyakan pilihan/arah, bukan umur.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: なんさい benar tetapi kurang sopan dibanding おいくつ.",
+      "BENAR: おいくつですか adalah bentuk paling sopan."
+    ]
   },
   {
     "id": "b1-50",
@@ -1477,6 +1750,13 @@ window.MNN_BANK[1] = [
       }
     ],
     "answer": 3,
-    "explain": "では ありません adalah versi formal dari じゃありません."
+    "explain": "では ありません adalah versi formal dari じゃありません.",
+    "quickAnswer": "では ありません adalah versi formal dari じゃありません.",
+    "optionExplains": [
+      "SALAH: では あります justru positif, bukan negatif.",
+      "SALAH: じゃ あります juga positif; negatifnya じゃ ありません.",
+      "SALAH: くないです dipakai untuk kata sifat-i, bukan kata benda.",
+      "BENAR: では ありません menyangkal kata benda secara formal."
+    ]
   }
 ];
