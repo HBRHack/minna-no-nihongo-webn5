@@ -94,7 +94,7 @@ const DATA = {
       "BUKAN KUNCI: ともだちは わたしに あげました salah karena あげます tidak dipakai saat penerimanya わたし; seharusnya くれました.",
       "KUNCI: わたしは ともだちに もらいました benar karena saya sebagai penerima memakai もらいます.",
       "BUKAN KUNCI: わたしは ともだちを おみやげに あげました salah karena を menjadikan ともだち objek dan に salah pada おみやげ.",
-      "BUKAN KUNCI: ともだちは わたしを おみやげに もらいました salah karena partikel を dan に tertukar; わたし adalah penerima."
+      "BUKAN KUNCI: ともだちは わたしを おみやげに もらいました salah karena peran penerima dan pemberi kacau: dengan subjek ともだち, わたし harus ditandai に (pemberi) dan おみやげ ditandai を (objek), bukan sebaliknya."
     ]
   },
   "b7-98": {
@@ -176,7 +176,7 @@ const DATA = {
     oe: [
       "SALAH: な tidak dipakai pada bentuk negatif; な hanya muncul sebelum kata benda.",
       "BENAR: しずかじゃありません adalah negatif sopan yang benar untuk kata sifat-な.",
-      "SALAH: しずかないです memakai pola くない yang khusus kata sifat-い.",
+      "SALAH: しずかないです tidak gramatikal; しずか adalah kata sifat-な (negatifnya memakai じゃありません), bukan bentuk langsung + ないです.",
       "SALAH: しずかくないです juga memakai pola kata sifat-い, bukan kata sifat-な."
     ]
   },
@@ -312,7 +312,7 @@ const DATA = {
     qa: "ききます adalah kata kerja transitif yang memakai を, sedangkan すきです memakai が.",
     oe: [
       "SALAH: が pada おんがく salah karena ききます butuh を.",
-      "SALAH: が pada おんがく salah, dan が pada クラシック justru benar; pasangan ini tertukar.",
+      "SALAH: が pertama pada おんがく salah karena ききます memakai を (bukan tertukar dengan クラシックが yang sudah benar).",
       "BENAR: おんがくを ききます dan クラシックが すきです keduanya tepat.",
       "SALAH: を pada クラシック salah karena すきです memakai が."
     ]
@@ -329,10 +329,10 @@ const DATA = {
   "b9-72": {
     qa: "すき memakai が dan termasuk kata sifat-な, sehingga negatifnya すきじゃありません.",
     oe: [
-      "BUKAN KUNCI: スポーツを すきじゃありません salah karena すき memakai が, bukan を.",
-      "KUNCI: スポーツが あまり すきじゃありません adalah terjemahan yang tepat.",
-      "BUKAN KUNCI: すきくないです salah karena すき adalah kata sifat-な, bukan kata sifat-い.",
-      "BUKAN KUNCI: とても すきじゃありません salah karena とても tidak cocok dengan negatif; yang tepat あまり."
+      "SALAH: スポーツを すきじゃありません salah karena すき memakai が, bukan を.",
+      "BENAR: スポーツが (penanda objek suka) dan あまり すきじゃありません (negatif kata sifat-な) tepat seluruhnya.",
+      "SALAH: すきくないです salah karena すき adalah kata sifat-な, bukan kata sifat-い.",
+      "SALAH: とても すきじゃありません salah karena とても tidak cocok dengan negatif; yang tepat あまり."
     ]
   },
 
@@ -625,7 +625,7 @@ const DATA = {
     oe: [
       "SALAH: きれいくなかったです memakai pola kata sifat-い.",
       "SALAH: きれいかったでした salah karena きれい bukan kata sifat-い.",
-      "SALAH: きれいかったです juga salah kerena memakai pola かった kata sifat-い.",
+      "SALAH: きれいかったです juga salah karena memakai pola かった kata sifat-い.",
       "BENAR: きれいでした adalah lampau positif yang benar untuk kata sifat-な."
     ]
   },
@@ -717,7 +717,7 @@ const DATA = {
     oe: [
       "BENAR: のみたかったです berarti 'dulu ingin minum'.",
       "SALAH: のみたかったでした salah karena たかった sudah mengandung makna lampau.",
-      "SALAH: のみたいでした salah karena たい dilampaukan dengan でした.",
+      "SALAH: のみたいでした salah karena たい tidak dilampaukan dengan でした (bentuk lampaunya のみたかったです).",
       "SALAH: のみましたたいです salah karena bentuk ます dan たい tidak digabung begitu."
     ]
   },
@@ -1072,7 +1072,7 @@ const DATA = {
   "b17-09": {
     qa: "みます adalah Kelompok II, jadi cukup membuang ます dan menambah ない.",
     oe: [
-      "SALAH: まない salah karena み tidak diubah ke baris -a.",
+      "SALAH: まない salah karena みます adalah Kelompok II, sehingga cukup membuang ます + ない (み tidak diubah ke baris -a menjadi ま).",
       "SALAH: もわない salah bentuk dan tidak berasal dari みます.",
       "SALAH: みらない memakai pola Kelompok I, bukan Kelompok II.",
       "BENAR: みない adalah bentuk -Nai yang benar untuk みます."
@@ -1100,7 +1100,7 @@ const DATA = {
     qa: "Bentuk 'tidak perlu' adalah ～なくても いいです, berasal dari ない yang い-nya diganti くても.",
     oe: [
       "BUKAN KUNCI: しないくても salah karena い pada しない harus diganti く.",
-      "BUKAN KUNCI: しなくても なりません berarti 'harus', bukan 'tidak perlu'.",
+      "BUKAN KUNCI: しなくても なりません tidak gramatikal karena mencampur なくても dengan なりません; untuk menyatakan 'harus' dipakai しなければ なりません.",
       "BUKAN KUNCI: しないでも bukan bentuk baku; yang benar しなくても.",
       "KUNCI: しなくても いいです adalah bentuk 'tidak perlu' yang benar."
     ]
@@ -1209,7 +1209,7 @@ const DATA = {
   "b20-45": {
     qa: "Pertanyaan kasual kata benda membuang だ, jadi かいしゃいんだ？ salah.",
     oe: [
-      "KUNCI: かいしゃいんだ？ salah karena だ harus dibuang menjadi かいしゃいん？.",
+      "KUNCI: かいしゃいんだ？ salah karena だ harus dibuang menjadi かいしゃいん？",
       "BUKAN KUNCI: どこへ いった？ benar sebagai pertanyaan kasual kata kerja.",
       "BUKAN KUNCI: おいしかった？ benar sebagai pertanyaan kasual kata sifat-い.",
       "BUKAN KUNCI: いそがしい？ benar karena kata sifat-い tidak memakai だ."
@@ -1301,10 +1301,10 @@ const DATA = {
   "b24-41": {
     qa: "やまださんが ～て くれました setara dengan わたしは やまださんに ～て もらいました.",
     oe: [
-      "KUNCI: わたしは やまださんに なおして もらいました memiliki makna yang sama.",
-      "BUKAN KUNCI: なおして あげました berarti saya yang memperbaiki untuk Yamada, arahnya terbalik.",
-      "BUKAN KUNCI: やまださんは わたしに もらいました salah karena Yamada bukan penerima.",
-      "BUKAN KUNCI: kalimat itu tentang mengantar dengan sepeda, bukan memperbaiki sepeda."
+      "BENAR: わたしは やまださんに なおして もらいました memiliki makna yang sama karena pembicara (わたし) menerima perbaikan sepeda dari Yamada (に).",
+      "SALAH: なおして あげました berarti saya yang memperbaiki untuk Yamada, arahnya terbalik.",
+      "SALAH: やまださんは わたしに もらいました salah karena Yamada bukan penerima.",
+      "SALAH: kalimat itu tentang mengantar dengan sepeda, bukan memperbaiki sepeda."
     ]
   },
   "b24-43": {
