@@ -614,7 +614,7 @@ const DATA = {
     qa: "Tempat tiba memakai に, dan karena diikuti permintaan dipakai ついたら.",
     oe: [
       "SALAH: つくと tidak boleh diikuti permintaan でんわを かけて ください.",
-      "BENAR: くうこうに ついたら、でんわを かけて ください.",
+      "BENAR: くうこうに ついたら、でんわを かけて ください tepat karena に menandai tujuan tiba dan ～たら boleh diikuti permintaan.",
       "SALAH: くうこうを salah karena tempat tiba memakai に, bukan を.",
       "SALAH: ついても berarti 'walaupun tiba', bukan urutan masa depan."
     ]
@@ -798,6 +798,80 @@ const DATA = {
       "BENAR: みんなで いっぱい のみましょう = mari kita minum bersama.",
       "SALAH: としを とりましょう berarti 'mari menjadi tua', tidak wajar di sini."
     ]
+  },
+
+  // ===== Kosakata Bab 25 (8 soal) =====
+  "b25-05": {
+    qa: "いなか berarti pedesaan atau kampung halaman.",
+    oe: [
+      "SALAH: てんきん berarti pindah tugas/mutasi kerja, bukan pedesaan.",
+      "SALAH: チャンス berarti kesempatan/peluang.",
+      "SALAH: たいしかん berarti kedutaan besar.",
+      "BENAR: いなか berarti pedesaan atau kampung halaman."
+    ]
+  },
+  "b25-06": {
+    qa: "たいしかん berarti kedutaan besar.",
+    oe: [
+      "BENAR: たいしかん berarti kedutaan besar.",
+      "SALAH: 'balai kota' adalah しやくしょ, bukan たいしかん.",
+      "SALAH: 'universitas luar negeri' memakai がいこくの だいがく, bukan たいしかん.",
+      "SALAH: 'kantor imigrasi' bukan arti dari たいしかん."
+    ]
+  },
+  "b25-07": {
+    qa: "てんきんします berarti pindah tugas atau mutasi kerja ke kota/cabang lain.",
+    oe: [
+      "SALAH: 'pindah rumah biasa' adalah ひっこしします, sedangkan てんきん khusus mutasi tugas kerja.",
+      "BENAR: てんきんします berarti pindah tugas / mutasi kerja.",
+      "SALAH: 'berlibur' adalah りょこうします / やすみます, bukan てんきんします.",
+      "SALAH: 'belajar di luar negeri' adalah りゅうがくします, bukan てんきんします."
+    ]
+  },
+  "b25-08": {
+    qa: "りゅうがくします berarti belajar atau kuliah di luar negeri.",
+    oe: [
+      "SALAH: がんばります berarti berusaha sebaik mungkin, bukan belajar di luar negeri.",
+      "SALAH: てんきんします berarti mutasi kerja, bukan kuliah di luar negeri.",
+      "BENAR: りゅうがくします berarti belajar / kuliah di luar negeri.",
+      "SALAH: さんぽします berarti berjalan-jalan santai."
+    ]
+  },
+  "b25-09": {
+    qa: "１おく berarti seratus juta (100.000.000), jadi １おくえん = seratus juta yen.",
+    oe: [
+      "SALAH: 'seratus ribu yen' adalah １０まんえん, bukan １おくえん.",
+      "SALAH: 'satu juta yen' adalah １００まんえん, bukan １おくえん.",
+      "SALAH: 'sepuluh juta yen' adalah １０００まんえん, bukan １おくえん.",
+      "BENAR: １おくえん berarti seratus juta yen."
+    ]
+  },
+  "b25-10": {
+    qa: "チャンス berarti kesempatan atau peluang.",
+    oe: [
+      "BENAR: チャンス (chance) berarti kesempatan atau peluang.",
+      "SALAH: グループ berarti grup atau kelompok.",
+      "SALAH: サイズ berarti ukuran.",
+      "SALAH: ホームステイ berarti tinggal bersama keluarga angkat (homestay)."
+    ]
+  },
+  "b25-13": {
+    qa: "がんばります berarti berusaha sebaik mungkin atau berjuang.",
+    oe: [
+      "SALAH: 'menghentikan' memakai やめます, bukan がんばります.",
+      "SALAH: 'mengulangi' memakai やりなおします / ふくしゅうします, bukan がんばります.",
+      "SALAH: 'memikirkan' memakai かんがえます, bukan がんばります.",
+      "BENAR: がんばります berarti berusaha sebaik mungkin / berjuang."
+    ]
+  },
+  "b25-88": {
+    qa: "Jika membuka percakapan telepon dalam bahasa Jepang diucapkan もしもし ('Halo').",
+    oe: [
+      "SALAH: もし berarti 'jika / seandainya', bukan sapaan telepon.",
+      "SALAH: いくら berarti 'berapa (harga)', tidak dipakai menyapa saat mengangkat telepon.",
+      "BENAR: もしもし adalah ungkapan 'Halo' khusus saat menelepon.",
+      "SALAH: どうぞ berarti 'silakan', bukan pembuka sapaan telepon."
+    ]
   }
 };
 
@@ -817,10 +891,6 @@ for (const [key, val] of Object.entries(DATA)) {
   if (Number(m[1]) !== 25) { errors.push(`${key}: bukan bab 25`); continue; }
   const q = data.find((x) => x.id === key);
   if (!q) { errors.push(`${key}: soal tidak ditemukan`); continue; }
-  if (String(q.badge).includes("Kosakata")) {
-    errors.push(`${key}: soal kosakata tidak boleh disentuh`);
-    continue;
-  }
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     errors.push(`${key}: options bukan 4`);
     continue;

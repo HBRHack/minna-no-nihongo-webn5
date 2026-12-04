@@ -170,7 +170,14 @@
       }
     ],
     "answer": 3,
-    "explain": "いなか (田舎[いなか]) berarti pedesaan atau kampung halaman. たいしかん = kedutaan besar, てんきん = mutasi kerja."
+    "explain": "いなか (田舎[いなか]) berarti pedesaan atau kampung halaman. たいしかん = kedutaan besar, てんきん = mutasi kerja.",
+    "quickAnswer": "いなか berarti pedesaan atau kampung halaman.",
+    "optionExplains": [
+      "SALAH: てんきん berarti pindah tugas/mutasi kerja, bukan pedesaan.",
+      "SALAH: チャンス berarti kesempatan/peluang.",
+      "SALAH: たいしかん berarti kedutaan besar.",
+      "BENAR: いなか berarti pedesaan atau kampung halaman."
+    ]
   },
   {
     "id": "b25-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 0,
-    "explain": "たいしかん (大使館[たいしかん]) berarti kedutaan besar."
+    "explain": "たいしかん (大使館[たいしかん]) berarti kedutaan besar.",
+    "quickAnswer": "たいしかん berarti kedutaan besar.",
+    "optionExplains": [
+      "BENAR: たいしかん berarti kedutaan besar.",
+      "SALAH: 'balai kota' adalah しやくしょ, bukan たいしかん.",
+      "SALAH: 'universitas luar negeri' memakai がいこくの だいがく, bukan たいしかん.",
+      "SALAH: 'kantor imigrasi' bukan arti dari たいしかん."
+    ]
   },
   {
     "id": "b25-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 1,
-    "explain": "てんきん (転勤[てんきん]) berarti pindah tugas kerja atau mutasi ke cabang/kota lain."
+    "explain": "てんきん (転勤[てんきん]) berarti pindah tugas kerja atau mutasi ke cabang/kota lain.",
+    "quickAnswer": "てんきんします berarti pindah tugas atau mutasi kerja ke kota/cabang lain.",
+    "optionExplains": [
+      "SALAH: 'pindah rumah biasa' adalah ひっこしします, sedangkan てんきん khusus mutasi tugas kerja.",
+      "BENAR: てんきんします berarti pindah tugas / mutasi kerja.",
+      "SALAH: 'berlibur' adalah りょこうします / やすみます, bukan てんきんします.",
+      "SALAH: 'belajar di luar negeri' adalah りゅうがくします, bukan てんきんします."
+    ]
   },
   {
     "id": "b25-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 2,
-    "explain": "りゅうがくします (留学[りゅうがく]します) berarti belajar/kuliah di luar negeri."
+    "explain": "りゅうがくします (留学[りゅうがく]します) berarti belajar/kuliah di luar negeri.",
+    "quickAnswer": "りゅうがくします berarti belajar atau kuliah di luar negeri.",
+    "optionExplains": [
+      "SALAH: がんばります berarti berusaha sebaik mungkin, bukan belajar di luar negeri.",
+      "SALAH: てんきんします berarti mutasi kerja, bukan kuliah di luar negeri.",
+      "BENAR: りゅうがくします berarti belajar / kuliah di luar negeri.",
+      "SALAH: さんぽします berarti berjalan-jalan santai."
+    ]
   },
   {
     "id": "b25-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 3,
-    "explain": "１おく (一億[いちおく]) berarti seratus juta (100.000.000)."
+    "explain": "１おく (一億[いちおく]) berarti seratus juta (100.000.000).",
+    "quickAnswer": "１おく berarti seratus juta (100.000.000), jadi １おくえん = seratus juta yen.",
+    "optionExplains": [
+      "SALAH: 'seratus ribu yen' adalah １０まんえん, bukan １おくえん.",
+      "SALAH: 'satu juta yen' adalah １００まんえん, bukan １おくえん.",
+      "SALAH: 'sepuluh juta yen' adalah １０００まんえん, bukan １おくえん.",
+      "BENAR: １おくえん berarti seratus juta yen."
+    ]
   },
   {
     "id": "b25-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "チャンス berasal dari 'chance' yang berarti kesempatan atau peluang."
+    "explain": "チャンス berasal dari 'chance' yang berarti kesempatan atau peluang.",
+    "quickAnswer": "チャンス berarti kesempatan atau peluang.",
+    "optionExplains": [
+      "BENAR: チャンス (chance) berarti kesempatan atau peluang.",
+      "SALAH: グループ berarti grup atau kelompok.",
+      "SALAH: サイズ berarti ukuran.",
+      "SALAH: ホームステイ berarti tinggal bersama keluarga angkat (homestay)."
+    ]
   },
   {
     "id": "b25-11",
@@ -416,7 +458,14 @@
       }
     ],
     "answer": 3,
-    "explain": "がんばります (頑張[がんば]ります) berarti berusaha sebaik mungkin atau berjuang."
+    "explain": "がんばります (頑張[がんば]ります) berarti berusaha sebaik mungkin atau berjuang.",
+    "quickAnswer": "がんばります berarti berusaha sebaik mungkin atau berjuang.",
+    "optionExplains": [
+      "SALAH: 'menghentikan' memakai やめます, bukan がんばります.",
+      "SALAH: 'mengulangi' memakai やりなおします / ふくしゅうします, bukan がんばります.",
+      "SALAH: 'memikirkan' memakai かんがえます, bukan がんばります.",
+      "BENAR: がんばります berarti berusaha sebaik mungkin / berjuang."
+    ]
   },
   {
     "id": "b25-14",
@@ -2789,7 +2838,7 @@
     "quickAnswer": "Tempat tiba memakai に, dan karena diikuti permintaan dipakai ついたら.",
     "optionExplains": [
       "SALAH: つくと tidak boleh diikuti permintaan でんわを かけて ください.",
-      "BENAR: くうこうに ついたら、でんわを かけて ください.",
+      "BENAR: くうこうに ついたら、でんわを かけて ください tepat karena に menandai tujuan tiba dan ～たら boleh diikuti permintaan.",
       "SALAH: くうこうを salah karena tempat tiba memakai に, bukan を.",
       "SALAH: ついても berarti 'walaupun tiba', bukan urutan masa depan."
     ]
@@ -3109,7 +3158,14 @@
       }
     ],
     "answer": 2,
-    "explain": "もしもし berarti 'Halo' saat menelepon, sedangkan もし berarti 'jika/seandainya'."
+    "explain": "もしもし berarti 'Halo' saat menelepon, sedangkan もし berarti 'jika/seandainya'.",
+    "quickAnswer": "Jika membuka percakapan telepon dalam bahasa Jepang diucapkan もしもし ('Halo').",
+    "optionExplains": [
+      "SALAH: もし berarti 'jika / seandainya', bukan sapaan telepon.",
+      "SALAH: いくら berarti 'berapa (harga)', tidak dipakai menyapa saat mengangkat telepon.",
+      "BENAR: もしもし adalah ungkapan 'Halo' khusus saat menelepon.",
+      "SALAH: どうぞ berarti 'silakan', bukan pembuka sapaan telepon."
+    ]
   },
   {
     "id": "b25-89",
