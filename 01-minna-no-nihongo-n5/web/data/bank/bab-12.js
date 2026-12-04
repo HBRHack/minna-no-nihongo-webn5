@@ -454,7 +454,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "の中[なか]で berarti di antara suatu kelompok."
+    "explain": "の中[なか]で berarti di antara suatu kelompok.",
+    "quickAnswer": "の中[なか]で berarti di antara suatu kelompok.",
+    "optionExplains": [
+      "SALAH: に menandai waktu atau tempat, bukan lingkup kelompok.",
+      "SALAH: と menghubungkan dua pilihan, bukan lingkup.",
+      "BENAR: で dalam の なかで menandai lingkup di antara kelompok.",
+      "SALAH: を menandai objek, bukan lingkup."
+    ]
   },
   {
     "id": "b12-15",
@@ -483,7 +490,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola A と B と どちらが memakai と untuk kedua pilihan."
+    "explain": "Pola A と B と どちらが memakai と untuk kedua pilihan.",
+    "quickAnswer": "Pola A と B と どちらが memakai と untuk kedua pilihan.",
+    "optionExplains": [
+      "BENAR: と menghubungkan dua pilihan dalam pola どちらが.",
+      "SALAH: より menandai pembanding, bukan pilihan.",
+      "SALAH: が menandai subjek, bukan penghubung pilihan.",
+      "SALAH: の menyatakan milik, bukan pilihan."
+    ]
   },
   {
     "id": "b12-16",
@@ -512,7 +526,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "は menandai topik yang dibandingkan."
+    "explain": "は menandai topik yang dibandingkan.",
+    "quickAnswer": "は menandai topik yang dibandingkan.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau cara.",
+      "SALAH: を menandai objek.",
+      "BENAR: は menandai topik この くるま yang dibandingkan.",
+      "SALAH: に menandai waktu atau tujuan."
+    ]
   },
   {
     "id": "b12-17",
@@ -541,7 +562,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "どちらも berarti keduanya."
+    "explain": "どちらも berarti keduanya.",
+    "quickAnswer": "どちらも berarti keduanya.",
+    "optionExplains": [
+      "SALAH: どちらが menanyakan pilihan, bukan menyatakan keduanya.",
+      "BENAR: どちらも berarti keduanya.",
+      "SALAH: を menandai objek.",
+      "SALAH: は menandai topik."
+    ]
   },
   {
     "id": "b12-18",
@@ -570,7 +598,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "Subjek yang paling disukai ditandai partikel が."
+    "explain": "Subjek yang paling disukai ditandai partikel が.",
+    "quickAnswer": "Subjek yang paling disukai ditandai partikel が.",
+    "optionExplains": [
+      "SALAH: を menandai objek kata kerja transitif.",
+      "BENAR: が menandai subjek yang paling disukai.",
+      "SALAH: は menandai topik, bukan subjek pada すき.",
+      "SALAH: に menandai waktu atau tempat."
+    ]
   },
   {
     "id": "b12-19",
@@ -671,7 +706,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "かんたん adalah KS-な sehingga lampau positifnya でした."
+    "explain": "かんたん adalah KS-な sehingga lampau positifnya でした.",
+    "quickAnswer": "かんたん adalah KS-な sehingga lampau positifnya でした.",
+    "optionExplains": [
+      "SALAH: じゃありませんでした adalah negatif, padahal kalimatnya positif.",
+      "SALAH: かったです dipakai untuk KS-い.",
+      "SALAH: くなかったです adalah lampau negatif KS-い.",
+      "BENAR: かんたん adalah KS-な sehingga lampau positifnya でした."
+    ]
   },
   {
     "id": "b12-22",
@@ -700,7 +742,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "しずか adalah KS-な sehingga lampau positifnya しずかでした."
+    "explain": "しずか adalah KS-な sehingga lampau positifnya しずかでした.",
+    "quickAnswer": "しずか adalah KS-な sehingga lampau positifnya しずかでした.",
+    "optionExplains": [
+      "BENAR: しずか adalah KS-な sehingga lampau positifnya でした.",
+      "SALAH: かったです dipakai untuk KS-い.",
+      "SALAH: ででした tidak ada dalam tata bahasa Jepang.",
+      "SALAH: かったでした tidak ada dalam tata bahasa Jepang."
+    ]
   },
   {
     "id": "b12-23",
@@ -729,7 +778,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "KS-な lampau negatif dibentuk dengan じゃありませんでした."
+    "explain": "KS-な lampau negatif dibentuk dengan じゃありませんでした.",
+    "quickAnswer": "KS-な lampau negatif dibentuk dengan じゃありませんでした.",
+    "optionExplains": [
+      "SALAH: じゃありません adalah negatif sekarang, bukan lampau.",
+      "SALAH: くなかったです dipakai untuk KS-い.",
+      "SALAH: でした adalah positif, padahal kalimatnya negatif.",
+      "BENAR: じゃありませんでした adalah lampau negatif KS-な."
+    ]
   },
   {
     "id": "b12-24",
@@ -794,7 +850,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "KS-い lampau negatif: buang い lalu tambah くなかったです."
+    "explain": "KS-い lampau negatif: buang い lalu tambah くなかったです.",
+    "quickAnswer": "KS-い lampau negatif: buang い lalu tambah くなかったです.",
+    "optionExplains": [
+      "SALAH: くないでした tidak baku.",
+      "SALAH: じゃありませんでした dipakai untuk KS-な.",
+      "BENAR: あつい menjadi あつくなかったです.",
+      "SALAH: かったです adalah positif, padahal あまり menuntut negatif."
+    ]
   },
   {
     "id": "b12-26",
@@ -823,7 +886,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "さむい menjadi さむかったです pada lampau positif."
+    "explain": "さむい menjadi さむかったです pada lampau positif.",
+    "quickAnswer": "さむい menjadi さむかったです pada lampau positif.",
+    "optionExplains": [
+      "SALAH: いでした tidak ada dalam tata bahasa Jepang.",
+      "BENAR: さむい menjadi さむかったです.",
+      "SALAH: でした dipakai untuk KS-な atau kata benda.",
+      "SALAH: くなかったです negatif, padahal とても menandakan positif."
+    ]
   },
   {
     "id": "b12-27",
@@ -852,7 +922,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "さむい menjadi さむくなかったです pada lampau negatif."
+    "explain": "さむい menjadi さむくなかったです pada lampau negatif.",
+    "quickAnswer": "さむい menjadi さむくなかったです pada lampau negatif.",
+    "optionExplains": [
+      "BENAR: さむい menjadi さむくなかったです.",
+      "SALAH: じゃありませんでした dipakai untuk KS-な.",
+      "SALAH: くないでした tidak baku.",
+      "SALAH: かったです positif, padahal あまり menuntut negatif."
+    ]
   },
   {
     "id": "b12-28",
@@ -881,7 +958,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "たのしい menjadi たのしかったです pada lampau positif."
+    "explain": "たのしい menjadi たのしかったです pada lampau positif.",
+    "quickAnswer": "たのしい menjadi たのしかったです pada lampau positif.",
+    "optionExplains": [
+      "BENAR: たのしい menjadi たのしかったです.",
+      "SALAH: でした dipakai untuk KS-な.",
+      "SALAH: いでした tidak ada dalam tata bahasa Jepang.",
+      "SALAH: くなかったです negatif, padahal とても menandakan positif."
+    ]
   },
   {
     "id": "b12-29",
@@ -910,7 +994,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "たのしい menjadi たのしくなかったです pada lampau negatif."
+    "explain": "たのしい menjadi たのしくなかったです pada lampau negatif.",
+    "quickAnswer": "たのしい menjadi たのしくなかったです pada lampau negatif.",
+    "optionExplains": [
+      "BENAR: たのしい menjadi たのしくなかったです.",
+      "SALAH: かったです positif, padahal あまり menuntut negatif.",
+      "SALAH: くないでした tidak baku.",
+      "SALAH: でした dipakai untuk KS-な."
+    ]
   },
   {
     "id": "b12-30",
@@ -939,7 +1030,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "いそがしい menjadi いそがしかったです pada lampau positif."
+    "explain": "いそがしい menjadi いそがしかったです pada lampau positif.",
+    "quickAnswer": "いそがしい menjadi いそがしかったです pada lampau positif.",
+    "optionExplains": [
+      "SALAH: いでした tidak ada dalam tata bahasa Jepang.",
+      "BENAR: いそがしい menjadi いそがしかったです.",
+      "SALAH: くなかったです negatif, padahal とても menandakan positif.",
+      "SALAH: でした dipakai untuk KS-な."
+    ]
   },
   {
     "id": "b12-31",
@@ -968,7 +1066,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "いそがしい menjadi いそがしくなかったです pada lampau negatif."
+    "explain": "いそがしい menjadi いそがしくなかったです pada lampau negatif.",
+    "quickAnswer": "いそがしい menjadi いそがしくなかったです pada lampau negatif.",
+    "optionExplains": [
+      "SALAH: じゃありませんでした dipakai untuk KS-な.",
+      "BENAR: いそがしい menjadi いそがしくなかったです.",
+      "SALAH: かったです positif, padahal あまり menuntut negatif.",
+      "SALAH: くないでした tidak baku."
+    ]
   },
   {
     "id": "b12-32",
@@ -1033,7 +1138,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Lampau negatif dari いい adalah よくなかったです."
+    "explain": "Lampau negatif dari いい adalah よくなかったです.",
+    "quickAnswer": "Lampau negatif dari いい adalah よくなかったです.",
+    "optionExplains": [
+      "BENAR: いい berubah menjadi よく, lalu よくなかったです.",
+      "SALAH: よくないでした tidak baku.",
+      "SALAH: よかったです positif, padahal あまり menuntut negatif.",
+      "SALAH: いくなかったです salah karena いい berubah menjadi よく."
+    ]
   },
   {
     "id": "b12-34",
@@ -1062,7 +1174,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "おいしい menjadi おいしかったです pada lampau positif."
+    "explain": "おいしい menjadi おいしかったです pada lampau positif.",
+    "quickAnswer": "おいしい menjadi おいしかったです pada lampau positif.",
+    "optionExplains": [
+      "BENAR: おいしい menjadi おいしかったです.",
+      "SALAH: おいしいでした tidak baku untuk KS-い.",
+      "SALAH: おいしかったでした memakai でした dua kali.",
+      "SALAH: おいしくかったです salah bentuk."
+    ]
   },
   {
     "id": "b12-35",
@@ -1091,7 +1210,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "やすい menjadi やすくなかったです pada lampau negatif."
+    "explain": "やすい menjadi やすくなかったです pada lampau negatif.",
+    "quickAnswer": "やすい menjadi やすくなかったです pada lampau negatif.",
+    "optionExplains": [
+      "SALAH: やすかったです positif, padahal あまり menuntut negatif.",
+      "SALAH: やすくないでした tidak baku.",
+      "SALAH: やすいでした tidak baku untuk KS-い.",
+      "BENAR: やすい menjadi やすくなかったです."
+    ]
   },
   {
     "id": "b12-36",
@@ -1156,7 +1282,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "ずっと memperkuat perbandingan menjadi jauh lebih."
+    "explain": "ずっと memperkuat perbandingan menjadi jauh lebih.",
+    "quickAnswer": "ずっと memperkuat perbandingan menjadi jauh lebih.",
+    "optionExplains": [
+      "SALAH: より menyatakan perbandingan, bukan sama besar.",
+      "SALAH: ずっと menyatakan jauh lebih besar, bukan lebih kecil.",
+      "SALAH: Arah perbandingannya terbalik antara Rusia dan Jepang.",
+      "BENAR: Rusia jauh lebih besar daripada Jepang."
+    ]
   },
   {
     "id": "b12-38",
@@ -1185,7 +1318,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Jawaban perbandingan dua hal memakai のほうが."
+    "explain": "Jawaban perbandingan dua hal memakai のほうが.",
+    "quickAnswer": "Jawaban perbandingan dua hal memakai のほうが.",
+    "optionExplains": [
+      "SALAH: より menandai pembanding, bukan pilihan yang dipilih.",
+      "SALAH: のなかで dipakai untuk superlatif.",
+      "SALAH: が いちばん dipakai untuk superlatif, bukan dua pilihan.",
+      "BENAR: ふゆの ほうが すきです menandai pilihan yang lebih disukai."
+    ]
   },
   {
     "id": "b12-39",
@@ -1214,7 +1354,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "のほうが menandai pilihan yang lebih baik di antara dua hal."
+    "explain": "のほうが menandai pilihan yang lebih baik di antara dua hal.",
+    "quickAnswer": "のほうが menandai pilihan yang lebih baik di antara dua hal.",
+    "optionExplains": [
+      "SALAH: まで menandai batas.",
+      "SALAH: ほど menyatakan perkiraan atau derajat.",
+      "SALAH: ぐらい menyatakan kira-kira.",
+      "BENAR: コーヒーの ほうが いいです menandai pilihan yang lebih baik."
+    ]
   },
   {
     "id": "b12-40",
@@ -1243,7 +1390,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "どちらも berarti keduanya untuk dua pilihan."
+    "explain": "どちらも berarti keduanya untuk dua pilihan.",
+    "quickAnswer": "どちらも berarti keduanya untuk dua pilihan.",
+    "optionExplains": [
+      "SALAH: いちばん dipakai untuk superlatif tiga hal atau lebih.",
+      "SALAH: どれも dipakai untuk tiga pilihan atau lebih.",
+      "SALAH: ずっと memperkuat perbandingan.",
+      "BENAR: どちらも すきです berarti suka keduanya."
+    ]
   },
   {
     "id": "b12-41",
@@ -1272,7 +1426,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk hal atau benda dipakai なに."
+    "explain": "Untuk hal atau benda dipakai なに.",
+    "quickAnswer": "Untuk hal atau benda dipakai なに.",
+    "optionExplains": [
+      "BENAR: なに menanyakan benda atau hal.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: いつ menanyakan waktu."
+    ]
   },
   {
     "id": "b12-42",
@@ -1301,7 +1462,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk tempat dipakai どこ."
+    "explain": "Untuk tempat dipakai どこ.",
+    "quickAnswer": "Untuk tempat dipakai どこ.",
+    "optionExplains": [
+      "SALAH: いつ menanyakan waktu.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: なに menanyakan benda atau hal.",
+      "BENAR: どこ menanyakan tempat seperti きょうと."
+    ]
   },
   {
     "id": "b12-43",
@@ -1330,7 +1498,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk orang dipakai だれ."
+    "explain": "Untuk orang dipakai だれ.",
+    "quickAnswer": "Untuk orang dipakai だれ.",
+    "optionExplains": [
+      "SALAH: なに menanyakan benda.",
+      "SALAH: どれ menanyakan benda dari suatu pilihan.",
+      "BENAR: だれ menanyakan orang seperti ヤンさん.",
+      "SALAH: どこ menanyakan tempat."
+    ]
   },
   {
     "id": "b12-44",
@@ -1359,7 +1534,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk waktu atau bulan dipakai いつ."
+    "explain": "Untuk waktu atau bulan dipakai いつ.",
+    "quickAnswer": "Untuk waktu atau bulan dipakai いつ.",
+    "optionExplains": [
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: なに menanyakan benda.",
+      "BENAR: いつ menanyakan waktu atau bulan.",
+      "SALAH: だれ menanyakan orang."
+    ]
   },
   {
     "id": "b12-45",
@@ -1424,7 +1606,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "Superlatif memakai の中[なか]で ... が いちばん."
+    "explain": "Superlatif memakai の中[なか]で ... が いちばん.",
+    "quickAnswer": "Superlatif memakai の中[なか]で ... が いちばん.",
+    "optionExplains": [
+      "BUKAN KUNCI: スポーツで dan より salah untuk menyatakan superlatif.",
+      "KUNCI: スポーツの なかで サッカーが いちばん おもしろいです adalah pola superlatif yang benar.",
+      "BUKAN KUNCI: より membandingkan dua hal, bukan menyatakan paling.",
+      "BUKAN KUNCI: より salah posisi dan tidak diperlukan dalam superlatif."
+    ]
   },
   {
     "id": "b12-47",
@@ -1489,7 +1678,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola の中[なか]で ... が いちばん menyatakan yang paling di antara kelompok."
+    "explain": "Pola の中[なか]で ... が いちばん menyatakan yang paling di antara kelompok.",
+    "quickAnswer": "Pola の中[なか]で ... が いちばん menyatakan yang paling di antara kelompok.",
+    "optionExplains": [
+      "KUNCI: くだものの なかで りんごが いちばん すきです adalah pola superlatif yang benar.",
+      "BUKAN KUNCI: くだものが りんごの ほうが salah susunan.",
+      "BUKAN KUNCI: より membandingkan dua hal, bukan menyatakan paling.",
+      "BUKAN KUNCI: どちらが salah untuk superlatif."
+    ]
   },
   {
     "id": "b12-49",
@@ -1518,7 +1714,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "A は B より あつい berarti A lebih panas daripada B."
+    "explain": "A は B より あつい berarti A lebih panas daripada B.",
+    "quickAnswer": "A は B より あつい berarti A lebih panas daripada B.",
+    "optionExplains": [
+      "SALAH: Arah perbandingan terbalik antara musim panas dan semi.",
+      "SALAH: Kalimatnya positif, bukan berarti tidak sepanas.",
+      "BENAR: Musim panas lebih panas daripada musim semi.",
+      "SALAH: より menyatakan perbedaan, bukan sama panasnya."
+    ]
   },
   {
     "id": "b12-50",
@@ -1815,7 +2018,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "KS-い lampau positif: buang い terakhir lalu tambah かったです → むずかしかったです."
+    "explain": "KS-い lampau positif: buang い terakhir lalu tambah かったです → むずかしかったです.",
+    "quickAnswer": "KS-い lampau positif: buang い lalu tambah かったです.",
+    "optionExplains": [
+      "BENAR: むずかしい menjadi むずかしかったです.",
+      "SALAH: むずかしいでした tidak baku.",
+      "SALAH: むずかしくなかったです negatif, padahal とても menandakan positif.",
+      "SALAH: むずかしいかったです salah bentuk."
+    ]
   },
   {
     "id": "b12-60",
@@ -1844,7 +2054,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "むずかしい lampau negatifnya menjadi むずかしくなかったです."
+    "explain": "むずかしい lampau negatifnya menjadi むずかしくなかったです.",
+    "quickAnswer": "むずかしい lampau negatifnya menjadi むずかしくなかったです.",
+    "optionExplains": [
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "BENAR: むずかしい menjadi むずかしくなかったです.",
+      "SALAH: むずかしいじゃありませんでした salah untuk KS-い.",
+      "SALAH: むずかしくないでした tidak baku."
+    ]
   },
   {
     "id": "b12-61",
@@ -1873,7 +2090,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "とおい menjadi とおかったです pada kala lampau positif."
+    "explain": "とおい menjadi とおかったです pada kala lampau positif.",
+    "quickAnswer": "とおい menjadi とおかったです pada kala lampau positif.",
+    "optionExplains": [
+      "SALAH: とおいでした tidak baku.",
+      "SALAH: Negatif, padahal kalimatnya positif.",
+      "BENAR: とおい menjadi とおかったです.",
+      "SALAH: とおかったでした memakai でした dua kali."
+    ]
   },
   {
     "id": "b12-62",
@@ -1902,7 +2126,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "ちかい menjadi ちかくなかったです pada kala lampau negatif."
+    "explain": "ちかい menjadi ちかくなかったです pada kala lampau negatif.",
+    "quickAnswer": "ちかい menjadi ちかくなかったです pada kala lampau negatif.",
+    "optionExplains": [
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "SALAH: ちかくないでした tidak baku.",
+      "SALAH: ちかいじゃありませんでした salah untuk KS-い.",
+      "BENAR: ちかい menjadi ちかくなかったです."
+    ]
   },
   {
     "id": "b12-63",
@@ -1931,7 +2162,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "あたたかい adalah KS-い, jadi lampaunya あたたかかったです."
+    "explain": "あたたかい adalah KS-い, jadi lampaunya あたたかかったです.",
+    "quickAnswer": "あたたかい adalah KS-い, jadi lampaunya あたたかかったです.",
+    "optionExplains": [
+      "BENAR: あたたかい menjadi あたたかかったです.",
+      "SALAH: あたたかいでした tidak baku.",
+      "SALAH: Negatif, padahal とても menandakan positif.",
+      "SALAH: じゃありませんでした dipakai untuk KS-な."
+    ]
   },
   {
     "id": "b12-64",
@@ -1960,7 +2198,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "すずしい menjadi すずしくなかったです pada kala lampau negatif."
+    "explain": "すずしい menjadi すずしくなかったです pada kala lampau negatif.",
+    "quickAnswer": "すずしい menjadi すずしくなかったです pada kala lampau negatif.",
+    "optionExplains": [
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "BENAR: すずしい menjadi すずしくなかったです.",
+      "SALAH: すずしくないでした tidak baku.",
+      "SALAH: すずしいでした tidak baku."
+    ]
   },
   {
     "id": "b12-65",
@@ -1989,7 +2234,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "からい menjadi からかったです pada kala lampau positif."
+    "explain": "からい menjadi からかったです pada kala lampau positif.",
+    "quickAnswer": "からい menjadi からかったです pada kala lampau positif.",
+    "optionExplains": [
+      "SALAH: からいでした tidak baku.",
+      "SALAH: Negatif, padahal とても menandakan positif.",
+      "BENAR: からい menjadi からかったです.",
+      "SALAH: からかったでした memakai でした dua kali."
+    ]
   },
   {
     "id": "b12-66",
@@ -2018,7 +2270,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "おおい adalah KS-い, sehingga lampau positifnya menjadi おおかったです."
+    "explain": "おおい adalah KS-い, sehingga lampau positifnya menjadi おおかったです.",
+    "quickAnswer": "おおい adalah KS-い, sehingga lampau positifnya おおかったです.",
+    "optionExplains": [
+      "SALAH: おおいでした tidak baku.",
+      "SALAH: おおいくなかったです salah bentuk.",
+      "SALAH: おおいかったです salah bentuk.",
+      "BENAR: おおい menjadi おおかったです."
+    ]
   },
   {
     "id": "b12-67",
@@ -2047,7 +2306,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "すくない adalah KS-い; buang い lalu tambah かったです → すくなかったです."
+    "explain": "すくない adalah KS-い; buang い lalu tambah かったです → すくなかったです.",
+    "quickAnswer": "すくない adalah KS-い; buang い lalu tambah かったです.",
+    "optionExplains": [
+      "BENAR: すくない menjadi すくなかったです.",
+      "SALAH: すくないでした tidak baku.",
+      "SALAH: すくないかったです salah bentuk.",
+      "SALAH: すくなくかったです salah bentuk."
+    ]
   },
   {
     "id": "b12-68",
@@ -2076,7 +2342,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "わるい menjadi わるくなかったです pada lampau negatif."
+    "explain": "わるい menjadi わるくなかったです pada lampau negatif.",
+    "quickAnswer": "わるい menjadi わるくなかったです pada lampau negatif.",
+    "optionExplains": [
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "BENAR: わるい menjadi わるくなかったです.",
+      "SALAH: わるいでした tidak baku.",
+      "SALAH: わるくないでした tidak baku."
+    ]
   },
   {
     "id": "b12-69",
@@ -2105,7 +2378,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "にぎやか adalah KS-な sehingga lampau positifnya にぎやかでした."
+    "explain": "にぎやか adalah KS-な sehingga lampau positifnya にぎやかでした.",
+    "quickAnswer": "にぎやか adalah KS-な sehingga lampau positifnya にぎやかでした.",
+    "optionExplains": [
+      "SALAH: にぎやかかったです salah untuk KS-な.",
+      "SALAH: Negatif, padahal とても menandakan positif.",
+      "BENAR: にぎやか adalah KS-な sehingga lampau positifnya でした.",
+      "SALAH: にぎやかなでした salah bentuk."
+    ]
   },
   {
     "id": "b12-70",
@@ -2134,7 +2414,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "KS-な lampau negatif memakai じゃありませんでした."
+    "explain": "KS-な lampau negatif memakai じゃありませんでした.",
+    "quickAnswer": "KS-な lampau negatif memakai じゃありませんでした.",
+    "optionExplains": [
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "SALAH: Negatif sekarang, bukan lampau.",
+      "SALAH: にぎやかくなかったです salah untuk KS-な.",
+      "BENAR: にぎやかじゃありませんでした adalah lampau negatif KS-な."
+    ]
   },
   {
     "id": "b12-71",
@@ -2163,7 +2450,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "べんり adalah KS-な sehingga bentuk lampau positifnya べんりでした."
+    "explain": "べんり adalah KS-な sehingga bentuk lampau positifnya べんりでした.",
+    "quickAnswer": "べんり adalah KS-な sehingga lampau positifnya べんりでした.",
+    "optionExplains": [
+      "BENAR: べんり adalah KS-な sehingga lampau positifnya でした.",
+      "SALAH: べんりかったです salah untuk KS-な.",
+      "SALAH: Negatif dan bentuknya juga salah.",
+      "SALAH: べんりなでした salah bentuk."
+    ]
   },
   {
     "id": "b12-72",
@@ -2192,7 +2486,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "べんり adalah KS-な sehingga lampau negatifnya べんりじゃありませんでした."
+    "explain": "べんり adalah KS-な sehingga lampau negatifnya べんりじゃありませんでした.",
+    "quickAnswer": "べんり adalah KS-な sehingga lampau negatifnya べんりじゃありませんでした.",
+    "optionExplains": [
+      "SALAH: べんりくなかったです salah untuk KS-な.",
+      "BENAR: べんりじゃありませんでした adalah lampau negatif KS-な.",
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "SALAH: Negatif sekarang, bukan lampau."
+    ]
   },
   {
     "id": "b12-73",
@@ -2221,7 +2522,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "ゆうめい meskipun berakhiran い adalah KS-な, jadi lampau positifnya ゆうめいでした."
+    "explain": "ゆうめい meskipun berakhiran い adalah KS-な, jadi lampau positifnya ゆうめいでした.",
+    "quickAnswer": "ゆうめい meskipun berakhiran い adalah KS-な, jadi lampau positifnya ゆうめいでした.",
+    "optionExplains": [
+      "SALAH: ゆうめいかったです salah meskipun berakhiran い.",
+      "SALAH: Negatif dan bentuknya juga salah.",
+      "BENAR: ゆうめい adalah KS-な sehingga lampau positifnya でした.",
+      "SALAH: ゆうめいかったでした salah bentuk."
+    ]
   },
   {
     "id": "b12-74",
@@ -2250,7 +2558,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "すき adalah KS-な, sehingga lampau negatifnya すきじゃありませんでした."
+    "explain": "すき adalah KS-な, sehingga lampau negatifnya すきじゃありませんでした.",
+    "quickAnswer": "すき adalah KS-な, sehingga lampau negatifnya すきじゃありませんでした.",
+    "optionExplains": [
+      "SALAH: すきくなかったです salah untuk KS-な.",
+      "SALAH: Positif, padahal あまり menuntut negatif.",
+      "SALAH: Negatif sekarang, bukan lampau.",
+      "BENAR: すきじゃありませんでした adalah lampau negatif KS-な."
+    ]
   },
   {
     "id": "b12-75",
@@ -2279,7 +2594,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "ゆき adalah kata benda, jadi bentuk lampau positifnya memakai でした."
+    "explain": "ゆき adalah kata benda, jadi bentuk lampau positifnya memakai でした.",
+    "quickAnswer": "ゆき adalah kata benda, jadi bentuk lampau positifnya memakai でした.",
+    "optionExplains": [
+      "BENAR: ゆき adalah kata benda sehingga lampau positifnya でした.",
+      "SALAH: ゆきかったです salah untuk kata benda.",
+      "SALAH: ゆきくなかったです salah bentuk.",
+      "SALAH: ゆきです adalah bentuk sekarang, bukan lampau."
+    ]
   },
   {
     "id": "b12-76",
@@ -2308,7 +2630,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "やすみ adalah kata benda sehingga bentuk lampau negatifnya やすみじゃありませんでした."
+    "explain": "やすみ adalah kata benda sehingga bentuk lampau negatifnya やすみじゃありませんでした.",
+    "quickAnswer": "やすみ adalah kata benda sehingga bentuk lampau negatifnya やすみじゃありませんでした.",
+    "optionExplains": [
+      "SALAH: Positif, padahal でも menandakan pertentangan.",
+      "BENAR: やすみ adalah kata benda sehingga lampau negatifnya じゃありませんでした.",
+      "SALAH: Negatif sekarang, bukan lampau.",
+      "SALAH: やすみくなかったです salah untuk kata benda."
+    ]
   },
   {
     "id": "b12-77",
@@ -2337,7 +2666,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Membandingkan musim dingin tahun lalu (lampau) memakai さむかったです."
+    "explain": "Membandingkan musim dingin tahun lalu (lampau) memakai さむかったです.",
+    "quickAnswer": "Membandingkan musim dingin tahun lalu memakai bentuk lampau さむかったです.",
+    "optionExplains": [
+      "SALAH: Bentuk sekarang, padahal konteksnya tahun lalu.",
+      "SALAH: さむいでした tidak baku.",
+      "BENAR: さむい menjadi さむかったです untuk tahun lalu.",
+      "SALAH: Negatif, padahal kalimatnya positif."
+    ]
   },
   {
     "id": "b12-78",
@@ -2366,7 +2702,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "ずっと dipakai dalam kalimat perbandingan untuk menyatakan selisih yang jauh ('jauh lebih')."
+    "explain": "ずっと dipakai dalam kalimat perbandingan untuk menyatakan selisih yang jauh ('jauh lebih').",
+    "quickAnswer": "ずっと dipakai dalam perbandingan untuk menyatakan jauh lebih.",
+    "optionExplains": [
+      "SALAH: いちばん dipakai untuk superlatif.",
+      "SALAH: あまり dipakai bersama bentuk negatif.",
+      "SALAH: どちら menanyakan pilihan.",
+      "BENAR: ずっと berarti jauh lebih."
+    ]
   },
   {
     "id": "b12-79",
@@ -2395,7 +2738,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Untuk membandingkan dua hal (A と B と) dipakai どちらが."
+    "explain": "Untuk membandingkan dua hal (A と B と) dipakai どちらが.",
+    "quickAnswer": "Untuk membandingkan dua hal dipakai どちらが.",
+    "optionExplains": [
+      "BENAR: どちらが membandingkan dua pilihan.",
+      "SALAH: どれが dipakai untuk tiga pilihan atau lebih.",
+      "SALAH: なにが menanyakan benda.",
+      "SALAH: いつが menanyakan waktu."
+    ]
   },
   {
     "id": "b12-80",
@@ -2424,7 +2774,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "Menjawab pertanyaan どちらが memakai [Pilihan] のほうが."
+    "explain": "Menjawab pertanyaan どちらが memakai [Pilihan] のほうが.",
+    "quickAnswer": "Menjawab pertanyaan どちらが memakai pilihan のほうが.",
+    "optionExplains": [
+      "SALAH: より menandai pembanding, bukan pilihan yang dipilih.",
+      "BENAR: すきやきの ほうが おいしかったです menandai pilihan yang lebih.",
+      "SALAH: で いちばん dipakai untuk superlatif.",
+      "SALAH: どちらも berarti keduanya."
+    ]
   },
   {
     "id": "b12-81",
@@ -2453,7 +2810,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Lingkup superlatif (seperti せかいで, にほんで, 1ねんで) ditandai partikel で."
+    "explain": "Lingkup superlatif (seperti せかいで, にほんで, 1ねんで) ditandai partikel で.",
+    "quickAnswer": "Lingkup superlatif seperti せかいで ditandai partikel で.",
+    "optionExplains": [
+      "SALAH: に menandai waktu atau tempat keberadaan.",
+      "SALAH: より menandai pembanding.",
+      "BENAR: で menandai lingkup superlatif seperti せかいで.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b12-82",
@@ -2482,7 +2846,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan だれが いちばん dijawab dengan [Orang] が いちばん."
+    "explain": "Pertanyaan だれが いちばん dijawab dengan [Orang] が いちばん.",
+    "quickAnswer": "Pertanyaan だれが いちばん dijawab dengan orang が いちばん.",
+    "optionExplains": [
+      "SALAH: のほうが dipakai untuk dua pilihan, bukan superlatif.",
+      "SALAH: より いちばん mencampur dua pola.",
+      "SALAH: ははで いちばん salah karena で bukan penanda orang.",
+      "BENAR: ははが いちばん じょうずです menjawab だれが いちばん."
+    ]
   },
   {
     "id": "b12-83",
@@ -2511,7 +2882,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Menanyakan waktu atau musim dalam setahun memakai いつ."
+    "explain": "Menanyakan waktu atau musim dalam setahun memakai いつ.",
+    "quickAnswer": "Menanyakan waktu atau musim dalam setahun memakai いつ.",
+    "optionExplains": [
+      "BENAR: いつ menanyakan waktu atau musim.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: どちら membandingkan dua pilihan."
+    ]
   },
   {
     "id": "b12-84",
@@ -2540,7 +2918,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "Pertanyaan どちらが いいですか dijawab dengan [Pilihan] のほうが いいです."
+    "explain": "Pertanyaan どちらが いいですか dijawab dengan [Pilihan] のほうが いいです.",
+    "quickAnswer": "Pertanyaan どちらが いいですか dijawab dengan pilihan のほうが いいです.",
+    "optionExplains": [
+      "SALAH: Negatif, bertentangan dengan jawaban yang memilih.",
+      "BENAR: のほうが いいです menjawab どちらが いいですか.",
+      "SALAH: いちばん dipakai untuk superlatif.",
+      "SALAH: よりです tidak membentuk jawaban yang benar."
+    ]
   },
   {
     "id": "b12-85",
@@ -2569,7 +2954,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola A は B より ずっと [KS] です berarti A jauh lebih ... daripada B."
+    "explain": "Pola A は B より ずっと [KS] です berarti A jauh lebih ... daripada B.",
+    "quickAnswer": "Pola A は B より ずっと berarti A jauh lebih daripada B.",
+    "optionExplains": [
+      "BUKAN KUNCI: いちばん salah untuk perbandingan dua hal.",
+      "BUKAN KUNCI: Arah perbandingan terbalik karena kapal laut lebih lambat.",
+      "KUNCI: ひこうきは ふねより ずっと はやいです menyatakan pesawat jauh lebih cepat.",
+      "BUKAN KUNCI: と と ずっと salah pola."
+    ]
   },
   {
     "id": "b12-86",
@@ -2598,7 +2990,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Lingkup memakai で, tempat memakai どこ, dan superlatif memakai いちばん."
+    "explain": "Lingkup memakai で, tempat memakai どこ, dan superlatif memakai いちばん.",
+    "quickAnswer": "Lingkup memakai で, tempat memakai どこ, dan superlatif memakai いちばん.",
+    "optionExplains": [
+      "BUKAN KUNCI: どちら membandingkan dua pilihan, bukan menanyakan tempat.",
+      "BUKAN KUNCI: せかいに salah karena lingkup memakai で.",
+      "BUKAN KUNCI: だれ menanyakan orang.",
+      "KUNCI: せかいで どこが いちばん ゆうめいですか memakai で, どこ, dan いちばん."
+    ]
   },
   {
     "id": "b12-87",
@@ -2627,7 +3026,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Lampau positif dari いい adalah よかったです."
+    "explain": "Lampau positif dari いい adalah よかったです.",
+    "quickAnswer": "Lampau positif dari いい adalah よかったです.",
+    "optionExplains": [
+      "KUNCI: いい berubah menjadi よ, lalu よかったです.",
+      "BUKAN KUNCI: いいかったです salah karena いい berubah menjadi よ.",
+      "BUKAN KUNCI: いいでした tidak baku.",
+      "BUKAN KUNCI: よくなかったです negatif, padahal cuacanya sangat bagus."
+    ]
   },
   {
     "id": "b12-88",
@@ -2656,7 +3062,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "きれい adalah KS-な sehingga lampau negatifnya きれいじゃありませんでした."
+    "explain": "きれい adalah KS-な sehingga lampau negatifnya きれいじゃありませんでした.",
+    "quickAnswer": "きれい adalah KS-な sehingga lampau negatifnya きれいじゃありませんでした.",
+    "optionExplains": [
+      "BUKAN KUNCI: きれいくなかったです salah untuk KS-な.",
+      "KUNCI: きれい adalah KS-な sehingga lampau negatifnya じゃありませんでした.",
+      "BUKAN KUNCI: Positif, padahal kalimatnya tidak bersih.",
+      "BUKAN KUNCI: Negatif sekarang, bukan lampau."
+    ]
   },
   {
     "id": "b12-89",
@@ -2685,7 +3098,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menyatakan menyukai kedua pilihan dipakai A も B も どちらも."
+    "explain": "Untuk menyatakan menyukai kedua pilihan dipakai A も B も どちらも.",
+    "quickAnswer": "Untuk menyatakan menyukai kedua pilihan dipakai A も B も どちらも.",
+    "optionExplains": [
+      "BUKAN KUNCI: いちばん dipakai untuk superlatif, bukan keduanya.",
+      "BUKAN KUNCI: のほうが memilih salah satu, bukan keduanya.",
+      "KUNCI: はるも あきも どちらも すきです menyatakan suka keduanya.",
+      "BUKAN KUNCI: より mencampur perbandingan dengan どちらも."
+    ]
   },
   {
     "id": "b12-90",
@@ -2714,7 +3134,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "はじめて berarti untuk pertama kalinya."
+    "explain": "はじめて berarti untuk pertama kalinya.",
+    "quickAnswer": "はじめて berarti untuk pertama kalinya.",
+    "optionExplains": [
+      "BUKAN KUNCI: ずっと berarti terus atau jauh lebih.",
+      "BUKAN KUNCI: いちばん berarti paling.",
+      "BUKAN KUNCI: どちらも berarti keduanya.",
+      "KUNCI: はじめて berarti untuk pertama kalinya."
+    ]
   },
   {
     "id": "b12-91",
@@ -2743,7 +3170,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk lampau sopan dari いいです adalah よかったです (tanpa tambahan でした)."
+    "explain": "Bentuk lampau sopan dari いいです adalah よかったです (tanpa tambahan でした).",
+    "quickAnswer": "Bentuk lampau sopan dari いいです adalah よかったです.",
+    "optionExplains": [
+      "KUNCI: いい berubah menjadi よ, lalu よかったです.",
+      "BUKAN KUNCI: いいかったです salah karena いい berubah menjadi よ.",
+      "BUKAN KUNCI: いいでした tidak baku.",
+      "BUKAN KUNCI: よかったでした memakai でした dua kali."
+    ]
   },
   {
     "id": "b12-92",
@@ -2808,7 +3242,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "かんたん adalah KS-な, jadi lampau negatifnya かんたんじゃありませんでした."
+    "explain": "かんたん adalah KS-な, jadi lampau negatifnya かんたんじゃありませんでした.",
+    "quickAnswer": "かんたん adalah KS-な, jadi lampau negatifnya かんたんじゃありませんでした.",
+    "optionExplains": [
+      "BUKAN KUNCI: かんたんくなかったです salah untuk KS-な.",
+      "BUKAN KUNCI: かんたんくないでした salah bentuk.",
+      "KUNCI: かんたん adalah KS-な sehingga lampau negatifnya じゃありませんでした.",
+      "BUKAN KUNCI: じゃありません adalah negatif sekarang, bukan lampau."
+    ]
   },
   {
     "id": "b12-94",
@@ -2837,7 +3278,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk membandingkan dua pilihan harus memakai どちらが, bukan どれが."
+    "explain": "Untuk membandingkan dua pilihan harus memakai どちらが, bukan どれが.",
+    "quickAnswer": "Untuk dua pilihan harus memakai どちらが, bukan どれが.",
+    "optionExplains": [
+      "BUKAN KUNCI: どちらが benar untuk dua pilihan.",
+      "BUKAN KUNCI: より benar untuk membandingkan dua hal.",
+      "BUKAN KUNCI: のほうが より benar untuk menyatakan pilihan yang lebih.",
+      "KUNCI: どれが salah untuk dua pilihan karena seharusnya どちらが."
+    ]
   },
   {
     "id": "b12-95",
@@ -2866,7 +3314,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "あめ adalah kata benda sehingga lampau positifnya あめでした, bukan あめかったです."
+    "explain": "あめ adalah kata benda sehingga lampau positifnya あめでした, bukan あめかったです.",
+    "quickAnswer": "あめ adalah kata benda sehingga lampau positifnya あめでした, bukan あめかったです.",
+    "optionExplains": [
+      "KUNCI: あめ adalah kata benda, seharusnya あめでした, bukan あめかったです.",
+      "BUKAN KUNCI: あめでした benar untuk kata benda lampau.",
+      "BUKAN KUNCI: あつかったです benar sebagai KS-い lampau.",
+      "BUKAN KUNCI: ひまじゃありませんでした benar sebagai KS-な lampau negatif."
+    ]
   },
   {
     "id": "b12-96",
@@ -2895,7 +3350,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "ただいま ('saya pulang') selalu dibalas dengan おかえりなさい ('selamat datang kembali')."
+    "explain": "ただいま ('saya pulang') selalu dibalas dengan おかえりなさい ('selamat datang kembali').",
+    "quickAnswer": "ただいま selalu dibalas dengan おかえりなさい.",
+    "optionExplains": [
+      "SALAH: いってらっしゃい membalas いって きます.",
+      "BENAR: おかえりなさい membalas ただいま.",
+      "SALAH: しつれいします dipakai saat pamit keluar ruangan.",
+      "SALAH: ごちそうさま diucapkan setelah makan."
+    ]
   },
   {
     "id": "b12-97",
@@ -2924,7 +3386,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Pertanyaan lampau どうでしたか dijawab dengan bentuk lampau にぎやかでした."
+    "explain": "Pertanyaan lampau どうでしたか dijawab dengan bentuk lampau にぎやかでした.",
+    "quickAnswer": "Pertanyaan lampau どうでしたか dijawab dengan bentuk lampau にぎやかでした.",
+    "optionExplains": [
+      "SALAH: にぎやかです adalah bentuk sekarang, bukan lampau.",
+      "SALAH: にぎやかかったです salah untuk KS-な.",
+      "BENAR: にぎやかでした menjawab pertanyaan どうでしたか.",
+      "SALAH: のほうが いいです tidak menjawab pertanyaan tentang keadaan lampau."
+    ]
   },
   {
     "id": "b12-98",
@@ -2953,7 +3422,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "Menanggapi keramaian (すごい ひとですね) paling alami dengan ええ、とても にぎやかですね."
+    "explain": "Menanggapi keramaian (すごい ひとですね) paling alami dengan ええ、とても にぎやかですね.",
+    "quickAnswer": "Menanggapi keramaian paling alami dengan ええ、とても にぎやかですね.",
+    "optionExplains": [
+      "SALAH: だれも いません berarti tidak ada orang, bertentangan dengan keramaian.",
+      "SALAH: ひま berarti sepi atau luang, bertentangan dengan keramaian.",
+      "SALAH: すくなかったですね kurang cocok untuk menanggapi keramaian.",
+      "BENAR: にぎやかですね menanggapi すごい ひとですね dengan tepat."
+    ]
   },
   {
     "id": "b12-99",
@@ -2982,7 +3458,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk menjawab bahwa kedua pilihan sama-sama baik dipakai どちらも いいです."
+    "explain": "Untuk menjawab bahwa kedua pilihan sama-sama baik dipakai どちらも いいです.",
+    "quickAnswer": "Untuk menjawab bahwa kedua pilihan sama-sama baik dipakai どちらも いいです.",
+    "optionExplains": [
+      "SALAH: どれが dipakai untuk tiga pilihan atau lebih.",
+      "SALAH: どちらも より salah susunan.",
+      "BENAR: どちらも いいです berarti keduanya baik.",
+      "SALAH: いちばん tidak menjawab pilihan antara dua hal."
+    ]
   },
   {
     "id": "b12-100",
@@ -3011,6 +3494,13 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "でも berarti 'tetapi' dan diletakkan di awal kalimat kedua untuk menyatakan pertentangan."
+    "explain": "でも berarti 'tetapi' dan diletakkan di awal kalimat kedua untuk menyatakan pertentangan.",
+    "quickAnswer": "でも berarti tetapi dan menyatakan pertentangan.",
+    "optionExplains": [
+      "SALAH: それから berarti setelah itu.",
+      "SALAH: そして berarti dan.",
+      "SALAH: ずっと berarti terus atau jauh lebih.",
+      "BENAR: でも berarti tetapi dan menyatakan pertentangan."
+    ]
   }
 ];
