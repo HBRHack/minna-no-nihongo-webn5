@@ -772,6 +772,107 @@ const DATA = {
       "SALAH: Tidak ada pernyataan teman sedang mencari tempat kuliah.",
       "BENAR: りゅうがくした menjelaskan ともだち dan かいた menjelaskan てがみ, jadi surat itu ditulis teman yang tahun lalu belajar di Jepang."
     ]
+  },
+
+  // ===== Kosakata Bab 22 (11 soal) =====
+  "b22-05": {
+    qa: "つごうが わるいです berarti waktunya tidak cocok atau sedang berhalangan.",
+    oe: [
+      "BENAR: つごうが わるいです berarti tidak ada waktu atau berhalangan.",
+      "SALAH: 'cuaca kurang bagus' adalah てんきが わるいです, bukan つごうが わるいです.",
+      "SALAH: 'uang sewa' adalah やちん, bukan つごう.",
+      "SALAH: 'kamar dibersihkan' adalah へやを そうじして います, bukan つごうが わるいです."
+    ]
+  },
+  "b22-06": {
+    qa: "おめでとうございます adalah ucapan selamat (ulang tahun, pernikahan, kelulusan, dll.).",
+    oe: [
+      "SALAH: おさがしですか berarti 'Apakah Anda sedang mencari sesuatu?', dipakai pelayan toko.",
+      "BENAR: おめでとうございます berarti 'Selamat!' atas ulang tahun.",
+      "SALAH: しつれいしました berarti 'Permisi / maaf lancang', bukan ucapan selamat.",
+      "SALAH: ざんねんですね berarti 'Sayang sekali ya', dipakai untuk hal mengecewakan."
+    ]
+  },
+  "b22-07": {
+    qa: "おさがしですか adalah bentuk sopan dari さがして いますか ('Sedang mencari apa?').",
+    oe: [
+      "SALAH: おわかりですか menanyakan apakah mengerti, bukan menawarkan bantuan mencari barang.",
+      "SALAH: おめでとうございます adalah ucapan selamat, bukan pertanyaan pelayan.",
+      "BENAR: おさがしですか tepat dipakai pelayan untuk menanyakan apa yang sedang dicari tamu.",
+      "SALAH: おやすみですか menanyakan apakah sedang libur/beristirahat."
+    ]
+  },
+  "b22-08": {
+    qa: "よく selain berarti 'dengan baik', dengan kalimat positif juga berarti 'sering'.",
+    oe: [
+      "SALAH: あまり dipakai bersama bentuk negatif ('tidak terlalu ~'), tidak cocok dengan します.",
+      "SALAH: ぜんぜん dipakai bersama bentuk negatif ('sama sekali tidak').",
+      "SALAH: もうすぐ berarti 'sebentar lagi', tidak cocok dengan kebiasaan まいしゅう (setiap minggu).",
+      "BENAR: よく berarti 'sering' untuk kebiasaan bermain tenis setiap minggu."
+    ]
+  },
+  "b22-09": {
+    qa: "コート (mantel/coat) hangat untuk musim dingin dan memakai kata kerja きます.",
+    oe: [
+      "BENAR: コート adalah mantel musim dingin yang dipakai dengan きます.",
+      "SALAH: ぼうし (topi) memakai かぶります, bukan きます.",
+      "SALAH: くつ (sepatu) memakai はきます, bukan きます.",
+      "SALAH: めがね (kacamata) memakai かけます, bukan きます."
+    ]
+  },
+  "b22-10": {
+    qa: "ダイニングキッチン berarti dapur yang menyatu dengan ruang makan.",
+    oe: [
+      "SALAH: kamar mandi dan toilet adalah おふろ dan トイレ, bukan ダイニングキッチン.",
+      "BENAR: ダイニングキッチン (dining kitchen) adalah dapur sekaligus ruang makan.",
+      "SALAH: ruang tamu bertatami disebut わしつ (和室[わしつ]).",
+      "SALAH: lemari dinding penyimpan futon adalah おしいれ."
+    ]
+  },
+  "b22-11": {
+    qa: "わたしたち berarti 'kami / kita', jadi わたしたちの がっこう = sekolah kami / kita.",
+    oe: [
+      "SALAH: 'saya sendiri' adalah わたし, bukan わたしたち.",
+      "SALAH: 'mereka' adalah あのひとたち / かれら, bukan わたしたち.",
+      "BENAR: わたしたち berarti kami atau kita.",
+      "SALAH: 'teman' adalah ともだち, bukan わたしたち."
+    ]
+  },
+  "b22-12": {
+    qa: "では berarti 'Kalau begitu', dan こちら bentuk sopan dari これ saat menawarkan apartemen.",
+    oe: [
+      "SALAH: えーと ('hmm') dan あっち (kasual untuk arah jauh) kurang sopan bagi staf properti.",
+      "SALAH: ううん ('tidak/bukan', kasual) dan そっち tidak sesuai konteks tawaran staf.",
+      "SALAH: そして ('lalu') dan あちら menunjuk yang jauh, kurang alami dibanding penawaran langsung.",
+      "BENAR: では berarti 'kalau begitu' dan こちら menunjuk pilihan apartemen secara sopan."
+    ]
+  },
+  "b22-75": {
+    qa: "ユーモアが ある ひと berarti orang yang humoris / punya selera humor.",
+    oe: [
+      "SALAH: 'sangat sibuk' adalah とても いそがしい, bukan ユーモアが ある.",
+      "SALAH: 'sering pindah' memakai よく ひっこしします, bukan ユーモア.",
+      "BENAR: ユーモアが ある ひと berarti orang yang humoris.",
+      "SALAH: 'suka membuat robot' memakai ロボットを つくるのが すき, bukan ユーモア."
+    ]
+  },
+  "b22-76": {
+    qa: "Kamar bertatami = わしつ, area makan + dapur = ダイニングキッチン.",
+    oe: [
+      "BENAR: わしつ memiliki tatami dan ダイニングキッチン untuk tempat makan.",
+      "SALAH: おしいれ adalah lemari dinding untuk futon (bukan ruang tatami), dan やちん adalah uang sewa (bukan tempat makan).",
+      "SALAH: ダイニングキッチン bukan kamar bertatami, dan ふとん adalah kasur lipat.",
+      "SALAH: ふとん adalah kasur lipat dan わしつ kamar bertatami (pasangannya tertukar)."
+    ]
+  },
+  "b22-79": {
+    qa: "つごうが いい berarti waktunya cocok / luang, sehingga cocok mengundang teman berkunjung.",
+    oe: [
+      "SALAH: つごうが わるい berarti berhalangan, bertentangan dengan ajakan main ke rumah.",
+      "SALAH: やちんが いい berarti harga sewanya bagus/pas, tidak nyambung dengan waktu luang Sabtu.",
+      "BENAR: つごうが いい berarti 'ada waktu luang / cocok waktunya'.",
+      "SALAH: ようじが ある berarti ada urusan, jadi justru tidak bisa menerima tamu."
+    ]
   }
 };
 
@@ -792,10 +893,6 @@ const errors = [];
 for (const [key, val] of Object.entries(DATA)) {
   const q = data.find((x) => x.id === key);
   if (!q) { errors.push(`${key}: soal tidak ditemukan`); continue; }
-  if (String(q.badge || "").includes("Kosakata")) {
-    errors.push(`${key}: soal kosakata tidak boleh disentuh`);
-    continue;
-  }
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     errors.push(`${key}: options bukan 4`);
     continue;

@@ -170,7 +170,14 @@
       }
     ],
     "answer": 0,
-    "explain": "つごうが わるいです berarti waktunya tidak cocok, sibuk, atau berhalangan (lawan katanya つごうが いいです = waktunya luang/cocok)."
+    "explain": "つごうが わるいです berarti waktunya tidak cocok, sibuk, atau berhalangan (lawan katanya つごうが いいです = waktunya luang/cocok).",
+    "quickAnswer": "つごうが わるいです berarti waktunya tidak cocok atau sedang berhalangan.",
+    "optionExplains": [
+      "BENAR: つごうが わるいです berarti tidak ada waktu atau berhalangan.",
+      "SALAH: 'cuaca kurang bagus' adalah てんきが わるいです, bukan つごうが わるいです.",
+      "SALAH: 'uang sewa' adalah やちん, bukan つごう.",
+      "SALAH: 'kamar dibersihkan' adalah へやを そうじして います, bukan つごうが わるいです."
+    ]
   },
   {
     "id": "b22-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 1,
-    "explain": "おめでとうございます dipakai untuk mengucapkan selamat atas ulang tahun, pernikahan, kelahiran, kelulusan, maupun Tahun Baru."
+    "explain": "おめでとうございます dipakai untuk mengucapkan selamat atas ulang tahun, pernikahan, kelahiran, kelulusan, maupun Tahun Baru.",
+    "quickAnswer": "おめでとうございます adalah ucapan selamat (ulang tahun, pernikahan, kelulusan, dll.).",
+    "optionExplains": [
+      "SALAH: おさがしですか berarti 'Apakah Anda sedang mencari sesuatu?', dipakai pelayan toko.",
+      "BENAR: おめでとうございます berarti 'Selamat!' atas ulang tahun.",
+      "SALAH: しつれいしました berarti 'Permisi / maaf lancang', bukan ucapan selamat.",
+      "SALAH: ざんねんですね berarti 'Sayang sekali ya', dipakai untuk hal mengecewakan."
+    ]
   },
   {
     "id": "b22-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 2,
-    "explain": "おさがしですか adalah ungkapan sopan dari さがして いますか ('Apakah Anda sedang mencari sesuatu?')."
+    "explain": "おさがしですか adalah ungkapan sopan dari さがして いますか ('Apakah Anda sedang mencari sesuatu?').",
+    "quickAnswer": "おさがしですか adalah bentuk sopan dari さがして いますか ('Sedang mencari apa?').",
+    "optionExplains": [
+      "SALAH: おわかりですか menanyakan apakah mengerti, bukan menawarkan bantuan mencari barang.",
+      "SALAH: おめでとうございます adalah ucapan selamat, bukan pertanyaan pelayan.",
+      "BENAR: おさがしですか tepat dipakai pelayan untuk menanyakan apa yang sedang dicari tamu.",
+      "SALAH: おやすみですか menanyakan apakah sedang libur/beristirahat."
+    ]
   },
   {
     "id": "b22-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Selain berarti 'dengan baik', よく juga berarti 'sering' (dipakai dengan kalimat positif)."
+    "explain": "Selain berarti 'dengan baik', よく juga berarti 'sering' (dipakai dengan kalimat positif).",
+    "quickAnswer": "よく selain berarti 'dengan baik', dengan kalimat positif juga berarti 'sering'.",
+    "optionExplains": [
+      "SALAH: あまり dipakai bersama bentuk negatif ('tidak terlalu ~'), tidak cocok dengan します.",
+      "SALAH: ぜんぜん dipakai bersama bentuk negatif ('sama sekali tidak').",
+      "SALAH: もうすぐ berarti 'sebentar lagi', tidak cocok dengan kebiasaan まいしゅう (setiap minggu).",
+      "BENAR: よく berarti 'sering' untuk kebiasaan bermain tenis setiap minggu."
+    ]
   },
   {
     "id": "b22-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 0,
-    "explain": "コート (mantel) adalah pakaian tubuh bagian atas yang hangat untuk musim dingin dan memakai kata kerja きます."
+    "explain": "コート (mantel) adalah pakaian tubuh bagian atas yang hangat untuk musim dingin dan memakai kata kerja きます.",
+    "quickAnswer": "コート (mantel/coat) hangat untuk musim dingin dan memakai kata kerja きます.",
+    "optionExplains": [
+      "BENAR: コート adalah mantel musim dingin yang dipakai dengan きます.",
+      "SALAH: ぼうし (topi) memakai かぶります, bukan きます.",
+      "SALAH: くつ (sepatu) memakai はきます, bukan きます.",
+      "SALAH: めがね (kacamata) memakai かけます, bukan きます."
+    ]
   },
   {
     "id": "b22-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 1,
-    "explain": "ダイニングキッチン (dining kitchen, sering disingkat DK) adalah ruangan dapur yang menyatu dengan area makan."
+    "explain": "ダイニングキッチン (dining kitchen, sering disingkat DK) adalah ruangan dapur yang menyatu dengan area makan.",
+    "quickAnswer": "ダイニングキッチン berarti dapur yang menyatu dengan ruang makan.",
+    "optionExplains": [
+      "SALAH: kamar mandi dan toilet adalah おふろ dan トイレ, bukan ダイニングキッチン.",
+      "BENAR: ダイニングキッチン (dining kitchen) adalah dapur sekaligus ruang makan.",
+      "SALAH: ruang tamu bertatami disebut わしつ (和室[わしつ]).",
+      "SALAH: lemari dinding penyimpan futon adalah おしいれ."
+    ]
   },
   {
     "id": "b22-11",
@@ -344,7 +386,14 @@
       }
     ],
     "answer": 2,
-    "explain": "わたしたち berarti kami atau kita."
+    "explain": "わたしたち berarti kami atau kita.",
+    "quickAnswer": "わたしたち berarti 'kami / kita', jadi わたしたちの がっこう = sekolah kami / kita.",
+    "optionExplains": [
+      "SALAH: 'saya sendiri' adalah わたし, bukan わたしたち.",
+      "SALAH: 'mereka' adalah あのひとたち / かれら, bukan わたしたち.",
+      "BENAR: わたしたち berarti kami atau kita.",
+      "SALAH: 'teman' adalah ともだち, bukan わたしたち."
+    ]
   },
   {
     "id": "b22-12",
@@ -373,7 +422,14 @@
       }
     ],
     "answer": 3,
-    "explain": "では berarti 'Kalau begitu', dan こちら adalah bentuk sopan dari これ ('yang ini') saat menawarkan sesuatu kepada tamu."
+    "explain": "では berarti 'Kalau begitu', dan こちら adalah bentuk sopan dari これ ('yang ini') saat menawarkan sesuatu kepada tamu.",
+    "quickAnswer": "では berarti 'Kalau begitu', dan こちら bentuk sopan dari これ saat menawarkan apartemen.",
+    "optionExplains": [
+      "SALAH: えーと ('hmm') dan あっち (kasual untuk arah jauh) kurang sopan bagi staf properti.",
+      "SALAH: ううん ('tidak/bukan', kasual) dan そっち tidak sesuai konteks tawaran staf.",
+      "SALAH: そして ('lalu') dan あちら menunjuk yang jauh, kurang alami dibanding penawaran langsung.",
+      "BENAR: では berarti 'kalau begitu' dan こちら menunjuk pilihan apartemen secara sopan."
+    ]
   },
   {
     "id": "b22-13",
@@ -2634,7 +2690,14 @@
       }
     ],
     "answer": 2,
-    "explain": "ユーモアが ある ひと berarti orang yang memiliki selera humor (humoris)."
+    "explain": "ユーモアが ある ひと berarti orang yang memiliki selera humor (humoris).",
+    "quickAnswer": "ユーモアが ある ひと berarti orang yang humoris / punya selera humor.",
+    "optionExplains": [
+      "SALAH: 'sangat sibuk' adalah とても いそがしい, bukan ユーモアが ある.",
+      "SALAH: 'sering pindah' memakai よく ひっこしします, bukan ユーモア.",
+      "BENAR: ユーモアが ある ひと berarti orang yang humoris.",
+      "SALAH: 'suka membuat robot' memakai ロボットを つくるのが すき, bukan ユーモア."
+    ]
   },
   {
     "id": "b22-76",
@@ -2663,7 +2726,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Kamar bertatami adalah わしつ (和室[わしつ]), sedangkan area dapur dan ruang makan adalah ダイニングキッチン."
+    "explain": "Kamar bertatami adalah わしつ (和室[わしつ]), sedangkan area dapur dan ruang makan adalah ダイニングキッチン.",
+    "quickAnswer": "Kamar bertatami = わしつ, area makan + dapur = ダイニングキッチン.",
+    "optionExplains": [
+      "BENAR: わしつ memiliki tatami dan ダイニングキッチン untuk tempat makan.",
+      "SALAH: おしいれ adalah lemari dinding untuk futon (bukan ruang tatami), dan やちん adalah uang sewa (bukan tempat makan).",
+      "SALAH: ダイニングキッチン bukan kamar bertatami, dan ふとん adalah kasur lipat.",
+      "SALAH: ふとん adalah kasur lipat dan わしつ kamar bertatami (pasangannya tertukar)."
+    ]
   },
   {
     "id": "b22-77",
@@ -2764,7 +2834,14 @@
       }
     ],
     "answer": 2,
-    "explain": "つごうが いい berarti waktunya cocok / ada waktu luang, sehingga mengundang teman datang berkunjung."
+    "explain": "つごうが いい berarti waktunya cocok / ada waktu luang, sehingga mengundang teman datang berkunjung.",
+    "quickAnswer": "つごうが いい berarti waktunya cocok / luang, sehingga cocok mengundang teman berkunjung.",
+    "optionExplains": [
+      "SALAH: つごうが わるい berarti berhalangan, bertentangan dengan ajakan main ke rumah.",
+      "SALAH: やちんが いい berarti harga sewanya bagus/pas, tidak nyambung dengan waktu luang Sabtu.",
+      "BENAR: つごうが いい berarti 'ada waktu luang / cocok waktunya'.",
+      "SALAH: ようじが ある berarti ada urusan, jadi justru tidak bisa menerima tamu."
+    ]
   },
   {
     "id": "b22-80",
