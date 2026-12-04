@@ -346,7 +346,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "Waktu berupa jam spesifik memakai partikel に."
+    "explain": "Waktu berupa jam spesifik memakai partikel に.",
+    "quickAnswer": "Waktu berupa jam spesifik memakai に.",
+    "optionExplains": [
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: へ menandai arah.",
+      "BENAR: 6じに menandai waktu bangun.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b4-12",
@@ -375,7 +382,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Hari dalam seminggu boleh memakai に."
+    "explain": "Hari dalam seminggu boleh memakai に.",
+    "quickAnswer": "Hari dalam seminggu boleh memakai に.",
+    "optionExplains": [
+      "BENAR: にちようびに menandai hari bekerja.",
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: と berarti 'dan/bersama'.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b4-13",
@@ -404,7 +418,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "Jam spesifik terjadinya aksi (mulai jam 9) ditandai dengan に, sedangkan あした tidak memakai に."
+    "explain": "Jam spesifik terjadinya aksi (mulai jam 9) ditandai dengan に, sedangkan あした tidak memakai に.",
+    "quickAnswer": "Jam spesifik memakai に; あした tidak memakai に.",
+    "optionExplains": [
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: を menandai objek.",
+      "BENAR: 9じに menandai waktu mulai.",
+      "SALAH: と berarti 'dan/bersama'."
+    ]
   },
   {
     "id": "b4-14",
@@ -433,7 +454,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "3じ adalah waktu spesifik, jadi memakai に."
+    "explain": "3じ adalah waktu spesifik, jadi memakai に.",
+    "quickAnswer": "3じ adalah waktu spesifik, jadi memakai に.",
+    "optionExplains": [
+      "BENAR: 3じに menandai waktu selesai.",
+      "SALAH: と berarti 'dan/bersama'.",
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b4-15",
@@ -462,7 +490,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "まいにち tidak memakai に, tetapi 11じ tetap memakai に."
+    "explain": "まいにち tidak memakai に, tetapi 11じ tetap memakai に.",
+    "quickAnswer": "まいにち tidak memakai に, tetapi jam tetap memakai に.",
+    "optionExplains": [
+      "SALAH: で menandai tempat/alat.",
+      "BENAR: 11じに menandai waktu tidur.",
+      "SALAH: へ menandai arah.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b4-16",
@@ -491,7 +526,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "から menandai titik awal: dari jam 9."
+    "explain": "から menandai titik awal: dari jam 9.",
+    "quickAnswer": "から menandai titik awal: dari jam 9.",
+    "optionExplains": [
+      "BENAR: 9じから = 'dari jam 9'.",
+      "SALAH: まで menandai titik akhir ('sampai').",
+      "SALAH: に menandai waktu tertentu, bukan awal rentang.",
+      "SALAH: と berarti 'dan/bersama'."
+    ]
   },
   {
     "id": "b4-17",
@@ -520,7 +562,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "から menunjukkan waktu mulai."
+    "explain": "から menunjukkan waktu mulai.",
+    "quickAnswer": "から menunjukkan waktu mulai.",
+    "optionExplains": [
+      "SALAH: と berarti 'dan/bersama'.",
+      "SALAH: に menandai waktu tertentu.",
+      "SALAH: まで menandai titik akhir.",
+      "BENAR: 12じから = 'dari jam 12'."
+    ]
   },
   {
     "id": "b4-18",
@@ -549,7 +598,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "まで menandai titik akhir: sampai jam 5."
+    "explain": "まで menandai titik akhir: sampai jam 5.",
+    "quickAnswer": "まで menandai titik akhir: sampai jam 5.",
+    "optionExplains": [
+      "SALAH: と berarti 'dan/bersama'.",
+      "SALAH: から menandai titik awal.",
+      "BENAR: 5じまで = 'sampai jam 5'.",
+      "SALAH: に menandai waktu tertentu."
+    ]
   },
   {
     "id": "b4-19",
@@ -578,7 +634,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "まで menunjukkan batas akhir waktu."
+    "explain": "まで menunjukkan batas akhir waktu.",
+    "quickAnswer": "まで menunjukkan batas akhir waktu.",
+    "optionExplains": [
+      "SALAH: から menandai titik awal.",
+      "BENAR: 10じまで = 'sampai jam 10'.",
+      "SALAH: に menandai waktu tertentu.",
+      "SALAH: と berarti 'dan/bersama'."
+    ]
   },
   {
     "id": "b4-20",
@@ -607,7 +670,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "と menghubungkan dua kata benda setara: Sabtu dan Minggu."
+    "explain": "と menghubungkan dua kata benda setara: Sabtu dan Minggu.",
+    "quickAnswer": "と menghubungkan dua kata benda setara: Sabtu dan Minggu.",
+    "optionExplains": [
+      "BENAR: どようびと にちようび = 'Sabtu dan Minggu'.",
+      "SALAH: も berarti 'juga', bukan 'dan'.",
+      "SALAH: に menandai waktu.",
+      "SALAH: から menandai awal rentang."
+    ]
   },
   {
     "id": "b4-21",
@@ -636,7 +706,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "と menggabungkan dua kata benda: 2じと 4じ."
+    "explain": "と menggabungkan dua kata benda: 2じと 4じ.",
+    "quickAnswer": "と menggabungkan dua kata benda: 2じと 4じ.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga'.",
+      "SALAH: に menandai waktu.",
+      "BENAR: 2じと 4じ = 'jam 2 dan jam 4'.",
+      "SALAH: まで menandai batas akhir."
+    ]
   },
   {
     "id": "b4-22",
@@ -665,7 +742,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "あした adalah waktu relatif sehingga tidak memakai に; は menandai topik."
+    "explain": "あした adalah waktu relatif sehingga tidak memakai に; は menandai topik.",
+    "quickAnswer": "あした adalah waktu relatif sehingga tidak memakai に; は menandai topik.",
+    "optionExplains": [
+      "SALAH: を menandai objek.",
+      "SALAH: に tidak dipakai pada あした.",
+      "SALAH: と berarti 'dan/bersama'.",
+      "BENAR: あしたは menandai 'besok' sebagai topik."
+    ]
   },
   {
     "id": "b4-23",
@@ -694,7 +778,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Negatif non-lampau dibentuk dengan ～ません."
+    "explain": "Negatif non-lampau dibentuk dengan ～ません.",
+    "quickAnswer": "Negatif non-lampau dibentuk ～ません.",
+    "optionExplains": [
+      "BENAR: はたらきません = 'tidak bekerja' (sekarang/kebiasaan).",
+      "SALAH: はたらきます positif.",
+      "SALAH: はたらきませんでした negatif lampau.",
+      "SALAH: はたらきました positif lampau."
+    ]
   },
   {
     "id": "b4-24",
@@ -723,7 +814,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "きのう menunjukkan lampau, jadi memakai ～ました."
+    "explain": "きのう menunjukkan lampau, jadi memakai ～ました.",
+    "quickAnswer": "きのう menunjukkan lampau, jadi ～ました.",
+    "optionExplains": [
+      "SALAH: べんきょうします non-lampau.",
+      "SALAH: negatif lampau, bertentangan dengan 'belajar'.",
+      "SALAH: negatif non-lampau.",
+      "BENAR: べんきょうしました = 'belajar' (lampau)."
+    ]
   },
   {
     "id": "b4-25",
@@ -752,7 +850,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "Negatif lampau memakai ～ませんでした."
+    "explain": "Negatif lampau memakai ～ませんでした.",
+    "quickAnswer": "Negatif lampau memakai ～ませんでした.",
+    "optionExplains": [
+      "SALAH: おきます non-lampau positif.",
+      "BENAR: おきませんでした = 'tidak bangun' (lampau).",
+      "SALAH: おきません negatif non-lampau.",
+      "SALAH: おきました positif lampau."
+    ]
   },
   {
     "id": "b4-26",
@@ -781,7 +886,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "Kejadian kemarin memakai bentuk lampau ～ました."
+    "explain": "Kejadian kemarin memakai bentuk lampau ～ました.",
+    "quickAnswer": "Kejadian kemarin memakai ～ました.",
+    "optionExplains": [
+      "SALAH: ねません negatif non-lampau.",
+      "SALAH: ねませんでした negatif lampau.",
+      "BENAR: ねました = 'tidur' (lampau).",
+      "SALAH: ねます non-lampau."
+    ]
   },
   {
     "id": "b4-27",
@@ -810,7 +922,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Pernyataan negatif non-lampau memakai ～ません."
+    "explain": "Pernyataan negatif non-lampau memakai ～ません.",
+    "quickAnswer": "Negatif non-lampau memakai ～ません.",
+    "optionExplains": [
+      "BENAR: おわりません = 'tidak selesai'.",
+      "SALAH: おわりました positif lampau.",
+      "SALAH: おわります positif non-lampau.",
+      "SALAH: おわりませんでした negatif lampau."
+    ]
   },
   {
     "id": "b4-28",
@@ -839,7 +958,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "きのう menandakan lampau positif, jadi ～ました."
+    "explain": "きのう menandakan lampau positif, jadi ～ました.",
+    "quickAnswer": "きのう menandakan lampau positif, jadi ～ました.",
+    "optionExplains": [
+      "BENAR: やすみました = 'libur/beristirahat' (lampau).",
+      "SALAH: negatif lampau.",
+      "SALAH: negatif non-lampau.",
+      "SALAH: positif non-lampau."
+    ]
   },
   {
     "id": "b4-29",
@@ -868,7 +994,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "Kebiasaan non-lampau memakai bentuk ～ます."
+    "explain": "Kebiasaan non-lampau memakai bentuk ～ます.",
+    "quickAnswer": "Kebiasaan non-lampau memakai ～ます.",
+    "optionExplains": [
+      "SALAH: negatif lampau.",
+      "SALAH: negatif non-lampau.",
+      "SALAH: positif lampau.",
+      "BENAR: おきます = 'bangun' (kebiasaan)."
+    ]
   },
   {
     "id": "b4-30",
@@ -897,7 +1030,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "きのう dan rentang waktu lampau menuntut ～ました."
+    "explain": "きのう dan rentang waktu lampau menuntut ～ました.",
+    "quickAnswer": "きのう dan rentang waktu lampau menuntut ～ました.",
+    "optionExplains": [
+      "SALAH: negatif non-lampau.",
+      "BENAR: はたらきました = 'bekerja' (lampau).",
+      "SALAH: negatif lampau.",
+      "SALAH: positif non-lampau."
+    ]
   },
   {
     "id": "b4-31",
@@ -926,7 +1066,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "あした adalah masa depan, jadi negatifnya ～ません."
+    "explain": "あした adalah masa depan, jadi negatifnya ～ません.",
+    "quickAnswer": "あした adalah masa depan, jadi negatifnya ～ません.",
+    "optionExplains": [
+      "SALAH: positif non-lampau.",
+      "SALAH: positif lampau.",
+      "SALAH: negatif lampau.",
+      "BENAR: べんきょうしません = 'tidak belajar' (akan datang)."
+    ]
   },
   {
     "id": "b4-32",
@@ -955,7 +1102,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "Peristiwa lampau negatif memakai ～ませんでした."
+    "explain": "Peristiwa lampau negatif memakai ～ませんでした.",
+    "quickAnswer": "Peristiwa lampau negatif memakai ～ませんでした.",
+    "optionExplains": [
+      "SALAH: negatif non-lampau.",
+      "SALAH: positif lampau.",
+      "BENAR: ねませんでした = 'tidak tidur' (lampau).",
+      "SALAH: positif non-lampau."
+    ]
   },
   {
     "id": "b4-33",
@@ -984,7 +1138,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Rapat yang sudah selesai dinyatakan dengan ～ました."
+    "explain": "Rapat yang sudah selesai dinyatakan dengan ～ました.",
+    "quickAnswer": "Rapat yang sudah selesai dinyatakan dengan ～ました.",
+    "optionExplains": [
+      "BENAR: おわりました = 'selesai' (lampau).",
+      "SALAH: おわります non-lampau.",
+      "SALAH: おわりません negatif non-lampau.",
+      "SALAH: おわりませんでした negatif lampau."
+    ]
   },
   {
     "id": "b4-34",
@@ -1013,7 +1174,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "Negatif lampau dibentuk ～ません + でした."
+    "explain": "Negatif lampau dibentuk ～ません + でした.",
+    "quickAnswer": "Negatif lampau dibentuk ～ません + でした.",
+    "optionExplains": [
+      "SALAH: やすみません negatif non-lampau.",
+      "SALAH: やすみますでした tidak sah; でした tidak menempel pada ます.",
+      "SALAH: やすみました positif lampau.",
+      "BENAR: やすみませんでした = negatif lampau."
+    ]
   },
   {
     "id": "b4-35",
@@ -1042,7 +1210,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Lampau positif dibentuk ～ます → ～ました."
+    "explain": "Lampau positif dibentuk ～ます → ～ました.",
+    "quickAnswer": "Lampau positif dibentuk ～ます → ～ました.",
+    "optionExplains": [
+      "BENAR: おきました = lampau positif.",
+      "SALAH: おきます non-lampau.",
+      "SALAH: おきませんでした negatif lampau.",
+      "SALAH: おきません negatif non-lampau."
+    ]
   },
   {
     "id": "b4-36",
@@ -1071,7 +1246,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Negatif non-lampau dibentuk ～ます → ～ません."
+    "explain": "Negatif non-lampau dibentuk ～ます → ～ません.",
+    "quickAnswer": "Negatif non-lampau dibentuk ～ます → ～ません.",
+    "optionExplains": [
+      "BENAR: べんきょうしません = negatif non-lampau.",
+      "SALAH: negatif lampau.",
+      "SALAH: positif non-lampau.",
+      "SALAH: positif lampau."
+    ]
   },
   {
     "id": "b4-37",
@@ -1100,7 +1282,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "なんじ menanyakan jam, bukan menit atau tanggal."
+    "explain": "なんじ menanyakan jam, bukan menit atau tanggal.",
+    "quickAnswer": "なんじ menanyakan jam.",
+    "optionExplains": [
+      "SALAH: いつ menanyakan kapan (tanggal/hari).",
+      "BENAR: なんじですか menanyakan jam.",
+      "SALAH: なんぷん menanyakan menit.",
+      "SALAH: なんにち menanyakan tanggal."
+    ]
   },
   {
     "id": "b4-38",
@@ -1129,7 +1318,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "はん diletakkan setelah jam yang sedang berjalan: 9じはん."
+    "explain": "はん diletakkan setelah jam yang sedang berjalan: 9じはん.",
+    "quickAnswer": "はん diletakkan setelah jam: 9じはん.",
+    "optionExplains": [
+      "SALAH: はん9じ salah; はん tidak mendahului jam.",
+      "SALAH: 9じ30はん tidak sah; はん sudah berarti 30 menit.",
+      "SALAH: 10じはん berarti 10.30.",
+      "BENAR: 9じはん = 09.30."
+    ]
   },
   {
     "id": "b4-39",
@@ -1158,7 +1354,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "Jam 4 dibaca よじ, bukan よんじ."
+    "explain": "Jam 4 dibaca よじ, bukan よんじ.",
+    "quickAnswer": "Jam 4 dibaca よじ, bukan よんじ.",
+    "optionExplains": [
+      "SALAH: しじ bukan bacaan jam 4.",
+      "BENAR: 4時[よじ] dibaca よじ.",
+      "SALAH: よんじ salah untuk jam.",
+      "SALAH: よんじか tidak ada; か bukan bagian bacaan jam."
+    ]
   },
   {
     "id": "b4-40",
@@ -1187,7 +1390,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "Jam 7 dibaca しちじ."
+    "explain": "Jam 7 dibaca しちじ.",
+    "quickAnswer": "Jam 7 dibaca しちじ.",
+    "optionExplains": [
+      "SALAH: ななじか tidak ada.",
+      "SALAH: ひちじ tidak ada.",
+      "BENAR: 7時[しちじ] dibaca しちじ.",
+      "SALAH: ななじ bukan bacaan baku untuk jam."
+    ]
   },
   {
     "id": "b4-41",
@@ -1216,7 +1426,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "Jam 9 dibaca くじ, bukan きゅうじ."
+    "explain": "Jam 9 dibaca くじ, bukan きゅうじ.",
+    "quickAnswer": "Jam 9 dibaca くじ, bukan きゅうじ.",
+    "optionExplains": [
+      "SALAH: きゅうじ bukan bacaan baku jam 9.",
+      "BENAR: 9時[くじ] dibaca くじ.",
+      "SALAH: きゅじ tidak ada.",
+      "SALAH: ここのじ tidak ada."
+    ]
   },
   {
     "id": "b4-42",
@@ -1245,7 +1462,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "1 menit dibaca いっぷん."
+    "explain": "1 menit dibaca いっぷん.",
+    "quickAnswer": "1 menit dibaca いっぷん.",
+    "optionExplains": [
+      "SALAH: いちぷん salah; memakai bunyi rangkap っ.",
+      "BENAR: 1分[いっぷん] dibaca いっぷん.",
+      "SALAH: いちぶん berarti 'satu bagian'.",
+      "SALAH: いちふん tidak ada."
+    ]
   },
   {
     "id": "b4-43",
@@ -1274,7 +1498,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "6 menit dibaca ろっぷん."
+    "explain": "6 menit dibaca ろっぷん.",
+    "quickAnswer": "6 menit dibaca ろっぷん.",
+    "optionExplains": [
+      "SALAH: ろっふん salah; setelah っ menjadi ぷ.",
+      "SALAH: ろくふん tidak memakai bunyi rangkap っ.",
+      "BENAR: 6分[ろっぷん] dibaca ろっぷん.",
+      "SALAH: ろくぷん salah."
+    ]
   },
   {
     "id": "b4-44",
@@ -1303,7 +1534,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "10 menit dibaca じゅっぷん."
+    "explain": "10 menit dibaca じゅっぷん.",
+    "quickAnswer": "10 menit dibaca じゅっぷん.",
+    "optionExplains": [
+      "SALAH: じゅうぷん tidak memakai bunyi rangkap っ.",
+      "BENAR: 10分[じゅっぷん] dibaca じゅっぷん.",
+      "SALAH: じゅうぶん berarti 'cukup'.",
+      "SALAH: じゅうふん tidak memakai ぷ."
+    ]
   },
   {
     "id": "b4-45",
@@ -1332,7 +1570,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena jawabannya 6じに, pertanyaannya memakai なんじに."
+    "explain": "Karena jawabannya 6じに, pertanyaannya memakai なんじに.",
+    "quickAnswer": "Karena jawabannya 6じに, pertanyaannya memakai なんじに.",
+    "optionExplains": [
+      "BENAR: なんじに menanyakan 'jam berapa (melakukan)'.",
+      "SALAH: なんぷん menanyakan menit.",
+      "SALAH: なんじ tanpa に tidak cocok dengan jawaban 6じに.",
+      "SALAH: いつ menanyakan tanggal/hari, bukan jam."
+    ]
   },
   {
     "id": "b4-46",
@@ -1361,7 +1606,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 1,
-    "explain": "Rentang waktu memakai から (dari) dan まで (sampai)."
+    "explain": "Rentang waktu memakai から (dari) dan まで (sampai).",
+    "quickAnswer": "Rentang waktu memakai から (dari) dan まで (sampai).",
+    "optionExplains": [
+      "SALAH: と・も tidak menyatakan rentang.",
+      "BENAR: 7じから 9じまで = 'dari jam 7 sampai jam 9'.",
+      "SALAH: に・で tidak menyatakan rentang.",
+      "SALAH: urutannya terbalik; まで・から bukan pola rentang."
+    ]
   },
   {
     "id": "b4-47",
@@ -1390,7 +1642,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "8 menit dibaca はっぷん (happun), memakai bunyi rangkap っ + ぷん."
+    "explain": "8 menit dibaca はっぷん (happun), memakai bunyi rangkap っ + ぷん.",
+    "quickAnswer": "8 menit dibaca はっぷん.",
+    "optionExplains": [
+      "SALAH: はちふん tidak memakai bunyi rangkap っ.",
+      "SALAH: はっふん salah; setelah っ menjadi ぷ.",
+      "BENAR: 8分[はっぷん] dibaca はっぷん.",
+      "SALAH: はちぷん salah."
+    ]
   },
   {
     "id": "b4-48",
@@ -1419,7 +1678,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 3,
-    "explain": "3 menit dibaca さんぷん (sanpun), berubah menjadi 'p' setelah ん."
+    "explain": "3 menit dibaca さんぷん (sanpun), berubah menjadi 'p' setelah ん.",
+    "quickAnswer": "3 menit dibaca さんぷん.",
+    "optionExplains": [
+      "SALAH: さんふん salah; setelah ん menjadi ぷ.",
+      "SALAH: さんぶん berarti 'tiga bagian'.",
+      "SALAH: さっぷん salah; 3 dibaca さん, bukan さっ.",
+      "BENAR: 3分[さんぷん] dibaca さんぷん."
+    ]
   },
   {
     "id": "b4-49",
@@ -1448,7 +1714,14 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 0,
-    "explain": "Pertanyaannya lampau, jadi jawaban negatifnya ～ませんでした."
+    "explain": "Pertanyaannya lampau, jadi jawaban negatifnya ～ませんでした.",
+    "quickAnswer": "Pertanyaannya lampau, jadi jawaban negatifnya ～ませんでした.",
+    "optionExplains": [
+      "BENAR: べんきょうしませんでした = 'tidak belajar' (lampau).",
+      "SALAH: べんきょうしません negatif non-lampau.",
+      "SALAH: べんきょうします positif non-lampau.",
+      "SALAH: べんきょうしました positif lampau."
+    ]
   },
   {
     "id": "b4-50",
@@ -1477,6 +1750,13 @@ window.MNN_BANK[4] = [
       }
     ],
     "answer": 2,
-    "explain": "まいあさ = setiap pagi; 6じに おきます = bangun jam 6."
+    "explain": "まいあさ = setiap pagi; 6じに おきます = bangun jam 6.",
+    "quickAnswer": "まいあさ = setiap pagi; 6じに おきます = bangun jam 6.",
+    "optionExplains": [
+      "SALAH: きのう berarti kemarin, bukan まいあさ.",
+      "SALAH: おきます positif, bukan negatif.",
+      "BENAR: 'Saya setiap pagi bangun jam 6.'.",
+      "SALAH: おきます berarti bangun, bukan tidur."
+    ]
   }
 ];
