@@ -743,6 +743,134 @@ const DATA = {
       "SALAH: kalimatnya できません (tidak bisa), bukan 'bisa'.",
       "BENAR: ada tempat parkir di sebelah gedung, tetapi setelah pukul 10 tidak bisa memarkir."
     ]
+  },
+
+  // ===== Kosakata Bab 23 (14 soal) =====
+  "b23-05": {
+    qa: "おゆ berarti air panas (sedangkan みず air biasa/dingin).",
+    oe: [
+      "BENAR: おゆ berarti air panas.",
+      "SALAH: 'air dingin/biasa' adalah みず (atau つめたい みず).",
+      "SALAH: 'suara keras' adalah おおきい おと, bukan おゆ.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan おゆ."
+    ]
+  },
+  "b23-06": {
+    qa: "こうさてん berarti perempatan / persimpangan jalan.",
+    oe: [
+      "SALAH: 'jembatan' adalah はし, bukan こうさてん.",
+      "BENAR: こうさてん berarti perempatan / persimpangan jalan.",
+      "SALAH: 'tempat parkir' adalah ちゅうしゃじょう, bukan こうさてん.",
+      "SALAH: 'lampu lalu lintas' adalah しんごう, bukan こうさてん."
+    ]
+  },
+  "b23-07": {
+    qa: "しんごう berarti lampu lalu lintas.",
+    oe: [
+      "SALAH: かど berarti sudut atau tikungan jalan, bukan lampu lalu lintas.",
+      "SALAH: たてもの berarti gedung/bangunan.",
+      "BENAR: しんごう berarti lampu lalu lintas.",
+      "SALAH: ちゅうしゃじょう berarti tempat parkir."
+    ]
+  },
+  "b23-08": {
+    qa: "かど berarti sudut atau tikungan jalan.",
+    oe: [
+      "SALAH: はし berarti jembatan (atau sumpit), bukan sudut tikungan.",
+      "SALAH: みち berarti jalan atau rute.",
+      "SALAH: おと berarti bunyi atau suara.",
+      "BENAR: かど berarti sudut atau tikungan."
+    ]
+  },
+  "b23-09": {
+    qa: "きかい = mesin, こしょうします = rusak/mengalami kerusakan.",
+    oe: [
+      "BENAR: きかいが こしょうしました berarti mesinnya rusak.",
+      "SALAH: 'bergerak cepat' adalah はやく うごきます, bukan こしょうしました.",
+      "SALAH: 'mengeluarkan suara' memakai おとが します / でます, bukan こしょうしました.",
+      "SALAH: 'sudah diganti' memakai かえました, bukan こしょうしました."
+    ]
+  },
+  "b23-10": {
+    qa: "おと berarti bunyi atau suara (benda/mesin).",
+    oe: [
+      "SALAH: 'ukuran' adalah サイズ, bukan おと.",
+      "BENAR: おと berarti bunyi atau suara.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan おと.",
+      "SALAH: 'tombol putar' adalah つまみ, bukan おと."
+    ]
+  },
+  "b23-11": {
+    qa: "つまみ berarti kenop atau tombol putar pada alat elektronik/mesin.",
+    oe: [
+      "SALAH: 'gedung tinggi' adalah たかい たてもの, bukan つまみ.",
+      "SALAH: 'jembatan penyeberangan' adalah はし / ほどうきょう, bukan つまみ.",
+      "BENAR: つまみ berarti kenop atau tombol putar.",
+      "SALAH: 'kartu registrasi' adalah とうろくカード / カード, bukan つまみ."
+    ]
+  },
+  "b23-12": {
+    qa: "ちゅうしゃじょう berarti tempat parkir.",
+    oe: [
+      "SALAH: でんきや berarti toko elektronik atau teknisinya.",
+      "SALAH: こうさてん berarti perempatan jalan.",
+      "SALAH: たてもの berarti bangunan/gedung.",
+      "BENAR: ちゅうしゃじょう berarti tempat parkir."
+    ]
+  },
+  "b23-13": {
+    qa: "わたります berarti menyeberang (jembatan/jalan).",
+    oe: [
+      "BENAR: わたります berarti menyeberang.",
+      "SALAH: あるきます berarti berjalan kaki, bukan menyeberang.",
+      "SALAH: まがります berarti berbelok, bukan menyeberang.",
+      "SALAH: うごきます berarti bergerak atau mesin berfungsi."
+    ]
+  },
+  "b23-14": {
+    qa: "ひだり berarti kiri (lawan dari みぎ = kanan).",
+    oe: [
+      "SALAH: みぎ berarti kanan, kebalikan dari kiri.",
+      "BENAR: ひだり berarti kiri.",
+      "SALAH: まっすぐ berarti lurus terus.",
+      "SALAH: となり berarti di sebelah."
+    ]
+  },
+  "b23-80": {
+    qa: "でんきや berarti toko elektronik sekaligus teknisi/petugas perbaikannya.",
+    oe: [
+      "SALAH: dokter spesialis disebut いしゃ, bukan でんきや.",
+      "SALAH: petugas stasiun disebut えきいん, bukan でんきや.",
+      "SALAH: sopir taksi disebut タクシーの うんてんしゅ, bukan でんきや.",
+      "BENAR: でんきや berarti toko elektronik atau teknisinya yang dipanggil saat TV rusak."
+    ]
+  },
+  "b23-81": {
+    qa: "ひっこしします berarti pindah rumah atau pindah tempat tinggal.",
+    oe: [
+      "BENAR: ひっこしします berarti pindah rumah / pindah tempat tinggal.",
+      "SALAH: 'membersihkan ruangan' adalah そうじします, bukan ひっこしします.",
+      "SALAH: 'membayar uang sewa' adalah やちんを はらいます, bukan ひっこしします.",
+      "SALAH: 'melihat-lihat gedung' adalah たてものを みます / けんがくします."
+    ]
+  },
+  "b23-83": {
+    qa: "とけいが うごきません berarti jamnya tidak bergerak / mati.",
+    oe: [
+      "SALAH: 'berbunyi keras' adalah おおきい おとが します, bukan うごきません.",
+      "BENAR: うごきません pada jam berarti jarumnya tidak bergerak (mati).",
+      "SALAH: 'terjatuh' memakai おちます, bukan うごきません.",
+      "SALAH: tidak ada kata サイズ (ukuran) maupun ちいさい (kecil) di sini."
+    ]
+  },
+  "b23-84": {
+    qa: "なんかいも berarti berkali-kali atau berulang kali.",
+    oe: [
+      "BENAR: なんかいも berarti berkali-kali / berulang kali.",
+      "SALAH: 'sebentar lagi' adalah もうすぐ, bukan なんかいも.",
+      "SALAH: 'sama sekali tidak' adalah ぜんぜん / いちども + negatif.",
+      "SALAH: 'kira-kira sekali' bukan makna penegas も pada なんかいも."
+    ]
   }
 };
 
@@ -757,10 +885,6 @@ for (const [id, entry] of Object.entries(DATA)) {
   const q = byId.get(id);
   if (!q) {
     problems.push(`${id}: id tidak ditemukan di bab-23.json`);
-    continue;
-  }
-  if (q.badge.includes("Kosakata")) {
-    problems.push(`${id}: soal kosakata tidak boleh disentuh`);
     continue;
   }
   if (!Array.isArray(q.options) || q.options.length !== 4) {

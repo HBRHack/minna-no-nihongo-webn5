@@ -172,7 +172,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "おゆ (お湯[ゆ]) berarti air panas, berbeda dengan みず yang berarti air biasa/dingin."
+    "explain": "おゆ (お湯[ゆ]) berarti air panas, berbeda dengan みず yang berarti air biasa/dingin.",
+    "quickAnswer": "おゆ berarti air panas (sedangkan みず air biasa/dingin).",
+    "optionExplains": [
+      "BENAR: おゆ berarti air panas.",
+      "SALAH: 'air dingin/biasa' adalah みず (atau つめたい みず).",
+      "SALAH: 'suara keras' adalah おおきい おと, bukan おゆ.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan おゆ."
+    ]
   },
   {
     "id": "b23-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 1,
-    "explain": "こうさてん (交差点[こうさてん]) berarti perempatan/persimpangan jalan. しんごう adalah lampu lalu lintas, はし adalah jembatan."
+    "explain": "こうさてん (交差点[こうさてん]) berarti perempatan/persimpangan jalan. しんごう adalah lampu lalu lintas, はし adalah jembatan.",
+    "quickAnswer": "こうさてん berarti perempatan / persimpangan jalan.",
+    "optionExplains": [
+      "SALAH: 'jembatan' adalah はし, bukan こうさてん.",
+      "BENAR: こうさてん berarti perempatan / persimpangan jalan.",
+      "SALAH: 'tempat parkir' adalah ちゅうしゃじょう, bukan こうさてん.",
+      "SALAH: 'lampu lalu lintas' adalah しんごう, bukan こうさてん."
+    ]
   },
   {
     "id": "b23-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 2,
-    "explain": "しんごう (信号[しんごう]) berarti lampu lalu lintas. かど = sudut tikungan, たてもの = bangunan, ちゅうしゃじょう = tempat parkir."
+    "explain": "しんごう (信号[しんごう]) berarti lampu lalu lintas. かど = sudut tikungan, たてもの = bangunan, ちゅうしゃじょう = tempat parkir.",
+    "quickAnswer": "しんごう berarti lampu lalu lintas.",
+    "optionExplains": [
+      "SALAH: かど berarti sudut atau tikungan jalan, bukan lampu lalu lintas.",
+      "SALAH: たてもの berarti gedung/bangunan.",
+      "BENAR: しんごう berarti lampu lalu lintas.",
+      "SALAH: ちゅうしゃじょう berarti tempat parkir."
+    ]
   },
   {
     "id": "b23-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 3,
-    "explain": "かど (角[かど]) berarti sudut atau tikungan jalan. はし = jembatan, みち = jalan, おと = suara/bunyi."
+    "explain": "かど (角[かど]) berarti sudut atau tikungan jalan. はし = jembatan, みち = jalan, おと = suara/bunyi.",
+    "quickAnswer": "かど berarti sudut atau tikungan jalan.",
+    "optionExplains": [
+      "SALAH: はし berarti jembatan (atau sumpit), bukan sudut tikungan.",
+      "SALAH: みち berarti jalan atau rute.",
+      "SALAH: おと berarti bunyi atau suara.",
+      "BENAR: かど berarti sudut atau tikungan."
+    ]
   },
   {
     "id": "b23-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "きかい berarti mesin, dan こしょうします (故障[こしょう]します) berarti rusak atau mengalami kerusakan."
+    "explain": "きかい berarti mesin, dan こしょうします (故障[こしょう]します) berarti rusak atau mengalami kerusakan.",
+    "quickAnswer": "きかい = mesin, こしょうします = rusak/mengalami kerusakan.",
+    "optionExplains": [
+      "BENAR: きかいが こしょうしました berarti mesinnya rusak.",
+      "SALAH: 'bergerak cepat' adalah はやく うごきます, bukan こしょうしました.",
+      "SALAH: 'mengeluarkan suara' memakai おとが します / でます, bukan こしょうしました.",
+      "SALAH: 'sudah diganti' memakai かえました, bukan こしょうしました."
+    ]
   },
   {
     "id": "b23-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 1,
-    "explain": "おと (音[おと]) berarti bunyi atau suara (benda/mesin/musik)."
+    "explain": "おと (音[おと]) berarti bunyi atau suara (benda/mesin/musik).",
+    "quickAnswer": "おと berarti bunyi atau suara (benda/mesin).",
+    "optionExplains": [
+      "SALAH: 'ukuran' adalah サイズ, bukan おと.",
+      "BENAR: おと berarti bunyi atau suara.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan おと.",
+      "SALAH: 'tombol putar' adalah つまみ, bukan おと."
+    ]
   },
   {
     "id": "b23-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 2,
-    "explain": "つまみ adalah kenop atau tombol yang diputar pada mesin atau alat elektronik."
+    "explain": "つまみ adalah kenop atau tombol yang diputar pada mesin atau alat elektronik.",
+    "quickAnswer": "つまみ berarti kenop atau tombol putar pada alat elektronik/mesin.",
+    "optionExplains": [
+      "SALAH: 'gedung tinggi' adalah たかい たてもの, bukan つまみ.",
+      "SALAH: 'jembatan penyeberangan' adalah はし / ほどうきょう, bukan つまみ.",
+      "BENAR: つまみ berarti kenop atau tombol putar.",
+      "SALAH: 'kartu registrasi' adalah とうろくカード / カード, bukan つまみ."
+    ]
   },
   {
     "id": "b23-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 3,
-    "explain": "ちゅうしゃじょう (駐車場[ちゅうしゃじょう]) berarti tempat parkir. でんきや = toko elektronik."
+    "explain": "ちゅうしゃじょう (駐車場[ちゅうしゃじょう]) berarti tempat parkir. でんきや = toko elektronik.",
+    "quickAnswer": "ちゅうしゃじょう berarti tempat parkir.",
+    "optionExplains": [
+      "SALAH: でんきや berarti toko elektronik atau teknisinya.",
+      "SALAH: こうさてん berarti perempatan jalan.",
+      "SALAH: たてもの berarti bangunan/gedung.",
+      "BENAR: ちゅうしゃじょう berarti tempat parkir."
+    ]
   },
   {
     "id": "b23-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "わたります (渡[わた]ります) berarti menyeberang. あるきます = berjalan kaki, まがります = berbelok, うごきます = bergerak/berfungsi."
+    "explain": "わたります (渡[わた]ります) berarti menyeberang. あるきます = berjalan kaki, まがります = berbelok, うごきます = bergerak/berfungsi.",
+    "quickAnswer": "わたります berarti menyeberang (jembatan/jalan).",
+    "optionExplains": [
+      "BENAR: わたります berarti menyeberang.",
+      "SALAH: あるきます berarti berjalan kaki, bukan menyeberang.",
+      "SALAH: まがります berarti berbelok, bukan menyeberang.",
+      "SALAH: うごきます berarti bergerak atau mesin berfungsi."
+    ]
   },
   {
     "id": "b23-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 1,
-    "explain": "ひだり berarti kiri, sedangkan みぎ berarti kanan, dan まっすぐ berarti lurus."
+    "explain": "ひだり berarti kiri, sedangkan みぎ berarti kanan, dan まっすぐ berarti lurus.",
+    "quickAnswer": "ひだり berarti kiri (lawan dari みぎ = kanan).",
+    "optionExplains": [
+      "SALAH: みぎ berarti kanan, kebalikan dari kiri.",
+      "BENAR: ひだり berarti kiri.",
+      "SALAH: まっすぐ berarti lurus terus.",
+      "SALAH: となり berarti di sebelah."
+    ]
   },
   {
     "id": "b23-15",
@@ -2802,7 +2872,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 3,
-    "explain": "～や merujuk pada toko atau pemilik/pekerja toko tersebut. でんきや berarti toko elektronik atau teknisi/tukang listriknya."
+    "explain": "～や merujuk pada toko atau pemilik/pekerja toko tersebut. でんきや berarti toko elektronik atau teknisi/tukang listriknya.",
+    "quickAnswer": "でんきや berarti toko elektronik sekaligus teknisi/petugas perbaikannya.",
+    "optionExplains": [
+      "SALAH: dokter spesialis disebut いしゃ, bukan でんきや.",
+      "SALAH: petugas stasiun disebut えきいん, bukan でんきや.",
+      "SALAH: sopir taksi disebut タクシーの うんてんしゅ, bukan でんきや.",
+      "BENAR: でんきや berarti toko elektronik atau teknisinya yang dipanggil saat TV rusak."
+    ]
   },
   {
     "id": "b23-81",
@@ -2831,7 +2908,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "ひっこしします (引[ひ]っ越[こ]しします) berarti pindah rumah atau pindah tempat tinggal."
+    "explain": "ひっこしします (引[ひ]っ越[こ]しします) berarti pindah rumah atau pindah tempat tinggal.",
+    "quickAnswer": "ひっこしします berarti pindah rumah atau pindah tempat tinggal.",
+    "optionExplains": [
+      "BENAR: ひっこしします berarti pindah rumah / pindah tempat tinggal.",
+      "SALAH: 'membersihkan ruangan' adalah そうじします, bukan ひっこしします.",
+      "SALAH: 'membayar uang sewa' adalah やちんを はらいます, bukan ひっこしします.",
+      "SALAH: 'melihat-lihat gedung' adalah たてものを みます / けんがくします."
+    ]
   },
   {
     "id": "b23-82",
@@ -2896,7 +2980,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 1,
-    "explain": "うごきます untuk jam atau mesin berarti bergerak / berjalan / berfungsi, jadi うごきません berarti mati atau tidak berfungsi."
+    "explain": "うごきます untuk jam atau mesin berarti bergerak / berjalan / berfungsi, jadi うごきません berarti mati atau tidak berfungsi.",
+    "quickAnswer": "とけいが うごきません berarti jamnya tidak bergerak / mati.",
+    "optionExplains": [
+      "SALAH: 'berbunyi keras' adalah おおきい おとが します, bukan うごきません.",
+      "BENAR: うごきません pada jam berarti jarumnya tidak bergerak (mati).",
+      "SALAH: 'terjatuh' memakai おちます, bukan うごきません.",
+      "SALAH: tidak ada kata サイズ (ukuran) maupun ちいさい (kecil) di sini."
+    ]
   },
   {
     "id": "b23-84",
@@ -2925,7 +3016,14 @@ window.MNN_BANK[23] = [
       }
     ],
     "answer": 0,
-    "explain": "なんかいも (何回[なんかい]も) berarti \"berkali-kali\" atau \"berulang kali\"."
+    "explain": "なんかいも (何回[なんかい]も) berarti \"berkali-kali\" atau \"berulang kali\".",
+    "quickAnswer": "なんかいも berarti berkali-kali atau berulang kali.",
+    "optionExplains": [
+      "BENAR: なんかいも berarti berkali-kali / berulang kali.",
+      "SALAH: 'sebentar lagi' adalah もうすぐ, bukan なんかいも.",
+      "SALAH: 'sama sekali tidak' adalah ぜんぜん / いちども + negatif.",
+      "SALAH: 'kira-kira sekali' bukan makna penegas も pada なんかいも."
+    ]
   },
   {
     "id": "b23-85",
