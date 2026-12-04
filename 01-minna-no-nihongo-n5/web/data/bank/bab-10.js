@@ -498,7 +498,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Posisi うえ diikuti に untuk menunjukkan tempat benda berada."
+    "explain": "Posisi うえ diikuti に untuk menunjukkan tempat benda berada.",
+    "quickAnswer": "Posisi うえ diikuti に untuk menyatakan tempat benda berada.",
+    "optionExplains": [
+      "BENAR: うえに あります menandai posisi dengan に.",
+      "SALAH: で dipakai untuk tempat tindakan, bukan keberadaan statis.",
+      "SALAH: を menandai objek tindakan, bukan posisi.",
+      "SALAH: と menghubungkan benda, bukan posisi."
+    ]
   },
   {
     "id": "b10-17",
@@ -527,7 +534,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Tempat keberadaan ditandai に, sedangkan が menandai いぬ."
+    "explain": "Tempat keberadaan ditandai に, sedangkan が menandai いぬ.",
+    "quickAnswer": "Tempat keberadaan anjing ditandai に, sedangkan が menandai いぬ.",
+    "optionExplains": [
+      "SALAH: が menandai いぬ, bukan tempat.",
+      "BENAR: にわに いぬが います menandai lokasi dengan に.",
+      "SALAH: を menandai objek tindakan, bukan lokasi.",
+      "SALAH: で dipakai untuk tempat tindakan, bukan keberadaan."
+    ]
   },
   {
     "id": "b10-18",
@@ -556,7 +570,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "います memakai に untuk lokasi keberadaan orang."
+    "explain": "います memakai に untuk lokasi keberadaan orang.",
+    "quickAnswer": "います memakai に untuk lokasi keberadaan orang.",
+    "optionExplains": [
+      "SALAH: へ menandai arah gerak, bukan lokasi keberadaan.",
+      "SALAH: を menandai objek tindakan, bukan lokasi.",
+      "BENAR: きょうしつに がくせいが います menandai lokasi dengan に.",
+      "SALAH: で dipakai untuk tempat tindakan, bukan keberadaan."
+    ]
   },
   {
     "id": "b10-19",
@@ -585,7 +606,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola なかに あります memakai に untuk lokasi."
+    "explain": "Pola なかに あります memakai に untuk lokasi.",
+    "quickAnswer": "Pola なかに あります memakai に untuk lokasi.",
+    "optionExplains": [
+      "BENAR: なかに あります menandai lokasi dengan に.",
+      "SALAH: の menghubungkan kata benda, bukan menandai lokasi.",
+      "SALAH: で dipakai untuk tempat tindakan, bukan keberadaan.",
+      "SALAH: を menandai objek tindakan, bukan lokasi."
+    ]
   },
   {
     "id": "b10-20",
@@ -722,7 +750,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Benda yang ada ditandai が: ベッドが あります."
+    "explain": "Benda yang ada ditandai が: ベッドが あります.",
+    "quickAnswer": "Benda yang ada ditandai が: ベッドが あります.",
+    "optionExplains": [
+      "SALAH: で menandai tempat tindakan, bukan subjek keberadaan.",
+      "SALAH: に menandai lokasi, bukan ベッド.",
+      "SALAH: を menandai objek tindakan, bukan subjek keberadaan.",
+      "BENAR: ベッドが あります menandai benda yang ada dengan が."
+    ]
   },
   {
     "id": "b10-24",
@@ -751,7 +786,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Subjek yang berada ditandai が: こどもが います."
+    "explain": "Subjek yang berada ditandai が: こどもが います.",
+    "quickAnswer": "Subjek yang berada ditandai が: こどもが います.",
+    "optionExplains": [
+      "SALAH: を menandai objek tindakan, bukan subjek keberadaan.",
+      "BENAR: こどもが います menandai orang yang ada dengan が.",
+      "SALAH: で menandai tempat tindakan, bukan subjek.",
+      "SALAH: に menandai lokasi, bukan こども."
+    ]
   },
   {
     "id": "b10-25",
@@ -780,7 +822,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Orang yang sudah menjadi topik ditandai は; lokasinya memakai に."
+    "explain": "Orang yang sudah menjadi topik ditandai は; lokasinya memakai に.",
+    "quickAnswer": "Orang yang menjadi topik ditandai は, sedangkan lokasinya memakai に.",
+    "optionExplains": [
+      "SALAH: へ menandai arah gerak, bukan topik.",
+      "BENAR: ミラーさんは menandai Miller sebagai topik.",
+      "SALAH: に menandai lokasi, bukan topik.",
+      "SALAH: を menandai objek tindakan, bukan topik."
+    ]
   },
   {
     "id": "b10-26",
@@ -809,7 +858,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Posisi まえ diikuti に untuk menyatakan tempat keberadaan."
+    "explain": "Posisi まえ diikuti に untuk menyatakan tempat keberadaan.",
+    "quickAnswer": "Posisi まえ diikuti に untuk menyatakan tempat keberadaan.",
+    "optionExplains": [
+      "BENAR: まえに あります menandai posisi dengan に.",
+      "SALAH: を menandai objek tindakan, bukan posisi.",
+      "SALAH: で dipakai untuk tempat tindakan, bukan keberadaan.",
+      "SALAH: が menandai ポスト, bukan posisi."
+    ]
   },
   {
     "id": "b10-27",
@@ -874,7 +930,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif います adalah いません, bukan ありません."
+    "explain": "Bentuk negatif います adalah いません, bukan ありません.",
+    "quickAnswer": "Bentuk negatif います adalah いません, bukan ありません.",
+    "optionExplains": [
+      "BENAR: いません adalah negatif います.",
+      "SALAH: いりません berarti 'tidak perlu', bukan negatif います.",
+      "SALAH: ありません adalah negatif あります untuk benda.",
+      "SALAH: います adalah bentuk positif."
+    ]
   },
   {
     "id": "b10-29",
@@ -903,7 +966,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Bentuk lampau sopan あります adalah ありました."
+    "explain": "Bentuk lampau sopan あります adalah ありました.",
+    "quickAnswer": "Bentuk lampau sopan あります adalah ありました.",
+    "optionExplains": [
+      "SALAH: あります adalah bentuk sekarang positif.",
+      "BENAR: ありました adalah lampau sopan あります.",
+      "SALAH: ありましょう adalah bentuk ajakan.",
+      "SALAH: ありません adalah negatif sekarang."
+    ]
   },
   {
     "id": "b10-30",
@@ -932,7 +1002,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau sopan います adalah いました."
+    "explain": "Bentuk lampau sopan います adalah いました.",
+    "quickAnswer": "Bentuk lampau sopan います adalah いました.",
+    "optionExplains": [
+      "SALAH: います adalah bentuk sekarang positif.",
+      "SALAH: いましょう adalah bentuk ajakan.",
+      "BENAR: いました adalah lampau sopan います.",
+      "SALAH: いません adalah negatif sekarang."
+    ]
   },
   {
     "id": "b10-31",
@@ -1033,7 +1110,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Pohon (き) adalah tumbuhan yang tidak bergerak, jadi memakai あります."
+    "explain": "Pohon (き) adalah tumbuhan yang tidak bergerak, jadi memakai あります.",
+    "quickAnswer": "き adalah tumbuhan yang tidak bergerak, jadi keberadaannya memakai あります.",
+    "optionExplains": [
+      "SALAH: いきます berarti 'pergi', bukan 'ada'.",
+      "SALAH: います untuk makhluk hidup, sedangkan き adalah tumbuhan.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "BENAR: きが あります dipakai untuk tumbuhan yang tidak bergerak."
+    ]
   },
   {
     "id": "b10-34",
@@ -1062,7 +1146,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "ねこ adalah hewan, jadi keberadaannya memakai います."
+    "explain": "ねこ adalah hewan, jadi keberadaannya memakai います.",
+    "quickAnswer": "ねこ adalah hewan, jadi keberadaannya memakai います.",
+    "optionExplains": [
+      "BENAR: ねこが います karena kucing adalah hewan.",
+      "SALAH: なります berarti 'menjadi', bukan 'ada'.",
+      "SALAH: あります untuk benda mati, bukan hewan.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-35",
@@ -1091,7 +1182,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "つくえの うえに berarti 'di atas meja'."
+    "explain": "つくえの うえに berarti 'di atas meja'.",
+    "quickAnswer": "つくえの うえに berarti 'di atas meja'.",
+    "optionExplains": [
+      "SALAH: 'di bawah' adalah した, bukan うえ.",
+      "SALAH: 'di dalam' adalah なか, bukan うえ.",
+      "BENAR: つくえの うえに berarti 'di atas meja'.",
+      "SALAH: 'di depan' adalah まえ, bukan うえ."
+    ]
   },
   {
     "id": "b10-36",
@@ -1120,7 +1218,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "いすの したに berarti 'di bawah kursi'."
+    "explain": "いすの したに berarti 'di bawah kursi'.",
+    "quickAnswer": "いすの したに berarti 'di bawah kursi'.",
+    "optionExplains": [
+      "BENAR: いすの したに berarti 'di bawah kursi'.",
+      "SALAH: 'di sebelah' adalah となり, bukan した.",
+      "SALAH: 'di belakang' adalah うしろ, bukan した.",
+      "SALAH: 'di atas' adalah うえ, bukan した."
+    ]
   },
   {
     "id": "b10-37",
@@ -1149,7 +1254,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "となりに berarti 'di sebelah'."
+    "explain": "となりに berarti 'di sebelah'.",
+    "quickAnswer": "となりに berarti 'di sebelah'.",
+    "optionExplains": [
+      "SALAH: 'di belakang' adalah うしろ, bukan となり.",
+      "SALAH: 'di dalam' adalah なか, bukan となり.",
+      "BENAR: となりに berarti 'di sebelah'.",
+      "SALAH: 'di depan' adalah まえ, bukan となり."
+    ]
   },
   {
     "id": "b10-38",
@@ -1178,7 +1290,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola 人[ひと] は 場所[ばしょ] に います menyatakan lokasi orang berada."
+    "explain": "Pola 人[ひと] は 場所[ばしょ] に います menyatakan lokasi orang berada.",
+    "quickAnswer": "Pola [orang] は [tempat] に います menyatakan lokasi orang berada.",
+    "optionExplains": [
+      "SALAH: 'pergi ke kantor' akan memakai いきます, bukan います.",
+      "SALAH: 'tidak ada' akan memakai いません, bukan います.",
+      "SALAH: subjeknya Miller, bukan kantornya.",
+      "BENAR: ミラーさんは じむしょに います berarti Miller ada di kantor."
+    ]
   },
   {
     "id": "b10-39",
@@ -1207,7 +1326,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "まえ berarti 'depan'; lawannya うしろ (belakang)."
+    "explain": "まえ berarti 'depan'; lawannya うしろ (belakang).",
+    "quickAnswer": "まえ berarti 'depan', jadi えきの まえに.",
+    "optionExplains": [
+      "SALAH: なか berarti 'dalam', bukan 'depan'.",
+      "SALAH: うしろ berarti 'belakang'.",
+      "SALAH: した berarti 'bawah'.",
+      "BENAR: まえ berarti 'depan', jadi えきの まえに."
+    ]
   },
   {
     "id": "b10-40",
@@ -1236,7 +1362,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "うしろ berarti 'belakang'; lawannya まえ (depan)."
+    "explain": "うしろ berarti 'belakang'; lawannya まえ (depan).",
+    "quickAnswer": "うしろ berarti 'belakang', jadi ビルの うしろに.",
+    "optionExplains": [
+      "SALAH: となり berarti 'sebelah'.",
+      "BENAR: うしろ berarti 'belakang', jadi ビルの うしろに.",
+      "SALAH: まえ berarti 'depan'.",
+      "SALAH: うえ berarti 'atas'."
+    ]
   },
   {
     "id": "b10-41",
@@ -1265,7 +1398,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "そと berarti 'luar'; lawannya なか (dalam)."
+    "explain": "そと berarti 'luar'; lawannya なか (dalam).",
+    "quickAnswer": "そと berarti 'luar', jadi うちの そとに.",
+    "optionExplains": [
+      "SALAH: した berarti 'bawah'.",
+      "SALAH: うえ berarti 'atas'.",
+      "SALAH: なか berarti 'dalam'.",
+      "BENAR: そと berarti 'luar', jadi うちの そとに."
+    ]
   },
   {
     "id": "b10-42",
@@ -1294,7 +1434,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "した berarti 'bawah'; lawannya うえ (atas)."
+    "explain": "した berarti 'bawah'; lawannya うえ (atas).",
+    "quickAnswer": "した berarti 'bawah', jadi テーブルの したに.",
+    "optionExplains": [
+      "BENAR: した berarti 'bawah', jadi テーブルの したに.",
+      "SALAH: うえ berarti 'atas'.",
+      "SALAH: となり berarti 'sebelah'.",
+      "SALAH: まえ berarti 'depan'."
+    ]
   },
   {
     "id": "b10-43",
@@ -1323,7 +1470,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "うえ berarti 'atas'; lawannya した (bawah)."
+    "explain": "うえ berarti 'atas'; lawannya した (bawah).",
+    "quickAnswer": "うえ berarti 'atas', jadi テーブルの うえに.",
+    "optionExplains": [
+      "SALAH: あいだ berarti 'antara'.",
+      "SALAH: そと berarti 'luar'.",
+      "SALAH: した berarti 'bawah'.",
+      "BENAR: うえ berarti 'atas', jadi テーブルの うえに."
+    ]
   },
   {
     "id": "b10-44",
@@ -1352,7 +1506,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "となり berarti 'sebelah / berdampingan'."
+    "explain": "となり berarti 'sebelah / berdampingan'.",
+    "quickAnswer": "となり berarti 'sebelah', jadi ゆうびんきょくの となりに.",
+    "optionExplains": [
+      "BENAR: となり berarti 'sebelah', jadi ゆうびんきょくの となりに.",
+      "SALAH: あいだ berarti 'antara'.",
+      "SALAH: そと berarti 'luar'.",
+      "SALAH: なか berarti 'dalam'."
+    ]
   },
   {
     "id": "b10-45",
@@ -1381,7 +1542,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "ちかく berarti 'dekat / sekitar', tidak harus berdampingan."
+    "explain": "ちかく berarti 'dekat / sekitar', tidak harus berdampingan.",
+    "quickAnswer": "ちかく berarti 'dekat atau sekitar', tidak harus berdampingan.",
+    "optionExplains": [
+      "SALAH: となり berarti 'sebelah', lebih sempit dari 'dekat'.",
+      "BENAR: ちかく berarti 'dekat atau sekitar'.",
+      "SALAH: あいだ berarti 'antara'.",
+      "SALAH: みぎ berarti 'kanan'."
+    ]
   },
   {
     "id": "b10-46",
@@ -1446,7 +1614,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "でんわ adalah benda mati, jadi jawabannya あります."
+    "explain": "でんわ adalah benda mati, jadi jawabannya あります.",
+    "quickAnswer": "でんわ adalah benda mati, jadi jawabannya あります.",
+    "optionExplains": [
+      "SALAH: なります berarti 'menjadi', bukan 'ada'.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "SALAH: います untuk makhluk hidup, sedangkan でんわ benda mati.",
+      "BENAR: でんわは つくえの うえに あります."
+    ]
   },
   {
     "id": "b10-48",
@@ -1475,7 +1650,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Pertanyaan memakai います, jadi jawabannya juga います."
+    "explain": "Pertanyaan memakai います, jadi jawabannya juga います.",
+    "quickAnswer": "Pertanyaan memakai います, jadi jawabannya juga います.",
+    "optionExplains": [
+      "SALAH: いきます berarti 'pergi', bukan 'ada'.",
+      "BENAR: います menjawab pertanyaan yang memakai います.",
+      "SALAH: あります untuk benda mati, bukan orang.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-49",
@@ -1750,7 +1932,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "Acara atau kegiatan seperti しけん (ujian) memakai あります."
+    "explain": "Acara atau kegiatan seperti しけん (ujian) memakai あります.",
+    "quickAnswer": "Acara seperti しけん memakai あります.",
+    "optionExplains": [
+      "SALAH: います untuk makhluk hidup, bukan ujian.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'.",
+      "BENAR: しけんが あります berarti ada ujian.",
+      "SALAH: きます berarti 'datang', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-58",
@@ -1779,7 +1968,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "ようじ (urusan) dan やくそく (janji) memakai あります."
+    "explain": "ようじ (urusan) dan やくそく (janji) memakai あります.",
+    "quickAnswer": "ようじ (urusan) memakai あります.",
+    "optionExplains": [
+      "SALAH: います untuk makhluk hidup, bukan ようじ.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "SALAH: みます berarti 'melihat', bukan 'ada'.",
+      "BENAR: ようじが あります berarti ada urusan."
+    ]
   },
   {
     "id": "b10-59",
@@ -1808,7 +2004,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "パンダ adalah hewan (makhluk hidup), jadi memakai います."
+    "explain": "パンダ adalah hewan (makhluk hidup), jadi memakai います.",
+    "quickAnswer": "パンダ adalah hewan, jadi memakai います.",
+    "optionExplains": [
+      "BENAR: パンダが います karena panda adalah hewan.",
+      "SALAH: あります untuk benda mati, bukan hewan.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-60",
@@ -1837,7 +2040,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "ぞう (gajah) adalah hewan sehingga keberadaannya memakai います."
+    "explain": "ぞう (gajah) adalah hewan sehingga keberadaannya memakai います.",
+    "quickAnswer": "ぞう adalah hewan, jadi keberadaannya memakai います.",
+    "optionExplains": [
+      "SALAH: あります untuk benda mati, bukan gajah.",
+      "BENAR: ぞうが います karena gajah adalah hewan.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'.",
+      "SALAH: きます berarti 'datang', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-61",
@@ -1866,7 +2076,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "おんなの ひと adalah manusia, jadi memakai います."
+    "explain": "おんなの ひと adalah manusia, jadi memakai います.",
+    "quickAnswer": "おんなの ひと adalah manusia, jadi memakai います.",
+    "optionExplains": [
+      "SALAH: あります untuk benda mati, bukan orang.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "BENAR: おんなの ひとが います karena orang memakai います.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-62",
@@ -1895,7 +2112,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "おとこの こ adalah anak laki-laki (manusia), sehingga bentuk positifnya います."
+    "explain": "おとこの こ adalah anak laki-laki (manusia), sehingga bentuk positifnya います.",
+    "quickAnswer": "おとこの こ adalah anak laki-laki, jadi bentuk positifnya います.",
+    "optionExplains": [
+      "SALAH: あります untuk benda mati, bukan orang.",
+      "SALAH: いません negatif, sedangkan kalimat positif.",
+      "SALAH: ありません untuk benda dan negatif.",
+      "BENAR: おとこの こが います karena anak laki-laki adalah manusia."
+    ]
   },
   {
     "id": "b10-63",
@@ -1924,7 +2148,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "スイッチ (sakelar) adalah benda mati, jadi memakai あります."
+    "explain": "スイッチ (sakelar) adalah benda mati, jadi memakai あります.",
+    "quickAnswer": "スイッチ adalah benda mati, jadi memakai あります.",
+    "optionExplains": [
+      "BENAR: スイッチが あります karena sakelar benda mati.",
+      "SALAH: います untuk makhluk hidup, bukan sakelar.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-64",
@@ -1953,7 +2184,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Tumbuhan seperti さくら tidak bergerak sendiri, jadi memakai あります."
+    "explain": "Tumbuhan seperti さくら tidak bergerak sendiri, jadi memakai あります.",
+    "quickAnswer": "さくら adalah tumbuhan, jadi keberadaannya memakai あります.",
+    "optionExplains": [
+      "SALAH: います untuk makhluk hidup, bukan tumbuhan.",
+      "BENAR: さくらが あります karena tumbuhan memakai あります.",
+      "SALAH: いきます berarti 'pergi', bukan 'ada'.",
+      "SALAH: します berarti 'melakukan', bukan 'ada'."
+    ]
   },
   {
     "id": "b10-65",
@@ -1982,7 +2220,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "きのう menunjukkan lampau dan だれも mewajibkan bentuk negatif, jadi いませんでした."
+    "explain": "きのう menunjukkan lampau dan だれも mewajibkan bentuk negatif, jadi いませんでした.",
+    "quickAnswer": "きのう dan だれも menuntut bentuk lampau negatif いませんでした.",
+    "optionExplains": [
+      "SALAH: ありませんでした untuk benda, bukan orang.",
+      "SALAH: いません adalah negatif sekarang, bukan lampau.",
+      "BENAR: いませんでした adalah lampau negatif います.",
+      "SALAH: いました adalah lampau positif, bertentangan dengan だれも."
+    ]
   },
   {
     "id": "b10-66",
@@ -2011,7 +2256,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "きのう dan なにも membentuk kalimat lampau negatif benda: ありませんでした."
+    "explain": "きのう dan なにも membentuk kalimat lampau negatif benda: ありませんでした.",
+    "quickAnswer": "きのう dan なにも menuntut lampau negatif benda ありませんでした.",
+    "optionExplains": [
+      "SALAH: いませんでした untuk orang, bukan benda.",
+      "SALAH: ありました adalah lampau positif, bertentangan dengan なにも.",
+      "SALAH: ありません adalah negatif sekarang, bukan lampau.",
+      "BENAR: ありませんでした adalah lampau negatif あります."
+    ]
   },
   {
     "id": "b10-67",
@@ -2040,7 +2292,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "けさ (tadi pagi) menandai lampau dan てがみ adalah benda mati, jadi ありました."
+    "explain": "けさ (tadi pagi) menandai lampau dan てがみ adalah benda mati, jadi ありました.",
+    "quickAnswer": "けさ menandai lampau dan てがみ adalah benda, jadi ありました.",
+    "optionExplains": [
+      "BENAR: ありました adalah lampau あります untuk benda.",
+      "SALAH: いました untuk makhluk hidup, bukan surat.",
+      "SALAH: あります adalah bentuk sekarang, bukan lampau.",
+      "SALAH: いませんでした untuk orang dan negatif."
+    ]
   },
   {
     "id": "b10-68",
@@ -2069,7 +2328,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "せんせい adalah orang dan きのう menandai waktu lampau, sehingga dipakai いました."
+    "explain": "せんせい adalah orang dan きのう menandai waktu lampau, sehingga dipakai いました.",
+    "quickAnswer": "せんせい adalah orang dan きのう menandai lampau, jadi いました.",
+    "optionExplains": [
+      "SALAH: ありました untuk benda, bukan orang.",
+      "BENAR: いました adalah lampau います untuk orang.",
+      "SALAH: います adalah bentuk sekarang, bukan lampau.",
+      "SALAH: あります untuk benda dan bukan lampau."
+    ]
   },
   {
     "id": "b10-69",
@@ -2098,7 +2364,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "みぎ berarti kanan; lawannya ひだり (kiri)."
+    "explain": "みぎ berarti kanan; lawannya ひだり (kiri).",
+    "quickAnswer": "みぎ berarti 'kanan', jadi ほんやの みぎに.",
+    "optionExplains": [
+      "SALAH: ひだり berarti 'kiri'.",
+      "SALAH: あいだ berarti 'antara'.",
+      "BENAR: みぎ berarti 'kanan', jadi ほんやの みぎに.",
+      "SALAH: なか berarti 'dalam'."
+    ]
   },
   {
     "id": "b10-70",
@@ -2127,7 +2400,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "ひだり berarti kiri; lawannya みぎ (kanan)."
+    "explain": "ひだり berarti kiri; lawannya みぎ (kanan).",
+    "quickAnswer": "ひだり berarti 'kiri', jadi まどの ひだりに.",
+    "optionExplains": [
+      "SALAH: みぎ berarti 'kanan'.",
+      "SALAH: うえ berarti 'atas'.",
+      "SALAH: そと berarti 'luar'.",
+      "BENAR: ひだり berarti 'kiri', jadi まどの ひだりに."
+    ]
   },
   {
     "id": "b10-71",
@@ -2156,7 +2436,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola A と B の あいだに menyatakan posisi di antara dua benda."
+    "explain": "Pola A と B の あいだに menyatakan posisi di antara dua benda.",
+    "quickAnswer": "Pola A と B の あいだに berarti 'di antara A dan B'.",
+    "optionExplains": [
+      "BENAR: A と B の あいだに berarti 'di antara A dan B'.",
+      "SALAH: となり berarti 'sebelah', bukan 'antara'.",
+      "SALAH: なか berarti 'dalam'.",
+      "SALAH: うえ berarti 'atas'."
+    ]
   },
   {
     "id": "b10-72",
@@ -2185,7 +2472,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "なか berarti dalam; lawannya そと (luar)."
+    "explain": "なか berarti dalam; lawannya そと (luar).",
+    "quickAnswer": "なか berarti 'dalam', jadi かばんの なかに.",
+    "optionExplains": [
+      "SALAH: そと berarti 'luar'.",
+      "BENAR: なか berarti 'dalam', jadi かばんの なかに.",
+      "SALAH: うしろ berarti 'belakang'.",
+      "SALAH: となり berarti 'sebelah'."
+    ]
   },
   {
     "id": "b10-73",
@@ -2214,7 +2508,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "おく berarti bagian dalam atau bagian belakang suatu ruangan atau toko."
+    "explain": "おく berarti bagian dalam atau bagian belakang suatu ruangan atau toko.",
+    "quickAnswer": "おく berarti bagian dalam atau bagian belakang ruangan atau toko.",
+    "optionExplains": [
+      "SALAH: あいだ berarti 'antara'.",
+      "SALAH: うえ berarti 'atas'.",
+      "BENAR: おく berarti 'bagian dalam atau belakang ruangan'.",
+      "SALAH: した berarti 'bawah'."
+    ]
   },
   {
     "id": "b10-74",
@@ -2243,7 +2544,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "いちばん うえ berarti paling atas; lawannya いちばん した (paling bawah)."
+    "explain": "いちばん うえ berarti paling atas; lawannya いちばん した (paling bawah).",
+    "quickAnswer": "いちばん うえ berarti 'paling atas'.",
+    "optionExplains": [
+      "SALAH: いちばん した berarti 'paling bawah'.",
+      "SALAH: いちばん そと berarti 'paling luar'.",
+      "SALAH: いちばん あいだ bukan ungkapan lazim.",
+      "BENAR: いちばん うえ berarti 'paling atas'."
+    ]
   },
   {
     "id": "b10-75",
@@ -2272,7 +2580,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "いちばん したの たな berarti rak paling bawah, dan ナンプラー adalah kecap ikan khas Asia Tenggara."
+    "explain": "いちばん したの たな berarti rak paling bawah, dan ナンプラー adalah kecap ikan khas Asia Tenggara.",
+    "quickAnswer": "いちばん したの たな berarti 'rak paling bawah'.",
+    "optionExplains": [
+      "BENAR: いちばん したの たな berarti 'rak paling bawah'.",
+      "SALAH: 'rak paling atas' adalah いちばん うえ.",
+      "SALAH: 'di sebelah rak' adalah たなの となり.",
+      "SALAH: 'di belakang rak' adalah たなの うしろ."
+    ]
   },
   {
     "id": "b10-76",
@@ -2301,7 +2616,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menjawab なにが ありますか, sebutkan bendanya dengan が あります."
+    "explain": "Untuk menjawab なにが ありますか, sebutkan bendanya dengan が あります.",
+    "quickAnswer": "Jawaban なにが ありますか menyebut benda dengan が あります.",
+    "optionExplains": [
+      "SALAH: います untuk makhluk hidup, bukan pensil dan penghapus.",
+      "BENAR: えんぴつや けしゴムなどが あります menjawab なにが ありますか.",
+      "SALAH: はこの なかは えんぴつです tidak menjawab isi dengan pola yang tepat.",
+      "SALAH: えんぴつを あります salah karena あります memakai が."
+    ]
   },
   {
     "id": "b10-77",
@@ -2330,7 +2652,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "Menjawab だれが いますか memakai [Orang] が います."
+    "explain": "Menjawab だれが いますか memakai [Orang] が います.",
+    "quickAnswer": "Jawaban だれが いますか memakai [orang] が います.",
+    "optionExplains": [
+      "SALAH: あります untuk benda, bukan orang.",
+      "SALAH: を tidak dipakai dengan います.",
+      "BENAR: やまださんと リンさんが います menjawab だれが いますか.",
+      "SALAH: に salah dan tidak menjawab dengan pola [orang] が います."
+    ]
   },
   {
     "id": "b10-78",
@@ -2359,7 +2688,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Pertanyaan どこに ありますか dijawab dengan [Tempat] に あります."
+    "explain": "Pertanyaan どこに ありますか dijawab dengan [Tempat] に あります.",
+    "quickAnswer": "Pertanyaan どこに ありますか dijawab [tempat] に あります.",
+    "optionExplains": [
+      "SALAH: なかが あります salah karena tempat harus memakai に.",
+      "SALAH: なかで あります salah karena keberadaan memakai に.",
+      "SALAH: なかに います salah karena ATM adalah benda mati.",
+      "BENAR: コンビニの なかに あります menjawab [tempat] に あります."
+    ]
   },
   {
     "id": "b10-79",
@@ -2388,7 +2724,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Lokasi keberadaan orang memakai [Tempat] に います."
+    "explain": "Lokasi keberadaan orang memakai [Tempat] に います.",
+    "quickAnswer": "Lokasi keberadaan orang memakai [tempat] に います.",
+    "optionExplains": [
+      "BENAR: しょくどうに います menjawab lokasi orang dengan に います.",
+      "SALAH: で います salah karena keberadaan memakai に.",
+      "SALAH: に あります untuk benda, bukan orang.",
+      "SALAH: しょくどうが います salah karena が menandai subjek, bukan tempat."
+    ]
   },
   {
     "id": "b10-80",
@@ -2417,7 +2760,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Menanyakan benda yang ada memakai なにが ありますか."
+    "explain": "Menanyakan benda yang ada memakai なにが ありますか.",
+    "quickAnswer": "Menanyakan benda yang ada memakai なにが ありますか.",
+    "optionExplains": [
+      "SALAH: だれ menanyakan orang, sedangkan jawabannya benda.",
+      "BENAR: なに menanyakan benda, sesuai ベッドと つくえ.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: いつ menanyakan waktu."
+    ]
   },
   {
     "id": "b10-81",
@@ -2446,7 +2796,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "Menanyakan orang yang ada memakai だれが いますか."
+    "explain": "Menanyakan orang yang ada memakai だれが いますか.",
+    "quickAnswer": "Menanyakan orang yang ada memakai だれが いますか.",
+    "optionExplains": [
+      "SALAH: なに menanyakan benda.",
+      "SALAH: どこ menanyakan tempat.",
+      "BENAR: だれ menanyakan orang, sesuai ちちと はは.",
+      "SALAH: どれ menanyakan pilihan benda."
+    ]
   },
   {
     "id": "b10-82",
@@ -2475,7 +2832,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Menanyakan lokasi keberadaan memakai どこに ありますか."
+    "explain": "Menanyakan lokasi keberadaan memakai どこに ありますか.",
+    "quickAnswer": "Menanyakan lokasi keberadaan memakai どこに ありますか.",
+    "optionExplains": [
+      "SALAH: なに menanyakan benda.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: どれ menanyakan pilihan.",
+      "BENAR: どこ menanyakan lokasi, sesuai えきの ちかく."
+    ]
   },
   {
     "id": "b10-83",
@@ -2504,7 +2868,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Tidak ada siapa pun dinyatakan dengan だれも いません."
+    "explain": "Tidak ada siapa pun dinyatakan dengan だれも いません.",
+    "quickAnswer": "Tidak ada siapa pun dinyatakan dengan だれも いません.",
+    "optionExplains": [
+      "BENAR: だれも いません berarti tidak ada siapa pun.",
+      "SALAH: なにも ありません untuk benda, bukan orang.",
+      "SALAH: だれも ありません salah karena orang memakai いません.",
+      "SALAH: だれが いません salah; seharusnya だれも いません."
+    ]
   },
   {
     "id": "b10-84",
@@ -2533,7 +2904,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Tidak ada apa pun dinyatakan dengan なにも ありません."
+    "explain": "Tidak ada apa pun dinyatakan dengan なにも ありません.",
+    "quickAnswer": "Tidak ada apa pun dinyatakan dengan なにも ありません.",
+    "optionExplains": [
+      "SALAH: だれも いません untuk orang, bukan isi kulkas.",
+      "BENAR: なにも ありません berarti tidak ada apa pun.",
+      "SALAH: なにも いません salah karena benda memakai ありません.",
+      "SALAH: なにが ありません salah; seharusnya なにも ありません."
+    ]
   },
   {
     "id": "b10-85",
@@ -2598,7 +2976,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "いろいろ adalah kata sifat-な, sehingga saat menerangkan kata benda memakai いろいろな."
+    "explain": "いろいろ adalah kata sifat-な, sehingga saat menerangkan kata benda memakai いろいろな.",
+    "quickAnswer": "いろいろ adalah kata sifat-な, jadi menerangkan kata benda dengan いろいろな.",
+    "optionExplains": [
+      "SALAH: いろいろ tanpa な tidak bisa langsung menerangkan kata benda.",
+      "SALAH: いろいろの salah karena kata sifat-な memakai な.",
+      "SALAH: いろいろに salah karena bukan keterangan cara.",
+      "BENAR: いろいろな くだもの berarti bermacam-macam buah."
+    ]
   },
   {
     "id": "b10-87",
@@ -2627,7 +3012,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola 'di antara A dan B' adalah A と B の あいだに."
+    "explain": "Pola 'di antara A dan B' adalah A と B の あいだに.",
+    "quickAnswer": "Pola 'di antara A dan B' adalah A と B の あいだに.",
+    "optionExplains": [
+      "KUNCI: ほんやと きっさてんの あいだに あります benar untuk 'di antara'.",
+      "BUKAN KUNCI: となりに berarti 'di sebelah', bukan 'di antara'.",
+      "BUKAN KUNCI: あいだで dan います salah; harus あいだに あります.",
+      "BUKAN KUNCI: ほんやの あいだ hanya menyebut satu pihak, bukan dua batas."
+    ]
   },
   {
     "id": "b10-88",
@@ -2656,7 +3048,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Di sebelah kanan kulkas adalah れいぞうこの みぎに."
+    "explain": "Di sebelah kanan kulkas adalah れいぞうこの みぎに.",
+    "quickAnswer": "Di sebelah kanan kulkas adalah れいぞうこの みぎに.",
+    "optionExplains": [
+      "BUKAN KUNCI: ひだり berarti 'kiri', bukan 'kanan'.",
+      "KUNCI: れいぞうこの みぎに テーブルが あります benar.",
+      "BUKAN KUNCI: subjek dan posisinya terbalik.",
+      "BUKAN KUNCI: います untuk meja salah; テーブル benda mati."
+    ]
   },
   {
     "id": "b10-89",
@@ -2685,7 +3084,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola [Benda] は [Tempat] に あります dipakai saat benda sudah menjadi topik pembicaraan."
+    "explain": "Pola [Benda] は [Tempat] に あります dipakai saat benda sudah menjadi topik pembicaraan.",
+    "quickAnswer": "Pola [benda] は [tempat] に あります dipakai untuk 'kunci ada di dalam kotak'.",
+    "optionExplains": [
+      "BUKAN KUNCI: かぎは ... います salah karena kunci benda mati.",
+      "BUKAN KUNCI: かぎに はこの なかが salah susunan partikelnya.",
+      "KUNCI: かぎは はこの なかに あります benar untuk 'kunci ada di dalam kotak'.",
+      "BUKAN KUNCI: かぎを ... で あります salah partikel dan kata kerjanya."
+    ]
   },
   {
     "id": "b10-90",
@@ -2714,7 +3120,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Tempat ditandai に, dan karena keduanya makhluk hidup, dipakai います."
+    "explain": "Tempat ditandai に, dan karena keduanya makhluk hidup, dipakai います.",
+    "quickAnswer": "Tempat memakai に dan makhluk hidup memakai います.",
+    "optionExplains": [
+      "BUKAN KUNCI: あります salah karena anak laki-laki dan anjing adalah makhluk hidup; seharusnya います.",
+      "BUKAN KUNCI: こうえんで salah untuk keberadaan; seharusnya に.",
+      "BUKAN KUNCI: こうえんは ... に います salah susunannya.",
+      "KUNCI: こうえんに おとこの こと いぬが います benar."
+    ]
   },
   {
     "id": "b10-91",
@@ -2743,7 +3156,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "Di dekat rumah adalah うちの ちかくに; toko bunga adalah はなや."
+    "explain": "Di dekat rumah adalah うちの ちかくに; toko bunga adalah はなや.",
+    "quickAnswer": "Di dekat rumah adalah うちの ちかくに.",
+    "optionExplains": [
+      "KUNCI: うちの ちかくに はなやが あります benar untuk 'di dekat rumah'.",
+      "BUKAN KUNCI: となり berarti 'sebelah', bukan 'dekat'.",
+      "BUKAN KUNCI: ちかくで dan います salah; harus ちかくに あります.",
+      "BUKAN KUNCI: susunannya terbalik."
+    ]
   },
   {
     "id": "b10-92",
@@ -2772,7 +3192,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Di belakang kursi adalah いすの うしろに."
+    "explain": "Di belakang kursi adalah いすの うしろに.",
+    "quickAnswer": "Di belakang kursi adalah いすの うしろに.",
+    "optionExplains": [
+      "BUKAN KUNCI: まえ berarti 'depan', bukan 'belakang'.",
+      "KUNCI: いすの うしろに かばんが あります benar.",
+      "BUKAN KUNCI: います untuk tas salah; tas benda mati.",
+      "BUKAN KUNCI: subjek dan posisinya terbalik."
+    ]
   },
   {
     "id": "b10-93",
@@ -2837,7 +3264,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Keberadaan benda di suatu tempat memakai [Tempat] に [Benda] が あります."
+    "explain": "Keberadaan benda di suatu tempat memakai [Tempat] に [Benda] が あります.",
+    "quickAnswer": "Keberadaan benda memakai [tempat] に [benda] が あります.",
+    "optionExplains": [
+      "BUKAN KUNCI: へやで あります salah; keberadaan memakai に.",
+      "BUKAN KUNCI: テレビを あります salah; あります memakai が.",
+      "BUKAN KUNCI: テレビが います salah; TV benda mati.",
+      "KUNCI: へやに おおきい テレビが あります benar."
+    ]
   },
   {
     "id": "b10-95",
@@ -2866,7 +3300,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "だれも wajib diikuti bentuk negatif (いません), tidak boleh memakai bentuk positif います."
+    "explain": "だれも wajib diikuti bentuk negatif (いません), tidak boleh memakai bentuk positif います.",
+    "quickAnswer": "だれも wajib diikuti bentuk negatif, jadi だれも います salah.",
+    "optionExplains": [
+      "KUNCI: だれも います salah karena だれも menuntut negatif.",
+      "BUKAN KUNCI: だれも いません benar.",
+      "BUKAN KUNCI: ミラーさんが います benar.",
+      "BUKAN KUNCI: パソコンが あります benar."
+    ]
   },
   {
     "id": "b10-96",
@@ -2895,7 +3336,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata benda dan posisi dihubungkan dengan の, diikuti に dan あります."
+    "explain": "Kata benda dan posisi dihubungkan dengan の, diikuti に dan あります.",
+    "quickAnswer": "Kata benda dan posisi dihubungkan の, lalu に あります.",
+    "optionExplains": [
+      "BUKAN KUNCI: スーパー となりに kurang の.",
+      "KUNCI: スーパーの となりに ぎんこうが あります benar.",
+      "BUKAN KUNCI: となりで salah; keberadaan memakai に.",
+      "BUKAN KUNCI: ぎんこうが います salah; bank benda mati."
+    ]
   },
   {
     "id": "b10-97",
@@ -2924,7 +3372,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 2,
-    "explain": "なにも wajib diikuti bentuk negatif (ありません), bukan bentuk positif あります."
+    "explain": "なにも wajib diikuti bentuk negatif (ありません), bukan bentuk positif あります.",
+    "quickAnswer": "なにも wajib diikuti bentuk negatif, jadi なにも あります salah.",
+    "optionExplains": [
+      "BUKAN KUNCI: なにも ありません benar.",
+      "BUKAN KUNCI: しゃしんが あります benar.",
+      "KUNCI: なにも あります salah karena なにも menuntut negatif.",
+      "BUKAN KUNCI: しゃしんや てがみなどが あります benar."
+    ]
   },
   {
     "id": "b10-98",
@@ -2953,7 +3408,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 3,
-    "explain": "Menunjukkan lokasi barang di toko memakai [Tempat] に あります."
+    "explain": "Menunjukkan lokasi barang di toko memakai [Tempat] に あります.",
+    "quickAnswer": "Menunjukkan lokasi barang memakai [tempat] に あります.",
+    "optionExplains": [
+      "SALAH: コーナーに います untuk barang salah; ナンプラー benda mati.",
+      "SALAH: ありませんでした berarti 'tadi tidak ada', bukan menunjukkan lokasi.",
+      "SALAH: コーナーを あります salah partikel; tempat memakai に.",
+      "BENAR: あちらの コーナーに あります menunjukkan lokasi barang."
+    ]
   },
   {
     "id": "b10-99",
@@ -2982,7 +3444,14 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 0,
-    "explain": "どうも すみません dipakai untuk berterima kasih atas bantuan orang lain (atau meminta maaf karena merepotkan)."
+    "explain": "どうも すみません dipakai untuk berterima kasih atas bantuan orang lain (atau meminta maaf karena merepotkan).",
+    "quickAnswer": "どうも すみません dipakai untuk berterima kasih atas bantuan orang lain.",
+    "optionExplains": [
+      "BENAR: どうも すみません dipakai untuk berterima kasih atas bantuan.",
+      "SALAH: ごちそうさまでした diucapkan setelah makan.",
+      "SALAH: はじめまして dipakai saat pertama berkenalan.",
+      "SALAH: どう いたしまして adalah jawaban atas terima kasih."
+    ]
   },
   {
     "id": "b10-100",
@@ -3011,6 +3480,13 @@ window.MNN_BANK[10] = [
       }
     ],
     "answer": 1,
-    "explain": "コンビニ adalah bangunan/benda mati, sehingga lokasinya dijawab dengan えきの となりに あります."
+    "explain": "コンビニ adalah bangunan/benda mati, sehingga lokasinya dijawab dengan えきの となりに あります.",
+    "quickAnswer": "コンビニ adalah bangunan, jadi lokasinya dijawab dengan あります.",
+    "optionExplains": [
+      "SALAH: となりに います salah karena コンビニ adalah bangunan.",
+      "BENAR: えきの となりに あります menjawab keberadaan benda dengan あります.",
+      "SALAH: となりで あります salah; keberadaan memakai に.",
+      "SALAH: となりは あります salah susunan partikelnya."
+    ]
   }
 ];
