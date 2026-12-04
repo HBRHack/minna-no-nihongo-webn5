@@ -22,8 +22,10 @@
 
 - Bab ini paling terlihat "bolong" karena tidak ada satu pun soal ber-pembahasan.
 - Kosakata di bab-bab ini **tidak** dikerjakan di fase ini; masuk Fase 5.
-- Sisa kosakata: Bab 16 = 17, Bab 21 = 16, Bab 22 = 11, Bab 23 = 14, Bab 25 = 8.
+- Sisa kosakata: Bab 16 = 0 (17 terisi), Bab 21 = 0 (16 terisi), Bab 22 = 0 (11 terisi), Bab 23 = 0 (14 terisi), Bab 25 = 0 (8 terisi).
 
 ## Comments
 
 **2026-12-03 — selesai.** 414/414 soal non-kosakata terisi, masing-masing `quickAnswer` + 4 `optionExplains`. Validator global: `2125 soal (654 dilengkapi) — OK`. Prefix `BENAR/SALAH` dan `KUNCI/BUKAN KUNCI` konsisten dengan indeks `answer` di seluruh bank. Commit: `4b50ab1` (16), `400414a` (21), `2b0c0bc` (22), `44374a5` (23), `925fdc1` (25).
+
+**2026-12-04 — update kosakata.** 66/66 soal kosakata Bab 16, 21, 22, 23, dan 25 ikut dilengkapi (seluruh 5 bab kini penuh `100/100`).

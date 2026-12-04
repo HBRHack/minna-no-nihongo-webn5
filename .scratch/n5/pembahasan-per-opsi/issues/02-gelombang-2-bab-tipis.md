@@ -17,9 +17,11 @@
 
 ## Catatan
 
-- Bab 18 (bentuk `-Ta`, pengalaman) dan Bab 19 (`～たり～たり`, `なります`) banyak soal konjugasi — pastikan penjelasan menyebut perubahan bunyi yang tepat.
-- Sisa kosakata: Bab 18 = 11, Bab 19 = 9 (Fase 5).
+- Bab 18 (Bentuk Kamus, `ことが できます`, `しゅみは～ことです`, `まえに`) dan Bab 19 (Bentuk `-Ta`, pengalaman `～たことが あります`, `～たり～たり`, `なります`) banyak soal konjugasi — pastikan penjelasan menyebut perubahan bunyi yang tepat.
+- Sisa kosakata: Bab 18 = 0 (11 terisi), Bab 19 = 0 (9 terisi).
 
 ## Comments
 
 **2026-12-04 — selesai.** 172/172 soal non-kosakata terisi. Cakupan per bab: Bab 18 = 89/89, Bab 19 = 91/91 (termasuk 4 soal lama per bab). Validator global: `2125 soal (826 dilengkapi) — OK`. Commit: `feat(n5): pembahasan per opsi bab 18 (85 soal non-kosakata)` dan `... bab 19 (87 soal non-kosakata)`.
+
+**2026-12-04 — update kosakata.** 20/20 soal kosakata Bab 18 & 19 ikut dilengkapi + pemolesan alasan gramatika (kedua bab kini penuh `100/100`).
