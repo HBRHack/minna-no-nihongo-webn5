@@ -172,7 +172,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "その dipakai untuk benda dekat lawan bicara dan diikuti kata benda."
+    "explain": "その dipakai untuk benda dekat lawan bicara dan diikuti kata benda.",
+    "quickAnswer": "その menunjuk benda dekat lawan bicara dan langsung diikuti kata benda.",
+    "optionExplains": [
+      "SALAH: どの menanyakan pilihan ('yang mana'), bukan menunjuk.",
+      "SALAH: この menunjuk benda dekat pembicara, bukan dekat lawan bicara.",
+      "SALAH: あの menunjuk benda jauh dari keduanya.",
+      "BENAR: その menunjuk benda dekat lawan bicara: その かばん."
+    ]
   },
   {
     "id": "b2-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "あの dipakai untuk benda jauh dari keduanya."
+    "explain": "あの dipakai untuk benda jauh dari keduanya.",
+    "quickAnswer": "あの menunjuk benda jauh dari pembicara dan lawan bicara.",
+    "optionExplains": [
+      "SALAH: その menunjuk benda dekat lawan bicara.",
+      "SALAH: どの menanyakan pilihan, bukan menunjuk.",
+      "BENAR: あの menunjuk benda jauh dari keduanya: あの くるま.",
+      "SALAH: この menunjuk benda dekat pembicara."
+    ]
   },
   {
     "id": "b2-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "なん = apa, dipakai untuk menanyakan benda."
+    "explain": "なん = apa, dipakai untuk menanyakan benda.",
+    "quickAnswer": "なん berarti 'apa' untuk menanyakan benda.",
+    "optionExplains": [
+      "BENAR: なんですか menanyakan benda: これは なんですか.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: いくら menanyakan harga.",
+      "SALAH: どこ menanyakan tempat."
+    ]
   },
   {
     "id": "b2-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "なんの N = N tentang apa / N apa."
+    "explain": "なんの N = N tentang apa / N apa.",
+    "quickAnswer": "なんの N menanyakan isi/jenis: なんの ほん = buku apa.",
+    "optionExplains": [
+      "SALAH: だれの menanyakan pemilik.",
+      "SALAH: いくら menanyakan harga, bukan jenis buku.",
+      "SALAH: どこ menanyakan tempat.",
+      "BENAR: なんの ほん menanyakan jenis/isi buku."
+    ]
   },
   {
     "id": "b2-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "だれの = milik siapa."
+    "explain": "だれの = milik siapa.",
+    "quickAnswer": "だれの berarti 'milik siapa'.",
+    "optionExplains": [
+      "SALAH: なんの menanyakan jenis, bukan pemilik.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: いくら menanyakan harga.",
+      "BENAR: だれの ですか menanyakan pemilik: milik siapa."
+    ]
   },
   {
     "id": "b2-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "だれの = milik siapa."
+    "explain": "だれの = milik siapa.",
+    "quickAnswer": "だれの berarti 'milik siapa'.",
+    "optionExplains": [
+      "SALAH: どれ berarti 'yang mana', bukan pemilik.",
+      "SALAH: なんの menanyakan jenis.",
+      "BENAR: だれの ですか menanyakan pemilik jam.",
+      "SALAH: どこ menanyakan tempat."
+    ]
   },
   {
     "id": "b2-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "これ = ini, わたしの = milik saya."
+    "explain": "これ = ini, わたしの = milik saya.",
+    "quickAnswer": "これ = ini; わたしの かばん = tas saya.",
+    "optionExplains": [
+      "SALAH: 'itu' adalah それ/あれ, bukan これ.",
+      "SALAH: あなたの berarti milik Anda, bukan saya.",
+      "BENAR: これは わたしの かばんです = 'Ini tas saya'.",
+      "SALAH: tidak ada か, jadi bukan pertanyaan."
+    ]
   },
   {
     "id": "b2-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "それ = itu (dekat lawan), あなたの = milik Anda."
+    "explain": "それ = itu (dekat lawan), あなたの = milik Anda.",
+    "quickAnswer": "それ = itu dekat lawan bicara; あなたの = milik Anda.",
+    "optionExplains": [
+      "BENAR: それは あなたの じしょですか = 'Apakah itu kamus Anda?'.",
+      "SALAH: 'ini' adalah これ, bukan それ.",
+      "SALAH: じゃありません tidak ada; kalimat ini pertanyaan positif.",
+      "SALAH: あなたの berarti milik Anda, bukan milik saya."
+    ]
   },
   {
     "id": "b2-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "あれ = itu (jauh), ミラーさんの くるま = mobil Sdr. Miller."
+    "explain": "あれ = itu (jauh), ミラーさんの くるま = mobil Sdr. Miller.",
+    "quickAnswer": "あれ = itu jauh; ミラーさんの くるま = mobil Sdr. Miller.",
+    "optionExplains": [
+      "SALAH: tidak ada negatif じゃありません.",
+      "SALAH: 'ini' adalah これ, bukan あれ.",
+      "BENAR: あれは ミラーさんの くるまです = 'Itu mobil Sdr. Miller'.",
+      "SALAH: tidak ada か, jadi bukan pertanyaan."
+    ]
   },
   {
     "id": "b2-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "わたしの です = milik saya; の tidak boleh dihilangkan."
+    "explain": "わたしの です = milik saya; の tidak boleh dihilangkan.",
+    "quickAnswer": "わたしの です = milik saya; の tidak boleh dihilangkan.",
+    "optionExplains": [
+      "SALAH: わたしの ほんです berarti 'buku saya'; kalimat ini menegaskan kepemilikan dengan わたしのです.",
+      "SALAH: tidak ada か, jadi bukan pertanyaan.",
+      "SALAH: tidak ada negatif.",
+      "BENAR: この ほんは わたしのです = 'Buku ini milik saya'."
+    ]
   },
   {
     "id": "b2-15",
@@ -462,7 +532,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "だれの = milik siapa."
+    "explain": "だれの = milik siapa.",
+    "quickAnswer": "その = itu dekat lawan bicara; だれの = milik siapa.",
+    "optionExplains": [
+      "SALAH: この berarti 'ini', bukan その.",
+      "BENAR: その かさは だれのですか = 'Payung itu milik siapa?'.",
+      "SALAH: なん menanyakan benda, bukan pemilik.",
+      "SALAH: どこ menanyakan tempat."
+    ]
   },
   {
     "id": "b2-16",
@@ -491,7 +568,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "あの かぎ = kunci itu (jauh), キムラさんのです = milik Sdr. Kimura."
+    "explain": "あの かぎ = kunci itu (jauh), キムラさんのです = milik Sdr. Kimura.",
+    "quickAnswer": "あの かぎ = kunci itu jauh; キムラさんのです = milik Sdr. Kimura.",
+    "optionExplains": [
+      "SALAH: tidak ada か, jadi bukan pertanyaan.",
+      "BENAR: あの かぎは キムラさんのです = 'Kunci itu milik Sdr. Kimura'.",
+      "SALAH: あの menunjuk jauh, bukan 'ini'.",
+      "SALAH: tidak ada negatif."
+    ]
   },
   {
     "id": "b2-17",
@@ -520,7 +604,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "Pertanyaan pilihan ～か、～か dijawab langsung dengan memilih bendanya (ざっしです), TANPA はい atau いいえ."
+    "explain": "Pertanyaan pilihan ～か、～か dijawab langsung dengan memilih bendanya (ざっしです), TANPA はい atau いいえ.",
+    "quickAnswer": "Pertanyaan ～か、～か dijawab langsung dengan pilihan, tanpa はい/いいえ.",
+    "optionExplains": [
+      "SALAH: はい tidak dipakai menjawab pertanyaan pilihan ～か、～か.",
+      "BENAR: ざっしです langsung memilih majalah.",
+      "SALAH: いいえ tidak dipakai; pertanyaan ini meminta pilihan, bukan konfirmasi.",
+      "SALAH: しんぶん berarti koran, bukan majalah."
+    ]
   },
   {
     "id": "b2-18",
@@ -549,7 +640,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "Pertanyaan pilihan ～か、～か langsung menyebut pilihannya (「7」です) tanpa はい."
+    "explain": "Pertanyaan pilihan ～か、～か langsung menyebut pilihannya (「7」です) tanpa はい.",
+    "quickAnswer": "Jawab pertanyaan pilihan dengan menyebut pilihannya saja.",
+    "optionExplains": [
+      "BENAR: 「7」です langsung memilih angka 7.",
+      "SALAH: 「8」 salah karena yang diminta angka 7.",
+      "SALAH: はい tidak dipakai pada pertanyaan pilihan ～か、～か.",
+      "SALAH: 「6」 bukan pilihan yang diminta."
+    ]
   },
   {
     "id": "b2-19",
@@ -578,7 +676,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat bendanya disingkat, の wajib tetap ada: サントスさんのです (tanpa はい/いいえ)."
+    "explain": "Saat bendanya disingkat, の wajib tetap ada: サントスさんのです (tanpa はい/いいえ).",
+    "quickAnswer": "Saat benda disingkat, の tetap: サントスさんのです.",
+    "optionExplains": [
+      "SALAH: tanpa の, サントスさんです berarti 'adalah Sdr. Santos', bukan miliknya.",
+      "SALAH: ですか membuatnya pertanyaan balik, bukan jawaban.",
+      "SALAH: いいえ tidak dipakai pada pertanyaan pilihan ～か、～か.",
+      "BENAR: サントスさんのです = '(milik) Sdr. Santos'."
+    ]
   },
   {
     "id": "b2-20",
@@ -607,7 +712,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "そうじゃありません = bukan begitu."
+    "explain": "そうじゃありません = bukan begitu.",
+    "quickAnswer": "そうじゃありません berarti 'bukan begitu'.",
+    "optionExplains": [
+      "BENAR: いいえ、そうじゃありません menyangkal dengan tepat.",
+      "SALAH: そうですか adalah pertanyaan balik.",
+      "SALAH: ちがいますか berbentuk pertanyaan, bukan jawaban.",
+      "SALAH: そうです justru mengiyakan, bertentangan dengan いいえ."
+    ]
   },
   {
     "id": "b2-21",
@@ -636,7 +748,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "そうです = ya, benar begitu."
+    "explain": "そうです = ya, benar begitu.",
+    "quickAnswer": "そうです berarti 'ya, benar begitu'.",
+    "optionExplains": [
+      "SALAH: そうじゃありません menyangkal, bertentangan dengan はい.",
+      "SALAH: ちがいます berarti 'salah/tidak'.",
+      "SALAH: そうですか adalah pertanyaan balik.",
+      "BENAR: はい、そうです mengiyakan."
+    ]
   },
   {
     "id": "b2-22",
@@ -665,7 +784,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "いいえ diikuti そうじゃありません untuk menyangkal."
+    "explain": "いいえ diikuti そうじゃありません untuk menyangkal.",
+    "quickAnswer": "いいえ diikuti そうじゃありません untuk menyangkal.",
+    "optionExplains": [
+      "SALAH: そうですか adalah pertanyaan balik.",
+      "SALAH: えきです justru mengiyakan bahwa itu stasiun.",
+      "BENAR: いいえ、そうじゃありません = 'Tidak, bukan'.",
+      "SALAH: そうです mengiyakan, bertentangan dengan いいえ."
+    ]
   },
   {
     "id": "b2-23",
@@ -694,7 +820,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "Dengan intonasi turun, そうですか menunjukkan pemahaman."
+    "explain": "Dengan intonasi turun, そうですか menunjukkan pemahaman.",
+    "quickAnswer": "Intonasi turun pada そうですか berarti 'oh, begitu ya'.",
+    "optionExplains": [
+      "SALAH: 'apakah begitu?' memakai intonasi naik.",
+      "SALAH: 'ya, begitu' adalah そうです.",
+      "BENAR: intonasi turun menandakan paham.",
+      "SALAH: 'bukan begitu' adalah そうじゃありません."
+    ]
   },
   {
     "id": "b2-24",
@@ -723,7 +856,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "この wajib langsung diikuti kata benda; これ berdiri sendiri."
+    "explain": "この wajib langsung diikuti kata benda; これ berdiri sendiri.",
+    "quickAnswer": "この wajib langsung diikuti kata benda: この ほん.",
+    "optionExplains": [
+      "SALAH: あれ berdiri sendiri; あれ ほん tidak sah.",
+      "SALAH: これ berdiri sendiri; これ ほん tidak sah.",
+      "SALAH: それ berdiri sendiri; それ ほん tidak sah.",
+      "BENAR: この + ほん = 'buku ini'."
+    ]
   },
   {
     "id": "b2-25",
@@ -752,7 +892,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "その + kata benda = benda itu di dekat lawan bicara."
+    "explain": "その + kata benda = benda itu di dekat lawan bicara.",
+    "quickAnswer": "その + kata benda = benda itu dekat lawan bicara.",
+    "optionExplains": [
+      "SALAH: あの menunjuk benda jauh.",
+      "SALAH: これ tidak boleh langsung diikuti kata benda.",
+      "BENAR: その かばん = 'tas itu' dekat lawan bicara.",
+      "SALAH: どの menanyakan pilihan ('tas yang mana')."
+    ]
   },
   {
     "id": "b2-26",
@@ -781,7 +928,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "あの + kata benda = benda itu yang jauh."
+    "explain": "あの + kata benda = benda itu yang jauh.",
+    "quickAnswer": "あの + kata benda = benda itu yang jauh.",
+    "optionExplains": [
+      "SALAH: この menunjuk benda dekat pembicara.",
+      "SALAH: その menunjuk benda dekat lawan bicara.",
+      "SALAH: どの menanyakan pilihan.",
+      "BENAR: あの くるま = 'mobil itu' yang jauh."
+    ]
   },
   {
     "id": "b2-27",
@@ -1100,7 +1254,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "なん = apa."
+    "explain": "なん = apa.",
+    "quickAnswer": "なん berarti 'apa'.",
+    "optionExplains": [
+      "SALAH: いくら menanyakan harga.",
+      "BENAR: なん = apa.",
+      "SALAH: だれ = siapa.",
+      "SALAH: どこ = di mana."
+    ]
   },
   {
     "id": "b2-38",
@@ -1129,7 +1290,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "これ = ini, なん = apa."
+    "explain": "これ = ini, なん = apa.",
+    "quickAnswer": "これ = ini; なん = apa.",
+    "optionExplains": [
+      "BENAR: これは なんですか = 'Ini apa?'.",
+      "SALAH: 'itu' memakai それ/あれ.",
+      "SALAH: 'siapa' memakai だれ.",
+      "SALAH: 'milik siapa' memakai だれの."
+    ]
   },
   {
     "id": "b2-39",
@@ -1158,7 +1326,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "なんの ほん = buku tentang apa / buku apa."
+    "explain": "なんの ほん = buku tentang apa / buku apa.",
+    "quickAnswer": "なんの ほん menanyakan isi atau jenis buku.",
+    "optionExplains": [
+      "SALAH: harga ditanyakan いくら.",
+      "BENAR: なんの ほん menanyakan jenis/isi buku.",
+      "SALAH: pemilik ditanyakan だれの.",
+      "SALAH: tempat ditanyakan どこ."
+    ]
   },
   {
     "id": "b2-40",
@@ -1187,7 +1362,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "だれの = milik siapa."
+    "explain": "だれの = milik siapa.",
+    "quickAnswer": "だれの = milik siapa.",
+    "optionExplains": [
+      "SALAH: harga ditanyakan いくら.",
+      "SALAH: 'apa' memakai なん.",
+      "SALAH: tempat ditanyakan どこ.",
+      "BENAR: だれの ですか = 'milik siapa?'."
+    ]
   },
   {
     "id": "b2-41",
@@ -1216,7 +1398,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller."
+    "explain": "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller.",
+    "quickAnswer": "ちがいます = salah/bukan; ミラーさんのです = milik Sdr. Miller.",
+    "optionExplains": [
+      "BENAR: 'Apakah majalah itu milik Anda? ...Tidak, salah. Milik Sdr. Miller.'.",
+      "SALAH: pertanyaannya tentang 'Anda', bukan Sdr. Miller.",
+      "SALAH: jawabannya いいえ, bukan はい.",
+      "SALAH: その berarti 'itu', bukan 'ini'."
+    ]
   },
   {
     "id": "b2-42",
@@ -1245,7 +1434,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "あれ = itu (jauh), なん = apa, じしょ = kamus."
+    "explain": "あれ = itu (jauh), なん = apa, じしょ = kamus.",
+    "quickAnswer": "あれ = itu jauh; なん = apa; じしょ = kamus.",
+    "optionExplains": [
+      "SALAH: あれ bukan 'ini'.",
+      "SALAH: なん bukan 'siapa'.",
+      "BENAR: 'Apa itu? ...Itu kamus.'.",
+      "SALAH: なん bukan 'di mana'."
+    ]
   },
   {
     "id": "b2-43",
@@ -1274,7 +1470,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 3,
-    "explain": "これ = ini, わたしの とけい = jam saya."
+    "explain": "これ = ini, わたしの とけい = jam saya.",
+    "quickAnswer": "これ = ini; わたしの とけい = jam saya.",
+    "optionExplains": [
+      "SALAH: あなたの berarti milik Anda.",
+      "SALAH: tidak ada か, jadi bukan pertanyaan.",
+      "SALAH: 'itu' memakai それ/あれ.",
+      "BENAR: 'Ini jam saya.'."
+    ]
   },
   {
     "id": "b2-44",
@@ -1303,7 +1506,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "はい membenarkan; わたしのです = milik saya."
+    "explain": "はい membenarkan; わたしのです = milik saya.",
+    "quickAnswer": "はい membenarkan; わたしのです = milik saya.",
+    "optionExplains": [
+      "SALAH: はい bukan 'tidak'.",
+      "SALAH: その berarti 'itu', bukan 'ini'.",
+      "BENAR: 'Apakah kunci itu milik Anda? ...Ya, milik saya.'.",
+      "SALAH: nama yang disebut tidak ada dalam dialog."
+    ]
   },
   {
     "id": "b2-45",
@@ -1332,7 +1542,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "この しんぶん = koran ini; だれの = milik siapa."
+    "explain": "この しんぶん = koran ini; だれの = milik siapa.",
+    "quickAnswer": "この しんぶん = koran ini; だれの = milik siapa.",
+    "optionExplains": [
+      "BENAR: 'Koran ini milik siapa? ...Milik Sdr. Yan.'.",
+      "SALAH: だれの menanyakan pemilik, bukan jenis.",
+      "SALAH: この berarti 'ini', bukan 'itu'.",
+      "SALAH: だれの menanyakan pemilik, bukan tempat."
+    ]
   },
   {
     "id": "b2-46",
@@ -1361,7 +1578,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "いいえ、そうじゃありません = tidak, bukan begitu."
+    "explain": "いいえ、そうじゃありません = tidak, bukan begitu.",
+    "quickAnswer": "いいえ、そうじゃありません = tidak, bukan begitu.",
+    "optionExplains": [
+      "SALAH: あの berarti 'itu', bukan 'ini'; jawabannya juga negatif.",
+      "SALAH: いいえ berarti tidak, bukan ya.",
+      "BENAR: 'Apakah buku catatan itu milik Anda? ...Tidak, bukan.'.",
+      "SALAH: nama Sdr. Miller tidak ada dalam dialog."
+    ]
   },
   {
     "id": "b2-47",
@@ -1390,7 +1614,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "Kepemilikan memakai の: わたしの じしょ."
+    "explain": "Kepemilikan memakai の: わたしの じしょ.",
+    "quickAnswer": "Kepemilikan memakai の: わたしの じしょ.",
+    "optionExplains": [
+      "SALAH: dua kali は membuat わたし bukan penanda milik.",
+      "BENAR: これは わたしの じしょです = 'Ini kamus saya'.",
+      "SALAH: ですか menjadikannya pertanyaan.",
+      "SALAH: tanpa の, わたし じしょ tidak sah."
+    ]
   },
   {
     "id": "b2-48",
@@ -1419,7 +1650,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 0,
-    "explain": "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda."
+    "explain": "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda.",
+    "quickAnswer": "それ = itu dekat lawan bicara; の menghubungkan pemilik dan benda.",
+    "optionExplains": [
+      "BENAR: それは サントスさんの かさです.",
+      "SALAH: は pada サントスさん salah; kepemilikan butuh の.",
+      "SALAH: ですか menjadikannya pertanyaan.",
+      "SALAH: あれ menunjuk benda jauh, bukan dekat lawan bicara."
+    ]
   },
   {
     "id": "b2-49",
@@ -1448,7 +1686,14 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 1,
-    "explain": "あの + kata benda, lalu わたしのです untuk kepemilikan."
+    "explain": "あの + kata benda, lalu わたしのです untuk kepemilikan.",
+    "quickAnswer": "あの + kata benda, lalu わたしのです untuk kepemilikan.",
+    "optionExplains": [
+      "SALAH: あれ tidak boleh langsung diikuti kata benda.",
+      "BENAR: あの くるまは わたしのです.",
+      "SALAH: tanpa の, kalimat berarti 'mobil itu adalah saya'.",
+      "SALAH: この menunjuk dekat pembicara, bukan jauh."
+    ]
   },
   {
     "id": "b2-50",
@@ -1477,6 +1722,13 @@ window.MNN_BANK[2] = [
       }
     ],
     "answer": 2,
-    "explain": "Pola pilihan memakai dua kali か: ～ですか、～ですか."
+    "explain": "Pola pilihan memakai dua kali か: ～ですか、～ですか.",
+    "quickAnswer": "Pola pilihan memakai か dua kali: ～ですか、～ですか.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga', bukan pilihan.",
+      "SALAH: と menghubungkan benda, bukan pola pilihan.",
+      "BENAR: ざっしですか、しんぶんですか = 'majalah atau koran?'.",
+      "SALAH: が menandai subjek, bukan pilihan."
+    ]
   }
 ];
