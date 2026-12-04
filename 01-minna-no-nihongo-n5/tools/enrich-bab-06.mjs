@@ -215,7 +215,7 @@ const DATA = {
   "b6-37": {
     qa: "なんの ほん menanyakan isi atau tema buku.",
     oe: [
-      "BENAR: 'Ini buku tentang apa?'.",
+      "BENAR: これは なんの ほんですか menggunakan なんの ほん yang berarti 'buku tentang apa?'.",
       "SALAH: 'yang mana' memakai どの.",
       "SALAH: 'siapa' memakai だれの.",
       "SALAH: harga memakai いくら."
@@ -226,7 +226,7 @@ const DATA = {
     oe: [
       "SALAH: bentuk lampau negatif, bukan ajakan.",
       "SALAH: bukan larangan; larangan memakai ないでください.",
-      "BENAR: 'Maukah minum kopi bersama?'.",
+      "BENAR: いっしょに (bersama) + コーヒーを のみませんか (maukah minum kopi?) berarti ajakan sopan.",
       "SALAH: subjeknya 'kita', bukan 'saya'."
     ]
   },
@@ -253,7 +253,7 @@ const DATA = {
     oe: [
       "SALAH: 'maukah' memakai ませんか.",
       "SALAH: ました menyatakan lampau.",
-      "SALAH: bukan larangan.",
+      "SALAH: ましょう menyatakan ajakan ('ayo'), bukan larangan.",
       "BENAR: やすみましょう = 'ayo istirahat'."
     ]
   },
@@ -305,7 +305,7 @@ const DATA = {
   "b6-47": {
     qa: "なにも + bentuk negatif menyatakan 'tidak ... apa pun'.",
     oe: [
-      "BENAR: けさ なにも たべませんでした.",
+      "BENAR: けさ (tadi pagi) + なにも + bentuk negatif lampau たべませんでした berarti 'tidak makan apa pun'.",
       "SALAH: なにを menanyakan objek, bukan penyangkalan.",
       "SALAH: たべました positif, bertentangan dengan なにも.",
       "SALAH: なんも bukan bentuk baku di sini."
@@ -316,7 +316,7 @@ const DATA = {
     oe: [
       "SALAH: えき berarti stasiun, bukan sekolah.",
       "SALAH: しんぶん berarti koran, bukan majalah.",
-      "BENAR: 'Saya membeli koran di stasiun.'.",
+      "BENAR: えきで (di stasiun) + しんぶんを (koran) + かいました (membeli, lampau) cocok seluruhnya.",
       "SALAH: かいました berarti membeli, bukan membaca."
     ]
   },
@@ -332,10 +332,100 @@ const DATA = {
   "b6-50": {
     qa: "Tempat aksi memakai で, objek memakai を, ajakan memakai ましょう.",
     oe: [
-      "SALAH: ほんが salah; objek memakai を.",
-      "BENAR: としょかんで ほんを よみましょう.",
-      "SALAH: よむましょう tidak sah; bentuk ajakan dari よみます adalah よみましょう.",
-      "SALAH: としょかんに salah; tempat aksi memakai で."
+      "BUKAN KUNCI: ほんが salah; objek kata kerja memakai partikel を.",
+      "KUNCI: としょかんで (tempat aksi で) + ほんを (objek を) + よみましょう (ajakan ましょう) semuanya tepat.",
+      "BUKAN KUNCI: よむましょう tidak sah; bentuk ajakan dari よみます adalah よみましょう.",
+      "BUKAN KUNCI: としょかんに salah; tempat aksi memakai partikel で."
+    ]
+  },
+  "b6-23": {
+    qa: "たべます berarti makan.",
+    oe: [
+      "BENAR: たべます berarti makan.",
+      "SALAH: 'melihat' adalah みます, bukan たべます.",
+      "SALAH: 'minum' adalah のみます, bukan たべます.",
+      "SALAH: 'membaca' adalah よみます, bukan たべます."
+    ]
+  },
+  "b6-24": {
+    qa: "のみます berarti minum.",
+    oe: [
+      "SALAH: 'makan' adalah たべます, bukan のみます.",
+      "BENAR: のみます berarti minum.",
+      "SALAH: 'menghisap' adalah すいます, bukan のみます.",
+      "SALAH: 'membeli' adalah かいます, bukan のみます."
+    ]
+  },
+  "b6-25": {
+    qa: "すいます berarti menghisap (misalnya たばこを すいます).",
+    oe: [
+      "BENAR: すいます berarti menghisap (rokok).",
+      "SALAH: 'mendengar' adalah ききます, bukan すいます.",
+      "SALAH: 'minum' adalah のみます, bukan すいます.",
+      "SALAH: 'menulis' adalah かきます, bukan すいます."
+    ]
+  },
+  "b6-26": {
+    qa: "みます berarti melihat atau menonton.",
+    oe: [
+      "SALAH: 'mendengar' adalah ききます, bukan みます.",
+      "SALAH: 'menulis' adalah かきます, bukan みます.",
+      "SALAH: 'membaca' adalah よみます, bukan みます.",
+      "BENAR: みます berarti melihat atau menonton."
+    ]
+  },
+  "b6-27": {
+    qa: "ききます berarti mendengar.",
+    oe: [
+      "SALAH: 'berbicara' adalah はなします, bukan ききます.",
+      "BENAR: ききます berarti mendengar.",
+      "SALAH: 'melihat' adalah みます, bukan ききます.",
+      "SALAH: 'membaca' adalah よみます, bukan ききます."
+    ]
+  },
+  "b6-28": {
+    qa: "よみます berarti membaca.",
+    oe: [
+      "SALAH: 'mengambil' adalah とります, bukan よみます.",
+      "SALAH: 'membeli' adalah かいます, bukan よみます.",
+      "BENAR: よみます berarti membaca.",
+      "SALAH: 'menulis' adalah かきます, bukan よみます."
+    ]
+  },
+  "b6-29": {
+    qa: "かきます berarti menulis.",
+    oe: [
+      "SALAH: 'mendengar' adalah ききます, bukan かきます.",
+      "SALAH: 'bertemu' adalah あいます, bukan かきます.",
+      "SALAH: 'membaca' adalah よみます, bukan かきます.",
+      "BENAR: かきます berarti menulis."
+    ]
+  },
+  "b6-30": {
+    qa: "かいます berarti membeli.",
+    oe: [
+      "SALAH: 'mengambil' adalah とります, bukan かいます.",
+      "BENAR: かいます berarti membeli.",
+      "SALAH: 'meminjam' adalah かります, bukan かいます.",
+      "SALAH: 'menjual' adalah うります, bukan かいます."
+    ]
+  },
+  "b6-31": {
+    qa: "とります berarti mengambil (misalnya foto: しゃしんを とります).",
+    oe: [
+      "BENAR: とります berarti mengambil (foto).",
+      "SALAH: 'menulis' adalah かきます, bukan とります.",
+      "SALAH: 'bertemu' adalah あいます, bukan とります.",
+      "SALAH: 'membeli' adalah かいます, bukan とります."
+    ]
+  },
+  "b6-32": {
+    qa: "あいます berarti bertemu (orang yang ditemui memakai partikel に).",
+    oe: [
+      "SALAH: 'pulang' adalah かえります, bukan あいます.",
+      "SALAH: 'makan' adalah たべます, bukan あいます.",
+      "BENAR: あいます berarti bertemu.",
+      "SALAH: 'pergi' adalah いきます, bukan あいます."
     ]
   }
 };
@@ -353,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

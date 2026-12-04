@@ -820,7 +820,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "たべます berarti makan."
+    "explain": "たべます berarti makan.",
+    "quickAnswer": "たべます berarti makan.",
+    "optionExplains": [
+      "BENAR: たべます berarti makan.",
+      "SALAH: 'melihat' adalah みます, bukan たべます.",
+      "SALAH: 'minum' adalah のみます, bukan たべます.",
+      "SALAH: 'membaca' adalah よみます, bukan たべます."
+    ]
   },
   {
     "id": "b6-24",
@@ -849,7 +856,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "のみます berarti minum."
+    "explain": "のみます berarti minum.",
+    "quickAnswer": "のみます berarti minum.",
+    "optionExplains": [
+      "SALAH: 'makan' adalah たべます, bukan のみます.",
+      "BENAR: のみます berarti minum.",
+      "SALAH: 'menghisap' adalah すいます, bukan のみます.",
+      "SALAH: 'membeli' adalah かいます, bukan のみます."
+    ]
   },
   {
     "id": "b6-25",
@@ -878,7 +892,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "すいます berarti menghisap, dipakai untuk たばこを すいます."
+    "explain": "すいます berarti menghisap, dipakai untuk たばこを すいます.",
+    "quickAnswer": "すいます berarti menghisap (misalnya たばこを すいます).",
+    "optionExplains": [
+      "BENAR: すいます berarti menghisap (rokok).",
+      "SALAH: 'mendengar' adalah ききます, bukan すいます.",
+      "SALAH: 'minum' adalah のみます, bukan すいます.",
+      "SALAH: 'menulis' adalah かきます, bukan すいます."
+    ]
   },
   {
     "id": "b6-26",
@@ -907,7 +928,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "みます berarti melihat atau menonton."
+    "explain": "みます berarti melihat atau menonton.",
+    "quickAnswer": "みます berarti melihat atau menonton.",
+    "optionExplains": [
+      "SALAH: 'mendengar' adalah ききます, bukan みます.",
+      "SALAH: 'menulis' adalah かきます, bukan みます.",
+      "SALAH: 'membaca' adalah よみます, bukan みます.",
+      "BENAR: みます berarti melihat atau menonton."
+    ]
   },
   {
     "id": "b6-27",
@@ -936,7 +964,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "ききます berarti mendengar."
+    "explain": "ききます berarti mendengar.",
+    "quickAnswer": "ききます berarti mendengar.",
+    "optionExplains": [
+      "SALAH: 'berbicara' adalah はなします, bukan ききます.",
+      "BENAR: ききます berarti mendengar.",
+      "SALAH: 'melihat' adalah みます, bukan ききます.",
+      "SALAH: 'membaca' adalah よみます, bukan ききます."
+    ]
   },
   {
     "id": "b6-28",
@@ -965,7 +1000,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "よみます berarti membaca."
+    "explain": "よみます berarti membaca.",
+    "quickAnswer": "よみます berarti membaca.",
+    "optionExplains": [
+      "SALAH: 'mengambil' adalah とります, bukan よみます.",
+      "SALAH: 'membeli' adalah かいます, bukan よみます.",
+      "BENAR: よみます berarti membaca.",
+      "SALAH: 'menulis' adalah かきます, bukan よみます."
+    ]
   },
   {
     "id": "b6-29",
@@ -994,7 +1036,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 3,
-    "explain": "かきます berarti menulis."
+    "explain": "かきます berarti menulis.",
+    "quickAnswer": "かきます berarti menulis.",
+    "optionExplains": [
+      "SALAH: 'mendengar' adalah ききます, bukan かきます.",
+      "SALAH: 'bertemu' adalah あいます, bukan かきます.",
+      "SALAH: 'membaca' adalah よみます, bukan かきます.",
+      "BENAR: かきます berarti menulis."
+    ]
   },
   {
     "id": "b6-30",
@@ -1023,7 +1072,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 1,
-    "explain": "かいます berarti membeli."
+    "explain": "かいます berarti membeli.",
+    "quickAnswer": "かいます berarti membeli.",
+    "optionExplains": [
+      "SALAH: 'mengambil' adalah とります, bukan かいます.",
+      "BENAR: かいます berarti membeli.",
+      "SALAH: 'meminjam' adalah かります, bukan かいます.",
+      "SALAH: 'menjual' adalah うります, bukan かいます."
+    ]
   },
   {
     "id": "b6-31",
@@ -1052,7 +1108,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 0,
-    "explain": "とります berarti mengambil, misalnya しゃしんを とります."
+    "explain": "とります berarti mengambil, misalnya しゃしんを とります.",
+    "quickAnswer": "とります berarti mengambil (misalnya foto: しゃしんを とります).",
+    "optionExplains": [
+      "BENAR: とります berarti mengambil (foto).",
+      "SALAH: 'menulis' adalah かきます, bukan とります.",
+      "SALAH: 'bertemu' adalah あいます, bukan とります.",
+      "SALAH: 'membeli' adalah かいます, bukan とります."
+    ]
   },
   {
     "id": "b6-32",
@@ -1081,7 +1144,14 @@ window.MNN_BANK[6] = [
       }
     ],
     "answer": 2,
-    "explain": "あいます berarti bertemu dan memakai partikel に untuk orangnya."
+    "explain": "あいます berarti bertemu dan memakai partikel に untuk orangnya.",
+    "quickAnswer": "あいます berarti bertemu (orang yang ditemui memakai partikel に).",
+    "optionExplains": [
+      "SALAH: 'pulang' adalah かえります, bukan あいます.",
+      "SALAH: 'makan' adalah たべます, bukan あいます.",
+      "BENAR: あいます berarti bertemu.",
+      "SALAH: 'pergi' adalah いきます, bukan あいます."
+    ]
   },
   {
     "id": "b6-33",
@@ -1257,7 +1327,7 @@ window.MNN_BANK[6] = [
     "explain": "なんの 本[ほん] menanyakan isi atau tema buku.",
     "quickAnswer": "なんの ほん menanyakan isi atau tema buku.",
     "optionExplains": [
-      "BENAR: 'Ini buku tentang apa?'.",
+      "BENAR: これは なんの ほんですか menggunakan なんの ほん yang berarti 'buku tentang apa?'.",
       "SALAH: 'yang mana' memakai どの.",
       "SALAH: 'siapa' memakai だれの.",
       "SALAH: harga memakai いくら."
@@ -1295,7 +1365,7 @@ window.MNN_BANK[6] = [
     "optionExplains": [
       "SALAH: bentuk lampau negatif, bukan ajakan.",
       "SALAH: bukan larangan; larangan memakai ないでください.",
-      "BENAR: 'Maukah minum kopi bersama?'.",
+      "BENAR: いっしょに (bersama) + コーヒーを のみませんか (maukah minum kopi?) berarti ajakan sopan.",
       "SALAH: subjeknya 'kita', bukan 'saya'."
     ]
   },
@@ -1403,7 +1473,7 @@ window.MNN_BANK[6] = [
     "optionExplains": [
       "SALAH: 'maukah' memakai ませんか.",
       "SALAH: ました menyatakan lampau.",
-      "SALAH: bukan larangan.",
+      "SALAH: ましょう menyatakan ajakan ('ayo'), bukan larangan.",
       "BENAR: やすみましょう = 'ayo istirahat'."
     ]
   },
@@ -1617,7 +1687,7 @@ window.MNN_BANK[6] = [
     "explain": "なにも + bentuk negatif menyatakan 'tidak ... apa pun'.",
     "quickAnswer": "なにも + bentuk negatif menyatakan 'tidak ... apa pun'.",
     "optionExplains": [
-      "BENAR: けさ なにも たべませんでした.",
+      "BENAR: けさ (tadi pagi) + なにも + bentuk negatif lampau たべませんでした berarti 'tidak makan apa pun'.",
       "SALAH: なにを menanyakan objek, bukan penyangkalan.",
       "SALAH: たべました positif, bertentangan dengan なにも.",
       "SALAH: なんも bukan bentuk baku di sini."
@@ -1655,7 +1725,7 @@ window.MNN_BANK[6] = [
     "optionExplains": [
       "SALAH: えき berarti stasiun, bukan sekolah.",
       "SALAH: しんぶん berarti koran, bukan majalah.",
-      "BENAR: 'Saya membeli koran di stasiun.'.",
+      "BENAR: えきで (di stasiun) + しんぶんを (koran) + かいました (membeli, lampau) cocok seluruhnya.",
       "SALAH: かいました berarti membeli, bukan membaca."
     ]
   },
@@ -1725,10 +1795,10 @@ window.MNN_BANK[6] = [
     "explain": "Tempat aksi memakai で, objek memakai を, dan ajakan memakai ましょう.",
     "quickAnswer": "Tempat aksi memakai で, objek memakai を, ajakan memakai ましょう.",
     "optionExplains": [
-      "SALAH: ほんが salah; objek memakai を.",
-      "BENAR: としょかんで ほんを よみましょう.",
-      "SALAH: よむましょう tidak sah; bentuk ajakan dari よみます adalah よみましょう.",
-      "SALAH: としょかんに salah; tempat aksi memakai で."
+      "BUKAN KUNCI: ほんが salah; objek kata kerja memakai partikel を.",
+      "KUNCI: としょかんで (tempat aksi で) + ほんを (objek を) + よみましょう (ajakan ましょう) semuanya tepat.",
+      "BUKAN KUNCI: よむましょう tidak sah; bentuk ajakan dari よみます adalah よみましょう.",
+      "BUKAN KUNCI: としょかんに salah; tempat aksi memakai partikel で."
     ]
   }
 ];
