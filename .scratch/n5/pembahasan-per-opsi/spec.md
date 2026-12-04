@@ -1,6 +1,6 @@
 # Spec: Pembahasan per Opsi (`quickAnswer` + `optionExplains`) — N5
 
-Status: **sebagian** — 826 dari 2.125 soal (2026-12-04)
+Status: **sebagian** — 1.966 dari 2.125 soal (2026-12-04)
 
 ## Masalah
 
@@ -9,9 +9,9 @@ pembahasan **per opsi** hanya ada di sebagian kecil soal:
 
 | | Jumlah | Sudah | Bolong |
 | :--- | ---: | ---: | ---: |
-| Total bank | 2.125 | 826 (38,9%) | **1.299** |
-| Non-kosakata (pola/partikel/konjugasi) | 1.756 | 754 | 1.002 |
-| Kosakata | 369 | 72 | 297 |
+| Total bank | 2.125 | 1.966 (92,5%) | **159** |
+| Non-kosakata (pola/partikel/konjugasi) | 1.756 | 1.756 (100%) | **0** |
+| Kosakata | 369 | 210 (56,9%) | **159** |
 
 Akibatnya UX kuis tidak konsisten: soal yang punya `optionExplains` menampilkan
 umpan balik A–D, soal sebelahnya hanya menampilkan `explain`. Aplikasi tetap
@@ -19,8 +19,11 @@ aman karena `web/shared-core.js` punya fallback ke `explain`, tetapi pengalaman
 belajarnya tambal-sulam.
 
 Sebaran bolongnya juga tidak merata: Bab 16, 21, 22, 23, 25 semula **nol** soal
-ber-pembahasan (Fase 1 tuntas untuk non-kosakata); Bab 18–19 semula hanya 4
-(Fase 2 tuntas); Bab 1–6 hanya 4 per bab.
+ber-pembahasan (Fase 1 tuntas + kosakata dilengkapi = 100/100 per bab); Bab 18–19
+semula hanya 4 (Fase 2 tuntas + kosakata dilengkapi = 100/100 per bab); Bab 1–6
+semula hanya 4 per bab (Fase 3 tuntas + audit kualitas + 52 kosakata dilengkapi = 50/50 per bab);
+Fase 4 (Bab 07–15, 17, 20, 24) non-kosakata juga telah tuntas 100%, sehingga
+sisa 159 bolong hanya berupa soal kosakata di 12 bab tersebut.
 
 ## Keputusan
 
@@ -58,7 +61,7 @@ ber-pembahasan (Fase 1 tuntas untuk non-kosakata); Bab 18–19 semula hanya 4
 ## Protokol per bab
 
 1. Kumpulkan soal di bab itu yang belum punya `quickAnswer` + 4 `optionExplains`.
-2. Tambahkan entri ke `tools/enrich-option-explains.mjs`.
+2. Tambahkan entri ke `tools/enrich-bab-<NN>.mjs` (atau `tools/enrich-option-explains.mjs`).
 3. Jalankan script → `node tools/validate-bank.mjs --bab=<NN>` harus OK.
 4. Spot-check 5 soal acak: pastikan analisis gramatiknya benar, bukan sekadar lolos validator.
 5. `node tools/build-bank.mjs` (regenerasi `bab-<NN>.js`).
@@ -71,7 +74,7 @@ ber-pembahasan (Fase 1 tuntas untuk non-kosakata); Bab 18–19 semula hanya 4
 | :--- | :--- |
 | `web/data/bank/bab-*.json` | Sumber data; tambah `quickAnswer` + `optionExplains`. |
 | `web/data/bank/bab-*.js` | Hasil generate `tools/build-bank.mjs` — jangan edit manual. |
-| `tools/enrich-option-explains.mjs` | Tabel `id → quickAnswer + optionExplains`, idempoten. |
+| `tools/enrich-bab-<NN>.mjs` / `tools/enrich-option-explains.mjs` | Tabel `id → quickAnswer + optionExplains`, idempoten. |
 | `tools/validate-bank.mjs` | Validator; tidak diubah kecuali ada aturan baru. |
 
 ## Verifikasi

@@ -33,3 +33,11 @@
 - Cek konsistensi prefiks: `BENAR`/`SALAH` (dan `KUNCI`/`BUKAN KUNCI` untuk soal "manakah yang benar") tepat pada indeks `answer`.
 - Commit: `feat(n5): pembahasan per opsi bab 01` … `bab 06` (6 commit, tanpa push).
 - Bank non-kosakata kini 978/1.756 terisi; sisa 778 soal ada di Fase 4.
+
+**2026-12-04 — audit kualitas & melengkapi 52/52 kotoba.** Seluruh soal Gelombang 3 (Bab 01–06) diaudit ulang, diperbaiki kualitas pembahasannya, dan dilengkapi seluruh 52 soal kosakata (`01`: 6, `02`: 10, `03`: 10, `04`: 6, `05`: 10, `06`: 10) sehingga tiap bab mencapai **50/50** (300/300 total):
+- Perbaikan kualitas 26 soal:
+  - `b6-50` ("Manakah kalimat yang 100% benar?"): prefiks diseragamkan ke `KUNCI:` (indeks 1) dan `BUKAN KUNCI:` (indeks 0, 2, 3) lengkap dengan alasan partikel/polanya.
+  - 21 baris `BENAR:` yang sebelumnya pasif/menyalin opsi + artefak titik ganda `.'.` ditulis ulang agar menjelaskan kata kunci, partikel, atau pola kalimat (`b1-35, 46`, `b2-41..46, 48, 49`, `b3-49, 50`, `b4-50`, `b5-42..46`, `b6-37, 38, 47, 48, 50`).
+  - 3 baris `SALAH:` yang terlalu samar (`b2-14[2]`, `b2-16[3]`, `b6-41[2]`) dipertajam kontras tata bahasanya.
+- Script `enrich-bab-01..06.mjs` juga diperbarui agar mewajibkan cakupan 100% soal termasuk kosakata (`!isComplete(q)`).
+- Verifikasi: `build-bank.mjs` meregenerasi `bab-01.js`..`bab-06.js`, `validate-bank.mjs --all` lulus (`2125 soal`, `1966 soal dilengkapi quickAnswer + 4 optionExplains`), serta audit otomatis menunjukkan `0` bare kanji, `0` bad prefix, `0` JS/JSON out-of-sync, dan `0` perubahan pada field asli.
