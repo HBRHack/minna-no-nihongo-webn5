@@ -14,6 +14,78 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b13-05": {
+    qa: "「やくそく」 (約[やく]束[そく]) berarti janji.",
+    oe: [
+      "SALAH: Makanan adalah 「たべもの」, bukan 「やくそく」.",
+      "SALAH: Latihan adalah 「れんしゅう」, bukan 「やくそく」.",
+      "BENAR: 「やくそく」 berarti janji (misalnya 「やくそくが あります」 = ada janji).",
+      "SALAH: Penjemputan adalah 「むかえ」, bukan 「やくそく」."
+    ]
+  },
+  "b13-06": {
+    qa: "「りょこう」 (旅[りょ]行[こう]) berarti perjalanan atau wisata.",
+    oe: [
+      "BENAR: 「りょこう」 berarti perjalanan atau wisata.",
+      "SALAH: Belanja adalah 「かいもの」, bukan 「りょこう」.",
+      "SALAH: Istirahat adalah 「やすみ」, bukan 「りょこう」.",
+      "SALAH: Pekerjaan adalah 「しごと」, bukan 「りょこう」."
+    ]
+  },
+  "b13-07": {
+    qa: "「かいもの」 (買[か]い物[もの]) berarti belanja.",
+    oe: [
+      "BENAR: 「かいもの」 berarti berbelanja atau belanja.",
+      "SALAH: Memasak adalah 「りょうり」, bukan 「かいもの」.",
+      "SALAH: Mencuci adalah 「せんたく」, bukan 「かいもの」.",
+      "SALAH: Belajar adalah 「べんきょう」, bukan 「かいもの」."
+    ]
+  },
+  "b13-08": {
+    qa: "「けんぶつ」 (見[けん]物[ぶつ]) berarti melihat-lihat tempat wisata atau pertunjukan.",
+    oe: [
+      "SALAH: Menonton film adalah 「えいがを みます」, bukan 「けんぶつ」.",
+      "SALAH: Membaca buku adalah 「ほんを よみます」, bukan 「けんぶつ」.",
+      "BENAR: 「けんぶつ」 berarti melihat-lihat tempat wisata (sightseeing).",
+      "SALAH: Berolahraga adalah 「スポーツします」 atau 「うんどうします」, bukan 「けんぶつ」."
+    ]
+  },
+  "b13-09": {
+    qa: "「しょくじ」 (食[しょく]事[じ]) berarti makan atau jamuan makan.",
+    oe: [
+      "BENAR: 「しょくじ」 berarti makan (kata benda kegiatan, dipakai dengan 「しょくじに いきます」).",
+      "SALAH: Memasak adalah 「りょうり」, bukan 「しょくじ」.",
+      "SALAH: Minum adalah 「のみます」, bukan 「しょくじ」.",
+      "SALAH: Tidur adalah 「ねます」, bukan 「しょくじ」."
+    ]
+  },
+  "b13-10": {
+    qa: "「さんぽ」 (散[さん]歩[ぽ]) berarti jalan-jalan santai.",
+    oe: [
+      "SALAH: Berlari adalah 「はしります」, bukan 「さんぽ」.",
+      "SALAH: Berenang adalah 「およぎます」, bukan 「さんぽ」.",
+      "SALAH: Mendaki gunung adalah 「やまに のぼります」, bukan 「さんぽ」.",
+      "BENAR: 「さんぽ」 berarti berjalan-jalan santai (misalnya di taman)."
+    ]
+  },
+  "b13-11": {
+    qa: "「むかえ」 (迎[むか]え) berarti penjemputan.",
+    oe: [
+      "BENAR: 「むかえ」 berarti penjemputan (sering dipakai dalam 「むかえに いきます」).",
+      "SALAH: Mengantar atau mengirim adalah 「おくります」, bukan 「むかえ」.",
+      "SALAH: Pertemuan atau rapat adalah 「かいぎ」, bukan 「むかえ」.",
+      "SALAH: Perpisahan bukan arti 「むかえ」 (dari kata kerja 「むかえます」 = menjemput)."
+    ]
+  },
+  "b13-12": {
+    qa: "「れんしゅう」 (練[れん]習[しゅう]) berarti latihan.",
+    oe: [
+      "SALAH: Ujian adalah 「しけん」, bukan 「れんしゅう」.",
+      "SALAH: Istirahat adalah 「やすみ」, bukan 「れんしゅう」.",
+      "BENAR: 「れんしゅう」 berarti latihan atau berlatih.",
+      "SALAH: Pekerjaan rumah adalah 「しゅくだい」, bukan 「れんしゅう」."
+    ]
+  },
   "b13-14": {
     qa: "Kata tanya なに menjadi subjek pola ほしい, sehingga memakai が.",
     oe: [
@@ -128,7 +200,7 @@ const DATA = {
       "BENAR: いきたくないです berarti 'tidak ingin pergi'.",
       "SALAH: いきませんたいです keliru karena ません dan たい tidak digabung begitu.",
       "SALAH: いきたいじゃありません keliru karena negatif たい memakai たくない.",
-      "SALAH: いかなくないです keliru karena itu negatif biasa, bukan negatif keinginan."
+      "SALAH: いかなくないです adalah bentuk negatif ganda yang tidak gramatikal; negatif keinginan adalah いきたくないです."
     ]
   },
   "b13-32": {
@@ -145,7 +217,7 @@ const DATA = {
     oe: [
       "BENAR: ねたくなかったです berarti 'dulu tidak ingin tidur'.",
       "SALAH: ねませんでしたたいです keliru karena ませんでした dan たい tidak digabung.",
-      "SALAH: ねたかったじゃありません keliru karena たかった adalah bentuk positif lampau.",
+      "SALAH: ねたかったじゃありません keliru karena たかった adalah bentuk positif lampau dan じゃありません tidak dapat menempel pada ～たい atau kata sifat-い.",
       "SALAH: ねたくないでした keliru karena negatif lampau memakai くなかったです."
     ]
   },
@@ -161,7 +233,7 @@ const DATA = {
   "b13-36": {
     qa: "Lampau negatif ほしい adalah ほしくなかったです.",
     oe: [
-      "SALAH: ほしかったじゃありません keliru karena ほしかった adalah bentuk positif lampau.",
+      "SALAH: ほしかったじゃありません keliru karena ほしかった adalah bentuk positif lampau dan じゃありません tidak dapat menempel pada kata sifat-い.",
       "SALAH: ほしくなかったでした keliru karena くなかった sudah bermakna lampau.",
       "SALAH: ほしくないでした keliru karena negatif lampau memakai くなかったです.",
       "BENAR: ほしくなかったです berarti 'dulu tidak ingin'."
@@ -227,7 +299,7 @@ const DATA = {
       "BENAR: にほんごの べんきょうに きました berarti datang untuk belajar bahasa Jepang.",
       "SALAH: べんきょうで keliru karena で menandai tempat atau alat.",
       "SALAH: べんきょうを keliru karena を menandai objek kata kerja.",
-      "SALAH: べんきょうするに keliru karena kata benda kegiatan tidak perlu ditambah する."
+      "SALAH: べんきょうするに keliru karena bentuk kamus (する) tidak boleh dipakai sebelum に pada pola tujuan (wajib kata benda langsung + に)."
     ]
   },
   "b13-45": {
@@ -235,14 +307,14 @@ const DATA = {
     oe: [
       "SALAH: さんぽで keliru karena で menandai tempat atau alat.",
       "BENAR: こうえんへ さんぽに いきませんか berarti 'mau pergi ke taman untuk jalan-jalan?'.",
-      "SALAH: さんぽするに keliru karena kata benda kegiatan tidak perlu ditambah する.",
+      "SALAH: さんぽするに keliru karena bentuk kamus (する) tidak boleh dipakai sebelum に pada pola tujuan (wajib kata benda langsung + に).",
       "SALAH: さんぽを keliru karena を menandai objek kata kerja."
     ]
   },
   "b13-46": {
     qa: "かいもの adalah kata benda kegiatan, sehingga memakai かいものに.",
     oe: [
-      "SALAH: かいものするに keliru karena kata benda kegiatan tidak perlu ditambah する.",
+      "SALAH: かいものするに keliru karena bentuk kamus (する) tidak boleh dipakai sebelum に pada pola tujuan (wajib kata benda langsung + に).",
       "SALAH: かいものを keliru karena を menandai objek kata kerja.",
       "SALAH: かいもので keliru karena で menandai tempat atau alat.",
       "BENAR: スーパーへ かいものに いきます berarti pergi ke supermarket untuk berbelanja."
@@ -272,13 +344,13 @@ const DATA = {
       "SALAH: いきますたいです keliru karena ます harus dibuang sebelum たい.",
       "SALAH: いくたいです keliru karena bentuk kamus tidak dipakai sebelum たい.",
       "BENAR: おきなわへ いきたいです berarti 'saya ingin pergi ke Okinawa'.",
-      "SALAH: いきたいでした keliru karena keinginan sekarang memakai たいです."
+      "SALAH: いきたいでした tidak gramatikal (lampau ～たい adalah ～たかったです), dan soal ini menanyakan keinginan sekarang (～たいです)."
     ]
   },
   "b13-50": {
     qa: "Jawaban mengikuti pertanyaan たべたいですか, sehingga memakai たべたいです.",
     oe: [
-      "SALAH: たべたいでした keliru karena bentuk sekarang memakai たいです.",
+      "SALAH: たべたいでした tidak gramatikal (lampau ～たい adalah ～たかったです), dan soal ini menanyakan keinginan sekarang (～たいです).",
       "BENAR: すしが たべたいです berarti 'saya ingin makan sushi'.",
       "SALAH: たべますたいです keliru karena ます harus dibuang sebelum たい.",
       "SALAH: たべるたいです keliru karena bentuk kamus tidak dipakai sebelum たい."
@@ -302,13 +374,40 @@ const DATA = {
       "SALAH: 'saya kesepian' adalah さびしいです."
     ]
   },
+  "b13-53": {
+    qa: "「せまい」 (狭[せま]い) adalah kata sifat-i yang berarti sempit.",
+    oe: [
+      "SALAH: Luas atau lebar adalah lawan katanya, yaitu 「ひろい」.",
+      "SALAH: Berat atau merepotkan adalah 「たいへん」, bukan 「せまい」.",
+      "BENAR: 「せまい」 berarti sempit (misalnya 「せまい へや」 = kamar yang sempit).",
+      "SALAH: Sepi atau kesepian adalah 「さびしい」 atau 「しずか」, bukan 「せまい」."
+    ]
+  },
+  "b13-54": {
+    qa: "「ひろい」 (広[ひろ]い) adalah kata sifat-i yang berarti luas atau lapang.",
+    oe: [
+      "SALAH: Sempit adalah lawan katanya, yaitu 「せまい」.",
+      "SALAH: Dangkal adalah 「あさい」, bukan 「ひろい」.",
+      "BENAR: 「ひろい」 berarti luas atau lapang (lawan kata dari 「せまい」).",
+      "SALAH: Ramai adalah 「にぎやか」, bukan 「ひろい」."
+    ]
+  },
+  "b13-55": {
+    qa: "「べつべつに」 (別[べつ]々[べつ]に) berarti terpisah atau masing-masing.",
+    oe: [
+      "BENAR: 「べつべつに」 berarti secara terpisah atau masing-masing (misalnya saat membayar di kasir).",
+      "SALAH: Bersama-sama adalah 「いっしょに」, lawan dari 「べつべつに」.",
+      "SALAH: Sebentar adalah 「ちょっと」, bukan 「べつべつに」.",
+      "SALAH: Pelan-pelan adalah 「ゆっくり」, bukan 「べつべつに」."
+    ]
+  },
   "b13-59": {
     qa: "Menginginkan benda memakai pola [benda] が ほしいです.",
     oe: [
-      "KUNCI: わたしは おおきい くるまが ほしいです sudah benar dengan partikel が.",
-      "BUKAN KUNCI: くるまを ほしいです keliru karena ほしい memakai が, bukan を.",
-      "BUKAN KUNCI: くるまが たいです keliru karena たい menempel pada kata kerja, bukan kata benda.",
-      "BUKAN KUNCI: くるまに ほしいです keliru karena に bukan partikel objek keinginan."
+      "BENAR: わたしは おおきい くるまが ほしいです tepat karena pola keinginan benda memakai [benda] + が + ほしいです.",
+      "SALAH: くるまを ほしいです keliru karena ほしい memakai が, bukan を.",
+      "SALAH: くるまが たいです keliru karena たい menempel pada kata kerja, bukan kata benda.",
+      "SALAH: くるまに ほしいです keliru karena に bukan partikel objek keinginan."
     ]
   },
   "b13-60": {
@@ -321,7 +420,7 @@ const DATA = {
     ]
   },
   "b13-61": {
-    qa: "きのう menuntut bentuk lampau, sehingga memakai たべたくなかったです.",
+    qa: "きのう menuntut bentuk lampau dan なにも menuntut bentuk negatif, sehingga memakai たべたくなかったです.",
     oe: [
       "SALAH: たべたくないです adalah bentuk sekarang, tidak sesuai きのう.",
       "SALAH: たべたかったです justru berarti 'dulu ingin makan'.",
@@ -359,10 +458,10 @@ const DATA = {
   "b13-65": {
     qa: "Tujuan tempat memakai へ dan kegiatan つり memakai に.",
     oe: [
-      "BUKAN KUNCI: つりを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
-      "BUKAN KUNCI: かわで つりに いきます keliru karena で bukan penanda tujuan tempat.",
-      "KUNCI: かわへ つりに いきます berarti pergi ke sungai untuk memancing.",
-      "BUKAN KUNCI: つりしに いきます keliru karena つり adalah kata benda kegiatan, tanpa し."
+      "SALAH: つりを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
+      "SALAH: かわで つりに いきます keliru karena で bukan penanda tujuan tempat.",
+      "BENAR: かわへ つりに いきます tepat karena arah tempat memakai へ dan kata benda kegiatan つり memakai に sebelum いきます.",
+      "SALAH: つりしに いきます keliru karena つり adalah kata benda kegiatan, tanpa し."
     ]
   },
   "b13-66": {
@@ -372,6 +471,24 @@ const DATA = {
       "SALAH: かいものを keliru karena を menandai objek kata kerja.",
       "SALAH: かいものしますに keliru karena bentuk ます tidak langsung ditambah に.",
       "BENAR: デパートへ かいものに いきませんか berarti 'mau pergi ke department store untuk berbelanja?'."
+    ]
+  },
+  "b13-67": {
+    qa: "「なにか」 berarti sesuatu dan dipakai dalam kalimat tanya atau ajakan positif.",
+    oe: [
+      "BENAR: 「なにか たべませんか」 berarti 'mau makan sesuatu?'.",
+      "SALAH: 「なにも」 berarti 'tidak apa-apa' dan wajib diikuti kalimat negatif.",
+      "SALAH: 「どこか」 berarti 'suatu tempat', tidak cocok sebagai objek 「たべませんか」.",
+      "SALAH: 「だれも」 berarti 'tidak ada siapa-siapa' dan dipakai bersama bentuk negatif."
+    ]
+  },
+  "b13-68": {
+    qa: "「どこかへ」 berarti ke suatu tempat dan dipakai dalam ajakan 「いきませんか」.",
+    oe: [
+      "SALAH: 「なにか」 berarti 'sesuatu' (benda), bukan tujuan tempat untuk 「いきます」.",
+      "BENAR: 「どこかへ いきませんか」 berarti 'mau pergi ke suatu tempat?'.",
+      "SALAH: 「どこへも」 berarti 'tidak ke mana-mana' dan wajib diikuti bentuk negatif.",
+      "SALAH: 「なにも」 berarti 'tidak apa-apa' (benda negatif), tidak cocok dengan 「いきませんか」."
     ]
   },
   "b13-69": {
@@ -386,10 +503,10 @@ const DATA = {
   "b13-70": {
     qa: "Tujuan tempat memakai へ dan kegiatan スキー memakai に.",
     oe: [
-      "BUKAN KUNCI: スキーを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
-      "BUKAN KUNCI: やまで スキーに いきます keliru karena で bukan penanda tujuan tempat.",
-      "BUKAN KUNCI: スキーしますに いきます keliru karena bentuk ます tidak langsung ditambah に.",
-      "KUNCI: やまへ スキーに いきます berarti pergi ke gunung untuk bermain ski."
+      "SALAH: スキーを いきます keliru karena を tidak dipakai untuk tujuan kegiatan.",
+      "SALAH: やまで スキーに いきます keliru karena で bukan penanda tujuan tempat.",
+      "SALAH: スキーしますに いきます keliru karena bentuk ます tidak langsung ditambah に.",
+      "BENAR: やまへ スキーに いきます tepat karena arah tempat memakai へ dan kata benda kegiatan スキー memakai に sebelum いきます."
     ]
   },
   "b13-71": {
@@ -443,12 +560,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {
