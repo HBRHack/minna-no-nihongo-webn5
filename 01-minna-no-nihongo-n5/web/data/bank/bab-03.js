@@ -462,7 +462,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "いくら dipakai untuk menanyakan harga."
+    "explain": "いくら dipakai untuk menanyakan harga.",
+    "quickAnswer": "いくら menanyakan harga.",
+    "optionExplains": [
+      "BENAR: いくらですか menanyakan harga.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: どちら menanyakan pilihan/arah secara sopan.",
+      "SALAH: なんがい bukan kata tanya yang sah."
+    ]
   },
   {
     "id": "b3-16",
@@ -491,7 +498,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "は menandai ここ sebagai topik kalimat."
+    "explain": "は menandai ここ sebagai topik kalimat.",
+    "quickAnswer": "は menandai ここ sebagai topik kalimat.",
+    "optionExplains": [
+      "SALAH: の menghubungkan kata benda, bukan menandai topik.",
+      "SALAH: か membentuk pertanyaan.",
+      "BENAR: ここは menandai 'di sini' sebagai topik.",
+      "SALAH: も berarti 'juga', padahal tidak ada pembanding."
+    ]
   },
   {
     "id": "b3-17",
@@ -520,7 +534,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "N1 の N2 menyatakan asal produk: にほんの カメラ."
+    "explain": "N1 の N2 menyatakan asal produk: にほんの カメラ.",
+    "quickAnswer": "N1 の N2 menyatakan asal produk: にほんの カメラ.",
+    "optionExplains": [
+      "SALAH: は menandai topik.",
+      "SALAH: も berarti 'juga'.",
+      "BENAR: にほんの カメラ = kamera buatan Jepang.",
+      "SALAH: か membentuk pertanyaan."
+    ]
   },
   {
     "id": "b3-18",
@@ -549,7 +570,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "も menggantikan は untuk menyatakan 'juga'."
+    "explain": "も menggantikan は untuk menyatakan 'juga'.",
+    "quickAnswer": "も menggantikan は untuk 'juga'.",
+    "optionExplains": [
+      "SALAH: の menyatakan milik/asal.",
+      "SALAH: か membentuk pertanyaan.",
+      "BENAR: ここも = 'di sini juga', predikatnya sama.",
+      "SALAH: は hanya topik, tidak menambahkan 'juga'."
+    ]
   },
   {
     "id": "b3-19",
@@ -578,7 +606,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "か di akhir kalimat membentuk pertanyaan."
+    "explain": "か di akhir kalimat membentuk pertanyaan.",
+    "quickAnswer": "か di akhir kalimat membentuk pertanyaan.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga'.",
+      "SALAH: の menyatakan milik/asal.",
+      "BENAR: か mengubah pernyataan menjadi pertanyaan.",
+      "SALAH: は menandai topik."
+    ]
   },
   {
     "id": "b3-20",
@@ -607,7 +642,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "は menandai topik yang ditanyakan."
+    "explain": "は menandai topik yang ditanyakan.",
+    "quickAnswer": "は menandai topik yang ditanyakan.",
+    "optionExplains": [
+      "SALAH: の menyatakan milik.",
+      "SALAH: も berarti 'juga'.",
+      "SALAH: か membentuk pertanyaan, tetapi どこ sudah menjadi kata tanya.",
+      "BENAR: わたしの へやは menandai kamar saya sebagai topik."
+    ]
   },
   {
     "id": "b3-21",
@@ -636,7 +678,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "も menunjukkan predikat yang sama dengan kalimat sebelumnya."
+    "explain": "も menunjukkan predikat yang sama dengan kalimat sebelumnya.",
+    "quickAnswer": "も menunjukkan predikat yang sama: kantor juga di sana.",
+    "optionExplains": [
+      "SALAH: の menyatakan milik/asal.",
+      "BENAR: じむしょも あそこです = 'kantor juga di sana'.",
+      "SALAH: は tidak menyatakan 'juga'.",
+      "SALAH: か membentuk pertanyaan."
+    ]
   },
   {
     "id": "b3-22",
@@ -665,7 +714,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "どこの N menanyakan asal atau merek produk."
+    "explain": "どこの N menanyakan asal atau merek produk.",
+    "quickAnswer": "どこの N menanyakan asal produk.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga'.",
+      "SALAH: は menandai topik.",
+      "BENAR: どこの かばん = tas buatan mana.",
+      "SALAH: か membentuk pertanyaan, bukan penghubung asal."
+    ]
   },
   {
     "id": "b3-23",
@@ -694,7 +750,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "か di akhir kalimat menjadikannya pertanyaan."
+    "explain": "か di akhir kalimat menjadikannya pertanyaan.",
+    "quickAnswer": "か di akhir kalimat menjadikannya pertanyaan.",
+    "optionExplains": [
+      "SALAH: も berarti 'juga'.",
+      "SALAH: の menyatakan milik/asal.",
+      "SALAH: は menandai topik.",
+      "BENAR: そこです か menjadi 'apakah di situ?'."
+    ]
   },
   {
     "id": "b3-24",
@@ -723,7 +786,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "は menandai こちら sebagai topik."
+    "explain": "は menandai こちら sebagai topik.",
+    "quickAnswer": "は menandai こちら sebagai topik.",
+    "optionExplains": [
+      "SALAH: か membentuk pertanyaan.",
+      "SALAH: の menyatakan milik.",
+      "SALAH: も berarti 'juga'.",
+      "BENAR: こちらは menandai 'sebelah sini' sebagai topik."
+    ]
   },
   {
     "id": "b3-25",
@@ -752,7 +822,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "も dipakai karena predikatnya sama: いっかいです."
+    "explain": "も dipakai karena predikatnya sama: いっかいです.",
+    "quickAnswer": "も dipakai karena predikatnya sama: いっかいです.",
+    "optionExplains": [
+      "SALAH: は tidak menyatakan 'juga'.",
+      "SALAH: か membentuk pertanyaan.",
+      "SALAH: の menyatakan milik.",
+      "BENAR: きょうしつも いっかいです = 'ruang kelas juga di lantai satu'."
+    ]
   },
   {
     "id": "b3-26",
@@ -781,7 +858,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "の menghubungkan negara asal dengan produknya."
+    "explain": "の menghubungkan negara asal dengan produknya.",
+    "quickAnswer": "の menghubungkan negara asal dengan produknya.",
+    "optionExplains": [
+      "SALAH: は menandai topik.",
+      "BENAR: ドイツの くるま = mobil buatan Jerman.",
+      "SALAH: も berarti 'juga'.",
+      "SALAH: か membentuk pertanyaan."
+    ]
   },
   {
     "id": "b3-27",
@@ -810,7 +894,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "か mengubah pernyataan menjadi pertanyaan."
+    "explain": "か mengubah pernyataan menjadi pertanyaan.",
+    "quickAnswer": "か mengubah pernyataan menjadi pertanyaan.",
+    "optionExplains": [
+      "SALAH: の menyatakan milik.",
+      "SALAH: も berarti 'juga'.",
+      "SALAH: は menandai topik.",
+      "BENAR: しょくどうです か = 'apakah kantin?'."
+    ]
   },
   {
     "id": "b3-28",
@@ -839,7 +930,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola N は Tempat です menempatkan きょうしつ sebagai topik."
+    "explain": "Pola N は Tempat です menempatkan きょうしつ sebagai topik.",
+    "quickAnswer": "Pola N は Tempat です menempatkan きょうしつ sebagai topik.",
+    "optionExplains": [
+      "BENAR: きょうしつは ここです = 'ruang kelas ada di sini'.",
+      "SALAH: も berarti 'juga'.",
+      "SALAH: か membentuk pertanyaan.",
+      "SALAH: の menyatakan milik."
+    ]
   },
   {
     "id": "b3-29",
@@ -868,7 +966,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "の menghubungkan negara asal dengan produknya: インドネシアの コーヒー."
+    "explain": "の menghubungkan negara asal dengan produknya: インドネシアの コーヒー.",
+    "quickAnswer": "の menghubungkan asal dengan produk: インドネシアの コーヒー.",
+    "optionExplains": [
+      "BENAR: インドネシアの コーヒー = kopi dari Indonesia.",
+      "SALAH: は menandai topik.",
+      "SALAH: か membentuk pertanyaan.",
+      "SALAH: も berarti 'juga'."
+    ]
   },
   {
     "id": "b3-30",
@@ -897,7 +1002,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "も menggantikan は ketika predikatnya sama."
+    "explain": "も menggantikan は ketika predikatnya sama.",
+    "quickAnswer": "も menggantikan は ketika predikatnya sama.",
+    "optionExplains": [
+      "SALAH: か membentuk pertanyaan.",
+      "SALAH: は tidak menyatakan 'juga'.",
+      "SALAH: の menyatakan milik.",
+      "BENAR: あそこも きょうしつです = 'di sana juga ruang kelas'."
+    ]
   },
   {
     "id": "b3-31",
@@ -926,7 +1038,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "こちら adalah pasangan sopan dari ここ."
+    "explain": "こちら adalah pasangan sopan dari ここ.",
+    "quickAnswer": "こちら adalah bentuk sopan dari ここ.",
+    "optionExplains": [
+      "SALAH: あちら adalah sopan dari あそこ ('di sana').",
+      "BENAR: こちら = 'sebelah sini (sopan)'.",
+      "SALAH: そちら adalah sopan dari そこ ('di situ').",
+      "SALAH: どちら = 'sebelah mana (sopan)'."
+    ]
   },
   {
     "id": "b3-32",
@@ -955,7 +1074,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "そちら adalah pasangan sopan dari そこ."
+    "explain": "そちら adalah pasangan sopan dari そこ.",
+    "quickAnswer": "そちら adalah bentuk sopan dari そこ.",
+    "optionExplains": [
+      "BENAR: そちら = 'sebelah situ (sopan)'.",
+      "SALAH: どちら = 'sebelah mana'.",
+      "SALAH: あちら = 'sebelah sana'.",
+      "SALAH: こちら = 'sebelah sini'."
+    ]
   },
   {
     "id": "b3-33",
@@ -984,7 +1110,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "あちら adalah pasangan sopan dari あそこ."
+    "explain": "あちら adalah pasangan sopan dari あそこ.",
+    "quickAnswer": "あちら adalah bentuk sopan dari あそこ.",
+    "optionExplains": [
+      "BENAR: あちら = 'sebelah sana (sopan)'.",
+      "SALAH: どちら = 'sebelah mana'.",
+      "SALAH: こちら = 'sebelah sini'.",
+      "SALAH: そちら = 'sebelah situ'."
+    ]
   },
   {
     "id": "b3-34",
@@ -1013,7 +1146,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "どちら adalah bentuk sopan dari どこ."
+    "explain": "どちら adalah bentuk sopan dari どこ.",
+    "quickAnswer": "どちら adalah bentuk sopan dari どこ.",
+    "optionExplains": [
+      "SALAH: だれ = 'siapa'.",
+      "SALAH: どれ = 'yang mana (benda)'.",
+      "BENAR: どちら = 'sebelah mana (sopan)'.",
+      "SALAH: どこ adalah bentuk biasa, bukan sopan."
+    ]
   },
   {
     "id": "b3-35",
@@ -1042,7 +1182,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "あちら adalah bentuk sopan dari あそこ."
+    "explain": "あちら adalah bentuk sopan dari あそこ.",
+    "quickAnswer": "あちら adalah bentuk sopan dari あそこ.",
+    "optionExplains": [
+      "SALAH: あれ adalah kata tunjuk benda, bukan tempat.",
+      "SALAH: あの wajib diikuti kata benda; あの です tidak sah.",
+      "BENAR: トイレは あちらです = bentuk sopan 'toilet di sebelah sana'.",
+      "SALAH: あそこです benar tetapi kurang sopan dibanding あちら."
+    ]
   },
   {
     "id": "b3-36",
@@ -1071,7 +1218,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "Tempat memakai ここ, bukan これ."
+    "explain": "Tempat memakai ここ, bukan これ.",
+    "quickAnswer": "Tempat memakai ここ, bukan これ.",
+    "optionExplains": [
+      "BENAR: ここは きょうしつです = 'Di sini adalah ruang kelas'.",
+      "SALAH: あそこ berarti 'di sana' (jauh).",
+      "SALAH: これ menunjuk benda, bukan tempat.",
+      "SALAH: そこ berarti 'di situ' (dekat lawan bicara)."
+    ]
   },
   {
     "id": "b3-37",
@@ -1100,7 +1254,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "あそこ menunjukkan tempat yang jauh dari keduanya."
+    "explain": "あそこ menunjukkan tempat yang jauh dari keduanya.",
+    "quickAnswer": "あそこ menunjukkan tempat yang jauh dari keduanya.",
+    "optionExplains": [
+      "BENAR: トイレは あそこです = 'Toilet ada di sana'.",
+      "SALAH: そこ berarti 'di situ'.",
+      "SALAH: ここ berarti 'di sini'.",
+      "SALAH: どこ adalah kata tanya 'di mana'."
+    ]
   },
   {
     "id": "b3-38",
@@ -1129,7 +1290,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "お国[くに]は どちらですか adalah cara sopan menanyakan negara asal."
+    "explain": "お国[くに]は どちらですか adalah cara sopan menanyakan negara asal.",
+    "quickAnswer": "おくには どちらですか adalah cara sopan menanyakan negara asal.",
+    "optionExplains": [
+      "SALAH: どこ kurang sopan untuk pola おくには.",
+      "BENAR: どちら adalah bentuk sopan untuk menanyakan asal.",
+      "SALAH: だれ menanyakan orang.",
+      "SALAH: いくら menanyakan harga."
+    ]
   },
   {
     "id": "b3-39",
@@ -1158,7 +1326,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "かいしゃは どちらですか menanyakan nama perusahaan, bukan lokasinya."
+    "explain": "かいしゃは どちらですか menanyakan nama perusahaan, bukan lokasinya.",
+    "quickAnswer": "かいしゃは どちらですか menanyakan nama perusahaan secara sopan.",
+    "optionExplains": [
+      "SALAH: どこ lebih menanyakan lokasi dan kurang sopan di pola ini.",
+      "SALAH: いくら menanyakan harga.",
+      "SALAH: なん menanyakan benda/isi.",
+      "BENAR: どちら menanyakan nama perusahaan secara sopan."
+    ]
   },
   {
     "id": "b3-40",
@@ -1187,7 +1362,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "どちら dipakai untuk menanyakan nama sekolah atau institusi."
+    "explain": "どちら dipakai untuk menanyakan nama sekolah atau institusi.",
+    "quickAnswer": "どちら dipakai untuk menanyakan nama sekolah/institusi secara sopan.",
+    "optionExplains": [
+      "BENAR: がっこうは どちらですか menanyakan nama sekolah.",
+      "SALAH: どこ menanyakan lokasi dan kurang sopan di pola ini.",
+      "SALAH: なに menanyakan benda.",
+      "SALAH: だれ menanyakan orang."
+    ]
   },
   {
     "id": "b3-41",
@@ -1216,7 +1398,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "どこの N menanyakan negara atau merek pembuat."
+    "explain": "どこの N menanyakan negara atau merek pembuat.",
+    "quickAnswer": "どこの N menanyakan negara atau merek pembuat.",
+    "optionExplains": [
+      "SALAH: いつの menanyakan waktu ('kapan').",
+      "SALAH: だれの menanyakan pemilik.",
+      "BENAR: どこの くるま = mobil buatan mana.",
+      "SALAH: なんの menanyakan jenis/isi."
+    ]
   },
   {
     "id": "b3-42",
@@ -1245,7 +1434,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "Sebelum kata benda wajib どこの, bukan どこ."
+    "explain": "Sebelum kata benda wajib どこの, bukan どこ.",
+    "quickAnswer": "Sebelum kata benda wajib どこの, bukan どこ.",
+    "optionExplains": [
+      "SALAH: だれの menanyakan pemilik.",
+      "BENAR: どこの ワイン = wine dari mana.",
+      "SALAH: なんの menanyakan jenis.",
+      "SALAH: どこ tanpa の tidak boleh langsung diikuti kata benda."
+    ]
   },
   {
     "id": "b3-43",
@@ -1274,7 +1470,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "いくら menanyakan harga barang."
+    "explain": "いくら menanyakan harga barang.",
+    "quickAnswer": "いくら menanyakan harga.",
+    "optionExplains": [
+      "SALAH: いくつ menanyakan jumlah/umur.",
+      "SALAH: どこ menanyakan tempat.",
+      "BENAR: いくらですか menanyakan harga.",
+      "SALAH: なんがい bukan kata tanya yang sah."
+    ]
   },
   {
     "id": "b3-44",
@@ -1303,7 +1506,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "Jawaban berupa harga, jadi kata tanyanya いくら."
+    "explain": "Jawaban berupa harga, jadi kata tanyanya いくら.",
+    "quickAnswer": "Karena jawabannya harga, kata tanyanya いくら.",
+    "optionExplains": [
+      "SALAH: どちら menanyakan pilihan/arah.",
+      "SALAH: いくつ menanyakan jumlah.",
+      "SALAH: だれ menanyakan orang.",
+      "BENAR: いくらですか menanyakan harga."
+    ]
   },
   {
     "id": "b3-45",
@@ -1332,7 +1542,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "3.000 dibaca さんぜん dan 800 dibaca はっぴゃく."
+    "explain": "3.000 dibaca さんぜん dan 800 dibaca はっぴゃく.",
+    "quickAnswer": "3.000 dibaca さんぜん dan 800 dibaca はっぴゃく.",
+    "optionExplains": [
+      "SALAH: はちひゃく salah; 800 dibaca はっぴゃく.",
+      "SALAH: さんせん salah; 3.000 dibaca さんぜん.",
+      "BENAR: さんぜん はっぴゃくえん = 3.800 yen.",
+      "SALAH: さんせん dan はちひゃく keduanya salah."
+    ]
   },
   {
     "id": "b3-46",
@@ -1361,7 +1578,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "600 dibaca ろっぴゃく, bukan ろくひゃく."
+    "explain": "600 dibaca ろっぴゃく, bukan ろくひゃく.",
+    "quickAnswer": "600 dibaca ろっぴゃく.",
+    "optionExplains": [
+      "SALAH: ろくびゃく salah; ratusan memakai ぴゃく.",
+      "SALAH: ろくひゃく kurang tepat karena tidak memakai bunyi rangkap っ.",
+      "SALAH: ろっびゃく salah; setelah っ bunyinya ぴ.",
+      "BENAR: 600 = ろっぴゃく."
+    ]
   },
   {
     "id": "b3-47",
@@ -1390,7 +1614,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "8.000 dibaca はっせん, bukan はちせん."
+    "explain": "8.000 dibaca はっせん, bukan はちせん.",
+    "quickAnswer": "8.000 dibaca はっせん.",
+    "optionExplains": [
+      "SALAH: はせん tidak ada.",
+      "BENAR: 8.000 = はっせん.",
+      "SALAH: はちせん salah; memakai bunyi rangkap っ.",
+      "SALAH: やっせん salah; 8 dibaca はち pada bilangan ini."
+    ]
   },
   {
     "id": "b3-48",
@@ -1419,7 +1650,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "10.000 wajib memakai いちまん, bukan じゅうせん."
+    "explain": "10.000 wajib memakai いちまん, bukan じゅうせん.",
+    "quickAnswer": "10.000 wajib memakai いちまん.",
+    "optionExplains": [
+      "SALAH: じゅうせん salah; 10.000 bukan sepuluh ribu dalam pola ini.",
+      "BENAR: 10.000 = いちまんえん.",
+      "SALAH: じゅうまん berarti 100.000.",
+      "SALAH: いっせん berarti 1.000."
+    ]
   },
   {
     "id": "b3-49",
@@ -1448,7 +1686,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "ここ = di sini; わたしの へや = kamar saya."
+    "explain": "ここ = di sini; わたしの へや = kamar saya.",
+    "quickAnswer": "ここ = di sini; わたしの へや = kamar saya.",
+    "optionExplains": [
+      "SALAH: 'di situ' adalah そこ.",
+      "SALAH: tidak ada kata tanya どこ.",
+      "BENAR: 'Di sini adalah kamar saya.'.",
+      "SALAH: 'di sana' adalah あそこ."
+    ]
   },
   {
     "id": "b3-50",
@@ -1477,6 +1722,13 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "うけつけ = resepsionis; あそこ = di sana."
+    "explain": "うけつけ = resepsionis; あそこ = di sana.",
+    "quickAnswer": "うけつけ = resepsionis; あそこ = di sana.",
+    "optionExplains": [
+      "BENAR: 'Resepsionis di mana? ...Di sana.'.",
+      "SALAH: あそこ bukan 'di sini'.",
+      "SALAH: うけつけ bukan kantin.",
+      "SALAH: どこ menanyakan tempat, bukan 'apa'."
+    ]
   }
 ];
