@@ -556,7 +556,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "だけ menempel langsung pada kata benda tanpa partikel lain."
+    "explain": "だけ menempel langsung pada kata benda tanpa partikel lain.",
+    "quickAnswer": "だけ membatasi にちようび sebagai satu-satunya hari libur.",
+    "optionExplains": [
+      "SALAH: が menandai subjek, bukan membatasi makna menjadi hanya.",
+      "SALAH: も berarti juga, bukan hanya.",
+      "SALAH: に menandai waktu atau tempat, tidak membatasi.",
+      "BENAR: だけ setelah にちようび berarti hanya hari Minggu."
+    ]
   },
   {
     "id": "b11-19",
@@ -621,7 +628,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "から menandai titik awal rentang perjalanan."
+    "explain": "から menandai titik awal rentang perjalanan.",
+    "quickAnswer": "から menandai titik awal perjalanan dari negara asal.",
+    "optionExplains": [
+      "BENAR: から menandai titik awal dan berpasangan dengan まで.",
+      "SALAH: まで menandai titik akhir, sedangkan にほんまで sudah ada di belakang.",
+      "SALAH: で menandai alat atau cara, bukan titik awal.",
+      "SALAH: より menandai pembanding, bukan titik awal."
+    ]
   },
   {
     "id": "b11-21",
@@ -650,7 +664,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "まで menandai titik akhir rentang."
+    "explain": "まで menandai titik akhir rentang.",
+    "quickAnswer": "まで menandai titik akhir perjalanan, berpasangan dengan から.",
+    "optionExplains": [
+      "BENAR: まで menandai titik akhir dan berpasangan dengan くにから.",
+      "SALAH: を menandai objek, bukan titik akhir.",
+      "SALAH: に menandai tujuan keberadaan, bukan batas rentang.",
+      "SALAH: から menandai titik awal, sedangkan titik awal sudah dipakai di depan."
+    ]
   },
   {
     "id": "b11-22",
@@ -679,7 +700,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "ぜんぶで berarti totalnya dan memakai partikel で."
+    "explain": "ぜんぶで berarti totalnya dan memakai partikel で.",
+    "quickAnswer": "ぜんぶで berarti totalnya dan memakai partikel で.",
+    "optionExplains": [
+      "SALAH: に tidak membentuk ungkapan total seperti ぜんぶに.",
+      "BENAR: ぜんぶで berarti totalnya.",
+      "SALAH: が menandai subjek, bukan jumlah total.",
+      "SALAH: を menandai objek, tidak dipakai setelah ぜんぶ."
+    ]
   },
   {
     "id": "b11-23",
@@ -708,7 +736,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Objek りんご ditandai を, lalu kata bilangan diletakkan sebelum kata kerja."
+    "explain": "Objek りんご ditandai を, lalu kata bilangan diletakkan sebelum kata kerja.",
+    "quickAnswer": "Objek りんご ditandai を, lalu kata bilangan diletakkan sebelum kata kerja.",
+    "optionExplains": [
+      "SALAH: に menandai waktu atau tujuan, bukan objek.",
+      "SALAH: が menandai subjek, sedangkan りんご adalah objek.",
+      "BENAR: を menandai りんご sebagai objek yang dibeli.",
+      "SALAH: で menandai tempat, sedangkan スーパーで sudah ada di depan."
+    ]
   },
   {
     "id": "b11-24",
@@ -737,7 +772,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "います memakai が untuk menandai orang yang keberadaannya disebut."
+    "explain": "います memakai が untuk menandai orang yang keberadaannya disebut.",
+    "quickAnswer": "います memakai が untuk menandai orang yang keberadaannya disebut.",
+    "optionExplains": [
+      "SALAH: で menandai tempat kegiatan, bukan penanda keberadaan orang.",
+      "BENAR: が menandai せんせい sebagai pihak yang ada pada います.",
+      "SALAH: に menandai tempat keberadaan, sedangkan がっこうに sudah ada.",
+      "SALAH: を menandai objek kata kerja transitif, bukan います."
+    ]
   },
   {
     "id": "b11-25",
@@ -802,7 +844,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "6かい dibaca ろっかい dengan perubahan bunyi く menjadi っ."
+    "explain": "6かい dibaca ろっかい dengan perubahan bunyi く menjadi っ.",
+    "quickAnswer": "6かい dibaca ろっかい dengan perubahan bunyi く menjadi っ.",
+    "optionExplains": [
+      "SALAH: ろくまい memakai satuan まい untuk benda tipis.",
+      "BENAR: 6かい dibaca ろっかい dengan bunyi く berubah menjadi っ.",
+      "SALAH: むっかい memakai むっ yang salah untuk angka 6.",
+      "SALAH: ろくかい tidak memakai bunyi rangkap っ."
+    ]
   },
   {
     "id": "b11-27",
@@ -831,7 +880,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "8かい dibaca はっかい."
+    "explain": "8かい dibaca はっかい.",
+    "quickAnswer": "8かい dibaca はっかい dengan bunyi ち menjadi っ.",
+    "optionExplains": [
+      "SALAH: はちかい tidak memakai bunyi rangkap っ.",
+      "SALAH: やっかい memakai やっ yang salah untuk angka 8.",
+      "BENAR: 8かい dibaca はっかい.",
+      "SALAH: はちまい memakai satuan まい, bukan かい."
+    ]
   },
   {
     "id": "b11-28",
@@ -860,7 +916,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "10かい dibaca じゅっかい, bukan じゅうかい."
+    "explain": "10かい dibaca じゅっかい, bukan じゅうかい.",
+    "quickAnswer": "10かい dibaca じゅっかい, bukan じゅうかい.",
+    "optionExplains": [
+      "SALAH: じゅうまい memakai satuan まい untuk benda tipis.",
+      "SALAH: とおかい memakai とお yang salah untuk angka 10.",
+      "SALAH: じゅうかい kurang tepat karena tidak memakai bunyi っ.",
+      "BENAR: 10かい dibaca じゅっかい."
+    ]
   },
   {
     "id": "b11-29",
@@ -925,7 +988,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Satu orang dibaca ひとり dan dua orang dibaca ふたり."
+    "explain": "Satu orang dibaca ひとり dan dua orang dibaca ふたり.",
+    "quickAnswer": "Satu orang dibaca ひとり, dan dua orang dibaca ふたり.",
+    "optionExplains": [
+      "SALAH: ひとつ menghitung benda, bukan orang.",
+      "SALAH: ふたり berarti dua orang.",
+      "BENAR: 1にん dibaca ひとり.",
+      "SALAH: いちにん bukan bacaan yang dipakai untuk satu orang."
+    ]
   },
   {
     "id": "b11-31",
@@ -954,7 +1024,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Empat buah dalam seri ～つ adalah よっつ."
+    "explain": "Empat buah dalam seri ～つ adalah よっつ.",
+    "quickAnswer": "Empat buah dalam seri ～つ adalah よっつ.",
+    "optionExplains": [
+      "SALAH: よっかい menghitung kali, bukan buah.",
+      "SALAH: しつ bukan satuan untuk buah.",
+      "SALAH: よんつ bukan bentuk ～つ yang benar.",
+      "BENAR: Empat buah dibaca よっつ."
+    ]
   },
   {
     "id": "b11-32",
@@ -983,7 +1060,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Tiga buah dibaca みっつ, bukan さんつ."
+    "explain": "Tiga buah dibaca みっつ, bukan さんつ.",
+    "quickAnswer": "Tiga buah dibaca みっつ, bukan さんつ.",
+    "optionExplains": [
+      "BENAR: Tiga buah dibaca みっつ.",
+      "SALAH: みつ bukan bentuk ～つ yang lengkap.",
+      "SALAH: さんかい menghitung kali, bukan buah.",
+      "SALAH: さんつ bukan bentuk yang dipakai untuk buah."
+    ]
   },
   {
     "id": "b11-33",
@@ -1048,7 +1132,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "まい adalah satuan untuk benda tipis seperti perangko."
+    "explain": "まい adalah satuan untuk benda tipis seperti perangko.",
+    "quickAnswer": "まい adalah satuan untuk benda tipis seperti perangko.",
+    "optionExplains": [
+      "SALAH: にん menghitung orang.",
+      "SALAH: かい menghitung kali atau lantai.",
+      "SALAH: だい menghitung kendaraan atau mesin.",
+      "BENAR: きって adalah benda tipis sehingga dihitung dengan まい."
+    ]
   },
   {
     "id": "b11-35",
@@ -1077,7 +1168,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "だい adalah satuan untuk mesin dan kendaraan."
+    "explain": "だい adalah satuan untuk mesin dan kendaraan.",
+    "quickAnswer": "だい adalah satuan untuk mesin dan kendaraan seperti くるま.",
+    "optionExplains": [
+      "BENAR: くるま dihitung dengan だい.",
+      "SALAH: まい menghitung benda tipis.",
+      "SALAH: にん menghitung orang.",
+      "SALAH: つ menghitung benda umum, bukan kendaraan."
+    ]
   },
   {
     "id": "b11-36",
@@ -1106,7 +1204,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Jumlah orang memakai ～にん dan empat orang dibaca よにん."
+    "explain": "Jumlah orang memakai ～にん dan empat orang dibaca よにん.",
+    "quickAnswer": "Jumlah orang memakai ～にん, dan empat orang dibaca よにん.",
+    "optionExplains": [
+      "SALAH: つ menghitung benda, bukan anggota keluarga.",
+      "BENAR: 4にん dibaca よにん untuk empat orang.",
+      "SALAH: まい menghitung benda tipis.",
+      "SALAH: だい menghitung kendaraan."
+    ]
   },
   {
     "id": "b11-37",
@@ -1135,7 +1240,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "かい menyatakan frekuensi atau jumlah kali."
+    "explain": "かい menyatakan frekuensi atau jumlah kali.",
+    "quickAnswer": "かい menyatakan frekuensi atau jumlah kali.",
+    "optionExplains": [
+      "SALAH: まい menghitung lembar.",
+      "BENAR: かい menyatakan frekuensi dua kali.",
+      "SALAH: にん menghitung orang.",
+      "SALAH: だい menghitung kendaraan."
+    ]
   },
   {
     "id": "b11-38",
@@ -1164,7 +1276,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Durasi satu tahun adalah 1ねん dan tidak memakai partikel に."
+    "explain": "Durasi satu tahun adalah 1ねん dan tidak memakai partikel に.",
+    "quickAnswer": "Durasi satu tahun adalah 1ねん dan tidak memakai partikel に.",
+    "optionExplains": [
+      "SALAH: がつ berarti bulan dalam kalender, bukan durasi.",
+      "BENAR: 1ねん menyatakan durasi satu tahun.",
+      "SALAH: じかん menyatakan durasi jam.",
+      "SALAH: しゅうかん menyatakan durasi minggu."
+    ]
   },
   {
     "id": "b11-39",
@@ -1229,7 +1348,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "2じかんはん berarti dua setengah jam."
+    "explain": "2じかんはん berarti dua setengah jam.",
+    "quickAnswer": "2じかんはん berarti dua setengah jam.",
+    "optionExplains": [
+      "SALAH: ねん menyatakan tahun dan tidak cocok dengan はん.",
+      "SALAH: かい menyatakan kali.",
+      "SALAH: がつ adalah nama bulan.",
+      "BENAR: 2じかんはん berarti dua setengah jam."
+    ]
   },
   {
     "id": "b11-41",
@@ -1258,7 +1384,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "どのくらい かかりますか menanyakan lama waktu yang diperlukan."
+    "explain": "どのくらい かかりますか menanyakan lama waktu yang diperlukan.",
+    "quickAnswer": "どのくらい かかりますか menanyakan lama waktu yang diperlukan.",
+    "optionExplains": [
+      "SALAH: あります menyatakan keberadaan benda.",
+      "SALAH: います menyatakan keberadaan orang atau hewan.",
+      "BENAR: かかります dipakai untuk waktu yang diperlukan.",
+      "SALAH: します tidak menyatakan lamanya waktu."
+    ]
   },
   {
     "id": "b11-42",
@@ -1287,7 +1420,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "ぐらい berarti kira-kira dan diletakkan setelah jumlah."
+    "explain": "ぐらい berarti kira-kira dan diletakkan setelah jumlah.",
+    "quickAnswer": "ぐらい berarti kira-kira dan diletakkan setelah jumlah.",
+    "optionExplains": [
+      "BENAR: ぐらい setelah jumlah berarti kira-kira.",
+      "SALAH: から menandai titik awal.",
+      "SALAH: まで menandai titik akhir.",
+      "SALAH: だけ berarti hanya."
+    ]
   },
   {
     "id": "b11-43",
@@ -1316,7 +1456,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "1ねんに 4かい berarti empat kali dalam satu tahun."
+    "explain": "1ねんに 4かい berarti empat kali dalam satu tahun.",
+    "quickAnswer": "1ねんに 4かい berarti empat kali dalam satu tahun.",
+    "optionExplains": [
+      "SALAH: Empat tahun tinggal bukan arti pola frekuensi ini.",
+      "SALAH: Pulang setelah empat tahun bukan arti 4かい.",
+      "BENAR: 1ねんに 4かい berarti empat kali dalam satu tahun.",
+      "SALAH: Selama empat tahun sekali salah arah antara tahun dan kali."
+    ]
   },
   {
     "id": "b11-44",
@@ -1381,7 +1528,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan."
+    "explain": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan.",
+    "quickAnswer": "Kata bilangan diletakkan sebelum kata kerja: かみを 2まい かいました.",
+    "optionExplains": [
+      "SALAH: 2まいを di depan salah karena partikel を sudah dipakai untuk かみ.",
+      "SALAH: 2まいに memakai に yang tidak diperlukan.",
+      "BENAR: かみを 2まい かいました menempatkan bilangan sebelum kata kerja.",
+      "SALAH: を dipakai dua kali sehingga kalimatnya salah."
+    ]
   },
   {
     "id": "b11-46",
@@ -1410,7 +1564,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "だけ membatasi jumlah menjadi hanya satu."
+    "explain": "だけ membatasi jumlah menjadi hanya satu.",
+    "quickAnswer": "だけ membatasi jumlah menjadi hanya satu apel.",
+    "optionExplains": [
+      "SALAH: あります berarti ada, bukan tidak ada.",
+      "SALAH: だけ tidak berarti dan satu lagi.",
+      "SALAH: ひとつだけ bukan berarti banyak.",
+      "BENAR: だけ berarti hanya, jadi hanya ada satu apel."
+    ]
   },
   {
     "id": "b11-47",
@@ -1439,7 +1600,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Pola kurun waktu に jumlah かい menyatakan frekuensi."
+    "explain": "Pola kurun waktu に jumlah かい menyatakan frekuensi.",
+    "quickAnswer": "Pola kurun waktu に jumlah かい menyatakan frekuensi.",
+    "optionExplains": [
+      "BENAR: Jogging tiga kali dalam satu minggu.",
+      "SALAH: Setiap tiga hari bukan arti pola ini.",
+      "SALAH: Posisi minggu dan kali terbalik.",
+      "SALAH: 3かい bukan durasi tiga minggu."
+    ]
   },
   {
     "id": "b11-48",
@@ -1468,7 +1636,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "かかります juga dipakai untuk biaya yang diperlukan."
+    "explain": "かかります juga dipakai untuk biaya yang diperlukan.",
+    "quickAnswer": "かかります juga dipakai untuk biaya yang diperlukan.",
+    "optionExplains": [
+      "SALAH: あります menyatakan keberadaan benda.",
+      "SALAH: います menyatakan keberadaan orang atau hewan.",
+      "BENAR: かかります dipakai untuk biaya.",
+      "SALAH: なります berarti menjadi."
+    ]
   },
   {
     "id": "b11-49",
@@ -1497,7 +1672,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Kemeja dihitung dengan まい karena termasuk benda tipis."
+    "explain": "Kemeja dihitung dengan まい karena termasuk benda tipis.",
+    "quickAnswer": "Kemeja dihitung dengan まい karena termasuk benda tipis.",
+    "optionExplains": [
+      "BENAR: シャツ dihitung dengan まい.",
+      "SALAH: にん menghitung orang.",
+      "SALAH: かい menghitung kali atau lantai.",
+      "SALAH: だい menghitung kendaraan."
+    ]
   },
   {
     "id": "b11-50",
@@ -1526,7 +1708,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "どのくらい menanyakan lama durasi, bukan tempat atau frekuensi."
+    "explain": "どのくらい menanyakan lama durasi, bukan tempat atau frekuensi.",
+    "quickAnswer": "どのくらい menanyakan lama durasi, bukan tempat atau frekuensi.",
+    "optionExplains": [
+      "BENAR: どのくらい menanyakan berapa lama tinggal.",
+      "SALAH: Tempat ditanyakan dengan どこ.",
+      "SALAH: Sejak kapan ditanyakan dengan いつから.",
+      "SALAH: Frekuensi ditanyakan dengan なんかい."
+    ]
   },
   {
     "id": "b11-51",
@@ -1642,7 +1831,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "いって きます (行[い]って きます) diucapkan saat berpamitan pergi keluar rumah (\"Saya pergi dulu\"), lalu dijawab いって らっしゃい."
+    "explain": "いって きます (行[い]って きます) diucapkan saat berpamitan pergi keluar rumah (\"Saya pergi dulu\"), lalu dijawab いって らっしゃい.",
+    "quickAnswer": "いって きます diucapkan saat berpamitan hendak pergi keluar rumah.",
+    "optionExplains": [
+      "SALAH: Setelah makan dipakai ごちそうさま.",
+      "BENAR: いって きます diucapkan saat pamit pergi.",
+      "SALAH: Meminta maaf memakai すみません.",
+      "SALAH: Menerima barang dijawab dengan どうぞ atau ありがとう."
+    ]
   },
   {
     "id": "b11-55",
@@ -1729,7 +1925,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "2つ dibaca ふたつ; ふたり adalah dua orang."
+    "explain": "2つ dibaca ふたつ; ふたり adalah dua orang.",
+    "quickAnswer": "2つ dibaca ふたつ, sedangkan ふたり berarti dua orang.",
+    "optionExplains": [
+      "SALAH: につ bukan bacaan untuk 2つ.",
+      "SALAH: ふたり berarti dua orang.",
+      "BENAR: 2つ dibaca ふたつ.",
+      "SALAH: ふっか bukan bacaan untuk 2つ."
+    ]
   },
   {
     "id": "b11-58",
@@ -1758,7 +1961,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "5つ dibaca いつつ, sedangkan いつか adalah tanggal 5 / 5 hari."
+    "explain": "5つ dibaca いつつ, sedangkan いつか adalah tanggal 5 / 5 hari.",
+    "quickAnswer": "5つ dibaca いつつ, sedangkan いつか adalah tanggal 5.",
+    "optionExplains": [
+      "SALAH: ごつ bukan bacaan untuk 5つ.",
+      "SALAH: いつか adalah tanggal 5 atau lima hari.",
+      "SALAH: ごにん berarti lima orang.",
+      "BENAR: 5つ dibaca いつつ."
+    ]
   },
   {
     "id": "b11-59",
@@ -1787,7 +1997,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "6つ dibaca むっつ dengan konsonan rangkap っ."
+    "explain": "6つ dibaca むっつ dengan konsonan rangkap っ.",
+    "quickAnswer": "6つ dibaca むっつ dengan konsonan rangkap っ.",
+    "optionExplains": [
+      "BENAR: 6つ dibaca むっつ.",
+      "SALAH: ろくつ tidak memakai bunyi rangkap っ.",
+      "SALAH: むいか adalah tanggal 6.",
+      "SALAH: むつ kurang satu mora dari むっつ."
+    ]
   },
   {
     "id": "b11-60",
@@ -1816,7 +2033,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "7つ dibaca ななつ."
+    "explain": "7つ dibaca ななつ.",
+    "quickAnswer": "7つ dibaca ななつ.",
+    "optionExplains": [
+      "SALAH: しちつ bukan bacaan untuk 7つ.",
+      "BENAR: 7つ dibaca ななつ.",
+      "SALAH: なのか adalah tanggal 7.",
+      "SALAH: なっつ bukan bacaan yang dipakai."
+    ]
   },
   {
     "id": "b11-61",
@@ -1845,7 +2069,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "8つ dibaca やっつ."
+    "explain": "8つ dibaca やっつ.",
+    "quickAnswer": "8つ dibaca やっつ.",
+    "optionExplains": [
+      "SALAH: はちつ tidak memakai bunyi rangkap っ.",
+      "SALAH: ようか adalah tanggal 8.",
+      "BENAR: 8つ dibaca やっつ.",
+      "SALAH: やつ kurang bunyi っ."
+    ]
   },
   {
     "id": "b11-62",
@@ -1874,7 +2105,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "9つ dibaca ここのつ."
+    "explain": "9つ dibaca ここのつ.",
+    "quickAnswer": "9つ dibaca ここのつ.",
+    "optionExplains": [
+      "SALAH: きゅうつ bukan bacaan untuk 9つ.",
+      "SALAH: ここのか adalah tanggal 9.",
+      "SALAH: くつ berarti sepatu.",
+      "BENAR: 9つ dibaca ここのつ."
+    ]
   },
   {
     "id": "b11-63",
@@ -1903,7 +2141,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Dua orang dibaca ふたり, bukan ににん."
+    "explain": "Dua orang dibaca ふたり, bukan ににん.",
+    "quickAnswer": "Dua orang dibaca ふたり, bukan ににん.",
+    "optionExplains": [
+      "BENAR: 2にん dibaca ふたり.",
+      "SALAH: ににん bukan bacaan yang dipakai.",
+      "SALAH: ふたつ berarti dua buah.",
+      "SALAH: ひとり berarti satu orang."
+    ]
   },
   {
     "id": "b11-64",
@@ -1932,7 +2177,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "1かげつ dibaca いっかげつ dengan perubahan bunyi っ."
+    "explain": "1かげつ dibaca いっかげつ dengan perubahan bunyi っ.",
+    "quickAnswer": "1かげつ dibaca いっかげつ dengan perubahan bunyi つ menjadi っ.",
+    "optionExplains": [
+      "SALAH: いちかげつ tidak memakai bunyi rangkap っ.",
+      "BENAR: 1かげつ dibaca いっかげつ.",
+      "SALAH: ひとつき adalah bacaan khusus satu bulan, bukan bacaan 1かげつ yang diminta.",
+      "SALAH: いちがつ berarti bulan Januari."
+    ]
   },
   {
     "id": "b11-65",
@@ -1961,7 +2213,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "6かげつ dibaca ろっかげつ."
+    "explain": "6かげつ dibaca ろっかげつ.",
+    "quickAnswer": "6かげつ dibaca ろっかげつ.",
+    "optionExplains": [
+      "SALAH: ろくかげつ tidak memakai bunyi rangkap っ.",
+      "SALAH: むっかげつ memakai むっ yang salah untuk angka 6.",
+      "BENAR: 6かげつ dibaca ろっかげつ.",
+      "SALAH: ろくがつ berarti bulan Juni."
+    ]
   },
   {
     "id": "b11-66",
@@ -1990,7 +2249,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "1しゅうかん dibaca いっしゅうかん."
+    "explain": "1しゅうかん dibaca いっしゅうかん.",
+    "quickAnswer": "1しゅうかん dibaca いっしゅうかん.",
+    "optionExplains": [
+      "SALAH: いちしゅうかん tidak memakai bunyi rangkap っ.",
+      "SALAH: ひとしゅうかん bukan bacaan yang dipakai.",
+      "SALAH: いっしゅう berarti satu minggu tanpa かん.",
+      "BENAR: 1しゅうかん dibaca いっしゅうかん."
+    ]
   },
   {
     "id": "b11-67",
@@ -2019,7 +2285,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "3かい (tiga kali) dibaca さんかい."
+    "explain": "3かい (tiga kali) dibaca さんかい.",
+    "quickAnswer": "3かい dibaca さんかい, bukan みっかい.",
+    "optionExplains": [
+      "BENAR: 3かい dibaca さんかい.",
+      "SALAH: みっかい bukan bacaan untuk 3かい.",
+      "SALAH: さんまい menghitung lembar.",
+      "SALAH: さっかい bukan bacaan yang dipakai."
+    ]
   },
   {
     "id": "b11-68",
@@ -2156,7 +2429,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Frekuensi ('berapa kali') ditanyakan dengan なんかい."
+    "explain": "Frekuensi ('berapa kali') ditanyakan dengan なんかい.",
+    "quickAnswer": "Frekuensi berapa kali ditanyakan dengan なんかい.",
+    "optionExplains": [
+      "BENAR: なんかい menanyakan berapa kali.",
+      "SALAH: なんだい menanyakan jumlah kendaraan.",
+      "SALAH: なんまい menanyakan jumlah lembar.",
+      "SALAH: いくつ menanyakan jumlah benda."
+    ]
   },
   {
     "id": "b11-72",
@@ -2185,7 +2465,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "じてんしゃ adalah kendaraan sehingga memakai satuan ～だい."
+    "explain": "じてんしゃ adalah kendaraan sehingga memakai satuan ～だい.",
+    "quickAnswer": "じてんしゃ adalah kendaraan sehingga memakai satuan ～だい.",
+    "optionExplains": [
+      "SALAH: まい menghitung benda tipis.",
+      "BENAR: じてんしゃ dihitung dengan だい.",
+      "SALAH: にん menghitung orang.",
+      "SALAH: かい menghitung kali atau lantai."
+    ]
   },
   {
     "id": "b11-73",
@@ -2214,7 +2501,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "はがき (kartu pos) adalah benda tipis sehingga memakai satuan ～まい."
+    "explain": "はがき (kartu pos) adalah benda tipis sehingga memakai satuan ～まい.",
+    "quickAnswer": "はがき adalah benda tipis sehingga memakai satuan ～まい.",
+    "optionExplains": [
+      "SALAH: だい menghitung kendaraan.",
+      "SALAH: にん menghitung orang.",
+      "BENAR: はがき dihitung dengan まい.",
+      "SALAH: つ menghitung benda umum, kurang tepat untuk kartu pos."
+    ]
   },
   {
     "id": "b11-74",
@@ -2243,7 +2537,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Jumlah orang memakai satuan ～にん (3にん = さんにん)."
+    "explain": "Jumlah orang memakai satuan ～にん (3にん = さんにん).",
+    "quickAnswer": "Jumlah orang memakai satuan ～にん, jadi 3にん adalah さんにん.",
+    "optionExplains": [
+      "SALAH: つ menghitung benda, bukan orang.",
+      "SALAH: だい menghitung kendaraan.",
+      "SALAH: まい menghitung benda tipis.",
+      "BENAR: 3にん dibaca さんにん untuk tiga orang."
+    ]
   },
   {
     "id": "b11-75",
@@ -2272,7 +2573,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Satu buah makanan/benda umum memakai ひとつ."
+    "explain": "Satu buah makanan/benda umum memakai ひとつ.",
+    "quickAnswer": "Satu buah makanan atau benda umum dihitung dengan ひとつ.",
+    "optionExplains": [
+      "BENAR: ひとつ menghitung satu benda atau makanan.",
+      "SALAH: ひとり berarti satu orang.",
+      "SALAH: いちだい menghitung satu kendaraan.",
+      "SALAH: いっかい berarti satu kali."
+    ]
   },
   {
     "id": "b11-76",
@@ -2301,7 +2609,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Tidak masuk kerja/sekolah memakai partikel を: かいしゃを やすみます."
+    "explain": "Tidak masuk kerja/sekolah memakai partikel を: かいしゃを やすみます.",
+    "quickAnswer": "Tidak masuk kerja atau sekolah memakai partikel を: かいしゃを やすみます.",
+    "optionExplains": [
+      "SALAH: に menandai waktu atau tujuan.",
+      "BENAR: かいしゃを やすみます berarti tidak masuk kerja.",
+      "SALAH: で menandai tempat berlangsungnya kegiatan.",
+      "SALAH: へ menandai arah gerak."
+    ]
   },
   {
     "id": "b11-77",
@@ -2330,7 +2645,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Durasi jam memakai ～じかん, sedangkan ～じ menyatakan pukul."
+    "explain": "Durasi jam memakai ～じかん, sedangkan ～じ menyatakan pukul.",
+    "quickAnswer": "Durasi jam memakai ～じかん, sedangkan ～じ menyatakan pukul.",
+    "optionExplains": [
+      "SALAH: じ menyatakan pukul, bukan durasi.",
+      "SALAH: かい menyatakan kali.",
+      "BENAR: じかん menyatakan durasi jam.",
+      "SALAH: がつ adalah nama bulan."
+    ]
   },
   {
     "id": "b11-78",
@@ -2359,7 +2681,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Menanyakan lama durasi memakai どのくらい かかりますか."
+    "explain": "Menanyakan lama durasi memakai どのくらい かかりますか.",
+    "quickAnswer": "Menanyakan lama durasi memakai どのくらい かかりますか.",
+    "optionExplains": [
+      "SALAH: いくつ menanyakan jumlah benda.",
+      "SALAH: なんかい menanyakan frekuensi.",
+      "SALAH: なんじ menanyakan pukul.",
+      "BENAR: どのくらい menanyakan lama waktu."
+    ]
   },
   {
     "id": "b11-79",
@@ -2388,7 +2717,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Durasi minggu memakai ～しゅうかん (2しゅうかん = dua minggu)."
+    "explain": "Durasi minggu memakai ～しゅうかん (2しゅうかん = dua minggu).",
+    "quickAnswer": "Durasi minggu memakai ～しゅうかん, jadi 2しゅうかん berarti dua minggu.",
+    "optionExplains": [
+      "BENAR: 2しゅうかん berarti dua minggu.",
+      "SALAH: かい menyatakan kali.",
+      "SALAH: じかん menyatakan jam.",
+      "SALAH: がつ adalah nama bulan."
+    ]
   },
   {
     "id": "b11-80",
@@ -2417,7 +2753,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "だけ berarti 'hanya', diletakkan setelah jumlah: 2つだけ."
+    "explain": "だけ berarti 'hanya', diletakkan setelah jumlah: 2つだけ.",
+    "quickAnswer": "だけ berarti hanya dan diletakkan setelah jumlah: 2つだけ.",
+    "optionExplains": [
+      "SALAH: ぐらい berarti kira-kira.",
+      "BENAR: だけ berarti hanya dua.",
+      "SALAH: ぜんぶで berarti total.",
+      "SALAH: みんな berarti semua."
+    ]
   },
   {
     "id": "b11-81",
@@ -2446,7 +2789,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "ぜんぶで menyatakan jumlah total keseluruhan barang atau harga."
+    "explain": "ぜんぶで menyatakan jumlah total keseluruhan barang atau harga.",
+    "quickAnswer": "ぜんぶで menyatakan jumlah total keseluruhan barang atau harga.",
+    "optionExplains": [
+      "SALAH: だけ berarti hanya.",
+      "SALAH: ぐらい berarti kira-kira.",
+      "BENAR: ぜんぶで menyatakan total harga.",
+      "SALAH: ひとりで berarti sendiri."
+    ]
   },
   {
     "id": "b11-82",
@@ -2504,7 +2854,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Satu orang adalah ひとり; ひとつ untuk benda dan ふたり untuk dua orang."
+    "explain": "Satu orang adalah ひとり; ひとつ untuk benda dan ふたり untuk dua orang.",
+    "quickAnswer": "Satu orang adalah ひとり; ひとつ untuk benda dan ふたり untuk dua orang.",
+    "optionExplains": [
+      "BENAR: ひとり berarti satu orang.",
+      "SALAH: ひとつ menghitung benda.",
+      "SALAH: いちにん bukan bacaan yang dipakai.",
+      "SALAH: ふたり berarti dua orang."
+    ]
   },
   {
     "id": "b11-84",
@@ -2533,7 +2890,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "これだけです berarti 'hanya ini saja'."
+    "explain": "これだけです berarti 'hanya ini saja'.",
+    "quickAnswer": "これだけです berarti hanya ini saja.",
+    "optionExplains": [
+      "SALAH: など berarti dan lain-lain.",
+      "BENAR: これだけです berarti hanya ini.",
+      "SALAH: ぐらい berarti kira-kira.",
+      "SALAH: ぜんぶで berarti total."
+    ]
   },
   {
     "id": "b11-85",
@@ -2562,7 +2926,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Subjek dengan います memakai が dan dua orang dibaca ふたり."
+    "explain": "Subjek dengan います memakai が dan dua orang dibaca ふたり.",
+    "quickAnswer": "Subjek dengan います memakai が dan dua orang dibaca ふたり.",
+    "optionExplains": [
+      "BUKAN KUNCI: ふたつ menghitung benda, bukan orang.",
+      "BUKAN KUNCI: ににん bukan bacaan yang dipakai.",
+      "KUNCI: ふたり dengan が menandai dua orang mahasiswa.",
+      "BUKAN KUNCI: を tidak dipakai bersama います."
+    ]
   },
   {
     "id": "b11-86",
@@ -2591,7 +2962,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel."
+    "explain": "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel.",
+    "quickAnswer": "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel.",
+    "optionExplains": [
+      "BUKAN KUNCI: だけ salah posisi dan やっつ harus didahului ぜんぶで.",
+      "BUKAN KUNCI: ななつ berarti tujuh buah.",
+      "BUKAN KUNCI: を tidak dipakai bersama あります.",
+      "KUNCI: ぜんぶで やっつ あります menyatakan total delapan buah."
+    ]
   },
   {
     "id": "b11-87",
@@ -2620,7 +2998,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Berapa lama waktu yang diperlukan dinyatakan dengan どのくらい かかりますか."
+    "explain": "Berapa lama waktu yang diperlukan dinyatakan dengan どのくらい かかりますか.",
+    "quickAnswer": "Berapa lama waktu yang diperlukan dinyatakan dengan どのくらい かかりますか.",
+    "optionExplains": [
+      "KUNCI: どのくらい かかりますか menanyakan lama waktu.",
+      "BUKAN KUNCI: いくつ menanyakan jumlah.",
+      "BUKAN KUNCI: なんじ menanyakan pukul.",
+      "BUKAN KUNCI: あります tidak menyatakan waktu yang diperlukan."
+    ]
   },
   {
     "id": "b11-88",
@@ -2649,7 +3034,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Pola frekuensi memakai [Kurun waktu] に [Jumlah] かい."
+    "explain": "Pola frekuensi memakai [Kurun waktu] に [Jumlah] かい.",
+    "quickAnswer": "Pola frekuensi memakai kurun waktu に jumlah かい.",
+    "optionExplains": [
+      "BUKAN KUNCI: で tidak dipakai untuk kurun waktu frekuensi.",
+      "KUNCI: 1しゅうかんに 3かい berarti tiga kali dalam seminggu.",
+      "BUKAN KUNCI: まい menghitung lembar.",
+      "BUKAN KUNCI: を tidak dipakai untuk kurun waktu."
+    ]
   },
   {
     "id": "b11-89",
@@ -2678,7 +3070,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "だけ menggantikan partikel が pada ぎゅうにゅうが あります."
+    "explain": "だけ menggantikan partikel が pada ぎゅうにゅうが あります.",
+    "quickAnswer": "だけ menggantikan partikel が pada ぎゅうにゅうが あります.",
+    "optionExplains": [
+      "BUKAN KUNCI: を だけ salah karena だけ langsung menempel pada kata benda.",
+      "BUKAN KUNCI: います untuk makhluk hidup, bukan susu.",
+      "KUNCI: ぎゅうにゅうだけ あります berarti hanya ada susu.",
+      "BUKAN KUNCI: ぐらい berarti kira-kira."
+    ]
   },
   {
     "id": "b11-90",
@@ -2707,7 +3106,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Transportasi memakai で, kira-kira memakai ぐらい, dan biaya memakai かかります."
+    "explain": "Transportasi memakai で, kira-kira memakai ぐらい, dan biaya memakai かかります.",
+    "quickAnswer": "Transportasi memakai で, kira-kira memakai ぐらい, dan biaya memakai かかります.",
+    "optionExplains": [
+      "BUKAN KUNCI: だけ berarti hanya, bukan kira-kira.",
+      "BUKAN KUNCI: あります tidak menyatakan biaya.",
+      "BUKAN KUNCI: タクシーに salah karena alat transportasi memakai で.",
+      "KUNCI: で ぐらい かかります menyatakan biaya kira-kira."
+    ]
   },
   {
     "id": "b11-91",
@@ -2736,7 +3142,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Durasi seperti 2ねん tidak memakai partikel に, dan keberadaan memakai にほんに います."
+    "explain": "Durasi seperti 2ねん tidak memakai partikel に, dan keberadaan memakai にほんに います.",
+    "quickAnswer": "Durasi seperti 2ねん tidak memakai partikel に, dan keberadaan memakai にほんに います.",
+    "optionExplains": [
+      "KUNCI: Durasi 2ねん tidak memakai に dan tempat keberadaan memakai にほんに.",
+      "BUKAN KUNCI: 2ねんに salah karena durasi tidak memakai に.",
+      "BUKAN KUNCI: 2ねんを salah karena durasi tidak memakai を.",
+      "BUKAN KUNCI: にほんで salah karena keberadaan memakai に."
+    ]
   },
   {
     "id": "b11-92",
@@ -2801,7 +3214,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan."
+    "explain": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan.",
+    "quickAnswer": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan.",
+    "optionExplains": [
+      "BUKAN KUNCI: を dipakai dua kali sehingga kalimatnya salah.",
+      "BUKAN KUNCI: 5まいに memakai に yang tidak diperlukan.",
+      "KUNCI: きってを 5まい かいました adalah urutan yang benar.",
+      "BUKAN KUNCI: が salah karena きって adalah objek yang dibeli."
+    ]
   },
   {
     "id": "b11-94",
@@ -2830,7 +3250,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk keluarga sendiri saat berbicara kepada orang lain dipakai あに, bukan おにいさん."
+    "explain": "Untuk keluarga sendiri saat berbicara kepada orang lain dipakai あに, bukan おにいさん.",
+    "quickAnswer": "Untuk keluarga sendiri saat berbicara kepada orang lain dipakai あに, bukan おにいさん.",
+    "optionExplains": [
+      "BUKAN KUNCI: おにいさん dipakai untuk kakak orang lain, bukan kakak sendiri.",
+      "BUKAN KUNCI: ひとつ menghitung benda, bukan orang.",
+      "BUKAN KUNCI: あります tidak dipakai untuk orang.",
+      "KUNCI: あに untuk kakak sendiri dan です menutup kalimat kata benda."
+    ]
   },
   {
     "id": "b11-95",
@@ -2895,7 +3322,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Ungkapan いって きます ('saya berangkat dulu') dibalas dengan いってらっしゃい ('hati-hati di jalan')."
+    "explain": "Ungkapan いって きます ('saya berangkat dulu') dibalas dengan いってらっしゃい ('hati-hati di jalan').",
+    "quickAnswer": "いって きます dibalas dengan いってらっしゃい.",
+    "optionExplains": [
+      "SALAH: いらっしゃいませ dipakai petugas toko.",
+      "BENAR: いってらっしゃい membalas いって きます.",
+      "SALAH: かしこまりました menjawab permintaan.",
+      "SALAH: いただきます diucapkan sebelum makan."
+    ]
   },
   {
     "id": "b11-97",
@@ -2924,7 +3358,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "ちょっと ～まで ('mau ke ~ sebentar') adalah jawaban alami saat disapa tetangga sebelum pergi."
+    "explain": "ちょっと ～まで ('mau ke ~ sebentar') adalah jawaban alami saat disapa tetangga sebelum pergi.",
+    "quickAnswer": "ちょっと ～まで adalah jawaban alami saat disapa tetangga sebelum pergi.",
+    "optionExplains": [
+      "SALAH: ふなびんで おねがいします tidak menjawab pertanyaan tentang keluar rumah.",
+      "SALAH: かしこまりました adalah jawaban petugas.",
+      "BENAR: ええ、ちょっと ゆうびんきょくまで menjawab bahwa mau ke kantor pos.",
+      "SALAH: いってらっしゃい diucapkan kepada orang yang pergi."
+    ]
   },
   {
     "id": "b11-98",
@@ -2953,7 +3394,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "かしこまりました ('baik, dimengerti') adalah ungkapan sopan petugas saat menerima permintaan."
+    "explain": "かしこまりました ('baik, dimengerti') adalah ungkapan sopan petugas saat menerima permintaan.",
+    "quickAnswer": "かしこまりました adalah ungkapan sopan petugas saat menerima permintaan.",
+    "optionExplains": [
+      "SALAH: おでかけですか bukan jawaban petugas untuk permintaan pengiriman.",
+      "SALAH: いって きます diucapkan oleh orang yang pergi.",
+      "SALAH: どう いたしまして membalas terima kasih.",
+      "BENAR: かしこまりました berarti baik, dimengerti."
+    ]
   },
   {
     "id": "b11-99",
@@ -2982,7 +3430,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "Es krim (cup/cone) dihitung dengan satuan benda umum: ふたつ."
+    "explain": "Es krim (cup/cone) dihitung dengan satuan benda umum: ふたつ.",
+    "quickAnswer": "Es krim dihitung dengan satuan benda umum: ふたつ.",
+    "optionExplains": [
+      "SALAH: ふたり menghitung orang.",
+      "SALAH: にまい menghitung lembar.",
+      "BENAR: アイスクリーム dihitung dengan ふたつ.",
+      "SALAH: にかい berarti dua kali atau lantai dua."
+    ]
   },
   {
     "id": "b11-100",
@@ -3011,6 +3466,13 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "Orang memakai ～にん, keluarga sendiri memakai あに・いもうと, dan keberadaannya memakai います."
+    "explain": "Orang memakai ～にん, keluarga sendiri memakai あに・いもうと, dan keberadaannya memakai います.",
+    "quickAnswer": "Orang memakai ～にん, keluarga sendiri memakai あに dan いもうと, dan keberadaannya memakai います.",
+    "optionExplains": [
+      "SALAH: みっつ menghitung benda, dan おにいさん serta いもうとさん dipakai untuk keluarga orang lain.",
+      "BENAR: 3にん, あに, いもうと, dan います semuanya tepat.",
+      "SALAH: だい menghitung kendaraan dan あります tidak dipakai untuk orang.",
+      "SALAH: あります tidak dipakai untuk menyatakan keberadaan orang."
+    ]
   }
 ];
