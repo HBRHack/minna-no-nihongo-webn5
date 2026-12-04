@@ -172,7 +172,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 0,
-    "explain": "たかい bisa berarti mahal untuk harga atau tinggi untuk benda."
+    "explain": "たかい bisa berarti mahal untuk harga atau tinggi untuk benda.",
+    "quickAnswer": "Kata sifat-い たかい berarti mahal (harga) atau tinggi (benda/tempat).",
+    "optionExplains": [
+      "BENAR: たかい adalah kata sifat-い yang berarti mahal atau tinggi.",
+      "SALAH: 'kecil' adalah ちいさい, bukan たかい.",
+      "SALAH: 'dingin' adalah さむい (udara) atau つめたい (benda), bukan たかい.",
+      "SALAH: 'murah' adalah やすい, yang merupakan lawan kata たかい."
+    ]
   },
   {
     "id": "b8-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 0,
-    "explain": "やすい berarti murah dan merupakan lawan dari たかい."
+    "explain": "やすい berarti murah dan merupakan lawan dari たかい.",
+    "quickAnswer": "Kata sifat-い やすい berarti murah, lawan kata dari たかい.",
+    "optionExplains": [
+      "BENAR: やすい adalah kata sifat-い yang berarti murah.",
+      "SALAH: 'mahal' adalah たかい, yang merupakan lawan kata やすい.",
+      "SALAH: 'panas' adalah あつい, bukan やすい.",
+      "SALAH: 'sibuk' adalah いそがしい, bukan やすい."
+    ]
   },
   {
     "id": "b8-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 3,
-    "explain": "おいしい berarti enak dan dipakai untuk makanan atau minuman."
+    "explain": "おいしい berarti enak dan dipakai untuk makanan atau minuman.",
+    "quickAnswer": "Kata sifat-い おいしい berarti enak untuk makanan atau minuman.",
+    "optionExplains": [
+      "SALAH: 'menarik' adalah おもしろい, bukan おいしい.",
+      "SALAH: 'tenang' adalah しずか, bukan おいしい.",
+      "SALAH: 'ramai' adalah にぎやか, bukan おいしい.",
+      "BENAR: おいしい adalah kata sifat-い yang berarti enak."
+    ]
   },
   {
     "id": "b8-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 0,
-    "explain": "いそがしい berarti sibuk, sedangkan senggang adalah ひま."
+    "explain": "いそがしい berarti sibuk, sedangkan senggang adalah ひま.",
+    "quickAnswer": "Kata sifat-い いそがしい berarti sibuk, kebalikan dari ひま (senggang).",
+    "optionExplains": [
+      "BENAR: いそがしい adalah kata sifat-い yang berarti sibuk.",
+      "SALAH: 'senggang' adalah ひま, yang merupakan lawan kata いそがしい.",
+      "SALAH: 'sehat' adalah げんき, bukan いそがしい.",
+      "SALAH: 'ramah' adalah しんせつ, bukan いそがしい."
+    ]
   },
   {
     "id": "b8-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 2,
-    "explain": "にぎやか berarti ramai dan termasuk kata sifat-な."
+    "explain": "にぎやか berarti ramai dan termasuk kata sifat-な.",
+    "quickAnswer": "Kata sifat-な にぎやか berarti ramai atau meriah.",
+    "optionExplains": [
+      "SALAH: 'terkenal' adalah ゆうめい, bukan にぎやか.",
+      "SALAH: 'cantik' adalah きれい, bukan にぎやか.",
+      "BENAR: にぎやか adalah kata sifat-な yang berarti ramai.",
+      "SALAH: 'tenang' adalah しずか, yang merupakan lawan kata にぎやか."
+    ]
   },
   {
     "id": "b8-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 1,
-    "explain": "しずか berarti tenang atau sepi dan termasuk kata sifat-な."
+    "explain": "しずか berarti tenang atau sepi dan termasuk kata sifat-な.",
+    "quickAnswer": "Kata sifat-な しずか berarti tenang atau sepi, lawan kata dari にぎやか.",
+    "optionExplains": [
+      "SALAH: 'besar' adalah おおきい, bukan しずか.",
+      "BENAR: しずか adalah kata sifat-な yang berarti tenang atau sepi.",
+      "SALAH: 'ramai' adalah にぎやか, yang merupakan lawan kata しずか.",
+      "SALAH: 'murah' adalah やすい, bukan しずか."
+    ]
   },
   {
     "id": "b8-11",
@@ -712,7 +754,7 @@ window.MNN_BANK[8] = [
       "SALAH: おいしいくないです masih mempertahankan い.",
       "SALAH: じゃありません dipakai untuk kata sifat-な atau kata benda.",
       "BENAR: い diganti くないです sehingga menjadi おいしくないです.",
-      "SALAH: おいしないです salah karena suku し hilang."
+      "SALAH: おいしないです salah karena huruf い terakhir dibuang tanpa diubah menjadi く."
     ]
   },
   {
@@ -963,7 +1005,7 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "SALAH: な tidak dipakai pada bentuk negatif; な hanya muncul sebelum kata benda.",
       "BENAR: しずかじゃありません adalah negatif sopan yang benar untuk kata sifat-な.",
-      "SALAH: しずかないです memakai pola くない yang khusus kata sifat-い.",
+      "SALAH: しずかないです tidak gramatikal; しずか adalah kata sifat-な (negatifnya memakai じゃありません), bukan bentuk langsung + ないです.",
       "SALAH: しずかくないです juga memakai pola kata sifat-い, bukan kata sifat-な."
     ]
   },
@@ -1000,7 +1042,7 @@ window.MNN_BANK[8] = [
       "SALAH: にぎやかくないです memakai pola kata sifat-い.",
       "SALAH: にぎやかなじゃありません salah karena な tidak dipakai sebelum じゃ.",
       "BENAR: にぎやか + じゃありません = 'tidak ramai'.",
-      "SALAH: にぎやかないです memakai pola kata sifat-い."
+      "SALAH: にぎやかないです adalah bentuk negatif tidak sah untuk kata sifat-な (negatif KS-な memakai じゃありません, sedangkan KS-い memakai くないです)."
     ]
   },
   {
@@ -1071,7 +1113,7 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "SALAH: ゆうめいなじゃありません salah karena な tidak dipakai sebelum じゃ.",
       "BENAR: ゆうめい + じゃありません = 'tidak terkenal'.",
-      "SALAH: ゆうめいないです memakai pola kata sifat-い.",
+      "SALAH: ゆうめいないです adalah bentuk negatif tidak sah untuk kata sifat-な (negatif KS-な memakai じゃありません, sedangkan KS-い memakai くないです).",
       "SALAH: ゆうめいくないです memakai pola kata sifat-い."
     ]
   },
@@ -1143,7 +1185,7 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "BENAR: げんき + じゃありません = 'tidak sehat'.",
       "SALAH: げんきなじゃありません salah karena な tidak dipakai sebelum じゃ.",
-      "SALAH: げんきかないです memakai pola kata sifat-い.",
+      "SALAH: げんきかないです adalah bentuk negatif tidak sah untuk kata sifat-な (negatif KS-な memakai じゃありません, sedangkan KS-い memakai くないです).",
       "SALAH: げんきくないです memakai pola kata sifat-い."
     ]
   },
@@ -1213,10 +1255,10 @@ window.MNN_BANK[8] = [
     "explain": "Kata sifat-い langsung menempel pada kata benda tanpa tambahan: あたらしい くるま.",
     "quickAnswer": "Kata sifat-い langsung menempel pada kata benda: あたらしい くるま.",
     "optionExplains": [
-      "SALAH: の tidak dipakai setelah kata sifat-い sebelum kata benda.",
-      "BENAR: あたらしい くるま = 'mobil baru'.",
-      "SALAH: な hanya dipakai untuk kata sifat-な.",
-      "SALAH: あたらしく adalah bentuk sambung, bukan penanda sebelum kata benda."
+      "BUKAN KUNCI: の tidak dipakai setelah kata sifat-い sebelum kata benda.",
+      "KUNCI: あたらしい adalah kata sifat-い yang langsung menempel di depan kata benda, misalnya あたらしい くるま.",
+      "BUKAN KUNCI: な hanya dipakai untuk kata sifat-な, bukan kata sifat-い.",
+      "BUKAN KUNCI: あたらしく adalah bentuk keterangan/adverbial (～く), bukan bentuk sebelum kata benda."
     ]
   },
   {
@@ -1249,10 +1291,10 @@ window.MNN_BANK[8] = [
     "explain": "Sebelum kata benda, いい tetap いい, misalnya いい ほん.",
     "quickAnswer": "Sebelum kata benda, いい tetap いい: いい ほん.",
     "optionExplains": [
-      "SALAH: よいの tidak dipakai langsung sebelum kata benda.",
-      "SALAH: な hanya dipakai untuk kata sifat-な.",
-      "SALAH: いく bukan bentuk いい sebelum kata benda.",
-      "BENAR: いい ほん = 'buku yang bagus'."
+      "BUKAN KUNCI: よいの salah karena の tidak dipakai setelah kata sifat-い sebelum kata benda.",
+      "BUKAN KUNCI: な hanya dipakai untuk kata sifat-な, sedangkan いい adalah kata sifat-い.",
+      "BUKAN KUNCI: いく bukan bentuk いい sebelum kata benda (bentuk adverbialnya よく).",
+      "KUNCI: いい adalah kata sifat-い yang langsung menempel di depan kata benda tanpa partikel (いい ほん)."
     ]
   },
   {
@@ -1645,10 +1687,10 @@ window.MNN_BANK[8] = [
     "explain": "が menghubungkan 'enak' dengan 'mahal' sebagai dua hal yang bertentangan.",
     "quickAnswer": "おいしいですが、たかいです = enak, tetapi mahal.",
     "optionExplains": [
-      "SALAH: おいしい adalah positif 'enak', bukan 'tidak enak'.",
-      "SALAH: が menyatakan kontras, bukan 'dan'.",
+      "SALAH: おいしい berarti 'enak' (bukan 'tidak enak'), dan たかい berarti 'mahal' (bukan 'murah' / やすい).",
+      "SALAH: が menyatakan kontras 'tetapi' (bukan 'dan'), dan たかい berarti 'mahal' (bukan 'murah' / やすい).",
       "BENAR: enak (おいしい) tetapi (が) mahal (たかい).",
-      "SALAH: urutan maknanya terbalik."
+      "SALAH: urutan maknanya terbalik; kalimat asli menyebut おいしい (enak) lebih dulu, lalu たかい (mahal)."
     ]
   },
   {
@@ -1681,7 +1723,7 @@ window.MNN_BANK[8] = [
     "explain": "Kata sifat-い langsung diikuti kata benda: たかい やま.",
     "quickAnswer": "Kata sifat-い langsung diikuti kata benda: たかい やま.",
     "optionExplains": [
-      "SALAH: たかく adalah bentuk sambung, bukan sebelum kata benda.",
+      "SALAH: たかく adalah bentuk keterangan/adverbial (～く), bukan bentuk sebelum kata benda.",
       "BENAR: たかい やま = 'gunung yang tinggi'.",
       "SALAH: の tidak dipakai setelah kata sifat-い.",
       "SALAH: な hanya dipakai untuk kata sifat-な."
@@ -1786,7 +1828,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 0,
-    "explain": "べんり berarti praktis atau nyaman dan termasuk kata sifat-な."
+    "explain": "べんり berarti praktis atau nyaman dan termasuk kata sifat-な.",
+    "quickAnswer": "Kata sifat-な べんり berarti praktis atau nyaman.",
+    "optionExplains": [
+      "BENAR: べんり adalah kata sifat-な yang berarti praktis atau nyaman.",
+      "SALAH: 'ramah, baik hati' adalah しんせつ, bukan べんり.",
+      "SALAH: 'sehat, bersemangat' adalah げんき, bukan べんり.",
+      "SALAH: 'senggang, luang' adalah ひま, bukan べんり."
+    ]
   },
   {
     "id": "b8-52",
@@ -1815,7 +1864,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 1,
-    "explain": "つめたい berarti dingin untuk benda atau minuman saat disentuh/diminum, sedangkan suhu udara memakai さむい."
+    "explain": "つめたい berarti dingin untuk benda atau minuman saat disentuh/diminum, sedangkan suhu udara memakai さむい.",
+    "quickAnswer": "Kata sifat-い つめたい berarti dingin untuk benda atau minuman.",
+    "optionExplains": [
+      "SALAH: 'dingin (suhu udara)' adalah さむい, bukan つめたい.",
+      "BENAR: つめたい berarti dingin saat menyentuh benda atau meminum minuman.",
+      "SALAH: 'panas' adalah あつい, bukan つめたい.",
+      "SALAH: 'rendah' adalah ひくい, bukan つめたい."
+    ]
   },
   {
     "id": "b8-53",
@@ -1844,7 +1900,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 2,
-    "explain": "Untuk minuman atau benda yang terasa dingin saat disentuh, dipakai つめたい, bukan さむい."
+    "explain": "Untuk minuman atau benda yang terasa dingin saat disentuh, dipakai つめたい, bukan さむい.",
+    "quickAnswer": "Untuk minuman yang dingin dipakai つめたい, bukan さむい.",
+    "optionExplains": [
+      "SALAH: さむい berarti 'dingin' khusus suhu udara/cuaca, bukan minuman.",
+      "SALAH: やさしい berarti 'mudah' atau 'baik hati', bukan dingin.",
+      "BENAR: つめたい berarti 'dingin' untuk benda atau minuman seperti jus.",
+      "SALAH: ひくい berarti 'rendah', tidak cocok untuk suhu jus."
+    ]
   },
   {
     "id": "b8-54",
@@ -1873,7 +1936,14 @@ window.MNN_BANK[8] = [
       }
     ],
     "answer": 3,
-    "explain": "ふるい berarti lama atau tua untuk benda (seperti jam, buku, bangunan)."
+    "explain": "ふるい berarti lama atau tua untuk benda (seperti jam, buku, bangunan).",
+    "quickAnswer": "Kata sifat 'lama/tua' untuk benda seperti jam adalah ふるい.",
+    "optionExplains": [
+      "SALAH: さむい berarti 'dingin (cuaca)', bukan 'lama'.",
+      "SALAH: むずかしい berarti 'sulit', bukan 'lama'.",
+      "SALAH: ひくい berarti 'rendah', bukan 'lama'.",
+      "BENAR: ふるい berarti 'lama/tua' untuk benda, sesuai konteks jam ini."
+    ]
   },
   {
     "id": "b8-55",
@@ -1980,7 +2050,7 @@ window.MNN_BANK[8] = [
       "SALAH: べんりくないです memakai pola kata sifat-い.",
       "SALAH: べんりなじゃありません salah karena な tidak dipakai sebelum じゃ.",
       "BENAR: べんり + じゃありません = 'tidak praktis'.",
-      "SALAH: べんりないです memakai pola kata sifat-い."
+      "SALAH: べんりないです adalah bentuk negatif tidak sah untuk kata sifat-な (negatif KS-な memakai じゃありません, sedangkan KS-い memakai くないです)."
     ]
   },
   {
@@ -2015,7 +2085,7 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "SALAH: しんせつくないです memakai pola kata sifat-い.",
       "SALAH: しんせつなじゃありません salah karena な tidak dipakai sebelum じゃ.",
-      "SALAH: しんせつないです memakai pola kata sifat-い.",
+      "SALAH: しんせつないです adalah bentuk negatif tidak sah untuk kata sifat-な (negatif KS-な memakai じゃありません, sedangkan KS-い memakai くないです).",
       "BENAR: しんせつ + じゃありません = 'tidak ramah'."
     ]
   },
@@ -2087,8 +2157,8 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "SALAH: な hanya dipakai untuk kata sifat-な.",
       "BENAR: しろい くるま = 'mobil putih'.",
-      "SALAH: の tidak dipakai setelah kata sifat-い.",
-      "SALAH: しろく adalah bentuk sambung."
+      "SALAH: しろ adalah kata benda, bukan kata sifat-い; soal ini meminta kata sifat-い しろい yang langsung menerangkan くるま.",
+      "SALAH: しろく adalah bentuk keterangan/adverbial (～く), bukan bentuk sebelum kata benda."
     ]
   },
   {
@@ -2445,7 +2515,7 @@ window.MNN_BANK[8] = [
     "explain": "'Tidak begitu ~' memakai あまり + bentuk negatif, dan おいしい menjadi おいしくないです.",
     "quickAnswer": "'Tidak begitu enak' = あまり + おいしくないです.",
     "optionExplains": [
-      "SALAH: とても dengan negatif, dan maknanya 'sangat tidak enak'.",
+      "SALAH: とても tidak dipasangkan dengan bentuk negatif (おいしくないです); untuk bentuk negatif 'tidak begitu', pakai あまり.",
       "SALAH: あまり harus diikuti negatif, bukan おいしい positif.",
       "SALAH: おいしいじゃありません bukan negatif kata sifat-い.",
       "BENAR: あまり おいしくないです = 'tidak begitu enak'."
@@ -2519,8 +2589,8 @@ window.MNN_BANK[8] = [
     "optionExplains": [
       "SALAH: あまり menuntut negatif, dan maknanya 'tidak terlalu'.",
       "BENAR: とても やさしいです = 'sangat mudah'.",
-      "SALAH: itu berarti 'sangat tidak mudah'.",
-      "SALAH: どんな tidak dipakai seperti itu sebelum kata sifat."
+      "SALAH: とても tidak dipasangkan dengan bentuk negatif (やさしくないです), dan soal meminta makna positif 'sangat mudah'.",
+      "SALAH: どんな adalah kata tanya ('yang seperti apa') yang wajib diikuti kata benda, bukan kata sifat."
     ]
   },
   {
