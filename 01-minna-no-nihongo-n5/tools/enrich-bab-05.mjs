@@ -260,7 +260,7 @@ const DATA = {
   "b5-42": {
     qa: "Urutannya: orang と + kendaraan で + tujuan へ + いきます.",
     oe: [
-      "BENAR: かぞくと しんかんせんで きょうとへ いきます.",
+      "BENAR: かぞくと (bersama keluarga) + しんかんせんで (alat) + きょうとへ (tujuan) memakai pasangan partikel yang tepat.",
       "SALAH: しんかんせんへ dan きょうとで partikelnya tertukar.",
       "SALAH: かぞくで dan しんかんせんと partikelnya tertukar.",
       "SALAH: かぞくへ dan きょうとと partikelnya tertukar."
@@ -271,7 +271,7 @@ const DATA = {
     oe: [
       "SALAH: じてんしゃに salah; kendaraan memakai で.",
       "SALAH: じてんしゃと berarti 'bersama sepeda'.",
-      "BENAR: じてんしゃで がっこうへ いきます.",
+      "BENAR: じてんしゃで menandai alat transportasi dan がっこうへ menandai arah tujuan.",
       "SALAH: がっこうで dan じてんしゃへ partikelnya tertukar."
     ]
   },
@@ -280,7 +280,7 @@ const DATA = {
     oe: [
       "SALAH: かぞく bukan 'teman', dan くに = negara asal.",
       "SALAH: かえります berarti pulang, bukan datang.",
-      "BENAR: 'Pulang ke negara asal naik pesawat bersama keluarga.'.",
+      "BENAR: かぞくと (bersama keluarga), ひこうきで (naik pesawat), dan くにへ かえります (pulang ke negara asal) sesuai semua.",
       "SALAH: かぞくと berarti bersama keluarga, bukan sendirian."
     ]
   },
@@ -289,7 +289,7 @@ const DATA = {
     oe: [
       "SALAH: ひとりに salah; memakai ひとりで.",
       "SALAH: あるいてで salah; で tidak ditambahkan.",
-      "BENAR: ひとりで あるいて えきへ いきます.",
+      "BENAR: ひとりで (sendirian, tanpa と) + あるいて (berjalan kaki, tanpa で) + えきへ tepat seluruhnya.",
       "SALAH: ひとりと dan あるいてで keduanya salah."
     ]
   },
@@ -297,7 +297,7 @@ const DATA = {
     qa: "どこも dengan kata kerja negatif berarti 'tidak ke mana pun'.",
     oe: [
       "SALAH: どこも + negatif justru menyangkal.",
-      "BENAR: 'Hari Minggu tidak pergi ke mana pun.'.",
+      "BENAR: にちようび (hari Minggu) + どこへも いきません (tidak pergi ke mana pun) bermakna tepat.",
       "SALAH: bukan 'banyak tempat'.",
       "SALAH: かえりません berarti pulang, bukan pergi."
     ]
@@ -337,6 +337,96 @@ const DATA = {
       "SALAH: なに menanyakan benda.",
       "SALAH: だれ menanyakan orang."
     ]
+  },
+  "b5-23": {
+    qa: "いきます berarti pergi.",
+    oe: [
+      "SALAH: 'datang' adalah きます, bukan いきます.",
+      "SALAH: 'pulang' adalah かえります, bukan いきます.",
+      "BENAR: いきます berarti pergi.",
+      "SALAH: 'menunggu' adalah まちます, bukan いきます."
+    ]
+  },
+  "b5-24": {
+    qa: "きます berarti datang.",
+    oe: [
+      "SALAH: 'pergi' adalah いきます, bukan きます.",
+      "SALAH: 'membeli' adalah かいます, bukan きます.",
+      "BENAR: きます berarti datang.",
+      "SALAH: 'pulang' adalah かえります, bukan きます."
+    ]
+  },
+  "b5-25": {
+    qa: "かえります berarti pulang.",
+    oe: [
+      "SALAH: 'naik' adalah のります, bukan かえります.",
+      "SALAH: 'pergi' adalah いきます, bukan かえります.",
+      "SALAH: 'datang' adalah きます, bukan かえります.",
+      "BENAR: かえります berarti pulang."
+    ]
+  },
+  "b5-26": {
+    qa: "でんしゃ berarti kereta listrik.",
+    oe: [
+      "SALAH: 'pesawat' adalah ひこうき, bukan でんしゃ.",
+      "BENAR: でんしゃ berarti kereta listrik.",
+      "SALAH: 'kapal laut' adalah ふね, bukan でんしゃ.",
+      "SALAH: 'sepeda' adalah じてんしゃ, bukan でんしゃ."
+    ]
+  },
+  "b5-27": {
+    qa: "ひこうき berarti pesawat.",
+    oe: [
+      "SALAH: 'sepeda' adalah じてんしゃ, bukan ひこうき.",
+      "BENAR: ひこうき berarti pesawat.",
+      "SALAH: 'taksi' adalah タクシー, bukan ひこうき.",
+      "SALAH: 'kereta' adalah でんしゃ, bukan ひこうき."
+    ]
+  },
+  "b5-28": {
+    qa: "じてんしゃ berarti sepeda.",
+    oe: [
+      "SALAH: 'kereta bawah tanah' adalah ちかてつ, bukan じてんしゃ.",
+      "SALAH: 'bus' adalah バス, bukan じてんしゃ.",
+      "SALAH: 'motor' adalah バイク, bukan じてんしゃ.",
+      "BENAR: じてんしゃ berarti sepeda."
+    ]
+  },
+  "b5-29": {
+    qa: "ちかてつ berarti kereta bawah tanah.",
+    oe: [
+      "SALAH: 'kereta cepat' adalah しんかんせん atau きゅうこう, bukan ちかてつ.",
+      "SALAH: 'bus' adalah バス, bukan ちかてつ.",
+      "SALAH: 'taksi' adalah タクシー, bukan ちかてつ.",
+      "BENAR: ちかてつ berarti kereta bawah tanah."
+    ]
+  },
+  "b5-30": {
+    qa: "あるいて berarti dengan berjalan kaki.",
+    oe: [
+      "SALAH: 'sendirian' adalah ひとりで, bukan あるいて.",
+      "BENAR: あるいて berarti dengan berjalan kaki.",
+      "SALAH: 'dengan berlari' adalah はしって, bukan あるいて.",
+      "SALAH: 'naik sepeda' adalah じてんしゃで, bukan あるいて."
+    ]
+  },
+  "b5-31": {
+    qa: "ひとりで berarti sendirian.",
+    oe: [
+      "SALAH: 'bersama keluarga' adalah かぞくと, bukan ひとりで.",
+      "SALAH: 'berdua' adalah ふたりで, bukan ひとりで.",
+      "SALAH: 'bersama teman' adalah ともだちと, bukan ひとりで.",
+      "BENAR: ひとりで berarti sendirian."
+    ]
+  },
+  "b5-32": {
+    qa: "かぞく berarti keluarga.",
+    oe: [
+      "BENAR: かぞく berarti keluarga.",
+      "SALAH: 'guru' adalah せんせい, bukan かぞく.",
+      "SALAH: 'teman' adalah ともだち, bukan かぞく.",
+      "SALAH: 'tetangga' bukan arti dari かぞく."
+    ]
   }
 };
 
@@ -353,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

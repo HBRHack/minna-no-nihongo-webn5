@@ -820,7 +820,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 2,
-    "explain": "いきます berarti pergi."
+    "explain": "いきます berarti pergi.",
+    "quickAnswer": "いきます berarti pergi.",
+    "optionExplains": [
+      "SALAH: 'datang' adalah きます, bukan いきます.",
+      "SALAH: 'pulang' adalah かえります, bukan いきます.",
+      "BENAR: いきます berarti pergi.",
+      "SALAH: 'menunggu' adalah まちます, bukan いきます."
+    ]
   },
   {
     "id": "b5-24",
@@ -849,7 +856,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 2,
-    "explain": "きます berarti datang."
+    "explain": "きます berarti datang.",
+    "quickAnswer": "きます berarti datang.",
+    "optionExplains": [
+      "SALAH: 'pergi' adalah いきます, bukan きます.",
+      "SALAH: 'membeli' adalah かいます, bukan きます.",
+      "BENAR: きます berarti datang.",
+      "SALAH: 'pulang' adalah かえります, bukan きます."
+    ]
   },
   {
     "id": "b5-25",
@@ -878,7 +892,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 3,
-    "explain": "かえります berarti pulang."
+    "explain": "かえります berarti pulang.",
+    "quickAnswer": "かえります berarti pulang.",
+    "optionExplains": [
+      "SALAH: 'naik' adalah のります, bukan かえります.",
+      "SALAH: 'pergi' adalah いきます, bukan かえります.",
+      "SALAH: 'datang' adalah きます, bukan かえります.",
+      "BENAR: かえります berarti pulang."
+    ]
   },
   {
     "id": "b5-26",
@@ -907,7 +928,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 1,
-    "explain": "でんしゃ berarti kereta listrik."
+    "explain": "でんしゃ berarti kereta listrik.",
+    "quickAnswer": "でんしゃ berarti kereta listrik.",
+    "optionExplains": [
+      "SALAH: 'pesawat' adalah ひこうき, bukan でんしゃ.",
+      "BENAR: でんしゃ berarti kereta listrik.",
+      "SALAH: 'kapal laut' adalah ふね, bukan でんしゃ.",
+      "SALAH: 'sepeda' adalah じてんしゃ, bukan でんしゃ."
+    ]
   },
   {
     "id": "b5-27",
@@ -936,7 +964,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 1,
-    "explain": "ひこうき berarti pesawat."
+    "explain": "ひこうき berarti pesawat.",
+    "quickAnswer": "ひこうき berarti pesawat.",
+    "optionExplains": [
+      "SALAH: 'sepeda' adalah じてんしゃ, bukan ひこうき.",
+      "BENAR: ひこうき berarti pesawat.",
+      "SALAH: 'taksi' adalah タクシー, bukan ひこうき.",
+      "SALAH: 'kereta' adalah でんしゃ, bukan ひこうき."
+    ]
   },
   {
     "id": "b5-28",
@@ -965,7 +1000,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 3,
-    "explain": "じてんしゃ berarti sepeda."
+    "explain": "じてんしゃ berarti sepeda.",
+    "quickAnswer": "じてんしゃ berarti sepeda.",
+    "optionExplains": [
+      "SALAH: 'kereta bawah tanah' adalah ちかてつ, bukan じてんしゃ.",
+      "SALAH: 'bus' adalah バス, bukan じてんしゃ.",
+      "SALAH: 'motor' adalah バイク, bukan じてんしゃ.",
+      "BENAR: じてんしゃ berarti sepeda."
+    ]
   },
   {
     "id": "b5-29",
@@ -994,7 +1036,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 3,
-    "explain": "ちかてつ berarti kereta bawah tanah."
+    "explain": "ちかてつ berarti kereta bawah tanah.",
+    "quickAnswer": "ちかてつ berarti kereta bawah tanah.",
+    "optionExplains": [
+      "SALAH: 'kereta cepat' adalah しんかんせん atau きゅうこう, bukan ちかてつ.",
+      "SALAH: 'bus' adalah バス, bukan ちかてつ.",
+      "SALAH: 'taksi' adalah タクシー, bukan ちかてつ.",
+      "BENAR: ちかてつ berarti kereta bawah tanah."
+    ]
   },
   {
     "id": "b5-30",
@@ -1023,7 +1072,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 1,
-    "explain": "あるいて berarti dengan berjalan kaki."
+    "explain": "あるいて berarti dengan berjalan kaki.",
+    "quickAnswer": "あるいて berarti dengan berjalan kaki.",
+    "optionExplains": [
+      "SALAH: 'sendirian' adalah ひとりで, bukan あるいて.",
+      "BENAR: あるいて berarti dengan berjalan kaki.",
+      "SALAH: 'dengan berlari' adalah はしって, bukan あるいて.",
+      "SALAH: 'naik sepeda' adalah じてんしゃで, bukan あるいて."
+    ]
   },
   {
     "id": "b5-31",
@@ -1052,7 +1108,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 3,
-    "explain": "ひとりで berarti sendirian."
+    "explain": "ひとりで berarti sendirian.",
+    "quickAnswer": "ひとりで berarti sendirian.",
+    "optionExplains": [
+      "SALAH: 'bersama keluarga' adalah かぞくと, bukan ひとりで.",
+      "SALAH: 'berdua' adalah ふたりで, bukan ひとりで.",
+      "SALAH: 'bersama teman' adalah ともだちと, bukan ひとりで.",
+      "BENAR: ひとりで berarti sendirian."
+    ]
   },
   {
     "id": "b5-32",
@@ -1081,7 +1144,14 @@ window.MNN_BANK[5] = [
       }
     ],
     "answer": 0,
-    "explain": "かぞく berarti keluarga."
+    "explain": "かぞく berarti keluarga.",
+    "quickAnswer": "かぞく berarti keluarga.",
+    "optionExplains": [
+      "BENAR: かぞく berarti keluarga.",
+      "SALAH: 'guru' adalah せんせい, bukan かぞく.",
+      "SALAH: 'teman' adalah ともだち, bukan かぞく.",
+      "SALAH: 'tetangga' bukan arti dari かぞく."
+    ]
   },
   {
     "id": "b5-33",
@@ -1437,7 +1507,7 @@ window.MNN_BANK[5] = [
     "explain": "Urutannya: orang と + kendaraan で + tujuan へ + 行[い]きます.",
     "quickAnswer": "Urutannya: orang と + kendaraan で + tujuan へ + いきます.",
     "optionExplains": [
-      "BENAR: かぞくと しんかんせんで きょうとへ いきます.",
+      "BENAR: かぞくと (bersama keluarga) + しんかんせんで (alat) + きょうとへ (tujuan) memakai pasangan partikel yang tepat.",
       "SALAH: しんかんせんへ dan きょうとで partikelnya tertukar.",
       "SALAH: かぞくで dan しんかんせんと partikelnya tertukar.",
       "SALAH: かぞくへ dan きょうとと partikelnya tertukar."
@@ -1475,7 +1545,7 @@ window.MNN_BANK[5] = [
     "optionExplains": [
       "SALAH: じてんしゃに salah; kendaraan memakai で.",
       "SALAH: じてんしゃと berarti 'bersama sepeda'.",
-      "BENAR: じてんしゃで がっこうへ いきます.",
+      "BENAR: じてんしゃで menandai alat transportasi dan がっこうへ menandai arah tujuan.",
       "SALAH: がっこうで dan じてんしゃへ partikelnya tertukar."
     ]
   },
@@ -1511,7 +1581,7 @@ window.MNN_BANK[5] = [
     "optionExplains": [
       "SALAH: かぞく bukan 'teman', dan くに = negara asal.",
       "SALAH: かえります berarti pulang, bukan datang.",
-      "BENAR: 'Pulang ke negara asal naik pesawat bersama keluarga.'.",
+      "BENAR: かぞくと (bersama keluarga), ひこうきで (naik pesawat), dan くにへ かえります (pulang ke negara asal) sesuai semua.",
       "SALAH: かぞくと berarti bersama keluarga, bukan sendirian."
     ]
   },
@@ -1547,7 +1617,7 @@ window.MNN_BANK[5] = [
     "optionExplains": [
       "SALAH: ひとりに salah; memakai ひとりで.",
       "SALAH: あるいてで salah; で tidak ditambahkan.",
-      "BENAR: ひとりで あるいて えきへ いきます.",
+      "BENAR: ひとりで (sendirian, tanpa と) + あるいて (berjalan kaki, tanpa で) + えきへ tepat seluruhnya.",
       "SALAH: ひとりと dan あるいてで keduanya salah."
     ]
   },
@@ -1582,7 +1652,7 @@ window.MNN_BANK[5] = [
     "quickAnswer": "どこも dengan kata kerja negatif berarti 'tidak ke mana pun'.",
     "optionExplains": [
       "SALAH: どこも + negatif justru menyangkal.",
-      "BENAR: 'Hari Minggu tidak pergi ke mana pun.'.",
+      "BENAR: にちようび (hari Minggu) + どこへも いきません (tidak pergi ke mana pun) bermakna tepat.",
       "SALAH: bukan 'banyak tempat'.",
       "SALAH: かえりません berarti pulang, bukan pergi."
     ]
