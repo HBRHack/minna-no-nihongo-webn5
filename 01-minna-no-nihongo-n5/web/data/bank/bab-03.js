@@ -172,7 +172,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "うけつけ berarti meja resepsionis."
+    "explain": "うけつけ berarti meja resepsionis.",
+    "quickAnswer": "うけつけ berarti resepsionis (meja penerima tamu).",
+    "optionExplains": [
+      "BENAR: うけつけ berarti resepsionis.",
+      "SALAH: 'kantor' adalah じむしょ, bukan うけつけ.",
+      "SALAH: 'toilet' adalah トイレ atau おてあらい, bukan うけつけ.",
+      "SALAH: 'ruang rapat' adalah かいぎしつ, bukan うけつけ."
+    ]
   },
   {
     "id": "b3-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 3,
-    "explain": "へや berarti kamar."
+    "explain": "へや berarti kamar.",
+    "quickAnswer": "「kamar」 dalam bahasa Jepang adalah へや.",
+    "optionExplains": [
+      "SALAH: じむしょ berarti kantor, bukan kamar.",
+      "SALAH: しょくどう berarti kantin/ruang makan, bukan kamar.",
+      "SALAH: トイレ berarti toilet, bukan kamar.",
+      "BENAR: へや berarti kamar."
+    ]
   },
   {
     "id": "b3-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "トイレ berarti toilet; bentuk lainnya おてあらい."
+    "explain": "トイレ berarti toilet; bentuk lainnya おてあらい.",
+    "quickAnswer": "トイレ berarti toilet.",
+    "optionExplains": [
+      "SALAH: 'resepsionis' adalah うけつけ, bukan トイレ.",
+      "BENAR: トイレ berarti toilet (bentuk halus: おてあらい).",
+      "SALAH: 'kamar' adalah へや, bukan トイレ.",
+      "SALAH: 'kantin' adalah しょくどう, bukan トイレ."
+    ]
   },
   {
     "id": "b3-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "ここ berarti di sini, dekat pembicara."
+    "explain": "ここ berarti di sini, dekat pembicara.",
+    "quickAnswer": "ここ berarti di sini (dekat pembicara).",
+    "optionExplains": [
+      "SALAH: 'di sana' adalah あそこ, bukan ここ.",
+      "BENAR: ここ berarti di sini (dekat pembicara).",
+      "SALAH: 'di situ' adalah そこ, bukan ここ.",
+      "SALAH: 'di mana' adalah どこ, bukan ここ."
+    ]
   },
   {
     "id": "b3-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "そこ berarti di situ, dekat lawan bicara."
+    "explain": "そこ berarti di situ, dekat lawan bicara.",
+    "quickAnswer": "そこ berarti di situ (dekat lawan bicara).",
+    "optionExplains": [
+      "BENAR: そこ berarti di situ (dekat lawan bicara).",
+      "SALAH: 'di sini' adalah ここ, bukan そこ.",
+      "SALAH: 'di mana' adalah どこ, bukan そこ.",
+      "SALAH: 'di sana' adalah あそこ, bukan そこ."
+    ]
   },
   {
     "id": "b3-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 2,
-    "explain": "あそこ berarti di sana, jauh dari kedua pembicara."
+    "explain": "あそこ berarti di sana, jauh dari kedua pembicara.",
+    "quickAnswer": "あそこ berarti di sana (jauh dari pembicara dan lawan bicara).",
+    "optionExplains": [
+      "SALAH: 'di mana' adalah どこ, bukan あそこ.",
+      "SALAH: 'di sini' adalah ここ, bukan あそこ.",
+      "BENAR: あそこ berarti di sana (jauh dari keduanya).",
+      "SALAH: 'di situ' adalah そこ, bukan あそこ."
+    ]
   },
   {
     "id": "b3-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "こちら adalah bentuk sopan dari ここ."
+    "explain": "こちら adalah bentuk sopan dari ここ.",
+    "quickAnswer": "こちら berarti sebelah sini (bentuk sopan dari ここ).",
+    "optionExplains": [
+      "BENAR: こちら berarti sebelah sini (sopan).",
+      "SALAH: 'sebelah situ (sopan)' adalah そちら, bukan こちら.",
+      "SALAH: 'sebelah sana (sopan)' adalah あちら, bukan こちら.",
+      "SALAH: 'sebelah mana (sopan)' adalah どちら, bukan こちら."
+    ]
   },
   {
     "id": "b3-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "そちら adalah bentuk sopan dari そこ."
+    "explain": "そちら adalah bentuk sopan dari そこ.",
+    "quickAnswer": "「sebelah situ (sopan)」 adalah そちら.",
+    "optionExplains": [
+      "SALAH: こちら berarti sebelah sini (sopan).",
+      "BENAR: そちら adalah bentuk sopan dari そこ yang berarti sebelah situ.",
+      "SALAH: あちら berarti sebelah sana (sopan).",
+      "SALAH: どちら berarti sebelah mana (sopan)."
+    ]
   },
   {
     "id": "b3-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 0,
-    "explain": "あちら adalah bentuk sopan dari あそこ."
+    "explain": "あちら adalah bentuk sopan dari あそこ.",
+    "quickAnswer": "あちら berarti sebelah sana (bentuk sopan dari あそこ).",
+    "optionExplains": [
+      "BENAR: あちら berarti sebelah sana (sopan).",
+      "SALAH: 'sebelah situ (sopan)' adalah そちら, bukan あちら.",
+      "SALAH: 'sebelah sini (sopan)' adalah こちら, bukan あちら.",
+      "SALAH: 'sebelah mana (sopan)' adalah どちら, bukan あちら."
+    ]
   },
   {
     "id": "b3-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[3] = [
       }
     ],
     "answer": 1,
-    "explain": "どちら adalah bentuk sopan dari どこ."
+    "explain": "どちら adalah bentuk sopan dari どこ.",
+    "quickAnswer": "どちら berarti sebelah mana atau di mana (bentuk sopan dari どこ).",
+    "optionExplains": [
+      "SALAH: 'sebelah sini (sopan)' adalah こちら, bukan どちら.",
+      "BENAR: どちら berarti sebelah mana (sopan) dan juga menanyakan asal/instansi secara halus.",
+      "SALAH: 'berapa harganya' adalah いくら, bukan どちら.",
+      "SALAH: 'di mana' bentuk biasa adalah どこ, bukan bentuk sopan どちら."
+    ]
   },
   {
     "id": "b3-15",
@@ -1691,7 +1761,7 @@ window.MNN_BANK[3] = [
     "optionExplains": [
       "SALAH: 'di situ' adalah そこ.",
       "SALAH: tidak ada kata tanya どこ.",
-      "BENAR: 'Di sini adalah kamar saya.'.",
+      "BENAR: ここは わたしの へやです memakai ここ (di sini) + わたしの へや (kamar saya).",
       "SALAH: 'di sana' adalah あそこ."
     ]
   },
@@ -1725,7 +1795,7 @@ window.MNN_BANK[3] = [
     "explain": "うけつけ = resepsionis; あそこ = di sana.",
     "quickAnswer": "うけつけ = resepsionis; あそこ = di sana.",
     "optionExplains": [
-      "BENAR: 'Resepsionis di mana? ...Di sana.'.",
+      "BENAR: うけつけは どこですか menanyakan lokasi resepsionis dan あそこです menjawab 'di sana'.",
       "SALAH: あそこ bukan 'di sini'.",
       "SALAH: うけつけ bukan kantin.",
       "SALAH: どこ menanyakan tempat, bukan 'apa'."

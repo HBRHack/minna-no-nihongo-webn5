@@ -325,17 +325,107 @@ const DATA = {
     oe: [
       "SALAH: 'di situ' adalah そこ.",
       "SALAH: tidak ada kata tanya どこ.",
-      "BENAR: 'Di sini adalah kamar saya.'.",
+      "BENAR: ここは わたしの へやです memakai ここ (di sini) + わたしの へや (kamar saya).",
       "SALAH: 'di sana' adalah あそこ."
     ]
   },
   "b3-50": {
     qa: "うけつけ = resepsionis; あそこ = di sana.",
     oe: [
-      "BENAR: 'Resepsionis di mana? ...Di sana.'.",
+      "BENAR: うけつけは どこですか menanyakan lokasi resepsionis dan あそこです menjawab 'di sana'.",
       "SALAH: あそこ bukan 'di sini'.",
       "SALAH: うけつけ bukan kantin.",
       "SALAH: どこ menanyakan tempat, bukan 'apa'."
+    ]
+  },
+  "b3-05": {
+    qa: "うけつけ berarti resepsionis (meja penerima tamu).",
+    oe: [
+      "BENAR: うけつけ berarti resepsionis.",
+      "SALAH: 'kantor' adalah じむしょ, bukan うけつけ.",
+      "SALAH: 'toilet' adalah トイレ atau おてあらい, bukan うけつけ.",
+      "SALAH: 'ruang rapat' adalah かいぎしつ, bukan うけつけ."
+    ]
+  },
+  "b3-06": {
+    qa: "「kamar」 dalam bahasa Jepang adalah へや.",
+    oe: [
+      "SALAH: じむしょ berarti kantor, bukan kamar.",
+      "SALAH: しょくどう berarti kantin/ruang makan, bukan kamar.",
+      "SALAH: トイレ berarti toilet, bukan kamar.",
+      "BENAR: へや berarti kamar."
+    ]
+  },
+  "b3-07": {
+    qa: "トイレ berarti toilet.",
+    oe: [
+      "SALAH: 'resepsionis' adalah うけつけ, bukan トイレ.",
+      "BENAR: トイレ berarti toilet (bentuk halus: おてあらい).",
+      "SALAH: 'kamar' adalah へや, bukan トイレ.",
+      "SALAH: 'kantin' adalah しょくどう, bukan トイレ."
+    ]
+  },
+  "b3-08": {
+    qa: "ここ berarti di sini (dekat pembicara).",
+    oe: [
+      "SALAH: 'di sana' adalah あそこ, bukan ここ.",
+      "BENAR: ここ berarti di sini (dekat pembicara).",
+      "SALAH: 'di situ' adalah そこ, bukan ここ.",
+      "SALAH: 'di mana' adalah どこ, bukan ここ."
+    ]
+  },
+  "b3-09": {
+    qa: "そこ berarti di situ (dekat lawan bicara).",
+    oe: [
+      "BENAR: そこ berarti di situ (dekat lawan bicara).",
+      "SALAH: 'di sini' adalah ここ, bukan そこ.",
+      "SALAH: 'di mana' adalah どこ, bukan そこ.",
+      "SALAH: 'di sana' adalah あそこ, bukan そこ."
+    ]
+  },
+  "b3-10": {
+    qa: "あそこ berarti di sana (jauh dari pembicara dan lawan bicara).",
+    oe: [
+      "SALAH: 'di mana' adalah どこ, bukan あそこ.",
+      "SALAH: 'di sini' adalah ここ, bukan あそこ.",
+      "BENAR: あそこ berarti di sana (jauh dari keduanya).",
+      "SALAH: 'di situ' adalah そこ, bukan あそこ."
+    ]
+  },
+  "b3-11": {
+    qa: "こちら berarti sebelah sini (bentuk sopan dari ここ).",
+    oe: [
+      "BENAR: こちら berarti sebelah sini (sopan).",
+      "SALAH: 'sebelah situ (sopan)' adalah そちら, bukan こちら.",
+      "SALAH: 'sebelah sana (sopan)' adalah あちら, bukan こちら.",
+      "SALAH: 'sebelah mana (sopan)' adalah どちら, bukan こちら."
+    ]
+  },
+  "b3-12": {
+    qa: "「sebelah situ (sopan)」 adalah そちら.",
+    oe: [
+      "SALAH: こちら berarti sebelah sini (sopan).",
+      "BENAR: そちら adalah bentuk sopan dari そこ yang berarti sebelah situ.",
+      "SALAH: あちら berarti sebelah sana (sopan).",
+      "SALAH: どちら berarti sebelah mana (sopan)."
+    ]
+  },
+  "b3-13": {
+    qa: "あちら berarti sebelah sana (bentuk sopan dari あそこ).",
+    oe: [
+      "BENAR: あちら berarti sebelah sana (sopan).",
+      "SALAH: 'sebelah situ (sopan)' adalah そちら, bukan あちら.",
+      "SALAH: 'sebelah sini (sopan)' adalah こちら, bukan あちら.",
+      "SALAH: 'sebelah mana (sopan)' adalah どちら, bukan あちら."
+    ]
+  },
+  "b3-14": {
+    qa: "どちら berarti sebelah mana atau di mana (bentuk sopan dari どこ).",
+    oe: [
+      "SALAH: 'sebelah sini (sopan)' adalah こちら, bukan どちら.",
+      "BENAR: どちら berarti sebelah mana (sopan) dan juga menanyakan asal/instansi secara halus.",
+      "SALAH: 'berapa harganya' adalah いくら, bukan どちら.",
+      "SALAH: 'di mana' bentuk biasa adalah どこ, bukan bentuk sopan どちら."
     ]
   }
 };
@@ -353,12 +443,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {
