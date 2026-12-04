@@ -172,7 +172,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 3,
-    "explain": "りゅうがくせい berarti mahasiswa asing atau pelajar pertukaran yang belajar di luar negeri."
+    "explain": "りゅうがくせい berarti mahasiswa asing atau pelajar pertukaran yang belajar di luar negeri.",
+    "quickAnswer": "りゅうがくせい berarti mahasiswa asing atau pelajar pertukaran.",
+    "optionExplains": [
+      "SALAH: 'guru universitas' adalah だいがくの せんせい, bukan りゅうがくせい.",
+      "SALAH: 'karyawan perusahaan' adalah かいしゃいん, bukan りゅうがくせい.",
+      "SALAH: 'peneliti' adalah けんきゅうしゃ, bukan りゅうがくせい.",
+      "BENAR: りゅうがくせい berarti mahasiswa asing / pelajar pertukaran."
+    ]
   },
   {
     "id": "b16-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 1,
-    "explain": "やめます (Kelompok II) berarti berhenti atau keluar (misalnya かいしゃを やめます = berhenti kerja dari perusahaan)."
+    "explain": "やめます (Kelompok II) berarti berhenti atau keluar (misalnya かいしゃを やめます = berhenti kerja dari perusahaan).",
+    "quickAnswer": "かいしゃを やめます berarti berhenti atau keluar dari perusahaan.",
+    "optionExplains": [
+      "SALAH: 'masuk perusahaan' adalah かいしゃに はいります, bukan やめます.",
+      "BENAR: やめます berarti berhenti atau keluar dari perusahaan.",
+      "SALAH: やめます tidak berarti membangun perusahaan.",
+      "SALAH: 'meninjau perusahaan' memakai けんがくします, bukan やめます."
+    ]
   },
   {
     "id": "b16-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 2,
-    "explain": "わかい adalah kata sifat-い yang berarti muda."
+    "explain": "わかい adalah kata sifat-い yang berarti muda.",
+    "quickAnswer": "わかい berarti muda.",
+    "optionExplains": [
+      "SALAH: 'tinggi' adalah たかい, bukan わかい.",
+      "SALAH: 'panjang' adalah ながい, bukan わかい.",
+      "BENAR: わかい berarti muda.",
+      "SALAH: 'ramah' adalah しんせつ, bukan わかい."
+    ]
   },
   {
     "id": "b16-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 0,
-    "explain": "あかるい berarti terang (untuk ruangan/cahaya) atau ceria (untuk sifat orang). Lawan katanya adalah くらい (gelap)."
+    "explain": "あかるい berarti terang (untuk ruangan/cahaya) atau ceria (untuk sifat orang). Lawan katanya adalah くらい (gelap).",
+    "quickAnswer": "あかるい berarti terang (cahaya/ruang) atau ceria (sifat).",
+    "optionExplains": [
+      "BENAR: あかるい berarti terang atau ceria.",
+      "SALAH: 'gelap' adalah くらい (lawan kata あかるい).",
+      "SALAH: 'pendek' adalah みじかい, bukan あかるい.",
+      "SALAH: 'tenang' adalah しずか, bukan あかるい."
+    ]
   },
   {
     "id": "b16-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 1,
-    "explain": "せが たかい adalah ungkapan untuk menyebut seseorang bertubuh tinggi."
+    "explain": "せが たかい adalah ungkapan untuk menyebut seseorang bertubuh tinggi.",
+    "quickAnswer": "せが たかい adalah ungkapan untuk postur tubuh yang tinggi.",
+    "optionExplains": [
+      "SALAH: 'harganya mahal' cukup memakai たかい tanpa せが.",
+      "BENAR: せが たかい berarti badannya tinggi.",
+      "SALAH: 'rambutnya panjang' adalah かみが ながい, bukan せが たかい.",
+      "SALAH: 'pintar' adalah あたまが いい, bukan せが たかい."
+    ]
   },
   {
     "id": "b16-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 3,
-    "explain": "あたまが いい secara harfiah 'kepalanya bagus', artinya pintar atau cerdas."
+    "explain": "あたまが いい secara harfiah 'kepalanya bagus', artinya pintar atau cerdas.",
+    "quickAnswer": "あたまが いい secara harfiah 'kepalanya bagus', berarti pintar / cerdas.",
+    "optionExplains": [
+      "SALAH: rambut memakai かみ, bukan あたま (kepala).",
+      "SALAH: wajah memakai かお, bukan あたま.",
+      "SALAH: tubuh sehat memakai からだ / げんき, bukan あたまが いい.",
+      "BENAR: あたまが いい berarti pintar atau cerdas."
+    ]
   },
   {
     "id": "b16-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 0,
-    "explain": "Dalam konteks ciri tubuh (かみが ながいです), かみ (髪[かみ]) berarti rambut."
+    "explain": "Dalam konteks ciri tubuh (かみが ながいです), かみ (髪[かみ]) berarti rambut.",
+    "quickAnswer": "かみ pada ciri tubuh (かみが ながいです) berarti rambut.",
+    "optionExplains": [
+      "BENAR: かみ (髪[かみ]) dalam ciri tubuh berarti rambut.",
+      "SALAH: 'telinga' adalah みみ, bukan かみ.",
+      "SALAH: 'gigi' adalah は, bukan かみ.",
+      "SALAH: 'perut' adalah おなか, bukan かみ."
+    ]
   },
   {
     "id": "b16-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 2,
-    "explain": "あんしょうばんごう berarti nomor PIN (kode rahasia ATM/kartu)."
+    "explain": "あんしょうばんごう berarti nomor PIN (kode rahasia ATM/kartu).",
+    "quickAnswer": "あんしょうばんごう berarti nomor PIN (kode rahasia).",
+    "optionExplains": [
+      "SALAH: 'nomor telepon' adalah でんわばんごう, bukan あんしょうばんごう.",
+      "SALAH: 'kartu ATM' adalah キャッシュカード, bukan あんしょうばんごう.",
+      "BENAR: あんしょうばんごう berarti nomor PIN.",
+      "SALAH: 'jumlah uang' adalah きんがく, bukan あんしょうばんごう."
+    ]
   },
   {
     "id": "b16-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 1,
-    "explain": "きんがく berarti jumlah uang atau nominal yang dimasukkan saat bertransaksi."
+    "explain": "きんがく berarti jumlah uang atau nominal yang dimasukkan saat bertransaksi.",
+    "quickAnswer": "きんがく berarti jumlah uang atau nominal transaksi.",
+    "optionExplains": [
+      "SALAH: 'konfirmasi' adalah かくにん, bukan きんがく.",
+      "BENAR: きんがく berarti jumlah uang / nominal.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan きんがく.",
+      "SALAH: penarikan tunai memakai ひきだし / おろします, bukan きんがく."
+    ]
   },
   {
     "id": "b16-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 3,
-    "explain": "じんじゃ berarti kuil Shinto, sedangkan おてら berarti kuil Buddha."
+    "explain": "じんじゃ berarti kuil Shinto, sedangkan おてら berarti kuil Buddha.",
+    "quickAnswer": "じんじゃ berarti kuil Shinto.",
+    "optionExplains": [
+      "SALAH: 'kuil Buddha' adalah おてら, bukan じんじゃ.",
+      "SALAH: 'taman kota' adalah こうえん, bukan じんじゃ.",
+      "SALAH: 'festival salju' adalah ゆきまつり, bukan じんじゃ.",
+      "BENAR: じんじゃ (神社[じんじゃ]) berarti kuil Shinto."
+    ]
   },
   {
     "id": "b16-15",
@@ -1758,7 +1828,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 2,
-    "explain": "くらい adalah kata sifat-い yang berarti gelap. Lawan katanya adalah あかるい (terang)."
+    "explain": "くらい adalah kata sifat-い yang berarti gelap. Lawan katanya adalah あかるい (terang).",
+    "quickAnswer": "くらい berarti gelap (lawan kata あかるい).",
+    "optionExplains": [
+      "SALAH: 'terang' adalah あかるい, bukan くらい.",
+      "SALAH: 'luas' adalah ひろい, bukan くらい.",
+      "BENAR: くらい berarti gelap.",
+      "SALAH: 'pendek' adalah みじかい, bukan くらい."
+    ]
   },
   {
     "id": "b16-52",
@@ -1787,7 +1864,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 0,
-    "explain": "みじかい adalah kata sifat-い yang berarti pendek. Lawan katanya adalah ながい (panjang)."
+    "explain": "みじかい adalah kata sifat-い yang berarti pendek. Lawan katanya adalah ながい (panjang).",
+    "quickAnswer": "みじかい berarti pendek (lawan kata ながい).",
+    "optionExplains": [
+      "BENAR: みじかい berarti pendek.",
+      "SALAH: 'panjang' adalah ながい, bukan みじかい.",
+      "SALAH: 'muda' adalah わかい, bukan みじかい.",
+      "SALAH: 'tinggi' adalah たかい, bukan みじかい."
+    ]
   },
   {
     "id": "b16-53",
@@ -1816,7 +1900,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 3,
-    "explain": "けんがくします (Kelompok III) berarti berkunjung ke suatu tempat (pabrik, kampus, museum) untuk meninjau atau belajar."
+    "explain": "けんがくします (Kelompok III) berarti berkunjung ke suatu tempat (pabrik, kampus, museum) untuk meninjau atau belajar.",
+    "quickAnswer": "けんがくします berarti berkunjung ke suatu tempat untuk meninjau atau belajar.",
+    "optionExplains": [
+      "SALAH: 'lulus' adalah そつぎょうします, bukan けんがくします.",
+      "SALAH: 'berhenti' adalah やめます, bukan けんがくします.",
+      "SALAH: 'mengajar' adalah おしえます, bukan けんがくします.",
+      "BENAR: けんがくします berarti berkunjung untuk meninjau / belajar."
+    ]
   },
   {
     "id": "b16-54",
@@ -1845,7 +1936,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 1,
-    "explain": "からだ (体[からだ]) berarti tubuh atau badan."
+    "explain": "からだ (体[からだ]) berarti tubuh atau badan.",
+    "quickAnswer": "からだ berarti tubuh atau badan.",
+    "optionExplains": [
+      "SALAH: 'wajah' adalah かお, bukan からだ.",
+      "BENAR: からだ berarti tubuh atau badan.",
+      "SALAH: 'kepala' adalah あたま, bukan からだ.",
+      "SALAH: 'kaki' adalah あし, bukan からだ."
+    ]
   },
   {
     "id": "b16-55",
@@ -1874,7 +1972,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 2,
-    "explain": "おてら (お寺[てら]) berarti kuil Buddha, sedangkan じんじゃ (神社[じんじゃ]) berarti kuil Shinto."
+    "explain": "おてら (お寺[てら]) berarti kuil Buddha, sedangkan じんじゃ (神社[じんじゃ]) berarti kuil Shinto.",
+    "quickAnswer": "おてら berarti kuil Buddha.",
+    "optionExplains": [
+      "SALAH: 'kuil Shinto' adalah じんじゃ, bukan おてら.",
+      "SALAH: 'istana' bukan arti dari おてら.",
+      "BENAR: おてら (お寺[てら]) berarti kuil Buddha.",
+      "SALAH: 'taman kota' adalah こうえん, bukan おてら."
+    ]
   },
   {
     "id": "b16-56",
@@ -1903,7 +2008,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 0,
-    "explain": "かくにんします (確認[かくにん]します) berarti mengonfirmasi atau memeriksa kebenaran data/nominal."
+    "explain": "かくにんします (確認[かくにん]します) berarti mengonfirmasi atau memeriksa kebenaran data/nominal.",
+    "quickAnswer": "かくにんします berarti mengonfirmasi atau mengecek ulang.",
+    "optionExplains": [
+      "BENAR: かくにんします berarti mengonfirmasi / mengecek ulang.",
+      "SALAH: 'memasukkan kartu' memakai いれます, bukan かくにんします.",
+      "SALAH: 'mengambil uang' memakai だします, bukan かくにんします.",
+      "SALAH: 'menekan' memakai おします, bukan かくにんします."
+    ]
   },
   {
     "id": "b16-57",
@@ -1932,7 +2044,14 @@ window.MNN_BANK[16] = [
       }
     ],
     "answer": 3,
-    "explain": "まず berarti 'pertama-tama' saat menjelaskan langkah berurutan, lalu dilanjutkan dengan つぎに (berikutnya)."
+    "explain": "まず berarti 'pertama-tama' saat menjelaskan langkah berurutan, lalu dilanjutkan dengan つぎに (berikutnya).",
+    "quickAnswer": "まず berarti 'pertama-tama' saat mengurutkan langkah.",
+    "optionExplains": [
+      "SALAH: 'berikutnya' adalah つぎに, bukan まず.",
+      "SALAH: 'terakhir' adalah さいごに, bukan まず.",
+      "SALAH: 'sebentar' adalah ちょっと / しばらく, bukan まず.",
+      "BENAR: まず berarti 'pertama-tama'."
+    ]
   },
   {
     "id": "b16-58",

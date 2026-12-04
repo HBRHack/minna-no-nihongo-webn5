@@ -723,6 +723,161 @@ const DATA = {
       "SALAH: ですが menyatakan kontras, padahal muda dan tinggi sama-sama searah.",
       "BENAR: わかくて、せが たかい ひと benar untuk menggabungkan dua sifat searah."
     ]
+  },
+
+  // ===== Kosakata Bab 16 (17 soal) =====
+  "b16-05": {
+    qa: "りゅうがくせい berarti mahasiswa asing atau pelajar pertukaran.",
+    oe: [
+      "SALAH: 'guru universitas' adalah だいがくの せんせい, bukan りゅうがくせい.",
+      "SALAH: 'karyawan perusahaan' adalah かいしゃいん, bukan りゅうがくせい.",
+      "SALAH: 'peneliti' adalah けんきゅうしゃ, bukan りゅうがくせい.",
+      "BENAR: りゅうがくせい berarti mahasiswa asing / pelajar pertukaran."
+    ]
+  },
+  "b16-06": {
+    qa: "かいしゃを やめます berarti berhenti atau keluar dari perusahaan.",
+    oe: [
+      "SALAH: 'masuk perusahaan' adalah かいしゃに はいります, bukan やめます.",
+      "BENAR: やめます berarti berhenti atau keluar dari perusahaan.",
+      "SALAH: やめます tidak berarti membangun perusahaan.",
+      "SALAH: 'meninjau perusahaan' memakai けんがくします, bukan やめます."
+    ]
+  },
+  "b16-07": {
+    qa: "わかい berarti muda.",
+    oe: [
+      "SALAH: 'tinggi' adalah たかい, bukan わかい.",
+      "SALAH: 'panjang' adalah ながい, bukan わかい.",
+      "BENAR: わかい berarti muda.",
+      "SALAH: 'ramah' adalah しんせつ, bukan わかい."
+    ]
+  },
+  "b16-08": {
+    qa: "あかるい berarti terang (cahaya/ruang) atau ceria (sifat).",
+    oe: [
+      "BENAR: あかるい berarti terang atau ceria.",
+      "SALAH: 'gelap' adalah くらい (lawan kata あかるい).",
+      "SALAH: 'pendek' adalah みじかい, bukan あかるい.",
+      "SALAH: 'tenang' adalah しずか, bukan あかるい."
+    ]
+  },
+  "b16-09": {
+    qa: "せが たかい adalah ungkapan untuk postur tubuh yang tinggi.",
+    oe: [
+      "SALAH: 'harganya mahal' cukup memakai たかい tanpa せが.",
+      "BENAR: せが たかい berarti badannya tinggi.",
+      "SALAH: 'rambutnya panjang' adalah かみが ながい, bukan せが たかい.",
+      "SALAH: 'pintar' adalah あたまが いい, bukan せが たかい."
+    ]
+  },
+  "b16-10": {
+    qa: "あたまが いい secara harfiah 'kepalanya bagus', berarti pintar / cerdas.",
+    oe: [
+      "SALAH: rambut memakai かみ, bukan あたま (kepala).",
+      "SALAH: wajah memakai かお, bukan あたま.",
+      "SALAH: tubuh sehat memakai からだ / げんき, bukan あたまが いい.",
+      "BENAR: あたまが いい berarti pintar atau cerdas."
+    ]
+  },
+  "b16-11": {
+    qa: "かみ pada ciri tubuh (かみが ながいです) berarti rambut.",
+    oe: [
+      "BENAR: かみ (髪[かみ]) dalam ciri tubuh berarti rambut.",
+      "SALAH: 'telinga' adalah みみ, bukan かみ.",
+      "SALAH: 'gigi' adalah は, bukan かみ.",
+      "SALAH: 'perut' adalah おなか, bukan かみ."
+    ]
+  },
+  "b16-12": {
+    qa: "あんしょうばんごう berarti nomor PIN (kode rahasia).",
+    oe: [
+      "SALAH: 'nomor telepon' adalah でんわばんごう, bukan あんしょうばんごう.",
+      "SALAH: 'kartu ATM' adalah キャッシュカード, bukan あんしょうばんごう.",
+      "BENAR: あんしょうばんごう berarti nomor PIN.",
+      "SALAH: 'jumlah uang' adalah きんがく, bukan あんしょうばんごう."
+    ]
+  },
+  "b16-13": {
+    qa: "きんがく berarti jumlah uang atau nominal transaksi.",
+    oe: [
+      "SALAH: 'konfirmasi' adalah かくにん, bukan きんがく.",
+      "BENAR: きんがく berarti jumlah uang / nominal.",
+      "SALAH: 'uang kembalian' adalah おつり, bukan きんがく.",
+      "SALAH: penarikan tunai memakai ひきだし / おろします, bukan きんがく."
+    ]
+  },
+  "b16-14": {
+    qa: "じんじゃ berarti kuil Shinto.",
+    oe: [
+      "SALAH: 'kuil Buddha' adalah おてら, bukan じんじゃ.",
+      "SALAH: 'taman kota' adalah こうえん, bukan じんじゃ.",
+      "SALAH: 'festival salju' adalah ゆきまつり, bukan じんじゃ.",
+      "BENAR: じんじゃ (神社[じんじゃ]) berarti kuil Shinto."
+    ]
+  },
+  "b16-51": {
+    qa: "くらい berarti gelap (lawan kata あかるい).",
+    oe: [
+      "SALAH: 'terang' adalah あかるい, bukan くらい.",
+      "SALAH: 'luas' adalah ひろい, bukan くらい.",
+      "BENAR: くらい berarti gelap.",
+      "SALAH: 'pendek' adalah みじかい, bukan くらい."
+    ]
+  },
+  "b16-52": {
+    qa: "みじかい berarti pendek (lawan kata ながい).",
+    oe: [
+      "BENAR: みじかい berarti pendek.",
+      "SALAH: 'panjang' adalah ながい, bukan みじかい.",
+      "SALAH: 'muda' adalah わかい, bukan みじかい.",
+      "SALAH: 'tinggi' adalah たかい, bukan みじかい."
+    ]
+  },
+  "b16-53": {
+    qa: "けんがくします berarti berkunjung ke suatu tempat untuk meninjau atau belajar.",
+    oe: [
+      "SALAH: 'lulus' adalah そつぎょうします, bukan けんがくします.",
+      "SALAH: 'berhenti' adalah やめます, bukan けんがくします.",
+      "SALAH: 'mengajar' adalah おしえます, bukan けんがくします.",
+      "BENAR: けんがくします berarti berkunjung untuk meninjau / belajar."
+    ]
+  },
+  "b16-54": {
+    qa: "からだ berarti tubuh atau badan.",
+    oe: [
+      "SALAH: 'wajah' adalah かお, bukan からだ.",
+      "BENAR: からだ berarti tubuh atau badan.",
+      "SALAH: 'kepala' adalah あたま, bukan からだ.",
+      "SALAH: 'kaki' adalah あし, bukan からだ."
+    ]
+  },
+  "b16-55": {
+    qa: "おてら berarti kuil Buddha.",
+    oe: [
+      "SALAH: 'kuil Shinto' adalah じんじゃ, bukan おてら.",
+      "SALAH: 'istana' bukan arti dari おてら.",
+      "BENAR: おてら (お寺[てら]) berarti kuil Buddha.",
+      "SALAH: 'taman kota' adalah こうえん, bukan おてら."
+    ]
+  },
+  "b16-56": {
+    qa: "かくにんします berarti mengonfirmasi atau mengecek ulang.",
+    oe: [
+      "BENAR: かくにんします berarti mengonfirmasi / mengecek ulang.",
+      "SALAH: 'memasukkan kartu' memakai いれます, bukan かくにんします.",
+      "SALAH: 'mengambil uang' memakai だします, bukan かくにんします.",
+      "SALAH: 'menekan' memakai おします, bukan かくにんします."
+    ]
+  },
+  "b16-57": {
+    qa: "まず berarti 'pertama-tama' saat mengurutkan langkah.",
+    oe: [
+      "SALAH: 'berikutnya' adalah つぎに, bukan まず.",
+      "SALAH: 'terakhir' adalah さいごに, bukan まず.",
+      "SALAH: 'sebentar' adalah ちょっと / しばらく, bukan まず.",
+      "BENAR: まず berarti 'pertama-tama'."
+    ]
   }
 };
 
@@ -740,10 +895,6 @@ for (const [key, val] of Object.entries(DATA)) {
   if (!/^b16-\d+$/.test(key)) { errors.push(`${key}: id bukan bab 16`); continue; }
   const q = data.find((x) => x.id === key);
   if (!q) { errors.push(`${key}: soal tidak ditemukan`); continue; }
-  if (String(q.badge || "").includes("Kosakata")) {
-    errors.push(`${key}: soal kosakata tidak boleh disentuh`);
-    continue;
-  }
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     errors.push(`${key}: options bukan 4`);
     continue;
