@@ -14,6 +14,60 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b12-05": {
+    qa: "はやい berarti 'cepat'.",
+    oe: [
+      "SALAH: 'kuat' adalah つよい, bukan はやい.",
+      "BENAR: はやい berarti 'cepat'.",
+      "SALAH: 'lambat' adalah おそい, bukan はやい.",
+      "SALAH: 'lemah' adalah よわい, bukan はやい."
+    ]
+  },
+  "b12-06": {
+    qa: "おそい berarti 'lambat'.",
+    oe: [
+      "SALAH: 'cepat' adalah はやい, bukan おそい.",
+      "BENAR: おそい berarti 'lambat'.",
+      "SALAH: 'dingin' adalah さむい atau つめたい, bukan おそい.",
+      "SALAH: 'panas' adalah あつい, bukan おそい."
+    ]
+  },
+  "b12-07": {
+    qa: "おおい berarti 'banyak' (untuk jumlah orang atau benda).",
+    oe: [
+      "SALAH: 'sedikit' adalah すくない, bukan おおい.",
+      "SALAH: 'besar' adalah おおきい, bukan おおい.",
+      "SALAH: 'kecil' adalah ちいさい, bukan おおい.",
+      "BENAR: おおい berarti 'banyak'."
+    ]
+  },
+  "b12-08": {
+    qa: "すくない berarti 'sedikit', kebalikan dari おおい.",
+    oe: [
+      "SALAH: 'panjang' adalah ながい, bukan すくない.",
+      "BENAR: すくない berarti 'sedikit'.",
+      "SALAH: 'banyak' adalah おおい, bukan すくない.",
+      "SALAH: 'pendek' adalah みじかい, bukan すくない."
+    ]
+  },
+  "b12-09": {
+    qa: "あたたかい berarti 'hangat'.",
+    oe: [
+      "SALAH: 'sangat panas' adalah あつい, bukan あたたかい.",
+      "SALAH: 'dingin' adalah さむい atau つめたい, bukan あたたかい.",
+      "BENAR: あたたかい berarti 'hangat'.",
+      "SALAH: 'sejuk' adalah すずしい, bukan あたたかい."
+    ]
+  },
+  "b12-10": {
+    qa: "すずしい berarti 'sejuk'.",
+    oe: [
+      "SALAH: 'hangat' adalah あたたかい, bukan すずしい.",
+      "BENAR: すずしい berarti 'sejuk'.",
+      "SALAH: 'sangat dingin' adalah さむい, bukan すずしい.",
+      "SALAH: 'panas' adalah あつい, bukan すずしい."
+    ]
+  },
   "b12-14": {
     qa: "の中[なか]で berarti di antara suatu kelompok.",
     oe: [
@@ -163,8 +217,8 @@ const DATA = {
     oe: [
       "BENAR: おいしい menjadi おいしかったです.",
       "SALAH: おいしいでした tidak baku untuk KS-い.",
-      "SALAH: おいしかったでした memakai でした dua kali.",
-      "SALAH: おいしくかったです salah bentuk."
+      "SALAH: おいしかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした.",
+      "SALAH: おいしくかったです salah karena menambahkan く sebelum かった; cukup buang い menjadi おいしかったです."
     ]
   },
   "b12-35": {
@@ -180,9 +234,9 @@ const DATA = {
     qa: "ずっと memperkuat perbandingan menjadi jauh lebih.",
     oe: [
       "SALAH: より menyatakan perbandingan, bukan sama besar.",
-      "SALAH: ずっと menyatakan jauh lebih besar, bukan lebih kecil.",
+      "SALAH: ずっと おおきい berarti jauh lebih besar, bukan sedikit lebih kecil.",
       "SALAH: Arah perbandingannya terbalik antara Rusia dan Jepang.",
-      "BENAR: Rusia jauh lebih besar daripada Jepang."
+      "BENAR: Pola ロシアは にほんより + ずっと おおきいです berarti Rusia jauh lebih besar daripada Jepang."
     ]
   },
   "b12-38": {
@@ -261,7 +315,7 @@ const DATA = {
     qa: "Pola の中[なか]で ... が いちばん menyatakan yang paling di antara kelompok.",
     oe: [
       "KUNCI: くだものの なかで りんごが いちばん すきです adalah pola superlatif yang benar.",
-      "BUKAN KUNCI: くだものが りんごの ほうが salah susunan.",
+      "BUKAN KUNCI: くだものが りんごの ほうが いちばん mencampur penanda subjek ganda dan のほうが (untuk dua pilihan) dengan いちばん.",
       "BUKAN KUNCI: より membandingkan dua hal, bukan menyatakan paling.",
       "BUKAN KUNCI: どちらが salah untuk superlatif."
     ]
@@ -271,8 +325,80 @@ const DATA = {
     oe: [
       "SALAH: Arah perbandingan terbalik antara musim panas dan semi.",
       "SALAH: Kalimatnya positif, bukan berarti tidak sepanas.",
-      "BENAR: Musim panas lebih panas daripada musim semi.",
+      "BENAR: Pola なつは はるより あついです berarti musim panas lebih panas daripada musim semi.",
       "SALAH: より menyatakan perbedaan, bukan sama panasnya."
+    ]
+  },
+  "b12-51": {
+    qa: "あまい berarti 'manis', kebalikan dari からい.",
+    oe: [
+      "BENAR: あまい berarti 'manis'.",
+      "SALAH: 'pedas' adalah からい, bukan あまい.",
+      "SALAH: 'hangat' adalah あたたかい, bukan あまい.",
+      "SALAH: 'ringan' adalah かるい, bukan あまい."
+    ]
+  },
+  "b12-52": {
+    qa: "からい berarti 'pedas'.",
+    oe: [
+      "SALAH: 'manis' adalah あまい, bukan からい.",
+      "BENAR: からい berarti 'pedas'.",
+      "SALAH: 'berat' adalah おもい, bukan からい.",
+      "SALAH: 'sejuk' adalah すずしい, bukan からい."
+    ]
+  },
+  "b12-53": {
+    qa: "おもい berarti 'berat', kebalikan dari かるい.",
+    oe: [
+      "SALAH: 'ringan' adalah かるい, bukan おもい.",
+      "SALAH: 'jauh' adalah とおい, bukan おもい.",
+      "BENAR: おもい berarti 'berat'.",
+      "SALAH: 'cepat' adalah はやい, bukan おもい."
+    ]
+  },
+  "b12-54": {
+    qa: "かるい berarti 'ringan', kebalikan dari おもい.",
+    oe: [
+      "SALAH: 'berat' adalah おもい, bukan かるい.",
+      "SALAH: 'lambat' adalah おそい, bukan かるい.",
+      "SALAH: 'dekat' adalah ちかい, bukan かるい.",
+      "BENAR: かるい berarti 'ringan'."
+    ]
+  },
+  "b12-55": {
+    qa: "きせつ (季節[きせつ]) berarti 'musim' (はる・なつ・あき・ふゆ).",
+    oe: [
+      "BENAR: きせつ berarti 'musim'.",
+      "SALAH: 'cuaca' adalah てんき, bukan きせつ.",
+      "SALAH: 'dunia' adalah せかい, bukan きせつ.",
+      "SALAH: 'festival' adalah おまつり, bukan きせつ."
+    ]
+  },
+  "b12-56": {
+    qa: "くもり berarti 'mendung / berawan'.",
+    oe: [
+      "SALAH: 'salju' adalah ゆき, bukan くもり.",
+      "BENAR: くもり berarti 'mendung / berawan'.",
+      "SALAH: 'hujan' adalah あめ, bukan くもり.",
+      "SALAH: 'hangat' adalah あたたかい, bukan くもり."
+    ]
+  },
+  "b12-57": {
+    qa: "もみじ (紅葉[もみじ]) berarti 'daun maple / daun musim gugur'.",
+    oe: [
+      "SALAH: 'bunga sakura' adalah さくら, bukan もみじ.",
+      "SALAH: 'merangkai bunga' adalah いけばな, bukan もみじ.",
+      "BENAR: もみじ berarti 'daun maple / daun musim gugur'.",
+      "SALAH: 'festival tradisional' adalah おまつり, bukan もみじ."
+    ]
+  },
+  "b12-58": {
+    qa: "はじめて (初[はじ]めて) berarti 'untuk pertama kalinya'.",
+    oe: [
+      "SALAH: 'jauh lebih' adalah ずっと, bukan はじめて.",
+      "SALAH: 'paling' adalah いちばん, bukan はじめて.",
+      "SALAH: 'keduanya' adalah どちらも, bukan はじめて.",
+      "BENAR: はじめて berarti 'untuk pertama kalinya'."
     ]
   },
   "b12-59": {
@@ -281,7 +407,7 @@ const DATA = {
       "BENAR: むずかしい menjadi むずかしかったです.",
       "SALAH: むずかしいでした tidak baku.",
       "SALAH: むずかしくなかったです negatif, padahal とても menandakan positif.",
-      "SALAH: むずかしいかったです salah bentuk."
+      "SALAH: むずかしいかったです tidak membuang huruf い sebelum menambahkan かったです."
     ]
   },
   "b12-60": {
@@ -299,7 +425,7 @@ const DATA = {
       "SALAH: とおいでした tidak baku.",
       "SALAH: Negatif, padahal kalimatnya positif.",
       "BENAR: とおい menjadi とおかったです.",
-      "SALAH: とおかったでした memakai でした dua kali."
+      "SALAH: とおかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   "b12-62": {
@@ -335,15 +461,15 @@ const DATA = {
       "SALAH: からいでした tidak baku.",
       "SALAH: Negatif, padahal とても menandakan positif.",
       "BENAR: からい menjadi からかったです.",
-      "SALAH: からかったでした memakai でした dua kali."
+      "SALAH: からかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   "b12-66": {
     qa: "おおい adalah KS-い, sehingga lampau positifnya おおかったです.",
     oe: [
       "SALAH: おおいでした tidak baku.",
-      "SALAH: おおいくなかったです salah bentuk.",
-      "SALAH: おおいかったです salah bentuk.",
+      "SALAH: おおいくなかったです tidak membuang い (seharusnya おおくなかったです) dan maknanya negatif.",
+      "SALAH: おおいかったです tidak membuang huruf い sebelum menambahkan かったです.",
       "BENAR: おおい menjadi おおかったです."
     ]
   },
@@ -352,8 +478,8 @@ const DATA = {
     oe: [
       "BENAR: すくない menjadi すくなかったです.",
       "SALAH: すくないでした tidak baku.",
-      "SALAH: すくないかったです salah bentuk.",
-      "SALAH: すくなくかったです salah bentuk."
+      "SALAH: すくないかったです tidak membuang huruf い sebelum menambahkan かったです.",
+      "SALAH: すくなくかったです menyisipkan く secara keliru sebelum かった; cukup buang い menjadi すくなかったです."
     ]
   },
   "b12-68": {
@@ -371,7 +497,7 @@ const DATA = {
       "SALAH: にぎやかかったです salah untuk KS-な.",
       "SALAH: Negatif, padahal とても menandakan positif.",
       "BENAR: にぎやか adalah KS-な sehingga lampau positifnya でした.",
-      "SALAH: にぎやかなでした salah bentuk."
+      "SALAH: にぎやかなでした menyelipkan な sebelum でした; KS-な langsung diikuti でした."
     ]
   },
   "b12-70": {
@@ -388,8 +514,8 @@ const DATA = {
     oe: [
       "BENAR: べんり adalah KS-な sehingga lampau positifnya でした.",
       "SALAH: べんりかったです salah untuk KS-な.",
-      "SALAH: Negatif dan bentuknya juga salah.",
-      "SALAH: べんりなでした salah bentuk."
+      "SALAH: べんりくなかったです salah mengonjugasikan KS-な memakai akhiran KS-い ～くなかった, selain maknanya negatif.",
+      "SALAH: べんりなでした menyelipkan な sebelum でした; KS-な langsung diikuti でした."
     ]
   },
   "b12-72": {
@@ -405,9 +531,9 @@ const DATA = {
     qa: "ゆうめい meskipun berakhiran い adalah KS-な, jadi lampau positifnya ゆうめいでした.",
     oe: [
       "SALAH: ゆうめいかったです salah meskipun berakhiran い.",
-      "SALAH: Negatif dan bentuknya juga salah.",
+      "SALAH: ゆうめいくなかったです salah mengonjugasikan KS-な memakai akhiran KS-い ～くなかった, selain maknanya negatif.",
       "BENAR: ゆうめい adalah KS-な sehingga lampau positifnya でした.",
-      "SALAH: ゆうめいかったでした salah bentuk."
+      "SALAH: ゆうめいかったでした salah mengonjugasikan KS-な dengan かった sekaligus menambah でした."
     ]
   },
   "b12-74": {
@@ -424,7 +550,7 @@ const DATA = {
     oe: [
       "BENAR: ゆき adalah kata benda sehingga lampau positifnya でした.",
       "SALAH: ゆきかったです salah untuk kata benda.",
-      "SALAH: ゆきくなかったです salah bentuk.",
+      "SALAH: ゆきくなかったです salah mengonjugasikan kata benda memakai akhiran KS-い ～くなかった.",
       "SALAH: ゆきです adalah bentuk sekarang, bukan lampau."
     ]
   },
@@ -506,16 +632,16 @@ const DATA = {
       "SALAH: Negatif, bertentangan dengan jawaban yang memilih.",
       "BENAR: のほうが いいです menjawab どちらが いいですか.",
       "SALAH: いちばん dipakai untuk superlatif.",
-      "SALAH: よりです tidak membentuk jawaban yang benar."
+      "SALAH: より menandai pembanding (lebih dari), bukan predikat yang bisa mengikuti のほうが."
     ]
   },
   "b12-85": {
     qa: "Pola A は B より ずっと berarti A jauh lebih daripada B.",
     oe: [
       "BUKAN KUNCI: いちばん salah untuk perbandingan dua hal.",
-      "BUKAN KUNCI: Arah perbandingan terbalik karena kapal laut lebih lambat.",
+      "BUKAN KUNCI: Kalimat ini berarti 'kapal laut jauh lebih cepat daripada pesawat' karena ふねは ひこうきより membalik arah perbandingan.",
       "KUNCI: ひこうきは ふねより ずっと はやいです menyatakan pesawat jauh lebih cepat.",
-      "BUKAN KUNCI: と と ずっと salah pola."
+      "BUKAN KUNCI: Partikel と ... と dipakai bersama どちらが, bukan dengan ずっと はやいです (seharusnya は ... より)."
     ]
   },
   "b12-86": {
@@ -569,14 +695,14 @@ const DATA = {
       "KUNCI: いい berubah menjadi よ, lalu よかったです.",
       "BUKAN KUNCI: いいかったです salah karena いい berubah menjadi よ.",
       "BUKAN KUNCI: いいでした tidak baku.",
-      "BUKAN KUNCI: よかったでした memakai でした dua kali."
+      "BUKAN KUNCI: よかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   "b12-93": {
     qa: "かんたん adalah KS-な, jadi lampau negatifnya かんたんじゃありませんでした.",
     oe: [
       "BUKAN KUNCI: かんたんくなかったです salah untuk KS-な.",
-      "BUKAN KUNCI: かんたんくないでした salah bentuk.",
+      "BUKAN KUNCI: かんたんくないでした salah mengonjugasikan KS-な memakai ～くない serta menambahkan でした tidak baku.",
       "KUNCI: かんたん adalah KS-な sehingga lampau negatifnya じゃありませんでした.",
       "BUKAN KUNCI: じゃありません adalah negatif sekarang, bukan lampau."
     ]
@@ -586,7 +712,7 @@ const DATA = {
     oe: [
       "BUKAN KUNCI: どちらが benar untuk dua pilihan.",
       "BUKAN KUNCI: より benar untuk membandingkan dua hal.",
-      "BUKAN KUNCI: のほうが より benar untuk menyatakan pilihan yang lebih.",
+      "BUKAN KUNCI: Pola A の ほうが B より すきです benar untuk menyatakan A lebih disukai daripada B.",
       "KUNCI: どれが salah untuk dua pilihan karena seharusnya どちらが."
     ]
   },
@@ -622,7 +748,7 @@ const DATA = {
     oe: [
       "SALAH: だれも いません berarti tidak ada orang, bertentangan dengan keramaian.",
       "SALAH: ひま berarti sepi atau luang, bertentangan dengan keramaian.",
-      "SALAH: すくなかったですね kurang cocok untuk menanggapi keramaian.",
+      "SALAH: すくなかったですね salah makna (すくない = sedikit, bertentangan dengan keramaian) sekaligus salah kala (lampau).",
       "BENAR: にぎやかですね menanggapi すごい ひとですね dengan tepat."
     ]
   },
@@ -630,7 +756,7 @@ const DATA = {
     qa: "Untuk menjawab bahwa kedua pilihan sama-sama baik dipakai どちらも いいです.",
     oe: [
       "SALAH: どれが dipakai untuk tiga pilihan atau lebih.",
-      "SALAH: どちらも より salah susunan.",
+      "SALAH: どちらも より mencampur ungkapan 'keduanya' (どちらも) dengan partikel pembanding より.",
       "BENAR: どちらも いいです berarti keduanya baik.",
       "SALAH: いちばん tidak menjawab pilihan antara dua hal."
     ]
@@ -659,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

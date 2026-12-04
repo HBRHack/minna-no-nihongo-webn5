@@ -172,7 +172,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "はやい berarti cepat."
+    "explain": "はやい berarti cepat.",
+    "quickAnswer": "はやい berarti 'cepat'.",
+    "optionExplains": [
+      "SALAH: 'kuat' adalah つよい, bukan はやい.",
+      "BENAR: はやい berarti 'cepat'.",
+      "SALAH: 'lambat' adalah おそい, bukan はやい.",
+      "SALAH: 'lemah' adalah よわい, bukan はやい."
+    ]
   },
   {
     "id": "b12-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "おそい berarti lambat."
+    "explain": "おそい berarti lambat.",
+    "quickAnswer": "おそい berarti 'lambat'.",
+    "optionExplains": [
+      "SALAH: 'cepat' adalah はやい, bukan おそい.",
+      "BENAR: おそい berarti 'lambat'.",
+      "SALAH: 'dingin' adalah さむい atau つめたい, bukan おそい.",
+      "SALAH: 'panas' adalah あつい, bukan おそい."
+    ]
   },
   {
     "id": "b12-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "おおい berarti banyak, biasanya untuk jumlah orang atau benda."
+    "explain": "おおい berarti banyak, biasanya untuk jumlah orang atau benda.",
+    "quickAnswer": "おおい berarti 'banyak' (untuk jumlah orang atau benda).",
+    "optionExplains": [
+      "SALAH: 'sedikit' adalah すくない, bukan おおい.",
+      "SALAH: 'besar' adalah おおきい, bukan おおい.",
+      "SALAH: 'kecil' adalah ちいさい, bukan おおい.",
+      "BENAR: おおい berarti 'banyak'."
+    ]
   },
   {
     "id": "b12-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "すくない berarti sedikit."
+    "explain": "すくない berarti sedikit.",
+    "quickAnswer": "すくない berarti 'sedikit', kebalikan dari おおい.",
+    "optionExplains": [
+      "SALAH: 'panjang' adalah ながい, bukan すくない.",
+      "BENAR: すくない berarti 'sedikit'.",
+      "SALAH: 'banyak' adalah おおい, bukan すくない.",
+      "SALAH: 'pendek' adalah みじかい, bukan すくない."
+    ]
   },
   {
     "id": "b12-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "あたたかい berarti hangat."
+    "explain": "あたたかい berarti hangat.",
+    "quickAnswer": "あたたかい berarti 'hangat'.",
+    "optionExplains": [
+      "SALAH: 'sangat panas' adalah あつい, bukan あたたかい.",
+      "SALAH: 'dingin' adalah さむい atau つめたい, bukan あたたかい.",
+      "BENAR: あたたかい berarti 'hangat'.",
+      "SALAH: 'sejuk' adalah すずしい, bukan あたたかい."
+    ]
   },
   {
     "id": "b12-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "すずしい berarti sejuk."
+    "explain": "すずしい berarti sejuk.",
+    "quickAnswer": "すずしい berarti 'sejuk'.",
+    "optionExplains": [
+      "SALAH: 'hangat' adalah あたたかい, bukan すずしい.",
+      "BENAR: すずしい berarti 'sejuk'.",
+      "SALAH: 'sangat dingin' adalah さむい, bukan すずしい.",
+      "SALAH: 'panas' adalah あつい, bukan すずしい."
+    ]
   },
   {
     "id": "b12-11",
@@ -1179,8 +1221,8 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "BENAR: おいしい menjadi おいしかったです.",
       "SALAH: おいしいでした tidak baku untuk KS-い.",
-      "SALAH: おいしかったでした memakai でした dua kali.",
-      "SALAH: おいしくかったです salah bentuk."
+      "SALAH: おいしかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした.",
+      "SALAH: おいしくかったです salah karena menambahkan く sebelum かった; cukup buang い menjadi おいしかったです."
     ]
   },
   {
@@ -1251,7 +1293,7 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "SALAH: きれいくなかったです memakai pola kata sifat-い.",
       "SALAH: きれいかったでした salah karena きれい bukan kata sifat-い.",
-      "SALAH: きれいかったです juga salah kerena memakai pola かった kata sifat-い.",
+      "SALAH: きれいかったです juga salah karena memakai pola かった kata sifat-い.",
       "BENAR: きれいでした adalah lampau positif yang benar untuk kata sifat-な."
     ]
   },
@@ -1286,9 +1328,9 @@ window.MNN_BANK[12] = [
     "quickAnswer": "ずっと memperkuat perbandingan menjadi jauh lebih.",
     "optionExplains": [
       "SALAH: より menyatakan perbandingan, bukan sama besar.",
-      "SALAH: ずっと menyatakan jauh lebih besar, bukan lebih kecil.",
+      "SALAH: ずっと おおきい berarti jauh lebih besar, bukan sedikit lebih kecil.",
       "SALAH: Arah perbandingannya terbalik antara Rusia dan Jepang.",
-      "BENAR: Rusia jauh lebih besar daripada Jepang."
+      "BENAR: Pola ロシアは にほんより + ずっと おおきいです berarti Rusia jauh lebih besar daripada Jepang."
     ]
   },
   {
@@ -1682,7 +1724,7 @@ window.MNN_BANK[12] = [
     "quickAnswer": "Pola の中[なか]で ... が いちばん menyatakan yang paling di antara kelompok.",
     "optionExplains": [
       "KUNCI: くだものの なかで りんごが いちばん すきです adalah pola superlatif yang benar.",
-      "BUKAN KUNCI: くだものが りんごの ほうが salah susunan.",
+      "BUKAN KUNCI: くだものが りんごの ほうが いちばん mencampur penanda subjek ganda dan のほうが (untuk dua pilihan) dengan いちばん.",
       "BUKAN KUNCI: より membandingkan dua hal, bukan menyatakan paling.",
       "BUKAN KUNCI: どちらが salah untuk superlatif."
     ]
@@ -1719,7 +1761,7 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "SALAH: Arah perbandingan terbalik antara musim panas dan semi.",
       "SALAH: Kalimatnya positif, bukan berarti tidak sepanas.",
-      "BENAR: Musim panas lebih panas daripada musim semi.",
+      "BENAR: Pola なつは はるより あついです berarti musim panas lebih panas daripada musim semi.",
       "SALAH: より menyatakan perbedaan, bukan sama panasnya."
     ]
   },
@@ -1786,7 +1828,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "あまい berarti manis, sedangkan からい berarti pedas."
+    "explain": "あまい berarti manis, sedangkan からい berarti pedas.",
+    "quickAnswer": "あまい berarti 'manis', kebalikan dari からい.",
+    "optionExplains": [
+      "BENAR: あまい berarti 'manis'.",
+      "SALAH: 'pedas' adalah からい, bukan あまい.",
+      "SALAH: 'hangat' adalah あたたかい, bukan あまい.",
+      "SALAH: 'ringan' adalah かるい, bukan あまい."
+    ]
   },
   {
     "id": "b12-52",
@@ -1815,7 +1864,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "からい berarti pedas."
+    "explain": "からい berarti pedas.",
+    "quickAnswer": "からい berarti 'pedas'.",
+    "optionExplains": [
+      "SALAH: 'manis' adalah あまい, bukan からい.",
+      "BENAR: からい berarti 'pedas'.",
+      "SALAH: 'berat' adalah おもい, bukan からい.",
+      "SALAH: 'sejuk' adalah すずしい, bukan からい."
+    ]
   },
   {
     "id": "b12-53",
@@ -1844,7 +1900,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "おもい berarti berat; lawannya かるい (ringan)."
+    "explain": "おもい berarti berat; lawannya かるい (ringan).",
+    "quickAnswer": "おもい berarti 'berat', kebalikan dari かるい.",
+    "optionExplains": [
+      "SALAH: 'ringan' adalah かるい, bukan おもい.",
+      "SALAH: 'jauh' adalah とおい, bukan おもい.",
+      "BENAR: おもい berarti 'berat'.",
+      "SALAH: 'cepat' adalah はやい, bukan おもい."
+    ]
   },
   {
     "id": "b12-54",
@@ -1873,7 +1936,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "かるい berarti ringan; lawannya おもい (berat)."
+    "explain": "かるい berarti ringan; lawannya おもい (berat).",
+    "quickAnswer": "かるい berarti 'ringan', kebalikan dari おもい.",
+    "optionExplains": [
+      "SALAH: 'berat' adalah おもい, bukan かるい.",
+      "SALAH: 'lambat' adalah おそい, bukan かるい.",
+      "SALAH: 'dekat' adalah ちかい, bukan かるい.",
+      "BENAR: かるい berarti 'ringan'."
+    ]
   },
   {
     "id": "b12-55",
@@ -1902,7 +1972,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 0,
-    "explain": "きせつ (季節[きせつ]) berarti musim (はる・なつ・あき・ふゆ)."
+    "explain": "きせつ (季節[きせつ]) berarti musim (はる・なつ・あき・ふゆ).",
+    "quickAnswer": "きせつ (季節[きせつ]) berarti 'musim' (はる・なつ・あき・ふゆ).",
+    "optionExplains": [
+      "BENAR: きせつ berarti 'musim'.",
+      "SALAH: 'cuaca' adalah てんき, bukan きせつ.",
+      "SALAH: 'dunia' adalah せかい, bukan きせつ.",
+      "SALAH: 'festival' adalah おまつり, bukan きせつ."
+    ]
   },
   {
     "id": "b12-56",
@@ -1931,7 +2008,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 1,
-    "explain": "くもり berarti mendung atau berawan; あめ hujan dan ゆき salju."
+    "explain": "くもり berarti mendung atau berawan; あめ hujan dan ゆき salju.",
+    "quickAnswer": "くもり berarti 'mendung / berawan'.",
+    "optionExplains": [
+      "SALAH: 'salju' adalah ゆき, bukan くもり.",
+      "BENAR: くもり berarti 'mendung / berawan'.",
+      "SALAH: 'hujan' adalah あめ, bukan くもり.",
+      "SALAH: 'hangat' adalah あたたかい, bukan くもり."
+    ]
   },
   {
     "id": "b12-57",
@@ -1960,7 +2044,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 2,
-    "explain": "もみじ (紅葉[もみじ]) berarti daun maple yang memerah di musim gugur."
+    "explain": "もみじ (紅葉[もみじ]) berarti daun maple yang memerah di musim gugur.",
+    "quickAnswer": "もみじ (紅葉[もみじ]) berarti 'daun maple / daun musim gugur'.",
+    "optionExplains": [
+      "SALAH: 'bunga sakura' adalah さくら, bukan もみじ.",
+      "SALAH: 'merangkai bunga' adalah いけばな, bukan もみじ.",
+      "BENAR: もみじ berarti 'daun maple / daun musim gugur'.",
+      "SALAH: 'festival tradisional' adalah おまつり, bukan もみじ."
+    ]
   },
   {
     "id": "b12-58",
@@ -1989,7 +2080,14 @@ window.MNN_BANK[12] = [
       }
     ],
     "answer": 3,
-    "explain": "はじめて (初[はじ]めて) berarti untuk pertama kalinya."
+    "explain": "はじめて (初[はじ]めて) berarti untuk pertama kalinya.",
+    "quickAnswer": "はじめて (初[はじ]めて) berarti 'untuk pertama kalinya'.",
+    "optionExplains": [
+      "SALAH: 'jauh lebih' adalah ずっと, bukan はじめて.",
+      "SALAH: 'paling' adalah いちばん, bukan はじめて.",
+      "SALAH: 'keduanya' adalah どちらも, bukan はじめて.",
+      "BENAR: はじめて berarti 'untuk pertama kalinya'."
+    ]
   },
   {
     "id": "b12-59",
@@ -2024,7 +2122,7 @@ window.MNN_BANK[12] = [
       "BENAR: むずかしい menjadi むずかしかったです.",
       "SALAH: むずかしいでした tidak baku.",
       "SALAH: むずかしくなかったです negatif, padahal とても menandakan positif.",
-      "SALAH: むずかしいかったです salah bentuk."
+      "SALAH: むずかしいかったです tidak membuang huruf い sebelum menambahkan かったです."
     ]
   },
   {
@@ -2096,7 +2194,7 @@ window.MNN_BANK[12] = [
       "SALAH: とおいでした tidak baku.",
       "SALAH: Negatif, padahal kalimatnya positif.",
       "BENAR: とおい menjadi とおかったです.",
-      "SALAH: とおかったでした memakai でした dua kali."
+      "SALAH: とおかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   {
@@ -2240,7 +2338,7 @@ window.MNN_BANK[12] = [
       "SALAH: からいでした tidak baku.",
       "SALAH: Negatif, padahal とても menandakan positif.",
       "BENAR: からい menjadi からかったです.",
-      "SALAH: からかったでした memakai でした dua kali."
+      "SALAH: からかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   {
@@ -2274,8 +2372,8 @@ window.MNN_BANK[12] = [
     "quickAnswer": "おおい adalah KS-い, sehingga lampau positifnya おおかったです.",
     "optionExplains": [
       "SALAH: おおいでした tidak baku.",
-      "SALAH: おおいくなかったです salah bentuk.",
-      "SALAH: おおいかったです salah bentuk.",
+      "SALAH: おおいくなかったです tidak membuang い (seharusnya おおくなかったです) dan maknanya negatif.",
+      "SALAH: おおいかったです tidak membuang huruf い sebelum menambahkan かったです.",
       "BENAR: おおい menjadi おおかったです."
     ]
   },
@@ -2311,8 +2409,8 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "BENAR: すくない menjadi すくなかったです.",
       "SALAH: すくないでした tidak baku.",
-      "SALAH: すくないかったです salah bentuk.",
-      "SALAH: すくなくかったです salah bentuk."
+      "SALAH: すくないかったです tidak membuang huruf い sebelum menambahkan かったです.",
+      "SALAH: すくなくかったです menyisipkan く secara keliru sebelum かった; cukup buang い menjadi すくなかったです."
     ]
   },
   {
@@ -2384,7 +2482,7 @@ window.MNN_BANK[12] = [
       "SALAH: にぎやかかったです salah untuk KS-な.",
       "SALAH: Negatif, padahal とても menandakan positif.",
       "BENAR: にぎやか adalah KS-な sehingga lampau positifnya でした.",
-      "SALAH: にぎやかなでした salah bentuk."
+      "SALAH: にぎやかなでした menyelipkan な sebelum でした; KS-な langsung diikuti でした."
     ]
   },
   {
@@ -2455,8 +2553,8 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "BENAR: べんり adalah KS-な sehingga lampau positifnya でした.",
       "SALAH: べんりかったです salah untuk KS-な.",
-      "SALAH: Negatif dan bentuknya juga salah.",
-      "SALAH: べんりなでした salah bentuk."
+      "SALAH: べんりくなかったです salah mengonjugasikan KS-な memakai akhiran KS-い ～くなかった, selain maknanya negatif.",
+      "SALAH: べんりなでした menyelipkan な sebelum でした; KS-な langsung diikuti でした."
     ]
   },
   {
@@ -2526,9 +2624,9 @@ window.MNN_BANK[12] = [
     "quickAnswer": "ゆうめい meskipun berakhiran い adalah KS-な, jadi lampau positifnya ゆうめいでした.",
     "optionExplains": [
       "SALAH: ゆうめいかったです salah meskipun berakhiran い.",
-      "SALAH: Negatif dan bentuknya juga salah.",
+      "SALAH: ゆうめいくなかったです salah mengonjugasikan KS-な memakai akhiran KS-い ～くなかった, selain maknanya negatif.",
       "BENAR: ゆうめい adalah KS-な sehingga lampau positifnya でした.",
-      "SALAH: ゆうめいかったでした salah bentuk."
+      "SALAH: ゆうめいかったでした salah mengonjugasikan KS-な dengan かった sekaligus menambah でした."
     ]
   },
   {
@@ -2599,7 +2697,7 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "BENAR: ゆき adalah kata benda sehingga lampau positifnya でした.",
       "SALAH: ゆきかったです salah untuk kata benda.",
-      "SALAH: ゆきくなかったです salah bentuk.",
+      "SALAH: ゆきくなかったです salah mengonjugasikan kata benda memakai akhiran KS-い ～くなかった.",
       "SALAH: ゆきです adalah bentuk sekarang, bukan lampau."
     ]
   },
@@ -2924,7 +3022,7 @@ window.MNN_BANK[12] = [
       "SALAH: Negatif, bertentangan dengan jawaban yang memilih.",
       "BENAR: のほうが いいです menjawab どちらが いいですか.",
       "SALAH: いちばん dipakai untuk superlatif.",
-      "SALAH: よりです tidak membentuk jawaban yang benar."
+      "SALAH: より menandai pembanding (lebih dari), bukan predikat yang bisa mengikuti のほうが."
     ]
   },
   {
@@ -2958,9 +3056,9 @@ window.MNN_BANK[12] = [
     "quickAnswer": "Pola A は B より ずっと berarti A jauh lebih daripada B.",
     "optionExplains": [
       "BUKAN KUNCI: いちばん salah untuk perbandingan dua hal.",
-      "BUKAN KUNCI: Arah perbandingan terbalik karena kapal laut lebih lambat.",
+      "BUKAN KUNCI: Kalimat ini berarti 'kapal laut jauh lebih cepat daripada pesawat' karena ふねは ひこうきより membalik arah perbandingan.",
       "KUNCI: ひこうきは ふねより ずっと はやいです menyatakan pesawat jauh lebih cepat.",
-      "BUKAN KUNCI: と と ずっと salah pola."
+      "BUKAN KUNCI: Partikel と ... と dipakai bersama どちらが, bukan dengan ずっと はやいです (seharusnya は ... より)."
     ]
   },
   {
@@ -3176,7 +3274,7 @@ window.MNN_BANK[12] = [
       "KUNCI: いい berubah menjadi よ, lalu よかったです.",
       "BUKAN KUNCI: いいかったです salah karena いい berubah menjadi よ.",
       "BUKAN KUNCI: いいでした tidak baku.",
-      "BUKAN KUNCI: よかったでした memakai でした dua kali."
+      "BUKAN KUNCI: よかったでした memakai penanda lampau ganda; ～かった sudah lampau sehingga cukup ditutup です, bukan でした."
     ]
   },
   {
@@ -3246,7 +3344,7 @@ window.MNN_BANK[12] = [
     "quickAnswer": "かんたん adalah KS-な, jadi lampau negatifnya かんたんじゃありませんでした.",
     "optionExplains": [
       "BUKAN KUNCI: かんたんくなかったです salah untuk KS-な.",
-      "BUKAN KUNCI: かんたんくないでした salah bentuk.",
+      "BUKAN KUNCI: かんたんくないでした salah mengonjugasikan KS-な memakai ～くない serta menambahkan でした tidak baku.",
       "KUNCI: かんたん adalah KS-な sehingga lampau negatifnya じゃありませんでした.",
       "BUKAN KUNCI: じゃありません adalah negatif sekarang, bukan lampau."
     ]
@@ -3283,7 +3381,7 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "BUKAN KUNCI: どちらが benar untuk dua pilihan.",
       "BUKAN KUNCI: より benar untuk membandingkan dua hal.",
-      "BUKAN KUNCI: のほうが より benar untuk menyatakan pilihan yang lebih.",
+      "BUKAN KUNCI: Pola A の ほうが B より すきです benar untuk menyatakan A lebih disukai daripada B.",
       "KUNCI: どれが salah untuk dua pilihan karena seharusnya どちらが."
     ]
   },
@@ -3427,7 +3525,7 @@ window.MNN_BANK[12] = [
     "optionExplains": [
       "SALAH: だれも いません berarti tidak ada orang, bertentangan dengan keramaian.",
       "SALAH: ひま berarti sepi atau luang, bertentangan dengan keramaian.",
-      "SALAH: すくなかったですね kurang cocok untuk menanggapi keramaian.",
+      "SALAH: すくなかったですね salah makna (すくない = sedikit, bertentangan dengan keramaian) sekaligus salah kala (lampau).",
       "BENAR: にぎやかですね menanggapi すごい ひとですね dengan tepat."
     ]
   },
@@ -3462,7 +3560,7 @@ window.MNN_BANK[12] = [
     "quickAnswer": "Untuk menjawab bahwa kedua pilihan sama-sama baik dipakai どちらも いいです.",
     "optionExplains": [
       "SALAH: どれが dipakai untuk tiga pilihan atau lebih.",
-      "SALAH: どちらも より salah susunan.",
+      "SALAH: どちらも より mencampur ungkapan 'keduanya' (どちらも) dengan partikel pembanding より.",
       "BENAR: どちらも いいです berarti keduanya baik.",
       "SALAH: いちばん tidak menjawab pilihan antara dua hal."
     ]
