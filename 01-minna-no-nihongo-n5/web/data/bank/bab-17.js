@@ -328,7 +328,7 @@ window.MNN_BANK[17] = [
     "explain": "みます adalah pengecualian Kelompok II (bunyi -i sebelum ます). Cukup buang ます dan tambah ない → みない, bukan まない.",
     "quickAnswer": "みます adalah Kelompok II, jadi cukup membuang ます dan menambah ない.",
     "optionExplains": [
-      "SALAH: まない salah karena み tidak diubah ke baris -a.",
+      "SALAH: まない salah karena みます adalah Kelompok II, sehingga cukup membuang ます + ない (み tidak diubah ke baris -a menjadi ま).",
       "SALAH: もわない salah bentuk dan tidak berasal dari みます.",
       "SALAH: みらない memakai pola Kelompok I, bukan Kelompok II.",
       "BENAR: みない adalah bentuk -Nai yang benar untuk みます."
@@ -473,7 +473,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 3,
-    "explain": "なくします berarti menghilangkan atau kehilangan (misalnya パスポートを なくします). Bentuk -Nai-nya adalah なくさない."
+    "explain": "なくします berarti menghilangkan atau kehilangan (misalnya パスポートを なくします). Bentuk -Nai-nya adalah なくさない.",
+    "quickAnswer": "なくします berarti menghilangkan atau kehilangan.",
+    "optionExplains": [
+      "SALAH: 'mengingat / menghafal' adalah おぼえます, bukan なくします.",
+      "SALAH: 'mengembalikan' adalah かえします, bukan なくします.",
+      "SALAH: 'menyerahkan laporan' adalah レポートを だします, bukan なくします.",
+      "BENAR: なくします berarti menghilangkan atau kehilangan (misalnya パスポートを なくします)."
+    ]
   },
   {
     "id": "b17-14",
@@ -503,7 +510,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 3,
-    "explain": "もって いきます berarti membawa pergi, dan bentuk -Nai dari いきます adalah いかない → もって いかない. もって こない berarti tidak membawa datang."
+    "explain": "もって いきます berarti membawa pergi, dan bentuk -Nai dari いきます adalah いかない → もって いかない. もって こない berarti tidak membawa datang.",
+    "quickAnswer": "もって いきます ('membawa pergi') bentuk-ない nya もって いかない.",
+    "optionExplains": [
+      "SALAH: もって いない berasal dari もって います ('memiliki / sedang membawa').",
+      "SALAH: もって こない berasal dari もって きます ('membawa datang').",
+      "SALAH: もって いきない salah konjugasi karena き pada いきます berubah menjadi か.",
+      "BENAR: もって いきます (Kelompok I, き menjadi か) menjadi もって いかない."
+    ]
   },
   {
     "id": "b17-15",
@@ -649,7 +663,7 @@ window.MNN_BANK[17] = [
     "optionExplains": [
       "SALAH: はいりないで tidak mengubah り menjadi ら.",
       "SALAH: はいらなくて memakai なくて, bukan ないで.",
-      "SALAH: はいれないで adalah bentuk potensial, bukan bentuk -Nai.",
+      "SALAH: はいれないで adalah bentuk-ない dari bentuk potensial ('tidak bisa masuk'), bukan bentuk-ない biasa dari はいります.",
       "BENAR: はいります Kelompok I, り menjadi ら, lalu + ないで ください."
     ]
   },
@@ -866,7 +880,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 3,
-    "explain": "うわぎ adalah jaket/baju luar (sedangkan したぎ pakaian dalam). ぬがないで ください berarti 'tolong jangan melepas'."
+    "explain": "うわぎ adalah jaket/baju luar (sedangkan したぎ pakaian dalam). ぬがないで ください berarti 'tolong jangan melepas'.",
+    "quickAnswer": "うわぎ berarti jaket/baju luar; ぬがないで ください berarti tolong jangan melepas.",
+    "optionExplains": [
+      "SALAH: ぬがないで ください berarti 'tolong jangan melepas', bukan 'jangan lupa membawa'.",
+      "SALAH: 'tidak perlu dilepas' adalah ぬがなくても いいです, bukan ぬがないで ください.",
+      "SALAH: うわぎ berarti jaket/baju luar (pakaian dalam adalah したぎ) dan polanya larangan, bukan keharusan.",
+      "BENAR: うわぎ (jaket/jas) + ぬがないで ください ('tolong jangan melepas')."
+    ]
   },
   {
     "id": "b17-25",
@@ -896,7 +917,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 0,
-    "explain": "あぶない berarti berbahaya. たいせつな = penting, だいじょうぶな = tidak apa-apa, いたい = sakit."
+    "explain": "あぶない berarti berbahaya. たいせつな = penting, だいじょうぶな = tidak apa-apa, いたい = sakit.",
+    "quickAnswer": "あぶない berarti berbahaya.",
+    "optionExplains": [
+      "BENAR: あぶない adalah kata sifat-い yang berarti berbahaya.",
+      "SALAH: たいせつな berarti penting atau berharga, bukan berbahaya.",
+      "SALAH: だいじょうぶな berarti tidak apa-apa atau aman, bukan berbahaya.",
+      "SALAH: いたい berarti sakit, bukan berbahaya."
+    ]
   },
   {
     "id": "b17-26",
@@ -1259,7 +1287,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 1,
-    "explain": "けんこうほけんしょう berarti kartu asuransi kesehatan, yang biasanya harus dibawa dan ditunjukkan di klinik/rumah sakit di Jepang."
+    "explain": "けんこうほけんしょう berarti kartu asuransi kesehatan, yang biasanya harus dibawa dan ditunjukkan di klinik/rumah sakit di Jepang.",
+    "quickAnswer": "けんこうほけんしょう berarti kartu asuransi kesehatan.",
+    "optionExplains": [
+      "SALAH: 'kartu mahasiswa' adalah がくせいしょう, bukan けんこうほけんしょう.",
+      "BENAR: けんこうほけんしょう berarti kartu asuransi kesehatan.",
+      "SALAH: bukan 'resep obat dari dokter', melainkan kartu asuransi kesehatan.",
+      "SALAH: bukan 'kamar pasien di rumah sakit', melainkan kartu asuransi kesehatan."
+    ]
   },
   {
     "id": "b17-36",
@@ -1331,7 +1366,7 @@ window.MNN_BANK[17] = [
     "optionExplains": [
       "SALAH: おぼえないければ salah karena い tidak dicoret.",
       "SALAH: おぼえなくても いいです berarti tidak perlu menghafal.",
-      "SALAH: おぼらないで ください berarti tolong jangan menghafal.",
+      "SALAH: salah konjugasi dan pola; おぼえます Kelompok II menjadi おぼえないで (bukan おぼらないで) dan pola 'jangan' bukan 'harus'.",
       "BENAR: おぼえます Kelompok II, おぼえない menjadi おぼえなければ なりません."
     ]
   },
@@ -1401,7 +1436,7 @@ window.MNN_BANK[17] = [
     ],
     "answer": 2,
     "explain": "きます (datang) menjadi こない, lalu coret い dan tambah くても いいです → こなくても いいです (tidak perlu datang).",
-    "quickAnswer": "きます Kelompok III menjadi こない + くても いいです.",
+    "quickAnswer": "きます Kelompok III menjadi こない, coret い + くても いいです → こなくても いいです.",
     "optionExplains": [
       "SALAH: きなくても salah; きます berubah menjadi こない.",
       "SALAH: こなければ なりません berarti harus datang.",
@@ -1443,7 +1478,7 @@ window.MNN_BANK[17] = [
       "BENAR: ぬぎます Kelompok I, ぎ menjadi が, lalu ぬがなくても いいです.",
       "SALAH: ぬぎなくても tidak mengubah ぎ menjadi が.",
       "SALAH: ぬがなければ なりません berarti harus melepas.",
-      "SALAH: ぬかないで ください berarti tolong jangan melepas."
+      "SALAH: salah konjugasi dan pola; ぬぎます menjadi ぬがないで (pakai dakuten が, bukan か) dan pola 'jangan' bukan 'tidak perlu'."
     ]
   },
   {
@@ -1696,7 +1731,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 0,
-    "explain": "だいじょうぶ［な］ berarti 'tidak apa-apa / baik-baik saja / aman'."
+    "explain": "だいじょうぶ［な］ berarti 'tidak apa-apa / baik-baik saja / aman'.",
+    "quickAnswer": "だいじょうぶ berarti tidak apa-apa / baik-baik saja / sudah aman.",
+    "optionExplains": [
+      "BENAR: だいじょうぶ［な］ berarti tidak apa-apa, baik-baik saja, atau sudah aman.",
+      "SALAH: 'berbahaya' adalah あぶない, kebalikan dari だいじょうぶ.",
+      "SALAH: 'sakit' adalah いたい, bukan だいじょうぶ.",
+      "SALAH: 'sibuk' adalah いそがしい, bukan だいじょうぶ."
+    ]
   },
   {
     "id": "b17-48",
@@ -1804,7 +1846,7 @@ window.MNN_BANK[17] = [
     "quickAnswer": "Bentuk 'tidak perlu' adalah ～なくても いいです, berasal dari ない yang い-nya diganti くても.",
     "optionExplains": [
       "BUKAN KUNCI: しないくても salah karena い pada しない harus diganti く.",
-      "BUKAN KUNCI: しなくても なりません berarti 'harus', bukan 'tidak perlu'.",
+      "BUKAN KUNCI: しなくても なりません tidak gramatikal karena mencampur なくても dengan なりません; untuk menyatakan 'harus' dipakai しなければ なりません.",
       "BUKAN KUNCI: しないでも bukan bentuk baku; yang benar しなくても.",
       "KUNCI: しなくても いいです adalah bentuk 'tidak perlu' yang benar."
     ]
@@ -2287,7 +2329,7 @@ window.MNN_BANK[17] = [
       "BENAR: とめます Kelompok II, とめない + で ください.",
       "SALAH: とまらないで berasal dari とまります (berhenti), bukan とめます.",
       "SALAH: とめなくて memakai なくて, bukan ないで.",
-      "SALAH: とめってないで salah konjugasi."
+      "SALAH: とめってないで salah konjugasi karena とめます Kelompok II tidak memakai って maupun てないで, harusnya とめないで."
     ]
   },
   {
@@ -2471,7 +2513,7 @@ window.MNN_BANK[17] = [
     "optionExplains": [
       "SALAH: みさなくて salah konjugasi dan memakai なくて.",
       "SALAH: みせなくて memakai なくて, bukan ないで.",
-      "SALAH: みしなくて salah konjugasi.",
+      "SALAH: みしなくて salah konjugasi (みせます Kelompok II menjadi みせない, bukan みし) dan memakai なくて.",
       "BENAR: みせます Kelompok II, みせない + で ください."
     ]
   },
@@ -3132,7 +3174,14 @@ window.MNN_BANK[17] = [
       }
     ],
     "answer": 2,
-    "explain": "「2、3～ (に、さん～)」 + kata bantu bilangan berarti 'dua atau tiga ~', jadi 2、3にち berarti dua atau tiga hari."
+    "explain": "「2、3～ (に、さん～)」 + kata bantu bilangan berarti 'dua atau tiga ~', jadi 2、3にち berarti dua atau tiga hari.",
+    "quickAnswer": "2、3にち berarti dua atau tiga hari.",
+    "optionExplains": [
+      "SALAH: tanda koma pada 2、3にち bermakna perkiraan '2 atau 3', bukan 23 hari.",
+      "SALAH: tanggal 23 adalah 23にち tanpa koma, sedangkan 2、3にち bermakna rentang.",
+      "BENAR: 2、3～ + kata bantu bilangan berarti 'dua atau tiga ~', jadi 2、3にち = dua atau tiga hari.",
+      "SALAH: 3 minggu adalah 3しゅうかん; 2、3にち berarti dua atau tiga hari."
+    ]
   },
   {
     "id": "b17-87",
@@ -3274,7 +3323,7 @@ window.MNN_BANK[17] = [
     ],
     "answer": 0,
     "explain": "もって きます → もって こない → もって こなくても いいです (tidak usah membawa datang).",
-    "quickAnswer": "もって きます Kelompok III menjadi こない + くても いいです.",
+    "quickAnswer": "もって きます Kelompok III menjadi こない, coret い + くても いいです → こなくても いいです.",
     "optionExplains": [
       "BENAR: もって きます Kelompok III, こない menjadi こなくても いいです.",
       "SALAH: もって きなくても salah; きます berubah menjadi こない.",
@@ -3311,10 +3360,10 @@ window.MNN_BANK[17] = [
     ],
     "answer": 3,
     "explain": "みます (Kelompok II) menjadi みない → みなくても いいです (tidak perlu melihat).",
-    "quickAnswer": "みます Kelompok II menjadi みない + くても いいです.",
+    "quickAnswer": "みます Kelompok II menjadi みない, coret い + くても いいです → みなくても いいです.",
     "optionExplains": [
       "SALAH: みなければ なりません berarti harus melihat.",
-      "SALAH: まないで ください salah konjugasi dan pola.",
+      "SALAH: まないで ください salah konjugasi (みます Kelompok II menjadi みない, bukan ま) dan memakai pola larangan ないで ください.",
       "SALAH: みらなくても salah karena みます Kelompok II.",
       "BENAR: みます Kelompok II, みない menjadi みなくても いいです."
     ]
@@ -3353,7 +3402,7 @@ window.MNN_BANK[17] = [
       "SALAH: コピーしなければ なりません berarti harus memfotokopi.",
       "BENAR: コピーします Kelompok III, コピーしない menjadi コピーしなくても いいです.",
       "SALAH: コピーさなくても salah; します tidak berubah menjadi さない.",
-      "SALAH: コピーしないくても memakai ない dua kali, tidak valid."
+      "SALAH: コピーしないくても menyisakan huruf い pada bentuk-ない, padahal い harus dicoret sebelum ditambah くても (～なくても いいです)."
     ]
   },
   {
@@ -3390,7 +3439,7 @@ window.MNN_BANK[17] = [
       "SALAH: ださなければ なりません berarti harus menyerahkan.",
       "SALAH: だしなくても tidak mengubah し menjadi さ.",
       "BENAR: だします Kelompok I, し menjadi さ, lalu ださなくても いいです.",
-      "SALAH: ださないくても memakai ない dua kali, tidak valid."
+      "SALAH: ださないくても menyisakan huruf い pada bentuk-ない, padahal い harus dicoret sebelum ditambah くても (～なくても いいです)."
     ]
   },
   {
@@ -3427,7 +3476,7 @@ window.MNN_BANK[17] = [
       "BENAR: けします Kelompok I, し menjadi さ, lalu けさなくても いいです.",
       "SALAH: けしなくても tidak mengubah し menjadi さ.",
       "SALAH: けさなければ なりません berarti harus mematikan.",
-      "SALAH: けさないくても memakai ない dua kali, tidak valid."
+      "SALAH: けさないくても menyisakan huruf い pada bentuk-ない, padahal い harus dicoret sebelum ditambah くても (～なくても いいです)."
     ]
   },
   {
@@ -3501,7 +3550,7 @@ window.MNN_BANK[17] = [
       "SALAH: おきなくても berasal dari おきます (bangun tidur) Kelompok II.",
       "BENAR: おきます (meletakkan) Kelompok I, き menjadi か, lalu おかなくても いいです.",
       "SALAH: おかなければ なりません berarti harus meletakkan.",
-      "SALAH: おかないくても memakai ない dua kali, tidak valid."
+      "SALAH: おかないくても menyisakan huruf い pada bentuk-ない, padahal い harus dicoret sebelum ditambah くても (～なくても いいです)."
     ]
   },
   {
@@ -3648,7 +3697,7 @@ window.MNN_BANK[17] = [
     "optionExplains": [
       "KUNCI: きます Kelompok III, こない menjadi こなくても いいです.",
       "BUKAN KUNCI: きなくても salah; きます berubah menjadi こない.",
-      "BUKAN KUNCI: こないくても memakai ない dua kali, tidak valid.",
+      "BUKAN KUNCI: こないくても menyisakan huruf い pada bentuk-ない; い harus dicoret sebelum ditambah くても (～なくても いいです).",
       "BUKAN KUNCI: こなくては いいです salah; pola yang benar なくても いいです."
     ]
   }
