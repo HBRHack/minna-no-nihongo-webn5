@@ -462,7 +462,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "かります (meminjam) termasuk pengecualian Kelompok II meskipun berbunyi -ri sebelum ます (bentuk-て: かりて). かえります, きります, dan とります semuanya Kelompok I."
+    "explain": "かります (meminjam) termasuk pengecualian Kelompok II meskipun berbunyi -ri sebelum ます (bentuk-て: かりて). かえります, きります, dan とります semuanya Kelompok I.",
+    "quickAnswer": "かります adalah pengecualian Kelompok II meskipun berakhiran -ります.",
+    "optionExplains": [
+      "BENAR: かります termasuk Kelompok II, sehingga bentuk-て-nya かりて.",
+      "SALAH: かえります termasuk Kelompok I, bentuk-て-nya かえって.",
+      "SALAH: きります termasuk Kelompok I, bentuk-て-nya きって.",
+      "SALAH: とります termasuk Kelompok I, bentuk-て-nya とって."
+    ]
   },
   {
     "id": "b14-16",
@@ -851,7 +858,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "ふります (Kelompok I: り → って) menjadi ふって, lalu ditambah います menjadi ふって います (sedang turun hujan)."
+    "explain": "ふります (Kelompok I: り → って) menjadi ふって, lalu ditambah います menjadi ふって います (sedang turun hujan).",
+    "quickAnswer": "ふります (Kelompok I, り → って) menjadi ふって います.",
+    "optionExplains": [
+      "SALAH: ふりて keliru karena り harus berubah menjadi って.",
+      "BENAR: あめが ふって います berarti 'sedang turun hujan'.",
+      "SALAH: ふんで keliru karena り bukan み, び, atau に.",
+      "SALAH: ふいて keliru karena perubahan り bukan いて."
+    ]
   },
   {
     "id": "b14-27",
@@ -880,7 +894,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "でんわを かけます (Kelompok II) menjadi かけて, lalu ditambah います menjadi かけて います (sedang menelepon)."
+    "explain": "でんわを かけます (Kelompok II) menjadi かけて, lalu ditambah います menjadi かけて います (sedang menelepon).",
+    "quickAnswer": "かけます (Kelompok II) menjadi かけて います.",
+    "optionExplains": [
+      "BENAR: でんわを かけて います berarti 'sedang menelepon'.",
+      "SALAH: かかって います berasal dari かかります (butuh waktu), bukan menelepon.",
+      "SALAH: かいて います berasal dari かきます (menulis), bukan menelepon.",
+      "SALAH: かけまして います keliru karena bentuk ます tidak dipakai dalam pola ini."
+    ]
   },
   {
     "id": "b14-28",
@@ -909,7 +930,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "たべます (Kelompok II) menjadi たべて + います = たべて います (sedang makan)."
+    "explain": "たべます (Kelompok II) menjadi たべて + います = たべて います (sedang makan).",
+    "quickAnswer": "たべます (Kelompok II) menjadi たべて います.",
+    "optionExplains": [
+      "SALAH: たべって います keliru karena Kelompok II cukup dibuang ます lalu ditambah て.",
+      "SALAH: たべます います keliru karena bentuk ます tidak dipakai sebelum います.",
+      "BENAR: ひるごはんを たべて います berarti 'sedang makan siang'.",
+      "SALAH: たべ います keliru karena kurang partikel て."
+    ]
   },
   {
     "id": "b14-29",
@@ -938,7 +966,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "のみます (Kelompok I: み → んで) menjadi のんで + います = のんで います (sedang minum)."
+    "explain": "のみます (Kelompok I: み → んで) menjadi のんで + います = のんで います (sedang minum).",
+    "quickAnswer": "のみます (Kelompok I, み → んで) menjadi のんで います.",
+    "optionExplains": [
+      "SALAH: のみて keliru karena み harus berubah menjadi んで.",
+      "SALAH: のって berasal dari のります (naik), bukan minum.",
+      "SALAH: のいて keliru karena perubahan み bukan いて.",
+      "BENAR: コーヒーを のんで います berarti 'sedang minum kopi'."
+    ]
   },
   {
     "id": "b14-30",
@@ -967,7 +1002,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menawarkan bantuan diri sendiri, gunakan batang V-ます + ましょうか, yaitu もちましょうか (Mau saya bawakan?)."
+    "explain": "Untuk menawarkan bantuan diri sendiri, gunakan batang V-ます + ましょうか, yaitu もちましょうか (Mau saya bawakan?).",
+    "quickAnswer": "Menawarkan bantuan memakai batang ます + ましょうか: もちましょうか.",
+    "optionExplains": [
+      "SALAH: もって ください justru meminta orang lain membawakan.",
+      "BENAR: その にもつを もちましょうか berarti 'mau saya bawakan barang itu?'.",
+      "SALAH: もって いますか menanyakan keadaan, bukan menawarkan bantuan.",
+      "SALAH: もって ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか."
+    ]
   },
   {
     "id": "b14-31",
@@ -996,7 +1038,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "けします → batang けし + ましょうか = けしましょうか (Mau saya matikan?)."
+    "explain": "けします → batang けし + ましょうか = けしましょうか (Mau saya matikan?).",
+    "quickAnswer": "けします → batang けし + ましょうか = けしましょうか.",
+    "optionExplains": [
+      "SALAH: けして いますか menanyakan apakah sedang mematikan, bukan menawarkan.",
+      "SALAH: けして ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "BENAR: エアコンを けしましょうか berarti 'mau saya matikan AC-nya?'.",
+      "SALAH: けして ください justru meminta orang lain mematikan."
+    ]
   },
   {
     "id": "b14-32",
@@ -1025,7 +1074,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "てつだいます → てつだいましょうか (Mau saya bantu?). Jangan memakai bentuk-て sebelum ましょうか."
+    "explain": "てつだいます → てつだいましょうか (Mau saya bantu?). Jangan memakai bentuk-て sebelum ましょうか.",
+    "quickAnswer": "てつだいます → batang てつだい + ましょうか = てつだいましょうか.",
+    "optionExplains": [
+      "BENAR: ちょっと てつだいましょうか berarti 'mau saya bantu sedikit?'.",
+      "SALAH: てつだって ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "SALAH: てつだって ください justru meminta orang lain membantu.",
+      "SALAH: てつだって います menyatakan sedang membantu, bukan menawarkan."
+    ]
   },
   {
     "id": "b14-33",
@@ -1054,7 +1110,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "Pola arah belok adalah しんごうを みぎへ まがります (belok ke kanan di lampu lalu lintas), menggunakan partikel へ untuk arah."
+    "explain": "Pola arah belok adalah しんごうを みぎへ まがります (belok ke kanan di lampu lalu lintas), menggunakan partikel へ untuk arah.",
+    "quickAnswer": "Arah belok ditandai へ: みぎへ まがります.",
+    "optionExplains": [
+      "SALAH: を menandai titik yang dilalui (しんごうを), bukan arah belok.",
+      "SALAH: で menandai tempat tindakan, bukan arah.",
+      "SALAH: が menandai subjek, bukan arah.",
+      "BENAR: みぎへ まがって ください berarti 'tolong belok ke kanan'."
+    ]
   },
   {
     "id": "b14-34",
@@ -1083,7 +1146,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "つけます (menyalakan, Kelompok II) menjadi つけて ください. けして adalah mematikan, dan つけましょうか berarti menawarkan diri menyalakan."
+    "explain": "つけます (menyalakan, Kelompok II) menjadi つけて ください. けして adalah mematikan, dan つけましょうか berarti menawarkan diri menyalakan.",
+    "quickAnswer": "つけます (menyalakan, Kelompok II) menjadi つけて ください.",
+    "optionExplains": [
+      "BUKAN KUNCI: でんきを けして ください berarti 'tolong matikan lampu'.",
+      "KUNCI: でんきを つけて ください berarti 'tolong nyalakan lampu'.",
+      "BUKAN KUNCI: でんきを ついて ください keliru karena つきます kata kerja intransitif.",
+      "BUKAN KUNCI: でんきを つけましょうか menawarkan diri menyalakan, bukan meminta."
+    ]
   },
   {
     "id": "b14-35",
@@ -1112,7 +1182,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "ききます (Kelompok I: き → いて) menjadi きいて います untuk aksi yang sedang dilakukan sekarang."
+    "explain": "ききます (Kelompok I: き → いて) menjadi きいて います untuk aksi yang sedang dilakukan sekarang.",
+    "quickAnswer": "ききます (Kelompok I, き → いて) menjadi きいて います.",
+    "optionExplains": [
+      "BUKAN KUNCI: おんがくを きって います keliru karena きって berasal dari きります (memotong).",
+      "BUKAN KUNCI: おんがくを ききます menyatakan kebiasaan atau akan mendengar, bukan sedang.",
+      "KUNCI: いま おんがくを きいて います berarti 'sekarang saya sedang mendengarkan musik'.",
+      "BUKAN KUNCI: きいて ください berarti 'tolong dengarkan', bukan sedang mendengarkan."
+    ]
   },
   {
     "id": "b14-36",
@@ -1141,7 +1218,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "しお = garam, とります (Kelompok I: り → って) = mengambil, sehingga menjadi その しおを とって ください."
+    "explain": "しお = garam, とります (Kelompok I: り → って) = mengambil, sehingga menjadi その しおを とって ください.",
+    "quickAnswer": "しお = garam; とります (り → って) menjadi とって ください.",
+    "optionExplains": [
+      "KUNCI: その しおを とって ください berarti 'tolong ambilkan garam itu'.",
+      "BUKAN KUNCI: さとう berarti gula, bukan garam.",
+      "BUKAN KUNCI: とりて ください keliru karena り harus berubah menjadi って.",
+      "BUKAN KUNCI: とりましょうか menawarkan diri mengambil, bukan meminta."
+    ]
   },
   {
     "id": "b14-37",
@@ -1170,7 +1254,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "Menawarkan bantuan menggunakan batang V-ます + ましょうか, yaitu よびましょうか."
+    "explain": "Menawarkan bantuan menggunakan batang V-ます + ましょうか, yaitu よびましょうか.",
+    "quickAnswer": "Menawarkan bantuan memakai batang ます + ましょうか: よびましょうか.",
+    "optionExplains": [
+      "BUKAN KUNCI: よんで ください berarti 'tolong panggilkan', bukan menawarkan diri.",
+      "BUKAN KUNCI: よんで いますか menanyakan apakah sedang memanggil.",
+      "BUKAN KUNCI: よんで ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "KUNCI: タクシーを よびましょうか berarti 'mau saya panggilkan taksi?'."
+    ]
   },
   {
     "id": "b14-38",
@@ -1199,7 +1290,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "いま ～て います menyatakan kegiatan yang sedang berlangsung saat ini, jadi かいて います berarti 'sedang menulis'."
+    "explain": "いま ～て います menyatakan kegiatan yang sedang berlangsung saat ini, jadi かいて います berarti 'sedang menulis'.",
+    "quickAnswer": "いま ～て います menyatakan kegiatan yang sedang berlangsung saat ini.",
+    "optionExplains": [
+      "SALAH: かいて ください adalah permintaan 'tolong tulis', bukan sedang menulis.",
+      "BENAR: てがみを かいて います berarti 'sedang menulis surat'.",
+      "SALAH: かきましょうか menawarkan diri menulis, bukan sedang menulis.",
+      "SALAH: 'sudah selesai menulis' tidak dinyatakan dengan かいて います."
+    ]
   },
   {
     "id": "b14-39",
@@ -1228,7 +1326,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "あとで = nanti, もう いちど = sekali lagi, でんわを かけて ください = tolong menelepon."
+    "explain": "あとで = nanti, もう いちど = sekali lagi, でんわを かけて ください = tolong menelepon.",
+    "quickAnswer": "あとで = nanti, もう いちど = sekali lagi, かけて ください = tolong telepon.",
+    "optionExplains": [
+      "BENAR: あとで もう いちど でんわを かけて ください berarti 'nanti tolong telepon sekali lagi'.",
+      "SALAH: 'tutup teleponnya' akan memakai きって ください.",
+      "SALAH: Kalimat ini tidak menyatakan pembicara sedang menelepon.",
+      "SALAH: きいて ください berarti 'tolong dengarkan', bukan menelepon."
+    ]
   },
   {
     "id": "b14-40",
@@ -1257,7 +1362,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "あけましょうか adalah bentuk V-ましょうか dari あけます (membuka), artinya pembicara menawarkan diri membuka jendela."
+    "explain": "あけましょうか adalah bentuk V-ましょうか dari あけます (membuka), artinya pembicara menawarkan diri membuka jendela.",
+    "quickAnswer": "あけます → あけましょうか menawarkan diri membuka jendela.",
+    "optionExplains": [
+      "SALAH: あけて ください adalah permintaan 'tolong buka jendelanya'.",
+      "SALAH: あいて います menyatakan keadaan 'jendela sedang terbuka'.",
+      "BENAR: まどを あけましょうか berarti 'mau saya bukakan jendelanya?'.",
+      "SALAH: しめましょうか berarti menawarkan diri menutup, bukan membuka."
+    ]
   },
   {
     "id": "b14-41",
@@ -1286,7 +1398,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "すぐ = segera, もんだい = soal/masalah, こたえ = jawaban, かいて ください = tolong tulis."
+    "explain": "すぐ = segera, もんだい = soal/masalah, こたえ = jawaban, かいて ください = tolong tulis.",
+    "quickAnswer": "すぐ = segera, こたえ = jawaban, かいて ください = tolong tulis.",
+    "optionExplains": [
+      "SALAH: よんで ください berarti 'tolong baca', bukan tulis.",
+      "SALAH: Kalimat ini tidak memakai あとで atau てつだって.",
+      "SALAH: かいて います berarti 'sedang menulis', bukan permintaan.",
+      "BENAR: すぐ この もんだいの こたえを かいて ください berarti 'tolong segera tulis jawaban soal ini'."
+    ]
   },
   {
     "id": "b14-42",
@@ -1315,7 +1434,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "しおを とって ください berarti meminta diambilkan garam, dan ちずも みせて ください berarti meminta diperlihatkan peta juga."
+    "explain": "しおを とって ください berarti meminta diambilkan garam, dan ちずも みせて ください berarti meminta diperlihatkan peta juga.",
+    "quickAnswer": "Meminta diambilkan garam lalu diperlihatkan peta.",
+    "optionExplains": [
+      "BENAR: しおを とって ください = minta garam, ちずも みせて ください = minta diperlihatkan peta.",
+      "SALAH: さとう berarti gula, dan tidak ada tawaran menggambar peta.",
+      "SALAH: Pembicara meminta, bukan menawarkan garam atau meminjamkan peta.",
+      "SALAH: しお bukan alamat, dan みせて ください bukan menanyakan lokasi."
+    ]
   },
   {
     "id": "b14-43",
@@ -1344,7 +1470,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Saat menerima tawaran bantuan (～ましょうか), jawaban yang alami dan sopan adalah 「すみません。おねがいします。」 (Maaf merepotkan, tolong ya)."
+    "explain": "Saat menerima tawaran bantuan (～ましょうか), jawaban yang alami dan sopan adalah 「すみません。おねがいします。」 (Maaf merepotkan, tolong ya).",
+    "quickAnswer": "Menerima tawaran bantuan dijawab すみません。おねがいします。",
+    "optionExplains": [
+      "SALAH: かしてください justru meminta pinjaman, bukan menerima tawaran.",
+      "BENAR: すみません。おねがいします berarti 'maaf merepotkan, tolong ya'.",
+      "SALAH: ええ、ふって います hanya mengulang fakta hujan, bukan menjawab tawaran.",
+      "SALAH: かしましょうか justru mengulang tawaran, bukan menerima."
+    ]
   },
   {
     "id": "b14-44",
@@ -1373,7 +1506,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menolak tawaran bantuan dengan sopan, gunakan 「けっこうです」 (tidak usah / sudah cukup, terima kasih)."
+    "explain": "Untuk menolak tawaran bantuan dengan sopan, gunakan 「けっこうです」 (tidak usah / sudah cukup, terima kasih).",
+    "quickAnswer": "Menolak tawaran bantuan secara halus memakai けっこうです.",
+    "optionExplains": [
+      "SALAH: おねがいします justru menerima bantuan.",
+      "SALAH: いって ください tidak nyambung dengan tawaran memfotokopi.",
+      "SALAH: コピーしましょうか mengulang tawaran, bukan menolak.",
+      "BENAR: けっこうです berarti 'tidak usah, sudah cukup'."
+    ]
   },
   {
     "id": "b14-45",
@@ -1402,7 +1542,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "いきます adalah pengecualian wajib! Bentuk-て dari いきます adalah いって, bukan いいて."
+    "explain": "いきます adalah pengecualian wajib! Bentuk-て dari いきます adalah いって, bukan いいて.",
+    "quickAnswer": "いきます adalah pengecualian: bentuk-て-nya いって, bukan いいて.",
+    "optionExplains": [
+      "BUKAN KUNCI: かきます → かいて sudah benar (き → いて).",
+      "BUKAN KUNCI: およぎます → およいで sudah benar (ぎ → いで).",
+      "KUNCI: いきます → いいて salah; seharusnya いって.",
+      "BUKAN KUNCI: はなします → はなして sudah benar (し → して)."
+    ]
   },
   {
     "id": "b14-46",
@@ -1467,7 +1614,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "Saat ingin membantu orang lain (Mau saya bawakan barangnya?), gunakan batang V-ます + ましょうか → もちましょうか."
+    "explain": "Saat ingin membantu orang lain (Mau saya bawakan barangnya?), gunakan batang V-ます + ましょうか → もちましょうか.",
+    "quickAnswer": "Menawarkan diri membantu memakai batang ます + ましょうか: もちましょうか.",
+    "optionExplains": [
+      "SALAH: もって ください justru menyuruh teman membawa barangnya.",
+      "SALAH: もって います hanya menyatakan 'sedang membawa'.",
+      "SALAH: もって ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "BENAR: にもつを もちましょうか berarti 'mau saya bawakan barangnya?'."
+    ]
   },
   {
     "id": "b14-48",
@@ -1496,7 +1650,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena sedang berlangsung saat ditanya (いま), gunakan bentuk sedang berlangsung V-て います → たべて います."
+    "explain": "Karena sedang berlangsung saat ditanya (いま), gunakan bentuk sedang berlangsung V-て います → たべて います.",
+    "quickAnswer": "いま menandakan aksi sedang berlangsung, jadi memakai たべて います.",
+    "optionExplains": [
+      "SALAH: たべます hanya menyatakan kebiasaan atau akan makan, bukan sedang.",
+      "BENAR: いま ひるごはんを たべて います berarti 'sekarang sedang makan siang'.",
+      "SALAH: たべて ください adalah permintaan 'tolong makan'.",
+      "SALAH: たべましょうか menawarkan diri makan, bukan sedang makan."
+    ]
   },
   {
     "id": "b14-49",
@@ -1525,7 +1686,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "Fenomena alam seperti hujan (あめ) dan salju (ゆき) dengan kata kerja ふります selalu memakai partikel が (ゆきが ふって います)."
+    "explain": "Fenomena alam seperti hujan (あめ) dan salju (ゆき) dengan kata kerja ふります selalu memakai partikel が (ゆきが ふって います).",
+    "quickAnswer": "Fenomena alam seperti ゆき memakai partikel が dengan ふります.",
+    "optionExplains": [
+      "SALAH: を menandai objek kata kerja, bukan subjek fenomena alam.",
+      "SALAH: に menandai waktu atau tujuan, bukan subjek.",
+      "BENAR: ゆきが ふって います berarti 'sedang turun salju'.",
+      "SALAH: へ menandai arah, bukan subjek."
+    ]
   },
   {
     "id": "b14-50",
@@ -1554,7 +1722,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "Pelanggan membayar dengan 「これで おねがいします」 (Saya bayar dengan ini), lalu kasir menyerahkan uang kembalian (おつり)."
+    "explain": "Pelanggan membayar dengan 「これで おねがいします」 (Saya bayar dengan ini), lalu kasir menyerahkan uang kembalian (おつり).",
+    "quickAnswer": "Kasir menyerahkan おつり, yaitu uang kembalian.",
+    "optionExplains": [
+      "BENAR: 200えんの おつりです berarti 'ini kembalian 200 yen'.",
+      "SALAH: じゅうしょ berarti alamat, bukan uang kembalian.",
+      "SALAH: こたえ berarti jawaban, bukan uang kembalian.",
+      "SALAH: よみかた berarti cara baca, bukan uang kembalian."
+    ]
   },
   {
     "id": "b14-51",
@@ -1728,7 +1903,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "「あれ？」 (Lho? / Eh?) diucapkan ketika seseorang merasa heran atau bingung melihat hal yang tidak terduga."
+    "explain": "「あれ？」 (Lho? / Eh?) diucapkan ketika seseorang merasa heran atau bingung melihat hal yang tidak terduga.",
+    "quickAnswer": "あれ？ dipakai saat merasa heran atau kaget karena hal tak terduga.",
+    "optionExplains": [
+      "BENAR: あれ？ berarti 'lho?' saat mendapati sesuatu yang aneh.",
+      "SALAH: Ajakan memulai pelajaran memakai さあ.",
+      "SALAH: Menyetujui permintaan memakai いいですよ.",
+      "SALAH: Menyerahkan uang di kasir memakai これで おねがいします."
+    ]
   },
   {
     "id": "b14-57",
@@ -1757,7 +1939,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "かいます adalah Kelompok I berakhiran い (い・ち・り → って), sehingga menjadi かって. Sedangkan かいて berasal dari かきます."
+    "explain": "かいます adalah Kelompok I berakhiran い (い・ち・り → って), sehingga menjadi かって. Sedangkan かいて berasal dari かきます.",
+    "quickAnswer": "かいます (Kelompok I, い → って) menjadi かって.",
+    "optionExplains": [
+      "SALAH: かいて berasal dari かきます (menulis), bukan かいます.",
+      "BENAR: かいます → かって (membeli).",
+      "SALAH: かんで keliru karena い bukan み, び, atau に.",
+      "SALAH: かいって keliru karena い berubah menjadi って, bukan いって."
+    ]
   },
   {
     "id": "b14-58",
@@ -1786,7 +1975,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "たちます adalah Kelompok I berakhiran ち (い・ち・り → って), sehingga berubah menjadi たって."
+    "explain": "たちます adalah Kelompok I berakhiran ち (い・ち・り → って), sehingga berubah menjadi たって.",
+    "quickAnswer": "たちます (Kelompok I, ち → って) menjadi たって.",
+    "optionExplains": [
+      "SALAH: たちて keliru karena ち harus berubah menjadi って.",
+      "SALAH: たいて keliru karena perubahan ち bukan いて.",
+      "SALAH: たんで keliru karena ち bukan み, び, atau に.",
+      "BENAR: たちます → たって (berdiri)."
+    ]
   },
   {
     "id": "b14-59",
@@ -1815,7 +2011,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "すわります adalah Kelompok I berakhiran り (い・ち・り → って), sehingga berubah menjadi すわって."
+    "explain": "すわります adalah Kelompok I berakhiran り (い・ち・り → って), sehingga berubah menjadi すわって.",
+    "quickAnswer": "すわります (Kelompok I, り → って) menjadi すわって.",
+    "optionExplains": [
+      "SALAH: すわりて keliru karena り harus berubah menjadi って.",
+      "SALAH: すわんで keliru karena り bukan み, び, atau に.",
+      "BENAR: すわります → すわって (duduk).",
+      "SALAH: すわいて keliru karena perubahan り bukan いて."
+    ]
   },
   {
     "id": "b14-60",
@@ -1844,7 +2047,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "よみます adalah Kelompok I berakhiran み (み・び・に → んで), sehingga berubah menjadi よんで. (Catatan: よびます juga berubah menjadi よんで)."
+    "explain": "よみます adalah Kelompok I berakhiran み (み・び・に → んで), sehingga berubah menjadi よんで. (Catatan: よびます juga berubah menjadi よんで).",
+    "quickAnswer": "よみます (Kelompok I, み → んで) menjadi よんで.",
+    "optionExplains": [
+      "BENAR: よみます → よんで (membaca).",
+      "SALAH: よって keliru karena み bukan い, ち, atau り.",
+      "SALAH: よいて keliru karena perubahan み bukan いて.",
+      "SALAH: よみて keliru karena み harus berubah menjadi んで."
+    ]
   },
   {
     "id": "b14-61",
@@ -1873,7 +2083,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "あそびます adalah Kelompok I berakhiran び (み・び・に → んで), sehingga menjadi あそんで."
+    "explain": "あそびます adalah Kelompok I berakhiran び (み・び・に → んで), sehingga menjadi あそんで.",
+    "quickAnswer": "あそびます (Kelompok I, び → んで) menjadi あそんで.",
+    "optionExplains": [
+      "SALAH: あそびて keliru karena び harus berubah menjadi んで.",
+      "BENAR: あそびます → あそんで (bermain).",
+      "SALAH: あそって keliru karena び bukan い, ち, atau り.",
+      "SALAH: あそいで keliru karena perubahan び bukan いで."
+    ]
   },
   {
     "id": "b14-62",
@@ -1902,7 +2119,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "およぎます adalah Kelompok I berakhiran ぎ, sehingga berubah menjadi およいで (bukan およいて)."
+    "explain": "およぎます adalah Kelompok I berakhiran ぎ, sehingga berubah menjadi およいで (bukan およいて).",
+    "quickAnswer": "およぎます (Kelompok I, ぎ → いで) menjadi およいで.",
+    "optionExplains": [
+      "SALAH: およいて keliru karena ぎ berubah menjadi いで dengan dakuten.",
+      "SALAH: およぎて keliru karena ぎ harus berubah, bukan dipertahankan.",
+      "SALAH: およんで keliru karena ぎ bukan み, び, atau に.",
+      "BENAR: およぎます → およいで (berenang)."
+    ]
   },
   {
     "id": "b14-63",
@@ -1931,7 +2155,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "けします adalah Kelompok I berakhiran し, sehingga berubah menjadi けして (し → して)."
+    "explain": "けします adalah Kelompok I berakhiran し, sehingga berubah menjadi けして (し → して).",
+    "quickAnswer": "けします (Kelompok I, し → して) menjadi けして.",
+    "optionExplains": [
+      "SALAH: けって keliru karena し bukan い, ち, atau り.",
+      "SALAH: けいて keliru karena perubahan し bukan いて.",
+      "BENAR: けします → けして (mematikan).",
+      "SALAH: けんで keliru karena し bukan み, び, atau に."
+    ]
   },
   {
     "id": "b14-64",
@@ -1960,7 +2191,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "おきます (bangun tidur) adalah kata kerja khusus Kelompok II, jadi cukup buang ます dan tambah て → おきて."
+    "explain": "おきます (bangun tidur) adalah kata kerja khusus Kelompok II, jadi cukup buang ます dan tambah て → おきて.",
+    "quickAnswer": "おきます (bangun tidur) adalah Kelompok II, jadi bentuk-て-nya おきて.",
+    "optionExplains": [
+      "BENAR: おきます (bangun tidur) → おきて.",
+      "SALAH: おいて berasal dari おきます yang berarti meletakkan, Kelompok I.",
+      "SALAH: おって keliru karena き harus berubah menjadi きて.",
+      "SALAH: おきって keliru karena Kelompok II tidak memakai って."
+    ]
   },
   {
     "id": "b14-65",
@@ -1989,7 +2227,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Semua kata kerja Kelompok III yang berakhiran します berubah menjadi して → べんきょうして."
+    "explain": "Semua kata kerja Kelompok III yang berakhiran します berubah menjadi して → べんきょうして.",
+    "quickAnswer": "べんきょうします (Kelompok III) menjadi べんきょうして.",
+    "optionExplains": [
+      "SALAH: べんきょうしって keliru karena します berubah menjadi して.",
+      "BENAR: べんきょうします → べんきょうして.",
+      "SALAH: べんきょうすて keliru karena akhiran します berubah menjadi して.",
+      "SALAH: べんきょうしまして adalah bentuk sopan lampau, bukan bentuk-て biasa."
+    ]
   },
   {
     "id": "b14-66",
@@ -2054,7 +2299,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "すわります (Kelompok I berakhiran り) harus menjadi すわって (い・ち・り → って), bukan すわいて."
+    "explain": "すわります (Kelompok I berakhiran り) harus menjadi すわって (い・ち・り → って), bukan すわいて.",
+    "quickAnswer": "すわります harus menjadi すわって, bukan すわいて.",
+    "optionExplains": [
+      "BUKAN KUNCI: たちます → たって sudah benar (ち → って).",
+      "BUKAN KUNCI: はじめます → はじめて sudah benar karena Kelompok II.",
+      "KUNCI: すわります → すわいて salah; seharusnya すわって.",
+      "BUKAN KUNCI: あそびます → あそんで sudah benar (び → んで)."
+    ]
   },
   {
     "id": "b14-68",
@@ -2083,7 +2335,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "おしえます (Kelompok II) → おしえて adalah benar. Yang lain salah: いきます → いって, よびます → よんで, まちます → まって."
+    "explain": "おしえます (Kelompok II) → おしえて adalah benar. Yang lain salah: いきます → いって, よびます → よんで, まちます → まって.",
+    "quickAnswer": "おしえます (Kelompok II) berubah menjadi おしえて.",
+    "optionExplains": [
+      "BUKAN KUNCI: いきます → いいて salah; seharusnya いって.",
+      "KUNCI: おしえます → おしえて sudah benar karena Kelompok II.",
+      "BUKAN KUNCI: よびます → よびて salah; seharusnya よんで.",
+      "BUKAN KUNCI: まちます → まいて salah; seharusnya まって."
+    ]
   },
   {
     "id": "b14-69",
@@ -2112,7 +2371,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "あけます adalah Kelompok II (bunyi -e sebelum ます), jadi bentuk-て-nya adalah あけて → あけて ください (tolong buka)."
+    "explain": "あけます adalah Kelompok II (bunyi -e sebelum ます), jadi bentuk-て-nya adalah あけて → あけて ください (tolong buka).",
+    "quickAnswer": "あけます (Kelompok II) menjadi あけて ください.",
+    "optionExplains": [
+      "BENAR: まどを あけて ください berarti 'tolong buka jendelanya'.",
+      "SALAH: あけって keliru karena Kelompok II tidak memakai って.",
+      "SALAH: あきて berasal dari あきます (terbuka), bukan membuka.",
+      "SALAH: あけいて keliru karena Kelompok II cukup ditambah て."
+    ]
   },
   {
     "id": "b14-70",
@@ -2141,7 +2407,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "すわります (Kelompok I: り → って) menjadi すわって ください (silakan duduk)."
+    "explain": "すわります (Kelompok I: り → って) menjadi すわって ください (silakan duduk).",
+    "quickAnswer": "すわります (り → って) menjadi すわって ください.",
+    "optionExplains": [
+      "SALAH: すわりて keliru karena り harus berubah menjadi って.",
+      "SALAH: すわいて keliru karena perubahan り bukan いて.",
+      "SALAH: すわんで keliru karena り bukan み, び, atau に.",
+      "BENAR: この いすに すわって ください berarti 'silakan duduk di kursi ini'."
+    ]
   },
   {
     "id": "b14-71",
@@ -2170,7 +2443,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "みせます adalah Kelompok II, sehingga bentuk-て-nya adalah みせて → みせて ください (tolong perlihatkan)."
+    "explain": "みせます adalah Kelompok II, sehingga bentuk-て-nya adalah みせて → みせて ください (tolong perlihatkan).",
+    "quickAnswer": "みせます (Kelompok II) menjadi みせて ください.",
+    "optionExplains": [
+      "SALAH: みせって keliru karena Kelompok II tidak memakai って.",
+      "SALAH: みして keliru karena batangnya みせ, bukan みし.",
+      "BENAR: パスポートを みせて ください berarti 'tolong perlihatkan paspor'.",
+      "SALAH: みせんて keliru karena bentuk negatif tidak dipakai di sini."
+    ]
   },
   {
     "id": "b14-72",
@@ -2199,7 +2479,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "とります (Kelompok I: り → って) menjadi とって → とって ください (tolong ambilkan)."
+    "explain": "とります (Kelompok I: り → って) menjadi とって → とって ください (tolong ambilkan).",
+    "quickAnswer": "とります (り → って) menjadi とって ください.",
+    "optionExplains": [
+      "SALAH: とりて keliru karena り harus berubah menjadi って.",
+      "BENAR: その さとうを とって ください berarti 'tolong ambilkan gula itu'.",
+      "SALAH: とんで berasal dari とびます (terbang), bukan mengambil.",
+      "SALAH: といて keliru karena perubahan り bukan いて."
+    ]
   },
   {
     "id": "b14-73",
@@ -2228,7 +2515,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "ききます (Kelompok I: き → いて) menjadi きいて → きいて ください (tolong dengarkan baik-baik)."
+    "explain": "ききます (Kelompok I: き → いて) menjadi きいて → きいて ください (tolong dengarkan baik-baik).",
+    "quickAnswer": "ききます (き → いて) menjadi きいて ください.",
+    "optionExplains": [
+      "BENAR: CDを よく きいて ください berarti 'tolong dengarkan CD-nya baik-baik'.",
+      "SALAH: きって berasal dari きります (memotong), bukan mendengarkan.",
+      "SALAH: ききて keliru karena き harus berubah menjadi いて.",
+      "SALAH: きいで keliru karena き berubah menjadi いて tanpa dakuten."
+    ]
   },
   {
     "id": "b14-74",
@@ -2257,7 +2551,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "きます (datang, Kelompok III) berubah menjadi きて → あとで また きて ください (nanti tolong datang lagi)."
+    "explain": "きます (datang, Kelompok III) berubah menjadi きて → あとで また きて ください (nanti tolong datang lagi).",
+    "quickAnswer": "きます (datang, Kelompok III) menjadi きて ください.",
+    "optionExplains": [
+      "SALAH: きって berasal dari きります (memotong), bukan datang.",
+      "SALAH: くって berasal dari くいます, bukan きます.",
+      "SALAH: きいて berasal dari ききます (mendengar), bukan datang.",
+      "BENAR: あとで また きて ください berarti 'nanti tolong datang lagi'."
+    ]
   },
   {
     "id": "b14-75",
@@ -2286,7 +2587,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "まがります (Kelompok I: り → って) menjadi まがって → まがって ください (tolong belok)."
+    "explain": "まがります (Kelompok I: り → って) menjadi まがって → まがって ください (tolong belok).",
+    "quickAnswer": "まがります (り → って) menjadi まがって ください.",
+    "optionExplains": [
+      "SALAH: まがりて keliru karena り harus berubah menjadi って.",
+      "SALAH: まがいて keliru karena perubahan り bukan いて.",
+      "BENAR: ひだりへ まがって ください berarti 'tolong belok ke kiri'.",
+      "SALAH: まがんで keliru karena り bukan み, び, atau に."
+    ]
   },
   {
     "id": "b14-76",
@@ -2315,7 +2623,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "およぎます (Kelompok I: ぎ → いで) menjadi およいで + います = およいで います (sedang berenang)."
+    "explain": "およぎます (Kelompok I: ぎ → いで) menjadi およいで + います = およいで います (sedang berenang).",
+    "quickAnswer": "およぎます (ぎ → いで) menjadi およいで います.",
+    "optionExplains": [
+      "SALAH: およぎて keliru karena ぎ harus berubah menjadi いで.",
+      "BENAR: プールで およいで います berarti 'sedang berenang di kolam'.",
+      "SALAH: およいて keliru karena ぎ berubah menjadi いで dengan dakuten.",
+      "SALAH: およんで keliru karena ぎ bukan み, び, atau に."
+    ]
   },
   {
     "id": "b14-77",
@@ -2344,7 +2659,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "さんぽします (Kelompok III) menjadi さんぽして + います = さんぽして います (sedang berjalan-jalan)."
+    "explain": "さんぽします (Kelompok III) menjadi さんぽして + います = さんぽして います (sedang berjalan-jalan).",
+    "quickAnswer": "さんぽします (Kelompok III) menjadi さんぽして います.",
+    "optionExplains": [
+      "BENAR: こうえんを さんぽして います berarti 'sedang berjalan-jalan di taman'.",
+      "SALAH: さんぽしって います keliru karena します berubah menjadi して.",
+      "SALAH: さんぽします います keliru karena bentuk ます tidak dipakai sebelum います.",
+      "SALAH: さんぽしまして います keliru karena まして bukan bentuk-て biasa."
+    ]
   },
   {
     "id": "b14-78",
@@ -2373,7 +2695,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "まちます (Kelompok I: ち → って) menjadi まって + います = まって います (sedang menunggu)."
+    "explain": "まちます (Kelompok I: ち → って) menjadi まって + います = まって います (sedang menunggu).",
+    "quickAnswer": "まちます (ち → って) menjadi まって います.",
+    "optionExplains": [
+      "SALAH: まちて keliru karena ち harus berubah menjadi って.",
+      "SALAH: まいて keliru karena perubahan ち bukan いて.",
+      "SALAH: まんで keliru karena ち bukan み, び, atau に.",
+      "BENAR: タクシーを まって います berarti 'sedang menunggu taksi'."
+    ]
   },
   {
     "id": "b14-79",
@@ -2402,7 +2731,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "Karena ada penanda waktu いま (sekarang), gunakan pola sedang berlangsung V-て います → べんきょうして います."
+    "explain": "Karena ada penanda waktu いま (sekarang), gunakan pola sedang berlangsung V-て います → べんきょうして います.",
+    "quickAnswer": "べんきょうします (Kelompok III) menjadi べんきょうして います.",
+    "optionExplains": [
+      "SALAH: べんきょうして ください adalah permintaan 'tolong belajar'.",
+      "SALAH: べんきょうしましょうか menawarkan diri belajar.",
+      "BENAR: かんじを べんきょうして います berarti 'sedang belajar kanji'.",
+      "SALAH: べんきょうしって います keliru karena します berubah menjadi して."
+    ]
   },
   {
     "id": "b14-80",
@@ -2431,7 +2767,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menanyakan apa yang sedang dilakukan seseorang sekarang, gunakan 「なにを して いますか」."
+    "explain": "Untuk menanyakan apa yang sedang dilakukan seseorang sekarang, gunakan 「なにを して いますか」.",
+    "quickAnswer": "Menanyakan kegiatan yang sedang berlangsung memakai して いますか.",
+    "optionExplains": [
+      "SALAH: して ください adalah permintaan 'tolong lakukan'.",
+      "BENAR: なにを して いますか berarti 'sedang melakukan apa?'.",
+      "SALAH: しましょうか menawarkan diri melakukan sesuatu.",
+      "SALAH: しましたか menanyakan kegiatan yang sudah selesai."
+    ]
   },
   {
     "id": "b14-81",
@@ -2460,7 +2803,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "コピーします (Kelompok III) menjadi コピーして + います = コピーして います (sedang memfotokopi)."
+    "explain": "コピーします (Kelompok III) menjadi コピーして + います = コピーして います (sedang memfotokopi).",
+    "quickAnswer": "コピーします (Kelompok III) menjadi コピーして います.",
+    "optionExplains": [
+      "BENAR: この ちずを コピーして います berarti 'sedang memfotokopi peta ini'.",
+      "SALAH: コピーしって います keliru karena します berubah menjadi して.",
+      "SALAH: コピーして ください adalah permintaan 'tolong fotokopi'.",
+      "SALAH: コピーしましょうか menawarkan diri memfotokopi."
+    ]
   },
   {
     "id": "b14-82",
@@ -2489,7 +2839,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "つけます → batang つけ + ましょうか = つけましょうか (Mau saya nyalakan?)."
+    "explain": "つけます → batang つけ + ましょうか = つけましょうか (Mau saya nyalakan?).",
+    "quickAnswer": "つけます → batang つけ + ましょうか = つけましょうか.",
+    "optionExplains": [
+      "SALAH: つけて ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "SALAH: つけて ください justru meminta orang lain menyalakan.",
+      "SALAH: つけて いますか menanyakan apakah sedang menyalakan.",
+      "BENAR: でんきを つけましょうか berarti 'mau saya nyalakan lampunya?'."
+    ]
   },
   {
     "id": "b14-83",
@@ -2518,7 +2875,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "しめます → batang しめ + ましょうか = しめましょうか (Mau saya tutupkan?)."
+    "explain": "しめます → batang しめ + ましょうか = しめましょうか (Mau saya tutupkan?).",
+    "quickAnswer": "しめます → batang しめ + ましょうか = しめましょうか.",
+    "optionExplains": [
+      "SALAH: しめて ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "SALAH: しめて います menyatakan sedang menutup, bukan menawarkan.",
+      "BENAR: まどを しめましょうか berarti 'mau saya tutupkan jendelanya?'.",
+      "SALAH: しめて ください justru meminta orang lain menutup."
+    ]
   },
   {
     "id": "b14-84",
@@ -2547,7 +2911,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "かきます → batang かき + ましょうか = かきましょうか (Mau saya gambarkan/tuliskan?)."
+    "explain": "かきます → batang かき + ましょうか = かきましょうか (Mau saya gambarkan/tuliskan?).",
+    "quickAnswer": "かきます → batang かき + ましょうか = かきましょうか.",
+    "optionExplains": [
+      "SALAH: かいて ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "BENAR: ちずを かきましょうか berarti 'mau saya gambarkan petanya?'.",
+      "SALAH: かいて ください adalah permintaan 'tolong gambar'.",
+      "SALAH: かいて いますか menanyakan apakah sedang menggambar."
+    ]
   },
   {
     "id": "b14-85",
@@ -2576,7 +2947,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "おしえます → batang おしえ + ましょうか = おしえましょうか (Mau saya beri tahu / ajarkan?)."
+    "explain": "おしえます → batang おしえ + ましょうか = おしえましょうか (Mau saya beri tahu / ajarkan?).",
+    "quickAnswer": "おしえます → batang おしえ + ましょうか = おしえましょうか.",
+    "optionExplains": [
+      "BENAR: よみかたを おしえましょうか berarti 'mau saya beri tahu cara membacanya?'.",
+      "SALAH: おしえて ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "SALAH: おしえて ください adalah permintaan 'tolong ajarkan'.",
+      "SALAH: おしえて いますか menanyakan apakah sedang mengajar."
+    ]
   },
   {
     "id": "b14-86",
@@ -2605,7 +2983,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "～ましょうか menempel langsung pada batang V-ます (しめ + ましょうか), bukan bentuk-て atau bentuk-ます utuh."
+    "explain": "～ましょうか menempel langsung pada batang V-ます (しめ + ましょうか), bukan bentuk-て atau bentuk-ます utuh.",
+    "quickAnswer": "ましょうか menempel langsung pada batang ます: しめましょうか.",
+    "optionExplains": [
+      "BUKAN KUNCI: しめて ましょうか keliru karena bentuk-て tidak dipakai sebelum ましょうか.",
+      "BUKAN KUNCI: しめます ましょうか keliru karena bentuk ます utuh tidak dipakai.",
+      "BUKAN KUNCI: しめって ましょうか keliru karena しめます bukan kata kerja berakhiran って.",
+      "KUNCI: まどを しめましょうか sudah benar memakai batang しめ + ましょうか."
+    ]
   },
   {
     "id": "b14-87",
@@ -2634,7 +3019,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "Masuk ke suatu tempat (はいります) memakai partikel に (きっさてんに はいります)."
+    "explain": "Masuk ke suatu tempat (はいります) memakai partikel に (きっさてんに はいります).",
+    "quickAnswer": "Tujuan masuk pada はいります ditandai partikel に.",
+    "optionExplains": [
+      "SALAH: を dipakai untuk titik keluar seperti でます, bukan masuk.",
+      "SALAH: で menandai tempat berlangsungnya tindakan, bukan tujuan masuk.",
+      "BENAR: きっさてんに はいって います berarti 'sedang masuk ke kedai kopi'.",
+      "SALAH: が menandai subjek, bukan tujuan masuk."
+    ]
   },
   {
     "id": "b14-88",
@@ -2663,7 +3055,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Keluar dari suatu ruangan atau gedung (でます) selalu memakai partikel を (かいしゃを でます)."
+    "explain": "Keluar dari suatu ruangan atau gedung (でます) selalu memakai partikel を (かいしゃを でます).",
+    "quickAnswer": "Titik keluar pada でます ditandai partikel を.",
+    "optionExplains": [
+      "SALAH: に menandai tujuan atau waktu, bukan titik keluar.",
+      "BENAR: かいしゃを でます berarti 'keluar dari kantor'.",
+      "SALAH: へ menandai arah menuju, bukan titik keluar.",
+      "SALAH: が menandai subjek, bukan titik keluar."
+    ]
   },
   {
     "id": "b14-89",
@@ -2692,7 +3091,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "Orang yang dipanggil (よびます) ditandai dengan partikel objek を."
+    "explain": "Orang yang dipanggil (よびます) ditandai dengan partikel objek を.",
+    "quickAnswer": "Orang yang dipanggil dengan よびます ditandai partikel を.",
+    "optionExplains": [
+      "BENAR: がくせいを よんで います berarti 'sedang memanggil siswa'.",
+      "SALAH: に menandai tujuan atau waktu, bukan objek panggilan.",
+      "SALAH: で menandai tempat atau alat, bukan objek panggilan.",
+      "SALAH: へ menandai arah, bukan objek panggilan."
+    ]
   },
   {
     "id": "b14-90",
@@ -2721,7 +3127,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "たちます (berdiri, ち → って) menjadi たって + ください → ちょっと たって ください."
+    "explain": "たちます (berdiri, ち → って) menjadi たって + ください → ちょっと たって ください.",
+    "quickAnswer": "たちます (ち → って) menjadi たって ください.",
+    "optionExplains": [
+      "BUKAN KUNCI: すわって ください berarti 'tolong duduk'.",
+      "BUKAN KUNCI: たって います menyatakan 'sedang berdiri'.",
+      "BUKAN KUNCI: たちましょうか menawarkan diri berdiri.",
+      "KUNCI: ちょっと たって ください berarti 'tolong berdiri sebentar'."
+    ]
   },
   {
     "id": "b14-91",
@@ -2750,7 +3163,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "まちます (menunggu, ち → って) menjadi まって います untuk aksi yang sedang berlangsung."
+    "explain": "まちます (menunggu, ち → って) menjadi まって います untuk aksi yang sedang berlangsung.",
+    "quickAnswer": "まちます (ち → って) menjadi まって います.",
+    "optionExplains": [
+      "BUKAN KUNCI: まって ください adalah permintaan 'tolong tunggu'.",
+      "BUKAN KUNCI: まちます menyatakan kebiasaan atau akan menunggu, bukan sedang.",
+      "KUNCI: いま ともだちを まって います berarti 'sekarang saya sedang menunggu teman'.",
+      "BUKAN KUNCI: まちましょうか menawarkan diri menunggu."
+    ]
   },
   {
     "id": "b14-92",
@@ -2779,7 +3199,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Menawarkan bantuan membuka pintu menggunakan batang あけ + ましょうか → ドアを あけましょうか."
+    "explain": "Menawarkan bantuan membuka pintu menggunakan batang あけ + ましょうか → ドアを あけましょうか.",
+    "quickAnswer": "あけます → batang あけ + ましょうか menawarkan diri membuka pintu.",
+    "optionExplains": [
+      "BUKAN KUNCI: ドアを あけて ください adalah permintaan 'tolong buka pintunya'.",
+      "KUNCI: ドアを あけましょうか berarti 'mau saya bukakan pintunya?'.",
+      "BUKAN KUNCI: ドアを しめましょうか berarti menawarkan diri menutup pintu.",
+      "BUKAN KUNCI: ドアを あけて いますか menanyakan apakah pintunya sedang dibuka."
+    ]
   },
   {
     "id": "b14-93",
@@ -2808,7 +3235,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "Alat atau aksara yang digunakan memakai partikel で (カタカナで), dan かきます → かいて ください."
+    "explain": "Alat atau aksara yang digunakan memakai partikel で (カタカナで), dan かきます → かいて ください.",
+    "quickAnswer": "Alat atau aksara memakai で; かきます → かいて ください.",
+    "optionExplains": [
+      "KUNCI: ここに カタカナで なまえを かいて ください berarti 'tolong tulis nama di sini dengan katakana'.",
+      "BUKAN KUNCI: カタカナを なまえに keliru karena カタカナ adalah alat, ditandai で.",
+      "BUKAN KUNCI: かって ください keliru karena かって berasal dari かいます (membeli).",
+      "BUKAN KUNCI: かきましょうか menawarkan diri menulis, bukan meminta."
+    ]
   },
   {
     "id": "b14-94",
@@ -2837,7 +3271,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "もう すこし = sedikit lagi, ゆっくり = pelan-pelan, はなして ください = tolong bicara."
+    "explain": "もう すこし = sedikit lagi, ゆっくり = pelan-pelan, はなして ください = tolong bicara.",
+    "quickAnswer": "もう すこし ゆっくり = sedikit lebih pelan; はなして ください = tolong bicara.",
+    "optionExplains": [
+      "SALAH: 'segera pergi' tidak ada dalam kalimat ini.",
+      "SALAH: もう いちど berarti 'sekali lagi', bukan もう すこし.",
+      "SALAH: Kalimat ini adalah permintaan, bukan pernyataan sedang berbicara.",
+      "BENAR: もう すこし ゆっくり はなして ください berarti 'tolong bicara sedikit lebih pelan'."
+    ]
   },
   {
     "id": "b14-95",
@@ -2866,7 +3307,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 2,
-    "explain": "もう いっかい = sekali lagi, じむしょへ きて ください = tolong datang ke kantor."
+    "explain": "もう いっかい = sekali lagi, じむしょへ きて ください = tolong datang ke kantor.",
+    "quickAnswer": "もう いっかい = sekali lagi; きて ください = tolong datang.",
+    "optionExplains": [
+      "SALAH: この じむしょへ きて ください berarti datang ke kantor ini, bukan pergi ke kantor itu.",
+      "SALAH: Kalimat ini meminta orang lain datang, bukan menyatakan pembicara akan datang.",
+      "BENAR: あした もう いっかい この じむしょへ きて ください berarti 'besok tolong datang sekali lagi ke kantor ini'.",
+      "SALAH: Kalimat ini bukan tawaran mengantar."
+    ]
   },
   {
     "id": "b14-96",
@@ -2895,7 +3343,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "もちます (ち → って) menjadi もって + ください = tolong pegang / bawakan."
+    "explain": "もちます (ち → って) menjadi もって + ください = tolong pegang / bawakan.",
+    "quickAnswer": "もちます (ち → って) + ください = tolong pegang atau bawakan.",
+    "optionExplains": [
+      "SALAH: もちましょうか menawarkan diri membawakan, bukan meminta.",
+      "BENAR: この にもつを もって ください berarti 'tolong pegang atau bawakan barang ini'.",
+      "SALAH: もって います berarti 'sedang membawa', bukan permintaan.",
+      "SALAH: Kalimat ini meminta sekarang, bukan nanti."
+    ]
   },
   {
     "id": "b14-97",
@@ -2924,7 +3379,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 0,
-    "explain": "Guru meminta siswa memulai tes, menulis nama (なまえを かいて ください), lalu menulis jawaban nomor 1–10 (こたえを かいて ください)."
+    "explain": "Guru meminta siswa memulai tes, menulis nama (なまえを かいて ください), lalu menulis jawaban nomor 1–10 (こたえを かいて ください).",
+    "quickAnswer": "Siswa diminta menulis nama lalu menjawab soal nomor 1 sampai 10.",
+    "optionExplains": [
+      "BENAR: なまえを かいて ください lalu 1ばんから 10ばんまで こたえを かいて ください.",
+      "SALAH: Menulis nama tetap diminta, dan soal harus dijawab, bukan hanya dibaca.",
+      "SALAH: Tidak ada permintaan menulis alamat atau mengumpulkan kertas.",
+      "SALAH: Instruksi ditujukan kepada siswa, bukan membantu teman."
+    ]
   },
   {
     "id": "b14-98",
@@ -2953,7 +3415,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk menjawab permintaan tolong dengan ramah dan bersedia, gunakan 「はい、いいですよ。」 (Ya, boleh / tentu saja)."
+    "explain": "Untuk menjawab permintaan tolong dengan ramah dan bersedia, gunakan 「はい、いいですよ。」 (Ya, boleh / tentu saja).",
+    "quickAnswer": "Menerima permintaan tolong dengan ramah dijawab はい、いいですよ.",
+    "optionExplains": [
+      "SALAH: あれ？ menyatakan heran, bukan menyetujui permintaan.",
+      "SALAH: おつりです berarti 'ini uang kembalian', tidak nyambung.",
+      "SALAH: けっこうです justru menolak dengan halus.",
+      "BENAR: はい、いいですよ berarti 'ya, boleh / tentu saja'."
+    ]
   },
   {
     "id": "b14-99",
@@ -2982,7 +3451,14 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 3,
-    "explain": "「さあ」 (Nah / Ayo) digunakan untuk mengajak memulai atau mendorong tindakan bersama."
+    "explain": "「さあ」 (Nah / Ayo) digunakan untuk mengajak memulai atau mendorong tindakan bersama.",
+    "quickAnswer": "さあ dipakai untuk mengajak memulai pelajaran bersama.",
+    "optionExplains": [
+      "SALAH: あれ menyatakan heran, bukan mengajak memulai.",
+      "SALAH: すぐ berarti 'segera', bukan kata pembuka ajakan.",
+      "SALAH: あとで berarti 'nanti', tidak cocok membuka pelajaran.",
+      "BENAR: さあ、きょうの べんきょうを はじめましょう berarti 'nah, mari mulai pelajaran hari ini'."
+    ]
   },
   {
     "id": "b14-100",
@@ -3011,6 +3487,13 @@ window.MNN_BANK[14] = [
       }
     ],
     "answer": 1,
-    "explain": "Memberi petunjuk arah menggunakan bentuk permintaan V-て ください: 「あの しんごうを みぎへ まがって ください」 (Tolong belok kanan di lampu lalu lintas itu)."
+    "explain": "Memberi petunjuk arah menggunakan bentuk permintaan V-て ください: 「あの しんごうを みぎへ まがって ください」 (Tolong belok kanan di lampu lalu lintas itu).",
+    "quickAnswer": "Memberi petunjuk arah memakai へ + まがって ください.",
+    "optionExplains": [
+      "SALAH: まがって います menyatakan sedang belok, bukan petunjuk.",
+      "BENAR: あの しんごうを みぎへ まがって ください berarti 'tolong belok kanan di lampu itu'.",
+      "SALAH: まがりましょうか menawarkan diri belok, bukan memberi petunjuk.",
+      "SALAH: まがりて ください keliru karena り harus berubah menjadi って."
+    ]
   }
 ];
