@@ -4,18 +4,22 @@
 
 **Blocked by:** 01 — Fase 1
 
-**Status:** ready-for-agent
+**Status:** resolved (2026-12-04)
 
 ## Checklist
 
-- [ ] Bab 18 — 85 soal non-kosakata
-- [ ] Bab 19 — 87 soal non-kosakata
-- [ ] `node tools/validate-bank.mjs --bab=18` dan `--bab=19` lulus
-- [ ] Spot-check 5 soal per bab
-- [ ] `node tools/build-bank.mjs`
-- [ ] Commit per bab, tanpa push
+- [x] Bab 18 — 85 soal non-kosakata
+- [x] Bab 19 — 87 soal non-kosakata
+- [x] `node tools/validate-bank.mjs --bab=18` dan `--bab=19` lulus
+- [x] Spot-check 5 soal per bab
+- [x] `node tools/build-bank.mjs`
+- [x] Commit per bab, tanpa push (push setelah review)
 
 ## Catatan
 
 - Bab 18 (bentuk `-Ta`, pengalaman) dan Bab 19 (`～たり～たり`, `なります`) banyak soal konjugasi — pastikan penjelasan menyebut perubahan bunyi yang tepat.
 - Sisa kosakata: Bab 18 = 11, Bab 19 = 9 (Fase 5).
+
+## Comments
+
+**2026-12-04 — selesai.** 172/172 soal non-kosakata terisi. Cakupan per bab: Bab 18 = 89/89, Bab 19 = 91/91 (termasuk 4 soal lama per bab). Validator global: `2125 soal (826 dilengkapi) — OK`. Commit: `feat(n5): pembahasan per opsi bab 18 (85 soal non-kosakata)` dan `... bab 19 (87 soal non-kosakata)`.
