@@ -14,6 +14,114 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b11-05": {
+    qa: "りょうしん berarti 'orang tua' (ayah dan ibu).",
+    oe: [
+      "SALAH: 'saudara kandung' adalah きょうだい, bukan りょうしん.",
+      "SALAH: 'anak' adalah こども, bukan りょうしん.",
+      "SALAH: 'kakek dan nenek' bukan arti りょうしん; りょうしん adalah ayah dan ibu.",
+      "BENAR: りょうしん berarti 'orang tua'."
+    ]
+  },
+  "b11-06": {
+    qa: "きょうだい berarti 'saudara kandung'.",
+    oe: [
+      "SALAH: 'orang tua' adalah りょうしん, bukan きょうだい.",
+      "SALAH: 'teman kerja' adalah かいしゃの ひと atau どうりょう, bukan きょうだい.",
+      "SALAH: 'keluarga besar' adalah かぞく, bukan きょうだい.",
+      "BENAR: きょうだい berarti 'saudara kandung'."
+    ]
+  },
+  "b11-07": {
+    qa: "あに berarti 'kakak laki-laki' (untuk keluarga sendiri).",
+    oe: [
+      "SALAH: 'kakak perempuan' adalah あね, bukan あに.",
+      "BENAR: あに berarti 'kakak laki-laki'.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan あに.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan あに."
+    ]
+  },
+  "b11-08": {
+    qa: "あね berarti 'kakak perempuan' (untuk keluarga sendiri).",
+    oe: [
+      "BENAR: あね berarti 'kakak perempuan'.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan あね.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan あね.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan あね."
+    ]
+  },
+  "b11-09": {
+    qa: "おとうと berarti 'adik laki-laki'.",
+    oe: [
+      "SALAH: 'kakak perempuan' adalah あね, bukan おとうと.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan おとうと.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan おとうと.",
+      "BENAR: おとうと berarti 'adik laki-laki'."
+    ]
+  },
+  "b11-10": {
+    qa: "いもうと berarti 'adik perempuan'.",
+    oe: [
+      "SALAH: 'kakak perempuan' adalah あね, bukan いもうと.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan いもうと.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan いもうと.",
+      "BENAR: いもうと berarti 'adik perempuan'."
+    ]
+  },
+  "b11-11": {
+    qa: "どのくらい menanyakan 'berapa lama atau berapa banyak'.",
+    oe: [
+      "BENAR: どのくらい berarti 'berapa lama atau berapa banyak'.",
+      "SALAH: 'berapa harga' adalah いくら, bukan どのくらい.",
+      "SALAH: 'hari apa' adalah なんようび, bukan どのくらい.",
+      "SALAH: 'jam berapa' adalah なんじ, bukan どのくらい."
+    ]
+  },
+  "b11-12": {
+    qa: "ぜんぶで berarti 'seluruhnya, total'.",
+    oe: [
+      "SALAH: 'hanya' adalah だけ, bukan ぜんぶで.",
+      "BENAR: ぜんぶで berarti 'seluruhnya, total'.",
+      "SALAH: 'kira-kira' adalah ぐらい, bukan ぜんぶで.",
+      "SALAH: ぜんぶ berarti semua, bukan sebagian."
+    ]
+  },
+  "b11-13": {
+    qa: "ぐらい diletakkan setelah jumlah dan berarti 'kira-kira'.",
+    oe: [
+      "SALAH: ぐらい menyatakan perkiraan, bukan sama dengan.",
+      "BENAR: ぐらい berarti 'kira-kira'.",
+      "SALAH: ぐらい berarti perkiraan sekitar jumlah itu, bukan lebih dari.",
+      "SALAH: 'hanya' adalah だけ, bukan ぐらい."
+    ]
+  },
+  "b11-14": {
+    qa: "こどもが います dipakai untuk menyatakan 'mempunyai anak'.",
+    oe: [
+      "SALAH: 'tidur' adalah ねます, bukan います.",
+      "SALAH: 'sakit' adalah びょうきです, bukan います.",
+      "SALAH: 'pergi' adalah いきます, bukan います.",
+      "BENAR: こどもが います berarti 'mempunyai anak'."
+    ]
+  },
+  "b11-15": {
+    qa: "とお adalah hitungan untuk 'sepuluh buah' tanpa akhiran つ.",
+    oe: [
+      "SALAH: 'delapan buah' adalah やっつ, bukan とお.",
+      "SALAH: 'sepuluh orang' adalah じゅうにん, bukan とお.",
+      "BENAR: とお berarti 'sepuluh buah'.",
+      "SALAH: 'sembilan buah' adalah ここのつ, bukan とお."
+    ]
+  },
+  "b11-16": {
+    qa: "なんにん menanyakan jumlah 'berapa orang'.",
+    oe: [
+      "SALAH: 'berapa buah' adalah いくつ, bukan なんにん.",
+      "BENAR: なんにん berarti 'berapa orang'.",
+      "SALAH: 'berapa kali' adalah なんかい, bukan なんにん.",
+      "SALAH: 'berapa lembar' adalah なんまい, bukan なんにん."
+    ]
+  },
   "b11-18": {
     qa: "だけ membatasi にちようび sebagai satu-satunya hari libur.",
     oe: [
@@ -107,7 +215,7 @@ const DATA = {
   "b11-31": {
     qa: "Empat buah dalam seri ～つ adalah よっつ.",
     oe: [
-      "SALAH: よっかい menghitung kali, bukan buah.",
+      "SALAH: よっかい bukan bentuk yang benar; empat kali dibaca よんかい, sedangkan empat buah adalah よっつ.",
       "SALAH: しつ bukan satuan untuk buah.",
       "SALAH: よんつ bukan bentuk ～つ yang benar.",
       "BENAR: Empat buah dibaca よっつ."
@@ -170,7 +278,7 @@ const DATA = {
   "b11-40": {
     qa: "2じかんはん berarti dua setengah jam.",
     oe: [
-      "SALAH: ねん menyatakan tahun dan tidak cocok dengan はん.",
+      "SALAH: ねん menyatakan tahun, sedangkan perjalanan Tokyo–Osaka membutuhkan satuan jam (じかん).",
       "SALAH: かい menyatakan kali.",
       "SALAH: がつ adalah nama bulan.",
       "BENAR: 2じかんはん berarti dua setengah jam."
@@ -206,10 +314,10 @@ const DATA = {
   "b11-45": {
     qa: "Kata bilangan diletakkan sebelum kata kerja: かみを 2まい かいました.",
     oe: [
-      "SALAH: 2まいを di depan salah karena partikel を sudah dipakai untuk かみ.",
-      "SALAH: 2まいに memakai に yang tidak diperlukan.",
-      "BENAR: かみを 2まい かいました menempatkan bilangan sebelum kata kerja.",
-      "SALAH: を dipakai dua kali sehingga kalimatnya salah."
+      "BUKAN KUNCI: Partikel を keliru diletakkan pada kata bilangan 2まい, seharusnya pada objek かみ (かみを 2まい).",
+      "BUKAN KUNCI: Partikel を pada objek かみ hilang dan 2まいに memakai に yang tidak diperlukan.",
+      "KUNCI: かみを 2まい かいました menandai objek dengan を lalu meletakkan kata bilangan sebelum kata kerja.",
+      "BUKAN KUNCI: を dipakai dua kali sehingga kalimatnya salah."
     ]
   },
   "b11-46": {
@@ -224,8 +332,8 @@ const DATA = {
   "b11-47": {
     qa: "Pola kurun waktu に jumlah かい menyatakan frekuensi.",
     oe: [
-      "BENAR: Jogging tiga kali dalam satu minggu.",
-      "SALAH: Setiap tiga hari bukan arti pola ini.",
+      "BENAR: Pola 1しゅうかんに 3かい berarti tiga kali dalam satu minggu.",
+      "SALAH: 'setiap tiga hari' salah karena 1しゅうかん berarti satu minggu dan 3かい berarti tiga kali.",
       "SALAH: Posisi minggu dan kali terbalik.",
       "SALAH: 3かい bukan durasi tiga minggu."
     ]
@@ -257,13 +365,58 @@ const DATA = {
       "SALAH: Frekuensi ditanyakan dengan なんかい."
     ]
   },
+  "b11-51": {
+    qa: "ふなびん (船便[ふなびん]) berarti 'pos laut'.",
+    oe: [
+      "BENAR: ふなびん berarti 'pos laut'.",
+      "SALAH: 'pos udara' adalah こうくうびん (エアメール), bukan ふなびん.",
+      "SALAH: ふなびん dikirim lewat kapal laut, bukan layanan pos kilat.",
+      "SALAH: ふなびん berarti pengiriman via pos laut, bukan pos tercatat."
+    ]
+  },
+  "b11-52": {
+    qa: "こうくうびん (航空便[こうくうびん]) atau エアメール berarti 'pos udara'.",
+    oe: [
+      "SALAH: 'pos laut' adalah ふなびん, bukan こうくうびん.",
+      "BENAR: こうくうびん（エアメール） berarti 'pos udara'.",
+      "SALAH: 'kartu pos' adalah はがき, bukan こうくうびん.",
+      "SALAH: 'amplop' adalah ふうとう, bukan こうくうびん."
+    ]
+  },
+  "b11-53": {
+    qa: "クラス berarti 'kelas', cocok untuk tempat adanya mahasiswa asing.",
+    oe: [
+      "BENAR: クラス berarti 'kelas'.",
+      "SALAH: ガイド berarti 'pemandu wisata', bukan kelas.",
+      "SALAH: エレベーター berarti 'lift', bukan kelas.",
+      "SALAH: デパート berarti 'toserba', bukan kelas."
+    ]
+  },
   "b11-54": {
     qa: "いって きます diucapkan saat berpamitan hendak pergi keluar rumah.",
     oe: [
       "SALAH: Setelah makan dipakai ごちそうさま.",
       "BENAR: いって きます diucapkan saat pamit pergi.",
       "SALAH: Meminta maaf memakai すみません.",
-      "SALAH: Menerima barang dijawab dengan どうぞ atau ありがとう."
+      "SALAH: Saat menerima barang diucapkan ありがとうございます (どうぞ dipakai saat memberi/menawarkan)."
+    ]
+  },
+  "b11-55": {
+    qa: "あに dipakai untuk kakak laki-laki sendiri, sedangkan おにいさん untuk milik orang lain.",
+    oe: [
+      "BENAR: あに untuk kakak laki-laki sendiri; おにいさん untuk kakak laki-laki orang lain.",
+      "SALAH: Fungsinya terbalik antara あに (keluarga sendiri) dan おにいさん (orang lain).",
+      "SALAH: Keduanya berarti kakak laki-laki; adik laki-laki adalah おとうと.",
+      "SALAH: あに dipakai untuk kakak sendiri saat bercerita kepada orang lain."
+    ]
+  },
+  "b11-56": {
+    qa: "がいこく (外国[がいこく]) berarti 'luar negeri / negara asing'.",
+    oe: [
+      "SALAH: 'negara asal' adalah くに, bukan がいこく.",
+      "BENAR: がいこく berarti 'luar negeri / negara asing'.",
+      "SALAH: がいこく berarti negara asing, bukan perusahaan.",
+      "SALAH: 'mahasiswa asing' adalah りゅうがくせい, bukan がいこく."
     ]
   },
   "b11-57": {
@@ -288,7 +441,7 @@ const DATA = {
     qa: "6つ dibaca むっつ dengan konsonan rangkap っ.",
     oe: [
       "BENAR: 6つ dibaca むっつ.",
-      "SALAH: ろくつ tidak memakai bunyi rangkap っ.",
+      "SALAH: ろくつ salah karena seri ～つ memakai angka asli Jepang むっつ, bukan on'yomi ろく.",
       "SALAH: むいか adalah tanggal 6.",
       "SALAH: むつ kurang satu mora dari むっつ."
     ]
@@ -305,7 +458,7 @@ const DATA = {
   "b11-61": {
     qa: "8つ dibaca やっつ.",
     oe: [
-      "SALAH: はちつ tidak memakai bunyi rangkap っ.",
+      "SALAH: はちつ salah karena seri ～つ memakai angka asli Jepang やっつ, bukan on'yomi はち.",
       "SALAH: ようか adalah tanggal 8.",
       "BENAR: 8つ dibaca やっつ.",
       "SALAH: やつ kurang bunyi っ."
@@ -330,7 +483,7 @@ const DATA = {
     ]
   },
   "b11-64": {
-    qa: "1かげつ dibaca いっかげつ dengan perubahan bunyi つ menjadi っ.",
+    qa: "1かげつ dibaca いっかげつ dengan perubahan bunyi ち menjadi っ (dari いち + かげつ).",
     oe: [
       "SALAH: いちかげつ tidak memakai bunyi rangkap っ.",
       "BENAR: 1かげつ dibaca いっかげつ.",
@@ -352,7 +505,7 @@ const DATA = {
     oe: [
       "SALAH: いちしゅうかん tidak memakai bunyi rangkap っ.",
       "SALAH: ひとしゅうかん bukan bacaan yang dipakai.",
-      "SALAH: いっしゅう berarti satu minggu tanpa かん.",
+      "SALAH: いっしゅう tidak lengkap untuk menyatakan durasi '1 minggu' yang wajib diakhiri かん (いっしゅうかん).",
       "BENAR: 1しゅうかん dibaca いっしゅうかん."
     ]
   },
@@ -464,6 +617,15 @@ const DATA = {
       "SALAH: ひとりで berarti sendiri."
     ]
   },
+  "b11-82": {
+    qa: "みんな berarti 'semua orang / semuanya' dalam suatu kelompok.",
+    oe: [
+      "SALAH: ぜんぶで dipakai untuk menyebut angka total, bukan subjek orang.",
+      "SALAH: だけ berarti 'hanya' dan menempel setelah kata benda/jumlah.",
+      "SALAH: ぐらい berarti 'kira-kira' setelah jumlah.",
+      "BENAR: みんな berarti 'semuanya' untuk 10 siswa tersebut."
+    ]
+  },
   "b11-83": {
     qa: "Satu orang adalah ひとり; ひとつ untuk benda dan ふたり untuk dua orang.",
     oe: [
@@ -494,7 +656,7 @@ const DATA = {
   "b11-86": {
     qa: "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel.",
     oe: [
-      "BUKAN KUNCI: だけ salah posisi dan やっつ harus didahului ぜんぶで.",
+      "BUKAN KUNCI: だけ berarti 'hanya' yang bertentangan dengan makna 'semuanya total' (ぜんぶで), serta salah posisi.",
       "BUKAN KUNCI: ななつ berarti tujuh buah.",
       "BUKAN KUNCI: を tidak dipakai bersama あります.",
       "KUNCI: ぜんぶで やっつ あります menyatakan total delapan buah."
@@ -533,7 +695,7 @@ const DATA = {
       "BUKAN KUNCI: だけ berarti hanya, bukan kira-kira.",
       "BUKAN KUNCI: あります tidak menyatakan biaya.",
       "BUKAN KUNCI: タクシーに salah karena alat transportasi memakai で.",
-      "KUNCI: で ぐらい かかります menyatakan biaya kira-kira."
+      "KUNCI: タクシーで (dengan taksi) + 1000えんぐらい かかります (memakan biaya kira-kira 1.000 yen) tepat."
     ]
   },
   "b11-91": {
@@ -550,7 +712,7 @@ const DATA = {
     oe: [
       "BUKAN KUNCI: を dipakai dua kali sehingga kalimatnya salah.",
       "BUKAN KUNCI: 5まいに memakai に yang tidak diperlukan.",
-      "KUNCI: きってを 5まい かいました adalah urutan yang benar.",
+      "KUNCI: きってを 5まい かいました menempatkan kata bilangan 5まい tepat sebelum kata kerja tanpa partikel.",
       "BUKAN KUNCI: が salah karena きって adalah objek yang dibeli."
     ]
   },
@@ -623,12 +785,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

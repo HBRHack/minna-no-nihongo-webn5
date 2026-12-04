@@ -172,7 +172,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "りょうしん berarti orang tua (ayah dan ibu)."
+    "explain": "りょうしん berarti orang tua (ayah dan ibu).",
+    "quickAnswer": "りょうしん berarti 'orang tua' (ayah dan ibu).",
+    "optionExplains": [
+      "SALAH: 'saudara kandung' adalah きょうだい, bukan りょうしん.",
+      "SALAH: 'anak' adalah こども, bukan りょうしん.",
+      "SALAH: 'kakek dan nenek' bukan arti りょうしん; りょうしん adalah ayah dan ibu.",
+      "BENAR: りょうしん berarti 'orang tua'."
+    ]
   },
   {
     "id": "b11-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "きょうだい berarti saudara kandung."
+    "explain": "きょうだい berarti saudara kandung.",
+    "quickAnswer": "きょうだい berarti 'saudara kandung'.",
+    "optionExplains": [
+      "SALAH: 'orang tua' adalah りょうしん, bukan きょうだい.",
+      "SALAH: 'teman kerja' adalah かいしゃの ひと atau どうりょう, bukan きょうだい.",
+      "SALAH: 'keluarga besar' adalah かぞく, bukan きょうだい.",
+      "BENAR: きょうだい berarti 'saudara kandung'."
+    ]
   },
   {
     "id": "b11-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "あに berarti kakak laki-laki."
+    "explain": "あに berarti kakak laki-laki.",
+    "quickAnswer": "あに berarti 'kakak laki-laki' (untuk keluarga sendiri).",
+    "optionExplains": [
+      "SALAH: 'kakak perempuan' adalah あね, bukan あに.",
+      "BENAR: あに berarti 'kakak laki-laki'.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan あに.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan あに."
+    ]
   },
   {
     "id": "b11-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "あね berarti kakak perempuan."
+    "explain": "あね berarti kakak perempuan.",
+    "quickAnswer": "あね berarti 'kakak perempuan' (untuk keluarga sendiri).",
+    "optionExplains": [
+      "BENAR: あね berarti 'kakak perempuan'.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan あね.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan あね.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan あね."
+    ]
   },
   {
     "id": "b11-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "おとうと berarti adik laki-laki."
+    "explain": "おとうと berarti adik laki-laki.",
+    "quickAnswer": "おとうと berarti 'adik laki-laki'.",
+    "optionExplains": [
+      "SALAH: 'kakak perempuan' adalah あね, bukan おとうと.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan おとうと.",
+      "SALAH: 'adik perempuan' adalah いもうと, bukan おとうと.",
+      "BENAR: おとうと berarti 'adik laki-laki'."
+    ]
   },
   {
     "id": "b11-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "いもうと berarti adik perempuan."
+    "explain": "いもうと berarti adik perempuan.",
+    "quickAnswer": "いもうと berarti 'adik perempuan'.",
+    "optionExplains": [
+      "SALAH: 'kakak perempuan' adalah あね, bukan いもうと.",
+      "SALAH: 'adik laki-laki' adalah おとうと, bukan いもうと.",
+      "SALAH: 'kakak laki-laki' adalah あに, bukan いもうと.",
+      "BENAR: いもうと berarti 'adik perempuan'."
+    ]
   },
   {
     "id": "b11-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "どのくらい menanyakan lama waktu atau jumlah."
+    "explain": "どのくらい menanyakan lama waktu atau jumlah.",
+    "quickAnswer": "どのくらい menanyakan 'berapa lama atau berapa banyak'.",
+    "optionExplains": [
+      "BENAR: どのくらい berarti 'berapa lama atau berapa banyak'.",
+      "SALAH: 'berapa harga' adalah いくら, bukan どのくらい.",
+      "SALAH: 'hari apa' adalah なんようび, bukan どのくらい.",
+      "SALAH: 'jam berapa' adalah なんじ, bukan どのくらい."
+    ]
   },
   {
     "id": "b11-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "ぜんぶで berarti seluruhnya atau totalnya."
+    "explain": "ぜんぶで berarti seluruhnya atau totalnya.",
+    "quickAnswer": "ぜんぶで berarti 'seluruhnya, total'.",
+    "optionExplains": [
+      "SALAH: 'hanya' adalah だけ, bukan ぜんぶで.",
+      "BENAR: ぜんぶで berarti 'seluruhnya, total'.",
+      "SALAH: 'kira-kira' adalah ぐらい, bukan ぜんぶで.",
+      "SALAH: ぜんぶ berarti semua, bukan sebagian."
+    ]
   },
   {
     "id": "b11-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "ぐらい berarti kira-kira setelah jumlah."
+    "explain": "ぐらい berarti kira-kira setelah jumlah.",
+    "quickAnswer": "ぐらい diletakkan setelah jumlah dan berarti 'kira-kira'.",
+    "optionExplains": [
+      "SALAH: ぐらい menyatakan perkiraan, bukan sama dengan.",
+      "BENAR: ぐらい berarti 'kira-kira'.",
+      "SALAH: ぐらい berarti perkiraan sekitar jumlah itu, bukan lebih dari.",
+      "SALAH: 'hanya' adalah だけ, bukan ぐらい."
+    ]
   },
   {
     "id": "b11-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "います di sini berarti mempunyai anggota keluarga yang hidup."
+    "explain": "います di sini berarti mempunyai anggota keluarga yang hidup.",
+    "quickAnswer": "こどもが います dipakai untuk menyatakan 'mempunyai anak'.",
+    "optionExplains": [
+      "SALAH: 'tidur' adalah ねます, bukan います.",
+      "SALAH: 'sakit' adalah びょうきです, bukan います.",
+      "SALAH: 'pergi' adalah いきます, bukan います.",
+      "BENAR: こどもが います berarti 'mempunyai anak'."
+    ]
   },
   {
     "id": "b11-15",
@@ -462,7 +532,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 2,
-    "explain": "とお berarti sepuluh buah dan ditulis tanpa akhiran つ."
+    "explain": "とお berarti sepuluh buah dan ditulis tanpa akhiran つ.",
+    "quickAnswer": "とお adalah hitungan untuk 'sepuluh buah' tanpa akhiran つ.",
+    "optionExplains": [
+      "SALAH: 'delapan buah' adalah やっつ, bukan とお.",
+      "SALAH: 'sepuluh orang' adalah じゅうにん, bukan とお.",
+      "BENAR: とお berarti 'sepuluh buah'.",
+      "SALAH: 'sembilan buah' adalah ここのつ, bukan とお."
+    ]
   },
   {
     "id": "b11-16",
@@ -491,7 +568,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "なんにん menanyakan jumlah orang."
+    "explain": "なんにん menanyakan jumlah orang.",
+    "quickAnswer": "なんにん menanyakan jumlah 'berapa orang'.",
+    "optionExplains": [
+      "SALAH: 'berapa buah' adalah いくつ, bukan なんにん.",
+      "BENAR: なんにん berarti 'berapa orang'.",
+      "SALAH: 'berapa kali' adalah なんかい, bukan なんにん.",
+      "SALAH: 'berapa lembar' adalah なんまい, bukan なんにん."
+    ]
   },
   {
     "id": "b11-17",
@@ -1027,7 +1111,7 @@ window.MNN_BANK[11] = [
     "explain": "Empat buah dalam seri ～つ adalah よっつ.",
     "quickAnswer": "Empat buah dalam seri ～つ adalah よっつ.",
     "optionExplains": [
-      "SALAH: よっかい menghitung kali, bukan buah.",
+      "SALAH: よっかい bukan bentuk yang benar; empat kali dibaca よんかい, sedangkan empat buah adalah よっつ.",
       "SALAH: しつ bukan satuan untuk buah.",
       "SALAH: よんつ bukan bentuk ～つ yang benar.",
       "BENAR: Empat buah dibaca よっつ."
@@ -1351,7 +1435,7 @@ window.MNN_BANK[11] = [
     "explain": "2じかんはん berarti dua setengah jam.",
     "quickAnswer": "2じかんはん berarti dua setengah jam.",
     "optionExplains": [
-      "SALAH: ねん menyatakan tahun dan tidak cocok dengan はん.",
+      "SALAH: ねん menyatakan tahun, sedangkan perjalanan Tokyo–Osaka membutuhkan satuan jam (じかん).",
       "SALAH: かい menyatakan kali.",
       "SALAH: がつ adalah nama bulan.",
       "BENAR: 2じかんはん berarti dua setengah jam."
@@ -1531,10 +1615,10 @@ window.MNN_BANK[11] = [
     "explain": "Kata bilangan diletakkan sebelum kata kerja tanpa partikel tambahan.",
     "quickAnswer": "Kata bilangan diletakkan sebelum kata kerja: かみを 2まい かいました.",
     "optionExplains": [
-      "SALAH: 2まいを di depan salah karena partikel を sudah dipakai untuk かみ.",
-      "SALAH: 2まいに memakai に yang tidak diperlukan.",
-      "BENAR: かみを 2まい かいました menempatkan bilangan sebelum kata kerja.",
-      "SALAH: を dipakai dua kali sehingga kalimatnya salah."
+      "BUKAN KUNCI: Partikel を keliru diletakkan pada kata bilangan 2まい, seharusnya pada objek かみ (かみを 2まい).",
+      "BUKAN KUNCI: Partikel を pada objek かみ hilang dan 2まいに memakai に yang tidak diperlukan.",
+      "KUNCI: かみを 2まい かいました menandai objek dengan を lalu meletakkan kata bilangan sebelum kata kerja.",
+      "BUKAN KUNCI: を dipakai dua kali sehingga kalimatnya salah."
     ]
   },
   {
@@ -1603,8 +1687,8 @@ window.MNN_BANK[11] = [
     "explain": "Pola kurun waktu に jumlah かい menyatakan frekuensi.",
     "quickAnswer": "Pola kurun waktu に jumlah かい menyatakan frekuensi.",
     "optionExplains": [
-      "BENAR: Jogging tiga kali dalam satu minggu.",
-      "SALAH: Setiap tiga hari bukan arti pola ini.",
+      "BENAR: Pola 1しゅうかんに 3かい berarti tiga kali dalam satu minggu.",
+      "SALAH: 'setiap tiga hari' salah karena 1しゅうかん berarti satu minggu dan 3かい berarti tiga kali.",
       "SALAH: Posisi minggu dan kali terbalik.",
       "SALAH: 3かい bukan durasi tiga minggu."
     ]
@@ -1744,7 +1828,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "ふなびん (船便[ふなびん]) berarti pos laut yang dikirim melalui kapal."
+    "explain": "ふなびん (船便[ふなびん]) berarti pos laut yang dikirim melalui kapal.",
+    "quickAnswer": "ふなびん (船便[ふなびん]) berarti 'pos laut'.",
+    "optionExplains": [
+      "BENAR: ふなびん berarti 'pos laut'.",
+      "SALAH: 'pos udara' adalah こうくうびん (エアメール), bukan ふなびん.",
+      "SALAH: ふなびん dikirim lewat kapal laut, bukan layanan pos kilat.",
+      "SALAH: ふなびん berarti pengiriman via pos laut, bukan pos tercatat."
+    ]
   },
   {
     "id": "b11-52",
@@ -1773,7 +1864,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "こうくうびん (航空便[こうくうびん]) atau エアメール berarti pos udara."
+    "explain": "こうくうびん (航空便[こうくうびん]) atau エアメール berarti pos udara.",
+    "quickAnswer": "こうくうびん (航空便[こうくうびん]) atau エアメール berarti 'pos udara'.",
+    "optionExplains": [
+      "SALAH: 'pos laut' adalah ふなびん, bukan こうくうびん.",
+      "BENAR: こうくうびん（エアメール） berarti 'pos udara'.",
+      "SALAH: 'kartu pos' adalah はがき, bukan こうくうびん.",
+      "SALAH: 'amplop' adalah ふうとう, bukan こうくうびん."
+    ]
   },
   {
     "id": "b11-53",
@@ -1802,7 +1900,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "クラス berarti kelas, dan りゅうがくせい (留学生[りゅうがくせい]) berarti mahasiswa asing (kosakata Edisi 2 Bab 11)."
+    "explain": "クラス berarti kelas, dan りゅうがくせい (留学生[りゅうがくせい]) berarti mahasiswa asing (kosakata Edisi 2 Bab 11).",
+    "quickAnswer": "クラス berarti 'kelas', cocok untuk tempat adanya mahasiswa asing.",
+    "optionExplains": [
+      "BENAR: クラス berarti 'kelas'.",
+      "SALAH: ガイド berarti 'pemandu wisata', bukan kelas.",
+      "SALAH: エレベーター berarti 'lift', bukan kelas.",
+      "SALAH: デパート berarti 'toserba', bukan kelas."
+    ]
   },
   {
     "id": "b11-54",
@@ -1837,7 +1942,7 @@ window.MNN_BANK[11] = [
       "SALAH: Setelah makan dipakai ごちそうさま.",
       "BENAR: いって きます diucapkan saat pamit pergi.",
       "SALAH: Meminta maaf memakai すみません.",
-      "SALAH: Menerima barang dijawab dengan どうぞ atau ありがとう."
+      "SALAH: Saat menerima barang diucapkan ありがとうございます (どうぞ dipakai saat memberi/menawarkan)."
     ]
   },
   {
@@ -1867,7 +1972,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 0,
-    "explain": "Saat bercerita tentang kakak laki-laki sendiri kepada orang lain dipakai あに, sedangkan untuk milik orang lain dipakai おにいさん."
+    "explain": "Saat bercerita tentang kakak laki-laki sendiri kepada orang lain dipakai あに, sedangkan untuk milik orang lain dipakai おにいさん.",
+    "quickAnswer": "あに dipakai untuk kakak laki-laki sendiri, sedangkan おにいさん untuk milik orang lain.",
+    "optionExplains": [
+      "BENAR: あに untuk kakak laki-laki sendiri; おにいさん untuk kakak laki-laki orang lain.",
+      "SALAH: Fungsinya terbalik antara あに (keluarga sendiri) dan おにいさん (orang lain).",
+      "SALAH: Keduanya berarti kakak laki-laki; adik laki-laki adalah おとうと.",
+      "SALAH: あに dipakai untuk kakak sendiri saat bercerita kepada orang lain."
+    ]
   },
   {
     "id": "b11-56",
@@ -1896,7 +2008,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 1,
-    "explain": "がいこく (外国[がいこく]) berarti luar negeri atau negara asing."
+    "explain": "がいこく (外国[がいこく]) berarti luar negeri atau negara asing.",
+    "quickAnswer": "がいこく (外国[がいこく]) berarti 'luar negeri / negara asing'.",
+    "optionExplains": [
+      "SALAH: 'negara asal' adalah くに, bukan がいこく.",
+      "BENAR: がいこく berarti 'luar negeri / negara asing'.",
+      "SALAH: がいこく berarti negara asing, bukan perusahaan.",
+      "SALAH: 'mahasiswa asing' adalah りゅうがくせい, bukan がいこく."
+    ]
   },
   {
     "id": "b11-57",
@@ -2001,7 +2120,7 @@ window.MNN_BANK[11] = [
     "quickAnswer": "6つ dibaca むっつ dengan konsonan rangkap っ.",
     "optionExplains": [
       "BENAR: 6つ dibaca むっつ.",
-      "SALAH: ろくつ tidak memakai bunyi rangkap っ.",
+      "SALAH: ろくつ salah karena seri ～つ memakai angka asli Jepang むっつ, bukan on'yomi ろく.",
       "SALAH: むいか adalah tanggal 6.",
       "SALAH: むつ kurang satu mora dari むっつ."
     ]
@@ -2072,7 +2191,7 @@ window.MNN_BANK[11] = [
     "explain": "8つ dibaca やっつ.",
     "quickAnswer": "8つ dibaca やっつ.",
     "optionExplains": [
-      "SALAH: はちつ tidak memakai bunyi rangkap っ.",
+      "SALAH: はちつ salah karena seri ～つ memakai angka asli Jepang やっつ, bukan on'yomi はち.",
       "SALAH: ようか adalah tanggal 8.",
       "BENAR: 8つ dibaca やっつ.",
       "SALAH: やつ kurang bunyi っ."
@@ -2178,7 +2297,7 @@ window.MNN_BANK[11] = [
     ],
     "answer": 1,
     "explain": "1かげつ dibaca いっかげつ dengan perubahan bunyi っ.",
-    "quickAnswer": "1かげつ dibaca いっかげつ dengan perubahan bunyi つ menjadi っ.",
+    "quickAnswer": "1かげつ dibaca いっかげつ dengan perubahan bunyi ち menjadi っ (dari いち + かげつ).",
     "optionExplains": [
       "SALAH: いちかげつ tidak memakai bunyi rangkap っ.",
       "BENAR: 1かげつ dibaca いっかげつ.",
@@ -2254,7 +2373,7 @@ window.MNN_BANK[11] = [
     "optionExplains": [
       "SALAH: いちしゅうかん tidak memakai bunyi rangkap っ.",
       "SALAH: ひとしゅうかん bukan bacaan yang dipakai.",
-      "SALAH: いっしゅう berarti satu minggu tanpa かん.",
+      "SALAH: いっしゅう tidak lengkap untuk menyatakan durasi '1 minggu' yang wajib diakhiri かん (いっしゅうかん).",
       "BENAR: 1しゅうかん dibaca いっしゅうかん."
     ]
   },
@@ -2825,7 +2944,14 @@ window.MNN_BANK[11] = [
       }
     ],
     "answer": 3,
-    "explain": "みんな berarti semua orang/semuanya dalam kelompok, sedangkan ぜんぶで dipakai untuk menyebut angka total."
+    "explain": "みんな berarti semua orang/semuanya dalam kelompok, sedangkan ぜんぶで dipakai untuk menyebut angka total.",
+    "quickAnswer": "みんな berarti 'semua orang / semuanya' dalam suatu kelompok.",
+    "optionExplains": [
+      "SALAH: ぜんぶで dipakai untuk menyebut angka total, bukan subjek orang.",
+      "SALAH: だけ berarti 'hanya' dan menempel setelah kata benda/jumlah.",
+      "SALAH: ぐらい berarti 'kira-kira' setelah jumlah.",
+      "BENAR: みんな berarti 'semuanya' untuk 10 siswa tersebut."
+    ]
   },
   {
     "id": "b11-83",
@@ -2965,7 +3091,7 @@ window.MNN_BANK[11] = [
     "explain": "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel.",
     "quickAnswer": "ぜんぶで berarti total semuanya dan 8 buah adalah やっつ tanpa partikel.",
     "optionExplains": [
-      "BUKAN KUNCI: だけ salah posisi dan やっつ harus didahului ぜんぶで.",
+      "BUKAN KUNCI: だけ berarti 'hanya' yang bertentangan dengan makna 'semuanya total' (ぜんぶで), serta salah posisi.",
       "BUKAN KUNCI: ななつ berarti tujuh buah.",
       "BUKAN KUNCI: を tidak dipakai bersama あります.",
       "KUNCI: ぜんぶで やっつ あります menyatakan total delapan buah."
@@ -3112,7 +3238,7 @@ window.MNN_BANK[11] = [
       "BUKAN KUNCI: だけ berarti hanya, bukan kira-kira.",
       "BUKAN KUNCI: あります tidak menyatakan biaya.",
       "BUKAN KUNCI: タクシーに salah karena alat transportasi memakai で.",
-      "KUNCI: で ぐらい かかります menyatakan biaya kira-kira."
+      "KUNCI: タクシーで (dengan taksi) + 1000えんぐらい かかります (memakan biaya kira-kira 1.000 yen) tepat."
     ]
   },
   {
@@ -3219,7 +3345,7 @@ window.MNN_BANK[11] = [
     "optionExplains": [
       "BUKAN KUNCI: を dipakai dua kali sehingga kalimatnya salah.",
       "BUKAN KUNCI: 5まいに memakai に yang tidak diperlukan.",
-      "KUNCI: きってを 5まい かいました adalah urutan yang benar.",
+      "KUNCI: きってを 5まい かいました menempatkan kata bilangan 5まい tepat sebelum kata kerja tanpa partikel.",
       "BUKAN KUNCI: が salah karena きって adalah objek yang dibeli."
     ]
   },
