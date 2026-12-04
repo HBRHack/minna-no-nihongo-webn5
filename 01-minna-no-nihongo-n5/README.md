@@ -42,6 +42,7 @@ Seluruh aplikasi belajar interaktif tersedia di folder [`web/`](./web/):
   - **Bab 1–6:** `50 soal` per bab (`300 soal`).
   - **Bab 8, 9, 13:** `75 soal` per bab (`225 soal`).
   - **Bab 7, 10, 11, 12, 14–25:** `100 soal` per bab (`1.600 soal`, termasuk filter 4 tema di Bab 17).
+  - **Pembahasan per Opsi 100% (`2.125/2.125`):** Setiap soal kini dilengkapi ringkasan jawaban (`quickAnswer`) dan pembahasan rinci per opsi **A–D** (`optionExplains`, baik soal tata bahasa/pola maupun kosakata).
   - Dilengkapi mode **Kuras Soal Baru (Anti-Duplikat)** per profil, mode acak penuh, serta pelacakan riwayat soal yang sudah dikerjakan.
 - **Flashcard & Kuis Akhir Kotoba (Bab 1–25):** Kartu bolak-balik (*flip*), pelacakan kosakata yang sudah dikuasai per bab, dan kuis akhir kotoba.
 - **Kaiwa Interaktif Bab 1–25 (241 Baris Dialog):** Terintegrasi langsung di tab tiap bab, lengkap dengan **Intro/Outro Narator CD**, **Voice Router Pria/Wanita** per tokoh, *Listen & Repeat* (jeda 4 detik untuk menirukan), sembunyikan terjemahan, dan bisukan salah satu peran.

@@ -1,6 +1,6 @@
 # Spec: Pembahasan per Opsi (`quickAnswer` + `optionExplains`) — N5
 
-Status: **100% terisi** — 2.125 dari 2.125 soal (2026-12-04; menunggu Fase 6 smoke test UI & README)
+Status: **selesai** — 2.125 dari 2.125 soal (2026-12-04)
 
 ## Masalah
 
