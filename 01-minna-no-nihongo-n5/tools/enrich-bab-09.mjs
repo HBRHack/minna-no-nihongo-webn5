@@ -14,6 +14,60 @@ function findBareKanji(str) {
 }
 
 const DATA = {
+  "b9-05": {
+    qa: "Kata kerja わかります berarti mengerti atau paham, dengan objek berpartikel が.",
+    oe: [
+      "SALAH: 'menulis' adalah かきます, bukan わかります.",
+      "SALAH: 'membeli' adalah かいます, bukan わかります.",
+      "SALAH: 'memiliki' adalah あります, bukan わかります.",
+      "BENAR: わかります berarti mengerti atau paham."
+    ]
+  },
+  "b9-06": {
+    qa: "Kata benda りょうり berarti masakan atau hidangan.",
+    oe: [
+      "SALAH: 'musik' adalah おんがく, bukan りょうり.",
+      "BENAR: りょうり berarti masakan atau makanan olahan.",
+      "SALAH: 'minuman' adalah のみもの, bukan りょうり.",
+      "SALAH: 'lagu' adalah うた, bukan りょうり."
+    ]
+  },
+  "b9-07": {
+    qa: "Kata benda おんがく berarti musik.",
+    oe: [
+      "SALAH: 'dansa' adalah ダンス, bukan おんがく.",
+      "BENAR: おんがく berarti musik.",
+      "SALAH: 'lagu' adalah うた, bukan おんがく.",
+      "SALAH: 'olahraga' adalah スポーツ, bukan おんがく."
+    ]
+  },
+  "b9-08": {
+    qa: "Kata keterangan ぜんぜん berarti 'sama sekali' dan selalu diikuti bentuk negatif.",
+    oe: [
+      "BENAR: ぜんぜん berarti 'sama sekali' (dipakai bersama kalimat negatif).",
+      "SALAH: 'banyak' adalah たくさん, bukan ぜんぜん.",
+      "SALAH: 'sedikit' adalah すこし, bukan ぜんぜん.",
+      "SALAH: 'sangat' adalah とても, bukan ぜんぜん."
+    ]
+  },
+  "b9-09": {
+    qa: "Kata keterangan たくさん berarti banyak (untuk jumlah benda atau waktu).",
+    oe: [
+      "SALAH: 'kira-kira' adalah だいたい, bukan たくさん.",
+      "SALAH: 'sedikit' adalah すこし, bukan たくさん.",
+      "BENAR: たくさん berarti banyak.",
+      "SALAH: 'cepat' adalah はやい, bukan たくさん."
+    ]
+  },
+  "b9-10": {
+    qa: "Kata keterangan だいたい berarti kira-kira atau secara garis besar.",
+    oe: [
+      "SALAH: 'dengan baik' adalah よく, bukan だいたい.",
+      "SALAH: 'sama sekali' adalah ぜんぜん, bukan だいたい.",
+      "SALAH: 'sedikit' adalah すこし, bukan だいたい.",
+      "BENAR: だいたい berarti kira-kira atau secara garis besar."
+    ]
+  },
   "b9-14": {
     qa: "へたです menandai bidang yang tidak dikuasai dengan partikel が.",
     oe: [
@@ -28,7 +82,7 @@ const DATA = {
     oe: [
       "SALAH: で menandai tempat atau alat, bukan benda yang ada.",
       "SALAH: に menandai tempat atau waktu, bukan benda yang dimiliki.",
-      "BENAR: こまかい おかねが ありますか berarti 'apakah punya uang receh?'.",
+      "BENAR: partikel が menandai benda yang dimiliki atau ada sebelum あります (こまかい おかねが ありますか = 'apakah punya uang receh?').",
       "SALAH: を menandai objek tindakan, bukan benda pada あります."
     ]
   },
@@ -143,10 +197,10 @@ const DATA = {
   "b9-34": {
     qa: "すこし dipakai dengan bentuk positif: すこし わかります.",
     oe: [
-      "SALAH: ぜんぜん menuntut negatif, sedangkan kalimat ini positif.",
-      "BENAR: すこし わかります berarti mengerti sedikit.",
-      "SALAH: たくさん わかります berarti mengerti banyak, bukan sedikit.",
-      "SALAH: だいたい わかります berarti mengerti garis besar, bukan 'sedikit'."
+      "SALAH: ぜんぜん adalah kata keterangan ('sama sekali', untuk kalimat negatif), bukan kata kerja predikat yang dibutuhkan rumpang ini.",
+      "BENAR: わかります adalah kata kerja ('mengerti') yang melengkapi predikat kalimat setelah kata keterangan すこし (すこし わかります).",
+      "SALAH: たくさん adalah kata keterangan jumlah benda ('banyak'), bukan kata kerja predikat, dan tidak dipakai untuk tingkat pemahaman (わかります).",
+      "SALAH: だいたい adalah kata keterangan ('kira-kira / garis besar'), bukan kata kerja predikat untuk melengkapi すこし."
     ]
   },
   "b9-35": {
@@ -287,10 +341,28 @@ const DATA = {
   "b9-50": {
     qa: "たくさん あります berarti 'ada banyak'.",
     oe: [
-      "SALAH: 'sangat cepat' tidak dinyatakan たくさん あります.",
+      "SALAH: たくさん berarti 'banyak' jumlahnya, sedangkan 'cepat' adalah はやい.",
       "SALAH: 'sedikit' akan memakai すこし.",
       "SALAH: 'tidak ada' akan memakai ありません.",
       "BENAR: たくさん あります berarti ada banyak waktu."
+    ]
+  },
+  "b9-51": {
+    qa: "ごしゅじん adalah sebutan sopan untuk suami orang lain.",
+    oe: [
+      "BENAR: ごしゅじん dipakai untuk menyebut suami orang lain secara sopan.",
+      "SALAH: suami sendiri disebut しゅじん atau おっと, bukan ごしゅじん.",
+      "SALAH: istri orang lain disebut おくさん, bukan ごしゅじん.",
+      "SALAH: anak sendiri disebut こども, bukan ごしゅじん."
+    ]
+  },
+  "b9-52": {
+    qa: "Sebutan untuk istri sendiri saat berbicara dengan orang lain adalah かない.",
+    oe: [
+      "SALAH: おくさん berarti 'istri orang lain/Anda', bukan istri sendiri.",
+      "BENAR: かない berarti 'istri saya' saat berbicara kepada orang lain.",
+      "SALAH: ごしゅじん berarti 'suami orang lain/Anda', bukan istri saya.",
+      "SALAH: おかあさん berarti 'ibu orang lain/Anda' (atau panggilan ibu sendiri di keluarga), bukan istri."
     ]
   },
   "b9-55": {
@@ -350,19 +422,19 @@ const DATA = {
   "b9-61": {
     qa: "だいたい dipakai dengan bentuk positif untuk 'secara garis besar'.",
     oe: [
-      "BUKAN KUNCI: ぜんぜん わかります salah karena ぜんぜん menuntut negatif.",
-      "BUKAN KUNCI: たくさん わかります salah karena たくさん untuk jumlah benda, bukan tingkat pemahaman.",
-      "KUNCI: かたかなが だいたい わかります berarti mengerti katakana secara garis besar.",
-      "BUKAN KUNCI: あまり わかります salah karena あまり menuntut negatif."
+      "SALAH: ぜんぜん わかります salah karena ぜんぜん menuntut bentuk negatif.",
+      "SALAH: たくさん わかります salah karena たくさん untuk jumlah benda, bukan tingkat pemahaman.",
+      "BENAR: だいたい ('secara garis besar') dipakai dengan bentuk positif わかります dan objek ditandai が.",
+      "SALAH: あまり わかります salah karena あまり menuntut bentuk negatif."
     ]
   },
   "b9-62": {
     qa: "ぜんぜん menuntut negatif, dan ありません memakai partikel が.",
     oe: [
-      "BUKAN KUNCI: ぜんぜん あります salah karena ぜんぜん menuntut negatif.",
-      "BUKAN KUNCI: じかんを ありません salah karena ありません memakai が.",
-      "BUKAN KUNCI: たくさん ありません berarti 'tidak banyak', bukan 'sama sekali tidak'.",
-      "KUNCI: じかんが ぜんぜん ありません berarti sama sekali tidak ada waktu."
+      "SALAH: ぜんぜん あります salah karena ぜんぜん menuntut bentuk negatif.",
+      "SALAH: じかんを ありません salah karena ありません menandai benda dengan partikel が, bukan を.",
+      "SALAH: たくさん tidak dipasangkan dengan bentuk negatif (ありません), lagi pula artinya 'banyak', bukan 'sama sekali tidak'.",
+      "BENAR: じかんが ぜんぜん ありません memakai partikel が untuk ありません dan ぜんぜん berpasangan dengan bentuk negatif."
     ]
   },
   "b9-63": {
@@ -432,7 +504,7 @@ const DATA = {
     qa: "Untuk meminta pinjam barang dipakai かして ください.",
     oe: [
       "SALAH: みせて ください berarti 'tolong tunjukkan'.",
-      "SALAH: おあがり ください dipakai untuk mempersilakan masuk atau makan.",
+      "SALAH: おあがり ください dipakai tuan rumah untuk mempersilakan tamu masuk ke dalam rumah.",
       "SALAH: いらっしゃって ください berarti 'silakan datang'.",
       "BENAR: かして ください berarti 'tolong pinjamkan'."
     ]
@@ -449,10 +521,10 @@ const DATA = {
   "b9-73": {
     qa: "ありません memakai が, dan alasan dihubungkan dengan から.",
     oe: [
-      "BUKAN KUNCI: おかねを ありません salah karena ありません memakai が.",
-      "BUKAN KUNCI: ありますから salah karena bertentangan dengan 'tidak ada uang'.",
-      "KUNCI: おかねが ありませんから sesuai 'karena tidak ada uang receh'.",
-      "BUKAN KUNCI: が menyatakan kontras, bukan alasan."
+      "SALAH: おかねを ありません salah karena ありません menandai benda dengan partikel が, bukan を.",
+      "SALAH: ありますから berarti 'karena ada', bertentangan dengan makna 'tidak ada uang'.",
+      "BENAR: おかねが ありませんから memakai partikel が untuk ありません serta から di akhir klausa alasan.",
+      "SALAH: が menyatakan kontras ('tetapi'), bukan alasan ('karena')."
     ]
   },
   "b9-74": {
@@ -488,12 +560,10 @@ function isComplete(q) {
   );
 }
 
-const targets = data.filter(
-  (q) => !String(q.badge || "").includes("Kosakata") && !isComplete(q)
-);
+const targets = data.filter((q) => !isComplete(q));
 const missing = targets.filter((q) => !DATA[q.id]);
 if (missing.length) {
-  errors.push(`soal non-kosakata belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
+  errors.push(`soal belum tercakup: ${missing.map((q) => q.id).join(", ")}`);
 }
 
 for (const [key, val] of Object.entries(DATA)) {

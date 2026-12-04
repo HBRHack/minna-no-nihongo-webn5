@@ -172,7 +172,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "わかります berarti 'mengerti' dan objek yang dimengerti ditandai が."
+    "explain": "わかります berarti 'mengerti' dan objek yang dimengerti ditandai が.",
+    "quickAnswer": "Kata kerja わかります berarti mengerti atau paham, dengan objek berpartikel が.",
+    "optionExplains": [
+      "SALAH: 'menulis' adalah かきます, bukan わかります.",
+      "SALAH: 'membeli' adalah かいます, bukan わかります.",
+      "SALAH: 'memiliki' adalah あります, bukan わかります.",
+      "BENAR: わかります berarti mengerti atau paham."
+    ]
   },
   {
     "id": "b9-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "りょうり berarti 'masakan'; のみもの berarti minuman."
+    "explain": "りょうり berarti 'masakan'; のみもの berarti minuman.",
+    "quickAnswer": "Kata benda りょうり berarti masakan atau hidangan.",
+    "optionExplains": [
+      "SALAH: 'musik' adalah おんがく, bukan りょうり.",
+      "BENAR: りょうり berarti masakan atau makanan olahan.",
+      "SALAH: 'minuman' adalah のみもの, bukan りょうり.",
+      "SALAH: 'lagu' adalah うた, bukan りょうり."
+    ]
   },
   {
     "id": "b9-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "おんがく berarti 'musik', sedangkan うた berarti 'lagu'."
+    "explain": "おんがく berarti 'musik', sedangkan うた berarti 'lagu'.",
+    "quickAnswer": "Kata benda おんがく berarti musik.",
+    "optionExplains": [
+      "SALAH: 'dansa' adalah ダンス, bukan おんがく.",
+      "BENAR: おんがく berarti musik.",
+      "SALAH: 'lagu' adalah うた, bukan おんがく.",
+      "SALAH: 'olahraga' adalah スポーツ, bukan おんがく."
+    ]
   },
   {
     "id": "b9-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "ぜんぜん berarti 'sama sekali' dan wajib diikuti bentuk negatif."
+    "explain": "ぜんぜん berarti 'sama sekali' dan wajib diikuti bentuk negatif.",
+    "quickAnswer": "Kata keterangan ぜんぜん berarti 'sama sekali' dan selalu diikuti bentuk negatif.",
+    "optionExplains": [
+      "BENAR: ぜんぜん berarti 'sama sekali' (dipakai bersama kalimat negatif).",
+      "SALAH: 'banyak' adalah たくさん, bukan ぜんぜん.",
+      "SALAH: 'sedikit' adalah すこし, bukan ぜんぜん.",
+      "SALAH: 'sangat' adalah とても, bukan ぜんぜん."
+    ]
   },
   {
     "id": "b9-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "たくさん berarti 'banyak' dan dipakai untuk jumlah benda."
+    "explain": "たくさん berarti 'banyak' dan dipakai untuk jumlah benda.",
+    "quickAnswer": "Kata keterangan たくさん berarti banyak (untuk jumlah benda atau waktu).",
+    "optionExplains": [
+      "SALAH: 'kira-kira' adalah だいたい, bukan たくさん.",
+      "SALAH: 'sedikit' adalah すこし, bukan たくさん.",
+      "BENAR: たくさん berarti banyak.",
+      "SALAH: 'cepat' adalah はやい, bukan たくさん."
+    ]
   },
   {
     "id": "b9-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "だいたい berarti 'kira-kira / secara garis besar'."
+    "explain": "だいたい berarti 'kira-kira / secara garis besar'.",
+    "quickAnswer": "Kata keterangan だいたい berarti kira-kira atau secara garis besar.",
+    "optionExplains": [
+      "SALAH: 'dengan baik' adalah よく, bukan だいたい.",
+      "SALAH: 'sama sekali' adalah ぜんぜん, bukan だいたい.",
+      "SALAH: 'sedikit' adalah すこし, bukan だいたい.",
+      "BENAR: だいたい berarti kira-kira atau secara garis besar."
+    ]
   },
   {
     "id": "b9-11",
@@ -531,7 +573,7 @@ window.MNN_BANK[9] = [
     "optionExplains": [
       "SALAH: で menandai tempat atau alat, bukan benda yang ada.",
       "SALAH: に menandai tempat atau waktu, bukan benda yang dimiliki.",
-      "BENAR: こまかい おかねが ありますか berarti 'apakah punya uang receh?'.",
+      "BENAR: partikel が menandai benda yang dimiliki atau ada sebelum あります (こまかい おかねが ありますか = 'apakah punya uang receh?').",
       "SALAH: を menandai objek tindakan, bukan benda pada あります."
     ]
   },
@@ -1177,10 +1219,10 @@ window.MNN_BANK[9] = [
     "explain": "すこし dipakai dengan bentuk positif: すこし わかります.",
     "quickAnswer": "すこし dipakai dengan bentuk positif: すこし わかります.",
     "optionExplains": [
-      "SALAH: ぜんぜん menuntut negatif, sedangkan kalimat ini positif.",
-      "BENAR: すこし わかります berarti mengerti sedikit.",
-      "SALAH: たくさん わかります berarti mengerti banyak, bukan sedikit.",
-      "SALAH: だいたい わかります berarti mengerti garis besar, bukan 'sedikit'."
+      "SALAH: ぜんぜん adalah kata keterangan ('sama sekali', untuk kalimat negatif), bukan kata kerja predikat yang dibutuhkan rumpang ini.",
+      "BENAR: わかります adalah kata kerja ('mengerti') yang melengkapi predikat kalimat setelah kata keterangan すこし (すこし わかります).",
+      "SALAH: たくさん adalah kata keterangan jumlah benda ('banyak'), bukan kata kerja predikat, dan tidak dipakai untuk tingkat pemahaman (わかります).",
+      "SALAH: だいたい adalah kata keterangan ('kira-kira / garis besar'), bukan kata kerja predikat untuk melengkapi すこし."
     ]
   },
   {
@@ -1753,7 +1795,7 @@ window.MNN_BANK[9] = [
     "explain": "たくさん あります berarti 'ada banyak'.",
     "quickAnswer": "たくさん あります berarti 'ada banyak'.",
     "optionExplains": [
-      "SALAH: 'sangat cepat' tidak dinyatakan たくさん あります.",
+      "SALAH: たくさん berarti 'banyak' jumlahnya, sedangkan 'cepat' adalah はやい.",
       "SALAH: 'sedikit' akan memakai すこし.",
       "SALAH: 'tidak ada' akan memakai ありません.",
       "BENAR: たくさん あります berarti ada banyak waktu."
@@ -1786,7 +1828,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "ごしゅじん dipakai untuk menyebut suami orang lain; suami sendiri disebut しゅじん atau おっと."
+    "explain": "ごしゅじん dipakai untuk menyebut suami orang lain; suami sendiri disebut しゅじん atau おっと.",
+    "quickAnswer": "ごしゅじん adalah sebutan sopan untuk suami orang lain.",
+    "optionExplains": [
+      "BENAR: ごしゅじん dipakai untuk menyebut suami orang lain secara sopan.",
+      "SALAH: suami sendiri disebut しゅじん atau おっと, bukan ごしゅじん.",
+      "SALAH: istri orang lain disebut おくさん, bukan ごしゅじん.",
+      "SALAH: anak sendiri disebut こども, bukan ごしゅじん."
+    ]
   },
   {
     "id": "b9-52",
@@ -1815,7 +1864,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk menyebut istri sendiri kepada orang lain dipakai かない (atau つま); おくさん dipakai untuk istri orang lain."
+    "explain": "Untuk menyebut istri sendiri kepada orang lain dipakai かない (atau つま); おくさん dipakai untuk istri orang lain.",
+    "quickAnswer": "Sebutan untuk istri sendiri saat berbicara dengan orang lain adalah かない.",
+    "optionExplains": [
+      "SALAH: おくさん berarti 'istri orang lain/Anda', bukan istri sendiri.",
+      "BENAR: かない berarti 'istri saya' saat berbicara kepada orang lain.",
+      "SALAH: ごしゅじん berarti 'suami orang lain/Anda', bukan istri saya.",
+      "SALAH: おかあさん berarti 'ibu orang lain/Anda' (atau panggilan ibu sendiri di keluarga), bukan istri."
+    ]
   },
   {
     "id": "b9-53",
@@ -1848,7 +1904,7 @@ window.MNN_BANK[9] = [
     "quickAnswer": "ききます adalah kata kerja transitif yang memakai を, sedangkan すきです memakai が.",
     "optionExplains": [
       "SALAH: が pada おんがく salah karena ききます butuh を.",
-      "SALAH: が pada おんがく salah, dan が pada クラシック justru benar; pasangan ini tertukar.",
+      "SALAH: が pertama pada おんがく salah karena ききます memakai を (bukan tertukar dengan クラシックが yang sudah benar).",
       "BENAR: おんがくを ききます dan クラシックが すきです keduanya tepat.",
       "SALAH: を pada クラシック salah karena すきです memakai が."
     ]
@@ -2135,10 +2191,10 @@ window.MNN_BANK[9] = [
     "explain": "だいたい dipakai bersama kalimat positif untuk arti 'kira-kira / sebagian besar'.",
     "quickAnswer": "だいたい dipakai dengan bentuk positif untuk 'secara garis besar'.",
     "optionExplains": [
-      "BUKAN KUNCI: ぜんぜん わかります salah karena ぜんぜん menuntut negatif.",
-      "BUKAN KUNCI: たくさん わかります salah karena たくさん untuk jumlah benda, bukan tingkat pemahaman.",
-      "KUNCI: かたかなが だいたい わかります berarti mengerti katakana secara garis besar.",
-      "BUKAN KUNCI: あまり わかります salah karena あまり menuntut negatif."
+      "SALAH: ぜんぜん わかります salah karena ぜんぜん menuntut bentuk negatif.",
+      "SALAH: たくさん わかります salah karena たくさん untuk jumlah benda, bukan tingkat pemahaman.",
+      "BENAR: だいたい ('secara garis besar') dipakai dengan bentuk positif わかります dan objek ditandai が.",
+      "SALAH: あまり わかります salah karena あまり menuntut bentuk negatif."
     ]
   },
   {
@@ -2171,10 +2227,10 @@ window.MNN_BANK[9] = [
     "explain": "ぜんぜん wajib diikuti bentuk negatif (ありません), dan objek ありません memakai が.",
     "quickAnswer": "ぜんぜん menuntut negatif, dan ありません memakai partikel が.",
     "optionExplains": [
-      "BUKAN KUNCI: ぜんぜん あります salah karena ぜんぜん menuntut negatif.",
-      "BUKAN KUNCI: じかんを ありません salah karena ありません memakai が.",
-      "BUKAN KUNCI: たくさん ありません berarti 'tidak banyak', bukan 'sama sekali tidak'.",
-      "KUNCI: じかんが ぜんぜん ありません berarti sama sekali tidak ada waktu."
+      "SALAH: ぜんぜん あります salah karena ぜんぜん menuntut bentuk negatif.",
+      "SALAH: じかんを ありません salah karena ありません menandai benda dengan partikel が, bukan を.",
+      "SALAH: たくさん tidak dipasangkan dengan bentuk negatif (ありません), lagi pula artinya 'banyak', bukan 'sama sekali tidak'.",
+      "BENAR: じかんが ぜんぜん ありません memakai partikel が untuk ありません dan ぜんぜん berpasangan dengan bentuk negatif."
     ]
   },
   {
@@ -2460,7 +2516,7 @@ window.MNN_BANK[9] = [
     "quickAnswer": "Untuk meminta pinjam barang dipakai かして ください.",
     "optionExplains": [
       "SALAH: みせて ください berarti 'tolong tunjukkan'.",
-      "SALAH: おあがり ください dipakai untuk mempersilakan masuk atau makan.",
+      "SALAH: おあがり ください dipakai tuan rumah untuk mempersilakan tamu masuk ke dalam rumah.",
       "SALAH: いらっしゃって ください berarti 'silakan datang'.",
       "BENAR: かして ください berarti 'tolong pinjamkan'."
     ]
@@ -2531,10 +2587,10 @@ window.MNN_BANK[9] = [
     "explain": "Objek すき memakai が, dan すき adalah kata sifat-な sehingga bentuk negatifnya すきじゃありません bersama あまり.",
     "quickAnswer": "すき memakai が dan termasuk kata sifat-な, sehingga negatifnya すきじゃありません.",
     "optionExplains": [
-      "BUKAN KUNCI: スポーツを すきじゃありません salah karena すき memakai が, bukan を.",
-      "KUNCI: スポーツが あまり すきじゃありません adalah terjemahan yang tepat.",
-      "BUKAN KUNCI: すきくないです salah karena すき adalah kata sifat-な, bukan kata sifat-い.",
-      "BUKAN KUNCI: とても すきじゃありません salah karena とても tidak cocok dengan negatif; yang tepat あまり."
+      "SALAH: スポーツを すきじゃありません salah karena すき memakai が, bukan を.",
+      "BENAR: スポーツが (penanda objek suka) dan あまり すきじゃありません (negatif kata sifat-な) tepat seluruhnya.",
+      "SALAH: すきくないです salah karena すき adalah kata sifat-な, bukan kata sifat-い.",
+      "SALAH: とても すきじゃありません salah karena とても tidak cocok dengan negatif; yang tepat あまり."
     ]
   },
   {
@@ -2567,10 +2623,10 @@ window.MNN_BANK[9] = [
     "explain": "あります/ありません memakai が, dan hubungan sebab-akibat memakai から.",
     "quickAnswer": "ありません memakai が, dan alasan dihubungkan dengan から.",
     "optionExplains": [
-      "BUKAN KUNCI: おかねを ありません salah karena ありません memakai が.",
-      "BUKAN KUNCI: ありますから salah karena bertentangan dengan 'tidak ada uang'.",
-      "KUNCI: おかねが ありませんから sesuai 'karena tidak ada uang receh'.",
-      "BUKAN KUNCI: が menyatakan kontras, bukan alasan."
+      "SALAH: おかねを ありません salah karena ありません menandai benda dengan partikel が, bukan を.",
+      "SALAH: ありますから berarti 'karena ada', bertentangan dengan makna 'tidak ada uang'.",
+      "BENAR: おかねが ありませんから memakai partikel が untuk ありません serta から di akhir klausa alasan.",
+      "SALAH: が menyatakan kontras ('tetapi'), bukan alasan ('karena')."
     ]
   },
   {
