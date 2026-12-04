@@ -172,7 +172,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "おもいだします (Kelompok I) berarti teringat atau mengingat kembali sesuatu."
+    "explain": "おもいだします (Kelompok I) berarti teringat atau mengingat kembali sesuatu.",
+    "quickAnswer": "「おもいだします」 (Kelompok I) berarti teringat atau mengingat kembali.",
+    "optionExplains": [
+      "SALAH: Memberi tahu atau mengajar adalah 「おしえます」, bukan 「おもいだします」.",
+      "SALAH: Memikirkan adalah 「かんがえます」, sedangkan 「おもいだします」 khusus untuk teringat kembali.",
+      "BENAR: 「おもいだします」 berarti teringat kembali akan sesuatu yang sempat terlupa.",
+      "SALAH: Mengenal seseorang adalah 「しって います」, bukan 「おもいだします」."
+    ]
   },
   {
     "id": "b15-06",
@@ -201,7 +208,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "しりょう berarti bahan, materi, dokumen, atau data."
+    "explain": "しりょう berarti bahan, materi, dokumen, atau data.",
+    "quickAnswer": "「しりょう」 (資[し]料[りょう]) berarti bahan, dokumen, atau data.",
+    "optionExplains": [
+      "BENAR: 「しりょう」 berarti bahan, materi, dokumen, atau data.",
+      "SALAH: Jadwal kereta adalah 「じこくひょう」, bukan 「しりょう」.",
+      "SALAH: Produk pabrik adalah 「せいひん」, bukan 「しりょう」.",
+      "SALAH: Kamus elektronik adalah 「でんしじしょ」, bukan 「しりょう」."
+    ]
   },
   {
     "id": "b15-07",
@@ -230,7 +244,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "じこくひょう berarti jadwal transportasi (kereta, bus, pesawat)."
+    "explain": "じこくひょう berarti jadwal transportasi (kereta, bus, pesawat).",
+    "quickAnswer": "「じこくひょう」 (時[じ]刻[こく]表[ひょう]) berarti jadwal keberangkatan transportasi.",
+    "optionExplains": [
+      "SALAH: Katalog barang adalah 「カタログ」, bukan 「じこくひょう」.",
+      "BENAR: 「じこくひょう」 berarti jadwal keberangkatan kereta, bus, atau pesawat.",
+      "SALAH: Peta stasiun memakai 「ちず」, bukan 「じこくひょう」.",
+      "SALAH: Daftar harga bukan arti 「じこくひょう」 (「じこく」 = waktu atau jam)."
+    ]
   },
   {
     "id": "b15-08",
@@ -259,7 +280,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "せいひん berarti produk atau barang hasil produksi."
+    "explain": "せいひん berarti produk atau barang hasil produksi.",
+    "quickAnswer": "「せいひん」 (製[せい]品[ひん]) berarti produk atau barang hasil produksi.",
+    "optionExplains": [
+      "SALAH: Perangkat lunak adalah 「ソフト」, bukan 「せいひん」.",
+      "SALAH: Bidang keahlian adalah 「せんもん」, bukan 「せいひん」.",
+      "SALAH: Pakaian adalah 「ふく」, bukan 「せいひん」.",
+      "BENAR: 「せいひん」 berarti produk atau barang hasil produksi."
+    ]
   },
   {
     "id": "b15-09",
@@ -288,7 +316,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "でんしじしょ berarti kamus elektronik."
+    "explain": "でんしじしょ berarti kamus elektronik.",
+    "quickAnswer": "「でんしじしょ」 (電[でん]子[し]辞[じ]書[しょ]) berarti kamus elektronik.",
+    "optionExplains": [
+      "SALAH: Komputer adalah 「パソコン」, bukan 「でんしじしょ」.",
+      "SALAH: Kartu adalah 「カード」, bukan 「でんしじしょ」 (「じしょ」 = kamus).",
+      "BENAR: 「でんしじしょ」 berarti kamus elektronik.",
+      "SALAH: Telepon adalah 「でんわ」, bukan 「でんしじしょ」."
+    ]
   },
   {
     "id": "b15-10",
@@ -317,7 +352,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "しやくしょ berarti balai kota atau kantor pemerintah kota."
+    "explain": "しやくしょ berarti balai kota atau kantor pemerintah kota.",
+    "quickAnswer": "「しやくしょ」 (市[し]役[やく]所[しょ]) berarti balai kota atau kantor pemerintah kota.",
+    "optionExplains": [
+      "BENAR: 「しやくしょ」 berarti balai kota atau kantor pemerintah kota.",
+      "SALAH: Kantor pos adalah 「ゆうびんきょく」, bukan 「しやくしょ」.",
+      "SALAH: Sekolah menengah atas adalah 「こうこう」, bukan 「しやくしょ」.",
+      "SALAH: Klinik dokter gigi adalah 「はいしゃ」, bukan 「しやくしょ」."
+    ]
   },
   {
     "id": "b15-11",
@@ -346,7 +388,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "はいしゃ berarti dokter gigi atau klinik gigi. Jangan tertukar dengan かいしゃ (perusahaan)."
+    "explain": "はいしゃ berarti dokter gigi atau klinik gigi. Jangan tertukar dengan かいしゃ (perusahaan).",
+    "quickAnswer": "「はいしゃ」 (歯[は]医[い]者[しゃ]) berarti dokter gigi atau klinik gigi.",
+    "optionExplains": [
+      "SALAH: Tukang cukur bukan arti 「はいしゃ」 (「は」 = gigi, 「いしゃ」 = dokter).",
+      "BENAR: 「はいしゃ」 berarti dokter gigi atau klinik gigi.",
+      "SALAH: Perusahaan adalah 「かいしゃ」, bunyinya mirip tetapi berbeda dari 「はいしゃ」.",
+      "SALAH: Obat adalah 「くすり」, bukan arti 「はいしゃ」."
+    ]
   },
   {
     "id": "b15-12",
@@ -375,7 +424,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "でんしじしょ (電子辞書[でんしじしょ]) berarti kamus elektronik dan dipakai bersama もって います (memiliki)."
+    "explain": "でんしじしょ (電子辞書[でんしじしょ]) berarti kamus elektronik dan dipakai bersama もって います (memiliki).",
+    "quickAnswer": "「でんしじしょ」 berarti kamus elektronik yang praktis dimiliki.",
+    "optionExplains": [
+      "SALAH: 「しやくしょ」 berarti balai kota, bukan benda yang dimiliki.",
+      "BENAR: 「でんしじしょ」 berarti kamus elektronik, cocok dengan 「べんりな」 dan 「もって います」.",
+      "SALAH: 「けいざい」 berarti ilmu ekonomi, bukan benda elektronik.",
+      "SALAH: 「はいしゃ」 berarti dokter gigi, bukan kamus elektronik."
+    ]
   },
   {
     "id": "b15-13",
@@ -404,7 +460,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "どくしん berarti lajang atau belum menikah."
+    "explain": "どくしん berarti lajang atau belum menikah.",
+    "quickAnswer": "「どくしん」 (独[どく]身[しん]) berarti lajang atau belum menikah.",
+    "optionExplains": [
+      "SALAH: Sudah menikah adalah 「けっこんして います」, lawan dari 「どくしん」.",
+      "SALAH: Keluarga adalah 「かぞく」, bukan 「どくしん」.",
+      "BENAR: 「どくしん」 berarti lajang atau belum menikah.",
+      "SALAH: Karyawan perusahaan adalah 「かいしゃいん」, bukan 「どくしん」."
+    ]
   },
   {
     "id": "b15-14",
@@ -433,7 +496,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "せんもん berarti bidang keahlian, spesialisasi, atau jurusan studi."
+    "explain": "せんもん berarti bidang keahlian, spesialisasi, atau jurusan studi.",
+    "quickAnswer": "「せんもん」 (専[せん]門[もん]) berarti bidang keahlian atau jurusan studi.",
+    "optionExplains": [
+      "BENAR: 「せんもん」 berarti bidang keahlian, spesialisasi, atau jurusan.",
+      "SALAH: Ilmu ekonomi adalah 「けいざい」, yaitu salah satu contoh 「せんもん」.",
+      "SALAH: Pelajaran adalah 「べんきょう」 atau 「じゅぎょう」, bukan 「せんもん」.",
+      "SALAH: Kantor penelitian bukan arti 「せんもん」."
+    ]
   },
   {
     "id": "b15-15",
@@ -503,7 +573,7 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "SALAH: あけます Kelompok II, bentuk-て-nya あけて, bukan あけって.",
       "SALAH: あけては membentuk larangan ～ては いけません, tidak cocok dengan いいですか.",
-      "SALAH: あきても berasal dari あきます (terbuka), bukan kata kerja yang diminta.",
+      "SALAH: あきても salah konjugasi; 開[あ]きます (terbuka) adalah Kelompok I sehingga bentuk-て-nya あいて (き → いて), sedangkan membuka memakai あけます Kelompok II → あけても.",
       "BENAR: あけて + も いいですか menjadi あけても いいですか."
     ]
   },
@@ -1260,7 +1330,7 @@ window.MNN_BANK[15] = [
       "SALAH: しりますか bukan bentuk lazim untuk menanyakan apakah sudah mengenal.",
       "SALAH: に しって いますか salah partikel; objek yang dikenal memakai を.",
       "SALAH: おもいだしますか berarti ingat kembali, bukan mengenal.",
-      "BENAR: きむらさんを しって いますか berarti apakah Anda mengenal Sdr. Kimura."
+      "BENAR: きむらさんを しって いますか tepat karena 'mengenal' memakai partikel を + しって います (keadaan tahu/kenal)."
     ]
   },
   {
@@ -1330,7 +1400,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "たべては いけません menyatakan larangan makan.",
     "optionExplains": [
       "SALAH: boleh makan adalah たべても いいです.",
-      "BENAR: ～ては いけません berarti tidak boleh makan di sini.",
+      "BENAR: ここで たべては いけません tepat karena pola ～ては いけません menyatakan larangan ('tidak boleh makan di sini').",
       "SALAH: sedang makan adalah たべて います.",
       "SALAH: tolong makan adalah たべて ください."
     ]
@@ -1404,7 +1474,7 @@ window.MNN_BANK[15] = [
       "SALAH: tidak ingat adalah おもいだせません, bukan しりません.",
       "SALAH: tidak tinggal adalah すんで いません.",
       "SALAH: tidak boleh menulis adalah かいては いけません.",
-      "BENAR: しりません berarti tidak tahu alamatnya."
+      "BENAR: しりません tepat sebagai bentuk negatif khusus dari しって います ('tidak tahu alamatnya')."
     ]
   },
   {
@@ -1473,7 +1543,7 @@ window.MNN_BANK[15] = [
     "explain": "Untuk mengizinkan pertanyaan ～ても いいですか, jawaban yang sopan dan alami adalah 「ええ、いいですよ。どうぞ。」.",
     "quickAnswer": "Untuk mengizinkan, jawab ええ、いいですよ。どうぞ。",
     "optionExplains": [
-      "SALAH: いいえ、すわりません menolak, bukan mengizinkan.",
+      "SALAH: いいえ、すわりません berarti '(saya) tidak akan duduk', bukan bentuk penolakan izin (penolakan izin memakai すわっては いけません atau ちょっと……).",
       "BENAR: ええ、いいですよ。どうぞ。 adalah izin yang ramah.",
       "SALAH: ええ + すわっては いけません bertentangan: setuju tetapi melarang.",
       "SALAH: しりません berarti tidak tahu, tidak menjawab permintaan izin."
@@ -1507,12 +1577,12 @@ window.MNN_BANK[15] = [
     ],
     "answer": 0,
     "explain": "Saat menolak permintaan izin secara halus dan sopan, orang Jepang sering menggunakan 「すみません、ちょっと……」 (Maaf, agak sulit/kurang memungkinkan...).",
-    "quickAnswer": "Penolakan izin secara halus memakai ちょっと…….",
+    "quickAnswer": "Penolakan izin secara halus memakai ちょっと……",
     "optionExplains": [
       "BENAR: すみません、ちょっと…… menolak dengan halus.",
       "SALAH: いいですよ justru mengizinkan.",
       "SALAH: どうぞ justru mempersilakan.",
-      "SALAH: しりません tidak relevan dengan permintaan izin."
+      "SALAH: しりません berarti 'tidak tahu', sehingga tidak menjawab permintaan izin meminta katalog."
     ]
   },
   {
@@ -1583,8 +1653,8 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "SALAH: おきて berasal dari おきます (bangun tidur) Kelompok II.",
       "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて.",
-      "SALAH: おって bukan bentuk-て dari おきます.",
-      "SALAH: おいで bukan bentuk-て yang diminta."
+      "SALAH: おって salah bunyi karena akhiran き menjadi いて (おいて), bukan って (おって berasal dari おります 'melipat').",
+      "SALAH: おいで salah bunyi karena き berubah menjadi いて tanpa dakuten (おいで bukan bentuk-て dari おきます)."
     ]
   },
   {
@@ -1758,7 +1828,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "カタログ (katalog) berarti buku atau daftar berisi gambar dan keterangan produk."
+    "explain": "カタログ (katalog) berarti buku atau daftar berisi gambar dan keterangan produk.",
+    "quickAnswer": "「カタログ」 (katalog) berarti daftar atau buku berisi keterangan produk.",
+    "optionExplains": [
+      "SALAH: Jadwal kereta adalah 「じこくひょう」, bukan 「カタログ」.",
+      "SALAH: Perangkat lunak adalah 「ソフト」, bukan 「カタログ」.",
+      "BENAR: 「カタログ」 berasal dari kata 'catalog' yang berarti katalog barang/produk.",
+      "SALAH: Kamus elektronik adalah 「でんしじしょ」, bukan 「カタログ」."
+    ]
   },
   {
     "id": "b15-52",
@@ -1787,7 +1864,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "ふく (服[ふく]) berarti pakaian atau baju."
+    "explain": "ふく (服[ふく]) berarti pakaian atau baju.",
+    "quickAnswer": "「ふく」 (服[ふく]) berarti pakaian atau baju.",
+    "optionExplains": [
+      "BENAR: 「ふく」 berarti pakaian atau baju.",
+      "SALAH: Sepatu adalah 「くつ」, bukan 「ふく」.",
+      "SALAH: Tas adalah 「かばん」, bukan 「ふく」.",
+      "SALAH: Topi adalah 「ぼうし」, bukan 「ふく」."
+    ]
   },
   {
     "id": "b15-53",
@@ -1816,7 +1900,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 3,
-    "explain": "こうこう (高校[こうこう]) berarti Sekolah Menengah Atas (SMA)."
+    "explain": "こうこう (高校[こうこう]) berarti Sekolah Menengah Atas (SMA).",
+    "quickAnswer": "「こうこう」 (高[こう]校[こう]) berarti Sekolah Menengah Atas (SMA).",
+    "optionExplains": [
+      "SALAH: Universitas adalah 「だいがく」, bukan 「こうこう」.",
+      "SALAH: Balai kota adalah 「しやくしょ」, bukan 「こうこう」.",
+      "SALAH: Klinik gigi adalah 「はいしゃ」, bukan 「こうこう」.",
+      "BENAR: 「こうこう」 berarti SMA (Sekolah Menengah Atas)."
+    ]
   },
   {
     "id": "b15-54",
@@ -1881,7 +1972,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "ソフト (software) dalam konteks Bab 15 berarti perangkat lunak komputer."
+    "explain": "ソフト (software) dalam konteks Bab 15 berarti perangkat lunak komputer.",
+    "quickAnswer": "「ソフト」 dalam konteks Bab 15 berarti perangkat lunak (software).",
+    "optionExplains": [
+      "SALAH: Katalog barang adalah 「カタログ」, bukan 「ソフト」.",
+      "SALAH: Jadwal kereta adalah 「じこくひょう」, bukan 「ソフト」.",
+      "BENAR: 「ソフト」 (dari 'software') berarti perangkat lunak komputer.",
+      "SALAH: Dokumen atau bahan adalah 「しりょう」, bukan 「ソフト」."
+    ]
   },
   {
     "id": "b15-56",
@@ -1910,7 +2008,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 0,
-    "explain": "いらっしゃいます adalah bentuk hormat (sopan tinggi) dari います (ada/tinggal) saat membicarakan lawan bicara atau keluarganya."
+    "explain": "いらっしゃいます adalah bentuk hormat (sopan tinggi) dari います (ada/tinggal) saat membicarakan lawan bicara atau keluarganya.",
+    "quickAnswer": "「いらっしゃいます」 adalah bentuk hormat dari 「います」 (ada atau tinggal).",
+    "optionExplains": [
+      "BENAR: 「いらっしゃいます」 adalah bentuk hormat untuk 「います」 saat menyebut lawan bicara atau keluarganya.",
+      "SALAH: 「しります」 berarti mengetahui/mengenal, bukan bentuk dasar 「いらっしゃいます」.",
+      "SALAH: 「もちます」 berarti memegang/memiliki, bukan bentuk dasar 「いらっしゃいます」.",
+      "SALAH: 「つくります」 berarti membuat, bukan bentuk dasar 「いらっしゃいます」."
+    ]
   },
   {
     "id": "b15-57",
@@ -1981,7 +2086,7 @@ window.MNN_BANK[15] = [
       "SALAH: けしては membentuk larangan, bukan permintaan izin.",
       "BENAR: けします Kelompok I, し menjadi して, lalu + も いいですか.",
       "SALAH: けっても salah karena し menjadi して, bukan って.",
-      "SALAH: けいては bukan bentuk-て dari けします."
+      "SALAH: けいては salah bunyi (し menjadi して, bukan いて) dan memakai は yang membentuk larangan, bukan izin も."
     ]
   },
   {
@@ -2087,7 +2192,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて + も.",
     "optionExplains": [
       "SALAH: おきても tidak mengubah き menjadi いて.",
-      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "SALAH: おっては salah bunyi (き menjadi いて, bukan って) dan memakai は yang membentuk larangan, bukan izin も.",
       "SALAH: おいては membentuk larangan, bukan permintaan izin.",
       "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + も いいですか."
     ]
@@ -2376,7 +2481,7 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "SALAH: おきては berasal dari おきます (bangun tidur) Kelompok II.",
       "SALAH: おいても menyatakan izin, bukan larangan.",
-      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "SALAH: おっては salah bunyi karena akhiran き pada おきます berubah menjadi いて (おいては), bukan って.",
       "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + は いけません."
     ]
   },
@@ -2446,7 +2551,7 @@ window.MNN_BANK[15] = [
     "explain": "すみます (Kelompok I: み → んで) menjadi すんで います untuk menyatakan tempat tinggal saat ini.",
     "quickAnswer": "すみます Kelompok I, jadi すんで います.",
     "optionExplains": [
-      "SALAH: すみって salah; すみます bukan Kelompok I berakhiran り.",
+      "SALAH: すみって salah; perubahan → って berlaku untuk akhiran い・ち・り, sedangkan すみます berakhiran み sehingga berubah menjadi んで (すんで).",
       "SALAH: すみて tidak mengubah み menjadi んで.",
       "BENAR: すみます Kelompok I, み menjadi んで, lalu います.",
       "SALAH: すんで あります tidak dipakai untuk menyatakan tempat tinggal."
@@ -2555,7 +2660,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "Negatif dari けっこんして います adalah けっこんして いません.",
     "optionExplains": [
       "SALAH: けっこんしません berarti tidak akan menikah, bukan negasi status.",
-      "BENAR: けっこんして いません berarti belum menikah.",
+      "BENAR: けっこんして いません tepat karena menyangkal status pada けっこんして います ('belum menikah').",
       "SALAH: けっこんして ありません bukan bentuk negatif yang valid.",
       "SALAH: しりません berarti tidak tahu, tidak menjawab status pernikahan."
     ]
@@ -2587,7 +2692,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 2,
-    "explain": "おもいだします berarti teringat kembali akan sesuatu yang sebelumnya lupa atau tidak ingat."
+    "explain": "おもいだします berarti teringat kembali akan sesuatu yang sebelumnya lupa atau tidak ingat.",
+    "quickAnswer": "「おもいだしました」 berarti baru saja teringat kembali setelah sebelumnya lupa.",
+    "optionExplains": [
+      "SALAH: 「しりません」 berarti tidak tahu, bertentangan dengan kontras 「きのうは わかりませんでしたが、いま…」.",
+      "SALAH: 「けんきゅうしました」 berarti meneliti, tidak cocok dengan alamat.",
+      "BENAR: 「おもいだしました」 berarti baru saja teringat kembali alamat Sdr. Yamada.",
+      "SALAH: 「すみました」 berarti tinggal (lampau), tidak cocok untuk mengingat alamat."
+    ]
   },
   {
     "id": "b15-76",
@@ -2622,7 +2734,7 @@ window.MNN_BANK[15] = [
       "BENAR: しりません adalah bentuk negatif khusus dari しって います.",
       "SALAH: しって いません salah; bentuk negatifnya wajib しりません.",
       "SALAH: しって ありません bukan bentuk negatif yang valid.",
-      "SALAH: しりて いません salah konjugasi."
+      "SALAH: しりて いません salah konjugasi (しります Kelompok I menjadi しって, bukan しりて) dan negatifnya wajib しりません."
     ]
   },
   {
@@ -3016,7 +3128,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "おきます (meletakkan) Kelompok I, jadi おいて + は いけません.",
     "optionExplains": [
       "SALAH: おきては berasal dari おきます (bangun tidur) Kelompok II.",
-      "SALAH: おっては bukan bentuk yang benar untuk おきます.",
+      "SALAH: おっては salah bunyi karena akhiran き pada おきます berubah menjadi いて (おいては), bukan って.",
       "BENAR: おきます (meletakkan) Kelompok I, き menjadi いて, lalu + は いけません.",
       "SALAH: おいても menyatakan izin, bukan larangan."
     ]
@@ -3053,7 +3165,7 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "BENAR: つけます Kelompok II, つけて + も いいですか.",
       "SALAH: つけては いけませんか menanyakan larangan, bukan meminta izin.",
-      "SALAH: つけって ください salah konjugasi.",
+      "SALAH: つけって ください salah konjugasi (つけます Kelompok II menjadi つけて, bukan つけって) dan artinya meminta, bukan minta izin.",
       "SALAH: ついて いますか berasal dari つきます (menyala), bukan つけます."
     ]
   },
@@ -3125,7 +3237,7 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "SALAH: インドネシアで salah partikel untuk tempat tinggal.",
       "SALAH: かぞくに dan を salah; bersama keluarga memakai と.",
-      "BENAR: かぞくと + インドネシアに + すんで います.",
+      "BENAR: かぞくと + インドネシアに + すんで います tepat karena pasangan memakai と, tempat tinggal memakai に, dan すみます (み → んで) + います.",
       "SALAH: すみます berarti akan tinggal, bukan keadaan sekarang."
     ]
   },
@@ -3160,7 +3272,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "Tidak tahu wajib memakai しりません.",
     "optionExplains": [
       "SALAH: しって いません salah; negatif しって います adalah しりません.",
-      "BENAR: しりません berarti tidak tahu nomor telepon.",
+      "BENAR: しりません tepat sebagai bentuk negatif khusus dari しって います untuk menyatakan 'tidak tahu nomor telepon'.",
       "SALAH: おもいだします berarti ingat kembali, bukan tidak tahu.",
       "SALAH: もって いません berarti tidak memiliki, bukan tidak tahu."
     ]
@@ -3304,7 +3416,7 @@ window.MNN_BANK[15] = [
     "quickAnswer": "あに = kakak laki-laki, はたらいて います = bekerja.",
     "optionExplains": [
       "SALAH: すんで います berarti tinggal, bukan bekerja.",
-      "BENAR: あには しやくしょで はたらいて います berarti kakak laki-laki bekerja di balai kota.",
+      "BENAR: あには しやくしょで はたらいて います tepat karena あに = kakak laki-laki, で = lokasi kerja, dan はたらいて います = bekerja.",
       "SALAH: adik laki-laki adalah おとうと, bukan あに.",
       "SALAH: sedang belajar adalah べんきょうして います."
     ]
@@ -3377,7 +3489,7 @@ window.MNN_BANK[15] = [
     "optionExplains": [
       "SALAH: はい、しって います menjawab tahu, bukan tempat.",
       "SALAH: いいえ、どくしんです tidak menjawab pertanyaan tempat.",
-      "SALAH: すみません、ちょっと…… tidak relevan.",
+      "SALAH: すみません、ちょっと…… adalah ungkapan menolak izin secara halus, tidak menjawab pertanyaan lokasi keluarga.",
       "BENAR: インドネシアに います menjawab tempat keberadaan keluarga sendiri."
     ]
   },
@@ -3409,12 +3521,12 @@ window.MNN_BANK[15] = [
     ],
     "answer": 2,
     "explain": "Saat menolak permintaan izin dengan alasan ('karena sedang dipakai'), gunakan penolakan halus 「ちょっと……」 (agak sulit / tidak bisa saat ini...).",
-    "quickAnswer": "Menolak dengan alasan memakai ちょっと…….",
+    "quickAnswer": "Menolak dengan alasan memakai ちょっと……",
     "optionExplains": [
       "SALAH: いいですよ justru mengizinkan.",
       "SALAH: どうぞ justru mempersilakan.",
       "BENAR: ちょっと…… menolak dengan halus karena sedang dipakai.",
-      "SALAH: しりません tidak relevan dengan permintaan izin."
+      "SALAH: しりません berarti 'tidak tahu', tidak cocok untuk menolak permintaan meminjam dokumen yang sedang dipakai."
     ]
   },
   {
@@ -3444,7 +3556,14 @@ window.MNN_BANK[15] = [
       }
     ],
     "answer": 1,
-    "explain": "みなさん berarti 'semuanya / hadirin sekalian', dipakai untuk menyapa sekelompok orang atau murid."
+    "explain": "みなさん berarti 'semuanya / hadirin sekalian', dipakai untuk menyapa sekelompok orang atau murid.",
+    "quickAnswer": "「みなさん」 (皆[みな]さん) berarti semuanya atau kalian semua saat menyapa banyak orang.",
+    "optionExplains": [
+      "SALAH: 「ごかぞく」 berarti keluarga (orang lain), tidak dipakai guru untuk menyapa murid sekelas.",
+      "BENAR: 「みなさん」 berarti 'semuanya / anak-anak sekalian', tepat untuk menyapa satu kelas.",
+      "SALAH: 「ひとり」 berarti satu orang atau sendirian, bukan sapaan untuk seluruh kelas.",
+      "SALAH: 「どくしん」 berarti lajang atau belum menikah, tidak nyambung sebagai sapaan kelas."
+    ]
   },
   {
     "id": "b15-100",
