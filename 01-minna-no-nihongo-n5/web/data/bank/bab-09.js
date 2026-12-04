@@ -454,7 +454,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "へたです memakai が untuk bidang yang tidak dikuasai."
+    "explain": "へたです memakai が untuk bidang yang tidak dikuasai.",
+    "quickAnswer": "へたです menandai bidang yang tidak dikuasai dengan partikel が.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan bidang keahlian.",
+      "SALAH: を menandai objek tindakan, bukan bidang pada へたです.",
+      "BENAR: うたが へたです berarti payah menyanyi.",
+      "SALAH: に menandai waktu atau tujuan, bukan bidang pada へたです."
+    ]
   },
   {
     "id": "b9-15",
@@ -519,7 +526,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "あります menandai benda yang dimiliki dengan が."
+    "explain": "あります menandai benda yang dimiliki dengan が.",
+    "quickAnswer": "あります menandai benda yang ada atau dimiliki dengan partikel が.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan benda yang ada.",
+      "SALAH: に menandai tempat atau waktu, bukan benda yang dimiliki.",
+      "BENAR: こまかい おかねが ありますか berarti 'apakah punya uang receh?'.",
+      "SALAH: を menandai objek tindakan, bukan benda pada あります."
+    ]
   },
   {
     "id": "b9-17",
@@ -620,7 +634,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "あります membutuhkan が untuk ようじ (urusan)."
+    "explain": "あります membutuhkan が untuk ようじ (urusan).",
+    "quickAnswer": "ようじ adalah hal yang ada, jadi ditandai が sebelum あります.",
+    "optionExplains": [
+      "SALAH: を menandai objek tindakan, bukan ようじ pada あります.",
+      "SALAH: で menandai tempat atau alat, bukan penanda ようじ.",
+      "BENAR: ようじが ありますから berarti 'karena ada urusan'.",
+      "SALAH: に menandai waktu atau tempat, bukan ようじ pada あります."
+    ]
   },
   {
     "id": "b9-20",
@@ -685,7 +706,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "Klausa alasan diikuti から, lalu klausa akibat."
+    "explain": "Klausa alasan diikuti から, lalu klausa akibat.",
+    "quickAnswer": "から diletakkan setelah klausa alasan, lalu diikuti klausa akibat.",
+    "optionExplains": [
+      "BENAR: から setelah klausa alasan berarti 'karena'.",
+      "SALAH: が bisa berarti 'tetapi', bukan alasan di sini.",
+      "SALAH: より menandai pembanding, bukan alasan.",
+      "SALAH: まで berarti 'sampai', bukan alasan."
+    ]
   },
   {
     "id": "b9-22",
@@ -714,7 +742,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "から menghubungkan alasan 'tidak ada waktu' dengan akibatnya."
+    "explain": "から menghubungkan alasan 'tidak ada waktu' dengan akibatnya.",
+    "quickAnswer": "から menghubungkan alasan 'tidak ada waktu' dengan akibatnya.",
+    "optionExplains": [
+      "SALAH: が berarti 'tetapi', bukan alasan.",
+      "SALAH: で menandai tempat atau alat, bukan penghubung alasan.",
+      "BENAR: ありませんから menghubungkan alasan dengan akibatnya.",
+      "SALAH: と menghubungkan benda atau syarat, bukan alasan."
+    ]
   },
   {
     "id": "b9-23",
@@ -743,7 +778,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Objek すきです selalu ditandai が, bukan を."
+    "explain": "Objek すきです selalu ditandai が, bukan を.",
+    "quickAnswer": "Objek dari すきです ditandai partikel が, bukan を.",
+    "optionExplains": [
+      "SALAH: へ menandai arah gerak, bukan objek kesukaan.",
+      "SALAH: を tidak dipakai dengan すきです.",
+      "SALAH: に menandai waktu atau tujuan, bukan objek kesukaan.",
+      "BENAR: コーヒーが すきです berarti suka kopi."
+    ]
   },
   {
     "id": "b9-24",
@@ -772,7 +814,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "わかります memakai が walaupun ada keterangan よく."
+    "explain": "わかります memakai が walaupun ada keterangan よく.",
+    "quickAnswer": "わかります memakai が untuk hal yang dimengerti, meski ada よく.",
+    "optionExplains": [
+      "SALAH: で menandai tempat atau alat, bukan hal yang dimengerti.",
+      "SALAH: を tidak dipakai dengan わかります.",
+      "BENAR: かんじが よく わかります berarti mengerti kanji dengan baik.",
+      "SALAH: に menandai waktu atau tujuan, bukan hal yang dimengerti."
+    ]
   },
   {
     "id": "b9-25",
@@ -801,7 +850,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "Kata sifat-な すき dinegatifkan dengan じゃありません."
+    "explain": "Kata sifat-な すき dinegatifkan dengan じゃありません.",
+    "quickAnswer": "すき adalah kata sifat-な, jadi negatifnya すきじゃありません.",
+    "optionExplains": [
+      "BENAR: すきじゃありません adalah negatif kata sifat-な すき.",
+      "SALAH: すきでした adalah lampau positif, bukan negatif.",
+      "SALAH: すきません mencampur kata sifat-な dengan bentuk kata kerja.",
+      "SALAH: すきくないです memakai pola kata sifat-い, tidak cocok untuk すき."
+    ]
   },
   {
     "id": "b9-26",
@@ -830,7 +886,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "きらい adalah kata sifat-な, jadi negatifnya きらいじゃありません."
+    "explain": "きらい adalah kata sifat-な, jadi negatifnya きらいじゃありません.",
+    "quickAnswer": "きらい adalah kata sifat-な, jadi negatifnya きらいじゃありません.",
+    "optionExplains": [
+      "SALAH: きらいくないです memakai pola kata sifat-い, tidak cocok.",
+      "SALAH: きらいでした adalah lampau positif.",
+      "SALAH: きらいません mencampur kata sifat-な dengan kata kerja.",
+      "BENAR: きらいじゃありません adalah negatif きらい."
+    ]
   },
   {
     "id": "b9-27",
@@ -859,7 +922,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Kata kerja わかります dinegatifkan menjadi わかりません."
+    "explain": "Kata kerja わかります dinegatifkan menjadi わかりません.",
+    "quickAnswer": "わかります adalah kata kerja, jadi negatif sopannya わかりません.",
+    "optionExplains": [
+      "SALAH: わかりましょう adalah bentuk ajakan, bukan negatif.",
+      "SALAH: わかります adalah bentuk positif.",
+      "SALAH: わかりました adalah lampau positif.",
+      "BENAR: わかりません adalah negatif sopan わかります."
+    ]
   },
   {
     "id": "b9-28",
@@ -924,7 +994,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "じょうず adalah kata sifat-な sehingga negatifnya じゃありません."
+    "explain": "じょうず adalah kata sifat-な sehingga negatifnya じゃありません.",
+    "quickAnswer": "じょうず adalah kata sifat-な, jadi negatifnya じょうずじゃありません.",
+    "optionExplains": [
+      "SALAH: じょうずません mencampur kata sifat-な dengan kata kerja.",
+      "SALAH: じょうずでした adalah lampau positif.",
+      "BENAR: じょうずじゃありません adalah negatif じょうず.",
+      "SALAH: じょうずくないです memakai pola kata sifat-い."
+    ]
   },
   {
     "id": "b9-30",
@@ -953,7 +1030,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "Kata sifat-な へた dinegatifkan dengan じゃありません."
+    "explain": "Kata sifat-な へた dinegatifkan dengan じゃありません.",
+    "quickAnswer": "へた adalah kata sifat-な, jadi negatifnya へたじゃありません.",
+    "optionExplains": [
+      "SALAH: へたません mencampur kata sifat-な dengan kata kerja.",
+      "BENAR: へたじゃありません adalah negatif へた.",
+      "SALAH: へたでした adalah lampau positif.",
+      "SALAH: へたくないです memakai pola kata sifat-い."
+    ]
   },
   {
     "id": "b9-31",
@@ -982,7 +1066,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "どうして berarti 'mengapa' dan jawabannya diakhiri からです."
+    "explain": "どうして berarti 'mengapa' dan jawabannya diakhiri からです.",
+    "quickAnswer": "どうして berarti 'mengapa' dan dijawab dengan からです.",
+    "optionExplains": [
+      "SALAH: どこ berarti 'di mana'.",
+      "SALAH: だれ berarti 'siapa'.",
+      "BENAR: どうして berarti 'mengapa'.",
+      "SALAH: いつ berarti 'kapan'."
+    ]
   },
   {
     "id": "b9-32",
@@ -1011,7 +1102,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "Jawaban どうして ditutup dengan ～からです."
+    "explain": "Jawaban どうして ditutup dengan ～からです.",
+    "quickAnswer": "Jawaban どうして ditutup dengan pola ～からです.",
+    "optionExplains": [
+      "BENAR: からです menutup jawaban どうして dengan alasan.",
+      "SALAH: がです tidak membentuk pola alasan.",
+      "SALAH: にです bukan penutup jawaban alasan.",
+      "SALAH: までです berarti 'sampai', bukan alasan."
+    ]
   },
   {
     "id": "b9-33",
@@ -1076,7 +1174,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "すこし dipakai dengan bentuk positif: すこし わかります."
+    "explain": "すこし dipakai dengan bentuk positif: すこし わかります.",
+    "quickAnswer": "すこし dipakai dengan bentuk positif: すこし わかります.",
+    "optionExplains": [
+      "SALAH: ぜんぜん menuntut negatif, sedangkan kalimat ini positif.",
+      "BENAR: すこし わかります berarti mengerti sedikit.",
+      "SALAH: たくさん わかります berarti mengerti banyak, bukan sedikit.",
+      "SALAH: だいたい わかります berarti mengerti garis besar, bukan 'sedikit'."
+    ]
   },
   {
     "id": "b9-35",
@@ -1105,7 +1210,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "よく menyatakan kualitas pemahaman 'dengan baik'."
+    "explain": "よく menyatakan kualitas pemahaman 'dengan baik'.",
+    "quickAnswer": "よく menyatakan tingkat pemahaman 'dengan baik'.",
+    "optionExplains": [
+      "SALAH: あまり menuntut negatif dan berarti 'tidak terlalu'.",
+      "SALAH: ぜんぜん menuntut negatif dan berarti 'sama sekali tidak'.",
+      "SALAH: たくさん dipakai untuk jumlah benda, bukan tingkat pemahaman.",
+      "BENAR: よく わかります berarti mengerti dengan baik."
+    ]
   },
   {
     "id": "b9-36",
@@ -1134,7 +1246,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "たくさん menyatakan jumlah banyak untuk benda seperti uang."
+    "explain": "たくさん menyatakan jumlah banyak untuk benda seperti uang.",
+    "quickAnswer": "たくさん menyatakan jumlah benda yang banyak.",
+    "optionExplains": [
+      "BENAR: たくさん あります berarti ada banyak.",
+      "SALAH: ぜんぜん tidak cocok dengan あります positif.",
+      "SALAH: よく dengan あります tidak lazim untuk menyatakan jumlah.",
+      "SALAH: だいたい berarti 'kira-kira', bukan 'banyak'."
+    ]
   },
   {
     "id": "b9-37",
@@ -1163,7 +1282,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "だいたい berarti 'kira-kira / secara garis besar'."
+    "explain": "だいたい berarti 'kira-kira / secara garis besar'.",
+    "quickAnswer": "だいたい berarti 'kira-kira' atau 'secara garis besar'.",
+    "optionExplains": [
+      "SALAH: ぜんぜん menuntut negatif.",
+      "BENAR: だいたい わかります berarti mengerti secara garis besar.",
+      "SALAH: あまり menuntut negatif.",
+      "SALAH: たくさん dipakai untuk jumlah benda, bukan tingkat pemahaman."
+    ]
   },
   {
     "id": "b9-38",
@@ -1192,7 +1318,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "すこし berarti 'sedikit' dan dipakai dengan bentuk positif."
+    "explain": "すこし berarti 'sedikit' dan dipakai dengan bentuk positif.",
+    "quickAnswer": "すこし berarti 'sedikit' dan dipakai dengan bentuk positif.",
+    "optionExplains": [
+      "BENAR: すこし あります berarti ada sedikit.",
+      "SALAH: よく tidak menyatakan jumlah sedikit.",
+      "SALAH: あまり menuntut negatif.",
+      "SALAH: ぜんぜん menuntut negatif."
+    ]
   },
   {
     "id": "b9-39",
@@ -1221,7 +1354,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "りょうりが すきです berarti 'suka masakan'."
+    "explain": "りょうりが すきです berarti 'suka masakan'.",
+    "quickAnswer": "りょうりが すきです berarti 'suka masakan', bukan pandai memasak.",
+    "optionExplains": [
+      "SALAH: 'pandai memasak' akan memakai じょうず, bukan すき.",
+      "BENAR: イタリアりょうりが すきです berarti suka masakan Italia.",
+      "SALAH: 'payah' akan memakai へた, bukan すき.",
+      "SALAH: 'tidak suka' akan memakai すきじゃありません, bukan すきです."
+    ]
   },
   {
     "id": "b9-40",
@@ -1250,7 +1390,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "スポーツが じょうずです berarti 'pandai olahraga'."
+    "explain": "スポーツが じょうずです berarti 'pandai olahraga'.",
+    "quickAnswer": "サッカーが じょうずです berarti pandai sepak bola.",
+    "optionExplains": [
+      "BENAR: サッカーが じょうずです berarti pandai sepak bola.",
+      "SALAH: 'sedang bermain' akan memakai しています, bukan じょうずです.",
+      "SALAH: 'payah' akan memakai へた, bukan じょうず.",
+      "SALAH: 'tidak suka' akan memakai すきじゃありません, bukan じょうずです."
+    ]
   },
   {
     "id": "b9-41",
@@ -1279,7 +1426,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "ぜんぜん わかりません berarti 'sama sekali tidak mengerti'."
+    "explain": "ぜんぜん わかりません berarti 'sama sekali tidak mengerti'.",
+    "quickAnswer": "ぜんぜん わかりません berarti sama sekali tidak mengerti.",
+    "optionExplains": [
+      "SALAH: 'suka' akan memakai すきです, bukan わかりません.",
+      "BENAR: ぜんぜん わかりません berarti sama sekali tidak mengerti.",
+      "SALAH: 'pandai' akan memakai じょうずです.",
+      "SALAH: 'sedikit mengerti' akan memakai すこし わかります."
+    ]
   },
   {
     "id": "b9-42",
@@ -1308,7 +1462,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "から pada klausa pertama menyatakan alasan 'karena'."
+    "explain": "から pada klausa pertama menyatakan alasan 'karena'.",
+    "quickAnswer": "から pada klausa pertama menyatakan alasan 'karena'.",
+    "optionExplains": [
+      "SALAH: 'meskipun' akan memakai が, bukan から.",
+      "BENAR: から menandai alasan 'karena tidak ada waktu'.",
+      "SALAH: 'setelah' tidak dinyatakan dengan から di sini.",
+      "SALAH: 'ada waktu' akan memakai あります, bukan ありません."
+    ]
   },
   {
     "id": "b9-43",
@@ -1337,7 +1498,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "から diletakkan setelah klausa alasan, lalu klausa akibat."
+    "explain": "から diletakkan setelah klausa alasan, lalu klausa akibat.",
+    "quickAnswer": "Urutan yang benar adalah klausa alasan + から, lalu klausa akibat.",
+    "optionExplains": [
+      "BUKAN KUNCI: から salah karena diletakkan di awal kalimat, bukan setelah klausa alasan.",
+      "BUKAN KUNCI: まで salah karena berarti 'sampai', bukan alasan.",
+      "BUKAN KUNCI: で salah karena bukan penghubung alasan.",
+      "KUNCI: ありますから lalu klausa akibat adalah urutan alasan-akibat yang benar."
+    ]
   },
   {
     "id": "b9-44",
@@ -1366,7 +1534,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Jawaban どうして memakai pola ～からです."
+    "explain": "Jawaban どうして memakai pola ～からです.",
+    "quickAnswer": "Jawaban どうして memakai pola ～からです di akhir.",
+    "optionExplains": [
+      "SALAH: がです bukan pola jawaban alasan.",
+      "SALAH: にです bukan pola jawaban alasan.",
+      "SALAH: までです berarti 'sampai', bukan alasan.",
+      "BENAR: ありましたからです menutup jawaban どうして dengan alasan."
+    ]
   },
   {
     "id": "b9-45",
@@ -1395,7 +1570,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "ぜんぜん harus diikuti negatif dan わかります memakai が."
+    "explain": "ぜんぜん harus diikuti negatif dan わかります memakai が.",
+    "quickAnswer": "Kalimat benar harus memakai かんじが dan ぜんぜん + negatif.",
+    "optionExplains": [
+      "BUKAN KUNCI: ぜんぜん すきです salah karena ぜんぜん menuntut negatif.",
+      "BUKAN KUNCI: かんじを わかりません salah karena わかります memakai が.",
+      "KUNCI: かんじが ぜんぜん わかりません benar: partikel が dan bentuk negatif.",
+      "BUKAN KUNCI: ぜんぜん わかります salah karena ぜんぜん menuntut negatif."
+    ]
   },
   {
     "id": "b9-46",
@@ -1424,7 +1606,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "Lawan kata きらい (benci) adalah すき (suka)."
+    "explain": "Lawan kata きらい (benci) adalah すき (suka).",
+    "quickAnswer": "Lawan kata きらい (benci) adalah すき (suka).",
+    "optionExplains": [
+      "SALAH: じょうず berarti 'pandai', bukan lawan きらい.",
+      "SALAH: へた berarti 'payah', bukan lawan きらい.",
+      "BENAR: すき (suka) adalah lawan kata きらい (benci).",
+      "SALAH: わかります berarti 'mengerti', bukan lawan きらい."
+    ]
   },
   {
     "id": "b9-47",
@@ -1453,7 +1642,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "Objek dari すきです ditandai partikel が."
+    "explain": "Objek dari すきです ditandai partikel が.",
+    "quickAnswer": "Objek sebelum すきです ditandai partikel が.",
+    "optionExplains": [
+      "SALAH: に menandai waktu atau tujuan, bukan objek すきです.",
+      "SALAH: で menandai tempat atau alat, bukan objek すきです.",
+      "BENAR: が dipakai sebelum すきです untuk objek kesukaan.",
+      "SALAH: を tidak dipakai dengan すきです."
+    ]
   },
   {
     "id": "b9-48",
@@ -1482,7 +1678,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Alasan pada jawaban ditandai から di akhir klausa."
+    "explain": "Alasan pada jawaban ditandai から di akhir klausa.",
+    "quickAnswer": "Alasan pada jawaban ditandai から setelah すきです.",
+    "optionExplains": [
+      "SALAH: より menandai pembanding, bukan alasan.",
+      "SALAH: まで berarti 'sampai', bukan alasan.",
+      "SALAH: が berarti 'tetapi', bukan alasan.",
+      "BENAR: すきですから berarti 'karena saya suka bahasa Jepang'."
+    ]
   },
   {
     "id": "b9-49",
@@ -1511,7 +1714,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "よく わかります berarti 'mengerti dengan baik'."
+    "explain": "よく わかります berarti 'mengerti dengan baik'.",
+    "quickAnswer": "よく わかります berarti mengerti dengan baik.",
+    "optionExplains": [
+      "SALAH: 'sedikit' akan memakai すこし, bukan よく.",
+      "SALAH: 'suka' akan memakai すきです, bukan わかります.",
+      "BENAR: よく わかります berarti mengerti dengan baik.",
+      "SALAH: 'sama sekali tidak' akan memakai ぜんぜん わかりません."
+    ]
   },
   {
     "id": "b9-50",
@@ -1540,7 +1750,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "たくさん あります berarti 'ada banyak'."
+    "explain": "たくさん あります berarti 'ada banyak'.",
+    "quickAnswer": "たくさん あります berarti 'ada banyak'.",
+    "optionExplains": [
+      "SALAH: 'sangat cepat' tidak dinyatakan たくさん あります.",
+      "SALAH: 'sedikit' akan memakai すこし.",
+      "SALAH: 'tidak ada' akan memakai ありません.",
+      "BENAR: たくさん あります berarti ada banyak waktu."
+    ]
   },
   {
     "id": "b9-51",
@@ -1699,7 +1916,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "Hal yang dimengerti oleh わかります selalu ditandai partikel が."
+    "explain": "Hal yang dimengerti oleh わかります selalu ditandai partikel が.",
+    "quickAnswer": "Hal yang dimengerti oleh わかります ditandai partikel が.",
+    "optionExplains": [
+      "BENAR: ローマじと ひらがなが わかります menandai hal yang dimengerti dengan が.",
+      "SALAH: を tidak dipakai dengan わかります.",
+      "SALAH: に menandai waktu atau tujuan, bukan hal yang dimengerti.",
+      "SALAH: で menandai tempat atau alat, bukan hal yang dimengerti."
+    ]
   },
   {
     "id": "b9-56",
@@ -1728,7 +1952,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "Benda atau hal yang dimiliki/ada pada あります (seperti やくそく) ditandai が."
+    "explain": "Benda atau hal yang dimiliki/ada pada あります (seperti やくそく) ditandai が.",
+    "quickAnswer": "やくそく adalah hal yang ada, jadi ditandai が sebelum あります.",
+    "optionExplains": [
+      "SALAH: を menandai objek tindakan, bukan やくそく pada あります.",
+      "BENAR: やくそくが あります berarti ada janji.",
+      "SALAH: で menandai tempat atau alat, bukan penanda やくそく.",
+      "SALAH: に menandai waktu atau tempat, bukan penanda やくそく."
+    ]
   },
   {
     "id": "b9-57",
@@ -1757,7 +1988,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "Dalam kalimat tanya dengan すきですか pun, objek yang disukai tetap memakai が."
+    "explain": "Dalam kalimat tanya dengan すきですか pun, objek yang disukai tetap memakai が.",
+    "quickAnswer": "Dalam どんな スポーツが すきですか, objek kesukaan tetap memakai が.",
+    "optionExplains": [
+      "SALAH: を tidak dipakai dengan すきですか.",
+      "SALAH: に menandai waktu atau tujuan, bukan objek kesukaan.",
+      "BENAR: どんな スポーツが すきですか menanyakan olahraga yang disukai.",
+      "SALAH: で menandai tempat atau alat, bukan objek kesukaan."
+    ]
   },
   {
     "id": "b9-58",
@@ -1786,7 +2024,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "あまり wajib diikuti bentuk negatif dan berarti 'tidak terlalu'."
+    "explain": "あまり wajib diikuti bentuk negatif dan berarti 'tidak terlalu'.",
+    "quickAnswer": "あまり harus diikuti bentuk negatif dan berarti 'tidak terlalu'.",
+    "optionExplains": [
+      "SALAH: よく berarti 'sering/dengan baik', bukan 'tidak terlalu'.",
+      "SALAH: だいたい berarti 'kira-kira', bukan 'tidak terlalu'.",
+      "SALAH: たくさん dipakai untuk jumlah, bukan tingkat.",
+      "BENAR: あまり + negatif berarti 'tidak terlalu'."
+    ]
   },
   {
     "id": "b9-59",
@@ -1815,7 +2060,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "よく ketika dipasangkan dengan kata kerja aksi seperti みます berarti 'sering'."
+    "explain": "よく ketika dipasangkan dengan kata kerja aksi seperti みます berarti 'sering'.",
+    "quickAnswer": "よく dengan kata kerja aksi seperti みます berarti 'sering'.",
+    "optionExplains": [
+      "BENAR: よく みます berarti sering menonton.",
+      "SALAH: だいたい berarti 'kira-kira', bukan 'sering'.",
+      "SALAH: たくさん dipakai untuk jumlah benda, bukan frekuensi.",
+      "SALAH: ぜんぜん menuntut negatif."
+    ]
   },
   {
     "id": "b9-60",
@@ -1844,7 +2096,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "Untuk jumlah benda yang banyak dipakai たくさん, bukan よく."
+    "explain": "Untuk jumlah benda yang banyak dipakai たくさん, bukan よく.",
+    "quickAnswer": "Untuk jumlah benda yang banyak dipakai たくさん, bukan よく.",
+    "optionExplains": [
+      "SALAH: よく berarti 'sering', bukan jumlah benda banyak.",
+      "BENAR: たくさん かいました berarti membeli banyak.",
+      "SALAH: だいたい berarti 'kira-kira', bukan 'banyak'.",
+      "SALAH: あまり menuntut negatif."
+    ]
   },
   {
     "id": "b9-61",
@@ -1873,7 +2132,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "だいたい dipakai bersama kalimat positif untuk arti 'kira-kira / sebagian besar'."
+    "explain": "だいたい dipakai bersama kalimat positif untuk arti 'kira-kira / sebagian besar'.",
+    "quickAnswer": "だいたい dipakai dengan bentuk positif untuk 'secara garis besar'.",
+    "optionExplains": [
+      "BUKAN KUNCI: ぜんぜん わかります salah karena ぜんぜん menuntut negatif.",
+      "BUKAN KUNCI: たくさん わかります salah karena たくさん untuk jumlah benda, bukan tingkat pemahaman.",
+      "KUNCI: かたかなが だいたい わかります berarti mengerti katakana secara garis besar.",
+      "BUKAN KUNCI: あまり わかります salah karena あまり menuntut negatif."
+    ]
   },
   {
     "id": "b9-62",
@@ -1902,7 +2168,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "ぜんぜん wajib diikuti bentuk negatif (ありません), dan objek ありません memakai が."
+    "explain": "ぜんぜん wajib diikuti bentuk negatif (ありません), dan objek ありません memakai が.",
+    "quickAnswer": "ぜんぜん menuntut negatif, dan ありません memakai partikel が.",
+    "optionExplains": [
+      "BUKAN KUNCI: ぜんぜん あります salah karena ぜんぜん menuntut negatif.",
+      "BUKAN KUNCI: じかんを ありません salah karena ありません memakai が.",
+      "BUKAN KUNCI: たくさん ありません berarti 'tidak banyak', bukan 'sama sekali tidak'.",
+      "KUNCI: じかんが ぜんぜん ありません berarti sama sekali tidak ada waktu."
+    ]
   },
   {
     "id": "b9-63",
@@ -1931,7 +2204,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "ぜんぜん berpasangan dengan bentuk negatif (じょうずじゃありません). よく dan たくさん tidak dipakai terbalik antara jumlah benda dan tingkat pemahaman."
+    "explain": "ぜんぜん berpasangan dengan bentuk negatif (じょうずじゃありません). よく dan たくさん tidak dipakai terbalik antara jumlah benda dan tingkat pemahaman.",
+    "quickAnswer": "Hanya kalimat dengan ぜんぜん + negatif yang penggunaan keterangannya benar.",
+    "optionExplains": [
+      "KUNCI: ぜんぜん じょうずじゃありません benar: ぜんぜん diikuti negatif.",
+      "BUKAN KUNCI: おかねが よく あります salah karena よく tidak menyatakan jumlah.",
+      "BUKAN KUNCI: にほんごが たくさん わかります salah karena たくさん bukan tingkat pemahaman.",
+      "BUKAN KUNCI: ぜんぜん たべます salah karena ぜんぜん menuntut negatif."
+    ]
   },
   {
     "id": "b9-64",
@@ -1960,7 +2240,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "Karena jawabannya menyebutkan alasan dengan から, kata tanya yang tepat adalah どうして (mengapa)."
+    "explain": "Karena jawabannya menyebutkan alasan dengan から, kata tanya yang tepat adalah どうして (mengapa).",
+    "quickAnswer": "Karena jawabannya memakai から, kata tanya yang tepat adalah どうして.",
+    "optionExplains": [
+      "SALAH: いつ menanyakan waktu, bukan alasan.",
+      "BENAR: どうして menanyakan alasan, sesuai jawaban から.",
+      "SALAH: どんな menanyakan sifat dan butuh kata benda.",
+      "SALAH: どれ menanyakan pilihan benda."
+    ]
   },
   {
     "id": "b9-65",
@@ -1989,7 +2276,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "から diletakkan setelah klausa alasan (あついですから) sebelum klausa akibat."
+    "explain": "から diletakkan setelah klausa alasan (あついですから) sebelum klausa akibat.",
+    "quickAnswer": "から diletakkan setelah klausa alasan あついです.",
+    "optionExplains": [
+      "SALAH: が berarti 'tetapi', bukan alasan.",
+      "SALAH: と menghubungkan benda atau syarat, bukan alasan.",
+      "BENAR: あついですから berarti 'karena panas'.",
+      "SALAH: まで berarti 'sampai', bukan alasan."
+    ]
   },
   {
     "id": "b9-66",
@@ -2018,7 +2312,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Kedua pernyataan berlawanan (menarik vs sulit), sehingga memakai が ('tetapi'), bukan から ('karena')."
+    "explain": "Kedua pernyataan berlawanan (menarik vs sulit), sehingga memakai が ('tetapi'), bukan から ('karena').",
+    "quickAnswer": "Dua pernyataan berlawanan dihubungkan dengan が ('tetapi').",
+    "optionExplains": [
+      "SALAH: から menyatakan alasan, sedangkan kalimat ini kontras.",
+      "SALAH: と menghubungkan benda atau syarat, bukan kontras.",
+      "SALAH: を menandai objek, bukan penghubung kontras.",
+      "BENAR: が menyatakan 'tetapi' pada dua pernyataan berlawanan."
+    ]
   },
   {
     "id": "b9-67",
@@ -2047,7 +2348,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "Karena ada tiket Kabuki, kelanjutan yang wajar adalah mengajak teman: いっしょに いきませんか."
+    "explain": "Karena ada tiket Kabuki, kelanjutan yang wajar adalah mengajak teman: いっしょに いきませんか.",
+    "quickAnswer": "Karena ada tiket Kabuki, kelanjutan logisnya adalah mengajak いっしょに いきませんか.",
+    "optionExplains": [
+      "BENAR: ありますから diikuti ajakan いっしょに いきませんか.",
+      "SALAH: ぜんぜん わかりません tidak nyambung dengan alasan punya tiket.",
+      "SALAH: ざんねんですが、だめです justru menolak, tidak logis.",
+      "SALAH: おかねが ありません tidak nyambung dengan alasan punya tiket."
+    ]
   },
   {
     "id": "b9-68",
@@ -2076,7 +2384,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 1,
-    "explain": "[～は] ちょっと…… adalah ungkapan halus untuk menolak ajakan tanpa berkata 'tidak bisa' secara langsung."
+    "explain": "[～は] ちょっと…… adalah ungkapan halus untuk menolak ajakan tanpa berkata 'tidak bisa' secara langsung.",
+    "quickAnswer": "ちょっと…… adalah ungkapan halus untuk menolak ajakan.",
+    "optionExplains": [
+      "SALAH: いいですよ menerima ajakan, bukan menolak.",
+      "BENAR: ちょっと…… adalah cara halus menolak ajakan.",
+      "SALAH: そうですか hanya menanggapi informasi.",
+      "SALAH: どう いたしまして adalah jawaban terima kasih."
+    ]
   },
   {
     "id": "b9-69",
@@ -2105,7 +2420,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "ざんねんですね berarti 'sayang sekali ya' saat menanggapi teman yang berhalangan."
+    "explain": "ざんねんですね berarti 'sayang sekali ya' saat menanggapi teman yang berhalangan.",
+    "quickAnswer": "ざんねんですね berarti 'sayang sekali ya' saat menanggapi teman yang berhalangan.",
+    "optionExplains": [
+      "SALAH: いいですよ berarti 'boleh/silakan', bukan simpati.",
+      "SALAH: いただきます diucapkan sebelum makan.",
+      "BENAR: ざんねんですね berarti 'sayang sekali ya'.",
+      "SALAH: すてきですね berarti 'bagus ya', bukan simpati."
+    ]
   },
   {
     "id": "b9-70",
@@ -2134,7 +2456,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "Untuk meminta seseorang meminjamkan barang kepada kita dipakai かして ください ('tolong pinjamkan')."
+    "explain": "Untuk meminta seseorang meminjamkan barang kepada kita dipakai かして ください ('tolong pinjamkan').",
+    "quickAnswer": "Untuk meminta pinjam barang dipakai かして ください.",
+    "optionExplains": [
+      "SALAH: みせて ください berarti 'tolong tunjukkan'.",
+      "SALAH: おあがり ください dipakai untuk mempersilakan masuk atau makan.",
+      "SALAH: いらっしゃって ください berarti 'silakan datang'.",
+      "BENAR: かして ください berarti 'tolong pinjamkan'."
+    ]
   },
   {
     "id": "b9-71",
@@ -2163,7 +2492,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "もしもし ('halo') dipakai khusus saat membuka percakapan di telepon."
+    "explain": "もしもし ('halo') dipakai khusus saat membuka percakapan di telepon.",
+    "quickAnswer": "もしもし adalah sapaan pembuka saat menelepon.",
+    "optionExplains": [
+      "BENAR: もしもし adalah sapaan pembuka di telepon.",
+      "SALAH: ごめんください dipakai saat bertamu.",
+      "SALAH: いらっしゃいませ adalah sambutan di toko.",
+      "SALAH: ごちそうさまでした diucapkan setelah makan."
+    ]
   },
   {
     "id": "b9-72",
@@ -2228,7 +2564,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 2,
-    "explain": "あります/ありません memakai が, dan hubungan sebab-akibat memakai から."
+    "explain": "あります/ありません memakai が, dan hubungan sebab-akibat memakai から.",
+    "quickAnswer": "ありません memakai が, dan alasan dihubungkan dengan から.",
+    "optionExplains": [
+      "BUKAN KUNCI: おかねを ありません salah karena ありません memakai が.",
+      "BUKAN KUNCI: ありますから salah karena bertentangan dengan 'tidak ada uang'.",
+      "KUNCI: おかねが ありませんから sesuai 'karena tidak ada uang receh'.",
+      "BUKAN KUNCI: が menyatakan kontras, bukan alasan."
+    ]
   },
   {
     "id": "b9-74",
@@ -2257,7 +2600,14 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 3,
-    "explain": "やくそく memakai partikel が bersama あります, dan jawaban どうして ditutup ～からです."
+    "explain": "やくそく memakai partikel が bersama あります, dan jawaban どうして ditutup ～からです.",
+    "quickAnswer": "やくそく memakai が bersama あります, dan jawaban どうして ditutup からです.",
+    "optionExplains": [
+      "SALAH: やくそくを あります salah karena あります memakai が.",
+      "SALAH: までです bukan penutup jawaban alasan.",
+      "SALAH: にです bukan penutup jawaban alasan.",
+      "BENAR: やくそくが ありますからです sesuai pola alasan."
+    ]
   },
   {
     "id": "b9-75",
@@ -2286,6 +2636,13 @@ window.MNN_BANK[9] = [
       }
     ],
     "answer": 0,
-    "explain": "あります memakai が, dan から diletakkan di akhir klausa alasan sebelum klausa akibat."
+    "explain": "あります memakai が, dan から diletakkan di akhir klausa alasan sebelum klausa akibat.",
+    "quickAnswer": "Kalimat benar memakai しけんが あります dan から setelah klausa alasan.",
+    "optionExplains": [
+      "KUNCI: しけんが ありますから lalu べんきょうします adalah urutan yang benar.",
+      "BUKAN KUNCI: しけんを あります salah karena あります memakai が.",
+      "BUKAN KUNCI: から di awal kalimat salah posisi.",
+      "BUKAN KUNCI: まで salah karena berarti 'sampai', bukan alasan."
+    ]
   }
 ];
