@@ -170,7 +170,14 @@
       }
     ],
     "answer": 0,
-    "explain": "で menandai alat transportasi: でんしゃで 行[い]きます."
+    "explain": "で menandai alat transportasi: でんしゃで 行[い]きます.",
+    "quickAnswer": "で menandai alat transportasi: でんしゃで いきます.",
+    "optionExplains": [
+      "BENAR: で menunjukkan naik kereta listrik.",
+      "SALAH: に menandai waktu/tujuan.",
+      "SALAH: と berarti 'bersama'.",
+      "SALAH: へ menandai arah tujuan."
+    ]
   },
   {
     "id": "b5-06",
@@ -199,7 +206,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Kendaraan yang dipakai untuk berpindah ditandai partikel で."
+    "explain": "Kendaraan yang dipakai untuk berpindah ditandai partikel で.",
+    "quickAnswer": "Kendaraan yang dipakai ditandai で.",
+    "optionExplains": [
+      "SALAH: に menandai waktu/tujuan.",
+      "BENAR: ひこうきで = 'naik pesawat'.",
+      "SALAH: と berarti 'bersama'.",
+      "SALAH: を menandai objek."
+    ]
   },
   {
     "id": "b5-07",
@@ -228,7 +242,14 @@
       }
     ],
     "answer": 2,
-    "explain": "タクシーで 帰[かえ]ります: で menandai alat transportasi."
+    "explain": "タクシーで 帰[かえ]ります: で menandai alat transportasi.",
+    "quickAnswer": "で menandai alat transportasi: タクシーで.",
+    "optionExplains": [
+      "SALAH: を menandai objek.",
+      "SALAH: が menandai subjek.",
+      "BENAR: タクシーで かえります = 'pulang naik taksi'.",
+      "SALAH: へ menandai arah tujuan."
+    ]
   },
   {
     "id": "b5-08",
@@ -257,7 +278,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ちかてつで 行[い]きます memakai で untuk alat transportasi."
+    "explain": "ちかてつで 行[い]きます memakai で untuk alat transportasi.",
+    "quickAnswer": "で menandai alat transportasi: ちかてつで.",
+    "optionExplains": [
+      "BENAR: ちかてつで いきます = 'pergi naik kereta bawah tanah'.",
+      "SALAH: へ menandai arah.",
+      "SALAH: と berarti 'bersama'.",
+      "SALAH: に menandai waktu/tujuan."
+    ]
   },
   {
     "id": "b5-09",
@@ -286,7 +314,14 @@
       }
     ],
     "answer": 3,
-    "explain": "と menandai orang yang menemani: かぞくと 来[き]ました."
+    "explain": "と menandai orang yang menemani: かぞくと 来[き]ました.",
+    "quickAnswer": "と menandai orang yang menemani: かぞくと.",
+    "optionExplains": [
+      "SALAH: で menandai alat transportasi.",
+      "SALAH: に menandai waktu/tujuan.",
+      "SALAH: へ menandai arah.",
+      "BENAR: かぞくと きました = 'datang bersama keluarga'."
+    ]
   },
   {
     "id": "b5-10",
@@ -315,7 +350,14 @@
       }
     ],
     "answer": 0,
-    "explain": "ともだちと 行[い]きます berarti pergi bersama teman."
+    "explain": "ともだちと 行[い]きます berarti pergi bersama teman.",
+    "quickAnswer": "と berarti 'bersama': ともだちと.",
+    "optionExplains": [
+      "BENAR: ともだちと いきます = 'pergi bersama teman'.",
+      "SALAH: を menandai objek.",
+      "SALAH: が menandai subjek.",
+      "SALAH: で menandai alat/tempat."
+    ]
   },
   {
     "id": "b5-11",
@@ -344,7 +386,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Sendirian memakai ひとりで, bukan ひとりと."
+    "explain": "Sendirian memakai ひとりで, bukan ひとりと.",
+    "quickAnswer": "Sendirian memakai ひとりで, bukan ひとりと.",
+    "optionExplains": [
+      "BENAR: ひとりで = 'sendirian'.",
+      "SALAH: へ menandai arah.",
+      "SALAH: ひとりと berarti 'bersama satu orang'.",
+      "SALAH: に menandai waktu/tujuan."
+    ]
   },
   {
     "id": "b5-12",
@@ -373,7 +422,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Berjalan kaki memakai あるいて tanpa partikel で."
+    "explain": "Berjalan kaki memakai あるいて tanpa partikel で.",
+    "quickAnswer": "Berjalan kaki memakai あるいて tanpa partikel で.",
+    "optionExplains": [
+      "SALAH: あるいてに tidak sah; あるいて sudah bentuk -te.",
+      "BENAR: あるいて いきます = 'pergi dengan berjalan kaki'.",
+      "SALAH: あるいてで tidak sah; で tidak ditambahkan lagi.",
+      "SALAH: あるいてを tidak sah."
+    ]
   },
   {
     "id": "b5-13",
@@ -402,7 +458,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Tanggal yang spesifik ditandai partikel に."
+    "explain": "Tanggal yang spesifik ditandai partikel に.",
+    "quickAnswer": "Tanggal spesifik ditandai に.",
+    "optionExplains": [
+      "BENAR: 24日[にじゅうよっか]に menandai tanggal kedatangan.",
+      "SALAH: を menandai objek.",
+      "SALAH: へ menandai arah.",
+      "SALAH: で menandai tempat/alat."
+    ]
   },
   {
     "id": "b5-14",
@@ -431,7 +494,14 @@
       }
     ],
     "answer": 3,
-    "explain": "どこも + kata kerja negatif berarti tidak pergi ke mana pun."
+    "explain": "どこも + kata kerja negatif berarti tidak pergi ke mana pun.",
+    "quickAnswer": "どこも + kata kerja negatif = tidak pergi ke mana pun.",
+    "optionExplains": [
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: は menandai topik.",
+      "SALAH: と berarti 'bersama'.",
+      "BENAR: どこも いきませんでした = 'tidak pergi ke mana pun'."
+    ]
   },
   {
     "id": "b5-15",
@@ -460,7 +530,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif sopan dari 行[い]きます adalah 行[い]きません."
+    "explain": "Bentuk negatif sopan dari 行[い]きます adalah 行[い]きません.",
+    "quickAnswer": "Negatif sopan dari いきます adalah いきません.",
+    "optionExplains": [
+      "SALAH: いきます positif.",
+      "SALAH: いきました positif lampau.",
+      "BENAR: いきません = negatif non-lampau.",
+      "SALAH: いきませんでした negatif lampau."
+    ]
   },
   {
     "id": "b5-16",
@@ -489,7 +566,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau sopan dari 行[い]きます adalah 行[い]きました."
+    "explain": "Bentuk lampau sopan dari 行[い]きます adalah 行[い]きました.",
+    "quickAnswer": "Lampau sopan dari いきます adalah いきました.",
+    "optionExplains": [
+      "SALAH: いきません negatif.",
+      "SALAH: いきませんでした negatif lampau.",
+      "BENAR: いきました = lampau positif.",
+      "SALAH: いきます non-lampau."
+    ]
   },
   {
     "id": "b5-17",
@@ -518,7 +602,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Bentuk lampau negatif sopan dari 行[い]きます adalah 行[い]きませんでした."
+    "explain": "Bentuk lampau negatif sopan dari 行[い]きます adalah 行[い]きませんでした.",
+    "quickAnswer": "Lampau negatif sopan dari いきます adalah いきませんでした.",
+    "optionExplains": [
+      "SALAH: いきました positif lampau.",
+      "BENAR: いきませんでした = lampau negatif.",
+      "SALAH: いきます non-lampau positif.",
+      "SALAH: いきません negatif non-lampau."
+    ]
   },
   {
     "id": "b5-18",
@@ -547,7 +638,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau sopan dari 来[き]ます adalah 来[き]ました."
+    "explain": "Bentuk lampau sopan dari 来[き]ます adalah 来[き]ました.",
+    "quickAnswer": "Lampau sopan dari きます adalah きました.",
+    "optionExplains": [
+      "SALAH: きませんでした negatif lampau.",
+      "SALAH: きません negatif non-lampau.",
+      "BENAR: きました = lampau positif.",
+      "SALAH: きます non-lampau."
+    ]
   },
   {
     "id": "b5-19",
@@ -576,7 +674,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Bentuk lampau negatif sopan dari 来[き]ます adalah 来[き]ませんでした."
+    "explain": "Bentuk lampau negatif sopan dari 来[き]ます adalah 来[き]ませんでした.",
+    "quickAnswer": "Lampau negatif sopan dari きます adalah きませんでした.",
+    "optionExplains": [
+      "BENAR: きませんでした = lampau negatif.",
+      "SALAH: きません negatif non-lampau.",
+      "SALAH: きました positif lampau.",
+      "SALAH: きます positif non-lampau."
+    ]
   },
   {
     "id": "b5-20",
@@ -605,7 +710,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk lampau sopan dari 帰[かえ]ります adalah 帰[かえ]りました."
+    "explain": "Bentuk lampau sopan dari 帰[かえ]ります adalah 帰[かえ]りました.",
+    "quickAnswer": "Lampau sopan dari かえります adalah かえりました.",
+    "optionExplains": [
+      "SALAH: かえりませんでした negatif lampau.",
+      "SALAH: かえります non-lampau.",
+      "BENAR: かえりました = lampau positif.",
+      "SALAH: かえりません negatif non-lampau."
+    ]
   },
   {
     "id": "b5-21",
@@ -634,7 +746,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Bentuk negatif sopan dari 帰[かえ]ります adalah 帰[かえ]りません."
+    "explain": "Bentuk negatif sopan dari 帰[かえ]ります adalah 帰[かえ]りません.",
+    "quickAnswer": "Negatif sopan dari かえります adalah かえりません.",
+    "optionExplains": [
+      "SALAH: かえります positif.",
+      "SALAH: かえりませんでした negatif lampau.",
+      "BENAR: かえりません = negatif non-lampau.",
+      "SALAH: かえりました positif lampau."
+    ]
   },
   {
     "id": "b5-22",
@@ -663,7 +782,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Bentuk negatif sopan dari 来[き]ます adalah 来[き]ません."
+    "explain": "Bentuk negatif sopan dari 来[き]ます adalah 来[き]ません.",
+    "quickAnswer": "Negatif sopan dari きます adalah きません.",
+    "optionExplains": [
+      "BENAR: きません = negatif non-lampau.",
+      "SALAH: きました positif lampau.",
+      "SALAH: きます positif non-lampau.",
+      "SALAH: きませんでした negatif lampau."
+    ]
   },
   {
     "id": "b5-23",
@@ -982,7 +1108,14 @@
       }
     ],
     "answer": 3,
-    "explain": "4月[しがつ] dibaca しがつ, bukan よんがつ."
+    "explain": "4月[しがつ] dibaca しがつ, bukan よんがつ.",
+    "quickAnswer": "4月[しがつ] dibaca しがつ, bukan よんがつ.",
+    "optionExplains": [
+      "SALAH: よんがつ salah untuk bulan.",
+      "SALAH: しげつ tidak ada.",
+      "SALAH: よがつ tidak ada.",
+      "BENAR: 4月[しがつ] dibaca しがつ."
+    ]
   },
   {
     "id": "b5-34",
@@ -1011,7 +1144,14 @@
       }
     ],
     "answer": 2,
-    "explain": "7月[しちがつ] dibaca しちがつ, bukan なながつ."
+    "explain": "7月[しちがつ] dibaca しちがつ, bukan なながつ.",
+    "quickAnswer": "7月[しちがつ] dibaca しちがつ, bukan なながつ.",
+    "optionExplains": [
+      "SALAH: ひちがつ tidak ada.",
+      "SALAH: なながつ bukan bacaan baku bulan.",
+      "BENAR: 7月[しちがつ] dibaca しちがつ.",
+      "SALAH: しちげつ salah; memakai がつ."
+    ]
   },
   {
     "id": "b5-35",
@@ -1040,7 +1180,14 @@
       }
     ],
     "answer": 0,
-    "explain": "9月[くがつ] dibaca くがつ, bukan きゅうがつ."
+    "explain": "9月[くがつ] dibaca くがつ, bukan きゅうがつ.",
+    "quickAnswer": "9月[くがつ] dibaca くがつ, bukan きゅうがつ.",
+    "optionExplains": [
+      "BENAR: 9月[くがつ] dibaca くがつ.",
+      "SALAH: ここのがつ tidak ada.",
+      "SALAH: きゅうがつ bukan bacaan baku bulan.",
+      "SALAH: くげつ salah; memakai がつ."
+    ]
   },
   {
     "id": "b5-36",
@@ -1069,7 +1216,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Tanggal berakhiran 4 memakai よっか, jadi 24日[にじゅうよっか] = にじゅうよっか."
+    "explain": "Tanggal berakhiran 4 memakai よっか, jadi 24日[にじゅうよっか] = にじゅうよっか.",
+    "quickAnswer": "Tanggal berakhiran 4 memakai よっか: 24日[にじゅうよっか].",
+    "optionExplains": [
+      "SALAH: にじゅうしにち salah; 4 pada tanggal dibaca よっか.",
+      "BENAR: 24日[にじゅうよっか] dibaca にじゅうよっか.",
+      "SALAH: にじゅうよんにち salah.",
+      "SALAH: はつか adalah tanggal 20."
+    ]
   },
   {
     "id": "b5-37",
@@ -1098,7 +1252,14 @@
       }
     ],
     "answer": 1,
-    "explain": "20日[はつか] dibaca はつか, bukan にじゅうにち."
+    "explain": "20日[はつか] dibaca はつか, bukan にじゅうにち.",
+    "quickAnswer": "20日[はつか] dibaca はつか.",
+    "optionExplains": [
+      "SALAH: はたち adalah bacaan umur 20 tahun.",
+      "BENAR: 20日[はつか] dibaca はつか.",
+      "SALAH: にじゅうか tidak ada.",
+      "SALAH: にじゅうにち salah untuk tanggal 20."
+    ]
   },
   {
     "id": "b5-38",
@@ -1127,7 +1288,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Tanggal 1 dibaca ついたち; いちにち berarti 'satu hari penuh'."
+    "explain": "Tanggal 1 dibaca ついたち; いちにち berarti 'satu hari penuh'.",
+    "quickAnswer": "Tanggal 1 dibaca ついたち.",
+    "optionExplains": [
+      "SALAH: いちか tidak ada.",
+      "BENAR: 1日[ついたち] dibaca ついたち.",
+      "SALAH: いちにち berarti 'satu hari penuh'.",
+      "SALAH: ついたちか tidak ada."
+    ]
   },
   {
     "id": "b5-39",
@@ -1156,7 +1324,14 @@
       }
     ],
     "answer": 0,
-    "explain": "14日[じゅうよっか] dibaca じゅうよっか, sama polanya dengan 4日[よっか]."
+    "explain": "14日[じゅうよっか] dibaca じゅうよっか, sama polanya dengan 4日[よっか].",
+    "quickAnswer": "14日[じゅうよっか] dibaca じゅうよっか.",
+    "optionExplains": [
+      "BENAR: 14日[じゅうよっか] dibaca じゅうよっか.",
+      "SALAH: じゅうしにち salah; 4 pada tanggal dibaca よっか.",
+      "SALAH: じゅうようか salah; 4 bukan よう.",
+      "SALAH: じゅうよんにち salah."
+    ]
   },
   {
     "id": "b5-40",
@@ -1185,7 +1360,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Kata tanya いつ tidak pernah diikuti partikel に."
+    "explain": "Kata tanya いつ tidak pernah diikuti partikel に.",
+    "quickAnswer": "Kata tanya いつ tidak pernah diikuti partikel に.",
+    "optionExplains": [
+      "SALAH: いつで tidak sah; で tidak menempel pada いつ.",
+      "SALAH: いつへ tidak sah.",
+      "SALAH: いつに tidak sah; いつ tidak memakai に.",
+      "BENAR: いつ にほんへ きましたか = 'Kapan datang ke Jepang?'."
+    ]
   },
   {
     "id": "b5-41",
@@ -1214,7 +1396,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Bulan sebagai waktu spesifik pada jawaban ditandai partikel に."
+    "explain": "Bulan sebagai waktu spesifik pada jawaban ditandai partikel に.",
+    "quickAnswer": "Bulan sebagai waktu spesifik pada jawaban ditandai に.",
+    "optionExplains": [
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: と berarti 'dan/bersama'.",
+      "SALAH: を menandai objek.",
+      "BENAR: 3月[さんがつ]に きました = 'datang pada bulan Maret'."
+    ]
   },
   {
     "id": "b5-42",
@@ -1243,7 +1432,14 @@
       }
     ],
     "answer": 0,
-    "explain": "Urutannya: orang と + kendaraan で + tujuan へ + 行[い]きます."
+    "explain": "Urutannya: orang と + kendaraan で + tujuan へ + 行[い]きます.",
+    "quickAnswer": "Urutannya: orang と + kendaraan で + tujuan へ + いきます.",
+    "optionExplains": [
+      "BENAR: かぞくと しんかんせんで きょうとへ いきます.",
+      "SALAH: しんかんせんへ dan きょうとで partikelnya tertukar.",
+      "SALAH: かぞくで dan しんかんせんと partikelnya tertukar.",
+      "SALAH: かぞくへ dan きょうとと partikelnya tertukar."
+    ]
   },
   {
     "id": "b5-43",
@@ -1272,7 +1468,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Kendaraan memakai で dan tujuan memakai へ."
+    "explain": "Kendaraan memakai で dan tujuan memakai へ.",
+    "quickAnswer": "Kendaraan memakai で dan tujuan memakai へ.",
+    "optionExplains": [
+      "SALAH: じてんしゃに salah; kendaraan memakai で.",
+      "SALAH: じてんしゃと berarti 'bersama sepeda'.",
+      "BENAR: じてんしゃで がっこうへ いきます.",
+      "SALAH: がっこうで dan じてんしゃへ partikelnya tertukar."
+    ]
   },
   {
     "id": "b5-44",
@@ -1301,7 +1504,14 @@
       }
     ],
     "answer": 2,
-    "explain": "かぞくと = bersama keluarga, ひこうきで = naik pesawat, くにへ 帰[かえ]ります = pulang ke negara asal."
+    "explain": "かぞくと = bersama keluarga, ひこうきで = naik pesawat, くにへ 帰[かえ]ります = pulang ke negara asal.",
+    "quickAnswer": "かぞくと = bersama keluarga; ひこうきで = naik pesawat; くにへ かえります = pulang ke negara asal.",
+    "optionExplains": [
+      "SALAH: かぞく bukan 'teman', dan くに = negara asal.",
+      "SALAH: かえります berarti pulang, bukan datang.",
+      "BENAR: 'Pulang ke negara asal naik pesawat bersama keluarga.'.",
+      "SALAH: かぞくと berarti bersama keluarga, bukan sendirian."
+    ]
   },
   {
     "id": "b5-45",
@@ -1330,7 +1540,14 @@
       }
     ],
     "answer": 2,
-    "explain": "Sendirian memakai ひとりで, dan berjalan kaki cukup あるいて tanpa で."
+    "explain": "Sendirian memakai ひとりで, dan berjalan kaki cukup あるいて tanpa で.",
+    "quickAnswer": "Sendirian memakai ひとりで, dan berjalan kaki cukup あるいて.",
+    "optionExplains": [
+      "SALAH: ひとりに salah; memakai ひとりで.",
+      "SALAH: あるいてで salah; で tidak ditambahkan.",
+      "BENAR: ひとりで あるいて えきへ いきます.",
+      "SALAH: ひとりと dan あるいてで keduanya salah."
+    ]
   },
   {
     "id": "b5-46",
@@ -1359,7 +1576,14 @@
       }
     ],
     "answer": 1,
-    "explain": "どこも dengan kata kerja negatif berarti tidak ke mana pun."
+    "explain": "どこも dengan kata kerja negatif berarti tidak ke mana pun.",
+    "quickAnswer": "どこも dengan kata kerja negatif berarti 'tidak ke mana pun'.",
+    "optionExplains": [
+      "SALAH: どこも + negatif justru menyangkal.",
+      "BENAR: 'Hari Minggu tidak pergi ke mana pun.'.",
+      "SALAH: bukan 'banyak tempat'.",
+      "SALAH: かえりません berarti pulang, bukan pergi."
+    ]
   },
   {
     "id": "b5-47",
@@ -1388,7 +1612,14 @@
       }
     ],
     "answer": 3,
-    "explain": "Tanggal spesifik ditandai に: 4月[しがつ] 20日[はつか]に 来[き]ました."
+    "explain": "Tanggal spesifik ditandai に: 4月[しがつ] 20日[はつか]に 来[き]ました.",
+    "quickAnswer": "Tanggal spesifik ditandai に.",
+    "optionExplains": [
+      "SALAH: と menghubungkan benda.",
+      "SALAH: で menandai tempat/alat.",
+      "SALAH: を menandai objek.",
+      "BENAR: 4月[しがつ] 20日[はつか]に にほんへ きました."
+    ]
   },
   {
     "id": "b5-48",
@@ -1417,7 +1648,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Pulang ke negara asal memakai 帰[かえ]ります, bukan 行[い]きます."
+    "explain": "Pulang ke negara asal memakai 帰[かえ]ります, bukan 行[い]きます.",
+    "quickAnswer": "Pulang ke negara asal memakai かえります, bukan いきます.",
+    "optionExplains": [
+      "SALAH: きます berarti datang.",
+      "BENAR: くにへ かえります = 'pulang ke negara asal'.",
+      "SALAH: くにで salah; arah memakai へ.",
+      "SALAH: いきます berarti pergi, bukan pulang."
+    ]
   },
   {
     "id": "b5-49",
@@ -1446,7 +1684,14 @@
       }
     ],
     "answer": 1,
-    "explain": "Datang ke tempat pembicara memakai 来[き]ました."
+    "explain": "Datang ke tempat pembicara memakai 来[き]ました.",
+    "quickAnswer": "Datang ke tempat pembicara memakai きました.",
+    "optionExplains": [
+      "SALAH: いきました berarti pergi.",
+      "BENAR: にほんへ きました = 'datang ke Jepang'.",
+      "SALAH: かえりました berarti pulang.",
+      "SALAH: にほんで salah; arah memakai へ."
+    ]
   },
   {
     "id": "b5-50",
@@ -1475,6 +1720,13 @@
       }
     ],
     "answer": 0,
-    "explain": "いつ menanyakan waktu dan tidak memerlukan partikel に."
+    "explain": "いつ menanyakan waktu dan tidak memerlukan partikel に.",
+    "quickAnswer": "いつ menanyakan waktu dan tidak memerlukan partikel に.",
+    "optionExplains": [
+      "BENAR: いつ menanyakan 'kapan'.",
+      "SALAH: どこ menanyakan tempat.",
+      "SALAH: なに menanyakan benda.",
+      "SALAH: だれ menanyakan orang."
+    ]
   }
 ]
