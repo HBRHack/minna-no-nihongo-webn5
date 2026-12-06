@@ -334,14 +334,14 @@ window.MNN_KANA_DATA = {
       id: "kn_9", set: "hiragana", type: "input", badge: "Ketik Hiragana",
       prompt: "Ketik bacaan Romaji untuk kata Hiragana 「えき」 (stasiun)!",
       promptRomaji: "", sub: "2 suku kata dari baris あ dan か.",
-      placeholder: "Ketik romaji: eki", accepted: ["eki"], displayAnswer: "eki",
+      placeholder: "Ketik jawaban…", accepted: ["eki"], displayAnswer: "eki",
       explain: "BENAR: え (e) + き (ki) = eki (stasiun)!"
     },
     {
       id: "kn_10", set: "hiragana", type: "input", badge: "Ketik Hiragana",
       prompt: "Ketik bacaan Romaji untuk kata 「ざっし」 (majalah)!",
       promptRomaji: "", sub: "Ingat fungsi 「っ」 kecil di depan 「し」!",
-      placeholder: "Ketik romaji: zasshi", accepted: ["zasshi"], displayAnswer: "zasshi",
+      placeholder: "Ketik jawaban…", accepted: ["zasshi"], displayAnswer: "zasshi",
       explain: "BENAR: ざ (za) + っ + し (shi) = zasshi!"
     },
 
@@ -406,14 +406,14 @@ window.MNN_KANA_DATA = {
       id: "kn_19", set: "katakana", type: "input", badge: "Ketik Katakana",
       prompt: "Ketik bacaan Romaji untuk kata Katakana 「カメラ」!",
       promptRomaji: "", sub: "3 huruf Katakana: カ + メ + ラ.",
-      placeholder: "Ketik romaji: kamera", accepted: ["kamera"], displayAnswer: "kamera",
+      placeholder: "Ketik jawaban…", accepted: ["kamera"], displayAnswer: "kamera",
       explain: "BENAR: カメラ = kamera!"
     },
     {
       id: "kn_20", set: "katakana", type: "input", badge: "Ketik Katakana",
       prompt: "Ketik bacaan Romaji untuk kata 「タクシー」!",
       promptRomaji: "", sub: "Perhatikan 「ー」 di akhir memanjangkan vokal i menjadi ii.",
-      placeholder: "Ketik romaji: takushii", accepted: ["takushii"], displayAnswer: "takushii",
+      placeholder: "Ketik jawaban…", accepted: ["takushii"], displayAnswer: "takushii",
       explain: "BENAR: タ (ta) + ク (ku) + シ (shi) + ー = takushii!"
     },
 
@@ -478,14 +478,14 @@ window.MNN_KANA_DATA = {
       id: "kn_29", set: "kembar", type: "input", badge: "Ketik · Huruf Kembar",
       prompt: "Ketik bacaan Romaji untuk kata Katakana 「パンツ」 (celana dalam / celana)!",
       promptRomaji: "", sub: "Gabungan パ + ン (naik) + ツ (turun)!",
-      placeholder: "Ketik romaji: pantsu", accepted: ["pantsu"], displayAnswer: "pantsu",
+      placeholder: "Ketik jawaban…", accepted: ["pantsu"], displayAnswer: "pantsu",
       explain: "BENAR: パ (pa) + ン (n) + ツ (tsu) = pantsu!"
     },
     {
       id: "kn_30", set: "kembar", type: "input", badge: "Ketik · Huruf Kembar",
       prompt: "Ketik bacaan Romaji untuk kata Hiragana 「めがね」 (kacamata)!",
       promptRomaji: "", sub: "Hati-hati: huruf pertama 「め」 (tanpa simpul), bukan 「ぬ」!",
-      placeholder: "Ketik romaji: megane", accepted: ["megane"], displayAnswer: "megane",
+      placeholder: "Ketik jawaban…", accepted: ["megane"], displayAnswer: "megane",
       explain: "BENAR: め (me) + が (ga) + ね (ne) = megane!"
     },
 
@@ -543,21 +543,21 @@ window.MNN_KANA_DATA = {
       id: "kn_38", set: "kata", type: "input", badge: "Ketik Baca Kata",
       prompt: "Ketik bacaan Romaji untuk kata 「としょかん」 (perpustakaan)!",
       promptRomaji: "", sub: "Perhatikan 「しょ」 adalah yōon!",
-      placeholder: "Ketik romaji: toshokan", accepted: ["toshokan"], displayAnswer: "toshokan",
+      placeholder: "Ketik jawaban…", accepted: ["toshokan"], displayAnswer: "toshokan",
       explain: "BENAR: と (to) + しょ (sho) + か (ka) + ん (n) = toshokan!"
     },
     {
       id: "kn_39", set: "kata", type: "input", badge: "Ketik Baca Kata",
       prompt: "Ketik bacaan Romaji untuk kata Katakana 「トイレ」 (toilet)!",
       promptRomaji: "", sub: "ト + イ + レ.",
-      placeholder: "Ketik romaji: toire", accepted: ["toire"], displayAnswer: "toire",
+      placeholder: "Ketik jawaban…", accepted: ["toire"], displayAnswer: "toire",
       explain: "BENAR: トイレ = toire!"
     },
     {
       id: "kn_40", set: "kata", type: "input", badge: "Ketik Baca Kata",
       prompt: "Ketik bacaan Romaji untuk 「ありがとう」 (terima kasih)!",
       promptRomaji: "", sub: "5 huruf Hiragana, termasuk dakuten が.",
-      placeholder: "Ketik romaji: arigatou", accepted: ["arigatou", "arigato"], displayAnswer: "arigatou",
+      placeholder: "Ketik jawaban…", accepted: ["arigatou", "arigato"], displayAnswer: "arigatou",
       explain: "BENAR: ありがとう = arigatou!"
     }
   ]

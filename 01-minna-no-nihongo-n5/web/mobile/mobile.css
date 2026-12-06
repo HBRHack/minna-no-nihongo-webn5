@@ -263,6 +263,34 @@ rt {
   text-decoration: none;
 }
 
+/* Saweria support strip */
+.m-support-strip {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 12px 6px;
+  background: var(--color-paper);
+}
+.m-support-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.m-support-link:focus-visible {
+  outline: 2px solid var(--color-focus, var(--color-accent));
+  outline-offset: 2px;
+}
+
 .m-install-hint {
   max-width: 560px;
   margin: 8px auto 0;
@@ -673,6 +701,7 @@ rt {
   display: flex;
   gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .m-search {
@@ -2074,6 +2103,107 @@ rt {
   border: 1px solid var(--color-border);
   background: var(--color-surface);
 }
+.m-choukai-listen-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--color-accent-border, var(--color-accent));
+  background: linear-gradient(135deg, var(--color-accent-soft), var(--color-paper));
+}
+.m-choukai-listen-card strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+.m-choukai-listen-card p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+.m-choukai-listen-card .m-chip {
+  align-self: flex-start;
+}
+.m-choukai-gate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--color-border);
+  background: linear-gradient(160deg, var(--color-surface), var(--color-paper));
+  box-shadow: 0 18px 40px -30px var(--color-accent);
+}
+.m-choukai-gate-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 12.5px;
+}
+.m-choukai-gate-status span {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+.m-choukai-gate-status.is-ok {
+  border-color: oklch(70% 0.13 150);
+  background: rgba(34, 197, 94, 0.12);
+}
+.m-choukai-gate-status.is-bad {
+  border-color: var(--color-danger, #dc2626);
+  background: rgba(220, 38, 38, 0.1);
+}
+.m-choukai-gate-status.is-pending {
+  border-color: var(--color-border-strong);
+  background: var(--color-paper-muted);
+}
+.m-choukai-gate-warn {
+  padding: 12px;
+  border-radius: 13px;
+  border: 1.5px solid var(--color-danger, #dc2626);
+  background: rgba(220, 38, 38, 0.08);
+}
+.m-choukai-gate-warn strong {
+  display: block;
+  font-size: 13.5px;
+  margin-bottom: 5px;
+  color: var(--color-danger, #dc2626);
+}
+.m-choukai-gate-warn p,
+.m-choukai-gate-warn ul {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+.m-choukai-gate-warn ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+.m-choukai-gate-status-text {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+#mobChoukaiConfirmRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m-choukai-gate-fallback {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+}
 .m-kanji-pick-tray {
   display: flex;
   flex-direction: column;
@@ -2082,4 +2212,121 @@ rt {
   border-radius: 12px;
   border: 1px solid var(--color-border);
   background: var(--color-paper);
+}
+.m-human-step {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.m-human-step.is-analogy {
+  background: var(--color-paper-muted);
+  border-left: 3px solid var(--color-accent);
+}
+.m-human-step-lbl {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+  margin-bottom: 3px;
+}
+.m-formula-box {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  background: var(--color-paper-muted);
+}
+.m-formula-jp,
+.m-formula-jp strong {
+  font-family: var(--font-jp);
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+.m-nonexample {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+}
+.m-nonexample-right {
+  padding-left: 8px;
+  border-left: 3px solid #16a34a;
+}
+.m-nonexample-wrong {
+  padding-left: 8px;
+  border-left: 3px solid #dc2626;
+}
+.m-minicheck-box {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--color-accent-border);
+  background: var(--color-paper-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m-minicheck-item + .m-minicheck-item {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+.m-minicheck-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 6px;
+}
+.m-minicheck-opt {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  cursor: pointer;
+}
+.m-minicheck-opt.is-correct {
+  border-color: #16a34a;
+  background: rgba(22, 163, 74, 0.12);
+}
+.m-minicheck-opt.is-wrong {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+}
+.m-minicheck-fb {
+  margin-top: 6px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.m-minicheck-fb.is-correct {
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.35);
+}
+.m-minicheck-fb.is-wrong {
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+.m-minicheck-reset {
+  margin-top: 5px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
 }

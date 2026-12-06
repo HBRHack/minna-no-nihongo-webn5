@@ -11015,9 +11015,9 @@ window.MNN_KOTOBA = {
         1,
         2
       ],
-      "kana": "２、３にち",
+      "kana": "に、さんにち",
       "kanji": "２、３日",
-      "romaji": "2, 3 nichi",
+      "romaji": "ni, sannichi",
       "arti": "dua atau tiga hari"
     },
     {

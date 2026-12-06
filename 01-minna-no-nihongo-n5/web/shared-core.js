@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261203-v41";
+  const ASSET_VERSION = "20261206-v56";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -215,11 +215,15 @@
     const letters = ["A", "B", "C", "D"];
     const hasManualExplains =
       Array.isArray(q.optionExplains) && q.optionExplains.length === q.options.length;
-    const correctOpt = q.options[q.answer] || {};
-    const correctDisplay = stripFuriganaMarkup(correctOpt.jp || "");
+    const correctOpt = q.options[q.answer];
+    const correctJpRaw = correctOpt && typeof correctOpt === "object" ? (correctOpt.jp || "") : String(correctOpt || "");
+    const correctDisplay = stripFuriganaMarkup(correctJpRaw);
 
     const items = q.options
-      .map((opt, idx) => {
+      .map((rawOpt, idx) => {
+        const opt = rawOpt && typeof rawOpt === "object"
+          ? rawOpt
+          : { jp: String(rawOpt || ""), romaji: jpFuriganaToRomaji(String(rawOpt || "")) };
         const isCorrect = idx === q.answer;
         const isPickedWrong = pickedIdx === idx && !isCorrect;
         const stateCls = isCorrect
@@ -237,15 +241,16 @@
           : isCorrect
           ? String(q.explain || "Sesuai dengan pola kalimat, partikel, dan konteks pada soal.")
           : `Tidak tepat untuk soal ini — pilihan yang sesuai pola adalah 「${correctDisplay}」.`;
+        const optRom = opt.romaji || (opt.jp ? jpFuriganaToRomaji(opt.jp) : "");
         const romHtml =
-          showRomaji && opt && opt.romaji
-            ? ` <span class="${esc(cls)}-romaji">(${esc(opt.romaji)})</span>`
+          showRomaji && optRom
+            ? ` <span class="${esc(cls)}-romaji">(${esc(optRom)})</span>`
             : "";
 
         return `<div class="${esc(cls)}-item ${stateCls}">
           <div class="${esc(cls)}-head">
             <span class="${esc(cls)}-letter">${letters[idx] || idx + 1}</span>
-            <span class="${esc(cls)}-jp">${formatJpHtml(opt && opt.jp ? opt.jp : "")}${romHtml}</span>
+            <span class="${esc(cls)}-jp">${formatJpHtml(opt.jp || "")}${romHtml}</span>
             <span class="${esc(cls)}-badge ${stateCls}">${badgeText}</span>
           </div>
           <p class="${esc(cls)}-text">${formatJpHtml(reason)}</p>
@@ -254,6 +259,192 @@
       .join("");
 
     return `<div class="${esc(cls)}-list">${items}</div>`;
+  }
+
+  const KANA_ROMAJI_MAP = {
+    きゃ: "kya", きゅ: "kyu", きょ: "kyo",
+    ぎゃ: "gya", ぎゅ: "gyu", ぎょ: "gyo",
+    しゃ: "sha", しゅ: "shu", しょ: "sho",
+    じゃ: "ja", じゅ: "ju", じょ: "jo",
+    ちゃ: "cha", ちゅ: "chu", ちょ: "cho",
+    ぢゃ: "ja", ぢゅ: "ju", ぢょ: "jo",
+    にゃ: "nya", にゅ: "nyu", にょ: "nyo",
+    ひゃ: "hya", ひゅ: "hyu", ひょ: "hyo",
+    びゃ: "bya", びゅ: "byu", びょ: "byo",
+    ぴゃ: "pya", ぴゅ: "pyu", ぴょ: "pyo",
+    みゃ: "mya", みゅ: "myu", みょ: "myo",
+    りゃ: "rya", りゅ: "ryu", りょ: "ryo",
+    ふぁ: "fa", ふぃ: "fi", ふぇ: "fe", ふぉ: "fo",
+    てぃ: "ti", でぃ: "di", でゅ: "dyu",
+    うぃ: "wi", うぇ: "we", うぉ: "wo",
+    しぇ: "she", じぇ: "je", ちぇ: "che",
+    つぁ: "tsa", つぃ: "tsi", つぇ: "tse", つぉ: "tso",
+    ゔぁ: "va", ゔぃ: "vi", ゔぇ: "ve", ゔぉ: "vo", ゔ: "vu",
+    あ: "a", い: "i", う: "u", え: "e", お: "o",
+    か: "ka", き: "ki", く: "ku", け: "ke", こ: "ko",
+    が: "ga", ぎ: "gi", ぐ: "gu", げ: "ge", ご: "go",
+    さ: "sa", し: "shi", す: "su", せ: "se", そ: "so",
+    ざ: "za", じ: "ji", ず: "zu", ぜ: "ze", ぞ: "zo",
+    た: "ta", ち: "chi", つ: "tsu", て: "te", と: "to",
+    だ: "da", ぢ: "ji", づ: "zu", で: "de", ど: "do",
+    な: "na", に: "ni", ぬ: "nu", ね: "ne", の: "no",
+    は: "ha", ひ: "hi", ふ: "fu", へ: "he", ほ: "ho",
+    ば: "ba", び: "bi", ぶ: "bu", べ: "be", ぼ: "bo",
+    ぱ: "pa", ぴ: "pi", ぷ: "pu", ぺ: "pe", ぽ: "po",
+    ま: "ma", み: "mi", む: "mu", め: "me", も: "mo",
+    や: "ya", ゆ: "yu", よ: "yo",
+    ら: "ra", り: "ri", る: "ru", れ: "re", ろ: "ro",
+    わ: "wa", を: "o",
+    ぁ: "a", ぃ: "i", ぅ: "u", ぇ: "e", ぉ: "o",
+    ゃ: "ya", ゅ: "yu", ょ: "yo", ゎ: "wa"
+  };
+  const FULL_NUMBER_READING_RE = /^(?:いち|に|さん|よん|よ|ご|ろく|ろっ|なな|しち|はち|はっ|きゅう|く|じゅう|じゅっ|ついたち|ふつか|みっか|よっか|いつか|むいか|なのか|ようか|ここのか|とおか|はつか|ひとり|ふたり)/;
+
+  function kanaWordToRomaji(rawKana) {
+    const k = katakanaToHiragana(rawKana);
+    let out = "";
+    let i = 0;
+    while (i < k.length) {
+      const ch = k[i];
+      if (ch === "っ") {
+        const nextTwo = k.slice(i + 1, i + 3);
+        const nextOne = k[i + 1] || "";
+        const nextRom = KANA_ROMAJI_MAP[nextTwo] || KANA_ROMAJI_MAP[nextOne] || "";
+        if (nextRom.startsWith("ch")) out += "t";
+        else if (/^[a-z]/.test(nextRom) && !"aiueo".includes(nextRom[0])) out += nextRom[0];
+        i += 1;
+        continue;
+      }
+      if (ch === "ん") {
+        const nextTwo = k.slice(i + 1, i + 3);
+        const nextOne = k[i + 1] || "";
+        const nextRom = KANA_ROMAJI_MAP[nextTwo] || KANA_ROMAJI_MAP[nextOne] || "";
+        out += nextRom && /^[aiueoy]/.test(nextRom) ? "n'" : "n";
+        i += 1;
+        continue;
+      }
+      if (ch === "ー") {
+        const lastVowel = out.match(/[aiueo]$/);
+        if (lastVowel) out += lastVowel[0];
+        i += 1;
+        continue;
+      }
+      const pair = k.slice(i, i + 2);
+      if (KANA_ROMAJI_MAP[pair]) {
+        out += KANA_ROMAJI_MAP[pair];
+        i += 2;
+        continue;
+      }
+      if (KANA_ROMAJI_MAP[ch]) {
+        out += KANA_ROMAJI_MAP[ch];
+        i += 1;
+        continue;
+      }
+      out += ch;
+      i += 1;
+    }
+    return out;
+  }
+
+  function jpFuriganaToRomaji(raw) {
+    let s = String(raw || "")
+      .replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+      .replace(/[Ａ-Ｚａ-ｚ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0))
+      .replace(/：/g, ":")
+      .replace(/([0-9,]*)([\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー・]+)\]/g, (_, digits, _kanji, reading) => {
+        const cleanRead = reading.replace(/・/g, " ");
+        if (!digits) return `\u0001${cleanRead}\u0002`;
+        const hiraRead = katakanaToHiragana(cleanRead);
+        if (FULL_NUMBER_READING_RE.test(hiraRead)) return `\u0001${cleanRead}\u0002`;
+        return `\u0001${digits}-${cleanRead}\u0002`;
+      });
+
+    // Pisahkan akhiran nama (-san/-kun/-chan) dan partikel/kopula di akhir kata agar mudah dibaca
+    s = s
+      .replace(/([\u0002\u3040-\u309f\u30a0-\u30ffーA-Za-z0-9])(さん|くん|ちゃん)(?=$|[\s、。？！「」（）はがをにでともへのや])/g, "$1-$2")
+      .replace(/([\u0002\u30a0-\u30ffーA-Za-z0-9])(から|まで|より|では|には|へは|ても|でも)(?=$|[\s、。？！「」（）])/g, "$1 $2")
+      .replace(/([\u0002\u30a0-\u30ffーA-Za-z0-9])(は|が|を|に|で|へ|と|も|の|や)(?=$|[\s、。？！「」（）])/g, "$1 $2")
+      .replace(/[\u0001\u0002]/g, "");
+
+    s = s
+      .replace(/、/g, ", ")
+      .replace(/。/g, ". ")
+      .replace(/？/g, "? ")
+      .replace(/！/g, "! ")
+      .replace(/・/g, " ")
+      .replace(/「/g, " '")
+      .replace(/」/g, "' ")
+      .replace(/（/g, " (")
+      .replace(/）/g, ") ");
+
+    const tokens = s.split(/(\s+)/);
+    const converted = tokens.map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      const m = /^(['"(]*)(.*?)([.,?!'")\]]*)$/.exec(tok);
+      if (!m) return tok;
+      const [, lead, core, trail] = m;
+      if (!core || !/[\u3040-\u309f\u30a0-\u30ffー]/.test(core)) return tok;
+      const hiraCore = katakanaToHiragana(core);
+      let rom = "";
+      if (core === "は") rom = "wa";
+      else if (core === "へ") rom = "e";
+      else if (core === "を") rom = "o";
+      else if (hiraCore === "こんにちは") rom = "konnichiwa";
+      else if (hiraCore === "こんばんは") rom = "konbanwa";
+      else if (hiraCore === "では") rom = "dewa";
+      else if (hiraCore === "へは") rom = "e wa";
+      else if (hiraCore === "には") rom = "ni wa";
+      else if (hiraCore === "はは") rom = "haha";
+      else if (hiraCore === "どこへも") rom = "doko e mo";
+      else if (core.length >= 3 && core.endsWith("へは")) {
+        rom = `${kanaWordToRomaji(core.slice(0, -2))} e wa`;
+      } else if (core.length >= 2 && core.endsWith("へ")) {
+        rom = `${kanaWordToRomaji(core.slice(0, -1))} e`;
+      } else if (core.length >= 2 && core.endsWith("は")) {
+        rom = `${kanaWordToRomaji(core.slice(0, -1))} wa`;
+      } else if (core.length >= 2 && core.endsWith("を")) {
+        rom = `${kanaWordToRomaji(core.slice(0, -1))} o`;
+      } else {
+        rom = kanaWordToRomaji(core);
+      }
+      rom = rom
+        .replace(/([a-z0-9-])desuka$/i, "$1 desu ka")
+        .replace(/([a-z0-9-])deshita$/i, "$1 deshita")
+        .replace(/([a-z0-9-])desu$/i, "$1 desu")
+        .replace(/masendeshita$/i, "masen deshita")
+        .replace(/masenka$/i, "masen ka")
+        .replace(/mashitaka$/i, "mashita ka")
+        .replace(/masuka$/i, "masu ka")
+        .replace(/([a-z0-9])(san|kun|chan)$/i, "$1-$2");
+      return `${lead}${rom}${trail}`;
+    });
+
+    const joined = converted
+      .join("")
+      .replace(/\s+/g, " ")
+      .replace(/\s+([.,?!')])/g, "$1")
+      .replace(/(['(])\s+/g, "$1")
+      .trim();
+    return joined ? joined[0].toUpperCase() + joined.slice(1) : "";
+  }
+
+  function sanitizeInputPlaceholder(q) {
+    const neutral = "Ketik jawaban…";
+    if (!q || q.type !== "input") return neutral;
+    const raw = String(q.placeholder || "").trim();
+    if (!raw) return neutral;
+    const accepted = Array.isArray(q.accepted) ? q.accepted : [];
+    const normalizedPlaceholder = norm(raw);
+    const leaksAnswer = accepted.some((answer) => {
+      const target = norm(answer);
+      if (!target) return false;
+      if (/[\u3040-\u30ff\u4e00-\u9faf]/.test(target)) {
+        return normalizedPlaceholder.includes(target);
+      }
+      const escaped = target.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, "i").test(normalizedPlaceholder);
+    });
+    return leaksAnswer ? neutral : raw;
   }
 
   function sanitizeKotobaPoolFilter(val) {
@@ -361,6 +552,421 @@
     addVariants(card.romaji);
     if (card.kanji) addVariants(card.kanji);
     return [...forms].filter(Boolean);
+  }
+
+  // ===== KOTOBA RECALL 2 ARAH (ID↔JP) =====
+  const KOTOBA_MEANING_SPLIT_RE = /\s*(?:[\/／,，;；|｜・]|\batau\b)\s*/i;
+  const KOTOBA_MEANING_PAREN_RE = /[\(（\[［][^\)）\]］]*[\)）\]］]/g;
+
+  function normalizeKotobaMeaning(str, opts) {
+    const keepParenContent = !!(opts && opts.keepParenContent);
+    const raw = String(str || "").toLowerCase();
+    return (keepParenContent ? raw.replace(/[\(（\[［\)）\]］]/g, " ") : raw.replace(KOTOBA_MEANING_PAREN_RE, " "))
+      .replace(/[～~]/g, " ")
+      .replace(/[“”"'`’]/g, "")
+      .replace(/[。．\.!！?？:：]/g, " ")
+      .replace(/[、]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function getAcceptedKotobaMeanings(card) {
+    const out = new Set();
+    const add = (raw, opts) => {
+      const normalized = normalizeKotobaMeaning(raw, opts);
+      if (!normalized) return;
+      out.add(normalized);
+      out.add(normalized.replace(/\s+/g, ""));
+      normalized.split(KOTOBA_MEANING_SPLIT_RE).forEach((part) => {
+        const cleaned = normalizeKotobaMeaning(part, opts);
+        if (!cleaned) return;
+        out.add(cleaned);
+        out.add(cleaned.replace(/\s+/g, ""));
+      });
+    };
+    if (card && card.arti) {
+      add(card.arti);
+      // Beberapa entri berupa catatan penuh di dalam kurung (tanpa arti di luar).
+      // Jangan sampai kartu seperti ini kehilangan jawaban yang sah.
+      if (out.size === 0) add(card.arti, { keepParenContent: true });
+    }
+    return [...out].filter(Boolean).sort((a, b) => b.length - a.length);
+  }
+
+  function extractDigitSignature(str) {
+    return (String(str || "").match(/\d+/g) || []).join(",");
+  }
+
+  function getKotobaMeaningRoots(str) {
+    const base = String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const roots = [{ root: base, derived: false }];
+    const add = (w) => {
+      if (w.length >= 3 && w !== base && !roots.some((x) => x.root === w)) {
+        roots.push({ root: w, derived: true });
+      }
+    };
+    if (base.length < 4) return roots;
+
+    const suffixes = [/nya$/, /kan$/, /an$/, /i$/];
+    const prefixes = [/^meny/, /^meng/, /^mem/, /^men/, /^me/, /^ber/, /^ter/, /^di/, /^pel/, /^peng/, /^pen/, /^pem/, /^per/, /^pe/, /^ke/];
+    let strippedSuffix = base;
+    suffixes.forEach((re) => {
+      if (re.test(strippedSuffix)) {
+        strippedSuffix = strippedSuffix.replace(re, "");
+        add(strippedSuffix);
+      }
+    });
+    prefixes.forEach((re) => {
+      if (re.test(base)) add(base.replace(re, ""));
+      if (re.test(strippedSuffix)) add(strippedSuffix.replace(re, ""));
+    });
+    return roots;
+  }
+
+  function levenshteinDistance(a, b) {
+    const s = String(a || "");
+    const t = String(b || "");
+    if (s === t) return 0;
+    if (!s.length) return t.length;
+    if (!t.length) return s.length;
+    const prev = Array.from({ length: t.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= s.length; i++) {
+      let last = i - 1;
+      prev[0] = i;
+      for (let j = 1; j <= t.length; j++) {
+        const old = prev[j];
+        prev[j] = Math.min(
+          prev[j] + 1,
+          prev[j - 1] + 1,
+          last + (s[i - 1] === t[j - 1] ? 0 : 1)
+        );
+        last = old;
+      }
+    }
+    return prev[t.length];
+  }
+
+  function isKotobaMeaningMatch(input, card) {
+    const variants = [...new Set([
+      normalizeKotobaMeaning(input),
+      normalizeKotobaMeaning(input, { keepParenContent: true })
+    ].filter(Boolean))];
+    if (!variants.length) return false;
+    const acceptedList = getAcceptedKotobaMeanings(card);
+    return variants.some((typed) => {
+      const typedCompact = typed.replace(/\s+/g, "");
+      const typedDigits = extractDigitSignature(typed);
+      const typedRoots = getKotobaMeaningRoots(typed);
+      return acceptedList.some((accepted) => {
+        const acc = normalizeKotobaMeaning(accepted);
+        if (!acc) return false;
+        const accDigits = extractDigitSignature(acc);
+        if ((typedDigits || accDigits) && typedDigits !== accDigits) return false;
+        if (typed === acc || typedCompact === acc.replace(/\s+/g, "")) return true;
+        const accRoots = getKotobaMeaningRoots(acc);
+        return typedRoots.some((a) => accRoots.some((b) => {
+          if (a.root === b.root) return true;
+          if (!a.derived && !b.derived) return false;
+          if (/\d/.test(a.root) || /\d/.test(b.root)) return false;
+          if (a.root.length < 4 || b.root.length < 4) return false;
+          return levenshteinDistance(a.root, b.root) <= 1;
+        }));
+      });
+    });
+  }
+
+  // ===== ROMAJI → KANA (Auto-IME sederhana, tanpa dependensi) =====
+  const ROMAJI_KANA_MAP = {
+    a: "あ", i: "い", u: "う", e: "え", o: "お",
+    ka: "か", ki: "き", ku: "く", ke: "け", ko: "こ",
+    sa: "さ", shi: "し", si: "し", su: "す", se: "せ", so: "そ",
+    ta: "た", chi: "ち", ti: "ち", tsu: "つ", tu: "つ", te: "て", to: "と",
+    na: "な", ni: "に", nu: "ぬ", ne: "ね", no: "の",
+    ha: "は", hi: "ひ", fu: "ふ", hu: "ふ", he: "へ", ho: "ほ",
+    ma: "ま", mi: "み", mu: "む", me: "め", mo: "も",
+    ya: "や", yu: "ゆ", yo: "よ",
+    ra: "ら", ri: "り", ru: "る", re: "れ", ro: "ろ",
+    la: "ら", li: "り", lu: "る", le: "れ", lo: "ろ",
+    wa: "わ", wo: "を", n: "ん",
+    ga: "が", gi: "ぎ", gu: "ぐ", ge: "げ", go: "ご",
+    za: "ざ", ji: "じ", zi: "じ", zu: "ず", ze: "ぜ", zo: "ぞ",
+    da: "だ", di: "ぢ", du: "づ", de: "で", do: "ど",
+    ba: "ば", bi: "び", bu: "ぶ", be: "べ", bo: "ぼ",
+    pa: "ぱ", pi: "ぴ", pu: "ぷ", pe: "ぺ", po: "ぽ",
+    va: "ゔぁ", vi: "ゔぃ", vu: "ゔ", ve: "ゔぇ", vo: "ゔぉ",
+    fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ",
+    wi: "うぃ", we: "うぇ",
+    kya: "きゃ", kyu: "きゅ", kyo: "きょ",
+    gya: "ぎゃ", gyu: "ぎゅ", gyo: "ぎょ",
+    sha: "しゃ", shu: "しゅ", sho: "しょ",
+    sya: "しゃ", syu: "しゅ", syo: "しょ",
+    she: "しぇ",
+    ja: "じゃ", ju: "じゅ", jo: "じょ",
+    jya: "じゃ", jyu: "じゅ", jyo: "じょ",
+    zya: "じゃ", zyu: "じゅ", zyo: "じょ",
+    je: "じぇ",
+    cha: "ちゃ", chu: "ちゅ", cho: "ちょ",
+    tya: "ちゃ", tyu: "ちゅ", tyo: "ちょ",
+    cya: "ちゃ", cyu: "ちゅ", cyo: "ちょ",
+    che: "ちぇ",
+    nya: "にゃ", nyu: "にゅ", nyo: "にょ",
+    hya: "ひゃ", hyu: "ひゅ", hyo: "ひょ",
+    bya: "びゃ", byu: "びゅ", byo: "びょ",
+    pya: "ぴゃ", pyu: "ぴゅ", pyo: "ぴょ",
+    mya: "みゃ", myu: "みゅ", myo: "みょ",
+    rya: "りゃ", ryu: "りゅ", ryo: "りょ",
+    dya: "ぢゃ", dyu: "ぢゅ", dyo: "ぢょ"
+  };
+  const ROMAJI_KANA_KEYS = Object.keys(ROMAJI_KANA_MAP).sort((a, b) => b.length - a.length);
+
+  function romajiToKana(raw, opts) {
+    const live = !!(opts && opts.live);
+    const s = String(raw || "").toLowerCase();
+    let out = "";
+    let i = 0;
+    while (i < s.length) {
+      const rest = s.slice(i);
+      if (rest === " " || rest === "　") { out += " "; i += 1; continue; }
+      if (rest.startsWith("n'")) { out += "ん"; i += 2; continue; }
+      if (live && rest === "n") { out += "n"; i += 1; continue; }
+      if (live && (rest === "tt" || rest === "kk" || rest === "pp" || rest === "ss" || rest === "cc")) {
+        out += "っ" + rest[1];
+        i += 2;
+        continue;
+      }
+      if (rest.startsWith("tch")) { out += "っ"; i += 1; continue; }
+      if (s[i] === s[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(s[i]) && s[i] !== "n") {
+        out += "っ";
+        i += 1;
+        continue;
+      }
+      if (live && ROMAJI_KANA_KEYS.some((k) => k.length > rest.length && k.startsWith(rest))) {
+        out += rest;
+        break;
+      }
+      let matched = false;
+      for (const key of ROMAJI_KANA_KEYS) {
+        if (rest.startsWith(key)) {
+          if (live) {
+            const remainingAfter = rest.slice(key.length);
+            if (!remainingAfter && ROMAJI_KANA_KEYS.some((k) => k !== key && k.startsWith(key))) {
+              break;
+            }
+          }
+          out += ROMAJI_KANA_MAP[key];
+          i += key.length;
+          matched = true;
+          break;
+        }
+      }
+      if (matched) continue;
+      if (live) {
+        out += s.slice(i);
+        break;
+      }
+      out += s[i];
+      i += 1;
+    }
+    return out;
+  }
+
+  function convertMixedRomajiToKana(value) {
+    const raw = String(value || "");
+    return raw.replace(/[a-zA-Z']+/g, (run) => romajiToKana(run)).replace(/\s+/g, "").trim();
+  }
+
+  function convertLiveRomajiInput(value) {
+    const raw = String(value || "");
+    const match = raw.match(/[a-zA-Z']+$/);
+    if (!match) return raw;
+    const run = match[0];
+    const converted = romajiToKana(run, { live: true });
+    return converted === run ? raw : raw.slice(0, raw.length - run.length) + converted;
+  }
+
+  function katakanaToHiragana(str) {
+    return String(str || "").replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+  }
+
+  function normalizeKanaCompare(str) {
+    const base = katakanaToHiragana(norm(str)).replace(/[\s-]+/g, "");
+    let out = "";
+    for (const ch of base) {
+      if (ch === "ー" && out.length > 0) {
+        const prev = out[out.length - 1];
+        if ("あかさたなはまやらわがざだばぱぁゃゎ".includes(prev)) out += "あ";
+        else if ("いきしちにひみりゐぎじぢびぴぃ".includes(prev)) out += "い";
+        else if ("うくすつぬふむゆるぐずづぶぷぅゅゔ".includes(prev)) out += "う";
+        else if ("えけせてねへめれゑげぜでべぺぇ".includes(prev)) out += "え";
+        else if ("おこそとのほもよろをごぞどぼぽぉょ".includes(prev)) out += "お";
+        else out += ch;
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function isKotobaRecallAnswerCorrect(raw, card, dir) {
+    if (!card) return false;
+    const text = String(raw || "").trim();
+    if (!text) return false;
+    if (dir === "jp2id") return isKotobaMeaningMatch(text, card);
+    const converted = convertMixedRomajiToKana(text);
+    const input = norm(text);
+    const inputKana = norm(converted);
+    const inputNoSpace = input.replace(/[\s-]+/g, "");
+    const inputKanaNoSpace = inputKana.replace(/[\s-]+/g, "");
+    const inputNormKana = normalizeKanaCompare(text);
+    const inputConvNormKana = normalizeKanaCompare(converted);
+    return getAcceptedKotobaForms(card).some((accepted) => {
+      const acc = norm(accepted);
+      const accNoSpace = acc.replace(/[\s-]+/g, "");
+      if (acc === input || accNoSpace === inputNoSpace || acc === inputKana || accNoSpace === inputKanaNoSpace) {
+        return true;
+      }
+      const accNormKana = normalizeKanaCompare(accepted);
+      if (accNormKana && (accNormKana === inputNormKana || accNormKana === inputConvNormKana)) {
+        return true;
+      }
+      const accConvNormKana = normalizeKanaCompare(convertMixedRomajiToKana(accepted));
+      return Boolean(accConvNormKana && accConvNormKana === inputConvNormKana);
+    });
+  }
+
+  // ===== HINT 3-KLIK BERBASIS KANA =====
+  function buildKotobaHintState(card, clicks) {
+    const clean = stripKotobaMeta(card && card.kana ? card.kana : "").replace(/\s+/g, "");
+    const chars = Array.from(clean);
+    const length = chars.length;
+    const maxReveal = length <= 1 ? 0 : Math.min(3, Math.max(1, length - 1));
+    const used = Math.max(0, Math.min(maxReveal, Number(clicks) || 0));
+    const revealSet = new Set();
+    if (used >= 1 && length > 0) revealSet.add(0);
+    if (used >= 2 && length >= 3) revealSet.add(1);
+    if (used >= 3 && length >= 4) revealSet.add(length - 1);
+    return {
+      answer: chars.join(""),
+      chars,
+      length,
+      clicks: used,
+      maxReveal,
+      canHint: maxReveal > 0,
+      isMax: used >= maxReveal,
+      text: chars.map((ch, idx) => (revealSet.has(idx) ? ch : "_")).join(" "),
+      revealedIndexes: [...revealSet].sort((a, b) => a - b)
+    };
+  }
+
+  const KOTOBA_BLOCK_DISTRACTORS = [
+    "か", "き", "く", "け", "こ", "さ", "し", "す", "せ", "そ",
+    "た", "ち", "つ", "て", "と", "な", "に", "ぬ", "ね", "の",
+    "は", "ひ", "ふ", "へ", "ほ", "ま", "み", "む", "め", "も",
+    "や", "ゆ", "よ", "ら", "り", "る", "れ", "ろ", "わ", "を", "ん",
+    "が", "ぎ", "ぐ", "げ", "ご", "ざ", "じ", "ず", "ぜ", "ぞ",
+    "だ", "で", "ど", "ば", "び", "ぶ", "べ", "ぼ", "ぱ", "ぴ", "ぷ", "ぺ", "ぽ"
+  ];
+  const KOTOBA_SMALL_KANA_RE = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮヵヶ]/;
+
+  function splitKotobaKanaUnits(raw) {
+    const clean = stripKotobaMeta(raw || "").replace(/\s+/g, "");
+    const units = [];
+    Array.from(clean).forEach((ch) => {
+      if (!/[\u3040-\u309f\u30a0-\u30ffー]/.test(ch)) return;
+      if (KOTOBA_SMALL_KANA_RE.test(ch) && units.length > 0) {
+        units[units.length - 1] += ch;
+      } else if (ch === "ー" && units.length > 0) {
+        units[units.length - 1] += ch;
+      } else {
+        units.push(ch);
+      }
+    });
+    return units;
+  }
+
+  function buildKotobaKanaBlocks(card) {
+    const units = splitKotobaKanaUnits(card && card.kana ? card.kana : "");
+    const isKatakana = units.some((u) => /[\u30a0-\u30ff]/.test(u));
+    const used = new Set(units);
+    const distractors = [];
+    for (const rawKana of shuffleCopy(KOTOBA_BLOCK_DISTRACTORS)) {
+      if (distractors.length >= 2) break;
+      const kana = isKatakana
+        ? rawKana.replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60))
+        : rawKana;
+      if (!used.has(kana)) {
+        used.add(kana);
+        distractors.push(kana);
+      }
+    }
+    const blocks = shuffleCopy([...units, ...distractors]).map((text, idx) => ({ text, uid: `${idx}-${text}` }));
+    return { units, answer: units.join(""), blocks, distractors };
+  }
+
+  // ===== ARAH RECALL & RETRY =====
+  function sanitizeKotobaRecallDir(value) {
+    return ["id2jp", "jp2id", "mixed"].includes(String(value)) ? String(value) : "id2jp";
+  }
+
+  function pickKotobaRecallDir(mode, index, startWith) {
+    if (mode === "id2jp" || mode === "jp2id") return mode;
+    const first = startWith === "jp2id" ? "jp2id" : "id2jp";
+    const even = (Number(index) || 0) % 2 === 0;
+    return even ? first : (first === "id2jp" ? "jp2id" : "id2jp");
+  }
+
+  function createKotobaRetryRecord() {
+    return { requeues: 0, cleanPasses: 0, needsRetry: false };
+  }
+
+  function evaluateKotobaAttempt(record, opts) {
+    const base = record && typeof record === "object"
+      ? { requeues: Number(record.requeues) || 0, cleanPasses: Number(record.cleanPasses) || 0, needsRetry: !!record.needsRetry }
+      : createKotobaRetryRecord();
+    const correct = !!(opts && opts.correct);
+    const usedHint = !!(opts && opts.usedHint);
+    const requiredCleanPasses = Math.max(1, Number(opts && opts.requiredCleanPasses) || 2);
+    const maxRequeues = Math.max(1, Number(opts && opts.maxRequeues) || 3);
+    const next = { ...base, shouldRequeue: false };
+    if (!correct || usedHint) {
+      next.cleanPasses = 0;
+      next.needsRetry = true;
+      if (next.requeues < maxRequeues) {
+        next.requeues += 1;
+        next.shouldRequeue = true;
+      }
+    } else if (next.needsRetry) {
+      next.cleanPasses += 1;
+      if (next.cleanPasses >= requiredCleanPasses) {
+        next.cleanPasses = 0;
+        next.needsRetry = false;
+      } else if (next.requeues < maxRequeues) {
+        next.requeues += 1;
+        next.shouldRequeue = true;
+      }
+    }
+    return next;
+  }
+
+  // ===== VISIBILITAS EMOT DI PROMPT KOTOBA =====
+  // Prompt hanya boleh menampilkan gambar saat gambar itu memang soalnya
+  // ("Tebak Emot"), atau saat pengguna mengaktifkan emot khusus arah ID→JP.
+  function shouldShowKotobaPromptEmoji(opts) {
+    const o = opts || {};
+    if (!o.hasEmoji || o.emojiSize === "off") return false;
+    if (o.qKind === "emoji") return true;
+    if (o.mode === "final" || o.mode === "recall") return false;
+    if (o.dir === "jp2id") return false;
+    if (o.dir === "id2jp") return Boolean(o.emojiOnId2Jp);
+    return false;
+  }
+
+  // Kanji berangka (mis. １０日, ４日, １つ, ２人) disembunyikan di prompt/opsi kuis
+  // agar angka Arab tidak membocorkan bacaan Hiragana murni.
+  function shouldShowKotobaQuizKanji(card) {
+    const kanji = card && card.kanji ? String(card.kanji).trim() : "";
+    if (!kanji) return false;
+    return !/[0-9０-９]/.test(kanji);
   }
 
   function numberToJapanese(n) {
@@ -972,9 +1578,91 @@
     });
   }
 
+  const N5_AUDIO_STARTUP_WATCHDOG_MS = 3800;
+
+  function filterJapaneseVoices(voices) {
+    const arr = Array.isArray(voices) ? voices : [];
+    const matched = arr.filter((v) => v && /^ja(?:[-_]|$)/i.test(String(v.lang || "")));
+    return matched.sort((a, b) => {
+      const aStrict = /^ja[-_]jp$/i.test(String(a.lang || "")) ? 0 : 1;
+      const bStrict = /^ja[-_]jp$/i.test(String(b.lang || "")) ? 0 : 1;
+      return aStrict - bStrict;
+    });
+  }
+
+  function assessN5AudioSupport(win) {
+    const w = win || (typeof window !== "undefined" ? window : null);
+    const supported = Boolean(
+      w &&
+      "speechSynthesis" in w &&
+      w.speechSynthesis &&
+      typeof w.speechSynthesis.speak === "function" &&
+      typeof w.SpeechSynthesisUtterance === "function"
+    );
+    if (!supported) {
+      return {
+        supported: false,
+        hasJaVoice: false,
+        jaVoices: [],
+        totalVoices: 0,
+        status: "unsupported",
+        hardWarn: true,
+        voiceLabel: "Browser ini tidak mendukung Web Speech API"
+      };
+    }
+    let voices = [];
+    try {
+      voices = typeof w.speechSynthesis.getVoices === "function" ? (w.speechSynthesis.getVoices() || []) : [];
+    } catch {
+      voices = [];
+    }
+    const jaVoices = filterJapaneseVoices(voices);
+    if (jaVoices.length > 0) {
+      return {
+        supported: true,
+        hasJaVoice: true,
+        jaVoices,
+        totalVoices: voices.length,
+        status: "ready",
+        hardWarn: false,
+        voiceLabel: `✓ ${jaVoices.length} suara Jepang terdeteksi${jaVoices[0].name ? ` (${jaVoices[0].name})` : ""}`
+      };
+    }
+    if (voices.length === 0) {
+      return {
+        supported: true,
+        hasJaVoice: false,
+        jaVoices: [],
+        totalVoices: 0,
+        status: "pending",
+        hardWarn: false,
+        voiceLabel: "Menunggu daftar suara browser dimuat (0 suara terdeteksi saat ini)…"
+      };
+    }
+    return {
+      supported: true,
+      hasJaVoice: false,
+      jaVoices: [],
+      totalVoices: voices.length,
+      status: "no_jp_voice",
+      hardWarn: true,
+      voiceLabel: `✕ Tidak ada suara Jepang (ja-JP) yang terdeteksi (${voices.length} suara non-Jepang)`
+    };
+  }
+
+  function calcN5SpeechSafetyTimeoutMs(text, rate) {
+    const len = String(text || "").length;
+    const r = Math.max(0.55, Number(rate) || 1.0);
+    return Math.min(18000, Math.max(4500, Math.round((len * 220) / r + 2500)));
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
+    N5_AUDIO_STARTUP_WATCHDOG_MS,
+    filterJapaneseVoices,
+    assessN5AudioSupport,
+    calcN5SpeechSafetyTimeoutMs,
     detectDeviceProfile,
     esc,
     stripFuriganaMarkup,
@@ -985,12 +1673,14 @@
     formatJpHtml,
     formatPromptHtml,
     formatRomajiHtml,
+    jpFuriganaToRomaji,
     shuffleCopy,
     shuffleQuestionOptions,
     ensureExtendedProfileFields,
     recordProfileHistory,
     getQuestionQuickAnswer,
     renderOptionBreakdownHtml,
+    sanitizeInputPlaceholder,
     sanitizeKotobaPoolFilter,
     filterKotobaPool,
     isKotobaEd2,
@@ -1003,6 +1693,26 @@
     sanitizeKotobaBatchByScope,
     stripKotobaMeta,
     getAcceptedKotobaForms,
+    normalizeKotobaMeaning,
+    getAcceptedKotobaMeanings,
+    getKotobaMeaningRoots,
+    levenshteinDistance,
+    isKotobaMeaningMatch,
+    romajiToKana,
+    convertMixedRomajiToKana,
+    convertLiveRomajiInput,
+    katakanaToHiragana,
+    normalizeKanaCompare,
+    isKotobaRecallAnswerCorrect,
+    buildKotobaHintState,
+    splitKotobaKanaUnits,
+    buildKotobaKanaBlocks,
+    sanitizeKotobaRecallDir,
+    pickKotobaRecallDir,
+    createKotobaRetryRecord,
+    evaluateKotobaAttempt,
+    shouldShowKotobaPromptEmoji,
+    shouldShowKotobaQuizKanji,
     numberToJapanese,
     DATE_READINGS,
     normalizeKanaTownRomaji,

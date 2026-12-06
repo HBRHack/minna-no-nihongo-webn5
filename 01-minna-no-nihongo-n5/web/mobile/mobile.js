@@ -12,6 +12,10 @@
 
   const {
     ASSET_VERSION,
+    N5_AUDIO_STARTUP_WATCHDOG_MS,
+    filterJapaneseVoices,
+    assessN5AudioSupport,
+    calcN5SpeechSafetyTimeoutMs,
     detectDeviceProfile,
     esc,
     norm,
@@ -20,13 +24,16 @@
     extractSpeakablePrompt,
     formatJpHtml,
     formatPromptHtml,
+    stripFuriganaMarkup,
     formatRomajiHtml,
+    jpFuriganaToRomaji,
     shuffleCopy,
     shuffleQuestionOptions,
     ensureExtendedProfileFields,
     recordProfileHistory,
     getQuestionQuickAnswer,
     renderOptionBreakdownHtml,
+    sanitizeInputPlaceholder,
     sanitizeKotobaPoolFilter,
     filterKotobaPool,
     isKotobaEd2,
@@ -36,6 +43,19 @@
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     getAcceptedKotobaForms,
+    isKotobaMeaningMatch,
+    getAcceptedKotobaMeanings,
+    convertMixedRomajiToKana,
+    convertLiveRomajiInput,
+    isKotobaRecallAnswerCorrect,
+    buildKotobaHintState,
+    buildKotobaKanaBlocks,
+    sanitizeKotobaRecallDir,
+    pickKotobaRecallDir,
+    createKotobaRetryRecord,
+    evaluateKotobaAttempt,
+    shouldShowKotobaPromptEmoji,
+    shouldShowKotobaQuizKanji,
     numberToJapanese,
     DATE_READINGS,
     isKanaTownRomajiMatch,
@@ -60,7 +80,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261203-v41";
+  const BANK_VERSION = ASSET_VERSION || "20261206-v55";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -222,9 +242,15 @@
       kotobaEmojiSize: state.kotobaEmojiSize,
       kotobaRomajiMode: state.kotobaRomajiMode,
       kotobaQuizCount: clampKotobaQuizCount(state.kotobaQuizCount),
+      kotobaQuizEmojiOnId2Jp: Boolean(state.kotobaQuizEmojiOnId2Jp),
       kotobaBatchSize: sanitizeKotobaBatchSize(state.kotobaBatchSize),
       kotobaBatchByScope: sanitizeKotobaBatchByScope(state.kotobaBatchByScope),
+      kotobaAutoRequeue: Boolean(state.kotobaAutoRequeue),
       kotobaAutoAudio: Boolean(state.kotobaAutoAudio),
+      kotobaRecallDir: sanitizeKotobaRecallDir(state.kotobaRecallDir),
+      kotobaRecallCopyLock: Boolean(state.kotobaRecallCopyLock),
+      kotobaRecallAutoKana: Boolean(state.kotobaRecallAutoKana),
+      kotobaRecallBatch: ["5", "10"].includes(String(state.kotobaRecallBatch)) ? String(state.kotobaRecallBatch) : "10",
       showEd1Archive: Boolean(state.showEd1Archive),
       voiceSwapGender: Boolean(state.voiceSwapGender),
       voiceMaleURI: state.voiceMaleURI || "",
@@ -235,7 +261,10 @@
   // ===== AUDIO ENGINE (3-LAYER VOICE ROUTER + MULTI-SPEAKER) =====
   let jaVoices = [];
   let speakDelayTimer = null;
+  let speakWatchdogTimer = null;
+  let speakSafetyTimer = null;
   let repeatPauseTimer = null;
+  let ttsSpeakToken = 0;
   let activeAudioBtn = null;
 
   function clearAudioBtn() {
@@ -245,13 +274,27 @@
     }
   }
 
+  function clearSpeechTimers() {
+    clearTimeout(speakDelayTimer);
+    speakDelayTimer = null;
+    clearTimeout(speakWatchdogTimer);
+    speakWatchdogTimer = null;
+    clearTimeout(speakSafetyTimer);
+    speakSafetyTimer = null;
+  }
+
   function detectJaVoices() {
-    if (!("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") {
+    if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof window.speechSynthesis.getVoices !== "function") {
       jaVoices = [];
       return;
     }
-    const voices = window.speechSynthesis.getVoices() || [];
-    jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ja"));
+    let voices = [];
+    try {
+      voices = window.speechSynthesis.getVoices() || [];
+    } catch {
+      voices = [];
+    }
+    jaVoices = filterJapaneseVoices(voices);
   }
 
   function pickVoiceForGender(gender) {
@@ -281,53 +324,115 @@
 
   function speakText(text, opts = {}) {
     const clean = cleanJpSpeech(text);
-    if (!clean || !("speechSynthesis" in window)) {
-      if (typeof opts.onend === "function") opts.onend();
+    const audioSupport = assessN5AudioSupport(typeof window !== "undefined" ? window : null);
+    if (!clean) return;
+    if (!audioSupport.supported) {
+      if (typeof opts.onerror === "function") opts.onerror("unsupported");
+      else if (typeof opts.onend === "function") opts.onend();
       return;
     }
-    clearTimeout(speakDelayTimer);
-    const wasBusy = window.speechSynthesis.speaking || window.speechSynthesis.pending;
-    if (wasBusy) window.speechSynthesis.cancel();
-    clearAudioBtn();
-    if (opts.btn) {
-      activeAudioBtn = opts.btn;
-      activeAudioBtn.classList.add("is-speaking");
+    try {
+      const synth = window.speechSynthesis;
+      clearSpeechTimers();
+      const token = ++ttsSpeakToken;
+      const wasBusy = Boolean(synth.speaking || synth.pending);
+      if (wasBusy && synth.cancel) {
+        try { synth.cancel(); } catch {}
+      }
+      clearAudioBtn();
+      if (opts.btn) {
+        activeAudioBtn = opts.btn;
+        activeAudioBtn.classList.add("is-speaking");
+      }
+
+      const startSpeech = () => {
+        if (token !== ttsSpeakToken) return;
+        const utter = new SpeechSynthesisUtterance(clean);
+        utter.lang = "ja-JP";
+        const pick = opts.gender ? pickVoiceForGender(opts.gender) : { voice: jaVoices[0] || null, pitch: 1.0, layer: 3 };
+        if (pick.voice) utter.voice = pick.voice;
+        const roleRate = Number(opts.tempo) || 1.0;
+        const clampedRate = Math.max(0.65, Math.min(1.4, (state.speechRate || 1.0) * roleRate));
+        utter.rate = Number(clampedRate.toFixed(2));
+        const slot = Number(opts.slot) || 0;
+        let pitch = pick.pitch || 1.0;
+        if (slot > 0 && opts.gender === "male") pitch = Math.max(0.68, pitch - 0.14);
+        if (slot > 0 && opts.gender === "female") pitch = Math.min(1.32, pitch + 0.12);
+        utter.pitch = Number(pitch.toFixed(2));
+
+        window.__mnnActiveUtter = utter;
+        let finished = false;
+        let started = false;
+        const finish = (errCode) => {
+          if (finished) return;
+          finished = true;
+          clearSpeechTimers();
+          if (window.__mnnActiveUtter === utter) window.__mnnActiveUtter = null;
+          if (activeAudioBtn === opts.btn) clearAudioBtn();
+          if (token !== ttsSpeakToken) return;
+          if (errCode && typeof opts.onerror === "function") opts.onerror(errCode);
+          else if (typeof opts.onend === "function") opts.onend();
+        };
+
+        utter.onstart = () => {
+          started = true;
+          clearTimeout(speakWatchdogTimer);
+          speakWatchdogTimer = null;
+          if (token === ttsSpeakToken && typeof opts.onstart === "function") opts.onstart();
+        };
+        utter.onend = () => finish("");
+        utter.onerror = (ev) => {
+          const errCode = ev && ev.error ? String(ev.error) : "";
+          if (errCode === "canceled" || errCode === "interrupted") {
+            finished = true;
+            clearSpeechTimers();
+            if (window.__mnnActiveUtter === utter) window.__mnnActiveUtter = null;
+            if (activeAudioBtn === opts.btn) clearAudioBtn();
+            return;
+          }
+          finish(errCode || "error");
+        };
+
+        if (opts.watchdog) {
+          speakWatchdogTimer = setTimeout(() => {
+            speakWatchdogTimer = null;
+            if (!started && !synth.speaking && token === ttsSpeakToken && !finished) {
+              try { if (synth.cancel) synth.cancel(); } catch {}
+              finish("timeout");
+            }
+          }, N5_AUDIO_STARTUP_WATCHDOG_MS);
+        }
+        speakSafetyTimer = setTimeout(() => {
+          if (!finished && token === ttsSpeakToken) finish("");
+        }, calcN5SpeechSafetyTimeoutMs(clean, utter.rate));
+
+        if (synth.resume) {
+          try { synth.resume(); } catch {}
+        }
+        synth.speak(utter);
+      };
+
+      if (wasBusy) speakDelayTimer = setTimeout(() => { speakDelayTimer = null; startSpeech(); }, 45);
+      else startSpeech();
+    } catch (err) {
+      clearSpeechTimers();
+      clearAudioBtn();
+      if (typeof opts.onerror === "function") opts.onerror((err && err.message) || "exception");
+      else if (typeof opts.onend === "function") opts.onend();
     }
-
-    const startSpeech = () => {
-      const utter = new SpeechSynthesisUtterance(clean);
-      utter.lang = "ja-JP";
-      const pick = opts.gender ? pickVoiceForGender(opts.gender) : { voice: jaVoices[0] || null, pitch: 1.0, layer: 3 };
-      if (pick.voice) utter.voice = pick.voice;
-      const roleRate = Number(opts.tempo) || 1.0;
-      const clampedRate = Math.max(0.65, Math.min(1.4, (state.speechRate || 1.0) * roleRate));
-      utter.rate = Number(clampedRate.toFixed(2));
-      const slot = Number(opts.slot) || 0;
-      let pitch = pick.pitch || 1.0;
-      if (slot > 0 && opts.gender === "male") pitch = Math.max(0.68, pitch - 0.14);
-      if (slot > 0 && opts.gender === "female") pitch = Math.min(1.32, pitch + 0.12);
-      utter.pitch = Number(pitch.toFixed(2));
-
-      const finish = () => {
-        if (activeAudioBtn === opts.btn) clearAudioBtn();
-        if (typeof opts.onend === "function") opts.onend();
-      };
-      utter.onend = finish;
-      utter.onerror = (ev) => {
-        if (ev && (ev.error === "canceled" || ev.error === "interrupted")) return;
-        finish();
-      };
-      window.speechSynthesis.speak(utter);
-    };
-
-    if (wasBusy) speakDelayTimer = setTimeout(startSpeech, 45);
-    else startSpeech();
   }
 
   function stopKaiwaPlayback() {
-    clearTimeout(speakDelayTimer);
+    ttsSpeakToken += 1;
+    clearSpeechTimers();
     clearTimeout(repeatPauseTimer);
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    repeatPauseTimer = null;
+    if (typeof window !== "undefined") {
+      window.__mnnActiveUtter = null;
+      if ("speechSynthesis" in window && window.speechSynthesis && window.speechSynthesis.cancel) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
     clearAudioBtn();
     state.kaiwaPlaying = false;
     state.kaiwaLineIdx = -1;
@@ -336,9 +441,11 @@
     state.choukaiPlayToken = (state.choukaiPlayToken || 0) + 1;
   }
 
-  function playMobileAudioLines(lines, onDone) {
+  function playMobileAudioLines(lines, onDone, kind) {
     if (!Array.isArray(lines) || lines.length === 0) return;
     stopKaiwaPlayback();
+    if (kind === "choukai") state.choukaiPlaying = true;
+    else if (kind === "dokkai") state.dokkaiPlaying = true;
     const token = ++state.choukaiPlayToken;
     const step = (idx) => {
       if (token !== state.choukaiPlayToken) return;
@@ -353,9 +460,15 @@
         gender: (line && line.gender) || "female",
         slot: Number(line && line.slot) || 0,
         tempo: 1.0,
+        watchdog: true,
         onend: () => {
           if (token !== state.choukaiPlayToken) return;
           repeatPauseTimer = setTimeout(() => step(idx + 1), 300);
+        },
+        onerror: () => {
+          if (token !== state.choukaiPlayToken) return;
+          stopKaiwaPlayback();
+          if (typeof onDone === "function") onDone();
         }
       });
     };
@@ -369,11 +482,18 @@
     showRomaji: typeof savedPrefs.showRomaji === "boolean" ? savedPrefs.showRomaji : true,
     speechRate: savedPrefs.speechRate === 0.75 ? 0.75 : 1.0,
     kotobaEmojiSize: ["large", "normal", "off"].includes(savedPrefs.kotobaEmojiSize) ? savedPrefs.kotobaEmojiSize : "large",
+    kotobaEmojiLastSize: savedPrefs.kotobaEmojiSize === "normal" ? "normal" : "large",
     kotobaRomajiMode: ["on", "back", "off"].includes(savedPrefs.kotobaRomajiMode) ? savedPrefs.kotobaRomajiMode : "on",
     kotobaQuizCount: savedPrefs.kotobaQuizCount ? clampKotobaQuizCount(savedPrefs.kotobaQuizCount) : 20,
+    kotobaQuizEmojiOnId2Jp: typeof savedPrefs.kotobaQuizEmojiOnId2Jp === "boolean" ? savedPrefs.kotobaQuizEmojiOnId2Jp : false,
     kotobaBatchSize: sanitizeKotobaBatchSize(savedPrefs.kotobaBatchSize),
     kotobaBatchByScope: sanitizeKotobaBatchByScope(savedPrefs.kotobaBatchByScope),
     kotobaAutoAudio: typeof savedPrefs.kotobaAutoAudio === "boolean" ? savedPrefs.kotobaAutoAudio : false,
+    kotobaAutoRequeue: typeof savedPrefs.kotobaAutoRequeue === "boolean" ? savedPrefs.kotobaAutoRequeue : true,
+    kotobaRecallDir: sanitizeKotobaRecallDir(savedPrefs.kotobaRecallDir),
+    kotobaRecallCopyLock: typeof savedPrefs.kotobaRecallCopyLock === "boolean" ? savedPrefs.kotobaRecallCopyLock : true,
+    kotobaRecallAutoKana: typeof savedPrefs.kotobaRecallAutoKana === "boolean" ? savedPrefs.kotobaRecallAutoKana : false,
+    kotobaRecallBatch: ["5", "10"].includes(String(savedPrefs.kotobaRecallBatch)) ? String(savedPrefs.kotobaRecallBatch) : "10",
     showEd1Archive: typeof savedPrefs.showEd1Archive === "boolean" ? savedPrefs.showEd1Archive : false,
     voiceSwapGender: Boolean(savedPrefs.voiceSwapGender),
     voiceMaleURI: typeof savedPrefs.voiceMaleURI === "string" ? savedPrefs.voiceMaleURI : "",
@@ -389,7 +509,7 @@
     kquizSettingsOpen: false,
     kotobaFullPool: [],
     kotobaDeck: [],
-    kotobaFinalKinds: [],
+    kotobaFinalKinds: [], // 'mcq' | 'recall'
     kotobaIdx: 0,
     kotobaFlipped: false,
     kotobaHistory: [],
@@ -406,6 +526,20 @@
     kotobaRecallInput: "",
     kotobaRecallAnswered: false,
     kotobaRecallOk: false,
+    kotobaRecallHintClicks: 0,
+    kotobaRecallHintUsed: false,
+    kotobaRecallCopyLockPending: false,
+    kotobaRecallCopyLockInput: "",
+    kotobaRecallCopyLockOk: false,
+    kotobaRecallBridgeUsed: false,
+    kotobaRecallBridge: "type",
+    kotobaBlockForId: "",
+    kotobaBlockPool: [],
+    kotobaBlockPicked: [],
+    kotobaRetryState: {},
+    kotobaConsecutiveWrong: {},
+    kotobaSessionTouchedIds: [],
+    kotobaSessionCleanIds: [],
     kotobaSessionKnown: 0,
     kotobaSessionWrongIds: [],
     kotobaIsWrongRetry: false,
@@ -453,6 +587,10 @@
     choukaiShowTranscript: {},
     choukaiPlaying: false,
     choukaiPlayToken: 0,
+    choukaiAudioVerified: false,
+    choukaiAudioWarned: false,
+    choukaiAudioTested: false,
+    choukaiForceTranscript: false,
     kanjiSubMode: "cards",
     kanjiPriorityFilter: "core",
     kanjiBabFilter: "all",
@@ -752,6 +890,7 @@
               <div class="m-opt-text">
                 <span class="m-opt-main">${mapped.mainHtml}</span>
                 ${mapped.subHtml ? `<span class="m-opt-sub m-romaji">${mapped.subHtml}</span>` : ""}
+                ${mapped.noteHtml ? `<span class="m-opt-sub">${mapped.noteHtml}</span>` : ""}
               </div>
             </button>
           `;
@@ -954,26 +1093,48 @@
     if (useTab === "kotoba") {
       state.kotobaDeck = pool;
     } else {
-      const maxQ = clampKotobaQuizCount(state.kotobaQuizCount);
-      state.kotobaQuizCount = maxQ;
+      const maxQ = activeMode === "recall"
+        ? (String(state.kotobaRecallBatch) === "5" ? 5 : 10)
+        : clampKotobaQuizCount(state.kotobaQuizCount);
+      if (activeMode !== "recall") state.kotobaQuizCount = maxQ;
       state.kotobaDeck = state.kotobaIsWrongRetry ? pool : pool.slice(0, Math.min(pool.length, maxQ));
     }
 
+    if (useTab === "kquiz" && activeMode === "recall") {
+      const startWith = Math.random() < 0.5 ? "id2jp" : "jp2id";
+      state.kotobaDeck = state.kotobaDeck.map((c, idx) => ({
+        ...c,
+        _recallDir: pickKotobaRecallDir(state.kotobaRecallDir, idx, startWith)
+      }));
+    }
+
+    let recallSeq = 0;
+    const finalStart = Math.random() < 0.5 ? "id2jp" : "jp2id";
+    const finalDeck = [];
     state.kotobaFinalKinds = state.kotobaDeck.map((c, idx) => {
       const cleanForRecall = !/[。？?～~－]/.test(c.kana);
-      if (idx % 3 === 2 && cleanForRecall) return "recall";
-      if (c.emoji && state.kotobaEmojiSize !== "off" && idx % 3 === 1) return "emoji";
-      return "mcq";
+      let kind = "mcq";
+      if (idx % 3 === 2 && cleanForRecall) kind = "recall";
+      if (kind === "recall") {
+        finalDeck.push({ ...c, _recallDir: pickKotobaRecallDir("mixed", recallSeq, finalStart) });
+        recallSeq += 1;
+      } else {
+        finalDeck.push(c);
+      }
+      return kind;
     });
+    if (isFinal) state.kotobaDeck = finalDeck;
 
     state.kotobaIdx = 0;
     state.kotobaStreak = 0;
     state.kotobaSessionKnown = 0;
     state.kotobaSessionWrongIds = [];
+    state.kotobaSessionTouchedIds = [];
+    state.kotobaSessionCleanIds = [];
+    state.kotobaRetryState = {};
+    state.kotobaConsecutiveWrong = {};
     state.kotobaMcqPicked = null;
-    state.kotobaRecallInput = "";
-    state.kotobaRecallAnswered = false;
-    state.kotobaRecallOk = false;
+    resetMobKotobaRecallState();
 
     if (useTab === "kquiz" && state.kotobaDeck.length > 0 && (activeMode === "quiz" || activeMode === "final")) {
       prepareKotobaMcqOptions();
@@ -1024,14 +1185,48 @@
     persistProfile();
   }
 
-  function markKotobaStatus(card, known, advanceQuiz) {
+  function markKotobaStatus(card, known, advanceQuiz, opts) {
     if (!card) return;
+    const options = opts || {};
     const prof = activeProfile();
     const mSet = new Set(prof.kotoba.masteredIds);
     const rSet = new Set(prof.kotoba.reviewIds);
     prof.kotoba.totalPlayed += 1;
 
-    if (known) {
+    const isFinal = isFinalKotobaActive();
+    const dir = options.dir || getMobKotobaRecallDir(card);
+    const hintUsed = !!options.hintUsed;
+    const bridgeUsed = !!options.bridgeUsed;
+    let retryEval = null;
+
+    if (!isFinal && advanceQuiz && (state.kquizMode === "recall" || state.kquizMode === "quiz") && state.kotobaAutoRequeue) {
+      const key = card.id;
+      const record = state.kotobaRetryState[key] || createKotobaRetryRecord();
+      retryEval = evaluateKotobaAttempt(record, {
+        correct: known && !hintUsed && !bridgeUsed,
+        usedHint: hintUsed,
+        requiredCleanPasses: getMobKotobaRetryRequiredPasses(),
+        maxRequeues: 3
+      });
+      state.kotobaRetryState[key] = retryEval;
+      if (retryEval.shouldRequeue) {
+        const gap = 3 + Math.floor(Math.random() * 3);
+        const requeued = { ...card, _retry: true, _recallDir: dir };
+        if (!known && !bridgeUsed) {
+          const consec = (state.kotobaConsecutiveWrong[key] || 0) + 1;
+          state.kotobaConsecutiveWrong[key] = consec;
+          requeued._bridgeNext = consec >= 2 && state.kquizMode === "recall";
+        } else if (known) {
+          state.kotobaConsecutiveWrong[key] = 0;
+        }
+        queueRequeueItem(state.kotobaDeck, state.kotobaIdx, requeued, gap);
+      } else if (!retryEval.needsRetry) {
+        state.kotobaConsecutiveWrong[key] = 0;
+      }
+    }
+
+    const effectiveKnown = known && !hintUsed && !bridgeUsed && !(retryEval && retryEval.needsRetry);
+    if (effectiveKnown) {
       mSet.add(card.id);
       rSet.delete(card.id);
       state.kotobaStreak += 1;
@@ -1042,9 +1237,11 @@
       state.kotobaStreak = 0;
     }
     if (advanceQuiz) {
-      if (known) state.kotobaSessionKnown += 1;
+      if (effectiveKnown) state.kotobaSessionKnown += 1;
       else if (!state.kotobaSessionWrongIds.includes(card.id)) state.kotobaSessionWrongIds.push(card.id);
-      recordKotobaWrongBank(card.id, known);
+      recordKotobaWrongBank(card.id, effectiveKnown);
+      if (!state.kotobaSessionTouchedIds.includes(card.id)) state.kotobaSessionTouchedIds.push(card.id);
+      if (effectiveKnown && !state.kotobaSessionCleanIds.includes(card.id)) state.kotobaSessionCleanIds.push(card.id);
     }
     prof.kotoba.masteredIds = [...mSet];
     prof.kotoba.reviewIds = [...rSet];
@@ -1055,6 +1252,91 @@
     if (!card || !card.emoji || state.kotobaEmojiSize === "off") return "";
     const sz = state.kotobaEmojiSize === "large" ? "font-size:56px;" : "font-size:34px;";
     return `<div class="${cls || ""}" style="line-height:1.05; ${sz}" aria-hidden="true">${card.emoji}</div>`;
+  }
+
+  function setMobKotobaEmojiSize(next) {
+    if (!["large", "normal", "off"].includes(next)) return;
+    if (next !== "off") state.kotobaEmojiLastSize = next;
+    state.kotobaEmojiSize = next;
+    persistPrefs();
+  }
+
+  function toggleMobKotobaEmojiVisibility() {
+    setMobKotobaEmojiSize(state.kotobaEmojiSize === "off" ? (state.kotobaEmojiLastSize || "large") : "off");
+  }
+
+  function getMobKotobaPromptEmojiHtml(card, qKind) {
+    const show = shouldShowKotobaPromptEmoji({
+      hasEmoji: Boolean(card && card.emoji),
+      emojiSize: state.kotobaEmojiSize,
+      mode: state.kquizMode,
+      dir: state.kotobaDir,
+      qKind,
+      emojiOnId2Jp: state.kotobaQuizEmojiOnId2Jp
+    });
+    return show ? getKotobaEmojiHtml(card) : "";
+  }
+
+  function getMobKotobaRecallDir(card) {
+    if (card && (card._recallDir === "id2jp" || card._recallDir === "jp2id")) return card._recallDir;
+    return sanitizeKotobaRecallDir(state.kotobaRecallDir);
+  }
+
+  function isMobKotobaRecallAnswerCorrect(raw, card, dir) {
+    return isKotobaRecallAnswerCorrect(raw, card, dir);
+  }
+
+  function resetMobKotobaRecallState() {
+    state.kotobaRecallInput = "";
+    state.kotobaRecallAnswered = false;
+    state.kotobaRecallOk = false;
+    state.kotobaRecallHintClicks = 0;
+    state.kotobaRecallHintUsed = false;
+    state.kotobaRecallCopyLockPending = false;
+    state.kotobaRecallCopyLockInput = "";
+    state.kotobaRecallCopyLockOk = false;
+    state.kotobaRecallBridgeUsed = false;
+    state.kotobaRecallBridge = "type";
+    state.kotobaBlockForId = "";
+    state.kotobaBlockPool = [];
+    state.kotobaBlockPicked = [];
+  }
+
+  function finalizeMobKotobaRecallAnswer(correct, opts) {
+    if (state.kotobaRecallAnswered) return;
+    const card = state.kotobaDeck[state.kotobaIdx];
+    if (!card) return;
+    const options = opts || {};
+    state.kotobaRecallAnswered = true;
+    state.kotobaRecallOk = !!correct;
+    state.kotobaRecallBridgeUsed = !!options.bridge;
+    if (state.kotobaRecallBridgeUsed) state.kotobaRecallHintUsed = false;
+    const needsCopyLock = !isFinalKotobaActive()
+      && state.kquizMode === "recall"
+      && state.kotobaRecallCopyLock
+      && !correct
+      && !options.bridge;
+    state.kotobaRecallCopyLockPending = needsCopyLock;
+    state.kotobaRecallCopyLockInput = "";
+    state.kotobaRecallCopyLockOk = false;
+    if (state.kotobaAutoAudio && card) speakText(card.kana);
+  }
+
+  function submitMobKotobaRecallCopy(raw) {
+    if (!state.kotobaRecallCopyLockPending) return;
+    const card = state.kotobaDeck[state.kotobaIdx];
+    if (!card) return;
+    const dir = getMobKotobaRecallDir(card);
+    const typed = String(raw || "").trim();
+    if (!typed) return;
+    const ok = dir === "jp2id" ? isKotobaMeaningMatch(typed, card) : isMobKotobaRecallAnswerCorrect(typed, card, dir);
+    state.kotobaRecallCopyLockInput = typed;
+    state.kotobaRecallCopyLockOk = ok;
+    if (ok) state.kotobaRecallCopyLockPending = false;
+  }
+
+  function getMobKotobaRetryRequiredPasses() {
+    return state.kquizMode === "recall" ? 2 : 1;
   }
 
   function renderKotobaDeckHeader(isQuizTab) {
@@ -1139,14 +1421,34 @@
               </div>
             </div>
             <div class="m-setting-group">
-              <span class="m-setting-label">Arah Uji &amp; Audio</span>
+              <span class="m-setting-label">${state.kquizMode === "recall" ? "Arah Tes Hafalan Ketik" : "Arah Uji &amp; Audio"}</span>
               <div class="m-chip-row">
-                <button type="button" class="m-chip ${state.kotobaDir === "jp2id" ? "is-active" : ""}" data-kdir="jp2id">🇯🇵→🇮🇩</button>
-                <button type="button" class="m-chip ${state.kotobaDir === "id2jp" ? "is-active" : ""}" data-kdir="id2jp">🇮🇩→🇯🇵</button>
-                <button type="button" class="m-chip ${state.kotobaDir === "emoji" ? "is-active" : ""}" data-kdir="emoji">😀 Tebak Emot</button>
+                ${state.kquizMode === "recall" ? `
+                  <button type="button" class="m-chip ${state.kotobaRecallDir === "id2jp" ? "is-active" : ""}" data-krecall-dir="id2jp">🇮🇩→🇯🇵</button>
+                  <button type="button" class="m-chip ${state.kotobaRecallDir === "jp2id" ? "is-active" : ""}" data-krecall-dir="jp2id">🇯🇵→🇮🇩</button>
+                  <button type="button" class="m-chip ${state.kotobaRecallDir === "mixed" ? "is-active" : ""}" data-krecall-dir="mixed">🔀 Campur</button>
+                ` : `
+                  <button type="button" class="m-chip ${state.kotobaDir === "jp2id" ? "is-active" : ""}" data-kdir="jp2id">🇯🇵→🇮🇩</button>
+                  <button type="button" class="m-chip ${state.kotobaDir === "id2jp" ? "is-active" : ""}" data-kdir="id2jp">🇮🇩→🇯🇵</button>
+                  <button type="button" class="m-chip ${state.kotobaDir === "emoji" ? "is-active" : ""}" data-kdir="emoji">😀 Tebak Emot</button>
+                `}
+                ${state.kquizMode === "quiz" ? `
+                  <button type="button" class="m-chip ${state.kotobaQuizEmojiOnId2Jp ? "is-active" : ""}" id="btnMobQuizEmojiId2Jp" title="Tampilkan emot visual saat soal arah 🇮🇩→🇯🇵">🖼️ Gambar 🇮🇩→🇯🇵: ${state.kotobaQuizEmojiOnId2Jp ? "ON" : "OFF"}</button>
+                ` : ""}
                 <button type="button" class="m-chip ${state.kotobaAutoAudio ? "is-active" : ""}" id="btnMobAutoAudio">🔊 Auto: ${state.kotobaAutoAudio ? "ON" : "OFF"}</button>
               </div>
             </div>
+            ${state.kquizMode === "recall" ? `
+              <div class="m-setting-group">
+                <span class="m-setting-label">Pendamping Hafalan &amp; Gelombang</span>
+                <div class="m-chip-row">
+                  ${["5", "10"].map((n) => `<button type="button" class="m-chip ${String(state.kotobaRecallBatch) === n ? "is-active" : ""}" data-krecall-batch="${n}">${n} Soal</button>`).join("")}
+                  <button type="button" class="m-chip ${state.kotobaAutoRequeue ? "is-active" : ""}" id="btnMobAutoRequeue">🔁 Auto-Retry: ${state.kotobaAutoRequeue ? "ON" : "OFF"}</button>
+                  <button type="button" class="m-chip ${state.kotobaRecallCopyLock ? "is-active" : ""}" id="btnMobRecallCopyLock">🔒 Copy-Lock: ${state.kotobaRecallCopyLock ? "ON" : "OFF"}</button>
+                  <button type="button" class="m-chip ${state.kotobaRecallAutoKana ? "is-active" : ""}" id="btnMobRecallAutoKana">⌨️ Auto-Kana: ${state.kotobaRecallAutoKana ? "ON" : "OFF"}</button>
+                </div>
+              </div>
+            ` : ""}
           ` : `
             <div class="m-setting-group">
               <span class="m-setting-label">Arah Flip, Audio, &amp; Arsip</span>
@@ -1230,7 +1532,7 @@
     }));
     app.querySelectorAll("[data-kmode]").forEach((b) => b.addEventListener("click", () => startKotobaSession(state.kotobaScope, b.dataset.kmode, null, "kotoba")));
     app.querySelectorAll("[data-kqmode]").forEach((b) => b.addEventListener("click", () => startKotobaSession(state.kotobaScope, b.dataset.kqmode, null, "kquiz")));
-    app.querySelectorAll("[data-kemoji]").forEach((b) => b.addEventListener("click", () => { state.kotobaEmojiSize = b.dataset.kemoji; persistPrefs(); renderCurrentTab(); }));
+    app.querySelectorAll("[data-kemoji]").forEach((b) => b.addEventListener("click", () => { setMobKotobaEmojiSize(b.dataset.kemoji); renderCurrentTab(); }));
     app.querySelectorAll("[data-krom]").forEach((b) => b.addEventListener("click", () => { state.kotobaRomajiMode = b.dataset.krom; persistPrefs(); renderCurrentTab(); }));
     app.querySelectorAll("[data-kcount]").forEach((b) => b.addEventListener("click", () => {
       state.kotobaQuizCount = clampKotobaQuizCount(b.dataset.kcount);
@@ -1249,8 +1551,26 @@
       state.kotobaDir = b.dataset.kdir;
       startKotobaSession(state.kotobaScope, targetMode, null, isQuizTab ? "kquiz" : "kotoba");
     }));
+    app.querySelectorAll("[data-krecall-dir]").forEach((b) => b.addEventListener("click", () => {
+      state.kotobaRecallDir = sanitizeKotobaRecallDir(b.dataset.krecallDir);
+      persistPrefs();
+      startKotobaSession(state.kotobaScope, "recall", null, "kquiz");
+    }));
+    app.querySelectorAll("[data-krecall-batch]").forEach((b) => b.addEventListener("click", () => {
+      state.kotobaRecallBatch = ["5", "10"].includes(String(b.dataset.krecallBatch)) ? String(b.dataset.krecallBatch) : "10";
+      persistPrefs();
+      startKotobaSession(state.kotobaScope, "recall", null, "kquiz");
+    }));
+    const btnAutoRetryMob = document.getElementById("btnMobAutoRequeue");
+    if (btnAutoRetryMob) btnAutoRetryMob.addEventListener("click", () => { state.kotobaAutoRequeue = !state.kotobaAutoRequeue; persistPrefs(); renderCurrentTab(); });
+    const btnCopyLockMob = document.getElementById("btnMobRecallCopyLock");
+    if (btnCopyLockMob) btnCopyLockMob.addEventListener("click", () => { state.kotobaRecallCopyLock = !state.kotobaRecallCopyLock; persistPrefs(); renderCurrentTab(); });
+    const btnAutoKanaMob = document.getElementById("btnMobRecallAutoKana");
+    if (btnAutoKanaMob) btnAutoKanaMob.addEventListener("click", () => { state.kotobaRecallAutoKana = !state.kotobaRecallAutoKana; persistPrefs(); renderCurrentTab(); });
     const btnAuto = document.getElementById("btnMobAutoAudio");
     if (btnAuto) btnAuto.addEventListener("click", () => { state.kotobaAutoAudio = !state.kotobaAutoAudio; persistPrefs(); renderCurrentTab(); });
+    const btnMobQuizEmojiId2Jp = document.getElementById("btnMobQuizEmojiId2Jp");
+    if (btnMobQuizEmojiId2Jp) btnMobQuizEmojiId2Jp.addEventListener("click", () => { state.kotobaQuizEmojiOnId2Jp = !state.kotobaQuizEmojiOnId2Jp; persistPrefs(); renderCurrentTab(); });
     const btnEd1 = document.getElementById("btnMobToggleEd1");
     if (btnEd1) btnEd1.addEventListener("click", () => {
       state.showEd1Archive = !state.showEd1Archive;
@@ -1337,6 +1657,7 @@
         <div class="m-table-tools">
           <input type="search" class="m-search" id="mKotobaSearch" value="${esc(state.kotobaSearch)}" placeholder="🔍 Cari kana / romaji / arti...">
           <button type="button" class="m-btn-soft" id="btnToggleMaskArti">${state.kotobaMaskArti ? "👁️ Buka Arti" : "🙈 Tutup Arti"}</button>
+          <button type="button" class="m-btn-soft" id="btnMobToggleKotobaEmoji">${state.kotobaEmojiSize === "off" ? "🖼️ Gambar" : "🙈 Gambar"}</button>
         </div>
         <div class="m-book-list">
           ${ed2Rows.map((w) => rowHtml(w, false)).join("")}
@@ -1374,6 +1695,7 @@
         <div class="m-chip-row">
           <button type="button" class="m-chip" id="btnMobFlipOpenAll">👀 Buka Semua</button>
           <button type="button" class="m-chip" id="btnMobFlipCloseAll">🙈 Tutup Semua</button>
+          <button type="button" class="m-chip ${state.kotobaEmojiSize === "off" ? "" : "is-active"}" id="btnMobFlipEmoji">${state.kotobaEmojiSize === "off" ? "🖼️ Gambar" : "🙈 Gambar"}</button>
           <button type="button" class="m-chip ${state.kotobaGridFilter === "all" ? "is-active" : ""}" data-kgridfilter="all">Semua</button>
           <button type="button" class="m-chip ${state.kotobaGridFilter === "unmastered" ? "is-active" : ""}" data-kgridfilter="unmastered">Belum Hafal</button>
           <button type="button" class="m-chip ${state.kotobaGridFilter === "mastered" ? "is-active" : ""}" data-kgridfilter="mastered">Sudah Hafal</button>
@@ -1498,6 +1820,8 @@
     }
     const btnMask = document.getElementById("btnToggleMaskArti");
     if (btnMask) btnMask.addEventListener("click", () => { state.kotobaMaskArti = !state.kotobaMaskArti; state.kotobaRevealedRowIds = {}; renderKotobaTab(app); });
+    const btnTableEmoji = document.getElementById("btnMobToggleKotobaEmoji");
+    if (btnTableEmoji) btnTableEmoji.addEventListener("click", () => { toggleMobKotobaEmojiVisibility(); renderKotobaTab(app); });
     app.querySelectorAll("[data-brow]").forEach((r) => r.addEventListener("click", (e) => {
       if (e.target.closest && e.target.closest("button")) return;
       if (!state.kotobaMaskArti) return;
@@ -1514,6 +1838,8 @@
     if (btnOpenAll) btnOpenAll.addEventListener("click", () => { (state.kotobaFullPool || []).forEach((w) => { state.kotobaFlippedMap[w.id] = true; }); renderKotobaTab(app); });
     const btnCloseAll = document.getElementById("btnMobFlipCloseAll");
     if (btnCloseAll) btnCloseAll.addEventListener("click", () => { state.kotobaFlippedMap = {}; renderKotobaTab(app); });
+    const btnFlipEmoji = document.getElementById("btnMobFlipEmoji");
+    if (btnFlipEmoji) btnFlipEmoji.addEventListener("click", () => { toggleMobKotobaEmojiVisibility(); renderKotobaTab(app); });
     app.querySelectorAll("[data-kgridfilter]").forEach((b) => b.addEventListener("click", () => { state.kotobaGridFilter = b.dataset.kgridfilter; state.kotobaGridPage = 0; renderKotobaTab(app); }));
     app.querySelectorAll("[data-mcardflip]").forEach((el) => el.addEventListener("click", (e) => {
       if (e.target.closest && e.target.closest("button")) return;
@@ -1597,29 +1923,123 @@
     } else {
       const qKind = getActiveKotobaQuestionKind();
       if (qKind === "recall") {
-        const pct = Math.round(((state.kotobaIdx + (state.kotobaRecallAnswered ? 1 : 0)) / total) * 100);
+        // TES HAFALAN KETIK (2 ARAH)
+        const recallDir = getMobKotobaRecallDir(cur);
+        const isRecallFinal = isFinalKotobaActive();
+        const allowAids = state.kquizMode === "recall";
+        if (allowAids && cur._bridgeNext) {
+          state.kotobaRecallBridge = recallDir === "jp2id" ? "mcq" : "blocks";
+          cur._bridgeNext = false;
+        }
+        if (allowAids && state.kotobaRecallBridge === "blocks" && recallDir === "id2jp" && state.kotobaBlockForId !== cur.id) {
+          const built = buildKotobaKanaBlocks(cur);
+          state.kotobaBlockForId = cur.id;
+          state.kotobaBlockPool = built.blocks;
+          state.kotobaBlockPicked = [];
+        }
+        if (allowAids && state.kotobaRecallBridge === "mcq" && recallDir === "jp2id") {
+          const optionIds = state.kotobaMcqOptions.map((x) => x.id);
+          if (!optionIds.includes(cur.id)) prepareKotobaMcqOptions();
+        }
+        const hintState = buildKotobaHintState(cur, state.kotobaRecallHintClicks);
+        const retryInfo = state.kotobaRetryState[cur.id];
+        const retryBadge = (cur._retry || (retryInfo && retryInfo.needsRetry))
+          ? `<span class="m-chip is-warn" style="pointer-events:none;">🔁 Target Ulang</span>`
+          : "";
+        const hintBadge = state.kotobaRecallHintUsed
+          ? `<span class="m-chip is-warn" style="pointer-events:none;">💡 Pernah Dibantu</span>`
+          : "";
+        const dirLabel = recallDir === "jp2id" ? "🇯🇵→🇮🇩" : "🇮🇩→🇯🇵";
+        const showAnswerTts = recallDir === "jp2id" || state.kotobaRecallAnswered;
+        const hintHtml = allowAids && recallDir === "id2jp" && hintState.canHint ? `
+          <div class="m-chip-row" style="margin:8px 0;">
+            <button type="button" class="m-chip" id="btnMobRecallHint" ${hintState.isMax ? "disabled" : ""}>💡 Petunjuk ${hintState.clicks}/${hintState.maxReveal}</button>
+            ${hintState.clicks > 0 ? `<span class="m-chip" style="pointer-events:none;">${esc(hintState.text)} <small>(${hintState.length} huruf)</small></span>` : ""}
+          </div>
+        ` : "";
+
+        let bridgeToggleHtml = "";
+        if (allowAids) {
+          if (recallDir === "id2jp") {
+            bridgeToggleHtml = `<button type="button" class="m-chip ${state.kotobaRecallBridge === "blocks" ? "is-active" : ""}" data-mkbridge="${state.kotobaRecallBridge === "blocks" ? "type" : "blocks"}">${state.kotobaRecallBridge === "blocks" ? "⌨️ Kembali Ketik" : "🧩 Susun Blok Kana"}</button>`;
+          } else {
+            bridgeToggleHtml = `<button type="button" class="m-chip ${state.kotobaRecallBridge === "mcq" ? "is-active" : ""}" data-mkbridge="${state.kotobaRecallBridge === "mcq" ? "type" : "mcq"}">${state.kotobaRecallBridge === "mcq" ? "⌨️ Kembali Ketik" : "🔤 Bantuan ABCD"}</button>`;
+          }
+        }
+
+        let answerAreaHtml = "";
+        if (allowAids && state.kotobaRecallBridge === "blocks" && recallDir === "id2jp" && !state.kotobaRecallAnswered) {
+          const pickedText = state.kotobaBlockPicked.map((i) => (state.kotobaBlockPool[i] ? state.kotobaBlockPool[i].text : "")).join("");
+          answerAreaHtml = `
+            <div style="margin-top:10px;">
+              <div style="min-height:44px; padding:8px; border:1px dashed var(--border); border-radius:10px; display:flex; flex-wrap:wrap; gap:6px;">
+                ${state.kotobaBlockPicked.length ? state.kotobaBlockPicked.map((i) => `<button type="button" class="m-chip is-active" data-mkblock-remove="${i}">${esc(state.kotobaBlockPool[i] ? state.kotobaBlockPool[i].text : "")}</button>`).join("") : `<span class="kbd-hint">Ketuk blok kana di bawah…</span>`}
+              </div>
+              <div class="m-chip-row" style="margin-top:8px;">
+                ${state.kotobaBlockPool.map((b, i) => `<button type="button" class="m-chip" data-mkblock="${i}" ${state.kotobaBlockPicked.includes(i) ? "disabled" : ""}>${esc(b.text)}</button>`).join("")}
+              </div>
+              <div class="m-chip-row" style="margin-top:8px;">
+                <button type="button" class="m-btn-soft" id="btnMobBlockUndo" ${state.kotobaBlockPicked.length ? "" : "disabled"}>↩ Hapus</button>
+                <button type="button" class="m-btn-primary" id="btnMobBlockSubmit" ${pickedText ? "" : "disabled"}>Cek Susunan</button>
+              </div>
+            </div>
+          `;
+        } else if (allowAids && state.kotobaRecallBridge === "mcq" && recallDir === "jp2id" && !state.kotobaRecallAnswered) {
+          answerAreaHtml = `
+            <div style="margin-top:10px;">
+              ${renderMcqOptionsHtml(state.kotobaMcqOptions, false, null, state.kotobaMcqCorrectIdx, "data-mkrecall-mcq", (opt) => ({ mainHtml: esc(opt.arti) }))}
+            </div>
+          `;
+        } else if (!state.kotobaRecallAnswered) {
+          answerAreaHtml = `
+            <form class="m-recall-form" id="mKotobaRecallForm">
+              <input type="text" class="m-text-input" id="mKotobaRecallInput" value="${esc(state.kotobaRecallInput)}" placeholder="${recallDir === "jp2id" ? "Ketik arti bahasa Indonesia…" : "Ketik Romaji atau Kana…"}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+              <button type="submit" class="m-btn-primary" style="width:100%;">Cek Hafalan</button>
+            </form>
+          `;
+        }
+
+        const copyLockHtml = state.kotobaRecallCopyLockPending ? `
+          <div class="m-feedback is-bad" style="margin-top:10px;">
+            <div><strong>🔒 Kunci Ketik Ulang</strong></div>
+            <p style="margin:6px 0;">Ketik ulang jawaban benar di bawah untuk membuka tombol Lanjut.</p>
+            <form class="m-recall-form" id="mKotobaRecallCopyForm">
+              <input type="text" class="m-text-input ${state.kotobaRecallCopyLockOk ? "is-correct" : ""}" id="mKotobaRecallCopyInput" value="${esc(state.kotobaRecallCopyLockInput)}" placeholder="${recallDir === "jp2id" ? "Ketik ulang arti yang benar…" : "Ketik ulang kata Jepang yang benar…"}" autocomplete="off" spellcheck="false">
+              <button type="submit" class="m-btn-primary" style="width:100%;">Buka Lanjut</button>
+            </form>
+          </div>
+        ` : "";
+
         stageHtml = `
           <div class="m-hud-row">
             <span>Soal ${state.kotobaIdx + 1} / ${total} (Bab ${cur.bab})</span>
             <span>🔥 Streak: ${state.kotobaStreak}</span>
           </div>
-          <div class="m-progress-track"><div class="m-progress-fill" style="width:${pct}%"></div></div>
+          <div class="m-progress-track"><div class="m-progress-fill" style="width:${Math.round(((state.kotobaIdx + (state.kotobaRecallAnswered ? 1 : 0)) / total) * 100)}%"></div></div>
           <article class="m-quiz-card">
             <div class="m-hud-row">
-              <span>✍️ Tes Hafalan Ketik · Bab ${cur.bab} ${mKotobaEdBadge(cur)}</span>
-              <button type="button" class="m-tts-btn" data-mspeak="${esc(cur.kana)}" aria-label="Audio">🔊</button>
+              <span>${isRecallFinal ? "🏆 Kuis Akhir" : "✍️ Tes Hafalan Ketik"} · ${dirLabel} · Bab ${cur.bab} ${mKotobaEdBadge(cur)}</span>
+              ${showAnswerTts ? `<button type="button" class="m-tts-btn" data-mspeak="${esc(cur.kana)}" aria-label="Audio">🔊</button>` : ""}
             </div>
-            ${getKotobaEmojiHtml(cur)}
-            <div class="m-quiz-prompt" style="font-family:var(--font-body);">${esc(cur.arti)}</div>
-            <form class="m-recall-form" id="mKotobaRecallForm">
-              <input type="text" class="m-text-input ${state.kotobaRecallAnswered ? (state.kotobaRecallOk ? "is-correct" : "is-wrong") : ""}" id="mKotobaRecallInput" value="${esc(state.kotobaRecallInput)}" placeholder="Ketik Romaji atau Kana..." autocomplete="off" ${state.kotobaRecallAnswered ? "disabled" : ""}>
-              ${!state.kotobaRecallAnswered ? `<button type="submit" class="m-btn-primary" style="width:100%;">Cek Hafalan</button>` : ""}
-            </form>
+            ${(retryBadge || hintBadge) ? `<div class="m-chip-row" style="margin-bottom:6px;">${retryBadge}${hintBadge}</div>` : ""}
+            ${recallDir === "jp2id" ? `
+              <div class="m-quiz-prompt">${esc(cur.kana)} ${shouldShowKotobaQuizKanji(cur) ? `<span class="m-book-kanji">(${esc(cur.kanji)})</span>` : ""}</div>
+              <p class="kbd-hint" style="margin:4px 0 8px;">Ketik arti bahasa Indonesia dari ingatan:</p>
+            ` : `
+              <div class="m-quiz-prompt" style="font-family:var(--font-body);">${esc(cur.arti)}</div>
+              <p class="kbd-hint" style="margin:4px 0 8px;">Ketik bahasa Jepangnya dari ingatan (boleh <strong>Romaji</strong> maupun <strong>Kana/Kanji</strong>):</p>
+            `}
+            ${allowAids ? `<div class="m-chip-row" style="margin-bottom:4px;">${bridgeToggleHtml}${recallDir === "id2jp" ? "" : `<span class="kbd-hint">Tanpa hint huruf untuk arah ini.</span>`}</div>` : ""}
+            ${hintHtml}
+            ${answerAreaHtml}
             ${state.kotobaRecallAnswered ? `
               <div class="m-feedback ${state.kotobaRecallOk ? "is-ok" : "is-bad"}">
-                ${state.kotobaRecallOk ? "✓ Hafalan Tepat!" : `✕ Jawaban: ${esc(cur.kana)} (${esc(cur.romaji)})`}
+                ${state.kotobaRecallOk ? "✓ Hafalan Tepat!" : "✕ Belum tepat — catat jawabannya:"}<br>
+                ${cur.emoji && state.kotobaEmojiSize !== "off" ? `${cur.emoji} ` : ""}<strong>${esc(cur.kana)}</strong> ${cur.kanji ? `(${esc(cur.kanji)})` : ""} · <span class="m-romaji">${esc(cur.romaji)}</span> = <strong>${esc(cur.arti)}</strong>
               </div>
-              <button type="button" class="m-btn-primary" id="btnMobRecallNext" style="width:100%;">${state.kotobaIdx + 1 < total ? "Lanjut →" : "Lihat Hasil →"}</button>
+              ${state.kotobaRecallHintUsed ? `<p class="kbd-hint" style="margin:6px 0;">Kartu ini masuk daftar Target Ulang (perlu bersih tanpa hint).</p>` : ""}
+              ${copyLockHtml}
+              ${!state.kotobaRecallCopyLockPending ? `<button type="button" class="m-btn-primary" id="btnMobRecallNext" style="width:100%; margin-top:8px;">${state.kotobaIdx + 1 < total ? "Lanjut →" : "Lihat Hasil →"}</button>` : ""}
             ` : ""}
           </article>
         `;
@@ -1645,19 +2065,18 @@
               <div style="font-size:56px; text-align:center;">${cur.emoji}</div>
               <div class="m-quiz-prompt" style="font-family:var(--font-body); font-size:19px;">Apa bahasa Jepang untuk "${esc(cur.arti)}"?</div>
             ` : askJp ? `
-              ${getKotobaEmojiHtml(cur)}
-              <div class="m-quiz-prompt">${esc(cur.kana)} ${cur.kanji ? `<span class="m-book-kanji">(${esc(cur.kanji)})</span>` : ""}</div>
+              <div class="m-quiz-prompt">${esc(cur.kana)} ${shouldShowKotobaQuizKanji(cur) ? `<span class="m-book-kanji">(${esc(cur.kanji)})</span>` : ""}</div>
               ${showFrontRomaji ? `<div class="m-book-romaji m-romaji">${esc(cur.romaji)}</div>` : ""}
             ` : `
-              ${getKotobaEmojiHtml(cur)}
+              ${getMobKotobaPromptEmojiHtml(cur, "mcq")}
               <div class="m-quiz-prompt" style="font-family:var(--font-body);">${esc(cur.arti)}</div>
             `}
             ${renderMcqOptionsHtml(state.kotobaMcqOptions, answered, state.kotobaMcqPicked, state.kotobaMcqCorrectIdx, "data-kmcq", (opt) => ({
-              mainHtml: esc(optJp ? `${opt.kana}${opt.kanji ? ` (${opt.kanji})` : ""}` : opt.arti),
+              mainHtml: esc(optJp ? `${opt.kana}${shouldShowKotobaQuizKanji(opt) ? ` (${opt.kanji})` : ""}` : opt.arti),
               subHtml: optJp && showBackRomaji ? esc(opt.romaji) : ""
             }))}
             ${answered ? `
-              <div class="m-feedback ${isOk ? "is-ok" : "is-bad"}">${isOk ? "✓ Tepat!" : `✕ Jawaban: ${esc(cur.kana)} — ${esc(cur.arti)}`}</div>
+              <div class="m-feedback ${isOk ? "is-ok" : "is-bad"}">${cur.emoji && state.kotobaEmojiSize !== "off" ? `${cur.emoji} ` : ""}${isOk ? "✓ Tepat!" : `✕ Jawaban: ${esc(cur.kana)} — ${esc(cur.arti)}`}</div>
               <button type="button" class="m-btn-primary" id="btnMobMcqNext" style="width:100%;">${state.kotobaIdx + 1 < total ? "Lanjut →" : "Lihat Hasil →"}</button>
             ` : ""}
           </article>
@@ -1672,15 +2091,19 @@
       if (state.kotobaMcqPicked !== null) return;
       const item = state.kotobaDeck[state.kotobaIdx];
       const pick = Number(b.dataset.kmcq);
-      const ok = pick === state.kotobaMcqCorrectIdx;
       state.kotobaMcqPicked = pick;
-      markKotobaStatus(item, ok, true);
       if (state.kotobaAutoAudio && item) speakText(item.kana);
       renderKotobaQuizTab(app);
     }));
     const btnMcqNext = document.getElementById("btnMobMcqNext");
     if (btnMcqNext) btnMcqNext.addEventListener("click", () => {
+      const item = state.kotobaDeck[state.kotobaIdx];
+      if (item && state.kotobaMcqPicked !== null) {
+        markKotobaStatus(item, state.kotobaMcqPicked === state.kotobaMcqCorrectIdx, true);
+      }
       state.kotobaIdx += 1;
+      state.kotobaMcqPicked = null;
+      resetMobKotobaRecallState();
       if (state.kotobaIdx >= state.kotobaDeck.length) saveKotobaChapterQuizScore(state.kotobaSessionKnown, state.kotobaDeck.length);
       else if (["mcq", "emoji"].includes(getActiveKotobaQuestionKind())) prepareKotobaMcqOptions();
       renderKotobaQuizTab(app);
@@ -1691,24 +2114,122 @@
       if (state.kotobaRecallAnswered) return;
       const inp = document.getElementById("mKotobaRecallInput");
       const raw = inp ? inp.value : "";
-      const cleaned = norm(raw);
-      if (!cleaned) return;
+      const text = String(raw || "").trim();
+      if (!text) return;
       const item = state.kotobaDeck[state.kotobaIdx];
-      const acc = getAcceptedKotobaForms(item);
-      const ok = acc.some((a) => a === cleaned || a === cleaned.replace(/[\s-]+/g, ""));
-      state.kotobaRecallInput = raw;
-      state.kotobaRecallAnswered = true;
-      state.kotobaRecallOk = ok;
-      markKotobaStatus(item, ok, true);
-      if (state.kotobaAutoAudio && item) speakText(item.kana);
+      if (!item) return;
+      const dir = getMobKotobaRecallDir(item);
+      const ok = isMobKotobaRecallAnswerCorrect(text, item, dir);
+      state.kotobaRecallInput = text;
+      finalizeMobKotobaRecallAnswer(ok);
       renderKotobaQuizTab(app);
     });
+    const recInput = document.getElementById("mKotobaRecallInput");
+    if (recInput) {
+      recInput.addEventListener("input", () => {
+        const item = state.kotobaDeck[state.kotobaIdx];
+        const dir = getMobKotobaRecallDir(item);
+        let next = recInput.value;
+        if (state.kotobaRecallAutoKana && dir === "id2jp") {
+          next = convertLiveRomajiInput(next);
+          if (next !== recInput.value) {
+            recInput.value = next;
+            try { recInput.setSelectionRange(next.length, next.length); } catch {}
+          }
+        }
+        state.kotobaRecallInput = next;
+      });
+    }
+    const btnHint = document.getElementById("btnMobRecallHint");
+    if (btnHint) btnHint.addEventListener("click", () => {
+      const item = state.kotobaDeck[state.kotobaIdx];
+      const hint = buildKotobaHintState(item, state.kotobaRecallHintClicks + 1);
+      state.kotobaRecallHintClicks = hint.clicks;
+      if (hint.clicks > 0) state.kotobaRecallHintUsed = true;
+      renderKotobaQuizTab(app);
+    });
+    app.querySelectorAll("[data-mkbridge]").forEach((b) => b.addEventListener("click", () => {
+      const bridge = b.dataset.mkbridge === "blocks" || b.dataset.mkbridge === "mcq" ? b.dataset.mkbridge : "type";
+      state.kotobaRecallBridge = bridge;
+      state.kotobaBlockForId = "";
+      state.kotobaBlockPicked = [];
+      if (bridge === "mcq") prepareKotobaMcqOptions();
+      renderKotobaQuizTab(app);
+    }));
+    app.querySelectorAll("[data-mkblock]").forEach((b) => b.addEventListener("click", () => {
+      const idx = Number(b.dataset.mkblock);
+      if (!Number.isFinite(idx) || state.kotobaBlockPicked.includes(idx)) return;
+      state.kotobaBlockPicked.push(idx);
+      renderKotobaQuizTab(app);
+    }));
+    app.querySelectorAll("[data-mkblock-remove]").forEach((b) => b.addEventListener("click", () => {
+      const idx = Number(b.dataset.mkblockRemove);
+      state.kotobaBlockPicked = state.kotobaBlockPicked.filter((x) => x !== idx);
+      renderKotobaQuizTab(app);
+    }));
+    const btnBlockUndo = document.getElementById("btnMobBlockUndo");
+    if (btnBlockUndo) btnBlockUndo.addEventListener("click", () => {
+      state.kotobaBlockPicked.pop();
+      renderKotobaQuizTab(app);
+    });
+    const btnBlockSubmit = document.getElementById("btnMobBlockSubmit");
+    if (btnBlockSubmit) btnBlockSubmit.addEventListener("click", () => {
+      const item = state.kotobaDeck[state.kotobaIdx];
+      if (!item) return;
+      const dir = getMobKotobaRecallDir(item);
+      const assembled = state.kotobaBlockPicked.map((i) => (state.kotobaBlockPool[i] ? state.kotobaBlockPool[i].text : "")).join("");
+      const ok = isMobKotobaRecallAnswerCorrect(assembled, item, dir);
+      state.kotobaRecallInput = assembled;
+      finalizeMobKotobaRecallAnswer(ok, { bridge: true });
+      renderKotobaQuizTab(app);
+    });
+    app.querySelectorAll("[data-mkrecall-mcq]").forEach((b) => b.addEventListener("click", () => {
+      if (state.kotobaRecallAnswered) return;
+      const item = state.kotobaDeck[state.kotobaIdx];
+      if (!item) return;
+      const pick = Number(b.dataset.mkrecallMcq);
+      const ok = pick === state.kotobaMcqCorrectIdx;
+      state.kotobaMcqPicked = pick;
+      finalizeMobKotobaRecallAnswer(ok, { bridge: true });
+      renderKotobaQuizTab(app);
+    }));
+    const recCopyForm = document.getElementById("mKotobaRecallCopyForm");
+    if (recCopyForm) {
+      const copyInput = document.getElementById("mKotobaRecallCopyInput");
+      if (copyInput) {
+        copyInput.focus();
+        copyInput.addEventListener("input", () => {
+          const item = state.kotobaDeck[state.kotobaIdx];
+          const dir = getMobKotobaRecallDir(item);
+          let next = copyInput.value;
+          if (state.kotobaRecallAutoKana && dir === "id2jp") {
+            next = convertLiveRomajiInput(next);
+            if (next !== copyInput.value) {
+              copyInput.value = next;
+              try { copyInput.setSelectionRange(next.length, next.length); } catch {}
+            }
+          }
+          state.kotobaRecallCopyLockInput = next;
+        });
+      }
+      recCopyForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        submitMobKotobaRecallCopy(copyInput ? copyInput.value : "");
+        renderKotobaQuizTab(app);
+      });
+    }
     const btnRecNext = document.getElementById("btnMobRecallNext");
     if (btnRecNext) btnRecNext.addEventListener("click", () => {
+      const item = state.kotobaDeck[state.kotobaIdx];
+      if (item) {
+        markKotobaStatus(item, state.kotobaRecallOk, true, {
+          dir: getMobKotobaRecallDir(item),
+          hintUsed: state.kotobaRecallHintUsed,
+          bridgeUsed: state.kotobaRecallBridgeUsed
+        });
+      }
       state.kotobaIdx += 1;
-      state.kotobaRecallInput = "";
-      state.kotobaRecallAnswered = false;
-      state.kotobaRecallOk = false;
+      resetMobKotobaRecallState();
       if (state.kotobaIdx >= state.kotobaDeck.length) saveKotobaChapterQuizScore(state.kotobaSessionKnown, state.kotobaDeck.length);
       else if (["mcq", "emoji"].includes(getActiveKotobaQuestionKind())) prepareKotobaMcqOptions();
       renderKotobaQuizTab(app);
@@ -1931,11 +2452,10 @@
       if (bPlay && dok) bPlay.addEventListener("click", () => {
         if (state.dokkaiPlaying) { stopKaiwaPlayback(); renderModulQuizTab(app); }
         else {
-          state.dokkaiPlaying = true;
-          renderModulQuizTab(app);
           playMobileAudioLines((dok.passage || []).map((l) => ({ jp: l.jp, gender: "female", slot: 0 })), () => {
             if (state.tab === "mquiz" && state.mquizSubTab === "dokkai") renderModulQuizTab(app);
-          });
+          }, "dokkai");
+          renderModulQuizTab(app);
         }
       });
       const bHide = document.getElementById("btnMobDokkaiHideId");
@@ -2370,6 +2890,149 @@
     if (mSelF) mSelF.addEventListener("change", () => { state.voiceFemaleURI = mSelF.value; persistPrefs(); });
   }
 
+  let mobileChoukaiVoicesBound = false;
+
+  function bindMobileChoukaiVoicesChanged(app) {
+    if (mobileChoukaiVoicesBound) return;
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    mobileChoukaiVoicesBound = true;
+    const handler = () => {
+      const prevCount = jaVoices.length;
+      detectJaVoices();
+      if (jaVoices.length === prevCount) return;
+      if (state.tab === "kaiwa" && state.kaiwaSource === "choukai" && !state.choukaiAudioVerified && !state.choukaiAudioTested) {
+        renderKaiwaTab(app);
+      }
+    };
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", handler);
+    } else {
+      window.speechSynthesis.onvoiceschanged = handler;
+    }
+  }
+
+  function renderMobileChoukaiGate(app, sourceToggleHtml, bab, cho, qs) {
+    bindMobileChoukaiVoicesChanged(app);
+    detectJaVoices();
+    const support = assessN5AudioSupport(window);
+    const supported = support.supported;
+    const hardWarn = Boolean(state.choukaiAudioWarned) || support.hardWarn;
+    const voiceLabel = support.voiceLabel;
+    const confirmVisible = Boolean(state.choukaiAudioTested);
+
+    app.innerHTML = `
+      ${sourceToggleHtml}
+      ${renderBabRailHtml(String(bab), "mckbab", "none")}
+      <section class="m-kaiwa-meta">
+        <div class="m-hud-row"><span>🎧 CHOUKAI BAB ${bab} · TES AUDIO</span><span>${qs.length} soal</span></div>
+        <h2 class="m-kaiwa-title">Pastikan Suara Jepang Terdengar Dulu</h2>
+        <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">Choukai adalah uji dengar murni tanpa teks. Kalau audio tidak berbunyi, latihan ini tidak akan efektif.</p>
+      </section>
+
+      <div class="m-choukai-gate-card">
+        <div class="m-choukai-gate-status ${hardWarn ? "is-bad" : support.hasJaVoice ? "is-ok" : "is-pending"}">
+          <span>Status audio</span>
+          <strong>${esc(voiceLabel)}</strong>
+        </div>
+
+        ${hardWarn ? `
+          <div class="m-choukai-gate-warn" role="alert">
+            <strong>⚠️ Audio Tidak Terdeteksi — Choukai Tidak Disarankan</strong>
+            <p>Choukai dirancang untuk melatih pendengaran tanpa bantuan teks. Tanpa suara Jepang, kamu hanya akan menebak dari tulisan.</p>
+            <ul>
+              <li>Cek volume tab dan volume perangkat.</li>
+              <li>Aktifkan paket suara TTS Jepang (ja-JP), misalnya Google TTS.</li>
+              <li>Coba Chrome di Android/Windows/macOS yang mendukung suara Jepang.</li>
+            </ul>
+          </div>
+        ` : ""}
+
+        <button type="button" class="m-btn-primary" id="btnMobChoukaiTestAudio" style="width:100%;" ${supported ? "" : "disabled"}>🔊 Tes Bunyi Audio Sekarang</button>
+        <div class="m-choukai-gate-status-text" id="mobChoukaiTestStatus">Contoh: 「こんにちは。テストです。」</div>
+
+        <div id="mobChoukaiConfirmRow" style="${confirmVisible ? "" : "display:none;"}">
+          <button type="button" class="m-btn-primary" id="btnMobChoukaiAudioOk" style="width:100%;">✓ Suara Terdengar Jelas → Masuk Choukai</button>
+          <button type="button" class="m-btn-soft" id="btnMobChoukaiAudioFail" style="width:100%;">✕ Tidak Bunyi / Patah-Patah</button>
+        </div>
+
+        <div class="m-choukai-gate-fallback">
+          <button type="button" class="m-chip" id="btnMobChoukaiGoDokkai">📖 Dokkai Bab ${bab}</button>
+          <button type="button" class="m-chip" id="btnMobChoukaiGoKaiwa">💬 Kaiwa Teks</button>
+          <button type="button" class="m-chip" id="btnMobChoukaiForceTranscript">📜 Mode Transkrip</button>
+          ${hardWarn ? `<button type="button" class="m-chip" id="btnMobChoukaiRetryAudio">🔄 Tes Ulang</button>` : ""}
+        </div>
+      </div>
+    `;
+
+    const testBtn = document.getElementById("btnMobChoukaiTestAudio");
+    if (testBtn) testBtn.addEventListener("click", () => {
+      if (!supported) return;
+      state.choukaiAudioTested = true;
+      const statusEl = document.getElementById("mobChoukaiTestStatus");
+      if (statusEl) statusEl.textContent = "Memutar contoh audio…";
+      const confirmRow = document.getElementById("mobChoukaiConfirmRow");
+      if (confirmRow) confirmRow.style.display = "";
+      speakText("こんにちは。テストです。", {
+        btn: testBtn,
+        gender: "female",
+        watchdog: true,
+        onstart: () => {
+          const el = document.getElementById("mobChoukaiTestStatus");
+          if (el) el.textContent = "🔊 Sedang memutar suara Jepang…";
+        },
+        onend: () => {
+          const el = document.getElementById("mobChoukaiTestStatus");
+          if (el) el.textContent = "Selesai. Apakah kamu mendengar suara Jepang dengan jelas?";
+        },
+        onerror: () => {
+          state.choukaiAudioWarned = true;
+          renderKaiwaTab(app);
+        }
+      });
+    });
+    const okBtn = document.getElementById("btnMobChoukaiAudioOk");
+    if (okBtn) okBtn.addEventListener("click", () => {
+      state.choukaiAudioVerified = true;
+      state.choukaiAudioWarned = false;
+      state.choukaiForceTranscript = false;
+      renderKaiwaTab(app);
+    });
+    const failBtn = document.getElementById("btnMobChoukaiAudioFail");
+    if (failBtn) failBtn.addEventListener("click", () => {
+      state.choukaiAudioWarned = true;
+      stopKaiwaPlayback();
+      renderKaiwaTab(app);
+    });
+    const dokkaiBtn = document.getElementById("btnMobChoukaiGoDokkai");
+    if (dokkaiBtn) dokkaiBtn.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.tab = "mquiz";
+      state.mquizSubTab = "dokkai";
+      state.mquizBab = bab;
+      renderCurrentTab();
+    });
+    const kaiwaBtn = document.getElementById("btnMobChoukaiGoKaiwa");
+    if (kaiwaBtn) kaiwaBtn.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.tab = "kaiwa";
+      state.kaiwaSource = "buku";
+      state.kaiwaBab = bab;
+      renderCurrentTab();
+    });
+    const transcriptBtn = document.getElementById("btnMobChoukaiForceTranscript");
+    if (transcriptBtn) transcriptBtn.addEventListener("click", () => {
+      state.choukaiAudioVerified = true;
+      state.choukaiForceTranscript = true;
+      renderKaiwaTab(app);
+    });
+    const retryBtn = document.getElementById("btnMobChoukaiRetryAudio");
+    if (retryBtn) retryBtn.addEventListener("click", () => {
+      state.choukaiAudioWarned = false;
+      state.choukaiAudioTested = false;
+      renderKaiwaTab(app);
+    });
+  }
+
   function renderKaiwaTab(app) {
     syncRoute();
     const isCasual = state.kaiwaSource === "kasual";
@@ -2493,14 +3156,17 @@
           state.choukaiShowTranscript = {};
           renderKaiwaTab(app);
         });
+      } else if (!state.choukaiAudioVerified) {
+        renderMobileChoukaiGate(app, sourceToggleHtml, bab, cho, qs);
       } else {
         const q = qs[state.choukaiIdx];
         const picked = state.choukaiAnswers[q.id];
         const isAns = Number.isInteger(picked);
         const isOk = isAns && picked === q.answer;
+        const revealQuestion = isAns || Boolean(state.choukaiForceTranscript);
         const optsId = Array.isArray(q.optionsId) ? q.optionsId : [];
         const qaText = typeof getQuestionQuickAnswer === "function" ? getQuestionQuickAnswer(q) : q.quickAnswer;
-        const showTrans = Boolean(isAns && state.choukaiShowTranscript[q.id] !== false);
+        const showTrans = Boolean(revealQuestion && state.choukaiShowTranscript[q.id] !== false);
 
         app.innerHTML = `
           ${sourceToggleHtml}
@@ -2508,7 +3174,7 @@
           <section class="m-kaiwa-meta">
             <div class="m-hud-row"><span>🎧 CHOUKAI BAB ${bab} · ${state.choukaiIdx + 1}/${qs.length}</span><span>${savedCho ? `Terbaik: ${savedCho.bestPct}%` : esc(q.mondaiLabel)}</span></div>
             <h2 class="m-kaiwa-title">${formatJpHtml(cho.title)}</h2>
-            <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">Situasi: ${esc(q.situation)}</p>
+            <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">${revealQuestion ? `Situasi: ${esc(q.situation)}` : "🎧 Situasi & pertanyaan dibacakan lewat audio — teksnya terbuka setelah kamu menjawab."}</p>
           </section>
 
           <section class="m-choukai-box">
@@ -2519,24 +3185,43 @@
               <button type="button" class="m-chip ${state.speechRate === 1.0 ? "is-active" : ""}" data-mckrate="1">🔊 1.0×</button>
               <button type="button" class="m-chip ${state.speechRate === 0.75 ? "is-active" : ""}" data-mckrate="0.75">🐢 0.75×</button>
               <button type="button" class="m-chip ${state.voiceSwapGender ? "is-active" : ""}" id="btnMobChoukaiSwap">⇄ Tukar</button>
+              <button type="button" class="m-chip" id="btnMobChoukaiOpenGate">${state.choukaiForceTranscript ? "🎧 Mode Dengar" : "🎧 Tes Audio"}</button>
             </div>
           </section>
 
           <article class="m-quiz-card">
             <div class="m-hud-row">
-              <span>${esc(q.mondaiLabel)}</span>
-              <button type="button" class="m-tts-btn" data-mspeak="${esc(q.prompt)}">🔊</button>
+              <span>${esc(q.mondaiLabel)}${state.choukaiForceTranscript ? " · 📜 Mode Transkrip" : ""}</span>
+              ${revealQuestion ? `<button type="button" class="m-tts-btn" data-mspeak="${esc(q.prompt)}">🔊</button>` : ""}
             </div>
-            <div class="m-quiz-prompt" style="font-size:16.5px;">${formatPromptHtml(q.prompt)}</div>
-            ${isAns && q.promptId ? `<div class="m-kaiwa-id" style="margin-bottom:6px;">Arti: ${esc(q.promptId)}</div>` : ""}
-            ${renderMcqOptionsHtml(q.options || [], isAns, picked, q.answer, "data-mckopt", (opt, oi) => ({
-              mainHtml: formatJpHtml(opt),
-              subHtml: isAns && optsId[oi] ? esc(optsId[oi]) : ""
-            }))}
+            ${revealQuestion ? `
+              <div class="m-quiz-prompt" style="font-size:16.5px;">${formatPromptHtml(q.prompt)}</div>
+              <div class="m-book-romaji m-romaji" style="margin-bottom:4px;">${esc(q.promptRomaji || jpFuriganaToRomaji(q.prompt))}</div>
+              ${q.promptId ? `<div class="m-kaiwa-id" style="margin-bottom:6px;">Arti: ${esc(q.promptId)}</div>` : ""}
+            ` : `
+              <div class="m-choukai-listen-card">
+                <div style="font-size:22px;" aria-hidden="true">🎧</div>
+                <div>
+                  <strong>Pertanyaan dibacakan melalui audio</strong>
+                  <p>Dengarkan percakapan dan pertanyaan sebelum memilih A/B/C/D. Teks pertanyaan &amp; situasi terbuka setelah kamu menjawab.</p>
+                </div>
+                <button type="button" class="m-chip" id="btnMobChoukaiReplayPrompt">🔊 Putar Ulang Pertanyaan</button>
+              </div>
+            `}
+            ${renderMcqOptionsHtml(q.options || [], isAns, picked, q.answer, "data-mckopt", (opt, oi) => {
+              const optRomaji = (Array.isArray(q.optionsRomaji) && q.optionsRomaji[oi]) || jpFuriganaToRomaji(opt);
+              return {
+                mainHtml: formatJpHtml(opt),
+                subHtml: optRomaji ? esc(optRomaji) : "",
+                noteHtml: isAns && optsId[oi] ? esc(optsId[oi]) : ""
+              };
+            })}
             ${isAns ? `
               <div class="m-feedback ${isOk ? "is-ok" : "is-bad"}">${isOk ? "✓ Jawaban Tepat!" : `✕ Jawaban Benar: ${"ABCD"[q.answer]}`}</div>
               ${qaText ? `<div class="m-quick-answer"><strong>⚡ Jawaban Cepat:</strong> ${formatJpHtml(qaText)}</div>` : ""}
               ${renderOptionBreakdownHtml ? renderOptionBreakdownHtml(q, picked, { clsPrefix: "m-opt-exp", showRomaji: state.showRomaji }) : ""}
+            ` : ""}
+            ${revealQuestion ? `
               <div class="m-choukai-trans">
                 <div class="m-hud-row"><strong>📜 Transkrip Audio</strong><button type="button" class="m-chip" id="btnMobChoukaiTrans">${showTrans ? "Sembunyikan" : "Tampilkan"}</button></div>
                 ${showTrans ? (q.audioLines || []).map((l) => `
@@ -2544,37 +3229,55 @@
                     <div style="flex:1; min-width:0;">
                       <div style="font-size:11.5px; font-weight:700; color:var(--color-ink-muted);">${formatJpHtml(l.speaker)}</div>
                       <div class="m-kaiwa-jp" style="font-size:14.5px;">${formatJpHtml(l.jp)}</div>
+                      <div class="m-book-romaji m-romaji">${esc(l.romaji || jpFuriganaToRomaji(l.jp))}</div>
                       <div class="m-kaiwa-id">${esc(l.id)}</div>
                     </div>
                     <button type="button" class="m-tts-btn" data-mspeak="${esc(l.jp)}" data-mgender="${esc(l.gender || "female")}">🔊</button>
                   </div>
                 `).join("") : ""}
               </div>
-              <button type="button" class="m-btn-primary" id="btnMobChoukaiNext" style="width:100%;">${state.choukaiIdx + 1 < qs.length ? "Soal Berikutnya →" : "Lihat Hasil Choukai →"}</button>
             ` : ""}
+            ${isAns ? `<button type="button" class="m-btn-primary" id="btnMobChoukaiNext" style="width:100%;">${state.choukaiIdx + 1 < qs.length ? "Soal Berikutnya →" : "Lihat Hasil Choukai →"}</button>` : ""}
           </article>
         `;
 
+        const choukaiQueue = () => {
+          const lines = (q.audioLines || []).slice();
+          if (!revealQuestion) lines.push({ jp: q.prompt, tts: q.prompt, gender: "female", slot: 2 });
+          return lines;
+        };
         const bPlay = document.getElementById("btnMobChoukaiPlay");
         if (bPlay) bPlay.addEventListener("click", () => {
           if (state.choukaiPlaying) { stopKaiwaPlayback(); renderKaiwaTab(app); }
           else {
-            state.choukaiPlaying = true;
-            renderKaiwaTab(app);
-            playMobileAudioLines(q.audioLines || [], () => {
+            playMobileAudioLines(choukaiQueue(), () => {
               if (state.tab === "kaiwa" && state.kaiwaSource === "choukai") renderKaiwaTab(app);
-            });
+            }, "choukai");
+            renderKaiwaTab(app);
           }
+        });
+        const bOpenGate = document.getElementById("btnMobChoukaiOpenGate");
+        if (bOpenGate) bOpenGate.addEventListener("click", () => {
+          stopKaiwaPlayback();
+          state.choukaiAudioVerified = false;
+          state.choukaiForceTranscript = false;
+          state.choukaiAudioTested = false;
+          renderKaiwaTab(app);
         });
         app.querySelectorAll("[data-mckrate]").forEach((b) => b.addEventListener("click", () => {
           state.speechRate = Number(b.dataset.mckrate) === 0.75 ? 0.75 : 1.0;
           persistPrefs();
           renderKaiwaTab(app);
         }));
+        const bReplay = document.getElementById("btnMobChoukaiReplayPrompt");
+        if (bReplay) bReplay.addEventListener("click", () => {
+          speakText(q.prompt, { btn: bReplay, gender: "female", slot: 2, tempo: 0.95 });
+        });
         const bSwap = document.getElementById("btnMobChoukaiSwap");
         if (bSwap) bSwap.addEventListener("click", () => { state.voiceSwapGender = !state.voiceSwapGender; persistPrefs(); renderKaiwaTab(app); });
         app.querySelectorAll("[data-mckopt]").forEach((b) => b.addEventListener("click", () => {
           if (Number.isInteger(state.choukaiAnswers[q.id])) return;
+          stopKaiwaPlayback();
           state.choukaiAnswers[q.id] = Number(b.dataset.mckopt);
           if (qs.every((item) => Number.isInteger(state.choukaiAnswers[item.id]))) {
             const right = qs.filter((item) => state.choukaiAnswers[item.id] === item.answer).length;
@@ -2870,7 +3573,7 @@
                 }))
               : `
                 <form class="m-recall-form" id="mRefInputForm">
-                  <input type="text" class="m-text-input ${answered ? (state.refQuizOk ? "is-correct" : "is-wrong") : ""}" id="mRefTextInput" value="${esc(state.refQuizInput)}" placeholder="${esc(cur.placeholder || "Ketik jawaban...")}" autocomplete="off" ${answered ? "disabled" : ""}>
+                  <input type="text" class="m-text-input ${answered ? (state.refQuizOk ? "is-correct" : "is-wrong") : ""}" id="mRefTextInput" value="${esc(state.refQuizInput)}" placeholder="${esc(sanitizeInputPlaceholder(cur))}" autocomplete="off" ${answered ? "disabled" : ""}>
                   ${!answered ? `<button type="submit" class="m-btn-primary" style="width:100%;">Cek Jawaban</button>` : ""}
                 </form>
               `}
@@ -4268,36 +4971,149 @@
     app.innerHTML = `
       <section class="m-fondasi-card">
         <div class="m-hud-row"><span>🧱 PONDASI NOL &amp; TRIK N5</span></div>
-        <h2 style="margin:0; font-size:17px;">${esc(fd.title || "Fondasi Dasar N5")}</h2>
-        <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">${esc(fd.subtitle || "")}</p>
+        <h2 style="margin:0; font-size:17px;">${formatJpHtml(fd.title || "Fondasi Dasar N5")}</h2>
+        <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">${formatJpHtml(fd.subtitle || "")}</p>
       </section>
       ${(fd.sections || []).map((sec) => `
         <section class="m-fondasi-card">
           <span class="m-eyebrow">${esc(sec.badge || "")}</span>
-          <h3 style="margin:0; font-size:15px;">${esc(sec.title || "")}</h3>
-          <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">${esc(sec.summary || "")}</p>
+          <h3 style="margin:0; font-size:15px;">${formatJpHtml(sec.title || "")}</h3>
+          <p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">${formatJpHtml(sec.summary || "")}</p>
+          ${sec.why ? `
+            <div class="m-human-step">
+              <div class="m-human-step-lbl">1 · Konteks &amp; Alasan</div>
+              <div>${formatJpHtml(sec.why)}</div>
+            </div>
+          ` : ""}
+          ${sec.analogy ? `
+            <div class="m-human-step is-analogy">
+              <div class="m-human-step-lbl">2 · Analogi &amp; Cara Bayangkan</div>
+              <div>${formatJpHtml(sec.analogy)}</div>
+            </div>
+          ` : ""}
+          ${sec.microChunk ? `
+            <div class="m-formula-box">
+              <div class="m-human-step-lbl">3 · ${esc(sec.microChunk.label || "Rumus Inti")}</div>
+              <div class="m-formula-jp"><strong>${formatJpHtml(sec.microChunk.jp)}</strong></div>
+              ${sec.microChunk.romaji ? `<div class="m-book-romaji m-romaji">${esc(sec.microChunk.romaji)}</div>` : ""}
+              ${sec.microChunk.id ? `<div style="font-size:12px; color:var(--color-ink-muted); margin-top:2px;">${esc(sec.microChunk.id)}</div>` : ""}
+            </div>
+          ` : ""}
           ${Array.isArray(sec.points) ? sec.points.map((pt) => `
             <div class="m-ms-template">
               <div class="m-hud-row"><strong>${esc(pt.label)}</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(pt.jp)}">🔊</button></div>
-              <div style="font-family:var(--font-jp); font-weight:700; margin-top:4px;">${formatJpHtml(pt.jp)}</div>
+              <div style="font-family:var(--font-jp); font-weight:800; margin-top:4px;"><strong>${formatJpHtml(pt.jp)}</strong></div>
               <div class="m-book-romaji m-romaji">${esc(pt.romaji)}</div>
-              <div style="font-size:12px; color:var(--color-ink-muted);">${esc(pt.id)}</div>
+              <div style="font-size:12px; color:var(--color-ink-muted);">${formatJpHtml(pt.id)}</div>
+            </div>
+          `).join("") : ""}
+          ${Array.isArray(sec.scripts) ? sec.scripts.map((s) => `
+            <div class="m-ms-template">
+              <div class="m-hud-row"><strong>${formatJpHtml(s.name)}</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(s.sentenceJp || s.example)}">🔊</button></div>
+              <div style="font-size:12px; color:var(--color-ink-muted);">${formatJpHtml(s.use)}</div>
+              <div style="font-family:var(--font-jp); font-weight:700; margin-top:4px;">${formatJpHtml(s.example)}</div>
+              ${s.exampleRomaji ? `<div class="m-book-romaji m-romaji">${esc(s.exampleRomaji)}</div>` : ""}
+              ${s.sentenceJp ? `
+                <div style="margin-top:4px; padding-top:4px; border-top:1px dashed var(--color-border);">
+                  <div style="font-family:var(--font-jp); font-weight:600;">${formatJpHtml(s.sentenceJp)}</div>
+                  ${s.sentenceRomaji ? `<div class="m-book-romaji m-romaji">${esc(s.sentenceRomaji)}</div>` : ""}
+                  ${s.sentenceId ? `<div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(s.sentenceId)}</div>` : ""}
+                </div>
+              ` : ""}
             </div>
           `).join("") : ""}
           ${Array.isArray(sec.particles) ? sec.particles.map((pt) => `
             <div class="m-ms-template">
               <div class="m-hud-row"><strong>${esc(pt.p)} (${esc(pt.romaji)}) · ${esc(pt.role)}</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(pt.jp)}">🔊</button></div>
-              <div style="font-size:12px; color:var(--color-ink-muted);">${esc(pt.rule)}</div>
-              <div style="font-family:var(--font-jp); font-weight:700; margin-top:3px;">${formatJpHtml(pt.jp)}</div>
+              ${pt.formula ? `
+                <div class="m-formula-box" style="margin:4px 0;">
+                  <div class="m-formula-jp"><strong>${formatJpHtml(pt.formula)}</strong></div>
+                  ${pt.formulaRomaji ? `<div class="m-book-romaji m-romaji">${esc(pt.formulaRomaji)}</div>` : ""}
+                </div>
+              ` : ""}
+              <div style="font-size:12px; color:var(--color-ink-muted);">${formatJpHtml(pt.rule)}</div>
+              <div style="font-family:var(--font-jp); font-weight:700; margin-top:4px;">${formatJpHtml(pt.jp)}</div>
+              ${pt.exampleRomaji ? `<div class="m-book-romaji m-romaji">${esc(pt.exampleRomaji)}</div>` : ""}
+              ${pt.id ? `<div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(pt.id)}</div>` : ""}
             </div>
           `).join("") : ""}
+          ${Array.isArray(sec.groups) ? sec.groups.map((grp) => `
+            <div style="margin-top:4px;">
+              <div style="font-size:13px; font-weight:700; margin-bottom:4px;">${formatJpHtml(grp.label)}</div>
+              ${grp.rows.map((r) => `
+                <div class="m-ms-template" style="margin-bottom:6px;">
+                  <div class="m-hud-row"><strong>${formatJpHtml(r.form)} (${esc(r.romaji)})</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(r.example)}">🔊</button></div>
+                  ${r.formula ? `
+                    <div class="m-formula-box" style="margin:4px 0;">
+                      <div class="m-formula-jp"><strong>${formatJpHtml(r.formula)}</strong></div>
+                      ${r.formulaRomaji ? `<div class="m-book-romaji m-romaji">${esc(r.formulaRomaji)}</div>` : ""}
+                    </div>
+                  ` : ""}
+                  <div style="font-size:12px; color:var(--color-ink-muted);">${formatJpHtml(r.meaning)}</div>
+                  <div style="font-family:var(--font-jp); font-weight:700; margin-top:4px;">${formatJpHtml(r.example)}</div>
+                  ${r.exampleRomaji ? `<div class="m-book-romaji m-romaji">${esc(r.exampleRomaji)}</div>` : ""}
+                  ${r.exampleId ? `<div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(r.exampleId)}</div>` : ""}
+                </div>
+              `).join("")}
+            </div>
+          `).join("") : ""}
+          ${Array.isArray(sec.nonExamples) && sec.nonExamples.length ? `
+            <div class="m-human-step-lbl" style="margin-top:4px;">4 · Kontras Benar vs Salah</div>
+            ${sec.nonExamples.map((nx) => `
+              <div class="m-nonexample">
+                <div class="m-nonexample-right">
+                  <strong>✓ Benar:</strong> <span class="jp">${formatJpHtml(nx.rightJp)}</span>
+                  ${nx.rightRomaji ? `<div class="m-book-romaji m-romaji">${esc(nx.rightRomaji)}</div>` : ""}
+                  ${nx.rightId ? `<div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(nx.rightId)}</div>` : ""}
+                </div>
+                <div class="m-nonexample-wrong">
+                  <strong>❌ Salah:</strong> <span class="jp">${formatJpHtml(nx.wrongJp)}</span>
+                  ${nx.wrongRomaji ? `<div class="m-book-romaji m-romaji">${esc(nx.wrongRomaji)}</div>` : ""}
+                </div>
+                ${nx.why ? `<div style="font-size:12px; color:var(--color-ink-muted); margin-top:4px;">${formatJpHtml(nx.why)}</div>` : ""}
+              </div>
+            `).join("")}
+          ` : ""}
+          ${Array.isArray(sec.miniCheck) && sec.miniCheck.length ? `
+            <div class="m-minicheck-box">
+              <div class="m-human-step-lbl">⚡ 5 · Aksi Langsung (Cek Kilat · Bebas Nilai)</div>
+              ${sec.miniCheck.map((mc) => `
+                <div class="m-minicheck-item" data-mc-ans="${Number(mc.answer)}">
+                  <div style="font-size:12.5px; font-weight:600;">${formatJpHtml(mc.prompt)}</div>
+                  ${mc.promptJp ? `
+                    <div class="m-ms-template" style="margin-top:4px;">
+                      <div style="font-family:var(--font-jp); font-weight:700;">${formatJpHtml(mc.promptJp)}</div>
+                      ${mc.promptRomaji ? `<div class="m-book-romaji m-romaji">${esc(mc.promptRomaji)}</div>` : ""}
+                    </div>
+                  ` : ""}
+                  <div class="m-minicheck-opts">
+                    ${(mc.options || []).map((opt, oi) => `
+                      <button type="button" class="m-minicheck-opt" data-mc-opt="${oi}">
+                        <span style="font-family:var(--font-jp); font-weight:700;">${formatJpHtml(opt.jp)}</span>
+                        ${opt.romaji ? `<span class="m-book-romaji m-romaji">${esc(opt.romaji)}</span>` : ""}
+                      </button>
+                    `).join("")}
+                  </div>
+                  <div class="m-minicheck-fb" hidden></div>
+                  <div class="m-minicheck-store" hidden data-right="${esc(mc.feedbackRight || "Tepat!")}" data-wrong="${esc(mc.feedbackWrong || "Coba lagi.")}"></div>
+                  <button type="button" class="m-minicheck-reset" hidden>↻ Coba lagi</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
         </section>
       `).join("")}
       <h3 style="margin:4px 0 0; font-size:15px;">⚡ 5 Trik Cepat Jawab Soal MCQ N5</h3>
       ${(fd.tricks || []).map((tr) => `
         <article class="m-trick-card">
-          <div class="m-hud-row"><strong>Trik #${tr.no}: ${esc(tr.title)}</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(tr.exampleJp)}">🔊</button></div>
-          <p style="margin:0; font-size:12.5px;">${esc(tr.rule)}</p>
+          <div class="m-hud-row"><strong>Trik #${tr.no}: ${formatJpHtml(tr.title)}</strong><button type="button" class="m-tts-btn" data-mspeak="${esc(tr.exampleJp)}">🔊</button></div>
+          ${tr.formula ? `
+            <div class="m-formula-box">
+              <div class="m-formula-jp"><strong>${formatJpHtml(tr.formula)}</strong></div>
+              ${tr.formulaRomaji ? `<div class="m-book-romaji m-romaji">${esc(tr.formulaRomaji)}</div>` : ""}
+            </div>
+          ` : ""}
+          <p style="margin:0; font-size:12.5px;">${formatJpHtml(tr.rule)}</p>
           <div class="m-ms-template">
             <div style="font-family:var(--font-jp); font-weight:700;">${formatJpHtml(tr.exampleJp)}</div>
             <div class="m-book-romaji m-romaji">${esc(tr.exampleRomaji)}</div>
@@ -4307,6 +5123,51 @@
         </article>
       `).join("")}
     `;
+    app.querySelectorAll(".m-minicheck-box").forEach((box) => {
+      box.addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".m-minicheck-opt");
+        if (optBtn) {
+          const item = optBtn.closest(".m-minicheck-item");
+          if (!item || item.dataset.answered === "1") return;
+          const picked = Number(optBtn.dataset.mcOpt);
+          const ans = Number(item.dataset.mcAns);
+          const isOk = picked === ans;
+          item.dataset.answered = "1";
+          item.querySelectorAll(".m-minicheck-opt").forEach((btn, idx) => {
+            btn.disabled = true;
+            if (idx === ans) btn.classList.add("is-correct");
+            else if (idx === picked && !isOk) btn.classList.add("is-wrong");
+          });
+          const store = item.querySelector(".m-minicheck-store");
+          const msg = isOk ? (store ? store.dataset.right : "Tepat!") : (store ? store.dataset.wrong : "Kurang tepat.");
+          const fb = item.querySelector(".m-minicheck-fb");
+          if (fb) {
+            fb.hidden = false;
+            fb.className = `m-minicheck-fb ${isOk ? "is-correct" : "is-wrong"}`;
+            fb.innerHTML = `<strong>${isOk ? "✓ Tepat!" : "❌ Belum tepat:"}</strong> ${formatJpHtml(msg)}`;
+          }
+          const resetBtn = item.querySelector(".m-minicheck-reset");
+          if (resetBtn) resetBtn.hidden = false;
+          return;
+        }
+        const resetBtn = e.target.closest(".m-minicheck-reset");
+        if (resetBtn) {
+          const item = resetBtn.closest(".m-minicheck-item");
+          if (!item) return;
+          delete item.dataset.answered;
+          item.querySelectorAll(".m-minicheck-opt").forEach((btn) => {
+            btn.disabled = false;
+            btn.classList.remove("is-correct", "is-wrong");
+          });
+          const fb = item.querySelector(".m-minicheck-fb");
+          if (fb) {
+            fb.hidden = true;
+            fb.innerHTML = "";
+          }
+          resetBtn.hidden = true;
+        }
+      });
+    });
   }
 
   function getMobMensetsuHtml(prof, practicedSet) {
