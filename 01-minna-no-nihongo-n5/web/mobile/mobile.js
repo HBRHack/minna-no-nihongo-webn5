@@ -40,6 +40,9 @@
     orderKotobaEd2First,
     kotobaEditionBadgeHtml,
     clampKotobaQuizCount,
+    sanitizeKotobaRecallCount,
+    orderKotobaLeastSeen,
+    summarizeKotobaSeen,
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     getAcceptedKotobaForms,
@@ -80,7 +83,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261206-v55";
+  const BANK_VERSION = ASSET_VERSION || "20261207-v57";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -170,12 +173,15 @@
     if (!prof.chapters || typeof prof.chapters !== "object") prof.chapters = {};
     if (!prof.seenBankIds || typeof prof.seenBankIds !== "object") prof.seenBankIds = {};
     if (!prof.kotoba || typeof prof.kotoba !== "object") {
-      prof.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {} };
+      prof.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {}, seenCounts: { quiz: {}, recall: {} } };
     }
     if (!Array.isArray(prof.kotoba.masteredIds)) prof.kotoba.masteredIds = [];
     if (!Array.isArray(prof.kotoba.reviewIds)) prof.kotoba.reviewIds = [];
     if (!prof.kotoba.chapterScores || typeof prof.kotoba.chapterScores !== "object") prof.kotoba.chapterScores = {};
     if (!prof.kotoba.wrongIdsByScope || typeof prof.kotoba.wrongIdsByScope !== "object") prof.kotoba.wrongIdsByScope = {};
+    if (!prof.kotoba.seenCounts || typeof prof.kotoba.seenCounts !== "object") prof.kotoba.seenCounts = {};
+    if (!prof.kotoba.seenCounts.quiz || typeof prof.kotoba.seenCounts.quiz !== "object") prof.kotoba.seenCounts.quiz = {};
+    if (!prof.kotoba.seenCounts.recall || typeof prof.kotoba.seenCounts.recall !== "object") prof.kotoba.seenCounts.recall = {};
     if (typeof prof.kotoba.bestStreak !== "number") prof.kotoba.bestStreak = 0;
     if (typeof prof.kotoba.totalPlayed !== "number") prof.kotoba.totalPlayed = 0;
     if (!prof.refs || typeof prof.refs !== "object") prof.refs = {};
@@ -251,6 +257,8 @@
       kotobaRecallCopyLock: Boolean(state.kotobaRecallCopyLock),
       kotobaRecallAutoKana: Boolean(state.kotobaRecallAutoKana),
       kotobaRecallBatch: ["5", "10"].includes(String(state.kotobaRecallBatch)) ? String(state.kotobaRecallBatch) : "10",
+      kotobaRecallCount: sanitizeKotobaRecallCount(state.kotobaRecallCount),
+      kotobaPreferRare: Boolean(state.kotobaPreferRare),
       showEd1Archive: Boolean(state.showEd1Archive),
       voiceSwapGender: Boolean(state.voiceSwapGender),
       voiceMaleURI: state.voiceMaleURI || "",
@@ -494,6 +502,8 @@
     kotobaRecallCopyLock: typeof savedPrefs.kotobaRecallCopyLock === "boolean" ? savedPrefs.kotobaRecallCopyLock : true,
     kotobaRecallAutoKana: typeof savedPrefs.kotobaRecallAutoKana === "boolean" ? savedPrefs.kotobaRecallAutoKana : false,
     kotobaRecallBatch: ["5", "10"].includes(String(savedPrefs.kotobaRecallBatch)) ? String(savedPrefs.kotobaRecallBatch) : "10",
+    kotobaRecallCount: sanitizeKotobaRecallCount(savedPrefs.kotobaRecallCount !== undefined ? savedPrefs.kotobaRecallCount : savedPrefs.kotobaRecallBatch),
+    kotobaPreferRare: typeof savedPrefs.kotobaPreferRare === "boolean" ? savedPrefs.kotobaPreferRare : true,
     showEd1Archive: typeof savedPrefs.showEd1Archive === "boolean" ? savedPrefs.showEd1Archive : false,
     voiceSwapGender: Boolean(savedPrefs.voiceSwapGender),
     voiceMaleURI: typeof savedPrefs.voiceMaleURI === "string" ? savedPrefs.voiceMaleURI : "",
@@ -1080,7 +1090,12 @@
         ...ed1.filter((w) => mSet.has(w.id))
       ];
     } else if (!state.kotobaIsWrongRetry) {
-      pool = orderKotobaEd2First(pool);
+      if (useTab === "kquiz" && (activeMode === "quiz" || activeMode === "recall") && state.kotobaPreferRare) {
+        const seenMap = (prof.kotoba.seenCounts && prof.kotoba.seenCounts[activeMode]) || {};
+        pool = orderKotobaLeastSeen(pool, seenMap);
+      } else {
+        pool = orderKotobaEd2First(pool);
+      }
     }
 
     state.kotobaFullPool = pool;
@@ -1094,7 +1109,7 @@
       state.kotobaDeck = pool;
     } else {
       const maxQ = activeMode === "recall"
-        ? (String(state.kotobaRecallBatch) === "5" ? 5 : 10)
+        ? (state.kotobaRecallCount === "all" ? pool.length : sanitizeKotobaRecallCount(state.kotobaRecallCount))
         : clampKotobaQuizCount(state.kotobaQuizCount);
       if (activeMode !== "recall") state.kotobaQuizCount = maxQ;
       state.kotobaDeck = state.kotobaIsWrongRetry ? pool : pool.slice(0, Math.min(pool.length, maxQ));
@@ -1194,6 +1209,12 @@
     prof.kotoba.totalPlayed += 1;
 
     const isFinal = isFinalKotobaActive();
+    if (!isFinal && advanceQuiz && (state.kquizMode === "quiz" || state.kquizMode === "recall") && !card._retry) {
+      if (!prof.kotoba.seenCounts || typeof prof.kotoba.seenCounts !== "object") prof.kotoba.seenCounts = { quiz: {}, recall: {} };
+      const modeKey = state.kquizMode;
+      const seenMap = prof.kotoba.seenCounts[modeKey] || (prof.kotoba.seenCounts[modeKey] = {});
+      seenMap[card.id] = (Number(seenMap[card.id]) || 0) + 1;
+    }
     const dir = options.dir || getMobKotobaRecallDir(card);
     const hintUsed = !!options.hintUsed;
     const bridgeUsed = !!options.bridgeUsed;
@@ -1361,6 +1382,9 @@
       ? filterKotobaPool(scopeRawWords, state.kotobaPoolFilter, mSet, rSet).counts
       : { all: scopeRawWords.length, unmastered: 0, review: 0 };
     const scopeShort = isSingleBab ? `Bab ${curBabNum}` : state.kotobaScope === "all" ? "Semua" : `Bab ${state.kotobaScope}`;
+    const seenInfo = isQuizTab && (state.kquizMode === "quiz" || state.kquizMode === "recall")
+      ? summarizeKotobaSeen((state.kotobaFullPool && state.kotobaFullPool.length > 0 ? state.kotobaFullPool : scopeRawWords), (prof.kotoba.seenCounts && prof.kotoba.seenCounts[state.kquizMode]) || {})
+      : null;
 
     const scopeOptions = [
       `<option value="all" ${state.kotobaScope === "all" ? "selected" : ""}>Semua Bab 1–25 (${activeAll.length} kata)</option>`,
@@ -1414,11 +1438,20 @@
           </div>
           ${isQuizTab ? `
             <div class="m-setting-group">
-              <span class="m-setting-label">Jumlah Soal Kuis (Maks 50)</span>
-              <div class="m-chip-row">
-                ${[10, 20, 30, 50].map((n) => `<button type="button" class="m-chip ${state.kotobaQuizCount === n ? "is-active" : ""}" data-kcount="${n}">${n}</button>`).join("")}
-                <input type="number" min="1" max="50" id="mInpKotobaCount" class="m-count-input" value="${state.kotobaQuizCount}" aria-label="Jumlah soal kuis">
-              </div>
+              ${state.kquizMode === "recall" ? `
+                <span class="m-setting-label">Jumlah Soal Isian (Custom)</span>
+                <div class="m-chip-row">
+                  ${[5, 10, 20, 30, 50].map((n) => `<button type="button" class="m-chip ${state.kotobaRecallCount === n ? "is-active" : ""}" data-krecall-count="${n}">${n}</button>`).join("")}
+                  <button type="button" class="m-chip ${state.kotobaRecallCount === "all" ? "is-active" : ""}" data-krecall-count="all">🗂️ Semua</button>
+                  <input type="number" min="1" max="50" id="mInpKotobaRecallCount" class="m-count-input" value="${state.kotobaRecallCount === "all" ? "" : state.kotobaRecallCount}" placeholder="Semua" aria-label="Jumlah soal isian custom">
+                </div>
+              ` : `
+                <span class="m-setting-label">Jumlah Soal Kuis (Maks 50)</span>
+                <div class="m-chip-row">
+                  ${[10, 20, 30, 50].map((n) => `<button type="button" class="m-chip ${state.kotobaQuizCount === n ? "is-active" : ""}" data-kcount="${n}">${n}</button>`).join("")}
+                  <input type="number" min="1" max="50" id="mInpKotobaCount" class="m-count-input" value="${state.kotobaQuizCount}" aria-label="Jumlah soal kuis">
+                </div>
+              `}
             </div>
             <div class="m-setting-group">
               <span class="m-setting-label">${state.kquizMode === "recall" ? "Arah Tes Hafalan Ketik" : "Arah Uji &amp; Audio"}</span>
@@ -1438,11 +1471,19 @@
                 <button type="button" class="m-chip ${state.kotobaAutoAudio ? "is-active" : ""}" id="btnMobAutoAudio">🔊 Auto: ${state.kotobaAutoAudio ? "ON" : "OFF"}</button>
               </div>
             </div>
+            ${(state.kquizMode === "quiz" || state.kquizMode === "recall") && seenInfo ? `
+              <div class="m-setting-group">
+                <span class="m-setting-label">Target Jarang Keluar · Belum keluar: ${seenInfo.unseenCount}/${seenInfo.total}</span>
+                <div class="m-chip-row">
+                  <button type="button" class="m-chip ${state.kotobaPreferRare ? "is-active" : ""}" id="btnMobPreferRare">🎯 Jarang Keluar: ${state.kotobaPreferRare ? "ON" : "OFF"}</button>
+                  ${seenInfo.unseenCount < seenInfo.total ? `<button type="button" class="m-chip" id="btnMobResetSeen">🔄 Reset Riwayat</button>` : ""}
+                </div>
+              </div>
+            ` : ""}
             ${state.kquizMode === "recall" ? `
               <div class="m-setting-group">
-                <span class="m-setting-label">Pendamping Hafalan &amp; Gelombang</span>
+                <span class="m-setting-label">Pendamping Hafalan Ketik</span>
                 <div class="m-chip-row">
-                  ${["5", "10"].map((n) => `<button type="button" class="m-chip ${String(state.kotobaRecallBatch) === n ? "is-active" : ""}" data-krecall-batch="${n}">${n} Soal</button>`).join("")}
                   <button type="button" class="m-chip ${state.kotobaAutoRequeue ? "is-active" : ""}" id="btnMobAutoRequeue">🔁 Auto-Retry: ${state.kotobaAutoRequeue ? "ON" : "OFF"}</button>
                   <button type="button" class="m-chip ${state.kotobaRecallCopyLock ? "is-active" : ""}" id="btnMobRecallCopyLock">🔒 Copy-Lock: ${state.kotobaRecallCopyLock ? "ON" : "OFF"}</button>
                   <button type="button" class="m-chip ${state.kotobaRecallAutoKana ? "is-active" : ""}" id="btnMobRecallAutoKana">⌨️ Auto-Kana: ${state.kotobaRecallAutoKana ? "ON" : "OFF"}</button>
@@ -1556,11 +1597,42 @@
       persistPrefs();
       startKotobaSession(state.kotobaScope, "recall", null, "kquiz");
     }));
-    app.querySelectorAll("[data-krecall-batch]").forEach((b) => b.addEventListener("click", () => {
-      state.kotobaRecallBatch = ["5", "10"].includes(String(b.dataset.krecallBatch)) ? String(b.dataset.krecallBatch) : "10";
+    app.querySelectorAll("[data-krecall-count]").forEach((b) => b.addEventListener("click", () => {
+      state.kotobaRecallCount = sanitizeKotobaRecallCount(b.dataset.krecallCount);
       persistPrefs();
       startKotobaSession(state.kotobaScope, "recall", null, "kquiz");
     }));
+    const inpRecCnt = document.getElementById("mInpKotobaRecallCount");
+    if (inpRecCnt) {
+      inpRecCnt.addEventListener("change", () => {
+        state.kotobaRecallCount = sanitizeKotobaRecallCount(inpRecCnt.value);
+        persistPrefs();
+        startKotobaSession(state.kotobaScope, "recall", null, "kquiz");
+      });
+    }
+    const btnPreferRareMob = document.getElementById("btnMobPreferRare");
+    if (btnPreferRareMob) {
+      btnPreferRareMob.addEventListener("click", () => {
+        state.kotobaPreferRare = !state.kotobaPreferRare;
+        persistPrefs();
+        startKotobaSession(state.kotobaScope, targetMode, null, "kquiz");
+      });
+    }
+    const btnResetSeenMob = document.getElementById("btnMobResetSeen");
+    if (btnResetSeenMob) {
+      btnResetSeenMob.addEventListener("click", () => {
+        ensureProfileShapes(prof);
+        const modeKey = state.kquizMode;
+        if (modeKey === "quiz" || modeKey === "recall") {
+          const seenMap = prof.kotoba.seenCounts[modeKey] || {};
+          (state.kotobaFullPool || []).forEach((w) => {
+            if (w && w.id) delete seenMap[w.id];
+          });
+          persistProfile();
+          startKotobaSession(state.kotobaScope, modeKey, null, "kquiz");
+        }
+      });
+    }
     const btnAutoRetryMob = document.getElementById("btnMobAutoRequeue");
     if (btnAutoRetryMob) btnAutoRetryMob.addEventListener("click", () => { state.kotobaAutoRequeue = !state.kotobaAutoRequeue; persistPrefs(); renderCurrentTab(); });
     const btnCopyLockMob = document.getElementById("btnMobRecallCopyLock");

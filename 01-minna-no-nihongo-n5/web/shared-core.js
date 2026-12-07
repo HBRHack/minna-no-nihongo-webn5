@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261206-v56";
+  const ASSET_VERSION = "20261207-v57";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -497,6 +497,54 @@
   function clampKotobaQuizCount(val) {
     const n = Math.floor(Number(val) || 20);
     return Math.max(1, Math.min(50, n));
+  }
+
+  function sanitizeKotobaRecallCount(val) {
+    if (String(val || "").trim().toLowerCase() === "all") return "all";
+    const n = Math.floor(Number(val));
+    return Number.isFinite(n) && n >= 1 ? Math.min(50, n) : 10;
+  }
+
+  function orderKotobaLeastSeen(pool, seenMap) {
+    const arr = Array.isArray(pool) ? pool : [];
+    const map = seenMap && typeof seenMap === "object" ? seenMap : {};
+    const sortByCount = (items) => {
+      const buckets = new Map();
+      items.forEach((w) => {
+        const c = Math.max(0, Math.floor(Number(w && map[w.id]) || 0));
+        if (!buckets.has(c)) buckets.set(c, []);
+        buckets.get(c).push(w);
+      });
+      const counts = [...buckets.keys()].sort((a, b) => a - b);
+      const out = [];
+      counts.forEach((c) => {
+        shuffleCopy(buckets.get(c)).forEach((item) => out.push(item));
+      });
+      return out;
+    };
+    const ed2 = arr.filter((w) => !isKotobaArchiveEd1(w));
+    const ed1 = arr.filter(isKotobaArchiveEd1);
+    return [...sortByCount(ed2), ...sortByCount(ed1)];
+  }
+
+  function summarizeKotobaSeen(pool, seenMap) {
+    const arr = Array.isArray(pool) ? pool : [];
+    const map = seenMap && typeof seenMap === "object" ? seenMap : {};
+    let unseenCount = 0;
+    let minSeen = arr.length > 0 ? Infinity : 0;
+    let maxSeen = 0;
+    arr.forEach((w) => {
+      const c = Math.max(0, Math.floor(Number(w && map[w.id]) || 0));
+      if (c === 0) unseenCount += 1;
+      if (c < minSeen) minSeen = c;
+      if (c > maxSeen) maxSeen = c;
+    });
+    return {
+      total: arr.length,
+      unseenCount,
+      minSeen: minSeen === Infinity ? 0 : minSeen,
+      maxSeen
+    };
   }
 
   function sanitizeKotobaBatchSize(val) {
@@ -1689,6 +1737,9 @@
     orderKotobaEd2First,
     kotobaEditionBadgeHtml,
     clampKotobaQuizCount,
+    sanitizeKotobaRecallCount,
+    orderKotobaLeastSeen,
+    summarizeKotobaSeen,
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     stripKotobaMeta,
