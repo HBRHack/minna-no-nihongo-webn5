@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261207-v57";
+  const ASSET_VERSION = "20261208-v58";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -505,46 +505,217 @@
     return Number.isFinite(n) && n >= 1 ? Math.min(50, n) : 10;
   }
 
-  function orderKotobaLeastSeen(pool, seenMap) {
-    const arr = Array.isArray(pool) ? pool : [];
+  /**
+   * Urutkan item berdasarkan counter kemunculan paling kecil (round-robin).
+   * Semua item wajib muncul 1× sebelum ada item yang muncul 2×.
+   */
+  function orderSeenLeastFirst(items, seenMap) {
+    const arr = Array.isArray(items) ? items : [];
     const map = seenMap && typeof seenMap === "object" ? seenMap : {};
-    const sortByCount = (items) => {
-      const buckets = new Map();
-      items.forEach((w) => {
-        const c = Math.max(0, Math.floor(Number(w && map[w.id]) || 0));
-        if (!buckets.has(c)) buckets.set(c, []);
-        buckets.get(c).push(w);
-      });
-      const counts = [...buckets.keys()].sort((a, b) => a - b);
-      const out = [];
-      counts.forEach((c) => {
-        shuffleCopy(buckets.get(c)).forEach((item) => out.push(item));
-      });
-      return out;
-    };
-    const ed2 = arr.filter((w) => !isKotobaArchiveEd1(w));
-    const ed1 = arr.filter(isKotobaArchiveEd1);
-    return [...sortByCount(ed2), ...sortByCount(ed1)];
+    const buckets = new Map();
+    arr.forEach((item) => {
+      const c = Math.max(0, Math.floor(Number(item && map[item.id]) || 0));
+      if (!buckets.has(c)) buckets.set(c, []);
+      buckets.get(c).push(item);
+    });
+    const counts = [...buckets.keys()].sort((a, b) => a - b);
+    const out = [];
+    counts.forEach((c) => {
+      shuffleCopy(buckets.get(c)).forEach((item) => out.push(item));
+    });
+    return out;
   }
 
-  function summarizeKotobaSeen(pool, seenMap) {
+  function orderKotobaLeastSeen(pool, seenMap) {
+    const arr = Array.isArray(pool) ? pool : [];
+    const ed2 = arr.filter((w) => !isKotobaArchiveEd1(w));
+    const ed1 = arr.filter(isKotobaArchiveEd1);
+    return [...orderSeenLeastFirst(ed2, seenMap), ...orderSeenLeastFirst(ed1, seenMap)];
+  }
+
+  /**
+   * Ringkasan siklus ronde untuk sekumpulan item ber-counter.
+   * `round` naik otomatis saat semua item sudah muncul di ronde sebelumnya.
+   * `remainingInRound` = item yang belum muncul di ronde berjalan.
+   */
+  function summarizeSeenCounts(pool, seenMap) {
     const arr = Array.isArray(pool) ? pool : [];
     const map = seenMap && typeof seenMap === "object" ? seenMap : {};
+    if (arr.length === 0) {
+      return {
+        total: 0,
+        unseenCount: 0,
+        minSeen: 0,
+        maxSeen: 0,
+        round: 1,
+        remainingInRound: 0,
+        doneInRound: 0,
+        seenInRound: 0,
+        completedRounds: 0,
+        totalSeen: 0,
+        percentRound: 0
+      };
+    }
     let unseenCount = 0;
-    let minSeen = arr.length > 0 ? Infinity : 0;
+    let minSeen = Infinity;
     let maxSeen = 0;
-    arr.forEach((w) => {
-      const c = Math.max(0, Math.floor(Number(w && map[w.id]) || 0));
+    let totalSeen = 0;
+    const counts = arr.map((item) => {
+      const c = Math.max(0, Math.floor(Number(item && map[item.id]) || 0));
       if (c === 0) unseenCount += 1;
       if (c < minSeen) minSeen = c;
       if (c > maxSeen) maxSeen = c;
+      totalSeen += c;
+      return c;
     });
+    const remainingInRound = counts.filter((c) => c === minSeen).length;
+    const seenInRound = arr.length - remainingInRound;
     return {
       total: arr.length,
       unseenCount,
-      minSeen: minSeen === Infinity ? 0 : minSeen,
-      maxSeen
+      minSeen,
+      maxSeen,
+      round: minSeen + 1,
+      remainingInRound,
+      doneInRound: seenInRound,
+      seenInRound,
+      completedRounds: minSeen,
+      totalSeen,
+      percentRound: Math.round((seenInRound / arr.length) * 100)
     };
+  }
+
+  function summarizeKotobaSeen(pool, seenMap) {
+    return summarizeSeenCounts(pool, seenMap);
+  }
+
+  /**
+   * Peringatan terpusat untuk soal yang muncul ulang karena salah / hint / bantuan.
+   * Mengembalikan null bila soal bukan pengulangan.
+   */
+  function buildRepeatNotice(opts) {
+    const o = opts || {};
+    if (o.targetRetry) {
+      return {
+        tone: "amber",
+        label: "🎯 Target Ulang — perlu lulus bersih",
+        detail: "Kata ini sudah pernah salah atau memakai bantuan; jawab tanpa hint agar tuntas."
+      };
+    }
+    if (o.sessionRepeat) {
+      return {
+        tone: "amber",
+        label: "🔁 Sesi ulang soal salah",
+        detail: "Soal ini pernah kamu jawab salah. Ulangi sampai jawabannya tepat."
+      };
+    }
+    if (o.isRetry || o.requeued) {
+      if (o.retryReason === "hint") {
+        return {
+          tone: "amber",
+          label: "🔁 Diulang agar lulus bersih tanpa petunjuk",
+          detail: "Soal ini muncul lagi karena sebelumnya masih memakai petunjuk."
+        };
+      }
+      if (o.retryReason === "bridge") {
+        return {
+          tone: "amber",
+          label: "🔁 Diulang tanpa bantuan ABCD / blok kana",
+          detail: "Soal ini muncul lagi supaya kamu bisa menjawabnya tanpa bantuan."
+        };
+      }
+      if (o.retryReason === "wrong") {
+        return {
+          tone: "amber",
+          label: "🔁 Diulang karena jawaban sebelumnya belum tepat",
+          detail: "Jawab sekali lagi dengan tenang — soal ini disisipkan otomatis."
+        };
+      }
+      return {
+        tone: "amber",
+        label: "🔁 Soal diulang otomatis",
+        detail: "Soal ini disisipkan ulang agar hafalanmu lebih kuat."
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Menyusun tepat 4 opsi pilihan ganda (1 benar + 3 pengecoh) untuk kartu Kotoba aktif,
+   * menjaga agar tidak ada opsi duplikat dari sisi id, arti, maupun kana (kecuali fallback darurat).
+   */
+  function buildKotobaMcqOptions(card, sameBabPool, widerPool, opts) {
+    if (!card || !card.id) return { options: [], correctIdx: -1 };
+    const normArti = (w) => String((w && w.arti) || "").trim().toLowerCase();
+    const normKana = (w) => stripKotobaMeta(String((w && w.kana) || "")).replace(/\s+/g, "").trim().toLowerCase();
+    const allowEd1 = Boolean(opts && opts.allowEd1);
+    const same = Array.isArray(sameBabPool) ? sameBabPool : [];
+    const wider = Array.isArray(widerPool) ? widerPool : [];
+
+    const seenIds = new Set([card.id]);
+    const seenArti = new Set([normArti(card)]);
+    const seenKana = new Set([normKana(card)]);
+    const distractors = [];
+
+    const tryPick = (cand, { ignoreEd1 = false, relaxKana = false } = {}) => {
+      if (distractors.length >= 3) return;
+      if (!cand || !cand.id || !cand.kana || !cand.arti) return;
+      if (!ignoreEd1 && !allowEd1 && !isKotobaEd2(cand)) return;
+      const a = normArti(cand);
+      const k = normKana(cand);
+      if (seenIds.has(cand.id) || seenArti.has(a)) return;
+      if (!relaxKana && seenKana.has(k)) return;
+      seenIds.add(cand.id);
+      seenArti.add(a);
+      seenKana.add(k);
+      distractors.push(cand);
+    };
+
+    const combinedStrict = shuffleCopy(same).concat(shuffleCopy(wider));
+    for (const cand of combinedStrict) {
+      if (distractors.length >= 3) break;
+      tryPick(cand);
+    }
+    if (distractors.length < 3) {
+      const combinedAnyEd = shuffleCopy(same).concat(shuffleCopy(wider));
+      for (const cand of combinedAnyEd) {
+        if (distractors.length >= 3) break;
+        tryPick(cand, { ignoreEd1: true });
+      }
+    }
+    if (distractors.length < 3) {
+      const combinedRelaxed = shuffleCopy(same).concat(shuffleCopy(wider));
+      for (const cand of combinedRelaxed) {
+        if (distractors.length >= 3) break;
+        tryPick(cand, { ignoreEd1: true, relaxKana: true });
+      }
+    }
+
+    let four = shuffleCopy([card, ...distractors]);
+    let correctIdx = four.findIndex((x) => x && x.id === card.id);
+    if (correctIdx < 0) {
+      four = [card, ...distractors.slice(0, 3)];
+      correctIdx = 0;
+    }
+    return { options: four, correctIdx };
+  }
+
+  /**
+   * Memastikan susunan 4 opsi ABCD benar-benar milik kartu aktif saat ini dan bebas duplikat id.
+   */
+  function isKotobaMcqOptionsValidForCard(options, correctIdx, card) {
+    if (!card || !card.id) return false;
+    if (!Array.isArray(options) || options.length !== 4) return false;
+    if (!Number.isInteger(correctIdx) || correctIdx < 0 || correctIdx >= 4) return false;
+    const correctOpt = options[correctIdx];
+    if (!correctOpt || correctOpt.id !== card.id) return false;
+    const seen = new Set();
+    for (const opt of options) {
+      if (!opt || !opt.id || !opt.kana || !opt.arti) return false;
+      if (seen.has(opt.id)) return false;
+      seen.add(opt.id);
+    }
+    return true;
   }
 
   function sanitizeKotobaBatchSize(val) {
@@ -1738,8 +1909,13 @@
     kotobaEditionBadgeHtml,
     clampKotobaQuizCount,
     sanitizeKotobaRecallCount,
+    orderSeenLeastFirst,
     orderKotobaLeastSeen,
+    summarizeSeenCounts,
     summarizeKotobaSeen,
+    buildRepeatNotice,
+    buildKotobaMcqOptions,
+    isKotobaMcqOptionsValidForCard,
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     stripKotobaMeta,

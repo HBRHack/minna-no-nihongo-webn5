@@ -41,8 +41,13 @@
     kotobaEditionBadgeHtml,
     clampKotobaQuizCount,
     sanitizeKotobaRecallCount,
+    orderSeenLeastFirst,
     orderKotobaLeastSeen,
+    summarizeSeenCounts,
     summarizeKotobaSeen,
+    buildRepeatNotice,
+    buildKotobaMcqOptions,
+    isKotobaMcqOptionsValidForCard,
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     stripKotobaMeta,
@@ -193,25 +198,27 @@
   function pickSampleIndices(ch, mode) {
     const total = ch.questions.length;
     const allIndices = ch.questions.map((_, i) => i);
-    const seenSet = new Set(getSeenChapterIds(ch.num));
-    const unseen = allIndices.filter((i) => !seenSet.has(ch.questions[i].id));
-    const seen = allIndices.filter((i) => seenSet.has(ch.questions[i].id));
-    const mixedUnseen = fisherYates(unseen);
-    const mixedSeen = fisherYates(seen);
+    const seenMap = getSeenBankCounts(ch.num);
+    const unseenSet = new Set(ch.questions.filter((q) => !(Number(seenMap[q.id]) || 0)).map((q) => q.id));
+    // Rotasi wajib merata: counter terkecil dulu, ronde baru dibuka setelah semua soal keluar.
+    const orderedIds = orderSeenLeastFirst(ch.questions, seenMap).map((q) => q.id);
+    const idxById = new Map(ch.questions.map((q, i) => [q.id, i]));
+    const orderedIdx = orderedIds.map((id) => idxById.get(id)).filter((i) => i !== undefined);
+    const unseenIdx = orderedIdx.filter((i) => unseenSet.has(ch.questions[i].id));
 
     if (mode === "all") {
       return fisherYates(allIndices);
     }
     if (mode === "unseen") {
-      if (mixedUnseen.length > 0) return mixedUnseen.slice(0, Math.min(20, mixedUnseen.length));
-      return fisherYates(allIndices).slice(0, Math.min(total, ch.quizSampleMax || QUIZ_SAMPLE_MAX));
+      if (unseenIdx.length > 0) return unseenIdx.slice(0, Math.min(20, unseenIdx.length));
+      return orderedIdx.slice(0, Math.min(total, ch.quizSampleMax || QUIZ_SAMPLE_MAX));
     }
 
     const min = ch.quizSampleMin || QUIZ_SAMPLE_MIN;
     const max = ch.quizSampleMax || QUIZ_SAMPLE_MAX;
-    if (total <= min) return fisherYates(allIndices);
+    if (total <= min) return orderedIdx;
     const count = Math.min(total, min + Math.floor(Math.random() * (max - min + 1)));
-    return [...mixedUnseen, ...mixedSeen].slice(0, count);
+    return orderedIdx.slice(0, count);
   }
   const KANA_DATA = window.MNN_KANA_DATA || {
     hiraganaRows: [],
@@ -361,7 +368,8 @@
       kotoba: { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {} },
       finalExam: null,
       wrongBank: {},
-      seenBankIds: {}
+      seenBankIds: {},
+      seenBankCounts: {}
     };
     return typeof ensureExtendedProfileFields === "function" ? ensureExtendedProfileFields(prof) : prof;
   }
@@ -383,7 +391,7 @@
 
   function ensureProfileKotoba(p) {
     if (!p.kotoba || typeof p.kotoba !== "object") {
-      p.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {}, seenCounts: { quiz: {}, recall: {} } };
+      p.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {}, seenCounts: { quiz: {}, recall: {}, final: {} } };
     }
     if (!Array.isArray(p.kotoba.masteredIds)) p.kotoba.masteredIds = [];
     if (!Array.isArray(p.kotoba.reviewIds)) p.kotoba.reviewIds = [];
@@ -394,6 +402,7 @@
     if (!p.kotoba.seenCounts || typeof p.kotoba.seenCounts !== "object") p.kotoba.seenCounts = {};
     if (!p.kotoba.seenCounts.quiz || typeof p.kotoba.seenCounts.quiz !== "object") p.kotoba.seenCounts.quiz = {};
     if (!p.kotoba.seenCounts.recall || typeof p.kotoba.seenCounts.recall !== "object") p.kotoba.seenCounts.recall = {};
+    if (!p.kotoba.seenCounts.final || typeof p.kotoba.seenCounts.final !== "object") p.kotoba.seenCounts.final = {};
   }
 
   function loadProfileStore() {
@@ -410,6 +419,7 @@
             if (!p.refs) p.refs = {};
             if (!p.wrongBank) p.wrongBank = {};
             if (!p.seenBankIds || typeof p.seenBankIds !== "object") p.seenBankIds = {};
+            if (!p.seenBankCounts || typeof p.seenBankCounts !== "object") p.seenBankCounts = {};
             ensureProfileKotoba(p);
             if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(p);
             if (p.userMode !== "perbaikan" && p.userMode !== "teman") p.userMode = "teman";
@@ -570,6 +580,8 @@
     kotobaMcqOptions: [],
     kotobaMcqPicked: null,
     kotobaMcqCorrectIdx: 0,
+    kotobaRoundStart: 1,
+    kotobaRoundStartRemaining: 0,
     kotobaFinalKinds: [], // 'mcq' | 'recall'
     kotobaRecallInput: "",
     kotobaRecallAnswered: false,
@@ -1429,16 +1441,41 @@
     return Array.isArray(list) ? list : [];
   }
 
+  function ensureSeenBankCounts(prof) {
+    const p = prof || activeProfile();
+    if (!p.seenBankIds || typeof p.seenBankIds !== "object") p.seenBankIds = {};
+    if (!p.seenBankCounts || typeof p.seenBankCounts !== "object") p.seenBankCounts = {};
+    Object.keys(p.seenBankIds).forEach((bab) => {
+      if (p.seenBankCounts[bab] && typeof p.seenBankCounts[bab] === "object") return;
+      const ids = Array.isArray(p.seenBankIds[bab]) ? p.seenBankIds[bab] : [];
+      const map = {};
+      ids.forEach((id) => { if (id) map[id] = 1; });
+      p.seenBankCounts[bab] = map;
+    });
+    return p.seenBankCounts;
+  }
+
+  function getSeenBankCounts(babNum) {
+    const prof = activeProfile();
+    ensureSeenBankCounts(prof);
+    const map = prof.seenBankCounts[babNum];
+    if (map && typeof map === "object") return map;
+    prof.seenBankCounts[babNum] = {};
+    return prof.seenBankCounts[babNum];
+  }
+
   function markChapterQuestionSeen(ch, qId) {
     if (!ch || !ch.bankSize || ch.isFinalExam || ch.isKanaQuiz || ch.isRefQuiz) return;
     const prof = activeProfile();
     if (!prof.seenBankIds || typeof prof.seenBankIds !== "object") prof.seenBankIds = {};
+    const counts = getSeenBankCounts(ch.num);
+    counts[qId] = (Number(counts[qId]) || 0) + 1;
     const list = Array.isArray(prof.seenBankIds[ch.num]) ? [...prof.seenBankIds[ch.num]] : [];
     if (!list.includes(qId)) {
       list.push(qId);
       prof.seenBankIds[ch.num] = list;
-      persistProfiles();
     }
+    persistProfiles();
   }
 
   // Buang ID soal lama yang sudah tidak ada di bank baru (mis. b1_1 -> b1-01).
@@ -5530,21 +5567,36 @@
     const card = state.kotobaDeck[state.kotobaIdx];
     if (!card) return;
     const allowEd1 = state.kotobaMode !== "final" && Boolean(state.showEd1Archive);
-    const sameBab = (KOTOBA_BY_BAB[card.bab] || []).filter((w) => w.id !== card.id && w.arti !== card.arti && (allowEd1 || isKotobaEd2(w)));
-    const wider = getAllKotoba().filter((w) => w.id !== card.id && w.arti !== card.arti && (allowEd1 || isKotobaEd2(w)));
-    const distractors = [];
-    const seenArti = new Set([card.arti]);
-    for (const cand of shuffleCopy(sameBab).concat(shuffleCopy(wider))) {
-      if (distractors.length >= 3) break;
-      if (!seenArti.has(cand.arti)) {
-        seenArti.add(cand.arti);
-        distractors.push(cand);
-      }
-    }
-    const four = shuffleCopy([card, ...distractors]);
-    state.kotobaMcqOptions = four;
-    state.kotobaMcqCorrectIdx = four.findIndex((x) => x.id === card.id);
+    const sameBab = (KOTOBA_BY_BAB[card.bab] || []).filter((w) => w.id !== card.id && (allowEd1 || isKotobaEd2(w)));
+    const wider = getAllKotoba().filter((w) => w.id !== card.id && (allowEd1 || isKotobaEd2(w)));
+    const built = buildKotobaMcqOptions(card, sameBab, wider, { allowEd1 });
+    state.kotobaMcqOptions = built.options;
+    state.kotobaMcqCorrectIdx = built.correctIdx;
     state.kotobaMcqPicked = null;
+  }
+
+  function ensureKotobaMcqOptionsForCard(card) {
+    if (!card) return;
+    if (!isKotobaMcqOptionsValidForCard(state.kotobaMcqOptions, state.kotobaMcqCorrectIdx, card)) {
+      prepareKotobaMcqOptions();
+    }
+  }
+
+  function getKotobaRepeatNotice(card, opts) {
+    const o = opts || {};
+    return buildRepeatNotice({
+      isRetry: !!card._retry,
+      requeued: !!card._requeued,
+      retryReason: card._retryReason,
+      targetRetry: !!o.targetRetry,
+      sessionRepeat: !!o.sessionRepeat
+    });
+  }
+
+  function kotobaRepeatNoticeHtml(card, opts) {
+    const notice = getKotobaRepeatNotice(card, opts);
+    if (!notice) return "";
+    return `<span class="zone-pill zone-amber">${esc(notice.label)}</span><span class="kbd-hint">${esc(notice.detail)}</span>`;
   }
 
   function getActiveKotobaBatchSize(scope) {
@@ -5630,7 +5682,7 @@
         ...ed1.filter((w) => masteredSet.has(w.id))
       ];
     } else if (!state.kotobaIsWrongRetry) {
-      if ((state.kotobaMode === "quiz" || state.kotobaMode === "recall") && state.kotobaPreferRare) {
+      if ((state.kotobaMode === "quiz" || state.kotobaMode === "recall" || state.kotobaMode === "final") && state.kotobaPreferRare) {
         const seenMap = (prof.kotoba.seenCounts && prof.kotoba.seenCounts[state.kotobaMode]) || {};
         pool = orderKotobaLeastSeen(pool, seenMap);
       } else {
@@ -5639,6 +5691,12 @@
     }
 
     state.kotobaFullPool = pool;
+    if (state.kotobaMode !== "flip") {
+      const roundMap = (prof.kotoba.seenCounts && prof.kotoba.seenCounts[state.kotobaMode]) || {};
+      const roundInfo = summarizeSeenCounts(pool, roundMap);
+      state.kotobaRoundStart = roundInfo.round;
+      state.kotobaRoundStartRemaining = roundInfo.remainingInRound;
+    }
     state.kotobaBatchOffset = 0;
     state.kotobaFlippedMap = {};
     state.kotobaGridPage = 0;
@@ -5760,7 +5818,7 @@
     prof.kotoba.totalPlayed += 1;
 
     const isFinal = isKotobaFinalMode();
-    if (!isFinal && (state.kotobaMode === "quiz" || state.kotobaMode === "recall") && !card._retry) {
+    if ((state.kotobaMode === "quiz" || state.kotobaMode === "recall" || state.kotobaMode === "final") && !card._retry) {
       const modeKey = state.kotobaMode;
       const seenMap = prof.kotoba.seenCounts[modeKey] || (prof.kotoba.seenCounts[modeKey] = {});
       seenMap[card.id] = (Number(seenMap[card.id]) || 0) + 1;
@@ -5782,7 +5840,8 @@
       state.kotobaRetryState[key] = retryEval;
       if (retryEval.shouldRequeue) {
         const gap = 3 + Math.floor(Math.random() * 3);
-        const requeued = { ...card, _retry: true, _recallDir: dir };
+        const retryReason = !known ? (bridgeUsed ? "bridge" : "wrong") : (hintUsed ? "hint" : "retry");
+        const requeued = { ...card, _retry: true, _retryReason: retryReason, _recallDir: dir };
         if (!known && !bridgeUsed) {
           const consec = (state.kotobaConsecutiveWrong[key] || 0) + 1;
           state.kotobaConsecutiveWrong[key] = consec;
@@ -6076,6 +6135,12 @@
     const deck = state.kotobaDeck;
     const total = deck.length;
     const cur = deck[state.kotobaIdx];
+    const seenInfo = (state.kotobaMode === "quiz" || state.kotobaMode === "recall" || state.kotobaMode === "final")
+      ? summarizeKotobaSeen(state.kotobaFullPool || [], (prof.kotoba.seenCounts && prof.kotoba.seenCounts[state.kotobaMode]) || {})
+      : null;
+    const roundPillHtml = seenInfo
+      ? `<span class="zone-pill zone-neutral" title="Siklus wajib merata: semua kata muncul sebelum ronde berikutnya">🔁 Ronde ${seenInfo.round} · ${seenInfo.seenInRound}/${seenInfo.total} sudah keluar · sisa ${seenInfo.remainingInRound}</span>`
+      : "";
     const masteredSet = new Set(prof.kotoba.masteredIds);
     const activeMasteredCount = activeAllKotoba.filter((w) => masteredSet.has(w.id)).length;
     const isSingleBab = /^\d+$/.test(state.kotobaScope);
@@ -6186,6 +6251,7 @@
           <p class="result-msg">
             Benar/Hafal: <strong>${state.kotobaSessionKnown} kata</strong> · Salah/Ulang: <strong>${state.kotobaSessionReview} kata</strong> · Rekor Streak: <strong>🔥 ${prof.kotoba.bestStreak}</strong>
           </p>
+          ${seenInfo ? `<p class="result-msg" style="margin-top:4px;">🔁 Ronde ${seenInfo.round} · ${seenInfo.seenInRound}/${seenInfo.total} kata sudah keluar · Sisa ${seenInfo.remainingInRound}${seenInfo.completedRounds > 0 ? ` · ${seenInfo.completedRounds} ronde sudah tuntas — lanjut ronde ${seenInfo.round}` : ""}</p>` : ""}
           ${state.kotobaMode === "recall" ? `
             <p class="result-msg" style="margin-top:4px;">Kartu unik bersih: <strong>${state.kotobaSessionCleanIds.length}</strong> / ${state.kotobaSessionTouchedIds.length} · Percobaan termasuk retry: ${state.kotobaSessionKnown + state.kotobaSessionReview}</p>
           ` : ""}
@@ -6230,9 +6296,10 @@
         }
         const hintState = buildKotobaHintState(cur, state.kotobaRecallHintClicks);
         const retryInfo = state.kotobaRetryState[cur.id];
-        const retryBadge = (cur._retry || (retryInfo && retryInfo.needsRetry))
-          ? `<span class="zone-pill zone-amber">🔁 Target Ulang</span>`
-          : "";
+        const retryBadge = kotobaRepeatNoticeHtml(cur, {
+          targetRetry: !!(retryInfo && retryInfo.needsRetry && !cur._retry),
+          sessionRepeat: state.kotobaIsWrongRetry && !cur._retry
+        });
         const hintBadge = state.kotobaRecallHintUsed
           ? `<span class="zone-pill zone-amber">💡 Pernah Dibantu</span>`
           : "";
@@ -6334,6 +6401,7 @@
         stageHtml = `
           <div class="kotoba-hud">
             <span>Soal <strong>${state.kotobaIdx + 1}</strong> dari <strong>${total}</strong> (Bab ${cur.bab})</span>
+            ${roundPillHtml}
             <span class="streak-pill">🔥 Streak: ${state.kotobaStreak}</span>
           </div>
           <div class="progress-track" style="margin-top: 8px; margin-bottom: 14px;">
@@ -6380,13 +6448,18 @@
         `;
       } else {
         // MCQ or EMOJI GUESS
+        ensureKotobaMcqOptionsForCard(cur);
         const isEmojiMode = qKind === "emoji" && !!cur.emoji;
         const askJp = !isEmojiMode && state.kotobaDir !== "id2jp";
         const answered = state.kotobaMcqPicked !== null;
         const isRight = answered && state.kotobaMcqPicked === state.kotobaMcqCorrectIdx;
+        const repeatNoticeHtml = kotobaRepeatNoticeHtml(cur, {
+          sessionRepeat: state.kotobaIsWrongRetry && !cur._retry
+        });
         stageHtml = `
           <div class="kotoba-hud">
             <span>Soal <strong>${state.kotobaIdx + 1}</strong> dari <strong>${total}</strong> (Bab ${cur.bab})</span>
+            ${roundPillHtml}
             <span class="streak-pill">🔥 Streak: ${state.kotobaStreak}</span>
           </div>
           <div class="progress-track" style="margin-top: 8px; margin-bottom: 14px;">
@@ -6398,6 +6471,7 @@
               <span class="quiz-type-badge">${isEmojiMode ? `😀 Tebak dari Emot · Bab ${cur.bab}` : `${state.kotobaMode === "final" ? "🏆 Kuis Akhir Kotoba" : "⚡ Kuis Kotoba"} · Bab ${cur.bab}`}${kotobaEditionBadgeHtml(cur)}</span>
               ${askJp || isEmojiMode ? ttsBtnHtml(cur.kana) : ""}
             </div>
+            ${repeatNoticeHtml ? `<div class="kotoba-recall-badges kotoba-repeat-notice">${repeatNoticeHtml}</div>` : ""}
 
             ${isEmojiMode ? `
               <div class="fc-quiz-emoji" aria-hidden="true">${cur.emoji}</div>
@@ -6456,9 +6530,6 @@
     }
 
     const babTuntasCnt = ALL_CHAPTERS.filter((c) => prof.kotoba.chapterScores[c.num] && prof.kotoba.chapterScores[c.num].bestPct >= 80).length;
-    const seenInfo = (state.kotobaMode === "quiz" || state.kotobaMode === "recall")
-      ? summarizeKotobaSeen(state.kotobaFullPool || [], (prof.kotoba.seenCounts && prof.kotoba.seenCounts[state.kotobaMode]) || {})
-      : null;
 
     ws.innerHTML = `
       <section class="chapter-header ${romajiOffCls}">
@@ -6574,12 +6645,12 @@
               </div>
             </div>
 
-            ${(state.kotobaMode === "quiz" || state.kotobaMode === "recall") && seenInfo ? `
+            ${(state.kotobaMode === "quiz" || state.kotobaMode === "recall" || state.kotobaMode === "final") && seenInfo ? `
               <div class="kotoba-setting-group">
-                <span class="kotoba-setting-label">Target Soal Jarang Keluar · Belum keluar: ${seenInfo.unseenCount}/${seenInfo.total}</span>
+                <span class="kotoba-setting-label">🔁 Ronde ${seenInfo.round} · Sudah keluar ${seenInfo.seenInRound}/${seenInfo.total} · Sisa ${seenInfo.remainingInRound} (belum pernah keluar: ${seenInfo.unseenCount})</span>
                 <div class="kotoba-setting-pills">
                   <button type="button" class="filter-chip ${state.kotobaPreferRare ? "is-active" : ""}" id="btnKotobaPreferRare" title="Prioritaskan kata yang paling jarang atau belum pernah keluar di mode ini">🎯 Jarang Keluar: ${state.kotobaPreferRare ? "ON" : "OFF"}</button>
-                  ${seenInfo.unseenCount < seenInfo.total ? `<button type="button" class="filter-chip" id="btnKotobaResetSeen" title="Reset hitungan keluar untuk dek & mode ini">🔄 Reset Riwayat Keluar</button>` : ""}
+                  ${seenInfo.totalSeen > 0 ? `<button type="button" class="filter-chip" id="btnKotobaResetSeen" title="Reset hitungan keluar untuk dek & mode ini">🔄 Reset Riwayat Keluar</button>` : ""}
                 </div>
               </div>
             ` : ""}
@@ -6705,7 +6776,7 @@
         const p = activeProfile();
         ensureProfileKotoba(p);
         const modeKey = state.kotobaMode;
-        if (modeKey === "quiz" || modeKey === "recall") {
+        if (modeKey === "quiz" || modeKey === "recall" || modeKey === "final") {
           const seenMap = p.kotoba.seenCounts[modeKey] || {};
           (state.kotobaFullPool || []).forEach((w) => {
             if (w && w.id) delete seenMap[w.id];
@@ -8296,6 +8367,7 @@
         </div>
 
         ${simStripHtml}
+        ${s.isWrongRetry ? `<div class="kotoba-recall-badges kotoba-repeat-notice" style="margin-bottom:10px;"><span class="zone-pill zone-amber">🔁 Sesi ulang soal salah</span><span class="kbd-hint">Soal-soal ini diambil dari jawaban yang pernah salah di tes sebelumnya.</span></div>` : ""}
 
         <div class="quiz-progress-head">
           <span>Soal ${s.step + 1} dari ${total} ${q.bab ? `(Bab ${q.bab})` : ""}</span>
@@ -8308,6 +8380,7 @@
         <div class="quiz-card">
           <div class="quiz-tag-row">
             <span class="quiz-type-badge">${formatJpHtml(q.badge || `Bab ${q.bab || ""}`)}</span>
+            ${s.isWrongRetry ? `<span class="zone-pill zone-amber">🔁 Diulang dari daftar salah</span>` : ""}
             <button type="button" class="link-btn" id="btnPeekCheat">${q.bab ? `Intip Rumus Cepat Bab ${q.bab}` : "Intip Master Rumus Cepat"}</button>
           </div>
 
@@ -8547,15 +8620,23 @@
       const seenSet = new Set(getSeenChapterIds(ch.num));
       const seenCount = ch.questions.filter((q) => seenSet.has(q.id)).length;
       const unseenCount = ch.questions.length - seenCount;
+      const bankRound = summarizeSeenCounts(ch.questions, getSeenBankCounts(ch.num));
       bankDrillHtml = `
-        <span class="zone-pill ${unseenCount === 0 ? "zone-green" : "zone-neutral"}" id="bankSeenBadge">
-          ${unseenCount === 0 ? `✓ ${seenCount}/${ch.questions.length} Terkuras!` : `Riwayat: ${seenCount}/${ch.questions.length} dikerjakan`}
+        <span class="zone-pill ${unseenCount === 0 ? "zone-green" : "zone-neutral"}" id="bankSeenBadge" title="Rotasi wajib merata: semua soal keluar dulu sebelum ronde berikutnya">
+          🔁 Ronde ${bankRound.round} · ${bankRound.seenInRound}/${bankRound.total} keluar · sisa ${bankRound.remainingInRound}
         </span>
         ${unseenCount > 0 ? `<button type="button" class="filter-chip" id="btnDrillUnseen">🎯 Kuras Soal Baru (${unseenCount} sisa)</button>` : ""}
         <button type="button" class="filter-chip ${total === ch.questions.length ? "is-active" : ""}" id="btnDrillAll50">📚 Semua ${ch.questions.length} Soal (Acak)</button>
         ${seenCount > 0 ? `<button type="button" class="filter-chip" id="btnResetSeenBank">🔄 Reset Riwayat</button>` : ""}
       `;
     }
+
+    const retryBannerHtml = state.quizIsWrongRetry ? `
+      <div class="kotoba-recall-badges kotoba-repeat-notice" style="margin-bottom:10px;">
+        <span class="zone-pill zone-amber">🔁 Sesi ulang soal salah</span>
+        <span class="kbd-hint">Soal-soal ini berasal dari daftar yang pernah kamu lewatkan.</span>
+      </div>
+    ` : "";
 
     const topBarHtml = `
       <div class="quiz-mode-bar">
@@ -8726,6 +8807,7 @@
     body.innerHTML = `
       <div class="quiz-shell">
         ${topBarHtml}
+        ${retryBannerHtml}
 
         <div class="quiz-progress-head">
           <span>Soal ${state.currentStep + 1} dari ${total}</span>
@@ -8738,6 +8820,7 @@
         <div class="quiz-card">
           <div class="quiz-tag-row">
             <span class="quiz-type-badge">${formatJpHtml(q.badge)}${q.archiveEd1 ? `<span class="kotoba-ed-pill is-ed1">Arsip Ed. 1 · Penambah Kosakata</span>` : ""}</span>
+            ${state.quizIsWrongRetry ? `<span class="zone-pill zone-amber">🔁 Diulang dari daftar salah</span>` : ""}
             <button type="button" class="link-btn" id="btnPeekCheat">${esc(peekText)}</button>
           </div>
 
@@ -8851,6 +8934,7 @@
         btnResetSeen.addEventListener("click", () => {
           const prof = activeProfile();
           if (prof.seenBankIds) delete prof.seenBankIds[ch.num];
+          if (prof.seenBankCounts) delete prof.seenBankCounts[ch.num];
           persistProfiles();
           const idxs = pickSampleIndices(ch);
           resetQuiz(idxs, `${idxs.length} Soal Acak dari Bank ${ch.bankSize} Bab ${ch.num}`, false);
@@ -9537,7 +9621,7 @@
         cur.chapters = {};
         cur.kana = {};
         cur.refs = {};
-        cur.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {}, seenCounts: { quiz: {}, recall: {} } };
+        cur.kotoba = { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {}, seenCounts: { quiz: {}, recall: {}, final: {} } };
         cur.finalExam = null;
         cur.wrongBank = {};
         cur.seenBankIds = {};

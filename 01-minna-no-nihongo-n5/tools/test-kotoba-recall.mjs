@@ -268,14 +268,28 @@ check("orderKotobaLeastSeen memprioritaskan kata jarang/belum keluar & menjaga E
   assert.deepEqual([...ordered.map((x) => x.id)], ["b", "c", "a", "d"]);
 });
 
-check("summarizeKotobaSeen menghitung total, unseenCount, minSeen, maxSeen dengan akurat", () => {
+check("summarizeKotobaSeen menghitung total, unseenCount, minSeen, maxSeen, dan ronde dengan akurat", () => {
   const pool = [{ id: "k1" }, { id: "k2" }, { id: "k3" }, { id: "k4" }];
   const s0 = S.summarizeKotobaSeen(pool, {});
-  assert.deepEqual({ ...s0 }, { total: 4, unseenCount: 4, minSeen: 0, maxSeen: 0 });
+  assert.deepEqual(
+    { total: s0.total, unseenCount: s0.unseenCount, minSeen: s0.minSeen, maxSeen: s0.maxSeen, round: s0.round, remainingInRound: s0.remainingInRound, seenInRound: s0.seenInRound },
+    { total: 4, unseenCount: 4, minSeen: 0, maxSeen: 0, round: 1, remainingInRound: 4, seenInRound: 0 }
+  );
   const s1 = S.summarizeKotobaSeen(pool, { k1: 2, k3: 1 });
-  assert.deepEqual({ ...s1 }, { total: 4, unseenCount: 2, minSeen: 0, maxSeen: 2 });
+  assert.deepEqual(
+    { total: s1.total, unseenCount: s1.unseenCount, minSeen: s1.minSeen, maxSeen: s1.maxSeen, round: s1.round, remainingInRound: s1.remainingInRound, seenInRound: s1.seenInRound },
+    { total: 4, unseenCount: 2, minSeen: 0, maxSeen: 2, round: 1, remainingInRound: 2, seenInRound: 2 }
+  );
   const s2 = S.summarizeKotobaSeen(pool, { k1: 2, k2: 1, k3: 4, k4: 3 });
-  assert.deepEqual({ ...s2 }, { total: 4, unseenCount: 0, minSeen: 1, maxSeen: 4 });
+  assert.deepEqual(
+    { total: s2.total, unseenCount: s2.unseenCount, minSeen: s2.minSeen, maxSeen: s2.maxSeen, round: s2.round, remainingInRound: s2.remainingInRound, seenInRound: s2.seenInRound },
+    { total: 4, unseenCount: 0, minSeen: 1, maxSeen: 4, round: 2, remainingInRound: 1, seenInRound: 3 }
+  );
+  const s3 = S.summarizeKotobaSeen(pool, { k1: 1, k2: 1, k3: 1, k4: 1 });
+  assert.equal(s3.round, 2);
+  assert.equal(s3.completedRounds, 1);
+  assert.equal(s3.remainingInRound, 4);
+  assert.equal(s3.seenInRound, 0);
 });
 
 console.log(`\n${passed} cek lulus.`);
