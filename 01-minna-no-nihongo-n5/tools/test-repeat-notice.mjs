@@ -95,12 +95,20 @@ check("summarizeSeenCounts: ronde 1 sisa penuh → ronde 2 sisa penuh setelah tu
 });
 
 check("shared-core mengekspor helper yang dipakai desktop & mobile", () => {
-  ["orderSeenLeastFirst", "summarizeSeenCounts", "buildRepeatNotice", "buildKotobaMcqOptions", "isKotobaMcqOptionsValidForCard"].forEach((name) => {
+  [
+    "orderSeenLeastFirst",
+    "summarizeSeenCounts",
+    "buildRepeatNotice",
+    "buildKotobaMcqOptions",
+    "isKotobaMcqOptionsValidForCard",
+    "getKotobaRecallBabStatus",
+    "summarizeKotobaRecallAchievements"
+  ].forEach((name) => {
     assert.equal(typeof S[name], "function", `${name} harus diekspor`);
   });
 });
 
-check("app.js & mobile.js memakai builder shared-core dan tidak lagi memfilter duplikat manual", () => {
+check("app.js & mobile.js memakai builder shared-core, guard ABCD bridge, & memperbaiki semua bug logika", () => {
   const app = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
   const mobile = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
   assert.match(app, /buildKotobaMcqOptions\(card/);
@@ -109,16 +117,111 @@ check("app.js & mobile.js memakai builder shared-core dan tidak lagi memfilter d
   assert.match(mobile, /isKotobaMcqOptionsValidForCard/);
   assert.match(app, /seenBankCounts/);
   assert.match(mobile, /seenBankCounts/);
+
+  // 1. Recall ABCD bridge tidak boleh pakai !optionIds.includes(cur.id) lagi
+  assert.doesNotMatch(app, /optionIds\.includes\(cur\.id\)/);
+  assert.doesNotMatch(mobile, /optionIds\.includes\(cur\.id\)/);
+
+  // 2. Di mobile MCQ, ensureKotobaMcqOptionsForCard(cur) harus dipanggil sebelum membaca answered
+  const mMcqBlock = mobile.slice(mobile.indexOf("ensureKotobaMcqOptionsForCard(cur);"));
+  assert.ok(mobile.indexOf("ensureKotobaMcqOptionsForCard(cur);") < mobile.lastIndexOf("const answered = state.kotobaMcqPicked !== null;"));
+  assert.ok(mMcqBlock.length > 0);
+
+  // 3. retryReason bridge harus dicek sebelum !known
+  assert.match(app, /const retryReason = bridgeUsed \? "bridge" :/);
+  assert.match(mobile, /const retryReason = bridgeUsed \? "bridge" :/);
+
+  // 4. Wrong retry tidak boleh menambah seenCounts / seenBankCounts; reset & import harus mencakup seenBankCounts
+  assert.match(app, /if \(state\.quizIsWrongRetry\) return;/);
+  assert.match(app, /!card\._retry && !state\.kotobaIsWrongRetry/);
+  assert.match(mobile, /!card\._retry && !state\.kotobaIsWrongRetry/);
+  assert.match(app, /cur\.seenBankCounts = \{\};/);
+  assert.match(app, /imported\.seenBankCounts/);
+  assert.match(mobile, /imp\.seenBankCounts/);
+
+  // 5. Kana Town guard menyertakan includes(qObj.answerVal)
+  assert.match(app, /!state\.townMcqOpts\.includes\(qObj\.answerVal\)/);
+  assert.match(mobile, /!state\.townMcqOpts\.includes\(qObj\.answerVal\)/);
+
+  // 6. Toggle Auto-Retry ada di mode quiz dan Recall terpisah ke recallMasteredIds / recallChapterScores
+  assert.match(app, /recallMasteredIds/);
+  assert.match(app, /recallChapterScores/);
+  assert.match(mobile, /recallMasteredIds/);
+  assert.match(mobile, /recallChapterScores/);
 });
 
-check("versi cache PWA konsisten: sw.js = ASSET_VERSION, dan tidak ada v57 tersisa", () => {
+check("summarizeKotobaRecallAchievements & getKotobaRecallBabStatus terpisah total dari ABCD", () => {
+  const ed2All = all.filter(S.isKotobaEd2);
+  const byBab = {};
+  for (let b = 1; b <= 25; b += 1) {
+    byBab[b] = ed2All.filter((w) => w.bab === b);
+  }
+
+  // Profil dengan ABCD 100% penuh tetapi Isian masih 0 -> harus tetap 0 achievement Isian!
+  const abcdOnlyProf = {
+    masteredIds: ed2All.map((w) => w.id),
+    chapterScores: Object.fromEntries(Array.from({ length: 25 }, (_, i) => [i + 1, { correct: 10, total: 10, bestPct: 100, attempts: 1 }])),
+    bestStreak: 99,
+    recallMasteredIds: [],
+    recallChapterScores: {},
+    recallBestStreak: 0,
+    recallTotalClean: 0
+  };
+  const zeroRecall = S.summarizeKotobaRecallAchievements(abcdOnlyProf, ed2All, byBab);
+  assert.equal(zeroRecall.masteredCount, 0);
+  assert.equal(zeroRecall.babTuntasCount, 0);
+  assert.equal(zeroRecall.unlockedCount, 0);
+  assert.deepEqual([...zeroRecall.unlockedIds], []);
+  assert.equal(S.getKotobaRecallBabStatus(1, abcdOnlyProf, byBab[1]).isTuntas, false);
+
+  // Lulus ketik 1 kata + tuntas 1 bab (85%) -> unlock recall_first_clean & recall_first_bab
+  const step1Prof = {
+    ...abcdOnlyProf,
+    recallMasteredIds: [ed2All[0].id],
+    recallChapterScores: { 1: { correct: 17, total: 20, bestPct: 85, attempts: 1 } },
+    recallBestStreak: 1,
+    recallTotalClean: 1
+  };
+  const step1 = S.summarizeKotobaRecallAchievements(step1Prof, ed2All, byBab);
+  assert.equal(step1.masteredCount, 1);
+  assert.equal(step1.babTuntasCount, 1);
+  assert.deepEqual([...step1.unlockedIds].sort(), ["recall_first_bab", "recall_first_clean"]);
+
+  // Lulus ketik 300 kata, 5 bab tuntas + 1 bab 100% -> unlock 7 dari 8 achievement
+  const midProf = {
+    ...abcdOnlyProf,
+    recallMasteredIds: ed2All.slice(0, 300).map((w) => w.id),
+    recallChapterScores: {
+      1: { bestPct: 100 },
+      2: { bestPct: 85 },
+      3: { bestPct: 90 },
+      4: { bestPct: 80 },
+      5: { bestPct: 82 }
+    }
+  };
+  const mid = S.summarizeKotobaRecallAchievements(midProf, ed2All, byBab);
+  assert.equal(mid.unlockedCount, 7);
+  assert.equal(mid.unlockedIds.includes("recall_all_25_bab"), false);
+
+  // Semua 25 bab tuntas -> 8/8 achievement terbuka!
+  const fullProf = {
+    ...midProf,
+    recallChapterScores: Object.fromEntries(Array.from({ length: 25 }, (_, i) => [i + 1, { bestPct: i === 0 ? 100 : 85 }]))
+  };
+  const full = S.summarizeKotobaRecallAchievements(fullProf, ed2All, byBab);
+  assert.equal(full.babTuntasCount, 25);
+  assert.equal(full.unlockedCount, 8);
+});
+
+check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v59), dan tidak ada v57/v58 tersisa", () => {
   const sw = fs.readFileSync(new URL("../web/sw.js", import.meta.url), "utf8");
   const swVersion = (sw.match(/CACHE_VERSION = "([^"]+)"/) || [])[1];
   assert.equal(swVersion, S.ASSET_VERSION);
+  assert.equal(S.ASSET_VERSION, "20261213-v59");
   const files = ["../web/index.html", "../web/mobile/index.html", "../web/mobile/mobile.js", "../web/sw.js"];
   files.forEach((rel) => {
     const text = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
-    assert.doesNotMatch(text, /20261207-v57/, `${rel} masih memakai versi lama`);
+    assert.doesNotMatch(text, /20261207-v57|20261208-v58/, `${rel} masih memakai versi lama`);
   });
 });
 

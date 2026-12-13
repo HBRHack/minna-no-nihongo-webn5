@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261208-v58";
+  const ASSET_VERSION = "20261213-v59";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -716,6 +716,131 @@
       seen.add(opt.id);
     }
     return true;
+  }
+
+  /**
+   * Status ketuntasan Kotoba Bab khusus mode Isian (Tes Hafalan Ketik).
+   * Terpisah total dari status ABCD/Flip agar hafal pilihan ganda tidak otomatis menuntaskan Isian.
+   */
+  function getKotobaRecallBabStatus(babNum, kotobaProf, babEd2Cards) {
+    const bab = Number(babNum) || 0;
+    const prof = kotobaProf && typeof kotobaProf === "object" ? kotobaProf : {};
+    const recallMasteredSet = new Set(Array.isArray(prof.recallMasteredIds) ? prof.recallMasteredIds : []);
+    const score = (prof.recallChapterScores && typeof prof.recallChapterScores === "object")
+      ? (prof.recallChapterScores[bab] || prof.recallChapterScores[String(bab)] || null)
+      : null;
+    const list = Array.isArray(babEd2Cards) ? babEd2Cards : [];
+    const totalInBab = list.length;
+    const masteredInBab = list.filter((w) => w && recallMasteredSet.has(w.id)).length;
+    const isTuntas = (totalInBab > 0 && masteredInBab === totalInBab) || Boolean(score && score.bestPct >= 80);
+    const isPerfect = Boolean(score && score.bestPct === 100);
+    return { bab, score, masteredInBab, totalInBab, isTuntas, isPerfect };
+  }
+
+  /**
+   * Rekap pencapaian & 8 achievement khusus Kotoba Isian (terpisah dari ABCD).
+   */
+  function summarizeKotobaRecallAchievements(kotobaProf, allEd2Cards, byBabMap) {
+    const prof = kotobaProf && typeof kotobaProf === "object" ? kotobaProf : {};
+    const ed2 = Array.isArray(allEd2Cards) ? allEd2Cards : [];
+    const rSet = new Set(Array.isArray(prof.recallMasteredIds) ? prof.recallMasteredIds : []);
+    const masteredCount = ed2.filter((w) => w && rSet.has(w.id)).length;
+    const totalCards = ed2.length;
+    const masteredPct = totalCards > 0 ? Math.round((masteredCount / totalCards) * 100) : 0;
+
+    let babTuntasCount = 0;
+    let babPerfectCount = 0;
+    const map = byBabMap && typeof byBabMap === "object" ? byBabMap : {};
+    for (let b = 1; b <= 25; b += 1) {
+      const st = getKotobaRecallBabStatus(b, prof, map[b] || map[String(b)] || []);
+      if (st.isTuntas) babTuntasCount += 1;
+      if (st.isPerfect) babPerfectCount += 1;
+    }
+
+    const bestStreak = Math.max(0, Math.floor(Number(prof.recallBestStreak) || 0));
+    const totalClean = Math.max(0, Math.floor(Number(prof.recallTotalClean) || 0));
+
+    const achievements = [
+      {
+        id: "recall_first_clean",
+        icon: "✍️",
+        title: "Langkah Pertama Isian",
+        desc: "Lulus bersih 1 kata di Tes Hafalan Ketik tanpa hint/ABCD",
+        unlocked: masteredCount >= 1,
+        progressText: `${Math.min(masteredCount, 1)}/1 kata`
+      },
+      {
+        id: "recall_25_words",
+        icon: "📝",
+        title: "Penghafal Aktif 25",
+        desc: "Hafal ketik 25 kata Ed. 2 tanpa bantuan",
+        unlocked: masteredCount >= 25,
+        progressText: `${Math.min(masteredCount, 25)}/25 kata`
+      },
+      {
+        id: "recall_100_words",
+        icon: "🔥",
+        title: "Memori Baja 100",
+        desc: "Hafal ketik 100 kata Ed. 2 tanpa bantuan",
+        unlocked: masteredCount >= 100,
+        progressText: `${Math.min(masteredCount, 100)}/100 kata`
+      },
+      {
+        id: "recall_300_words",
+        icon: "⚡",
+        title: "Kamus Berjalan 300",
+        desc: "Hafal ketik 300 kata Ed. 2 tanpa bantuan",
+        unlocked: masteredCount >= 300,
+        progressText: `${Math.min(masteredCount, 300)}/300 kata`
+      },
+      {
+        id: "recall_first_bab",
+        icon: "🏅",
+        title: "Tuntas 1 Bab Isian",
+        desc: "Raih ≥80% atau kuasai penuh 1 Bab di mode Isian",
+        unlocked: babTuntasCount >= 1,
+        progressText: `${Math.min(babTuntasCount, 1)}/1 bab`
+      },
+      {
+        id: "recall_5_bab",
+        icon: "🥈",
+        title: "Pejuang 5 Bab Isian",
+        desc: "Tuntaskan 5 Bab di mode Isian (≥80%)",
+        unlocked: babTuntasCount >= 5,
+        progressText: `${Math.min(babTuntasCount, 5)}/5 bab`
+      },
+      {
+        id: "recall_perfect_bab",
+        icon: "💯",
+        title: "Perfeksionis Isian",
+        desc: "Raih skor 100% pada Tes Isian satu Bab",
+        unlocked: babPerfectCount >= 1,
+        progressText: `${Math.min(babPerfectCount, 1)}/1 bab`
+      },
+      {
+        id: "recall_all_25_bab",
+        icon: "👑",
+        title: "Master Ketik N5 (25/25)",
+        desc: "Tuntaskan Tes Isian di seluruh 25 Bab N5",
+        unlocked: babTuntasCount >= 25,
+        progressText: `${Math.min(babTuntasCount, 25)}/25 bab`
+      }
+    ];
+
+    const unlockedIds = achievements.filter((a) => a.unlocked).map((a) => a.id);
+    return {
+      masteredCount,
+      totalCards,
+      masteredPct,
+      babTuntasCount,
+      babPerfectCount,
+      bestStreak,
+      totalClean,
+      achievements,
+      unlockedIds,
+      unlockedCount: unlockedIds.length,
+      totalAchievements: achievements.length
+    };
   }
 
   function sanitizeKotobaBatchSize(val) {
@@ -1916,6 +2041,8 @@
     buildRepeatNotice,
     buildKotobaMcqOptions,
     isKotobaMcqOptionsValidForCard,
+    getKotobaRecallBabStatus,
+    summarizeKotobaRecallAchievements,
     sanitizeKotobaBatchSize,
     sanitizeKotobaBatchByScope,
     stripKotobaMeta,
