@@ -222,6 +222,454 @@
           "Benar: sesuai dengan kedua pernyataan Bu Sato mengenai penggunaan だけ pada hari Minggu."
         ]
       }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Perlengkapan Kantor, Durasi Pengiriman, & Jadwal Kerja",
+        grammarFocus: "Bilangan (～つ・～人・～枚・～台・～回), durasi (～時間・～週間・～か月), どのくらいかかりますか, ～だけ",
+        questions: [
+          {
+            id: "ch11_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Di kantor pos, seorang staf perusahaan mengirim dokumen dan kartu pos untuk kantor cabang.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。この 封筒[ふうとう]を 速達[そくたつ]で お願[ねが]いします。全部[ぜんぶ]で 3枚[まい] あります。",
+                id: "Permisi. Tolong kirim amplop ini dengan pos kilat. Semuanya ada 3 lembar."
+              },
+              {
+                speaker: "郵便局[ゆうびんきょく]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "はい、速達[そくたつ]が 3枚[まい]ですね。",
+                id: "Baik, pos kilat 3 lembar ya."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "あ、すみません。1枚[まい]は きのう 出[だ]しましたから、2枚[まい]だけ お願[ねが]いします。それから、80円[えん]の 切手[きって]を 5枚[まい]と 絵[え]はがきを 四[よっ]つ ください。",
+                id: "Oh, maaf. 1 lembar sudah dikirim kemarin, jadi tolong 2 lembar saja. Lalu, tolong 5 lembar prangko 80 yen dan 4 buah kartu pos bergambar."
+              },
+              {
+                speaker: "郵便局[ゆうびんきょく]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "かしこまりました。速達[そくたつ]が 2枚[まい]、80円[えん]の 切手[きって]が 5枚[まい]、絵[え]はがきが 四[よっ]つですね。",
+                id: "Baik, dimengerti. Pos kilat 2 lembar, prangko 80 yen 5 lembar, dan kartu pos bergambar 4 buah ya."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は 郵便局[ゆうびんきょく]で 何[なに]を お願[ねが]いしましたか。",
+            promptId: "Apa yang dipesan oleh laki-laki tersebut di kantor pos?",
+            options: [
+              "速達[そくたつ]を 2枚[まい]と 80円[えん]の 切手[きって]を 5枚[まい]と 絵[え]はがきを 四[よっ]つ",
+              "速達[そくたつ]を 3枚[まい]と 80円[えん]の 切手[きって]を 5枚[まい]と 絵[え]はがきを 四[よっ]つ",
+              "速達[そくたつ]を 2枚[まい]と 80円[えん]の 切手[きって]を 4枚[まい]と 絵[え]はがきを 五[いつ]つ",
+              "速達[そくたつ]を 2枚[まい]と 80円[えん]の 切手[きって]だけ"
+            ],
+            optionsId: [
+              "Pos kilat 2 lembar, prangko 80 yen 5 lembar, dan kartu pos bergambar 4 buah",
+              "Pos kilat 3 lembar, prangko 80 yen 5 lembar, dan kartu pos bergambar 4 buah",
+              "Pos kilat 2 lembar, prangko 80 yen 4 lembar, dan kartu pos bergambar 5 buah",
+              "Hanya pos kilat 2 lembar dan prangko 80 yen"
+            ],
+            answer: 0,
+            quickAnswer: "Konfirmasi akhir petugas: 速達 2枚 (2 lembar), 80円切手 5枚 (5 lembar), 絵はがき 四つ (4 buah).",
+            explain: "Laki-laki awalnya menyebut 3 lembar pos kilat (3枚), tetapi langsung mengoreksinya menjadi 2枚だけ karena 1 lembar sudah dikirim kemarin, lalu memesan 5 lembar prangko 80 yen dan 4 buah kartu pos bergambar.",
+            optionExplains: [
+              "Benar: sesuai konfirmasi final petugas di akhir dialog.",
+              "Salah: 3 lembar adalah jumlah awal sebelum dikoreksi menjadi 2枚だけ.",
+              "Salah: jumlah prangko dan kartu pos tertukar (seharusnya prangko 5枚, kartu pos 四つ).",
+              "Salah: melupakan 4 buah kartu pos bergambar yang juga dibeli."
+            ]
+          },
+          {
+            id: "ch11_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua rekan kantor membahas waktu tempuh perjalanan dinas dari Tokyo ke kantor cabang Nagoya.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "鈴木[すずき]さん、東京[とうきょう]から 名古屋[なごや]の 会社[かいしゃ]まで どのくらい かかりますか。",
+                id: "Pak Suzuki, dari Tokyo sampai perusahaan di Nagoya memakan waktu berapa lama?"
+              },
+              {
+                speaker: "鈴木[すずき]",
+                gender: "male",
+                slot: 1,
+                jp: "新幹線[しんかんせん]で 名古屋駅[なごやえき]まで 1時間[じかん]40分[ぷん]ぐらい かかります。",
+                id: "Naik shinkansen sampai Stasiun Nagoya memakan waktu sekitar 1 jam 40 menit."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "駅[えき]から 会社[かいしゃ]までは どうですか。",
+                id: "Dari stasiun sampai perusahaan bagaimana?"
+              },
+              {
+                speaker: "鈴木[すずき]",
+                gender: "male",
+                slot: 1,
+                jp: "タクシーで 15分[ふん]ぐらいです。バスは 6時間[じかん]ぐらい かかりますが、新幹線[しんかんせん]は 速[はや]いですよ。",
+                id: "Naik taksi sekitar 15 menit. Bus sekitar 6 jam, tapi shinkansen cepat lho."
+              }
+            ],
+            prompt: "新幹線[しんかんせん]と タクシーで 東京[とうきょう]から 名古屋[なごや]の 会社[かいしゃ]まで どのくらい かかりますか。",
+            promptId: "Berapa lama waktu tempuh dari Tokyo sampai perusahaan di Nagoya naik shinkansen dan taksi?",
+            options: [
+              "1時間[じかん]40分[ぷん]ぐらいです。",
+              "1時間[じかん]55分[ふん]ぐらいです。",
+              "2時間[じかん]15分[ふん]ぐらいです。",
+              "6時間[じかん]15分[ふん]ぐらいです。"
+            ],
+            optionsId: [
+              "Sekitar 1 jam 40 menit.",
+              "Sekitar 1 jam 55 menit.",
+              "Sekitar 2 jam 15 menit.",
+              "Sekitar 6 jam 15 menit."
+            ],
+            answer: 1,
+            quickAnswer: "Shinkansen 1時間40分 + taksi 15分 = sekitar 1時間55分.",
+            explain: "Waktu tempuh shinkansen dari Tokyo ke Stasiun Nagoya adalah 1 jam 40 menit (1時間40分), ditambah taksi dari stasiun ke kantor cabang sekitar 15 menit (15分). Totalnya menjadi sekitar 1 jam 55 menit.",
+            optionExplains: [
+              "Salah: 1 jam 40 menit baru sampai Stasiun Nagoya, belum ditambah taksi ke kantor.",
+              "Benar: 1 jam 40 menit ditambah 15 menit sama dengan 1 jam 55 menit.",
+              "Salah: penjumlahan menit dan jam tidak sesuai data dialog.",
+              "Salah: 6 jam adalah waktu jika naik bus dari Tokyo, bukan shinkansen."
+            ]
+          },
+          {
+            id: "ch11_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang rekan kerja menanyakan berapa lama lawan bicaranya belajar bahasa Jepang di negara asal.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "タワポンさんは 国[くに]で どのくらい 日本語[にほんご]を 勉強[べんきょう]しましたか。",
+                id: "Pak Thawaphon, di negara asal belajar bahasa Jepang berapa lama?"
+              }
+            ],
+            prompt: "タワポンさんは 何[なん]と 答[こた]えますか。",
+            promptId: "Apa yang dijawab oleh Pak Thawaphon?",
+            options: [
+              "6人[ろくにん] います。",
+              "6回[ろっかい] 行[い]きました。",
+              "6枚[ろくまい] 買[か]いました。",
+              "6ヶ月[かげつ] 勉強[べんきょう]しました。"
+            ],
+            optionsId: [
+              "Ada 6 orang.",
+              "Sudah pergi 6 kali.",
+              "Sudah membeli 6 lembar.",
+              "Sudah belajar selama 6 bulan."
+            ],
+            answer: 3,
+            quickAnswer: "Pertanyaan どのくらい (berapa lama) dijawab dengan durasi waktu seperti 6か月 (6 bulan).",
+            explain: "Kata tanya どのくらい menanyakan jangka waktu atau durasi. Satuan durasi bulan adalah ～か月 (ろっかげつ untuk 6 bulan), bukan satuan orang (～人), frekuensi (～回), atau lembar (～枚).",
+            optionExplains: [
+              "Salah: ～人 menyatakan jumlah orang, bukan durasi belajar.",
+              "Salah: ～回 menyatakan frekuensi (berapa kali), bukan lama waktu.",
+              "Salah: ～枚 adalah kata bantu bilangan untuk benda tipis.",
+              "Benar: 6か月 勉強しました menjawab durasi belajar dengan tepat."
+            ]
+          },
+          {
+            id: "ch11_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Dua karyawan membicarakan jumlah staf di departemen dan jam kerja pada minggu ini.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "山田[やまだ]さんの 課[か]に 社員[しゃいん]が 何人[なんにん] いますか。",
+                id: "Di bagian Pak/Bu Yamada ada berapa orang karyawan?"
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "female",
+                slot: 1,
+                jp: "全部[ぜんぶ]で 8人[はちにん] います。女[おんな]の 人[ひと]は 2人[ふたり]だけです。男[おとこ]の 人[ひと]が 6人[ろくにん] います。",
+                id: "Semuanya ada 8 orang. Perempuannya hanya 2 orang saja. Laki-lakinya ada 6 orang."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。今週[こんしゅう]の 土曜日[どようび]も 会社[かいしゃ]へ 来[き]ますか。",
+                id: "Begitu ya. Hari Sabtu minggu ini juga datang ke perusahaan?"
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "female",
+                slot: 1,
+                jp: "ええ。でも、土曜日[どようび]は 午前[ごぜん] 3時間[じかん]だけ 働[はたら]きます。",
+                id: "Ya. Tetapi, hari Sabtu saya bekerja hanya 3 jam pada pagi hari."
+              }
+            ],
+            prompt: "山田[やまだ]さんの 話[はなし]で 正[ただ]しいのは どれですか。",
+            promptId: "Manakah pernyataan yang benar tentang cerita Bu Yamada?",
+            options: [
+              "課[か]に 女[おんな]の 人[ひと]が 6人[ろくにん] います。",
+              "土曜日[どようび]は 1日[いちにち] 会社[かいしゃ]を 休[やす]みます。",
+              "課[か]に 社員[しゃいん]が 8人[はちにん] います。土曜日[どようび]は 3時間[じかん]だけ 働[はたら]きます。",
+              "土曜日[どようび]は 8時間[じかん] 働[はたら]きます。"
+            ],
+            optionsId: [
+              "Di bagian tersebut ada 6 orang karyawan perempuan.",
+              "Hari Sabtu libur seharian dari perusahaan.",
+              "Di bagian tersebut ada 8 orang karyawan. Hari Sabtu bekerja hanya 3 jam.",
+              "Hari Sabtu bekerja selama 8 jam."
+            ],
+            answer: 2,
+            quickAnswer: "Total karyawan 8人 (2 perempuan, 6 laki-laki) dan hari Sabtu kerja 午前 3時間だけ.",
+            explain: "Bu Yamada menyatakan total staf di bagiannya ada 8 orang (8人), perempuan hanya 2 orang (2人だけ), dan pada hari Sabtu ia tetap masuk kantor tetapi bekerja hanya 3 jam di pagi hari (午前 3時間だけ 働きます).",
+            optionExplains: [
+              "Salah: 6 orang adalah jumlah karyawan laki-laki, sedangkan perempuannya 2 orang.",
+              "Salah: ia tidak libur di hari Sabtu, melainkan tetap masuk selama 3 jam.",
+              "Benar: kedua informasi mengenai jumlah karyawan dan jam kerja hari Sabtu sesuai ucapan Bu Yamada.",
+              "Salah: durasi kerja hari Sabtu adalah 3 jam saja, bukan 8 jam."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Uji Dengar: Pengecoh Angka, Frekuensi, & Pembatasan ～だけ",
+        grammarFocus: "Perubahan jumlah di tengah dialog, perhitungan total durasi, frekuensi ～回, partikel ～だけ",
+        questions: [
+          {
+            id: "ch11_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Di loket taman hiburan dan toko minuman, seorang pria memesan tiket serta makanan untuk teman-temannya.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。大人[おとな]の チケットを 4枚[まい] ください。それから、サンドイッチを 四[よっ]つ お願[ねが]いします。",
+                id: "Permisi. Tolong tiket dewasa 4 lembar. Lalu, tolong roti lapis 4 buah."
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "はい、チケット 4枚[まい]と サンドイッチ 四[よっ]つですね。",
+                id: "Baik, tiket 4 lembar dan roti lapis 4 buah ya."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "あ、すみません。友達[ともだち]が 1人[ひとり] 来[き]ません。全部[ぜんぶ]で 3人[さんにん]です。ですから、チケットは 3枚[まい]だけ ください。サンドイッチは 4つで いいです。",
+                id: "Oh, maaf. Teman saya 1 orang tidak datang. Semuanya jadi 3 orang. Jadi, tiketnya 3 lembar saja. Roti lapisnya tetap 4 buah saja."
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "わかりました。チケットが 3枚[まい]と サンドイッチが 四[よっ]つですね。",
+                id: "Dimengerti. Tiket 3 lembar dan roti lapis 4 buah ya."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は チケットと サンドイッチを いくつ 買[か]いますか。",
+            promptId: "Berapa banyak tiket dan roti lapis yang dibeli oleh laki-laki tersebut?",
+            options: [
+              "チケットを 4枚[まい]と サンドイッチを 四[よっ]つ",
+              "チケットを 3枚[まい]と サンドイッチを 四[よっ]つ",
+              "チケットを 3枚[まい]と サンドイッチを 三[みっ]つ",
+              "チケットを 1枚[まい]と サンドイッチを 三[みっ]つ"
+            ],
+            optionsId: [
+              "Tiket 4 lembar dan roti lapis 4 buah",
+              "Tiket 3 lembar dan roti lapis 4 buah",
+              "Tiket 3 lembar dan roti lapis 3 buah",
+              "Tiket 1 lembar dan roti lapis 3 buah"
+            ],
+            answer: 1,
+            quickAnswer: "1 teman batal datang sehingga tiket berubah menjadi 3枚だけ, sedangkan roti lapis tetap 四つ.",
+            explain: "Walaupun jumlah orang berkurang 1 menjadi 3 orang (3人) dan tiket dikurangi menjadi 3 lembar saja (3枚だけ), pembeli menegaskan bahwa roti lapis tetap 4 buah (サンドイッチは 4つで いいです).",
+            optionExplains: [
+              "Salah: 4 lembar adalah pesanan awal sebelum mengetahui 1 teman tidak datang.",
+              "Benar: tiket dikurangi menjadi 3枚, sedangkan roti lapis tetap 四つ sesuai konfirmasi akhir.",
+              "Salah: hanya tiket yang berkurang menjadi 3, roti lapis tidak ikut dikurangi.",
+              "Salah: 1 orang adalah jumlah teman yang tidak jadi datang, bukan jumlah tiket yang dibeli."
+            ]
+          },
+          {
+            id: "ch11_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua mahasiswa membahas jadwal kelas bahasa Jepang dan latihan renang pada minggu ini.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "アンさん、1週間[しゅうかん]に 何回[なんかい] 日本語[にほんご]の クラスが ありますか。",
+                id: "An, dalam 1 minggu ada berapa kali kelas bahasa Jepang?"
+              },
+              {
+                speaker: "アン",
+                gender: "male",
+                slot: 1,
+                jp: "いつもは 火曜日[かようび]と 金曜日[きんようび]、1週間[しゅうかん]に 2回[にかい] あります。",
+                id: "Biasanya hari Selasa dan Jumat, 2 kali dalam seminggu."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "今週[こんしゅう]も 2回[にかい] ありますか。",
+                id: "Minggu ini juga ada 2 kali?"
+              },
+              {
+                speaker: "アン",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、今週[こんしゅう]の 金曜日[きんようび]は 休[やす]みですから、火曜日[かようび]の 1回[いっかい]だけです。日曜日[にちようび]は プールへ 1回[いっかい] 行[い]きます。",
+                id: "Tidak, hari Jumat minggu ini libur, jadi hanya 1 kali pada hari Selasa saja. Hari Minggu saya pergi ke kolam renang 1 kali."
+              }
+            ],
+            prompt: "今週[こんしゅう] 日本語[にほんご]の クラスは 何回[なんかい] ありますか。",
+            promptId: "Minggu ini ada berapa kali kelas bahasa Jepang?",
+            options: [
+              "2回[にかい] あります。",
+              "3回[さんかい] あります。",
+              "今週[こんしゅう]は 休[やす]みです。",
+              "一回[いっかい]だけ あります。"
+            ],
+            optionsId: [
+              "Ada 2 kali.",
+              "Ada 3 kali.",
+              "Minggu ini libur semuanya.",
+              "Hanya ada 1 kali."
+            ],
+            answer: 3,
+            quickAnswer: "Biasanya 2回, tapi Jumat minggu ini libur sehingga hanya 火曜日の 1回だけ.",
+            explain: "Pada jadwal normal kelas diadakan 2 kali seminggu, namun pertanyaan fokus pada minggu ini (今週). Karena Jumat libur, kelas bahasa Jepang minggu ini hanya berlangsung 1 kali pada hari Selasa (1回だけ).",
+            optionExplains: [
+              "Salah: 2 kali adalah jadwal biasanya (いつもは), bukan jadwal minggu ini.",
+              "Salah: 3 kali tidak disebutkan (kegiatan renang tidak dihitung sebagai kelas bahasa Jepang).",
+              "Salah: yang libur hanya hari Jumat, hari Selasa tetap ada kelas.",
+              "Benar: sesuai pernyataan 今週の 金曜日は 休みですから、火曜日の 1回だけです."
+            ]
+          },
+          {
+            id: "ch11_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang tamu menanyakan jumlah komputer yang tersedia di ruang kerja.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "この 事務所[じむしょ]に パソコンが 何台[なんだい] ありますか。",
+                id: "Di kantor ini ada berapa unit komputer?"
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "10人[じゅうにん] います。",
+              "10時間[じゅうじかん] かかります。",
+              "10台[じゅうだい] あります。",
+              "10枚[じゅうまい] ください。"
+            ],
+            optionsId: [
+              "Ada 10 orang.",
+              "Memakan waktu 10 jam.",
+              "Ada 10 unit.",
+              "Tolong 10 lembar."
+            ],
+            answer: 2,
+            quickAnswer: "Pertanyaan 何台 ありますか (berapa unit) dijawab dengan satuan ～台 (10台 あります).",
+            explain: "Mesin, kendaraan, dan perangkat elektronik seperti komputer dihitung memakai satuan ～台 (だい) dan kata kerja keberadaan benda mati あります.",
+            optionExplains: [
+              "Salah: ～人 dan います dipakai untuk menghitung orang.",
+              "Salah: ～時間 かかります menyatakan durasi jam, bukan jumlah unit.",
+              "Benar: menjawab jumlah unit komputer menggunakan 10台 あります.",
+              "Salah: ～枚 adalah satuan benda tipis seperti kertas, serta ください tidak menjawab pertanyaan."
+            ]
+          },
+          {
+            id: "ch11_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Seorang wanita mengirim buku dan surat ke luar negeri di kantor pos dan memilih jenis pengirimannya.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "カリナさん、その 荷物[にもつ]は 航空便[こうくうびん]で 出[だ]しますか。",
+                id: "Karina, barang itu dikirim lewat pos udara?"
+              },
+              {
+                speaker: "カリナ",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、この 本[ほん]は 重[おも]いですから、船便[ふなびん]で 出[だ]します。",
+                id: "Tidak, karena buku ini berat, saya kirim lewat pos laut."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "船便[ふなびん]は どのくらい かかりますか。",
+                id: "Pos laut memakan waktu berapa lama?"
+              },
+              {
+                speaker: "カリナ",
+                gender: "female",
+                slot: 1,
+                jp: "1ヶ月[かげつ]ぐらい かかります。航空便[こうくうびん]は 1週間[しゅうかん]ぐらいですが、この 本[ほん]は すぐ 使[つか]いませんから。この 手紙[てがみ]だけ 航空便[こうくうびん]で 出[だ]します。",
+                id: "Memakan waktu sekitar 1 bulan. Pos udara sekitar 1 minggu, tapi buku ini tidak langsung saya pakai. Hanya surat ini saja yang saya kirim lewat pos udara."
+              }
+            ],
+            prompt: "カリナさんの 話[はなし]で 正[ただ]しいのは どれですか。",
+            promptId: "Manakah pernyataan yang benar sesuai cerita Karina?",
+            options: [
+              "本[ほん]は 船便[ふなびん]で、手紙[てがみ]だけ 航空便[こうくうびん]で 出[だ]します。",
+              "本[ほん]も 手紙[てがみ]も 航空便[こうくうびん]で 出[だ]します。",
+              "船便[ふなびん]は 1週間[しゅうかん]ぐらい かかります。",
+              "本[ほん]は 1週間[しゅうかん]で 国[くに]へ 着[つ]きます。"
+            ],
+            optionsId: [
+              "Buku dikirim lewat pos laut, dan hanya surat saja yang dikirim lewat pos udara.",
+              "Baik buku maupun surat dikirim lewat pos udara.",
+              "Pos laut memakan waktu sekitar 1 minggu.",
+              "Buku sampai di negara asal dalam 1 minggu."
+            ],
+            answer: 0,
+            quickAnswer: "Buku dikirim via 船便 (1 bulan), dan hanya surat (手紙だけ) via 航空便 (1 minggu).",
+            explain: "Karina membedakan cara pengiriman: buku yang berat dikirim lewat pos laut (船便, sekitar 1か月), sedangkan hanya suratnya saja yang dikirim lewat pos udara (手紙だけ 航空便で 出します).",
+            optionExplains: [
+              "Benar: membedakan pengiriman buku (船便) dan surat saja (手紙だけ 航空便) secara tepat.",
+              "Salah: buku tidak dikirim lewat pos udara karena berat.",
+              "Salah: 1 minggu adalah durasi pos udara, bukan pos laut (1か月).",
+              "Salah: karena buku dikirim lewat pos laut, waktu tempuhnya sekitar 1 bulan, bukan 1 minggu."
+            ]
+          }
+        ]
+      }
     ]
   };
 
@@ -445,6 +893,454 @@
           "Salah: 簡単じゃありませんでした berarti 'tidak mudah', padahal ia bilang 簡単でした."
         ]
       }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Ulasan Restoran, Cuaca Perjalanan, & Perbandingan Kerja",
+        grammarFocus: "Lampau kata sifat (～でした・～かったです・～くなかったです・～じゃありませんでした), perbandingan (～より～ほうが・どちらが・いちばん)",
+        questions: [
+          {
+            id: "ch12_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Dua rekan kantor membicarakan kesan mereka setelah makan siang di dua restoran dekat kantor minggu lalu.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "先週[せんしゅう]、「桜[さくら]」と「富士[ふじ]」へ 昼[ひる]ごはんを 食[た]べに 行[い]きましたね。どうでしたか。",
+                id: "Minggu lalu pergi makan siang ke 'Sakura' dan 'Fuji' ya. Bagaimana kesannya?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "「桜[さくら]」は 安[やす]かったですが、人[ひと]が 多[おお]かったです。ちょっと うるさかったです。",
+                id: "'Sakura' murah, tetapi orangnya banyak. Agak berisik."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "「富士[ふじ]」は どうでしたか。",
+                id: "Kalau 'Fuji' bagaimana?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "「富士[ふじ]」は「桜[さくら]」より 高[たか]かったです。でも、静[しず]かでした。それに、料理[りょうり]は「富士[ふじ]」の ほうが おいしかったです。",
+                id: "'Fuji' lebih mahal daripada 'Sakura'. Tetapi, tenang. Lagipula, masakannya lebih enak 'Fuji'."
+              }
+            ],
+            prompt: "「富士[ふじ]」は どうでしたか。",
+            promptId: "Bagaimana kesan restoran 'Fuji' menurut laki-laki tersebut?",
+            options: [
+              "桜[さくら]より 安[やす]かったですが、うるさかったです。",
+              "桜[さくら]より おいしくなかったですが、安[やす]かったです。",
+              "桜[さくら]より 人[ひと]が 多[おお]かったです。",
+              "桜[さくら]より 高[たか]かったです。でも、静[しず]かでした。料理[りょうり]も おいしかったです。"
+            ],
+            optionsId: [
+              "Lebih murah daripada 'Sakura', tetapi berisik.",
+              "Tidak lebih enak daripada 'Sakura', tetapi murah.",
+              "Lebih banyak orang daripada 'Sakura'.",
+              "Lebih mahal daripada 'Sakura', tetapi tenang dan enak."
+            ],
+            answer: 3,
+            quickAnswer: "'富士' memang lebih mahal (高かった), namun tenang (静かでした) dan masakannya lebih enak (おいしかったです).",
+            explain: "Laki-laki membandingkan kedua restoran dengan bentuk lampau kata sifat: 'Sakura' murah tapi ramai/berisik, sedangkan 'Fuji' lebih mahal daripada 'Sakura' tetapi suasananya tenang dan masakannya lebih lezat.",
+            optionExplains: [
+              "Salah: murah dan berisik adalah ciri restoran 'Sakura', bukan 'Fuji'.",
+              "Salah: masakan 'Fuji' justru lebih enak (おいしかったです), bukan tidak enak.",
+              "Salah: yang banyak orang adalah restoran 'Sakura'.",
+              "Benar: merangkum dengan akurat tiga sifat 'Fuji' (lebih mahal, tenang, lebih enak)."
+            ]
+          },
+          {
+            id: "ch12_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua teman membicarakan kota-kota di Jepang yang paling dingin saat mereka berwisata tahun lalu.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "ミラーさんは 去年[きょねん] 東京[とうきょう]と 京都[きょうと]と 札幌[さっぽろ]へ 行[い]きましたね。どこが いちばん 寒[さむ]かったですか。",
+                id: "Bu Miller tahun lalu pergi ke Tokyo, Kyoto, dan Sapporo ya. Mana yang paling dingin?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "female",
+                slot: 1,
+                jp: "東京[とうきょう]は あまり 寒[さむ]くなかったです。京都[きょうと]は 寒[さむ]かったですが、札幌[さっぽろ]が いちばん 寒[さむ]かったです。",
+                id: "Tokyo tidak terlalu dingin. Kyoto dingin, tetapi Sapporo yang paling dingin."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。札幌[さっぽろ]は どうでしたか。",
+                id: "Begitu ya. Sapporo bagaimana?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "female",
+                slot: 1,
+                jp: "とても きれいでした。魚[さかな]も いちばん おいしかったです。",
+                id: "Sangat indah. Ikannya juga paling enak."
+              }
+            ],
+            prompt: "ミラーさんの 話[はなし]で、どこが いちばん 寒[さむ]かったですか。",
+            promptId: "Menurut cerita Bu Miller, di mana yang paling dingin?",
+            options: [
+              "札幌[さっぽろ]が いちばん 寒[さむ]かったです。",
+              "京都[きょうと]が いちばん 寒[さむ]かったです。",
+              "東京[とうきょう]が いちばん 寒[さむ]かったです。",
+              "どこも あまり 寒[さむ]くなかったです。"
+            ],
+            optionsId: [
+              "Sapporo yang paling dingin.",
+              "Kyoto yang paling dingin.",
+              "Tokyo yang paling dingin.",
+              "Semuanya tidak terlalu dingin."
+            ],
+            answer: 0,
+            quickAnswer: "Untuk 3 tempat (Tokyo, Kyoto, Sapporo), superlatifnya adalah 札幌が いちばん 寒かったです.",
+            explain: "Saat membandingkan tiga kota atau lebih, digunakan kata tanya どこが いちばん ～ですか. Bu Miller menyebut Tokyo tidak terlalu dingin, Kyoto dingin, dan Sapporo yang paling dingin (札幌が いちばん 寒かったです).",
+            optionExplains: [
+              "Benar: Bu Miller secara langsung menyebut Sapporo paling dingin serta ikannya paling enak.",
+              "Salah: Kyoto memang dingin, namun bukan yang paling dingin.",
+              "Salah: Tokyo tidak terlalu dingin (あまり 寒くなかったです).",
+              "Salah: Kyoto dan Sapporo sama-sama dingin."
+            ]
+          },
+          {
+            id: "ch12_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang rekan kerja menanyakan suasana pesta penyambutan perusahaan kemarin.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "きのうの 会社[かいしゃ]の パーティーは にぎやかでしたか。",
+                id: "Apakah pesta perusahaan kemarin ramai/meriah?"
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "はい、とても にぎやかです。",
+              "いいえ、にぎやかじゃ ありません。",
+              "いいえ、あまり にぎやかじゃ ありませんでした。",
+              "いいえ、にぎやかじゃ くなかったです。"
+            ],
+            optionsId: [
+              "Ya, sangat ramai (bentuk sekarang).",
+              "Tidak, tidak ramai (bentuk sekarang).",
+              "Tidak, tidak terlalu ramai (bentuk lampau).",
+              "Tidak, tidak ramai (konjugasi keliru)."
+            ],
+            answer: 2,
+            quickAnswer: "にぎやか adalah kata sifat-な sehingga bentuk negatif lampau resminya adalah にぎやかじゃ ありませんでした.",
+            explain: "Pertanyaan tentang acara kemarin (きのう) memakai bentuk lampau ～でしたか. Karena にぎやか termasuk kata sifat-な, bentuk negatif lampaunya adalah ～じゃ ありませんでした (atau では ありませんでした), bukan ～くなかったです dan bukan bentuk sekarang.",
+            optionExplains: [
+              "Salah: memakai bentuk non-lampau です padahal membahas pesta kemarin.",
+              "Salah: memakai bentuk negatif non-lampau じゃ ありません.",
+              "Benar: bentuk negatif lampau kata sifat-な yang tepat adalah にぎやかじゃ ありませんでした.",
+              "Salah: akhiran くなかったです hanya berlaku untuk kata sifat-い, tidak bisa dipakai untuk kata sifat-な."
+            ]
+          },
+          {
+            id: "ch12_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Dua karyawan membandingkan kesibukan kerja bulan lalu dan minggu lalu.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "佐藤[さとう]さん、先月[せんげつ]の 仕事[しごと]は 忙[いそが]しかったですか。",
+                id: "Pak Sato, apakah pekerjaan bulan lalu sibuk?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "male",
+                slot: 1,
+                jp: "はい、とても 忙[いそが]しかったです。毎日[まいにち] 大変[たいへん]でした。",
+                id: "Ya, sangat sibuk. Setiap hari berat."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "先週[せんしゅう]も 忙[いそが]しかったですか。",
+                id: "Minggu lalu juga sibuk?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、先週[せんしゅう]は あまり 忙[いそが]しくなかったです。先月[せんげつ]より ずっと 暇[ひま]でした。",
+                id: "Tidak, minggu lalu tidak terlalu sibuk. Jauh lebih senggang daripada bulan lalu."
+              }
+            ],
+            prompt: "佐藤[さとう]さんの 仕事[しごと]は どうでしたか。",
+            promptId: "Bagaimana pekerjaan Pak Sato?",
+            options: [
+              "先月[せんげつ]も 先週[せんしゅう]も とても 忙[いそが]しかったです。",
+              "先月[せんげつ]は とても 忙[いそが]しかったですが、先週[せんしゅう]は あまり 忙[いそが]しくなかったです。",
+              "先週[せんしゅう]は 先月[せんげつ]より 大変[たいへん]でした。",
+              "先月[せんげつ]は 暇[ひま]でしたが、先週[せんしゅう]は 忙[いそが]しかったです。"
+            ],
+            optionsId: [
+              "Baik bulan lalu maupun minggu lalu sangat sibuk.",
+              "Bulan lalu sangat sibuk, tetapi minggu lalu tidak terlalu sibuk.",
+              "Minggu lalu lebih berat daripada bulan lalu.",
+              "Bulan lalu senggang, tetapi minggu lalu sibuk."
+            ],
+            answer: 1,
+            quickAnswer: "先月は とても 忙しかった (bulan lalu sibuk), tetapi 先週は あまり 忙しくなかった (minggu lalu tidak terlalu sibuk).",
+            explain: "Pak Sato membedakan kondisi dua waktu lampau: bulan lalu sangat sibuk dan berat (忙しかったです・大変でした), sedangkan minggu lalu tidak terlalu sibuk (あまり 忙しくなかったです) dan lebih senggang daripada bulan lalu.",
+            optionExplains: [
+              "Salah: minggu lalu tidak sibuk.",
+              "Benar: membedakan kondisi bulan lalu dan minggu lalu dengan tepat.",
+              "Salah: bulan lalu yang berat, bukan minggu lalu.",
+              "Salah: waktunya terbalik antara bulan lalu dan minggu lalu."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Uji Dengar: Perbandingan Kompleks & Negatif Lampau",
+        grammarFocus: "Perbandingan dua hal (～より～ほうが), superlatif (～の中で～がいちばん), bentuk negatif lampau kata sifat-い dan -な",
+        questions: [
+          {
+            id: "ch12_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Dua rekan membahas dua hotel tempat mereka menginap saat perjalanan dinas kemarin.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "きのうの ホテルは どうでしたか。「青[あお]いホテル」は 駅[えき]から 近[ちか]かったですか。",
+                id: "Hotel kemarin bagaimana? Apakah 'Hotel Aoi' dekat dari stasiun?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、「青[あお]いホテル」は あまり 近[ちか]くなかったです。「みどりホテル」の ほうが 駅[えき]から 近[ちか]かったです。",
+                id: "Tidak, 'Hotel Aoi' tidak terlalu dekat. 'Hotel Midori' lebih dekat dari stasiun."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。部屋[へや]は どちらが 広[ひろ]かったですか。",
+                id: "Begitu ya. Kamarnya mana yang lebih luas?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "「みどりホテル」の ほうが 広[ひろ]かったですよ。でも、「青[あお]いホテル」の ほうが 新[あたら]しかったです。",
+                id: "'Hotel Midori' lebih luas lho. Tetapi, 'Hotel Aoi' lebih baru."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]の 話[はなし]で 正[ただ]しいのは どれですか。",
+            promptId: "Manakah pernyataan yang benar sesuai cerita laki-laki tersebut?",
+            options: [
+              "青[あお]いホテルの ほうが 駅[えき]から 近[ちか]かったです。",
+              "青[あお]いホテルの ほうが 部屋[へや]が 広[ひろ]かったです。",
+              "みどりホテルは 駅[えき]から 近[ちか]かったです。部屋[へや]も 広[ひろ]かったです。でも、青[あお]いホテルの ほうが 新[あたら]しかったです。",
+              "みどりホテルの ほうが 新[あたら]しかったです。"
+            ],
+            optionsId: [
+              "'Hotel Aoi' lebih dekat dari stasiun.",
+              "'Hotel Aoi' kamarnya lebih luas.",
+              "'Hotel Midori' dekat dari stasiun dan luas, tetapi 'Hotel Aoi' lebih baru.",
+              "'Hotel Midori' lebih baru."
+            ],
+            answer: 2,
+            quickAnswer: "Hotel Midori: lebih dekat & lebih luas; Hotel Aoi: lebih baru (新しい).",
+            explain: "Meskipun dugaan awal wanita adalah Hotel Aoi lebih dekat, pria menjelaskan bahwa Hotel Midori lebih dekat dari stasiun dan kamarnya lebih luas, sedangkan keunggulan Hotel Aoi adalah bangunannya lebih baru (新しかったです).",
+            optionExplains: [
+              "Salah: yang lebih dekat dari stasiun adalah Hotel Midori.",
+              "Salah: kamar Hotel Midori yang lebih luas, bukan Hotel Aoi.",
+              "Benar: seluruh poin perbandingan kedua hotel sesuai dengan isi dialog.",
+              "Salah: yang lebih baru adalah Hotel Aoi."
+            ]
+          },
+          {
+            id: "ch12_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua teman membicarakan olahraga yang disukai dan paling disukai masing-masing.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "グプタさんは スポーツの 中[なか]で 何[なに]が いちばん 好[す]きですか。",
+                id: "Pak Gupta, di antara olahraga, apa yang paling Anda suka?"
+              },
+              {
+                speaker: "グプタ",
+                gender: "male",
+                slot: 1,
+                jp: "私[わたし]は テニスも サッカーも 好[す]きですが、水泳[すいえい]が いちばん 好[す]きです。",
+                id: "Saya suka tenis maupun sepak bola, tetapi paling suka renang."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。私[わたし]は バドミントンが いちばん 好[す]きです。",
+                id: "Begitu ya. Saya paling suka bulu tangkis."
+              },
+              {
+                speaker: "グプタ",
+                gender: "male",
+                slot: 1,
+                jp: "バドミントンも いいですよね。でも、水泳[すいえい]は 夏[なつ] とても 気持[きも]ちが いいですから。",
+                id: "Bulu tangkis juga bagus ya. Tapi, renang saat musim panas sangat terasa menyegarkan."
+              }
+            ],
+            prompt: "グプタさんは どの スポーツが いちばん 好[す]きですか。",
+            promptId: "Olahraga mana yang paling disukai oleh Pak Gupta?",
+            options: [
+              "テニスが いちばん 好[す]きです。",
+              "水泳[すいえい]が いちばん 好[す]きです。",
+              "サッカーが いちばん 好[す]きです。",
+              "バドミントンが いちばん 好[す]きです。"
+            ],
+            optionsId: [
+              "Paling suka tenis.",
+              "Paling suka renang.",
+              "Paling suka sepak bola.",
+              "Paling suka bulu tangkis."
+            ],
+            answer: 1,
+            quickAnswer: "Gupta suka tenis dan sepak bola, namun menyatakan 水泳が いちばん 好きです.",
+            explain: "Tenis dan sepak bola memang disebutkan disukai, dan bulu tangkis adalah favorit si perempuan. Favorit utama Pak Gupta adalah renang (水泳が いちばん 好きです).",
+            optionExplains: [
+              "Salah: tenis hanya disebut disukai, bukan yang paling disukai.",
+              "Benar: Pak Gupta menegaskan 水泳が いちばん 好きです.",
+              "Salah: sepak bola bukan pilihan paling favoritnya.",
+              "Salah: bulu tangkis adalah olahraga favorit lawan bicara perempuannya."
+            ]
+          },
+          {
+            id: "ch12_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang teman menanyakan kesan tentang film yang ditonton minggu lalu.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "先週[せんしゅう]の 映画[えいが]は おもしろかったですか。",
+                id: "Apakah film minggu lalu menarik?"
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban laki-laki tersebut?",
+            options: [
+              "いいえ、あまり おもしろくなかったです。",
+              "はい、あまり おもしろくなかったです。",
+              "いいえ、おもしろいじゃ ありませんでした。",
+              "はい、おもしろいです。"
+            ],
+            optionsId: [
+              "Tidak, tidak terlalu menarik.",
+              "Ya, tidak terlalu menarik.",
+              "Tidak, tidak menarik (konjugasi keliru).",
+              "Ya, menarik (bentuk non-lampau)."
+            ],
+            answer: 0,
+            quickAnswer: "Negatif lampau kata sifat-い おもしろい adalah おもしろくなかったです (diawali いいえ).",
+            explain: "Pertanyaan berbentuk lampau おもしろかったですか. Jika menjawab negatif, digunakan いいえ diikuti konjugasi negatif lampau kata sifat-い yaitu おもしろくなかったです.",
+            optionExplains: [
+              "Benar: konsisten antara いいえ dan konjugasi negatif lampau kata sifat-い.",
+              "Salah: はい tidak cocok dipasangkan dengan bentuk negatif あまり ～くなかったです.",
+              "Salah: kata sifat-い tidak boleh dikonjugasikan dengan じゃ ありませんでした.",
+              "Salah: tidak memakai bentuk lampau (seharusnya おもしろかったです)."
+            ]
+          },
+          {
+            id: "ch12_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Dua orang membandingkan cuaca musim panas tahun ini dengan tahun lalu.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "今年[ことし]の 夏[なつ]は 去年[きょねん]の 夏[なつ]より 暑[あつ]かったですか。",
+                id: "Apakah musim panas tahun ini lebih panas daripada musim panas tahun lalu?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、去年[きょねん]の ほうが ずっと 暑[あつ]かったです。雨[あめ]も 少[すく]なかったですから。",
+                id: "Tidak, tahun lalu jauh lebih panas. Karena hujannya juga sedikit."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。じゃあ、今年[ことし]は 涼[すず]しかったですね。",
+                id: "Begitu ya. Kalau begitu, tahun ini sejuk ya."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "ええ。今年[ことし]の 夏[なつ]は 雨[あめ]が 多[おお]かったですから、去年[きょねん]より 涼[すず]しかったです。",
+                id: "Ya. Musim panas tahun ini karena hujannya banyak, lebih sejuk daripada tahun lalu."
+              }
+            ],
+            prompt: "去年[きょねん]の 夏[なつ]は どうでしたか。",
+            promptId: "Bagaimana musim panas tahun lalu menurut dialog tersebut?",
+            options: [
+              "今年[ことし]より 涼[すず]しかったです。雨[あめ]も 多[おお]かったです。",
+              "今年[ことし]と 同[おな]じぐらい 暑[あつ]かったです。",
+              "あまり 暑[あつ]くなかったですが、雨[あめ]が 少[すく]なかったです。",
+              "今年[ことし]より ずっと 暑[あつ]かったです。雨[あめ]も 少[すく]なかったです。"
+            ],
+            optionsId: [
+              "Lebih sejuk daripada tahun ini, dan hujannya banyak.",
+              "Sama panasnya dengan tahun ini.",
+              "Tidak terlalu panas, tetapi hujannya sedikit.",
+              "Jauh lebih panas daripada tahun ini, dan hujannya sedikit."
+            ],
+            answer: 3,
+            quickAnswer: "Tahun lalu: 去年の ほうが ずっと 暑かった (jauh lebih panas) dan 雨も 少なかった (hujannya sedikit).",
+            explain: "Perhatikan fokus pertanyaan: yang ditanyakan adalah musim panas tahun lalu (去年), bukan tahun ini. Perempuan menegaskan bahwa tahun lalu jauh lebih panas daripada tahun ini karena hujannya sedikit.",
+            optionExplains: [
+              "Salah: sejuk dan banyak hujan adalah kondisi musim panas tahun ini (今年).",
+              "Salah: keduanya tidak sama panasnya; tahun lalu jauh lebih panas.",
+              "Salah: tahun lalu sangat panas, bukan tidak terlalu panas.",
+              "Benar: cocok dengan pernyataan 去年の ほうが ずっと 暑かったです dan 雨も 少なかったですから."
+            ]
+          }
+        ]
+      }
     ]
   };
 
@@ -666,6 +1562,461 @@
           "Salah: kebalikan dari apa yang ia ucapkan.",
           "Benar: sesuai dengan pernyataan あまり 食べたくないです dan 冷たい 飲み物が 欲しいです.",
           "Salah: ia justru menyetujui ajakan ke kafe dengan ええ、いいですよ。行きましょう."
+        ]
+      }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Keinginan Belanja, Istirahat Kerja, & Rencana Akhir Pekan",
+        grammarFocus: "N が ほしいです, V-ます + たいです, Tempat へ V-ます / N に 行きます・来ます・帰ります",
+        questions: [
+          {
+            id: "ch13_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Pada Jumat sore di kantor, dua rekan kerja membicarakan rencana kegiatan akhir pekan.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "田中[たなか]さん、あしたの 土曜日[どようび]は 何[なに]を しますか。",
+                id: "Bu Tanaka, besok hari Sabtu mau melakukan apa?"
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "female",
+                slot: 1,
+                jp: "午前[ごぜん]は 駅[えき]の 前[まえ]の 本屋[ほんや]へ 日本語[にほんご]の 辞書[じしょ]を 買[か]いに 行[い]きます。",
+                id: "Pagi hari saya pergi ke toko buku di depan stasiun untuk membeli kamus bahasa Jepang."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。午後[ごご]は 一緒[いっしょ]に 美術館[びじゅつかん]へ 行[い]きませんか。",
+                id: "Begitu ya. Siangnya mau pergi ke museum seni bersama?"
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "female",
+                slot: 1,
+                jp: "すみません。午後[ごご]は 公園[こうえん]へ 散歩[さんぽ]に 行[い]きたいです。天気[てんき]が いいですから。",
+                id: "Maaf. Siangnya saya ingin pergi jalan-jalan ke taman. Karena cuacanya bagus."
+              }
+            ],
+            prompt: "田中[たなか]さんは 土曜日[どようび]の 午後[ごご] どこへ 行[い]きますか。",
+            promptId: "Ke mana Bu Tanaka pergi pada hari Sabtu siang/sore?",
+            options: [
+              "駅[えき]の 前[まえ]の 本屋[ほんや]へ 行[い]きます。",
+              "公園[こうえん]へ 散歩[さんぽ]に 行[い]きます。",
+              "美術館[びじゅつかん]へ 絵[え]を 見[み]に 行[い]きます。",
+              "どこへも 行[い]きません。"
+            ],
+            optionsId: [
+              "Pergi ke toko buku di depan stasiun.",
+              "Pergi jalan-jalan ke taman.",
+              "Pergi ke museum seni untuk melihat lukisan.",
+              "Tidak pergi ke mana pun."
+            ],
+            answer: 1,
+            quickAnswer: "Pagi ke toko buku (本屋), sedangkan siang/sore (午後) ingin jalan-jalan ke taman (公園へ 散歩に).",
+            explain: "Pertanyaan menanyakan rencana pada Sabtu sore/siang (土曜日の 午後). Bu Tanaka pergi ke toko buku pada pagi hari (午前), lalu menolak ajakan ke museum seni dan memilih pergi jalan-jalan ke taman pada siang hari (午後は 公園へ 散歩に).",
+            optionExplains: [
+              "Salah: ke toko buku dilakukan pada pagi hari (午前), bukan siang/sore.",
+              "Benar: sesuai ucapannya 午後は 公園へ 散歩に 行きたいです.",
+              "Salah: ajakan ke museum seni ditolak dengan すみません.",
+              "Salah: ia pergi ke dua tempat pada hari Sabtu."
+            ]
+          },
+          {
+            id: "ch13_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua rekan kerja membicarakan barang yang sedang mereka inginkan saat ini.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "ワットさんは 今[いま] 何[なに]が いちばん 欲[ほ]しいですか。",
+                id: "Pak Watt, sekarang apa yang paling Anda inginkan?"
+              },
+              {
+                speaker: "ワット",
+                gender: "male",
+                slot: 1,
+                jp: "そうですね。先月[せんげつ]までは 新[あたら]しい 自転車[じてんしゃ]が 欲[ほ]しかったです。",
+                id: "Hmm, sampai bulan lalu saya menginginkan sepeda baru."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "じゃあ、自転車[じてんしゃ]を 買[か]いますか。",
+                id: "Kalau begitu, mau membeli sepeda?"
+              },
+              {
+                speaker: "ワット",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、家[いえ]に 自転車[じてんしゃ]が ありますから、もう 大丈夫[だいじょうぶ]です。今[いま]は 新[あたら]しい パソコンが 欲[ほ]しいです。",
+                id: "Tidak, di rumah ada sepeda, jadi sudah tidak perlu. Sekarang saya ingin komputer baru."
+              }
+            ],
+            prompt: "ワットさんは 今[いま] 何[なに]が 欲[ほ]しいですか。",
+            promptId: "Apa yang diinginkan oleh Pak Watt sekarang?",
+            options: [
+              "新[あたら]しい 自転車[じてんしゃ]が 欲[ほ]しいです。",
+              "古[ふる]い 自転車[じてんしゃ]が 欲[ほ]しいです。",
+              "新[あたら]しい パソコンが 欲[ほ]しいです。",
+              "今[いま] 何[なに]も 欲[ほ]しくないです。"
+            ],
+            optionsId: [
+              "Ingin sepeda baru.",
+              "Ingin sepeda lama.",
+              "Ingin komputer baru.",
+              "Sekarang tidak ingin apa pun."
+            ],
+            answer: 2,
+            quickAnswer: "Sampai bulan lalu ingin sepeda, tapi sekarang (今は) ingin komputer baru (パソコンが 欲しいです).",
+            explain: "Perhatikan perbedaan waktu lampau 欲しかったです (dulu ingin sepeda sampai bulan lalu) dengan kondisi sekarang 今は 新しい パソコンが 欲しいです (sekarang ingin komputer baru).",
+            optionExplains: [
+              "Salah: sepeda baru adalah keinginan sampai bulan lalu (先月まで), bukan sekarang.",
+              "Salah: sepeda lama sudah didapatkan dari kakaknya.",
+              "Benar: Pak Watt menegaskan 今は 新しい パソコンが 欲しいです.",
+              "Salah: ia tetap menginginkan komputer baru untuk pekerjaan."
+            ]
+          },
+          {
+            id: "ch13_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang teman menanyakan keinginan kegiatan untuk akhir pekan ini.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "今度[こんど]の 日曜日[にちようび]は 何[なに]が したいですか。",
+                id: "Hari Minggu mendatang ingin melakukan apa?"
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban laki-laki tersebut?",
+            options: [
+              "海[うみ]へ 泳[およ]ぎに 行[い]きたいです。",
+              "海[うみ]が 欲[ほ]しいです。",
+              "海[うみ]を 泳[およ]ぎに 欲[ほ]しいです。",
+              "はい、日曜日[にちようび]に したいです。"
+            ],
+            optionsId: [
+              "Ingin pergi ke laut untuk berenang.",
+              "Ingin laut.",
+              "Ingin untuk berenang laut (tata bahasa keliru).",
+              "Ya, ingin dilakukan hari Minggu."
+            ],
+            answer: 0,
+            quickAnswer: "Pertanyaan 何が したいですか dijawab dengan kata kerja V-ます+たいです: 泳ぎに 行きたいです.",
+            explain: "Pola 何が したいですか menanyakan keinginan melakukan suatu tindakan, sehingga dijawab memakai V-ます + たいです. Gabungan tujuan [Tempat] へ [V-ます] に 行きたいです (ingin pergi ke laut untuk berenang) sangat alami.",
+            optionExplains: [
+              "Benar: menggabungkan tujuan pergi (泳ぎに) dan keinginan tindakan (行きたいです) dengan tepat.",
+              "Salah: ほしい dipakai untuk benda atau kepemilikan, tidak wajar mengatakan menginginkan laut.",
+              "Salah: ほしい tidak bisa digabung langsung dengan V-ます+に.",
+              "Salah: pertanyaan 何が したいですか tidak dijawab dengan はい."
+            ]
+          },
+          {
+            id: "ch13_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Seorang mahasiswa asing bercerita tentang tujuan datang ke Jepang dan keinginannya saat hari libur.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "イーさんは 日本[にほん]へ 美術[びじゅつ]の 勉強[べんきょう]に 来[き]ましたね。",
+                id: "Bu Lee datang ke Jepang untuk belajar seni rupa ya."
+              },
+              {
+                speaker: "イー",
+                gender: "female",
+                slot: 1,
+                jp: "ええ。ですから、休[やす]みの 日[ひ]に 京都[きょうと]の 美術館[びじゅつかん]へ 絵[え]を 見[み]に 行[い]きたいです。",
+                id: "Ya. Oleh karena itu, pada hari libur saya ingin pergi ke museum seni di Kyoto untuk melihat lukisan."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "デパートへ 買[か]い物[もの]にも 行[い]きますか。",
+                id: "Apakah pergi berbelanja juga ke department store?"
+              },
+              {
+                speaker: "イー",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、人[ひと]が 多[おお]いですから、デパートへは あまり 行[い]きたくないです。",
+                id: "Tidak, karena orangnya banyak, saya tidak terlalu ingin pergi ke department store."
+              }
+            ],
+            prompt: "イーさんは 休[やす]みの 日[ひ]に 何[なに]が したいですか。",
+            promptId: "Apa yang ingin dilakukan Bu Lee pada hari libur?",
+            options: [
+              "デパートへ 買[か]い物[もの]に 行[い]きたいです。",
+              "美術館[びじゅつかん]へ 美術[びじゅつ]の 勉強[べんきょう]を 教[おし]えに 行[い]きたいです。",
+              "休[やす]みの 日[ひ]は どこへも 行[い]きたくないです。",
+              "京都[きょうと]の 美術館[びじゅつかん]へ 絵[え]を 見[み]に 行[い]きたいです。"
+            ],
+            optionsId: [
+              "Ingin pergi berbelanja ke department store.",
+              "Ingin pergi ke museum seni untuk mengajar seni rupa.",
+              "Pada hari libur tidak ingin pergi ke mana pun.",
+              "Ingin pergi ke museum seni Kyoto untuk melihat lukisan."
+            ],
+            answer: 3,
+            quickAnswer: "Bu Lee ingin melihat lukisan di museum seni Kyoto (絵を 見に 行きたい), tetapi tidak ingin ke dept. store.",
+            explain: "Bu Lee menjelaskan bahwa ia datang ke Jepang untuk belajar seni (美術の 勉強に 来ました) dan pada hari libur ingin pergi melihat lukisan di museum seni Kyoto (絵を 見に 行きたい), sementara ia menolak pergi ke department store (あまり 行きたくないです).",
+            optionExplains: [
+              "Salah: ia justru menyatakan tidak terlalu ingin pergi ke department store.",
+              "Salah: ia bukan mengajar seni rupa, melainkan ingin melihat lukisan.",
+              "Salah: ia ingin pergi ke Kyoto, bukan tidak ke mana pun.",
+              "Benar: sesuai dengan tujuan dan keinginannya di kalimat kedua."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Uji Dengar: Keinginan vs Penolakan & Perubahan Rencana",
+        grammarFocus: "Pembedaan N が ほしい vs V-ます+たい, bentuk negatif keinginan (～たくない), perubahan tujuan pergi",
+        questions: [
+          {
+            id: "ch13_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Saat jam istirahat siang, dua rekan kerja mendiskusikan tempat makan siang.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "おなかが すきましたね。あそこの カレーの 店[みせ]へ 昼[ひる]ごはんを 食[た]べに 行[い]きませんか。",
+                id: "Lapar ya. Bagaimana kalau pergi ke kedai kari di sana untuk makan siang?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "すみません。きょうは ちょっと カレーを 食[た]べたくないです。きのうの 夜[よる]も カレーでしたから。",
+                id: "Maaf. Hari ini saya agak tidak ingin makan kari. Karena tadi malam juga makan kari."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。じゃあ、何[なに]が 食[た]べたいですか。",
+                id: "Begitu ya. Kalau begitu, ingin makan apa?"
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "今日[きょう]は 寒[さむ]いですから、駅[えき]の 近[ちか]くの ラーメン屋[や]へ 行[い]きたいです。",
+                id: "Karena hari ini dingin, saya ingin pergi ke kedai ramen dekat stasiun."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "いいですよ。私[わたし]も ラーメンが 食[た]べたいですから、一緒[いっしょ]に 行[い]きましょう。",
+                id: "Boleh. Saya juga ingin makan ramen, jadi ayo pergi bersama."
+              }
+            ],
+            prompt: "2人[ふたり]は これから どこへ 何[なに]を しに 行[い]きますか。",
+            promptId: "Ke mana mereka berdua pergi dan untuk apa setelah ini?",
+            options: [
+              "カレーの 店[みせ]へ カレーを 食[た]べに 行[い]きます。",
+              "駅[えき]の 近[ちか]くの 喫茶店[きっさてん]へ コーヒーを 飲[の]みに 行[い]きます。",
+              "駅[えき]の 近[ちか]くの ラーメン屋[や]へ ラーメンを 食[た]べに 行[い]きます。",
+              "スーパーへ 晩[ばん]ごはんを 買[か]いに 行[い]きます。"
+            ],
+            optionsId: [
+              "Pergi ke kedai kari untuk makan kari.",
+              "Pergi ke kafe dekat stasiun untuk minum kopi.",
+              "Pergi ke kedai ramen dekat stasiun untuk makan ramen.",
+              "Pergi ke supermarket untuk membeli makan malam."
+            ],
+            answer: 2,
+            quickAnswer: "Pria menolak kari (食べたくない) dan mengusulkan ラーメン屋; wanita setuju ikut (一緒に 行きましょう).",
+            explain: "Meskipun awalnya wanita mengajak makan kari, pria menolaknya karena tadi malam sudah makan kari dan mengusulkan kedai ramen dekat stasiun. Wanita menyetujui usulan tersebut dengan 一緒に 行きましょう.",
+            optionExplains: [
+              "Salah: pria menolak makan kari dengan カレーを 食べたくないです.",
+              "Salah: tidak ada pembicaraan mengenai kafe atau kopi.",
+              "Benar: keduanya sepakat pergi ke kedai ramen dekat stasiun untuk makan ramen.",
+              "Salah: tujuan mereka adalah makan siang sekarang, bukan membeli makan malam."
+            ]
+          },
+          {
+            id: "ch13_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Percakapan tentang rencana liburan musim dingin seorang karyawan asing.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "ラオさん、冬休[ふゆやす]みに 家族[かぞく]に 会[あ]いに 国[くに]へ 帰[かえ]りますか。",
+                id: "Pak Rao, saat liburan musim dingin apakah pulang ke negara asal untuk bertemu keluarga?"
+              },
+              {
+                speaker: "ラオ",
+                gender: "male",
+                slot: 1,
+                jp: "最初[さいしょ]は 帰[かえ]りたかったです。でも、飛行機[ひこうき]の 切符[きっぷ]が とても 高[たか]いですから、今年[ことし]は 帰[かえ]りません。",
+                id: "Awalnya saya ingin pulang. Tetapi, karena tiket pesawat sangat mahal, tahun ini tidak pulang."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。じゃあ、冬休[ふゆやす]みは 何[なに]を しますか。",
+                id: "Begitu ya. Kalau begitu, saat liburan musim dingin mau melakukan apa?"
+              },
+              {
+                speaker: "ラオ",
+                gender: "male",
+                slot: 1,
+                jp: "友達[ともだち]と 京都[きょうと]へ 古[ふる]い お寺[てら]を 見[み]に 行[い]きたいです。",
+                id: "Saya ingin pergi ke Kyoto bersama teman untuk melihat kuil tua."
+              }
+            ],
+            prompt: "ラオさんは 冬休[ふゆやす]みに 何[なに]を しますか。",
+            promptId: "Apa rencana Pak Rao pada liburan musim dingin?",
+            options: [
+              "友達[ともだち]と 京都[きょうと]へ お寺[てら]を 見[み]に 行[い]きたいです。",
+              "家族[かぞく]に 会[あ]いに 国[くに]へ 帰[かえ]ります。",
+              "国[くに]へ 飛行機[ひこうき]の 切符[きっぷ]を 買[か]いに 行[い]きます。",
+              "会社[かいしゃ]へ 仕事[しごと]に 行[い]きます。"
+            ],
+            optionsId: [
+              "Ingin pergi ke Kyoto bersama teman untuk melihat kuil.",
+              "Pulang ke negara asal untuk bertemu keluarga.",
+              "Pergi ke negara asal untuk membeli tiket pesawat.",
+              "Pergi bekerja ke perusahaan."
+            ],
+            answer: 0,
+            quickAnswer: "Awalnya ingin pulang (帰りたかった), tapi tiket mahal sehingga tidak pulang; ingin ke Kyoto melihat kuil.",
+            explain: "Perhatikan bentuk lampau keinginan 帰りたかったです (tadinya ingin pulang) yang dibatalkan dengan 今年は 帰りません karena tiket mahal. Rencana finalnya adalah pergi ke Kyoto bersama teman untuk melihat kuil tua.",
+            optionExplains: [
+              "Benar: sesuai dengan pernyataan akhir Pak Rao mengenai rencana liburan musim dingin.",
+              "Salah: ia menegaskan tahun ini tidak pulang ke negara asal (帰りません).",
+              "Salah: justru karena tiket mahal ia tidak pulang.",
+              "Salah: tidak ada pembicaraan bekerja saat liburan musim dingin."
+            ]
+          },
+          {
+            id: "ch13_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang teman menanyakan tujuan tempat belanja.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "どこへ 買[か]い物[もの]に 行[い]きますか。",
+                id: "Mau pergi berbelanja ke mana?"
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "果物[くだもの]が 欲[ほ]しいです。",
+              "駅[えき]の 近[ちか]くの スーパーへ 行[い]きます。",
+              "きのう 買[か]いに 行[い]きました。",
+              "友達[ともだち]と 買[か]い物[もの]が したいです。"
+            ],
+            optionsId: [
+              "Saya ingin buah-buahan.",
+              "Saya pergi ke supermarket dekat stasiun.",
+              "Kemarin saya sudah pergi membeli.",
+              "Saya ingin berbelanja bersama teman."
+            ],
+            answer: 1,
+            quickAnswer: "Pertanyaan どこへ ～に 行きますか menanyakan tempat tujuan, sehingga dijawab dengan [Tempat] へ 行きます.",
+            explain: "Kata tanya どこへ menanyakan arah/tempat tujuan pergi. Jawaban yang paling langsung dan tepat adalah menyebutkan tempat tujuan diikuti partikel へ dan kata kerja 行きます.",
+            optionExplains: [
+              "Salah: menjawab barang yang diinginkan, bukan tempat tujuan.",
+              "Benar: menyebutkan nama tempat tujuan (スーパーへ) secara tepat.",
+              "Salah: pertanyaan memakai bentuk non-lampau 行きますか, bukan lampau.",
+              "Salah: tidak menyebutkan ke mana perginya."
+            ]
+          },
+          {
+            id: "ch13_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Dua orang membicarakan hobi fotografi, alasan datang ke Tokyo, dan barang yang diinginkan.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "シュミットさんは どうして 東京[とうきょう]へ 来[き]ましたか。",
+                id: "Pak Schmidt, mengapa datang ke Tokyo?"
+              },
+              {
+                speaker: "シュミット",
+                gender: "male",
+                slot: 1,
+                jp: "会社[かいしゃ]の 仕事[しごと]に 来[き]ました。でも、週末[しゅうまつ]は よく 山[やま]の 写真[しゃしん]を 撮[と]りに 行[い]きます。",
+                id: "Saya datang untuk pekerjaan perusahaan. Tetapi, akhir pekan saya sering pergi untuk memotret gunung."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "いいですね。今[いま]、何[なに]か 欲[ほ]しい ものが ありますか。",
+                id: "Bagus ya. Sekarang apakah ada barang yang diinginkan?"
+              },
+              {
+                speaker: "シュミット",
+                gender: "male",
+                slot: 1,
+                jp: "はい、もっと きれいな 写真[しゃしん]を 撮[と]りたいですから、新[あたら]しい カメラが 欲[ほ]しいです。日本[にほん]の カメラが 欲[ほ]しいです。",
+                id: "Ya, karena ingin mengambil foto yang lebih indah, saya ingin kamera baru. Saya ingin kamera Jepang."
+              }
+            ],
+            prompt: "シュミットさんの 話[はなし]で 正[ただ]しいのは どれですか。",
+            promptId: "Manakah pernyataan yang benar tentang Pak Schmidt?",
+            options: [
+              "写真[しゃしん]の 勉強[べんきょう]に 東京[とうきょう]へ 来[き]ました。",
+              "週末[しゅうまつ]は 仕事[しごと]を しに 会社[かいしゃ]へ 行[い]きます。",
+              "カメラは もう 欲[ほ]しくないです。",
+              "仕事[しごと]に 東京[とうきょう]へ 来[き]ました。今[いま] 新[あたら]しい カメラが 欲[ほ]しいです。"
+            ],
+            optionsId: [
+              "Datang ke Tokyo untuk belajar fotografi.",
+              "Akhir pekan pergi ke perusahaan untuk bekerja.",
+              "Sudah tidak menginginkan kamera lagi.",
+              "Datang ke Tokyo untuk bekerja. Sekarang menginginkan kamera baru."
+            ],
+            answer: 3,
+            quickAnswer: "Alasan ke Tokyo: 仕事に 来ました. Keinginan sekarang: 写真を撮りたいので 新しい カメラが 欲しい.",
+            explain: "Pak Schmidt membedakan tujuan kedatangan ke Tokyo yaitu untuk bekerja di perusahaan (仕事に 来ました) dengan kegiatan akhir pekannya (memotret gunung), serta keinginannya sekarang untuk memiliki kamera Jepang yang baru.",
+            optionExplains: [
+              "Salah: datang ke Tokyo untuk bekerja (仕事に), bukan belajar fotografi.",
+              "Salah: akhir pekan ia pergi memotret gunung, bukan bekerja di kantor.",
+              "Salah: ia justru sangat menginginkan kamera baru.",
+              "Benar: memadukan alasan kedatangan ke Tokyo dan barang yang diinginkan dengan akurat."
+            ]
+          }
         ]
       }
     ]
@@ -898,6 +2249,440 @@
           "Salah: pria meminta cara baca kanji dengan hiragana, bukan peta lokasi."
         ]
       }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Instruksi Persiapan Kantor, Kegiatan Berlangsung, & Tawar Bantuan",
+        grammarFocus: "Permintaan (～てください), aktivitas sedang berlangsung (～ています), menawarkan bantuan (～ましょうか)",
+        questions: [
+          {
+            id: "ch14_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Di ruang kerja kantor, atasan memberi tugas persiapan rapat kepada seorang staf.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "鈴木[すずき]さん、これから 会議[かいぎ]が ありますから、部屋[へや]の エアコンを つけて ください。それから、この 資料[しりょう]を 5枚[まい] コピーして ください。",
+                id: "Pak Suzuki, setelah ini ada rapat, jadi tolong nyalakan AC ruangan. Lalu, tolong fotokopi dokumen ini 5 lembar."
+              },
+              {
+                speaker: "鈴木[すずき]",
+                gender: "male",
+                slot: 1,
+                jp: "わかりました。田中[たなか]さんも 呼[よ]びましょうか。",
+                id: "Dimengerti. Apakah saya panggil Pak Tanaka juga?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "いいえ、田中[たなか]さんは 今[いま] 外[そと]で 電話[でんわ]を かけて いますから、いいです。あとで 私[わたし]が 呼[よ]びます。",
+                id: "Tidak, Pak Tanaka sekarang sedang menelepon di luar, jadi tidak usah. Nanti saya yang memanggil."
+              }
+            ],
+            prompt: "鈴木[すずき]さんは これから 何[なに]を しますか。",
+            promptId: "Apa yang akan dilakukan oleh Pak Suzuki setelah ini?",
+            options: [
+              "エアコンを つけます。それから、資料[しりょう]を コピーします。",
+              "エアコンを 消[け]します。それから、田中[たなか]さんを 呼[よ]びます。",
+              "田中[たなか]さんに 電話[でんわ]を かけます。",
+              "資料[しりょう]を コピーしません。田中[たなか]さんを 呼[よ]びます。"
+            ],
+            optionsId: [
+              "Menyalakan AC, lalu memfotokopi dokumen.",
+              "Mematikan AC, lalu memanggil Pak Tanaka.",
+              "Menelepon Pak Tanaka.",
+              "Tidak memfotokopi dokumen. Memanggil Pak Tanaka."
+            ],
+            answer: 0,
+            quickAnswer: "Dua perintah yang diterima: エアコンを つけて ください dan 資料を コピーして ください. Tawaran memanggil Tanaka ditolak.",
+            explain: "Atasan meminta Pak Suzuki menyalakan AC (つけて ください) dan memfotokopi dokumen 5 lembar (コピーして ください). Saat Pak Suzuki menawarkan untuk memanggil Pak Tanaka (呼びましょうか), atasan menolak karena nanti ia sendiri yang memanggil.",
+            optionExplains: [
+              "Benar: kedua tugas yang diperintahkan kepada Pak Suzuki adalah menyalakan AC dan memfotokopi dokumen.",
+              "Salah: AC diminta dinyalakan (つけて), bukan dimatikan (消して), dan memanggil Pak Tanaka ditolak.",
+              "Salah: yang sedang menelepon adalah Pak Tanaka sendiri.",
+              "Salah: memfotokopi dokumen justru termasuk tugas yang diminta."
+            ]
+          },
+          {
+            id: "ch14_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Percakapan lewat telepon antara dua teman pada hari Minggu siang.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "もしもし、マリアさん。今[いま]、何[なに]を して いますか。",
+                id: "Halo, Maria. Sekarang sedang melakukan apa?"
+              },
+              {
+                speaker: "マリア",
+                gender: "female",
+                slot: 1,
+                jp: "今[いま]、うちで 誕生日[たんじょうび]の ケーキを 作[つく]って います。",
+                id: "Sekarang di rumah saya sedang membuat kue ulang tahun."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。お姉[ねえ]さんも 一緒[いっしょ]に 作[つく]って いますか。",
+                id: "Begitu ya. Kakak perempuan juga sedang membuat bersama?"
+              },
+              {
+                speaker: "マリア",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、姉[あね]は 部屋[へや]で 音楽[おんがく]を 聞[き]いて います。あとで 一緒[いっしょ]に ケーキを 食[た]べます。",
+                id: "Tidak, kakak saya sedang mendengarkan musik di kamar. Nanti kami makan kue bersama."
+              }
+            ],
+            prompt: "マリアさんは 今[いま] 何[なに]を して いますか。",
+            promptId: "Apa yang sedang dilakukan Maria sekarang?",
+            options: [
+              "部屋[へや]で 音楽[おんがく]を 聞[き]いて います。",
+              "友達[ともだち]と ケーキを 食[た]べて います。",
+              "うちで ケーキを 作[つく]って います。",
+              "店[みせ]で ケーキを 買[か]って います。"
+            ],
+            optionsId: [
+              "Sedang mendengarkan musik di kamar.",
+              "Sedang makan kue bersama teman.",
+              "Sedang membuat kue di rumah.",
+              "Sedang membeli kue di toko."
+            ],
+            answer: 2,
+            quickAnswer: "Maria berkata: うちで ケーキを 作って います. Yang mendengarkan musik adalah kakaknya.",
+            explain: "Pola ～ています di sini menunjukkan aktivitas yang sedang berlangsung saat percakapan terjadi. Maria sedang membuat kue di rumah (作って います), sedangkan kakaknya sedang mendengarkan musik (聞いて います).",
+            optionExplains: [
+              "Salah: yang sedang mendengarkan musik adalah kakak perempuan Maria, bukan Maria.",
+              "Salah: makan kuenya dilakukan nanti (あとで), bukan sekarang.",
+              "Benar: persis sesuai ucapan Maria うちで 誕生日の ケーキを 作って います.",
+              "Salah: ia membuat kue di rumah, bukan membeli di toko."
+            ]
+          },
+          {
+            id: "ch14_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Di dalam ruang kelas atau kantor yang terasa dingin, seorang teman menawarkan menutup jendela.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "少[すこ]し 寒[さむ]いですね。窓[まど]を 閉[し]めましょうか。",
+                id: "Agak dingin ya. Bolehkah saya tutup jendelanya?"
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "はい、閉[し]めて います。",
+              "ええ、すみません。お願[ねが]いします。",
+              "はい、私[わたし]が 閉[し]めましょうか。",
+              "どうぞ、閉[し]めて ください。"
+            ],
+            optionsId: [
+              "Ya, sedang menutup.",
+              "Ya, maaf (merepotkan). Tolong ya.",
+              "Ya, apakah saya yang menutup?",
+              "Silakan, tutuplah."
+            ],
+            answer: 1,
+            quickAnswer: "Menerima tawaran ～ましょうか dengan sopan menggunakan ええ、すみません。お願いします。",
+            explain: "Saat lawan bicara menawarkan bantuan dengan ～ましょうか, ungkapan penerimaan yang sopan dan wajar adalah berterima kasih/meminta maaf ringan lalu mengiyakan dengan すみません。お願[ねが]いします.",
+            optionExplains: [
+              "Salah: 閉めて います menyatakan kondisi sedang menutup, bukan menerima tawaran.",
+              "Benar: respons standar yang sopan untuk menerima tawaran bantuan.",
+              "Salah: mengulang tawaran balik kepada orang yang sudah menawarkan.",
+              "Salah: どうぞ、閉めて ください bernada menyuruh lawan bicara."
+            ]
+          },
+          {
+            id: "ch14_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Seorang petugas stasiun menjelaskan langkah membeli karcis kereta di mesin otomatis.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。切符[きっぷ]の 買[か]い方[かた]を 教[おし]えて ください。",
+                id: "Permisi. Tolong ajari cara membeli tiket."
+              },
+              {
+                speaker: "駅員[えきいん]",
+                gender: "female",
+                slot: 1,
+                jp: "はい。まず、ここに お金[かね]を 入[い]れて ください。",
+                id: "Ya. Pertama, tolong masukkan uang di sini."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "はい、入[い]れました。次[つぎ]は どうしますか。",
+                id: "Ya, sudah saya masukkan. Berikutnya bagaimana?"
+              },
+              {
+                speaker: "駅員[えきいん]",
+                gender: "female",
+                slot: 1,
+                jp: "次[つぎ]に、この 180円[えん]の ボタンを 押[お]して ください。最後[さいご]に、下[した]から 切符[きっぷ]を 取[と]って ください。",
+                id: "Berikutnya, tolong tekan tombol 180 yen ini. Terakhir, tolong ambil tiketnya dari bawah."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は お金[かね]を 入[い]れました。次[つぎ]に 何[なに]を しますか。",
+            promptId: "Laki-laki tersebut sudah memasukkan uang. Berikutnya ia melakukan apa?",
+            options: [
+              "もう 一度[いちど] お金[かね]を 入[い]れます。",
+              "駅員[えきいん]に お金[かね]を 渡[わた]します。",
+              "切符[きっぷ]を 機械[きかい]に 入[い]れます。",
+              "180円[えん]の ボタンを 押[お]します。"
+            ],
+            optionsId: [
+              "Memasukkan uang sekali lagi.",
+              "Menyerahkan uang kepada petugas stasiun.",
+              "Memasukkan tiket ke mesin.",
+              "Menekan tombol 180 yen."
+            ],
+            answer: 3,
+            quickAnswer: "Setelah memasukkan uang (入れました), instruksi berikutnya adalah 180円の ボタンを 押して ください.",
+            explain: "Dalam rangkaian instruksi ～てください, laki-laki sudah menyelesaikan langkah pertama (memasukkan uang), sehingga langkah berikutnya (次に) adalah menekan tombol 180 yen sebelum mengambil tiket.",
+            optionExplains: [
+              "Salah: uang sudah dimasukkan pada langkah pertama.",
+              "Salah: uang dimasukkan ke mesin, bukan diserahkan ke petugas.",
+              "Salah: tiket diambil dari bawah di langkah terakhir, bukan dimasukkan.",
+              "Benar: sesuai instruksi petugas 次に、この 180円の ボタンを 押して ください."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Uji Dengar: Rangkaian Permintaan & Situasi Telepon",
+        grammarFocus: "Menyeleksi instruksi yang diterima/ditolak pada ～てください dan ～ましょうか, keadaan ～ています",
+        questions: [
+          {
+            id: "ch14_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Di ruang pertemuan, dua staf mempersiapkan ruangan sebelum tamu datang.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさん、すみませんが、ホワイトボードに きょうの 予定[よてい]を 書[か]いて ください。",
+                id: "Pak Miller, maaf, tolong tulis jadwal hari ini di papan tulis."
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "はい、わかりました。コーヒーも 入[い]れましょうか。",
+                id: "Ya, dimengerti. Apakah saya buatkan kopi juga?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "いいえ、コーヒーは もう ありますから、いいです。あ、それから、ドアを 閉[し]めて ください。",
+                id: "Tidak, kopi sudah ada, jadi tidak usah. Oh, lalu, tolong tutup pintunya."
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "はい。じゃあ、まず 予定[よてい]を 書[か]きます。",
+                id: "Baik. Kalau begitu, pertama saya tulis jadwalnya."
+              }
+            ],
+            prompt: "ミラーさんは 何[なに]を しますか。",
+            promptId: "Apa saja yang dilakukan oleh Pak Miller?",
+            options: [
+              "コーヒーを 入[い]れます。それから、ドアを 閉[し]めます。",
+              "ホワイトボードに 予定[よてい]を 書[か]きます。それから、コーヒーを 入[い]れます。",
+              "ホワイトボードに 予定[よてい]を 書[か]きます。それから、ドアを 閉[し]めます。",
+              "ドアを 開[あ]けます。それから、コーヒーを 買[か]います。"
+            ],
+            optionsId: [
+              "Membuat kopi, lalu menutup pintu.",
+              "Menulis jadwal di papan tulis. Lalu membuat kopi.",
+              "Menulis jadwal di papan tulis. Lalu menutup pintu.",
+              "Membuka pintu, lalu membeli kopi."
+            ],
+            answer: 2,
+            quickAnswer: "Permintaan yang diterima: 予定を 書いて ください dan ドアを 閉めて ください; kopi ditolak.",
+            explain: "Pak Miller menawarkan membuat kopi (入れましょうか), tetapi ditolak karena kopi sudah ada. Jadi tugas Pak Miller hanya menulis jadwal di papan tulis dan menutup pintu.",
+            optionExplains: [
+              "Salah: tawaran membuat kopi ditolak dengan いいえ、コーヒーは もう ありますから.",
+              "Salah: tidak perlu membuat kopi.",
+              "Benar: kedua perintah yang diminta kepada Pak Miller terpenuhi.",
+              "Salah: ia diminta menutup pintu, bukan membuka atau membeli kopi."
+            ]
+          },
+          {
+            id: "ch14_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Seseorang menelepon ke kantor untuk mencari Pak Yamada dan berbicara dengan resepsionis.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "もしもし、山田[やまだ]さんを お願[ねが]いします。",
+                id: "Halo, tolong sambungkan ke Pak Yamada."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "すみません。山田[やまだ]は 今[いま]、会議室[かいぎしつ]で お客[きゃく]さんと 話[はな]して います。",
+                id: "Maaf. Yamada sekarang sedang berbicara dengan tamu di ruang rapat."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。じゃあ、30分[ぷん]ぐらい あとで もう 一度[いちど] かけます。",
+                id: "Begitu ya. Kalau begitu, sekitar 30 menit lagi saya akan menelepon sekali lagi."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "はい、わかりました。よろしく お願[ねが]いします。",
+                id: "Baik, dimengerti. Terima kasih."
+              }
+            ],
+            prompt: "山田[やまだ]さんは 今[いま] 何[なに]を して いますか。",
+            promptId: "Apa yang sedang dilakukan Pak Yamada sekarang?",
+            options: [
+              "会議室[かいぎしつ]で お客[きゃく]さんと 話[はな]して います。",
+              "昼[ひる]ごはんを 食[た]べて います。",
+              "外[そと]で 電話[でんわ]を かけて います。",
+              "30分[ぷん]ぐらい 休[やす]んで います。"
+            ],
+            optionsId: [
+              "Sedang berbicara dengan tamu di ruang rapat.",
+              "Sedang makan siang.",
+              "Sedang menelepon di luar.",
+              "Sedang beristirahat sekitar 30 menit."
+            ],
+            answer: 0,
+            quickAnswer: "Resepsionis menjelaskan: 山田は 今、会議室で お客さんと 話して います.",
+            explain: "Informasi utama tentang keadaan Pak Yamada saat ini diungkapkan dengan bentuk ～ています oleh resepsionis: ia sedang berbicara dengan tamu di ruang rapat.",
+            optionExplains: [
+              "Benar: langsung sesuai dengan penjelasan resepsionis.",
+              "Salah: makan siang tidak disebut dalam percakapan telepon.",
+              "Salah: yang akan menelepon kembali adalah penelepon, bukan Pak Yamada.",
+              "Salah: 30 menit adalah jeda waktu sampai penelepon menghubungi lagi."
+            ]
+          },
+          {
+            id: "ch14_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang mahasiswa meminta temannya berbicara lebih pelan dan mengulangi penjelasannya.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません、よく わかりません。もう 一度[いちど] ゆっくり 言[い]って ください。",
+                id: "Maaf, saya kurang mengerti. Tolong katakan sekali lagi dengan pelan."
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "いいえ、言[い]って います。",
+              "はい、もう 一度[いちど] 聞[き]きましょうか。",
+              "いいえ、ゆっくり 歩[ある]きましょう。",
+              "はい、わかりました。すみません。"
+            ],
+            optionsId: [
+              "Tidak, sedang mengatakan.",
+              "Ya, bolehkah saya mendengarkan sekali lagi?",
+              "Tidak, ayo berjalan pelan.",
+              "Ya, dimengerti. Maaf ya."
+            ],
+            answer: 3,
+            quickAnswer: "Permintaan ～てください dijawab dengan persetujuan sopan: はい、わかりました。",
+            explain: "Saat seseorang meminta mengulang ucapan dengan もう 一度 ゆっくり 言って ください, respons yang tepat dan sopan adalah はい、わかりました。すみません (Ya, dimengerti, maaf ya).",
+            optionExplains: [
+              "Salah: tidak menanggapi permintaan mengulang secara pelan.",
+              "Salah: yang mendengarkan adalah penanya, bukan pembicara.",
+              "Salah: kata kerja 歩きましょう (mari berjalan) tidak nyambung dengan konteks.",
+              "Benar: menyanggupi permintaan dengan sopan."
+            ]
+          },
+          {
+            id: "ch14_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Di meja resepsionis kantor atau klinik, petugas meminta tamu mengisi formulir dan menunggu.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。まず、この 紙[かみ]に お名前[なまえ]と 電話番号[でんわばんごう]を 書[か]いて ください。",
+                id: "Permisi. Pertama, tolong tulis nama dan nomor telepon di kertas ini."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 1,
+                jp: "はい。住所[じゅうしょ]も 書[か]きましょうか。",
+                id: "Baik. Apakah saya tulis alamat juga?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "いいえ、住所[じゅうしょ]は いいです。それから、あちらの いすで 少[すこ]し 待[ま]って ください。今[いま]、担当者[たんとうしゃ]は ほかの方[かた]と 話[はな]して いますから。",
+                id: "Tidak, alamat tidak usah. Lalu, tolong tunggu sebentar di kursi sebelah sana. Karena sekarang penanggung jawabnya sedang berbicara dengan orang lain."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は 何[なに]を しますか。",
+            promptId: "Apa yang dilakukan oleh laki-laki tersebut?",
+            options: [
+              "紙[かみ]に 名前[なまえ]と 住所[じゅうしょ]を 書[か]きます。それから、いすで 待[ま]ちます。",
+              "紙[かみ]に 名前[なまえ]と 電話番号[でんわばんごう]を 書[か]きます。それから、いすで 待[ま]ちます。",
+              "すぐ 担当者[たんとうしゃ]と 話[はな]します。",
+              "紙[かみ]に 電話番号[でんわばんごう]だけ 書[か]きます。それから、外[そと]へ 出[で]ます。"
+            ],
+            optionsId: [
+              "Menulis nama dan alamat di kertas, lalu menunggu di kursi.",
+              "Menulis nama dan nomor telepon di kertas, lalu menunggu di kursi.",
+              "Langsung berbicara dengan penanggung jawab.",
+              "Hanya menulis nomor telepon di kertas, lalu keluar."
+            ],
+            answer: 1,
+            quickAnswer: "Tulis 名前 dan 電話番号 (alamat tidak perlu: 住所は いいです), lalu tunggu di kursi (いすで 待って ください).",
+            explain: "Petugas meminta tamu menulis nama dan nomor telepon, menolak tawaran menulis alamat (住所は いいです), dan meminta menunggu di kursi karena penanggung jawab sedang berbicara dengan orang lain.",
+            optionExplains: [
+              "Salah: alamat ditolak oleh petugas (住所は いいです).",
+              "Benar: memuat data yang diminta (nama & nomor telepon) dan instruksi menunggu di kursi.",
+              "Salah: penanggung jawab sedang berbicara dengan orang lain (話して います), jadi harus menunggu.",
+              "Salah: nama juga harus ditulis dan ia menunggu di kursi di dalam, bukan keluar."
+            ]
+          }
+        ]
+      }
     ]
   };
 
@@ -1112,6 +2897,454 @@
           "Benar: sesuai dengan kalimat alasan テストを して いますから.",
           "Salah: tidak ada pernyataan bahwa petugas kantor tidak ada.",
           "Salah: ujiannya justru sedang berlangsung (しています), belum selesai."
+        ]
+      }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Aturan Kantor, Izin Kerja, & Profil Rekan",
+        grammarFocus: "Izin (～てもいいですか), larangan (～てはいけません), status (～ています・知りません)",
+        questions: [
+          {
+            id: "ch15_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Seorang karyawan baru bertanya tentang peraturan di ruang kerja kepada seniornya.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。この 机[つくえ]で コーヒーを 飲[の]んでも いいですか。",
+                id: "Permisi. Bolehkah minum kopi di meja ini?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "ええ、飲[の]んでも いいですよ。でも、ここで ごはんを 食[た]べては いけません。食堂[しょくどう]で 食[た]べて ください。",
+                id: "Ya, boleh minum kok. Tetapi, di sini tidak boleh makan nasi/makan berat. Tolong makan di kantin."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "わかりました。あと、この 窓[まど]を 開[あ]けても いいですか。",
+                id: "Dimengerti. Lalu, bolehkah membuka jendela ini?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、開[あ]けては いけません。今[いま]、エアコンを つけて いますから。",
+                id: "Tidak, tidak boleh dibuka. Karena sekarang AC sedang menyala."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は この 机[つくえ]の ところで 何[なに]を しても いいですか。",
+            promptId: "Apa yang boleh dilakukan oleh laki-laki tersebut di area meja ini?",
+            options: [
+              "ごはんを 食[た]べても いいです。",
+              "コーヒーを 飲[の]んでも いいです。",
+              "窓[まど]を 開[あ]けても いいです。",
+              "コーヒーも ごはんも ダメです。"
+            ],
+            optionsId: [
+              "Boleh makan nasi.",
+              "Boleh minum kopi.",
+              "Boleh membuka jendela.",
+              "Baik kopi maupun nasi tidak boleh."
+            ],
+            answer: 1,
+            quickAnswer: "Minum kopi diizinkan (飲んでも いいですよ), tetapi makan di meja dan membuka jendela dilarang (～ては いけません).",
+            explain: "Senior mengizinkan minum kopi di meja kerja dengan 飲んでも いいですよ, namun melarang makan (食べては いけません) dan melarang membuka jendela (開けては いけません) karena AC sedang dinyalakan.",
+            optionExplains: [
+              "Salah: makan di meja dilarang dan diarahkan ke kantin.",
+              "Benar: minum kopi adalah satu-satunya aktivitas yang diizinkan di meja tersebut.",
+              "Salah: membuka jendela dilarang karena AC menyala.",
+              "Salah: minum kopi diizinkan, tidak dilarang semuanya."
+            ]
+          },
+          {
+            id: "ch15_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua karyawan membicarakan tempat tinggal, status pernikahan, dan pekerjaan karyawan baru bernama Bu Maria.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "新[あたら]しい 社員[しゃいん]の マリアさんは どこに 住[す]んで いますか。",
+                id: "Karyawan baru bernama Bu Maria tinggal di mana?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "横浜[よこはま]に 住[す]んで います。ご主人[しゅじん]と 2人[ふたり]で 住[す]んで いますよ。",
+                id: "Tinggal di Yokohama. Tinggal berdua dengan suaminya lho."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "あ、もう 結婚[けっこん]して いますか。ご主人[しゅじん]の お仕事[しごと]は 何[なん]ですか。",
+                id: "Oh, sudah menikah ya? Pekerjaan suaminya apa?"
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "はい、結婚[けっこん]して います。ご主人[しゅじん]は 横浜[よこはま]の 銀行[ぎんこう]で 働[はたら]いて います。",
+                id: "Ya, sudah menikah. Suaminya bekerja di bank Yokohama."
+              }
+            ],
+            prompt: "マリアさんの ご主人[しゅじん]は どこで 働[はたら]いて いますか。また、2人[ふたり]は どこに 住[す]んで いますか。",
+            promptId: "Di mana suami Bu Maria bekerja, dan di mana mereka berdua tinggal?",
+            options: [
+              "東京[とうきょう]の 会社[かいしゃ]で 働[はたら]いて います。東京[とうきょう]に 住[す]んで います。",
+              "病院[びょういん]で 働[はたら]いて います。横浜[よこはま]に 住[す]んで います。",
+              "横浜[よこはま]の 銀行[ぎんこう]で 働[はたら]いて います。大阪[おおさか]に 住[す]んで います。",
+              "横浜[よこはま]の 銀行[ぎんこう]で 働[はたら]いて います。横浜[よこはま]に 住[す]んで います。"
+            ],
+            optionsId: [
+              "Bekerja di perusahaan Tokyo. Tinggal di Tokyo.",
+              "Bekerja di rumah sakit. Tinggal di Yokohama.",
+              "Bekerja di bank Yokohama. Tinggal di Osaka.",
+              "Bekerja di bank Yokohama. Tinggal di Yokohama."
+            ],
+            answer: 3,
+            quickAnswer: "Status keduanya: 横浜に 住んで います dan suaminya 横浜の 銀行で 働いて います.",
+            explain: "Pola ～ています digunakan untuk status menetap (住んで います), pernikahan (結婚して います), dan pekerjaan (働いて います). Keduanya tinggal di Yokohama dan suaminya bekerja di bank Yokohama.",
+            optionExplains: [
+              "Salah: bukan di Tokyo.",
+              "Salah: suaminya bekerja di bank, bukan rumah sakit.",
+              "Salah: tempat tinggal mereka adalah Yokohama, bukan Osaka.",
+              "Benar: kedua informasi tempat kerja suami dan tempat tinggal cocok."
+            ]
+          },
+          {
+            id: "ch15_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Seorang mahasiswa atau staf meminta izin pulang lebih awal karena sakit kepala.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。きょうは 頭[あたま]が 痛[いた]いですから、早[はや]く 帰[かえ]っても いいですか。",
+                id: "Maaf. Hari ini kepala saya sakit, bolehkah saya pulang lebih cepat?"
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban laki-laki tersebut?",
+            options: [
+              "ええ、いいですよ。お大事[だいじ]に。",
+              "いいえ、帰[かえ]って います。",
+              "ええ、帰[かえ]っては いけません。",
+              "はい、知[し]りません。"
+            ],
+            optionsId: [
+              "Ya, boleh kok. Semoga lekas sembuh.",
+              "Tidak, sedang pulang.",
+              "Ya, tidak boleh pulang.",
+              "Ya, saya tidak tahu."
+            ],
+            answer: 0,
+            quickAnswer: "Menyetujui izin ～ても いいですか disertai perhatian pada orang sakit: ええ、いいですよ。お大事に。",
+            explain: "Permintaan izin ～ても いいですか dijawab dengan ええ、いいですよ saat mengizinkan, dan ungkapan お大事[だいじ]に (semoga lekas sembuh) sangat wajar diucapkan kepada seseorang yang kurang sehat.",
+            optionExplains: [
+              "Benar: memberikan izin dengan ramah serta mendoakan kesembuhannya.",
+              "Salah: 帰って います berarti sedang pulang, bukan menjawab izin.",
+              "Salah: bertentangan antara ええ (ya) dan いけません (dilarang).",
+              "Salah: 知りません tidak nyambung dengan permintaan izin pulang."
+            ]
+          },
+          {
+            id: "ch15_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Dua rekan kerja mencari lokasi restoran baru dan bertanya soal peta.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "佐藤[さとう]さん、駅[えき]の 南[みなみ]の 新[あたら]しい レストランを 知[し]って いますか。",
+                id: "Bu Sato, apakah tahu restoran baru di selatan stasiun?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、知[し]りません。でも、町[まち]の 地図[ちず]を 持[も]って いますよ。",
+                id: "Tidak, saya tidak tahu. Tetapi, saya punya peta kota lho."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "本当[ほんとう]ですか。その 地図[ちず]を 見[み]ても いいですか。",
+                id: "Benarkah? Bolehkah saya melihat peta itu?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 1,
+                jp: "ええ、いいですよ。どうぞ。コピーしても いいですよ。",
+                id: "Ya, boleh kok. Silakan. Mau difotokopi juga boleh."
+              }
+            ],
+            prompt: "佐藤[さとう]さんの 話[はなし]で 正[ただ]しいのは どれですか。",
+            promptId: "Manakah pernyataan yang benar tentang Bu Sato?",
+            options: [
+              "新[あたら]しい レストランを 知[し]って います。",
+              "地図[ちず]を 持[も]って いません。",
+              "レストランは 知[し]りませんが、地図[ちず]を 持[も]って います。",
+              "地図[ちず]を コピーしては いけません。"
+            ],
+            optionsId: [
+              "Tahu restoran baru tersebut.",
+              "Tidak membawa/mempunyai peta.",
+              "Tidak tahu restorannya, tetapi membawa/mempunyai peta.",
+              "Tidak boleh memfotokopi peta."
+            ],
+            answer: 2,
+            quickAnswer: "Bentuk negatif 知っています adalah 知りません; ia mengaku 知りません tetapi 地図を 持って います.",
+            explain: "Perhatikan tata bahasa Bab 15: bentuk negatif dari 知って います adalah 知りません (bukan 知って いません). Bu Sato tidak tahu restorannya, tetapi membawa peta kota dan mengizinkan peta itu dilihat atau difotokopi.",
+            optionExplains: [
+              "Salah: Bu Sato jelas menjawab いいえ、知りません.",
+              "Salah: ia mengatakan 町の 地図を 持って いますよ.",
+              "Benar: merangkum dua status kepemilikan dan pengetahuan Bu Sato dengan tepat.",
+              "Salah: ia justru mengizinkan dengan コピーしても いいですよ."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Uji Dengar: Larangan Bersyarat, Penolakan Izin, & Status",
+        grammarFocus: "Menolak izin dengan ～てはいけません, alasan ～から, status ～ています, negatif 知っています → 知りません",
+        questions: [
+          {
+            id: "ch15_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Mondai 1: Pemahaman Tugas (課題理解)",
+            situation: "Di perpustakaan universitas, seorang mahasiswa bertanya aturan penggunaan fasilitas kepada petugas.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。ここで パソコンを 使[つか]っても いいですか。",
+                id: "Permisi. Bolehkah menggunakan laptop di sini?"
+              },
+              {
+                speaker: "係[かかり]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "ええ、パソコンは 使[つか]っても いいですよ。でも、この 部屋[へや]で 電話[でんわ]を かけては いけません。",
+                id: "Ya, laptop boleh dipakai kok. Tetapi, di ruangan ini tidak boleh menelepon."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "わかりました。あの 辞書[じしょ]を 借[か]りても いいですか。",
+                id: "Dimengerti. Bolehkah meminjam kamus itu?"
+              },
+              {
+                speaker: "係[かかり]の 人[ひと]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、あの 辞書[じしょ]は ここで 読[よ]んで ください。外[そと]へ 出[だ]しては いけません。",
+                id: "Tidak, kamus itu tolong dibaca di sini. Tidak boleh dibawa keluar."
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]は この 部屋[へや]で 何[なに]を しては いけませんか。",
+            promptId: "Apa yang tidak boleh dilakukan oleh laki-laki tersebut di ruangan ini?",
+            options: [
+              "パソコンを 使[つか]っては いけません。辞書[じしょ]を 読[よ]んでは いけません。",
+              "この 部屋[へや]で 辞書[じしょ]を 読[よ]んでは いけません。",
+              "パソコンを 使[つか]っては いけません。",
+              "電話[でんわ]を かけては いけません。辞書[じしょ]を 外[そと]へ 出[だ]しては いけません。"
+            ],
+            optionsId: [
+              "Tidak boleh menggunakan laptop. Tidak boleh membaca kamus.",
+              "Tidak boleh membaca kamus di ruangan ini.",
+              "Tidak boleh menggunakan laptop.",
+              "Tidak boleh menelepon. Tidak boleh membawa kamus ke luar."
+            ],
+            answer: 3,
+            quickAnswer: "Dilarang (～てはいけません): menelepon (電話を かけては いけません) dan membawa kamus keluar (外へ 出しては いけません).",
+            explain: "Petugas mengizinkan memakai laptop dan membaca kamus di dalam ruangan, tetapi melarang dua hal dengan pola ～ては いけません: menelepon di ruangan dan membawa kamus ke luar perpustakaan.",
+            optionExplains: [
+              "Salah: kedua aktivitas tersebut justru diizinkan di dalam ruangan.",
+              "Salah: membaca kamus di dalam ruangan diizinkan (ここで 読んで ください).",
+              "Salah: memakai laptop diizinkan dengan 使っても いいですよ.",
+              "Benar: kedua larangan sesuai dengan ucapan petugas."
+            ]
+          },
+          {
+            id: "ch15_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Mondai 2: Pemahaman Poin (ポイント理解)",
+            situation: "Dua rekan kerja membicarakan tempat tinggal dan pekerjaan kakak laki-laki Pak Miller saat ini.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさんの お兄[にい]さんは 今[いま]、東京[とうきょう]に 住[す]んで いますか。",
+                id: "Apakah kakak laki-laki Pak Miller sekarang tinggal di Tokyo?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、去年[きょねん]まで 東京[とうきょう]に 住[す]んで いましたが、今[いま]は 京都[きょうと]に 住[す]んで います。",
+                id: "Tidak, sampai tahun lalu tinggal di Tokyo, tetapi sekarang tinggal di Kyoto."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。お兄[にい]さんの お仕事[しごと]は 何[なん]ですか。",
+                id: "Begitu ya. Pekerjaan kakak laki-laki Anda apa?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "高校[こうこう]で 英語[えいご]を 教[おし]えて います。もう 結婚[けっこん]して いますよ。",
+                id: "Mengajar bahasa Inggris di SMA. Sudah menikah juga lho."
+              }
+            ],
+            prompt: "ミラーさんの お兄[にい]さんは 今[いま] どこに 住[す]んで いますか。また、何[なに]を して いますか。",
+            promptId: "Di mana kakak laki-laki Pak Miller sekarang tinggal, dan apa pekerjaannya?",
+            options: [
+              "東京[とうきょう]に 住[す]んで います。高校[こうこう]で 英語[えいご]を 教[おし]えて います。",
+              "京都[きょうと]に 住[す]んで います。銀行[ぎんこう]で 働[はたら]いて います。",
+              "京都[きょうと]に 住[す]んで います。高校[こうこう]で 英語[えいご]を 教[おし]えて います。",
+              "東京[とうきょう]に 住[す]んで います。まだ 独身[どくしん]です。"
+            ],
+            optionsId: [
+              "Tinggal di Tokyo. Mengajar bahasa Inggris di SMA.",
+              "Tinggal di Kyoto. Bekerja di bank.",
+              "Tinggal di Kyoto. Mengajar bahasa Inggris di SMA.",
+              "Tinggal di Tokyo. Masih lajang."
+            ],
+            answer: 2,
+            quickAnswer: "Dulu sampai tahun lalu di Tokyo, tetapi sekarang 今は 京都に 住んで います dan 高校で 英語を 教えて います.",
+            explain: "Perhatikan perubahan waktu: Tokyo adalah tempat tinggal sampai tahun lalu (去年まで), sedangkan tempat tinggal sekarang adalah Kyoto (今は 京都に 住んで います), dan profesinya adalah mengajar bahasa Inggris di SMA.",
+            optionExplains: [
+              "Salah: tinggal di Tokyo adalah kondisi sampai tahun lalu, bukan sekarang.",
+              "Salah: profesinya adalah guru bahasa Inggris SMA, bukan pegawai bank.",
+              "Benar: tempat tinggal sekarang (Kyoto) dan profesi (mengajar bahasa Inggris di SMA) akurat.",
+              "Salah: bukan di Tokyo dan sudah menikah (結婚して います)."
+            ]
+          },
+          {
+            id: "ch15_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Mondai 3: Respons Cepat (即時応答)",
+            situation: "Di ruang ujian atau kantor, seseorang meminta izin menggunakan pensil di atas meja.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません、この 鉛筆[えんぴつ]を 使[つか]っても いいですか。",
+                id: "Permisi, bolehkah saya menggunakan pensil ini?"
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は 何[なん]と 答[こた]えますか。",
+            promptId: "Apa jawaban perempuan tersebut?",
+            options: [
+              "はい、使[つか]って います。",
+              "すみません、それは 使[つか]っては いけません。あちらの ペンを 使[つか]って ください。",
+              "いいえ、知[し]りません。",
+              "ええ、使[つか]っては いけません。"
+            ],
+            optionsId: [
+              "Ya, sedang menggunakan.",
+              "Maaf, itu tidak boleh digunakan. Tolong gunakan pena di sebelah sana.",
+              "Tidak, saya tidak tahu.",
+              "Ya, tidak boleh digunakan."
+            ],
+            answer: 1,
+            quickAnswer: "Menolak permintaan izin secara sopan dengan すみません diikuti larangan ～ては いけません.",
+            explain: "Untuk menolak izin ～ても いいですか dengan sopan, diawali dengan permintaan maaf ringan すみません lalu menyatakan larangan ～ては いけません dan menawarkan alternatif yang boleh dipakai.",
+            optionExplains: [
+              "Salah: 使って います menyatakan sedang menggunakan, bukan menjawab izin.",
+              "Benar: pola penolakan izin yang sopan dan jelas beserta alternatifnya.",
+              "Salah: 知りません tidak relevan dengan pertanyaan izin.",
+              "Salah: kata ええ (ya) tidak cocok digabung dengan larangan いけません."
+            ]
+          },
+          {
+            id: "ch15_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Mondai 4: Nuansa & Pemahaman Utuh (発話表現・意図)",
+            situation: "Di rumah sakit, seorang pasien bertanya kepada dokter tentang hal yang boleh dan tidak boleh dilakukan hari ini.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "先生[せんせい]、きょう お風呂[ふろ]に 入[はい]っても いいですか。",
+                id: "Dokter, hari ini bolehkah saya mandi?"
+              },
+              {
+                speaker: "医者[いしゃ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、きょうは 入[はい]っては いけません。まだ 熱[ねつ]が ありますから。あしたは 入[はい]っても いいですよ。",
+                id: "Tidak, hari ini tidak boleh mandi. Karena masih ada demam. Besok boleh mandi kok."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "わかりました。コーヒーを 飲[の]んでも いいですか。",
+                id: "Dimengerti. Bolehkah saya minum kopi?"
+              },
+              {
+                speaker: "医者[いしゃ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、きょうは コーヒーも 飲[の]んでは いけません。お水[みず]や お茶[ちゃ]を 飲[の]んで ください。",
+                id: "Tidak, hari ini kopi juga tidak boleh diminum. Tolong minum air putih atau teh."
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]は きょう 何[なに]を しても いいですか。",
+            promptId: "Apa yang boleh dilakukan oleh perempuan tersebut hari ini?",
+            options: [
+              "お水[みず]や お茶[ちゃ]を 飲[の]んでも いいです。",
+              "お風呂[ふろ]に 入[はい]っても いいです。",
+              "コーヒーを 飲[の]んでも いいです。",
+              "熱[ねつ]が ありますから、何[なに]も 飲[の]んでは いけません。"
+            ],
+            optionsId: [
+              "Boleh minum air putih atau teh.",
+              "Boleh mandi.",
+              "Boleh minum kopi.",
+              "Karena demam, tidak boleh minum apa pun."
+            ],
+            answer: 0,
+            quickAnswer: "Hari ini mandi (お風呂) dan kopi (コーヒー) dilarang, hanya air putih atau teh yang dianjurkan (飲んで ください).",
+            explain: "Dokter melarang mandi hari ini (besok baru boleh) dan melarang minum kopi hari ini karena pasien masih demam. Sebagai gantinya, pasien diminta minum air putih atau teh (お水や お茶を 飲んで ください).",
+            optionExplains: [
+              "Benar: air putih dan teh adalah minuman yang diperbolehkan oleh dokter.",
+              "Salah: mandi baru boleh besok (あしたは 入っても いいですよ), hari ini dilarang.",
+              "Salah: kopi secara tegas dilarang dengan 飲んでは いけません.",
+              "Salah: hanya kopi yang dilarang, air putih dan teh tetap boleh diminum."
+            ]
+          }
         ]
       }
     ]

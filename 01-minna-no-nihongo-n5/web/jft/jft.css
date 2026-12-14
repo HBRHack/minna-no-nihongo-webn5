@@ -1,0 +1,701 @@
+:root {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-soft: #eef2f9;
+  --border: #d7e0ee;
+  --ink: #131c2e;
+  --ink-muted: #526179;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --ok: #15803d;
+  --ok-bg: rgba(21, 128, 61, 0.1);
+  --warn: #b45309;
+  --warn-bg: rgba(217, 119, 6, 0.12);
+  --danger: #b91c1c;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="dark"] {
+  --bg: #0f141e;
+  --surface: #171e2c;
+  --surface-soft: #1f293b;
+  --border: #2c384f;
+  --ink: #eef2fa;
+  --ink-muted: #98a8c4;
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --ok: #4ade80;
+  --ok-bg: rgba(34, 197, 94, 0.14);
+  --warn: #fbbf24;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --danger: #f87171;
+  --danger-bg: rgba(239, 68, 68, 0.14);
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", "Noto Sans JP", system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.jft-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.jft-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.jft-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+
+.jft-brand-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.jft-brand-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.jft-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jft-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.jft-pill.is-accent {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.jft-pill.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+  color: var(--ok);
+}
+
+.jft-main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+}
+
+.jft-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.jft-step {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.jft-step.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--ink);
+}
+
+.jft-step.is-done {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.jft-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+
+.jft-card h1,
+.jft-card h2,
+.jft-card h3 {
+  margin-top: 0;
+}
+
+.jft-muted {
+  color: var(--ink-muted);
+  font-size: 14px;
+}
+
+.jft-pack-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.jft-pack-card {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+
+.jft-pack-card:hover:not(:disabled) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.jft-pack-card.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.jft-pack-card:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.jft-pack-title {
+  font-weight: 700;
+  font-size: 14.5px;
+  margin-bottom: 4px;
+}
+
+.jft-pack-desc {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.jft-blueprint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.jft-sec-box {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.jft-sec-box strong {
+  display: block;
+  font-size: 13px;
+}
+
+.jft-sec-box span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.jft-banner {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+
+.jft-banner.is-ok {
+  background: var(--ok-bg);
+  border-color: var(--ok);
+}
+
+.jft-banner.is-warn {
+  background: var(--warn-bg);
+  border-color: var(--warn);
+}
+
+.jft-banner.is-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+.jft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 13.5px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.jft-btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jft-btn-primary {
+  color: #0b1220;
+}
+
+.jft-btn-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .jft-btn-ok {
+  color: #062112;
+}
+
+.jft-btn-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.jft-btn-ghost {
+  background: transparent;
+}
+
+.jft-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.jft-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.jft-lock-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1px solid var(--accent);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 759px) {
+  .jft-pack-grid,
+  .jft-blueprint-grid,
+  .jft-stepper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Sesi C: Ruang Ujian CAT & Layar Hasil / Pembahasan ===== */
+.jft-cat-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.jft-sec-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.jft-sec-tab {
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink-muted);
+}
+
+.jft-sec-tab.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.jft-sec-tab.is-locked-done {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.jft-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+}
+
+.jft-clock.is-warn {
+  border-color: var(--warn);
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.jft-clock.is-danger {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.jft-cat-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+.jft-nav-panel {
+  position: sticky;
+  top: 78px;
+}
+
+.jft-num-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 14px;
+}
+
+.jft-num-btn {
+  position: relative;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.jft-num-btn.is-answered {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+
+.jft-num-btn.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.jft-num-btn.is-flagged::after {
+  content: "🚩";
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  font-size: 10px;
+}
+
+.jft-passage-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-soft);
+  margin-bottom: 14px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.jft-passage-row {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.jft-passage-row:last-child {
+  border-bottom: none;
+}
+
+.jft-passage-num {
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.jft-prompt-jp {
+  font-family: "Noto Sans JP", "Plus Jakarta Sans", sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.85;
+  margin: 10px 0 14px;
+}
+
+.jft-opt-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.jft-opt-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 11px 14px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.jft-opt-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.jft-opt-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.jft-opt-btn.is-correct {
+  border-color: var(--ok);
+  background: var(--ok-bg);
+}
+
+.jft-opt-btn.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.jft-opt-letter {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.jft-listening-box {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--accent-soft);
+  margin: 10px 0 14px;
+}
+
+.jft-score-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.jft-big-score {
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.1;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.jft-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.jft-bar-fill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.jft-review-item {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 14px;
+}
+
+.jft-review-item.is-ok {
+  border-left: 4px solid var(--ok);
+}
+
+.jft-review-item.is-bad {
+  border-left: 4px solid var(--danger);
+}
+
+.jft-explain-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+.jft-explain-list li {
+  margin-bottom: 4px;
+}
+
+@media (max-width: 860px) {
+  .jft-cat-layout {
+    grid-template-columns: 1fr;
+  }
+  .jft-nav-panel {
+    position: static;
+  }
+}
+
+/* Modal Pratinjau PDF A4 (Sesi D) */
+.jft-pdf-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.jft-pdf-dialog {
+  width: min(1080px, 100%);
+  height: min(92vh, 920px);
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+}
+
+.jft-pdf-toolbar {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jft-pdf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.jft-pdf-select {
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.jft-pdf-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.jft-pdf-stage {
+  flex: 1;
+  background: #d1d5db;
+  overflow: hidden;
+}
+
+.jft-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}

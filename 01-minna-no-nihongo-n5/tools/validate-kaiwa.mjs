@@ -227,27 +227,82 @@ const totalLines = chapters.reduce((s, n) => s + (Array.isArray(data[n].lines) ?
 
 const casualList = Array.isArray(sandbox.window.MNN_KAIWA_CASUAL) ? sandbox.window.MNN_KAIWA_CASUAL : [];
 if (!onlyBabs) {
-  if (casualList.length < 10) {
-    problems.push(`MNN_KAIWA_CASUAL: baru ${casualList.length} skenario, minimal 10`);
+  if (casualList.length < 20) {
+    problems.push(`MNN_KAIWA_CASUAL: baru ${casualList.length} skenario, minimal 20`);
   }
+  const casualIds = new Set();
   casualList.forEach((sc, idx) => {
     const cw = `Kasual #${idx + 1} (${sc && sc.id})`;
+    if (!sc || typeof sc !== "object") {
+      problems.push(`${cw}: bukan objek`);
+      return;
+    }
+    if (typeof sc.id !== "string" || !sc.id.trim()) problems.push(`${cw}: id kosong`);
+    else if (casualIds.has(sc.id)) problems.push(`${cw}: id duplikat "${sc.id}"`);
+    else casualIds.add(sc.id);
+    if (sc.no !== idx + 1) problems.push(`${cw}: no=${sc.no} harus ${idx + 1}`);
+    checkText(cw, "category", sc.category);
     checkText(cw, "title", sc.title, { checkKanji: true });
     checkText(cw, "scene", sc.scene);
-    const lines = Array.isArray(sc.lines) ? sc.lines : [];
-    if (lines.length < 5) problems.push(`${cw}: minimal 5 baris dialog`);
-    lines.forEach((l, li) => {
-      checkText(`${cw} baris #${li + 1}`, "jp", l.jp, { japanese: true, checkKanji: true });
-      checkText(`${cw} baris #${li + 1}`, "romaji", l.romaji);
-      checkText(`${cw} baris #${li + 1}`, "id", l.id);
+    if (sc.levelNote !== undefined) checkText(cw, "levelNote", sc.levelNote, { checkKanji: true });
+
+    const cRoles = Array.isArray(sc.roles) ? sc.roles : [];
+    if (cRoles.length < 2) problems.push(`${cw}: minimal 2 roles`);
+    const cRoleById = new Map();
+    cRoles.forEach((r, ri) => {
+      const rw = `${cw} role #${ri + 1}`;
+      if (!r || typeof r !== "object" || typeof r.id !== "string" || !r.id.trim()) {
+        problems.push(`${rw}: id role tidak valid`);
+        return;
+      }
+      if (r.gender !== "male" && r.gender !== "female") problems.push(`${rw}: gender harus "male" atau "female"`);
+      if (r.tempo !== undefined && !TEMPO_KEYS.has(String(r.tempo).toLowerCase())) {
+        problems.push(`${rw}: tempo "${r.tempo}" tidak dikenal`);
+      }
+      cRoleById.set(r.id, r);
     });
+
+    const lines = Array.isArray(sc.lines) ? sc.lines : [];
+    if (lines.length < 6) problems.push(`${cw}: minimal 6 baris dialog`);
+    lines.forEach((l, li) => {
+      const lw = `${cw} baris #${li + 1}`;
+      checkText(lw, "speakerId", l.speakerId);
+      checkText(lw, "speaker", l.speaker, { checkKanji: true });
+      checkText(lw, "jp", l.jp, { japanese: true, checkKanji: true });
+      checkText(lw, "romaji", l.romaji);
+      checkText(lw, "id", l.id);
+      if (l.politeJp !== undefined) checkText(lw, "politeJp", l.politeJp, { japanese: true, checkKanji: true });
+      if (l.note !== undefined) checkText(lw, "note", l.note, { checkKanji: true });
+      if (l.gender !== "male" && l.gender !== "female") {
+        problems.push(`${lw}: gender harus "male" atau "female"`);
+      }
+      if (l.speakerId) {
+        const role = cRoleById.get(l.speakerId);
+        if (!role) problems.push(`${lw}: speakerId "${l.speakerId}" tidak ada di roles`);
+        else if (l.gender !== role.gender) problems.push(`${lw}: gender "${l.gender}" beda dengan role "${role.gender}"`);
+      }
+    });
+
+    const tips = Array.isArray(sc.tips) ? sc.tips : [];
+    if (tips.length < MIN_TIPS) problems.push(`${cw}: tips minimal ${MIN_TIPS} butir`);
+    else tips.forEach((t, ti) => checkText(cw, `tips #${ti + 1}`, t, { checkKanji: true }));
+
     const quizzes = Array.isArray(sc.quiz) ? sc.quiz : [];
-    if (quizzes.length < 2) problems.push(`${cw}: minimal 2 soal kuis`);
+    if (quizzes.length < 3) problems.push(`${cw}: minimal 3 soal kuis`);
     quizzes.forEach((qz, qi) => {
       const qw = `${cw} kuis #${qi + 1}`;
+      checkText(qw, "id", qz.id);
       checkText(qw, "prompt", qz.prompt, { checkKanji: true });
+      checkText(qw, "quickAnswer", qz.quickAnswer, { checkKanji: true });
+      checkText(qw, "explain", qz.explain, { checkKanji: true });
+      if (!Number.isInteger(qz.answer) || qz.answer < 0 || qz.answer > 3) {
+        problems.push(`${qw}: answer harus integer 0..3`);
+      }
       if (!Array.isArray(qz.options) || qz.options.length !== 4) problems.push(`${qw}: options harus 4`);
-      else qz.options.forEach((o, oi) => checkText(qw, `opsi ${oi + 1}`, o && o.jp, { checkKanji: true }));
+      else qz.options.forEach((o, oi) => {
+        checkText(qw, `opsi ${oi + 1}`, o && o.jp, { checkKanji: true });
+        checkText(qw, `opsi ${oi + 1} romaji`, o && o.romaji);
+      });
       if (!Array.isArray(qz.optionExplains) || qz.optionExplains.length !== 4) problems.push(`${qw}: optionExplains harus 4`);
       else qz.optionExplains.forEach((ex, ei) => checkText(qw, `optionExplains[${ei}]`, ex, { checkKanji: true }));
     });

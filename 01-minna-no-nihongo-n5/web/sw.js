@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261213-v59";
+const CACHE_VERSION = "20261214-v63";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -48,8 +48,19 @@ const BANK_ASSETS = Array.from({ length: 25 }, (_, idx) => {
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./jft/",
+  "./jft/index.html",
+  `./jft/jft.css?v=${CACHE_VERSION}`,
+  `./jft/jft-sampler.js?v=${CACHE_VERSION}`,
+  `./jft/jft-pdf.js?v=${CACHE_VERSION}`,
+  `./jft/jft.js?v=${CACHE_VERSION}`,
   "./mobile/",
   "./mobile/index.html",
+  "./mobile/ujian-akhir/",
+  "./mobile/ujian-akhir/index.html",
+  `./mobile/ujian-akhir/ujian-akhir.css?v=${CACHE_VERSION}`,
+  `./mobile/ujian-akhir/ujian-akhir-sampler.js?v=${CACHE_VERSION}`,
+  `./mobile/ujian-akhir/ujian-akhir.js?v=${CACHE_VERSION}`,
   `./mobile/manifest.webmanifest?v=${CACHE_VERSION}`,
   `./mobile/mobile.css?v=${CACHE_VERSION}`,
   `./mobile/mobile.js?v=${CACHE_VERSION}`,
@@ -94,11 +105,19 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isMobileFinalPage = url.pathname === "/mobile/ujian-akhir" || url.pathname === "/mobile/ujian-akhir/" || url.pathname.endsWith("/mobile/ujian-akhir/index.html");
   const isMobilePage = url.pathname === "/mobile" || url.pathname === "/mobile/" || url.pathname.endsWith("/mobile/index.html");
+  const isJftPage = url.pathname === "/jft" || url.pathname === "/jft/" || url.pathname.endsWith("/jft/index.html");
   const isRootPage = url.pathname === "/" || url.pathname.endsWith("/index.html");
-  const isNavigation = req.mode === "navigate" || isRootPage || isMobilePage;
+  const isNavigation = req.mode === "navigate" || isRootPage || isMobileFinalPage || isMobilePage || isJftPage;
   if (isNavigation) {
-    const shellKey = isMobilePage ? "./mobile/index.html" : "./index.html";
+    const shellKey = isMobileFinalPage
+      ? "./mobile/ujian-akhir/index.html"
+      : isMobilePage
+      ? "./mobile/index.html"
+      : isJftPage
+      ? "./jft/index.html"
+      : "./index.html";
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -108,7 +127,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(shellKey).then((cached) => cached || caches.match(isMobilePage ? "./mobile/" : "./")))
+        .catch(() => caches.match(shellKey).then((cached) => cached || caches.match(isMobileFinalPage ? "./mobile/ujian-akhir/" : isMobilePage ? "./mobile/" : isJftPage ? "./jft/" : "./")))
     );
     return;
   }

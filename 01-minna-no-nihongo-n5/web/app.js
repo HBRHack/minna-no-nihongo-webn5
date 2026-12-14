@@ -86,7 +86,10 @@
     stripFuriganaBracketWords,
     buildCombinedN5KanjiCatalog,
     recordKanjiReadProgress,
-    buildN5KanjiQuizDeck
+    buildN5KanjiQuizDeck,
+    getSkillSessions,
+    recordSkillSessionScore,
+    summarizeSkillBabProgress
   } = window.MNN_SHARED || {};
 
   const STORAGE_PROFILES_V3 = "mnn_profiles_v3";
@@ -579,8 +582,10 @@
     kanjiQuizCorrect: 0,
     kanjiQuizActive: false,
     dokkaiHideId: true,
+    dokkaiSession: 1,
     dokkaiAnswers: {},
     dokkaiPlaying: false,
+    choukaiSession: 1,
     choukaiIdx: 0,
     choukaiAnswers: {},
     choukaiShowTranscript: {},
@@ -1838,6 +1843,13 @@
     const kotobaBabTuntas = ALL_CHAPTERS.filter((c) => prof.kotoba.chapterScores[c.num] && prof.kotoba.chapterScores[c.num].bestPct >= 80).length;
     const recallAch = getRecallAchSummary(prof);
 
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <p class="eyebrow">MINNA NO NIHONGO I · KANA + ${totalKotoba} KOTOBA + BAB 1–25 + ${REFERENCES.length} REFERENSI</p>
       <h1 class="page-title">Studio Belajar Jepang Lengkap, Flashcard Kotoba, Audio 🔊, &amp; Kuis</h1>
@@ -1966,7 +1978,9 @@
         ? `${indices.length} Soal Acak dari Bank ${ch.bankSize} Bab ${ch.num}`
         : `Semua ${ch.questions.length} Soal Murni Bab ${ch.num}`;
       resetQuiz(indices, quizLabel, false);
+      state.dokkaiSession = 1;
       state.dokkaiAnswers = {};
+      state.choukaiSession = 1;
       state.choukaiIdx = 0;
       state.choukaiAnswers = {};
       state.choukaiShowTranscript = {};
@@ -2011,6 +2025,13 @@
       ? `${ch.quizSampleMin}–${ch.quizSampleMax} Acak dari ${ch.bankSize} Soal`
       : `${ch.questions.length} Soal`;
 
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <section class="chapter-header">
         <div class="chapter-header-top">
@@ -2042,10 +2063,10 @@
             5. 💬 Kaiwa (${KAIWA_BY_BAB[ch.num] ? `${KAIWA_BY_BAB[ch.num].lines.length} Baris` : "Belum Tersedia"})
           </button>
           <button type="button" class="mode-tab ${state.activeTab === "dokkai" ? "is-active" : ""}" id="tabDokkai" role="tab" aria-selected="${state.activeTab === "dokkai"}">
-            6. 📖 Dokkai (${DOKKAI_BY_BAB[ch.num] ? `${DOKKAI_BY_BAB[ch.num].questions.length} Soal` : "-"})
+            6. 📖 Dokkai (${dokTabMeta})
           </button>
           <button type="button" class="mode-tab ${state.activeTab === "choukai" ? "is-active" : ""}" id="tabChoukai" role="tab" aria-selected="${state.activeTab === "choukai"}">
-            7. 🎧 Choukai (${CHOUKAI_BY_BAB[ch.num] ? `${CHOUKAI_BY_BAB[ch.num].questions.length} Soal` : "-"})
+            7. 🎧 Choukai (${choTabMeta})
           </button>
         </div>
       </section>
@@ -2504,7 +2525,7 @@
         <div class="kaiwa-source-bar">
           <div class="kotoba-setting-pills">
             <button type="button" class="filter-chip is-active" data-kwsource="buku">📖 Kaiwa Buku (Bab ${ch.num})</button>
-            <button type="button" class="filter-chip" data-kwsource="kasual">💬 Kaiwa Kasual (10 Skenario Luar Buku)</button>
+            <button type="button" class="filter-chip" data-kwsource="kasual">💬 Kaiwa Kasual (${KAIWA_CASUAL.length} Skenario Luar Buku)</button>
           </div>
           ${bookQuizItems.length > 0 ? `<button type="button" class="btn-primary" id="btnStartBookKaiwaQuiz">⚡ Mulai Kuis Kaiwa Bab ${ch.num} (${bookQuizItems.length} Soal)</button>` : ""}
         </div>
@@ -2598,33 +2619,60 @@
     step(0);
   }
 
+  function skillSessionShortLabel(ses) {
+    const no = Number(ses && ses.session) || 1;
+    if (no === 1) return "Sesi 1 · Dasar";
+    if (no === 2) return "Sesi 2 · Sehari-hari/Kerja";
+    if (no === 3) return "Sesi 3 · Tantangan";
+    return `Sesi ${no} · ${(ses && ses.label) || ""}`.trim();
+  }
+
   function renderChapterDokkai(ch) {
     const body = document.getElementById("chapterBody");
     if (!body) return;
     const dok = DOKKAI_BY_BAB[String(ch.num)] || DOKKAI_BY_BAB[ch.num];
-    if (!dok) {
+    const sessions = dok ? getSkillSessions(dok) : [];
+    if (!dok || sessions.length === 0) {
       body.innerHTML = `<section class="study-section"><div class="result-card"><p>Dokkai Bab ${ch.num} belum tersedia.</p></div></section>`;
       return;
     }
 
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
-    const saved = prof.dokkai[ch.num];
-    const qs = dok.questions || [];
+    const activeSes = sessions.find((s) => s.session === state.dokkaiSession) || sessions[0];
+    state.dokkaiSession = activeSes.session;
+    const nextSes = sessions.find((s) => s.session > activeSes.session) || null;
+    const sum = summarizeSkillBabProgress(prof.dokkai[ch.num], sessions);
+    const sesProg = sum.bySession[String(activeSes.session)];
+    const qs = activeSes.questions || [];
+    const passage = Array.isArray(activeSes.passage) ? activeSes.passage : [];
     const ansMap = state.dokkaiAnswers || {};
     const answeredCount = qs.filter((q) => Number.isInteger(ansMap[q.id])).length;
     const correctCount = qs.filter((q) => ansMap[q.id] === q.answer).length;
     const allDone = qs.length > 0 && answeredCount === qs.length;
 
+    const sessionPillsHtml = sessions.length > 1 ? `
+      <div class="kotoba-setting-pills" style="margin-bottom:12px;" role="tablist" aria-label="Pilih Sesi Dokkai">
+        ${sessions.map((s) => {
+          const sp = sum.bySession[String(s.session)];
+          const isAct = s.session === activeSes.session;
+          const badge = sp && sp.done ? `✓ ${sp.bestPct}%` : `${(s.questions || []).length} soal`;
+          return `<button type="button" class="pill-btn ${isAct ? "pill-btn-accent" : ""}" data-dkses="${s.session}" role="tab" aria-selected="${isAct}">${esc(skillSessionShortLabel(s))} (${esc(badge)})</button>`;
+        }).join("")}
+      </div>
+    ` : "";
+
     body.innerHTML = `
       <section class="study-section">
         <div class="grammar-card dokkai-card">
+          ${sessionPillsHtml}
           <div class="chapter-header-top" style="margin-bottom:8px;">
-            <span class="zone-pill zone-green">📖 DOKKAI BAB ${ch.num} · ${qs.length} SOAL</span>
-            <span class="zone-pill zone-neutral">Fokus: ${formatJpHtml(dok.grammarFocus)}</span>
-            ${saved ? `<span class="zone-pill ${saved.bestPct >= 80 ? "zone-green" : "zone-amber"}">Skor Terbaik: ${saved.bestPct}%</span>` : ""}
+            <span class="zone-pill zone-green">📖 DOKKAI BAB ${ch.num} · SESI ${activeSes.session} · ${qs.length} SOAL</span>
+            <span class="zone-pill zone-neutral">Fokus: ${formatJpHtml(activeSes.grammarFocus || dok.grammarFocus)}</span>
+            <span class="zone-pill ${sum.isTuntas ? "zone-green" : sum.doneSessions > 0 ? "zone-amber" : "zone-neutral"}">Total: ${sum.totalCorrect}/${sum.totalQuestions} (${sum.totalPct}%) · ${sum.doneSessions}/${sum.sessionCount} sesi</span>
+            ${sesProg && sesProg.done ? `<span class="zone-pill ${sesProg.bestPct >= 80 ? "zone-green" : "zone-amber"}">Terbaik Sesi ${activeSes.session}: ${sesProg.bestPct}%</span>` : ""}
           </div>
-          <h2 class="study-section-title" style="margin:0 0 10px;">${esc(dok.title)}</h2>
+          <h2 class="study-section-title" style="margin:0 0 10px;">${esc(activeSes.title || dok.title)}</h2>
 
           <div class="kaiwa-toolbar" style="margin-bottom:14px;">
             <div class="kotoba-setting-pills">
@@ -2640,7 +2688,7 @@
           </div>
 
           <div class="dokkai-passage-box">
-            ${(dok.passage || []).map((line, li) => `
+            ${passage.map((line, li) => `
               <div class="dokkai-line-row">
                 <div class="dokkai-line-num">${li + 1}</div>
                 <div style="flex:1; min-width:0;">
@@ -2700,22 +2748,28 @@
 
         ${allDone ? `
           <div class="result-card">
-            <p class="eyebrow">HASIL DOKKAI BAB ${ch.num}</p>
+            <p class="eyebrow">HASIL DOKKAI BAB ${ch.num} · SESI ${activeSes.session}</p>
             <div class="result-score">${correctCount} / ${qs.length} (${Math.round((correctCount / qs.length) * 100)}%)</div>
-            <p class="result-msg">Skor Dokkai Bab ${ch.num} tersimpan di profil &amp; Statistik.</p>
+            <p class="result-msg">Total Bab ${ch.num}: <strong>${sum.totalCorrect}/${sum.totalQuestions} (${sum.totalPct}%)</strong> · ${sum.doneSessions}/${sum.sessionCount} sesi tersimpan di Statistik.</p>
             <div class="result-actions">
-              <button type="button" class="btn-primary" id="btnDokkaiReset">🔄 Ulangi Dokkai Bab ${ch.num}</button>
+              ${nextSes ? `<button type="button" class="btn-primary" id="btnDokkaiNextSes">Lanjut ke Sesi ${nextSes.session} →</button>` : ""}
+              <button type="button" class="${nextSes ? "btn-secondary" : "btn-primary"}" id="btnDokkaiReset">🔄 Ulangi Sesi ${activeSes.session}</button>
             </div>
           </div>
         ` : ""}
       </section>
     `;
 
+    body.querySelectorAll("[data-dkses]").forEach((b) => b.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.dokkaiSession = Number(b.dataset.dkses) || 1;
+      renderChapterDokkai(ch);
+    }));
     document.getElementById("btnDokkaiPlayAll").addEventListener("click", () => {
       if (state.dokkaiPlaying) {
         stopKaiwaPlayback(true);
       } else {
-        playDesktopAudioLines((dok.passage || []).map((l) => ({ jp: l.jp, gender: "female", slot: 0 })), () => {
+        playDesktopAudioLines(passage.map((l) => ({ jp: l.jp, gender: "female", slot: 0 })), () => {
           if (state.view === "chapter" && state.selectedNum === ch.num && state.activeTab === "dokkai") renderChapterDokkai(ch);
         }, "dokkai");
         renderChapterDokkai(ch);
@@ -2739,21 +2793,31 @@
       if (doneNow) {
         const right = qs.filter((q) => state.dokkaiAnswers[q.id] === q.answer).length;
         const pct = Math.round((right / Math.max(1, qs.length)) * 100);
-        const prev = prof.dokkai[ch.num];
-        prof.dokkai[ch.num] = {
-          correct: !prev || pct >= prev.bestPct ? right : prev.correct,
+        prof.dokkai[ch.num] = recordSkillSessionScore(prof.dokkai[ch.num], activeSes.session, right, qs.length, sessions);
+        recordProfileHistory(prof, {
+          kind: "dokkai",
+          scope: `bab-${ch.num}-sesi-${activeSes.session}`,
+          label: `Dokkai Bab ${ch.num} Sesi ${activeSes.session}`,
+          correct: right,
           total: qs.length,
-          bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
-          attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
-        };
-        recordProfileHistory(prof, { kind: "dokkai", scope: `bab-${ch.num}`, label: `Dokkai Bab ${ch.num}`, correct: right, total: qs.length, pct });
+          pct
+        });
         persistProfiles();
         renderSidebar();
       }
       renderChapterDokkai(ch);
     }));
+    const btnNextSes = document.getElementById("btnDokkaiNextSes");
+    if (btnNextSes && nextSes) btnNextSes.addEventListener("click", () => {
+      stopKaiwaPlayback();
+      state.dokkaiSession = nextSes.session;
+      renderChapterDokkai(ch);
+    });
     const btnR = document.getElementById("btnDokkaiReset");
-    if (btnR) btnR.addEventListener("click", () => { state.dokkaiAnswers = {}; renderChapterDokkai(ch); });
+    if (btnR) btnR.addEventListener("click", () => {
+      qs.forEach((q) => delete state.dokkaiAnswers[q.id]);
+      renderChapterDokkai(ch);
+    });
   }
 
   let choukaiVoicesBound = false;
@@ -2909,36 +2973,73 @@
     const body = document.getElementById("chapterBody");
     if (!body) return;
     const cho = CHOUKAI_BY_BAB[String(ch.num)] || CHOUKAI_BY_BAB[ch.num];
-    if (!cho || !Array.isArray(cho.questions) || cho.questions.length === 0) {
+    const sessions = cho ? getSkillSessions(cho) : [];
+    if (!cho || sessions.length === 0 || sessions.every((s) => !s.questions || s.questions.length === 0)) {
       body.innerHTML = `<section class="study-section"><div class="result-card"><p>Choukai Bab ${ch.num} belum tersedia.</p></div></section>`;
       return;
     }
 
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
-    const saved = prof.choukai[ch.num];
-    const qs = cho.questions;
+    const activeSes = sessions.find((s) => s.session === state.choukaiSession) || sessions[0];
+    state.choukaiSession = activeSes.session;
+    const nextSes = sessions.find((s) => s.session > activeSes.session) || null;
+    const sum = summarizeSkillBabProgress(prof.choukai[ch.num], sessions);
+    const sesProg = sum.bySession[String(activeSes.session)];
+    const qs = activeSes.questions || [];
+
+    const sessionPillsHtml = sessions.length > 1 ? `
+      <div class="kotoba-setting-pills" style="margin-bottom:12px;" role="tablist" aria-label="Pilih Sesi Choukai">
+        ${sessions.map((s) => {
+          const sp = sum.bySession[String(s.session)];
+          const isAct = s.session === activeSes.session;
+          const badge = sp && sp.done ? `✓ ${sp.bestPct}%` : `${(s.questions || []).length} soal`;
+          return `<button type="button" class="pill-btn ${isAct ? "pill-btn-accent" : ""}" data-ckses="${s.session}" role="tab" aria-selected="${isAct}">${esc(skillSessionShortLabel(s))} (${esc(badge)})</button>`;
+        }).join("")}
+      </div>
+    ` : "";
+
+    const bindSessionPills = () => {
+      body.querySelectorAll("[data-ckses]").forEach((b) => b.addEventListener("click", () => {
+        stopKaiwaPlayback();
+        state.choukaiSession = Number(b.dataset.ckses) || 1;
+        state.choukaiIdx = 0;
+        renderChapterChoukai(ch);
+      }));
+    };
 
     if (state.choukaiIdx >= qs.length) {
       const right = qs.filter((q) => state.choukaiAnswers[q.id] === q.answer).length;
       const pct = Math.round((right / qs.length) * 100);
       body.innerHTML = `
         <section class="study-section">
+          ${sessionPillsHtml ? `<div class="grammar-card" style="margin-bottom:12px; padding:12px 16px;">${sessionPillsHtml}</div>` : ""}
           <div class="result-card">
-            <p class="eyebrow">HASIL CHOUKAI BAB ${ch.num}</p>
+            <p class="eyebrow">HASIL CHOUKAI BAB ${ch.num} · SESI ${activeSes.session}</p>
             <div class="result-score">${right} / ${qs.length} (${pct}%)</div>
-            <p class="result-msg">${pct >= 75 ? "Mantap! Daya simak audio Bab " + ch.num + " sudah kuat." : "Coba ulangi dengarkan audio & periksa transkrip soal yang salah."}</p>
+            <p class="result-msg">${pct >= 75 ? "Mantap! Daya simak audio Sesi " + activeSes.session + " sudah kuat." : "Coba ulangi dengarkan audio & periksa transkrip soal yang salah."} Total Bab ${ch.num}: <strong>${sum.totalCorrect}/${sum.totalQuestions} (${sum.totalPct}%)</strong> · ${sum.doneSessions}/${sum.sessionCount} sesi.</p>
             <div class="result-actions">
-              <button type="button" class="btn-primary" id="btnChoukaiRestart">🔄 Ulangi Choukai Bab ${ch.num}</button>
+              ${nextSes ? `<button type="button" class="btn-primary" id="btnChoukaiNextSes">Lanjut ke Sesi ${nextSes.session} →</button>` : ""}
+              <button type="button" class="${nextSes ? "btn-secondary" : "btn-primary"}" id="btnChoukaiRestart">🔄 Ulangi Sesi ${activeSes.session}</button>
             </div>
           </div>
         </section>
       `;
+      bindSessionPills();
+      const btnNextSes = document.getElementById("btnChoukaiNextSes");
+      if (btnNextSes && nextSes) btnNextSes.addEventListener("click", () => {
+        stopKaiwaPlayback();
+        state.choukaiSession = nextSes.session;
+        state.choukaiIdx = 0;
+        renderChapterChoukai(ch);
+      });
       document.getElementById("btnChoukaiRestart").addEventListener("click", () => {
         stopKaiwaPlayback();
         state.choukaiIdx = 0;
-        state.choukaiAnswers = {};
-        state.choukaiShowTranscript = {};
+        qs.forEach((q) => {
+          delete state.choukaiAnswers[q.id];
+          delete state.choukaiShowTranscript[q.id];
+        });
         renderChapterChoukai(ch);
       });
       return;
@@ -2961,14 +3062,16 @@
     body.innerHTML = `
       <section class="study-section">
         <div class="grammar-card">
+          ${sessionPillsHtml}
           <div class="chapter-header-top" style="margin-bottom:8px;">
-            <span class="zone-pill zone-green">🎧 CHOUKAI BAB ${ch.num} · SOAL ${state.choukaiIdx + 1}/${qs.length}</span>
+            <span class="zone-pill zone-green">🎧 CHOUKAI BAB ${ch.num} · SESI ${activeSes.session} · SOAL ${state.choukaiIdx + 1}/${qs.length}</span>
             <span class="zone-pill zone-neutral">${esc(q.mondaiLabel)}</span>
-            <span class="zone-pill zone-neutral">${formatJpHtml(cho.grammarFocus)}</span>
-            ${saved ? `<span class="zone-pill ${saved.bestPct >= 80 ? "zone-green" : "zone-amber"}">Terbaik: ${saved.bestPct}%</span>` : ""}
+            <span class="zone-pill zone-neutral">${formatJpHtml(activeSes.grammarFocus || cho.grammarFocus)}</span>
+            <span class="zone-pill ${sum.isTuntas ? "zone-green" : sum.doneSessions > 0 ? "zone-amber" : "zone-neutral"}">Total: ${sum.totalCorrect}/${sum.totalQuestions} (${sum.totalPct}%) · ${sum.doneSessions}/${sum.sessionCount} sesi</span>
+            ${sesProg && sesProg.done ? `<span class="zone-pill ${sesProg.bestPct >= 80 ? "zone-green" : "zone-amber"}">Terbaik Sesi ${activeSes.session}: ${sesProg.bestPct}%</span>` : ""}
             ${state.choukaiForceTranscript ? `<span class="zone-pill zone-amber">📜 Mode Transkrip</span>` : ""}
           </div>
-          <h2 class="study-section-title" style="margin:0 0 6px;">${formatJpHtml(cho.title)}</h2>
+          <h2 class="study-section-title" style="margin:0 0 6px;">${formatJpHtml(activeSes.title || cho.title)}</h2>
           <p class="section-sub" style="margin:0 0 12px;">${revealQuestion ? `Situasi: ${esc(q.situation)}` : "🎧 Situasi &amp; pertanyaan dibacakan lewat audio — teksnya terbuka setelah kamu menjawab."}</p>
 
           <div class="choukai-audio-box">
@@ -3072,6 +3175,7 @@
       </section>
     `;
 
+    bindSessionPills();
     const choukaiQueue = () => {
       const lines = (q.audioLines || []).slice();
       if (!revealQuestion) lines.push({ jp: q.prompt, tts: q.prompt, gender: "female", slot: 2 });
@@ -3117,14 +3221,15 @@
       if (doneNow) {
         const right = qs.filter((item) => state.choukaiAnswers[item.id] === item.answer).length;
         const pct = Math.round((right / Math.max(1, qs.length)) * 100);
-        const prev = prof.choukai[ch.num];
-        prof.choukai[ch.num] = {
-          correct: !prev || pct >= prev.bestPct ? right : prev.correct,
+        prof.choukai[ch.num] = recordSkillSessionScore(prof.choukai[ch.num], activeSes.session, right, qs.length, sessions);
+        recordProfileHistory(prof, {
+          kind: "choukai",
+          scope: `bab-${ch.num}-sesi-${activeSes.session}`,
+          label: `Choukai Bab ${ch.num} Sesi ${activeSes.session}`,
+          correct: right,
           total: qs.length,
-          bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
-          attempts: (prev && prev.attempts ? prev.attempts : 0) + 1
-        };
-        recordProfileHistory(prof, { kind: "choukai", scope: `bab-${ch.num}`, label: `Choukai Bab ${ch.num}`, correct: right, total: qs.length, pct });
+          pct
+        });
         persistProfiles();
         renderSidebar();
       }
@@ -3807,6 +3912,13 @@
     const prof = activeProfile();
     const savedAll = prof.kana && prof.kana.all;
     const kanaSum = typeof summarizeKanaProgress === "function" ? summarizeKanaProgress(prof) : { kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
+
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="chapter-header">
@@ -6694,6 +6806,13 @@
       </div>
     ` : "";
 
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <section class="chapter-header ${romajiOffCls}">
         <div class="chapter-header-top">
@@ -7386,6 +7505,13 @@
       </div>
     `;
 
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <section class="chapter-header">
         <div class="chapter-header-top">
@@ -7856,6 +7982,13 @@
     updateCheatButtonLabel();
     renderSidebar();
     const ws = document.getElementById("workspace");
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <section class="chapter-header" id="finalExamHeader"></section>
       <div id="chapterBody"></div>
@@ -9975,13 +10108,27 @@
     const ws = document.getElementById("workspace");
     const sc = KAIWA_CASUAL.find((k) => k.id === state.kaiwaCasualId) || KAIWA_CASUAL[0];
     if (!sc) {
-      ws.innerHTML = `<div class="result-card"><p>Data Kaiwa Kasual belum dimuat.</p></div>`;
+      const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
+    ws.innerHTML = `<div class="result-card"><p>Data Kaiwa Kasual belum dimuat.</p></div>`;
       return;
     }
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
     const savedQuiz = prof.kaiwa[sc.id];
     const { routerSummary, rolesHtml, linesHtml, toolbarHtml } = buildKaiwaPanelParts(sc, { showPolite: true });
+
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="chapter-header">
@@ -10063,6 +10210,13 @@
     syncRoute();
     const ws = document.getElementById("workspace");
     const fd = FONDASI_DATA;
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
+
     ws.innerHTML = `
       <section class="feature-hero">
         <div class="chapter-header-top">
@@ -10460,12 +10614,38 @@
     const kanaSum = typeof summarizeKanaProgress === "function"
       ? summarizeKanaProgress(prof)
       : { hiraMastered: 0, kataMastered: 0, kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
-    const dokkaiDone = Object.values(prof.dokkai || {}).filter((x) => x && x.bestPct >= 75).length;
-    const choukaiDone = Object.values(prof.choukai || {}).filter((x) => x && x.bestPct >= 75).length;
+    let dokkaiDone = 0;
+    let dokkaiSessionsDone = 0;
+    let dokkaiSessionsTotal = 0;
+    let choukaiDone = 0;
+    let choukaiSessionsDone = 0;
+    let choukaiSessionsTotal = 0;
+    for (let b = 1; b <= 25; b += 1) {
+      const dEntry = DOKKAI_BY_BAB[String(b)] || DOKKAI_BY_BAB[b];
+      const dSes = dEntry ? getSkillSessions(dEntry) : [];
+      const dSum = summarizeSkillBabProgress(prof.dokkai && (prof.dokkai[b] || prof.dokkai[String(b)]), dSes);
+      if (dSum.isTuntas && dSum.totalQuestions > 0) dokkaiDone += 1;
+      dokkaiSessionsDone += dSum.doneSessions;
+      dokkaiSessionsTotal += dSum.sessionCount;
+
+      const cEntry = CHOUKAI_BY_BAB[String(b)] || CHOUKAI_BY_BAB[b];
+      const cSes = cEntry ? getSkillSessions(cEntry) : [];
+      const cSum = summarizeSkillBabProgress(prof.choukai && (prof.choukai[b] || prof.choukai[String(b)]), cSes);
+      if (cSum.isTuntas && cSum.totalQuestions > 0) choukaiDone += 1;
+      choukaiSessionsDone += cSum.doneSessions;
+      choukaiSessionsTotal += cSum.sessionCount;
+    }
     const kanjiReadMastered = Object.values((prof.kanaProgress && prof.kanaProgress.kanjiRead) || {}).filter((x) => x && x.mastered).length;
     const filteredHistory = state.statsFilterKind === "all"
       ? history
       : history.filter((h) => h.kind === state.statsFilterKind);
+
+    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
+    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
+    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
+    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
+    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="feature-hero">
@@ -10488,8 +10668,8 @@
         <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.hiraMastered}/46 · ${kanaSum.kataMastered}/46</div><div class="stats-kpi-lbl">Tulis Hira · Kata Hafal</div></div>
         <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.townDone}/16 · Baca ${kanaSum.readingDone}/5</div><div class="stats-kpi-lbl">Kana Town · Baca 10</div></div>
         <div class="stats-kpi-card"><div class="stats-kpi-val">${kanaSum.kanjiMastered} · Baca ${kanjiReadMastered}</div><div class="stats-kpi-lbl">Kanji Kotoba Dikuasai</div></div>
-        <div class="stats-kpi-card"><div class="stats-kpi-val">${dokkaiDone}/25</div><div class="stats-kpi-lbl">Dokkai Tuntas (≥75%)</div></div>
-        <div class="stats-kpi-card"><div class="stats-kpi-val">${choukaiDone}/25</div><div class="stats-kpi-lbl">Choukai Tuntas (≥75%)</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${dokkaiDone}/25</div><div class="stats-kpi-lbl">Dokkai Tuntas ≥75% (${dokkaiSessionsDone}/${dokkaiSessionsTotal || 25} sesi)</div></div>
+        <div class="stats-kpi-card"><div class="stats-kpi-val">${choukaiDone}/25</div><div class="stats-kpi-lbl">Choukai Tuntas ≥75% (${choukaiSessionsDone}/${choukaiSessionsTotal || 25} sesi)</div></div>
       </div>
 
       <article class="grammar-card" style="margin-bottom:18px;">

@@ -239,6 +239,454 @@
           "D (日本人の 教師です): Salah, Lee adalah orang Korea, bukan orang Jepang."
         ]
       }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Bab 1 (Sesi 2): Resepsionis Kantor & Perkenalan Rekan",
+        grammarFocus: "N1 は N2 です / じゃ ありません, ～も, ～の, ～歳[さい], おいくつ, どなた",
+        questions: [
+          {
+            id: "ch1_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di meja resepsionis kantor IMC, petugas mengonfirmasi nama, perusahaan, dan pekerjaan tamu bernama Suzuki.",
+            audioLines: [
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "失礼[しつれい]ですが、お名前[なまえ]は 鈴木[すずき]さんですか。",
+                id: "Maaf mengganggu, apakah nama Anda Bapak Suzuki?"
+              },
+              {
+                speaker: "鈴木[すずき]",
+                gender: "male",
+                slot: 1,
+                jp: "はい、鈴木[すずき]です。AKCの 社員[しゃいん]です。",
+                id: "Ya, saya Suzuki. Saya karyawan AKC."
+              },
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "鈴木[すずき]さんは 研究者[けんきゅうしゃ]ですか。",
+                id: "Apakah Bapak Suzuki peneliti?"
+              },
+              {
+                speaker: "鈴木[すずき]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、研究者[けんきゅうしゃ]じゃ ありません。エンジニアです。",
+                id: "Bukan, saya bukan peneliti. Saya insinyur."
+              }
+            ],
+            prompt: "鈴木[すずき]さんは どこの だれですか。",
+            promptId: "Dari manakah dan apakah pekerjaan Bapak Suzuki?",
+            options: [
+              "IMCの 研究者[けんきゅうしゃ]です。",
+              "AKCの 研究者[けんきゅうしゃ]です。",
+              "AKCの エンジニアです。",
+              "IMCの エンジニアです。"
+            ],
+            optionsId: [
+              "Peneliti di IMC.",
+              "Peneliti di AKC.",
+              "Insinyur di AKC.",
+              "Insinyur di IMC."
+            ],
+            answer: 2,
+            quickAnswer: "Insinyur di AKC (AKCの エンジニアです); Suzuki menyangkal profesi peneliti.",
+            explain: "Suzuki mengonfirmasi bahwa ia karyawan AKC (「AKCの 社員です」), lalu menyangkal dugaan resepsionis tentang profesinya dengan 「研究者じゃ ありません。エンジニアです」.",
+            optionExplains: [
+              "A (IMCの 研究者です): Salah, perusahaan maupun profesinya tidak sesuai dengan keterangan Suzuki.",
+              "B (AKCの 研究者です): Salah, Suzuki membantah bahwa dirinya peneliti.",
+              "C (AKCの エンジニアです): Benar, sesuai perusahaan (AKC) dan profesi (エンジニア) yang disebutkan Suzuki.",
+              "D (IMCの エンジニアです): Salah, IMC adalah kantor tempat resepsionis bekerja, bukan perusahaan Suzuki."
+            ]
+          },
+          {
+            id: "ch1_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di ruang istirahat kantor, Kobayashi memperkenalkan dua rekan baru, Maria dan Gupta, beserta usia mereka.",
+            audioLines: [
+              {
+                speaker: "小林[こばやし]",
+                gender: "female",
+                slot: 0,
+                jp: "こちらは マリアさんです。ブラジル人[じん]です。24歳[さい]です。",
+                id: "Ini Ibu Maria. Dia orang Brasil. Usianya 24 tahun."
+              },
+              {
+                speaker: "マリア",
+                gender: "female",
+                slot: 1,
+                jp: "はじめまして。パワー電気[でんき]の 社員[しゃいん]です。どうぞ よろしく お願[ねが]いします。",
+                id: "Perkenalkan. Saya karyawan Power Denki. Senang berkenalan dengan Anda."
+              },
+              {
+                speaker: "小林[こばやし]",
+                gender: "female",
+                slot: 0,
+                jp: "あのかたは グプタさんです。インド人[じん]です。",
+                id: "Orang yang di sebelah sana Bapak Gupta. Dia orang India."
+              },
+              {
+                speaker: "グプタ",
+                gender: "male",
+                slot: 1,
+                jp: "グプタです。わたしは 26歳[さい]です。AKCの 研究者[けんきゅうしゃ]です。",
+                id: "Saya Gupta. Saya berusia 26 tahun. Saya peneliti di AKC."
+              }
+            ],
+            prompt: "グプタさんは 何歳[なんさい]ですか。",
+            promptId: "Berapakah usia Bapak Gupta?",
+            options: [
+              "26歳[さい]です。",
+              "24歳[さい]です。",
+              "25歳[さい]です。",
+              "28歳[さい]です。"
+            ],
+            optionsId: [
+              "26 tahun.",
+              "24 tahun.",
+              "25 tahun.",
+              "28 tahun."
+            ],
+            answer: 0,
+            quickAnswer: "26 tahun (26歳); 24 tahun adalah usia Maria.",
+            explain: "Pada baris pertama disebutkan bahwa Maria berusia 24 tahun (「24歳です」), sedangkan pada baris terakhir Gupta sendiri menyebutkan usianya: 「わたしは 26歳です」.",
+            optionExplains: [
+              "A (26歳です): Benar, sesuai pernyataan langsung Gupta di akhir dialog.",
+              "B (24歳です): Salah, 24 tahun adalah usia Maria.",
+              "C (25歳です): Salah, angka 25 tidak disebutkan.",
+              "D (28歳です): Salah, angka 28 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch1_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Di acara pertukaran akademis, Takahashi bertanya apakah Schmidt juga dosen di Universitas Fuji.",
+            audioLines: [
+              {
+                speaker: "高橋[たかはし]",
+                gender: "male",
+                slot: 0,
+                jp: "シュミットさんも 富士大学[ふじだいがく]の 先生[せんせい]ですか。",
+                id: "Apakah Bapak Schmidt juga dosen di Universitas Fuji?"
+              }
+            ],
+            prompt: "シュミットさんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Schmidt?",
+            options: [
+              "はい、富士大学[ふじだいがく]の 先生[せんせい]じゃ ありません。",
+              "いいえ、シュミットさんも 富士大学[ふじだいがく]です。",
+              "はい、わたしは 研究者[けんきゅうしゃ]じゃ ありません。",
+              "いいえ、わたしは 富士大学[ふじだいがく]の 研究者[けんきゅうしゃ]です。"
+            ],
+            optionsId: [
+              "Ya, bukan dosen Universitas Fuji.",
+              "Bukan, Bapak Schmidt juga Universitas Fuji.",
+              "Ya, saya bukan peneliti.",
+              "Bukan, saya peneliti di Universitas Fuji."
+            ],
+            answer: 3,
+            quickAnswer: "Menjawab いいえ lalu menjelaskan posisi sebenarnya dengan pola N1 の N2 です.",
+            explain: "Pertanyaan ya/tidak harus konsisten antara kata jawab (はい/いいえ) dan predikatnya. Pilihan D menyangkal dugaan dosen dengan 「いいえ」 lalu memberi keterangan profesi yang benar (「富士大学の 研究者です」).",
+            optionExplains: [
+              "A (はい、富士大学の 先生じゃ ありません): Salah, kata はい tidak cocok dipasangkan dengan kalimat negatif じゃ ありません.",
+              "B (いいえ、シュミットさんも 富士大学です): Salah, pembicara menyebut dirinya sendiri dengan わたし, bukan menyebut namanya dengan も.",
+              "C (はい、わたしは 研究者じゃ ありません): Salah, bertentangan antara はい dan negatif serta tidak menjawab tentang status dosen.",
+              "D (いいえ、わたしは 富士大学の 研究者です): Benar, konsisten dan alami sebagai respons sopan."
+            ]
+          },
+          {
+            id: "ch1_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Di loket administrasi, petugas menanyakan usia dan status pekerjaan Anna.",
+            audioLines: [
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 0,
+                jp: "アンナさんは おいくつですか。",
+                id: "Ibu Anna usianya berapa?"
+              },
+              {
+                speaker: "アンナ",
+                gender: "female",
+                slot: 1,
+                jp: "22歳[さい]です。",
+                id: "Saya 22 tahun."
+              },
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 0,
+                jp: "学生[がくせい]ですか。",
+                id: "Apakah Anda mahasiswi?"
+              },
+              {
+                speaker: "アンナ",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、学生[がくせい]じゃ ありません。銀行員[ぎんこういん]です。",
+                id: "Bukan, saya bukan mahasiswi. Saya pegawai bank."
+              }
+            ],
+            prompt: "アンナさんは だれですか。",
+            promptId: "Siapakah Ibu Anna?",
+            options: [
+              "22歳[さい]の 学生[がくせい]です。",
+              "22歳[さい]の 銀行員[ぎんこういん]です。",
+              "23歳[さい]の 銀行員[ぎんこういん]です。",
+              "22歳[さい]の 会社員[かいしゃいん]です。"
+            ],
+            optionsId: [
+              "Mahasiswi berusia 22 tahun.",
+              "Pegawai bank berusia 22 tahun.",
+              "Pegawai bank berusia 23 tahun.",
+              "Karyawan perusahaan berusia 22 tahun."
+            ],
+            answer: 1,
+            quickAnswer: "Pegawai bank berusia 22 tahun (22歳の 銀行員です).",
+            explain: "Anna menjawab usianya 「22歳です」 dan menyangkal status mahasiswi (「学生じゃ ありません」) dengan menyebut profesinya sebagai pegawai bank (「銀行員です」).",
+            optionExplains: [
+              "A (22歳の 学生です): Salah, Anna menyangkal bahwa ia mahasiswi.",
+              "B (22歳の 銀行員です): Benar, usia dan profesinya sesuai dengan percakapan.",
+              "C (23歳の 銀行員です): Salah, usianya 22 tahun, bukan 23 tahun.",
+              "D (22歳の 会社員です): Salah, Anna menyebut dirinya 銀行員 (pegawai bank), bukan 会社員."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Bab 1 (Sesi 3): Tantangan Perkenalan & Koreksi Data",
+        grammarFocus: "N1 は N2 です / じゃ ありません, ～も, ～の, どなた, おいくつ",
+        questions: [
+          {
+            id: "ch1_s3_1",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Petugas registrasi memeriksa kartu nama Yamada dan Sato, lalu Yamada mengoreksi afiliasi perusahaan mereka.",
+            audioLines: [
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "山田[やまだ]さんは パワー電気[でんき]の 社員[しゃいん]ですか。",
+                id: "Apakah Bapak Yamada karyawan Power Denki?"
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ちがいます。わたしは IMCの 社員[しゃいん]です。",
+                id: "Bukan, salah. Saya karyawan IMC."
+              },
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。佐藤[さとう]さんは 富士大学[ふじだいがく]の 先生[せんせい]ですね。",
+                id: "Maaf. Ibu Sato dosen Universitas Fuji, ya."
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、佐藤[さとう]さんも IMCの 社員[しゃいん]です。",
+                id: "Bukan, Ibu Sato juga karyawan IMC."
+              }
+            ],
+            prompt: "佐藤[さとう]さんは どこの だれですか。",
+            promptId: "Siapakah Ibu Sato dan di mana ia bekerja?",
+            options: [
+              "パワー電気[でんき]の 社員[しゃいん]です。",
+              "IMCの 社員[しゃいん]です。",
+              "富士大学[ふじだいがく]の 先生[せんせい]です。",
+              "富士大学[ふじだいがく]の 学生[がくせい]です。"
+            ],
+            optionsId: [
+              "Karyawan Power Denki.",
+              "Karyawan IMC.",
+              "Dosen Universitas Fuji.",
+              "Mahasiswi Universitas Fuji."
+            ],
+            answer: 1,
+            quickAnswer: "Karyawan IMC (IMCの 社員です); dua dugaan petugas dibantah Yamada.",
+            explain: "Petugas dua kali salah menebak: mengira Yamada di Power Denki dan mengira Sato dosen Universitas Fuji. Yamada meluruskan keduanya dan menegaskan dengan partikel も bahwa Sato juga karyawan IMC.",
+            optionExplains: [
+              "A (パワー電気の 社員です): Salah, Power Denki adalah tebakan keliru untuk Yamada.",
+              "B (IMCの 社員です): Benar, sesuai koreksi Yamada di baris terakhir.",
+              "C (富士大学の 先生です): Salah, tebakan petugas ini langsung dibantah Yamada.",
+              "D (富士大学の 学生です): Salah, status mahasiswa tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch1_s3_2",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Saat pendataan peserta seminar, panitia mengonfirmasi usia Tanaka yang tertulis keliru di daftar.",
+            audioLines: [
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 0,
+                jp: "田中[たなか]さんは 32歳[さい]ですね。",
+                id: "Bapak Tanaka berusia 32 tahun, ya."
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、32歳[さい]じゃ ありません。31歳[さい]です。",
+                id: "Bukan, bukan 32 tahun. Saya 31 tahun."
+              },
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 0,
+                jp: "あ、すみません。31歳[さい]ですね。山田[やまだ]さんも 31歳[さい]ですか。",
+                id: "Oh, maaf. 31 tahun, ya. Apakah Bapak Yamada juga 31 tahun?"
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、山田[やまだ]さんは 33歳[さい]です。",
+                id: "Bukan, Bapak Yamada 33 tahun."
+              }
+            ],
+            prompt: "田中[たなか]さんは 何歳[なんさい]ですか。",
+            promptId: "Berapakah usia Bapak Tanaka?",
+            options: [
+              "32歳[さい]です。",
+              "33歳[さい]です。",
+              "30歳[さい]です。",
+              "31歳[さい]です。"
+            ],
+            optionsId: [
+              "32 tahun.",
+              "33 tahun.",
+              "30 tahun.",
+              "31 tahun."
+            ],
+            answer: 3,
+            quickAnswer: "31 tahun (31歳); 32 tahun adalah data keliru dan 33 tahun adalah usia Yamada.",
+            explain: "Soal ini memuat tiga angka berdekatan (32, 31, 33). Dengarkan dengan teliti siapa pemilik masing-masing angka: Tanaka mengoreksi 32 menjadi 31 tahun, sementara 33 tahun adalah usia Yamada.",
+            optionExplains: [
+              "A (32歳です): Salah, angka 32 adalah catatan keliru yang dibantah Tanaka.",
+              "B (33歳です): Salah, 33 tahun adalah usia Yamada.",
+              "C (30歳です): Salah, angka 30 tidak disebutkan.",
+              "D (31歳です): Benar, Tanaka menegaskan usianya 31 tahun."
+            ]
+          },
+          {
+            id: "ch1_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Di koridor kampus, Karina menunjuk seorang tamu dan bertanya dengan bentuk sopan どなた.",
+            audioLines: [
+              {
+                speaker: "カリナ",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。あのかたは どなたですか。",
+                id: "Permisi. Siapakah orang (beliau) yang di sebelah sana?"
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]の 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari pria tersebut?",
+            options: [
+              "さくら大学[だいがく]の ワット先生[せんせい]です。",
+              "はい、あのかたは ワット先生[せんせい]です。",
+              "いいえ、わたしは ワット先生[せんせい]じゃ ありません。",
+              "ワット先生[せんせい]も 45歳[さい]じゃ ありません。"
+            ],
+            optionsId: [
+              "Beliau Pak Watt, dosen Universitas Sakura.",
+              "Ya, beliau Pak Watt.",
+              "Bukan, saya bukan Pak Watt.",
+              "Pak Watt juga bukan 45 tahun."
+            ],
+            answer: 0,
+            quickAnswer: "どなたですか adalah kata tanya sopan ('siapa'), sehingga langsung dijawab menyebut nama/identitas tanpa はい/いいえ.",
+            explain: "「あのかたは どなたですか」 merupakan bentuk sopan dari 「あの人は だれですか」. Karena memakai kata tanya 「どなた」, respons tidak boleh diawali 「はい」 atau 「いいえ」.",
+            optionExplains: [
+              "A (さくら大学の ワット先生です): Benar, langsung menyebutkan nama dan afiliasi beliau dengan sopan.",
+              "B (はい、あのかたは ワット先生です): Salah, pertanyaan kata tanya どなた tidak dijawab dengan はい.",
+              "C (いいえ、わたしは ワット先生じゃ ありません): Salah, tidak menggunakan いいえ dan pertanyaannya menanyakan orang lain (あのかた), bukan lawan bicara.",
+              "D (ワット先生も 45歳じゃ ありません): Salah, tidak menjawab pertanyaan tentang siapa orang tersebut."
+            ]
+          },
+          {
+            id: "ch1_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Kimura dan Watanabe membahas kewarganegaraan dan profesi dua peserta baru, Lee dan Wang.",
+            audioLines: [
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 0,
+                jp: "ワンさんも 韓国人[かんこくじん]ですか。",
+                id: "Apakah Bapak Wang juga orang Korea?"
+              },
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、イーさんは 韓国人[かんこくじん]です。ワンさんは 中国人[ちゅうごくじん]です。",
+                id: "Bukan, Ibu Lee orang Korea. Bapak Wang orang Tiongkok."
+              },
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。ワンさんは 大学[だいがく]の 学生[がくせい]ですか。",
+                id: "Begitu ya. Apakah Bapak Wang mahasiswa universitas?"
+              },
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、学生[がくせい]じゃ ありません。神戸病院[こうべびょういん]の 医者[いしゃ]です。イーさんは 研究者[けんきゅうしゃ]です。",
+                id: "Bukan, dia bukan mahasiswa. Dia dokter di Rumah Sakit Kobe. Ibu Lee adalah peneliti."
+              }
+            ],
+            prompt: "ワンさんは だれですか。",
+            promptId: "Siapakah Bapak Wang?",
+            options: [
+              "韓国人[かんこくじん]の 研究者[けんきゅうしゃ]です。",
+              "中国人[ちゅうごくじん]の 学生[がくせい]です。",
+              "中国人[ちゅうごくじん]の 医者[いしゃ]です。",
+              "韓国人[かんこくじん]の 医者[いしゃ]です。"
+            ],
+            optionsId: [
+              "Peneliti orang Korea.",
+              "Mahasiswa orang Tiongkok.",
+              "Dokter orang Tiongkok.",
+              "Dokter orang Korea."
+            ],
+            answer: 2,
+            quickAnswer: "Dokter orang Tiongkok (中国人の 医者です); peneliti orang Korea adalah Ibu Lee.",
+            explain: "Dialog ini membandingkan dua orang sekaligus (Lee dan Wang). Lee = orang Korea + peneliti, sedangkan Wang = orang Tiongkok + dokter di Rumah Sakit Kobe.",
+            optionExplains: [
+              "A (韓国人の 研究者です): Salah, itu adalah identitas Ibu Lee, bukan Bapak Wang.",
+              "B (中国人の 学生です): Salah, Watanabe menyangkal bahwa Wang mahasiswa.",
+              "C (中国人の 医者です): Benar, sesuai kewarganegaraan (中国人) dan profesi (医者) Bapak Wang.",
+              "D (韓国人の 医者です): Salah, kewarganegaraan Wang adalah Tiongkok, bukan Korea."
+            ]
+          }
+        ]
+      }
     ]
   };
 
@@ -460,6 +908,454 @@
           "B (アメリカの チョコレートです): Benar, itulah isi bingkisan yang diserahkan Miller.",
           "C (ボールペンです): Salah, pulpen hanyalah pilihan pembanding di pertanyaan awal.",
           "D (日本の 本です): Salah, tidak disebutkan dalam percakapan."
+        ]
+      }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Bab 2 (Sesi 2): Perlengkapan Kantor & Meja Kerja",
+        grammarFocus: "これ・それ・あれ, この・その・あの, そうです・ちがいます, ～の N, ～か・～か",
+        questions: [
+          {
+            id: "ch2_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di meja kerja kantor, Sato menanyakan pemilik kunci dan kartu yang tertinggal kepada Miller.",
+            audioLines: [
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさん、この 鍵[かぎ]は ミラーさんのですか。",
+                id: "Pak Miller, apakah kunci ini milik Pak Miller?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ちがいます。その 鍵[かぎ]は 田中[たなか]さんのです。",
+                id: "Bukan, salah. Kunci itu milik Pak Tanaka."
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。じゃあ、その カードも 田中[たなか]さんのですか。",
+                id: "Begitu ya. Kalau begitu, apakah kartu itu juga milik Pak Tanaka?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、これは わたしのです。",
+                id: "Bukan, ini milik saya."
+              }
+            ],
+            prompt: "この 鍵[かぎ]は だれのですか。",
+            promptId: "Milik siapakah kunci ini?",
+            options: [
+              "ミラーさんのです。",
+              "佐藤[さとう]さんのです。",
+              "山田[やまだ]さんのです。",
+              "田中[たなか]さんのです。"
+            ],
+            optionsId: [
+              "Milik Pak Miller.",
+              "Milik Ibu Sato.",
+              "Milik Pak Yamada.",
+              "Milik Pak Tanaka."
+            ],
+            answer: 3,
+            quickAnswer: "Milik Pak Tanaka (田中さんのです); milik Miller adalah kartu (カード).",
+            explain: "Miller menyangkal kepemilikan kunci dengan 「ちがいます。その 鍵は 田中さんのです」 dan menjelaskan bahwa benda miliknya adalah kartu (「これは わたしのです」).",
+            optionExplains: [
+              "A (ミラーさんのです): Salah, milik Miller adalah kartu, bukan kunci.",
+              "B (佐藤さんのです): Salah, Sato hanya menanyakan pemilik barang-barang tersebut.",
+              "C (山田さんのです): Salah, Yamada tidak disebutkan dalam dialog.",
+              "D (田中さんのです): Benar, sesuai jawaban Miller 「その 鍵は 田中さんのです」."
+            ]
+          },
+          {
+            id: "ch2_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di ruang rapat, Kimura menanyakan alat tulis dan buku yang ada di meja kepada Yamada.",
+            audioLines: [
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 0,
+                jp: "山田[やまだ]さん、それは ボールペンですか、シャープペンシルですか。",
+                id: "Pak Yamada, apakah itu pulpen atau pensil mekanik?"
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 1,
+                jp: "シャープペンシルです。",
+                id: "Ini pensil mekanik."
+              },
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。あの 本[ほん]は 何[なん]の 本[ほん]ですか。",
+                id: "Begitu ya. Buku yang di sana itu buku tentang apa?"
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 1,
+                jp: "あれは コンピューターの 本[ほん]です。",
+                id: "Itu buku tentang komputer."
+              }
+            ],
+            prompt: "「あの 本[ほん]」は 何[なん]の 本[ほん]ですか。",
+            promptId: "Buku tentang apakah 'ano hon'?",
+            options: [
+              "コンピューターの 本[ほん]です。",
+              "英語[えいご]の 本[ほん]です。",
+              "日本語[にほんご]の 本[ほん]です。",
+              "カメラの 本[ほん]です。"
+            ],
+            optionsId: [
+              "Buku komputer.",
+              "Buku bahasa Inggris.",
+              "Buku bahasa Jepang.",
+              "Buku kamera."
+            ],
+            answer: 0,
+            quickAnswer: "Buku komputer (コンピューターの 本です).",
+            explain: "Saat Kimura menunjuk buku yang jauh dengan 「あの 本は 何の 本ですか」, Yamada menjawab langsung dengan pola 「N1 の N2 です」: 「あれは コンピューターの 本です」.",
+            optionExplains: [
+              "A (コンピューターの 本です): Benar, sesuai jawaban Yamada pada baris terakhir.",
+              "B (英語の 本です): Salah, bahasa Inggris tidak disebutkan.",
+              "C (日本語の 本です): Salah, bahasa Jepang tidak disebutkan.",
+              "D (カメラの 本です): Salah, kamera tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch2_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Di meja resepsionis, petugas menyerahkan sebuah kartu nama kepada Yamada dan menanyakan kepemilikannya.",
+            audioLines: [
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "山田[やまだ]さん、これは 山田[やまだ]さんの 名刺[めいし]ですか。",
+                id: "Pak Yamada, apakah ini kartu nama Pak Yamada?"
+              }
+            ],
+            prompt: "山田[やまだ]さんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Yamada?",
+            options: [
+              "はい、これは 名刺[めいし]じゃ ありません。",
+              "いいえ、わたしの 名刺[めいし]です。",
+              "はい、そうです。わたしの 名刺[めいし]です。",
+              "いいえ、日本語[にほんご]の 雑誌[ざっし]です。"
+            ],
+            optionsId: [
+              "Ya, ini bukan kartu nama.",
+              "Bukan, ini kartu nama saya.",
+              "Ya, betul. Ini kartu nama saya.",
+              "Bukan, ini majalah bahasa Jepang."
+            ],
+            answer: 2,
+            quickAnswer: "はい、そうです。わたしの 名刺です adalah jawaban konfirmasi yang tepat dan konsisten.",
+            explain: "Pertanyaan ya/tidak 「～は ～ですか」 dijawab dengan 「はい、そうです」 jika benar. Pilihan lain kontradiktif antara はい/いいえ dan isi kalimatnya.",
+            optionExplains: [
+              "A (はい、これは 名刺じゃ ありません): Salah, bertentangan antara はい dan じゃ ありません.",
+              "B (いいえ、わたしの 名刺です): Salah, menyangkal dengan いいえ tetapi isinya membenarkan milik sendiri.",
+              "C (はい、そうです。わたしの 名刺です): Benar, mengonfirmasi secara tepat dan sopan.",
+              "D (いいえ、日本語の 雑誌です): Salah, kartu nama jelas bukan majalah."
+            ]
+          },
+          {
+            id: "ch2_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Saat berkunjung ke rumah rekan kerja, Santos menyerahkan oleh-oleh kecil kepada Takahashi.",
+            audioLines: [
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 0,
+                jp: "高橋[たかはし]さん、これ、ほんの 気持[きも]ちです。どうぞ。",
+                id: "Pak Takahashi, ini sekadar tanda hati. Silakan."
+              },
+              {
+                speaker: "高橋[たかはし]",
+                gender: "male",
+                slot: 1,
+                jp: "どうも ありがとう ございます。何[なん]ですか。",
+                id: "Terima kasih banyak. Apa ini?"
+              },
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 0,
+                jp: "ブラジルの コーヒーです。",
+                id: "Ini kopi dari Brasil."
+              },
+              {
+                speaker: "高橋[たかはし]",
+                gender: "male",
+                slot: 1,
+                jp: "そうですか。どうも。",
+                id: "Begitu ya. Terima kasih."
+              }
+            ],
+            prompt: "「これ、ほんの 気持[きも]ちです」は 何[なん]ですか。",
+            promptId: "Apakah isi bingkisan yang diberikan Santos kepada Takahashi?",
+            options: [
+              "アメリカの チョコレートです。",
+              "ブラジルの コーヒーです。",
+              "ブラジルの チョコレートです。",
+              "日本[にほん]の コーヒーです。"
+            ],
+            optionsId: [
+              "Cokelat Amerika.",
+              "Kopi Brasil.",
+              "Cokelat Brasil.",
+              "Kopi Jepang."
+            ],
+            answer: 1,
+            quickAnswer: "Kopi Brasil (ブラジルの コーヒーです).",
+            explain: "Ketika Takahashi bertanya 「何ですか」, Santos menjelaskan isi bingkisannya secara langsung: 「ブラジルの コーヒーです」.",
+            optionExplains: [
+              "A (アメリカの チョコレートです): Salah, tidak disebutkan dalam percakapan ini.",
+              "B (ブラジルの コーヒーです): Benar, sesuai jawaban Santos.",
+              "C (ブラジルの チョコレートです): Salah, bukan cokelat melainkan kopi.",
+              "D (日本の コーヒーです): Salah, asal kopinya adalah Brasil, bukan Jepang."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Bab 2 (Sesi 3): Tantangan Kata Tunjuk & Kepemilikan",
+        grammarFocus: "これ・それ・あれ, この・その・あの, 何[なん]の N, ちがいます",
+        questions: [
+          {
+            id: "ch2_s3_1",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di meja perpustakaan, Watanabe menebak jenis buku di dekat Kimura, lalu Kimura meluruskan perbedaan dua benda tersebut.",
+            audioLines: [
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 0,
+                jp: "木村[きむら]さん、それは 英語[えいご]の 辞書[じしょ]ですか。",
+                id: "Ibu Kimura, apakah itu kamus bahasa Inggris?"
+              },
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、ちがいます。これは 日本語[にほんご]の 雑誌[ざっし]です。",
+                id: "Bukan, salah. Ini majalah bahasa Jepang."
+              },
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。じゃあ、これは？",
+                id: "Begitu ya. Kalau begitu, ini (yang di tangan saya)?"
+              },
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 1,
+                jp: "ああ、それは 英語[えいご]の 辞書[じしょ]です。",
+                id: "Oh, itulah kamus bahasa Inggris."
+              }
+            ],
+            prompt: "木村[きむら]さんの 手[て]の 「これ」は 何[なん]ですか。",
+            promptId: "Benda apakah yang dipegang Kimura ('kore')?",
+            options: [
+              "英語[えいご]の 辞書[じしょ]です。",
+              "日本語[にほんご]の 雑誌[ざっし]です。",
+              "日本語[にほんご]の 辞書[じしょ]です。",
+              "英語[えいご]の 新聞[しんぶん]です。"
+            ],
+            optionsId: [
+              "Kamus bahasa Inggris.",
+              "Majalah bahasa Jepang.",
+              "Kamus bahasa Jepang.",
+              "Koran bahasa Inggris."
+            ],
+            answer: 1,
+            quickAnswer: "Majalah bahasa Jepang (日本語の 雑誌です); kamus bahasa Inggris adalah benda di tangan Watanabe.",
+            explain: "Perhatikan sudut pandang こ/そ: Watanabe menunjuk benda di dekat Kimura dengan 「それ」 dan mengiranya kamus Inggris. Kimura membantah bahwa benda di dekatnya (「これ」) adalah majalah bahasa Jepang (「日本語の 雑誌です」).",
+            optionExplains: [
+              "A (英語の 辞書です): Salah, kamus bahasa Inggris adalah benda di tangan Watanabe.",
+              "B (日本語の 雑誌です): Benar, sesuai penjelasan Kimura pada baris ke-2.",
+              "C (日本語の 辞書です): Salah, jenis bendanya majalah (雑誌), bukan kamus (辞書).",
+              "D (英語の 新聞です): Salah, koran tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch2_s3_2",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di loker kantor, petugas menanyakan pemilik beberapa tas dan buku agenda kepada Kobayashi.",
+            audioLines: [
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 0,
+                jp: "小林[こばやし]さん、その かばんは 小林[こばやし]さんのですか。",
+                id: "Pak Kobayashi, apakah tas itu milik Pak Kobayashi?"
+              },
+              {
+                speaker: "小林[こばやし]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ちがいます。この かばんは 鈴木[すずき]さんのです。あの かばんは わたしのです。",
+                id: "Bukan, salah. Tas ini milik Pak Suzuki. Tas yang di sana itu milik saya."
+              },
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。あの 傘[かさ]も 小林[こばやし]さんのですか。",
+                id: "Begitu ya. Apakah payung yang di sana juga milik Pak Kobayashi?"
+              },
+              {
+                speaker: "小林[こばやし]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、あれは 田中[たなか]さんのです。",
+                id: "Bukan, itu milik Pak Tanaka."
+              }
+            ],
+            prompt: "「この かばん」は だれのですか。",
+            promptId: "Milik siapakah tas yang di dekat Kobayashi ('kono kaban')?",
+            options: [
+              "小林[こばやし]さんのです。",
+              "田中[たなか]さんのです。",
+              "鈴木[すずき]さんのです。",
+              "係[かかり]の 人[ひと]のです。"
+            ],
+            optionsId: [
+              "Milik Pak Kobayashi.",
+              "Milik Pak Tanaka.",
+              "Milik Pak Suzuki.",
+              "Milik petugas."
+            ],
+            answer: 2,
+            quickAnswer: "Milik Pak Suzuki (鈴木さんのです); milik Kobayashi adalah 'ano kaban'.",
+            explain: "Kobayashi membedakan dua tas: tas di dekatnya (「この かばん」) adalah milik Suzuki, sedangkan tas miliknya sendiri berada di tempat jauh (「あの かばん」). Payung di sana milik Tanaka.",
+            optionExplains: [
+              "A (小林さんのです): Salah, milik Kobayashi adalah tas yang jauh (あの かばん).",
+              "B (田中さんのです): Salah, milik Tanaka adalah payung (あの 傘).",
+              "C (鈴木さんのです): Benar, Kobayashi menyebut langsung 「この かばんは 鈴木さんのです」.",
+              "D (係の 人のです): Salah, petugas tidak memiliki tas tersebut."
+            ]
+          },
+          {
+            id: "ch2_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Sato menunjuk kartu di atas meja dan menanyakan apakah kartu itu kartu telepon atau kartu bank.",
+            audioLines: [
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさん、この カードは テレホンカードですか、銀行[ぎんこう]の カードですか。",
+                id: "Pak Miller, apakah kartu ini kartu telepon atau kartu bank?"
+              }
+            ],
+            prompt: "ミラーさんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Miller?",
+            options: [
+              "銀行[ぎんこう]の カードです。",
+              "はい、テレホンカードです。",
+              "いいえ、そうです。",
+              "はい、銀行[ぎんこう]の カードじゃ ありません。"
+            ],
+            optionsId: [
+              "Kartu bank.",
+              "Ya, kartu telepon.",
+              "Bukan, betul.",
+              "Ya, bukan kartu bank."
+            ],
+            answer: 0,
+            quickAnswer: "Pertanyaan pilihan (～ですか、～ですか) dijawab langsung dengan memilih salah satu tanpa はい atau いいえ.",
+            explain: "Dalam bahasa Jepang, kalimat tanya alternatif 「A ですか、B ですか」 tidak boleh dijawab dengan 「はい」 maupun 「いいえ」, melainkan langsung menyebut pilihannya (「銀行の カードです」).",
+            optionExplains: [
+              "A (銀行の カードです): Benar, langsung menyebutkan salah satu pilihan dengan tepat.",
+              "B (はい、テレホンカードです): Salah, pertanyaan pilihan tidak menggunakan はい.",
+              "C (いいえ、そうです): Salah, kontradiksi antara いいえ dan そうです, serta bukan jawaban pertanyaan pilihan.",
+              "D (はい、銀行の カードじゃ ありません): Salah, menggunakan はい pada kalimat negatif dan tidak menjawab pertanyaan pilihan."
+            ]
+          },
+          {
+            id: "ch2_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Yamada menanyakan beberapa benda di meja Miller: buku catatan, koran, dan kamera.",
+            audioLines: [
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 0,
+                jp: "ミラーさん、その ノートと 新聞[しんぶん]は ミラーさんのですか。",
+                id: "Pak Miller, apakah buku catatan dan koran itu milik Pak Miller?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "はい、わたしのです。",
+                id: "Ya, milik saya."
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 0,
+                jp: "あの カメラも ミラーさんのですか。",
+                id: "Apakah kamera yang di sana itu juga milik Pak Miller?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ちがいます。あれは カリナさんの カメラです。",
+                id: "Bukan, salah. Itu kamera milik Karina."
+              }
+            ],
+            prompt: "カリナさんのものは 何[なん]ですか。",
+            promptId: "Benda apakah yang merupakan milik Karina?",
+            options: [
+              "ノートです。",
+              "新聞[しんぶん]です。",
+              "ノートと 新聞[しんぶん]です。",
+              "カメラです。"
+            ],
+            optionsId: [
+              "Buku catatan.",
+              "Koran.",
+              "Buku catatan dan koran.",
+              "Kamera."
+            ],
+            answer: 3,
+            quickAnswer: "Kamera (カメラです); buku catatan dan koran milik Miller.",
+            explain: "Miller membenarkan bahwa buku catatan dan koran adalah miliknya (「はい、わたしのです」), tetapi membantah kamera tersebut dan menyebutnya milik Karina (「あれは カリナさんの カメラです」).",
+            optionExplains: [
+              "A (ノートです): Salah, buku catatan milik Miller.",
+              "B (新聞です): Salah, koran milik Miller.",
+              "C (ノートと 新聞です): Salah, keduanya milik Miller.",
+              "D (カメラです): Benar, sesuai kalimat terakhir Miller."
+            ]
+          }
         ]
       }
     ]
@@ -685,6 +1581,447 @@
           "D (図書館です): Salah, perpustakaan tidak disebutkan dalam dialog."
         ]
       }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Bab 3 (Sesi 2): Lantai Toko, Arah Sopan & Harga Barang",
+        grammarFocus: "ここ・そこ・あそこ, こちら・そちら・あちら, 何階[なんがい], いくら, どこの N",
+        questions: [
+          {
+            id: "ch3_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di pusat perbelanjaan, seorang pengunjung menanyakan letak elevator, bagian dasi, dan bagian anggur.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。ネクタイ売[う]り場[ば]は 何階[なんがい]ですか。",
+                id: "Permisi. Bagian penjualan dasi di lantai berapa?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "male",
+                slot: 1,
+                jp: "4階[かい]です。エレベーターは あちらです。",
+                id: "Di lantai 4. Elevator ada di sebelah sana."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "ワイン売[う]り場[ば]も 4階[かい]ですか。",
+                id: "Apakah bagian penjualan anggur juga di lantai 4?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ワイン売[う]り場[ば]は 地下[ちか] 1階[かい]です。",
+                id: "Bukan, bagian penjualan anggur ada di lantai basement 1."
+              }
+            ],
+            prompt: "ワイン売[う]り場[ば]は 何階[なんがい]ですか。",
+            promptId: "Di lantai berapakah bagian penjualan anggur?",
+            options: [
+              "地下[ちか] 1階[かい]です。",
+              "4階[かい]です。",
+              "1階[かい]です。",
+              "3階[がい]です。"
+            ],
+            optionsId: [
+              "Lantai B1 (basement 1).",
+              "Lantai 4.",
+              "Lantai 1.",
+              "Lantai 3."
+            ],
+            answer: 0,
+            quickAnswer: "Lantai B1 (地下 1階); lantai 4 adalah bagian penjualan dasi.",
+            explain: "Lantai 4 adalah lokasi bagian dasi (ネクタイ売り場). Untuk bagian anggur (ワイン売り場), pramuniaga menyangkal lantai 4 dan menyebut 「地下 1階です」.",
+            optionExplains: [
+              "A (地下 1階です): Benar, sesuai jawaban pramuniaga di baris terakhir.",
+              "B (4階です): Salah, lantai 4 adalah bagian dasi, bukan anggur.",
+              "C (1階です): Salah, bukan lantai 1 biasa melainkan basement 1 (地下 1階).",
+              "D (3階です): Salah, lantai 3 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch3_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di toko barang impor, seorang pembeli menanyakan negara asal dan harga sebuah dasi dan sebuah tas.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。この ネクタイは どこのですか。",
+                id: "Permisi. Dasi ini buatan mana?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "それは イタリアの ネクタイです。4,800円[えん]です。",
+                id: "Itu dasi buatan Italia. Harganya 4.800 yen."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "あの かばんは いくらですか。",
+                id: "Tas yang di sana itu berapa harganya?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "あちらは フランスの かばんです。12,000円[えん]です。",
+                id: "Yang di sana itu tas buatan Prancis. Harganya 12.000 yen."
+              }
+            ],
+            prompt: "イタリアの ネクタイは いくらですか。",
+            promptId: "Berapakah harga dasi buatan Italia?",
+            options: [
+              "12,000円[えん]です。",
+              "4,500円[えん]です。",
+              "4,800円[えん]です。",
+              "8,400円[えん]です。"
+            ],
+            optionsId: [
+              "12.000 yen.",
+              "4.500 yen.",
+              "4.800 yen.",
+              "8.400 yen."
+            ],
+            answer: 2,
+            quickAnswer: "4.800 yen (4,800円); 12.000 yen adalah harga tas buatan Prancis.",
+            explain: "Pramuniaga menyebut langsung bahwa dasi Italia berharga 「4,800円です」 (よんせんはっぴゃくえん). Angka 12.000 yen merujuk pada tas Prancis di kalimat terakhir.",
+            optionExplains: [
+              "A (12,000円です): Salah, 12.000 yen adalah harga tas Prancis.",
+              "B (4,500円です): Salah, angka 4.500 tidak disebutkan.",
+              "C (4,800円です): Benar, sesuai informasi harga dasi Italia.",
+              "D (8,400円です): Salah, urutan angkanya terbalik."
+            ]
+          },
+          {
+            id: "ch3_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Di meja resepsionis acara bisnis, petugas menanyakan nama perusahaan tamu secara sopan.",
+            audioLines: [
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 0,
+                jp: "失礼[しつれい]ですが、会社[かいしゃ]は どちらですか。",
+                id: "Maaf mengganggu, dari perusahaan manakah Anda?"
+              }
+            ],
+            prompt: "男[おとこ]の 人[ひと]の 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari pria tersebut?",
+            options: [
+              "インドネシアです。",
+              "パワー電気[でんき]です。",
+              "2階[かい]です。",
+              "15,000円[えん]です。"
+            ],
+            optionsId: [
+              "Indonesia.",
+              "Power Denki.",
+              "Lantai 2.",
+              "15.000 yen."
+            ],
+            answer: 1,
+            quickAnswer: "会社は どちらですか menanyakan nama perusahaan, bukan negara atau lantai.",
+            explain: "Pada Bab 3, 「どちら」 digunakan untuk menanyakan nama perusahaan atau lembaga afiliasi secara sopan (「会社は どちらですか」). Jadi jawabannya langsung menyebut nama perusahaannya.",
+            optionExplains: [
+              "A (インドネシアです): Salah, nama negara menjawab pertanyaan お国は どちらですか.",
+              "B (パワー電気です): Benar, langsung menyebut nama perusahaan dengan tepat.",
+              "C (2階です): Salah, lantai menjawab pertanyaan 何階ですか.",
+              "D (15,000円です): Salah, nominal uang menjawab pertanyaan いくらですか."
+            ]
+          },
+          {
+            id: "ch3_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Di gedung perkantoran, seorang tamu menanyakan lokasi ruang rapat dan toilet kepada pegawai.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。会議室[かいぎしつ]は どこですか。",
+                id: "Permisi. Di mana ruang rapatnya?"
+              },
+              {
+                speaker: "社員[しゃいん]",
+                gender: "male",
+                slot: 1,
+                jp: "会議室[かいぎしつ]は 5階[かい]です。エレベーターは あちらです。",
+                id: "Ruang rapat ada di lantai 5. Elevator ada di sebelah sana."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。お手洗[てあら]いも 5階[かい]ですか。",
+                id: "Begitu ya. Apakah toilet juga di lantai 5?"
+              },
+              {
+                speaker: "社員[しゃいん]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、お手洗[てあら]いは そちらです。",
+                id: "Bukan, toilet ada di sebelah situ (dekat Anda)."
+              }
+            ],
+            prompt: "会議室[かいぎしつ]は どこですか。",
+            promptId: "Di manakah ruang rapat berada?",
+            options: [
+              "そちらです。",
+              "地下[ちか] 1階[かい]です。",
+              "1階[かい]です。",
+              "5階[かい]です。"
+            ],
+            optionsId: [
+              "Di sebelah situ.",
+              "Di lantai B1.",
+              "Di lantai 1.",
+              "Di lantai 5."
+            ],
+            answer: 3,
+            quickAnswer: "Di lantai 5 (5階); yang di sebelah situ (そちら) adalah toilet.",
+            explain: "Pegawai menjelaskan ruang rapat ada di 「5階です」, sedangkan yang berada di dekat penanya (「そちら」) adalah toilet (お手洗い).",
+            optionExplains: [
+              "A (そちらです): Salah, di sebelah situ adalah lokasi toilet, bukan ruang rapat.",
+              "B (地下 1階です): Salah, basement tidak disebutkan.",
+              "C (1階です): Salah, lantai 1 tidak disebutkan.",
+              "D (5階です): Benar, sesuai jawaban pegawai 「会議室は 5階です」."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Bab 3 (Sesi 3): Tantangan Lokasi, Lantai & Harga",
+        grammarFocus: "ここ・そこ・あそこ, こちら・そちら・あちら, いくら, どこの N",
+        questions: [
+          {
+            id: "ch3_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di toserba, pramuniaga sempat keliru menyebutkan lantai bagian kamera lalu segera mengoreksinya.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。カメラ売[う]り場[ば]は 何階[なんがい]ですか。",
+                id: "Permisi. Bagian penjualan kamera di lantai berapa?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "3階[がい]です。あ、すみません、3階[がい]は 時計[とけい]売[う]り場[ば]です。",
+                id: "Lantai 3. Eh, maaf, lantai 3 adalah bagian penjualan jam."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "えっ、じゃあ、カメラは どこですか。",
+                id: "Eh, kalau begitu, kamera di mana?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "female",
+                slot: 1,
+                jp: "カメラ売[う]り場[ば]は 4階[かい]です。どうも すみません。",
+                id: "Bagian penjualan kamera di lantai 4. Mohon maaf sekali."
+              }
+            ],
+            prompt: "カメラ売[う]り場[ば]は 何階[なんがい]ですか。",
+            promptId: "Di lantai berapakah bagian penjualan kamera?",
+            options: [
+              "3階[がい]です。",
+              "2階[かい]です。",
+              "4階[かい]です。",
+              "5階[かい]です。"
+            ],
+            optionsId: [
+              "Lantai 3.",
+              "Lantai 2.",
+              "Lantai 4.",
+              "Lantai 5."
+            ],
+            answer: 2,
+            quickAnswer: "Lantai 4 (4階); lantai 3 diralat karena merupakan bagian jam tangan.",
+            explain: "Dalam soal ujian, informasi awal sering diralat di tengah dialog. Pramuniaga awalnya menyebut 「3階です」, tetapi langsung meralatnya menjadi 「3階は 時計売り場です」 dan memberikan lokasi kamera yang benar: 「4階です」.",
+            optionExplains: [
+              "A (3階です): Salah, lantai 3 adalah bagian jam tangan yang diralat pramuniaga.",
+              "B (2階です): Salah, lantai 2 tidak disebutkan.",
+              "C (4階です): Benar, sesuai ralat pramuniaga pada baris terakhir.",
+              "D (5階です): Salah, lantai 5 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch3_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di toko minuman, seorang pembeli membandingkan harga dua botol anggur sebelum memutuskan membeli salah satunya.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。この ワインは いくらですか。",
+                id: "Permisi. Anggur ini berapa harganya?"
+              },
+              {
+                speaker: "店員[てんいん]",
+                gender: "male",
+                slot: 1,
+                jp: "その 日本[にほん]の ワインは 2,300円[えん]です。あちらの フランスの ワインは 3,500円[えん]です。",
+                id: "Anggur Jepang itu 2.300 yen. Anggur Prancis yang di sana 3.500 yen."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "そうですか。じゃ、日本[にほん]の ワインを ください。",
+                id: "Begitu ya. Kalau begitu, saya beli anggur Jepang."
+              }
+            ],
+            prompt: "女[おんな]の 人[ひと]の ワインは いくらですか。",
+            promptId: "Berapakah harga anggur yang dibeli wanita tersebut?",
+            options: [
+              "3,500円[えん]です。",
+              "2,300円[えん]です。",
+              "2,500円[えん]です。",
+              "3,200円[えん]です。"
+            ],
+            optionsId: [
+              "3.500 yen.",
+              "2.300 yen.",
+              "2.500 yen.",
+              "3.200 yen."
+            ],
+            answer: 1,
+            quickAnswer: "2.300 yen (2,300円); ia memilih membeli anggur Jepang, bukan anggur Prancis.",
+            explain: "Pramuniaga menyebut dua harga: anggur Jepang 2.300 yen dan anggur Prancis 3.500 yen. Pembeli akhirnya berkata 「じゃ、日本の ワインを ください」, sehingga harganya adalah 2.300 yen.",
+            optionExplains: [
+              "A (3,500円です): Salah, 3.500 yen adalah harga anggur Prancis.",
+              "B (2,300円です): Benar, sesuai harga anggur Jepang yang dipilih pembeli.",
+              "C (2,500円です): Salah, angka ini mencampur dua harga di audio.",
+              "D (3,200円です): Salah, angka ini tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch3_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Seorang pengunjung gedung menanyakan letak toilet kepada petugas.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。トイレは どこですか。",
+                id: "Permisi. Di mana toiletnya?"
+              }
+            ],
+            prompt: "店員[てんいん]の 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari petugas?",
+            options: [
+              "3,000円[えん]です。",
+              "スイスの トイレです。",
+              "はい、トイレじゃ ありません。",
+              "1階[かい]です。あちらです。"
+            ],
+            optionsId: [
+              "3.000 yen.",
+              "Toilet buatan Swiss.",
+              "Ya, bukan toilet.",
+              "Di lantai 1. Di sebelah sana."
+            ],
+            answer: 3,
+            quickAnswer: "Pertanyaan どこですか dijawab dengan penunjuk tempat atau lantai (1階です。あちらです).",
+            explain: "Kata tanya 「どこ」 menanyakan lokasi, sehingga harus dijawab dengan keterangan tempat/lantai atau kata tunjuk arah sopan (「あちらです」).",
+            optionExplains: [
+              "A (3,000円です): Salah, menjawab harga padahal yang ditanyakan lokasi.",
+              "B (スイスの トイレです): Salah, menjawab asal negara tidak sesuai konteks lokasi ruangan.",
+              "C (はい、トイレじゃ ありません): Salah, kata tanya どこ tidak dijawab dengan はい serta kontradiktif.",
+              "D (1階です。あちらです): Benar, menjelaskan lantai sekaligus arah menuju toilet."
+            ]
+          },
+          {
+            id: "ch3_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Seorang tamu menanyakan ruangan tempat mereka berdiri saat ini dan letak lobi serta kantin.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。ここは ロビーですか。",
+                id: "Permisi. Apakah di sini lobi?"
+              },
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、ここは 受付[うけつけ]です。ロビーは あそこです。",
+                id: "Bukan, di sini meja resepsionis. Lobi ada di sebelah sana."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。食堂[しょくどう]も あそこですか。",
+                id: "Begitu ya. Apakah kantin juga di sana?"
+              },
+              {
+                speaker: "受付[うけつけ]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、食堂[しょくどう]は 地下[ちか] 1階[かい]です。",
+                id: "Bukan, kantin ada di lantai basement 1."
+              }
+            ],
+            prompt: "ここは どこですか。",
+            promptId: "Di manakah posisi mereka berada ('koko')?",
+            options: [
+              "受付[うけつけ]です。",
+              "ロビーです。",
+              "食堂[しょくどう]です。",
+              "事務所[じむしょ]です。"
+            ],
+            optionsId: [
+              "Meja resepsionis.",
+              "Lobi.",
+              "Kantin.",
+              "Kantor tata usaha."
+            ],
+            answer: 0,
+            quickAnswer: "Meja resepsionis (受付); lobi ada di sebelah sana dan kantin ada di B1.",
+            explain: "Kata 「ここ」 merujuk pada lokasi tempat pembicara berdiri. Resepsionis menyatakan langsung 「いいえ、ここは 受付です」.",
+            optionExplains: [
+              "A (受付です): Benar, sesuai pernyataan resepsionis.",
+              "B (ロビーです): Salah, lobi berada di sebelah sana (あそこ).",
+              "C (食堂です): Salah, kantin ada di lantai basement 1.",
+              "D (事務所です): Salah, kantor tata usaha tidak disebutkan dalam dialog ini."
+            ]
+          }
+        ]
+      }
     ]
   };
 
@@ -906,6 +2243,447 @@
           "B (はい、12時から 1時まで 働きました): Salah, 12–1 justru jam istirahat siang.",
           "C (いいえ、おととい 働きません): Salah secara tata bahasa karena おととい (lampau) tidak cocok dengan 働きません (non-lampau).",
           "D (いいえ、働きませんでした。休みました): Benar, sesuai isi percakapan dan menggunakan bentuk lampau yang tepat."
+        ]
+      }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Bab 4 (Sesi 2): Jam Operasional & Jadwal Kerja",
+        grammarFocus: "～時[じ]～分[ふん], ～曜日[ようび], から～まで, ます/ません/ました/ませんでした",
+        questions: [
+          {
+            id: "ch4_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Seorang nasabah menelepon untuk menanyakan jam buka dan hari libur Apple Bank.",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません、アップル銀行[ぎんこう]は 何時[なんじ]から 何時[なんじ]までですか。",
+                id: "Permisi, Bank Apple buka dari jam berapa sampai jam berapa?"
+              },
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 1,
+                jp: "午前[ごぜん] 9時[じ]から 午後[ごご] 3時[じ]までです。",
+                id: "Dari jam 9 pagi sampai jam 3 sore."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "土曜日[どようび]も 働[はたら]きますか。",
+                id: "Apakah hari Sabtu juga buka (bekerja)?"
+              },
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、土曜日[どようび]と 日曜日[にちようび]は 休[やす]みです。",
+                id: "Tidak, hari Sabtu dan Minggu libur."
+              }
+            ],
+            prompt: "アップル銀行[ぎんこう]は 何時[なんじ]までですか。",
+            promptId: "Sampai jam berapakah Bank Apple buka?",
+            options: [
+              "午前[ごぜん] 9時[じ]までです。",
+              "午後[ごご] 3時[じ]までです。",
+              "午後[ごご] 5時[じ]までです。",
+              "午後[ごご] 6時[じ]までです。"
+            ],
+            optionsId: [
+              "Sampai jam 9 pagi.",
+              "Sampai jam 3 sore.",
+              "Sampai jam 5 sore.",
+              "Sampai jam 6 sore."
+            ],
+            answer: 1,
+            quickAnswer: "Sampai jam 3 sore (午後 3時まで); jam 9 pagi adalah jam buka (～から).",
+            explain: "Perhatikan partikel 「から」 ('dari') dan 「まで」 ('sampai'). Bank buka dari jam 9 pagi (午前 9時から) sampai jam 3 sore (午後 3時まで).",
+            optionExplains: [
+              "A (午前 9時までです): Salah, jam 9 pagi adalah jam buka (から), bukan jam tutup (まで).",
+              "B (午後 3時までです): Benar, sesuai jawaban petugas 「午後 3時までです」.",
+              "C (午後 5時までです): Salah, jam 5 tidak disebutkan.",
+              "D (午後 6時までです): Salah, jam 6 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch4_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di kantor, Takahashi menanyakan jam selesai kerja rutin Sato dan jam selesainya kemarin.",
+            audioLines: [
+              {
+                speaker: "高橋[たかはし]",
+                gender: "male",
+                slot: 0,
+                jp: "佐藤[さとう]さんは 毎日[まいにち] 何時[なんじ]に 終[お]わりますか。",
+                id: "Ibu Sato tiap hari selesai jam berapa?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 1,
+                jp: "毎日[まいにち] 5時[じ]半[はん]に 終[お]わります。でも、きのうは 7時[じ] 45分[ふん]に 終[お]わりました。",
+                id: "Setiap hari selesai jam 5.30. Tetapi, kemarin selesai jam 7.45."
+              },
+              {
+                speaker: "高橋[たかはし]",
+                gender: "male",
+                slot: 0,
+                jp: "大変[たいへん]ですね。",
+                id: "Berat sekali ya."
+              }
+            ],
+            prompt: "佐藤[さとう]さんは きのう 何時[なんじ]に 終[お]わりましたか。",
+            promptId: "Jam berapakah Ibu Sato selesai bekerja kemarin?",
+            options: [
+              "5時[じ]半[はん]に 終[お]わりました。",
+              "7時[じ] 15分[ふん]に 終[お]わりました。",
+              "6時[じ] 45分[ふん]に 終[お]わりました。",
+              "7時[じ] 45分[ふん]に 終[お]わりました。"
+            ],
+            optionsId: [
+              "Selesai jam 5.30.",
+              "Selesai jam 7.15.",
+              "Selesai jam 6.45.",
+              "Selesai jam 7.45."
+            ],
+            answer: 3,
+            quickAnswer: "Jam 7.45 (7時 45分); jam 5.30 adalah jadwal harian (毎日).",
+            explain: "Sato membandingkan jadwal rutin (「毎日 5時半に 終わります」) dengan kejadian khusus kemarin (「きのうは 7時 45分に 終わりました」).",
+            optionExplains: [
+              "A (5時半に 終わりました): Salah, 5.30 adalah jam selesai setiap hari, bukan kemarin.",
+              "B (7時 15分に 終わりました): Salah, menitnya 45 (よんじゅうごふん), bukan 15.",
+              "C (6時 45分に 終わりました): Salah, jamnya 7 (しちじ), bukan 6.",
+              "D (7時 45分に 終わりました): Benar, sesuai keterangan Sato tentang hari kemarin."
+            ]
+          },
+          {
+            id: "ch4_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Seorang mahasiswa menanyakan hari tutup kantor pos kepada petugas.",
+            audioLines: [
+              {
+                speaker: "学生[がくせい]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません、郵便局[ゆうびんきょく]の 休[やす]みは 何曜日[なんようび]ですか。",
+                id: "Permisi, hari libur kantor pos hari apa?"
+              }
+            ],
+            prompt: "職員[しょくいん]の 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari petugas?",
+            options: [
+              "土曜日[どようび]と 日曜日[にちようび]です。",
+              "午前[ごぜん] 9時[じ]からです。",
+              "はい、日曜日[にちようび]です。",
+              "いいえ、休[やす]みませんでした。"
+            ],
+            optionsId: [
+              "Hari Sabtu dan Minggu.",
+              "Dari jam 9 pagi.",
+              "Ya, hari Minggu.",
+              "Tidak, tidak beristirahat."
+            ],
+            answer: 0,
+            quickAnswer: "何曜日ですか menanyakan nama hari, dijawab langsung dengan hari libur tanpa はい/いいえ.",
+            explain: "Kata tanya 「何曜日」 menanyakan hari dalam seminggu. Oleh karena itu, jawabannya harus menyebut nama hari (seperti 「土曜日と 日曜日です」) tanpa diawali 「はい」 atau 「いいえ」.",
+            optionExplains: [
+              "A (土曜日と 日曜日です): Benar, langsung menyebutkan hari libur kantor pos.",
+              "B (午前 9時からです): Salah, menjawab jam buka padahal pertanyaannya menanyakan hari.",
+              "C (はい、日曜日です): Salah, pertanyaan kata tanya 何曜日 tidak dijawab dengan はい.",
+              "D (いいえ、休みませんでした): Salah, menggunakan いいえ dan kala lampau yang tidak relevan."
+            ]
+          },
+          {
+            id: "ch4_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Yamada menanyakan kebiasaan belajar malam Miller dan apakah ia belajar tadi malam.",
+            audioLines: [
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 0,
+                jp: "ミラーさんは 毎晩[まいばん] 勉強[べんきょう]しますか。",
+                id: "Apakah Pak Miller belajar setiap malam?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "はい、毎晩[まいばん] 8時[じ]から 9時[じ]半[はん]まで 勉強[べんきょう]します。",
+                id: "Ya, setiap malam saya belajar dari jam 8 sampai jam 9.30."
+              },
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 0,
+                jp: "きのうの 晩[ばん]も 勉強[べんきょう]しましたか。",
+                id: "Apakah tadi malam juga belajar?"
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、きのうの 晩[ばん]は 勉強[べんきょう]しませんでした。10時[じ]に 寝[ね]ました。",
+                id: "Tidak, tadi malam tidak belajar. Saya tidur jam 10."
+              }
+            ],
+            prompt: "ミラーさんは きのうの 晩[ばん] 勉強[べんきょう]しましたか。",
+            promptId: "Apakah Miller belajar tadi malam?",
+            options: [
+              "はい、8時[じ]から 9時[じ]半[はん]まで 勉強[べんきょう]しました。",
+              "はい、10時[じ]まで 勉強[べんきょう]しました。",
+              "いいえ、勉強[べんきょう]しませんでした。",
+              "いいえ、勉強[べんきょう]しません。"
+            ],
+            optionsId: [
+              "Ya, belajar dari jam 8 sampai jam 9.30.",
+              "Ya, belajar sampai jam 10.",
+              "Tidak, tidak belajar (lampau).",
+              "Tidak, tidak belajar (non-lampau)."
+            ],
+            answer: 2,
+            quickAnswer: "Tidak, tadi malam tidak belajar (いいえ、勉強しませんでした).",
+            explain: "Meskipun rutin belajar setiap malam jam 8–9.30, tadi malam Miller tidak belajar dan tidur jam 10. Karena waktunya lampau (きのうの 晩), bentuknya wajib 「勉強しませんでした」.",
+            optionExplains: [
+              "A (はい、8時から 9時半まで 勉強しました): Salah, jam 8–9.30 adalah jadwal rutin setiap malam, bukan tadi malam.",
+              "B (はい、10時まで 勉強しました): Salah, jam 10 adalah waktu tidur Miller tadi malam.",
+              "C (いいえ、勉強しませんでした): Benar, sesuai isi percakapan dan menggunakan bentuk lampau negatif.",
+              "D (いいえ、勉強しません): Salah kala (tense); pertanyaannya tentang tadi malam (lampau)."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Bab 4 (Sesi 3): Tantangan Jam Buka, Kala & Revisi Jadwal",
+        grammarFocus: "～時[じ]～分[ふん], ～曜日[ようび], きのう・きょう・あした, 4 bentuk ます",
+        questions: [
+          {
+            id: "ch4_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Seorang pengunjung menelepon Museum Seni Yamato untuk memastikan jam tutup khusus hari ini (Jumat).",
+            audioLines: [
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "すみません。やまと美術館[びじゅつかん]は 何時[なんじ]から 何時[なんじ]までですか。",
+                id: "Permisi. Museum Seni Yamato buka dari jam berapa sampai jam berapa?"
+              },
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 1,
+                jp: "午前[ごぜん] 10時[じ]から 午後[ごご] 5時[じ]までです。でも、金曜日[きんようび]は 午後[ごご] 7時[じ]までです。",
+                id: "Dari jam 10 pagi sampai jam 5 sore. Tetapi, hari Jumat sampai jam 7 malam."
+              },
+              {
+                speaker: "女[おんな]の 人[ひと]",
+                gender: "female",
+                slot: 0,
+                jp: "きょうは 金曜日[きんようび]ですね。",
+                id: "Hari ini hari Jumat ya."
+              },
+              {
+                speaker: "職員[しょくいん]",
+                gender: "male",
+                slot: 1,
+                jp: "はい、そうです。きょうは 7時[じ]までです。",
+                id: "Ya, betul. Hari ini sampai jam 7."
+              }
+            ],
+            prompt: "きょう やまと美術館[びじゅつかん]は 何時[なんじ]までですか。",
+            promptId: "Sampai jam berapakah Museum Seni Yamato buka hari ini?",
+            options: [
+              "午前[ごぜん] 10時[じ]までです。",
+              "午後[ごご] 5時[じ]までです。",
+              "午後[ごご] 7時[じ]までです。",
+              "午後[ごご] 8時[じ]までです。"
+            ],
+            optionsId: [
+              "Sampai jam 10 pagi.",
+              "Sampai jam 5 sore.",
+              "Sampai jam 7 malam.",
+              "Sampai jam 8 malam."
+            ],
+            answer: 2,
+            quickAnswer: "Sampai jam 7 malam (午後 7時まで) karena hari ini adalah hari Jumat.",
+            explain: "Jam tutup reguler adalah jam 5 sore, tetapi terdapat pengecualian untuk hari Jumat yaitu sampai jam 7 malam. Karena dialog menegaskan hari ini hari Jumat, jawaban yang benar adalah jam 7 malam.",
+            optionExplains: [
+              "A (午前 10時までです): Salah, jam 10 pagi adalah jam buka (から).",
+              "B (午後 5時までです): Salah, jam 5 adalah jam tutup hari biasa selain Jumat.",
+              "C (午後 7時までです): Benar, hari ini Jumat sehingga museum buka sampai jam 7 malam.",
+              "D (午後 8時までです): Salah, jam 8 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch4_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di meja informasi kota, petugas menjelaskan jam tutup bank, kantor pos, dan toserba.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。銀行[ぎんこう]と 郵便局[ゆうびんきょく]は 何時[なんじ]に 終[お]わりますか。",
+                id: "Permisi. Bank dan kantor pos tutup jam berapa?"
+              },
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 1,
+                jp: "銀行[ぎんこう]は 午後[ごご] 3時[じ]に 終[お]わります。郵便局[ゆうびんきょく]は 午後[ごご] 5時[じ]に 終[お]わります。",
+                id: "Bank tutup jam 3 sore. Kantor pos tutup jam 5 sore."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "デパートも 5時[じ]までですか。",
+                id: "Apakah toserba juga sampai jam 5?"
+              },
+              {
+                speaker: "係[かかり]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、デパートは 午後[ごご] 8時[じ]までです。",
+                id: "Tidak, toserba sampai jam 8 malam."
+              }
+            ],
+            prompt: "郵便局[ゆうびんきょく]は 何時[なんじ]に 終[お]わりますか。",
+            promptId: "Jam berapakah kantor pos tutup?",
+            options: [
+              "午後[ごご] 5時[じ]に 終[お]わります。",
+              "午後[ごご] 3時[じ]に 終[お]わります。",
+              "午後[ごご] 8時[じ]に 終[お]わります。",
+              "午前[ごぜん] 9時[じ]に 終[お]わります。"
+            ],
+            optionsId: [
+              "Tutup jam 5 sore.",
+              "Tutup jam 3 sore.",
+              "Tutup jam 8 malam.",
+              "Tutup jam 9 pagi."
+            ],
+            answer: 0,
+            quickAnswer: "Jam 5 sore (午後 5時); jam 3 adalah bank dan jam 8 adalah toserba.",
+            explain: "Ada tiga fasilitas dengan jam tutup berbeda: bank jam 3 sore, kantor pos jam 5 sore, dan toserba jam 8 malam. Pastikan mencocokkan 「郵便局」 dengan 「午後 5時」.",
+            optionExplains: [
+              "A (午後 5時に 終わります): Benar, sesuai keterangan petugas tentang kantor pos.",
+              "B (午後 3時に 終わります): Salah, jam 3 adalah jam tutup bank (銀行).",
+              "C (午後 8時に 終わります): Salah, jam 8 adalah jam tutup toserba (デパート).",
+              "D (午前 9時に 終わります): Salah, jam 9 pagi tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch4_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Kimura menanyakan apakah Miller akan bekerja mulai jam 9 besok.",
+            audioLines: [
+              {
+                speaker: "木村[きむら]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさん、あした 9時[じ]から 働[はたら]きますか。",
+                id: "Pak Miller, apakah besok bekerja mulai jam 9?"
+              }
+            ],
+            prompt: "ミラーさんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Miller?",
+            options: [
+              "はい、働[はたら]きました。",
+              "いいえ、働[はたら]きませんでした。",
+              "はい、9時[じ]に 休[やす]みます。",
+              "いいえ、あしたは 休[やす]みます。"
+            ],
+            optionsId: [
+              "Ya, saya sudah bekerja (lampau).",
+              "Tidak, saya tidak bekerja (lampau).",
+              "Ya, saya istirahat jam 9.",
+              "Tidak, besok saya libur."
+            ],
+            answer: 3,
+            quickAnswer: "Pertanyaan tentang besok (あした) harus dijawab dengan bentuk non-lampau (ます/ません).",
+            explain: "Karena kata waktunya 「あした」 ('besok'), bentuk kata kerja wajib non-lampau. Pilihan D menjawab 「いいえ、あしたは 休みます」 secara alami dan tepat secara tata bahasa.",
+            optionExplains: [
+              "A (はい、働きました): Salah, 働きました adalah bentuk lampau padahal pertanyaannya tentang besok.",
+              "B (いいえ、働きませんでした): Salah, 働きませんでした adalah bentuk lampau.",
+              "C (はい、9時に 休みます): Salah, kontradiksi antara はい dan makna beristirahat/libur.",
+              "D (いいえ、あしたは 休みます): Benar, kala non-lampau cocok dengan あした serta maknanya logis."
+            ]
+          },
+          {
+            id: "ch4_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Di kantor cabang internasional, Tanaka dan Santos mengecek perbedaan jam saat ini di Tokyo, London, dan New York.",
+            audioLines: [
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 0,
+                jp: "サントスさん、東京[とうきょう]は 今[いま] 何時[なんじ]ですか。",
+                id: "Pak Santos, di Tokyo sekarang jam berapa?"
+              },
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 1,
+                jp: "午後[ごご] 5時[じ] 20分[ぷん]です。ロンドンは 午前[ごぜん] 9時[じ] 20分[ぷん]です。",
+                id: "Jam 5.20 sore. Di London jam 9.20 pagi."
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 0,
+                jp: "ニューヨークも 午前[ごぜん] 9時[じ] 20分[ぷん]ですか。",
+                id: "Apakah di New York juga jam 9.20 pagi?"
+              },
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、ニューヨークは 午前[ごぜん] 4時[じ] 20分[ぷん]です。",
+                id: "Bukan, di New York jam 4.20 pagi."
+              }
+            ],
+            prompt: "ロンドンは 今[いま] 何時[なんじ]ですか。",
+            promptId: "Jam berapakah sekarang di London?",
+            options: [
+              "午後[ごご] 5時[じ] 20分[ぷん]です。",
+              "午前[ごぜん] 9時[じ] 20分[ぷん]です。",
+              "午前[ごぜん] 4時[じ] 20分[ぷん]です。",
+              "午後[ごご] 9時[じ] 20分[ぷん]です。"
+            ],
+            optionsId: [
+              "Jam 5.20 sore.",
+              "Jam 9.20 pagi.",
+              "Jam 4.20 pagi.",
+              "Jam 9.20 malam."
+            ],
+            answer: 1,
+            quickAnswer: "Jam 9.20 pagi (午前 9時 20分); perhatikan perbedaan 午前 (pagi) dan 午後 (malam/sore).",
+            explain: "Santos menyebutkan tiga zona waktu: Tokyo 午後 5時 20分, London 午前 9時 20分, dan New York 午前 4時 20分. Waspadai pengecoh antara 午前 dan 午後 pada pilihan D.",
+            optionExplains: [
+              "A (午後 5時 20分です): Salah, itu adalah waktu di Tokyo.",
+              "B (午前 9時 20分です): Benar, sesuai keterangan Santos untuk kota London.",
+              "C (午前 4時 20分です): Salah, itu adalah waktu di New York.",
+              "D (午後 9時 20分です): Salah, di London sedang pagi (午前), bukan malam (午後)."
+            ]
+          }
         ]
       }
     ]
@@ -1136,6 +2914,447 @@
           "B (11月 20日です): Salah, 20 November adalah ulang tahun Tanaka, bukan Santos.",
           "C (9月 5日です): Benar, sesuai jawaban Santos 「9月 5日です」.",
           "D (9月 9日です): Salah, bukan tanggal 9 (ここのか) melainkan tanggal 5 (いつか)."
+        ]
+      }
+    ],
+    extraSessions: [
+      {
+        session: 2,
+        label: "Situasi Sehari-hari / Kerja",
+        title: "Bab 5 (Sesi 2): Komuter Harian & Rencana Perjalanan",
+        grammarFocus: "へ 行[い]きます・来[き]ます・帰[かえ]ります, で (transportasi), と (bersama), ～月～日, いつ",
+        questions: [
+          {
+            id: "ch5_s2_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Di lobi kantor, Watanabe menanyakan cara Sato berangkat ke kantor setiap hari dan cara ia datang hari ini.",
+            audioLines: [
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 0,
+                jp: "佐藤[さとう]さんは 毎日[まいにち] 何[なん]で 会社[かいしゃ]へ 来[き]ますか。",
+                id: "Ibu Sato setiap hari datang ke kantor naik apa?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 1,
+                jp: "毎日[まいにち] 地下鉄[ちかてつ]で 来[き]ます。",
+                id: "Setiap hari saya datang naik kereta bawah tanah."
+              },
+              {
+                speaker: "渡辺[わたなべ]",
+                gender: "male",
+                slot: 0,
+                jp: "きょうも 地下鉄[ちかてつ]で 来[き]ましたか。",
+                id: "Apakah hari ini juga datang naik kereta bawah tanah?"
+              },
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、きょうは 歩[ある]いて 来[き]ました。",
+                id: "Tidak, hari ini saya datang dengan berjalan kaki."
+              }
+            ],
+            prompt: "佐藤[さとう]さんは きょう 何[なん]で 会社[かいしゃ]へ 来[き]ましたか。",
+            promptId: "Bagaimanakah Ibu Sato datang ke kantor hari ini?",
+            options: [
+              "地下鉄[ちかてつ]で 来[き]ました。",
+              "バスで 来[き]ました。",
+              "歩[ある]いて 来[き]ました。",
+              "自転車[じてんしゃ]で 来[き]ました。"
+            ],
+            optionsId: [
+              "Datang naik kereta bawah tanah.",
+              "Datang naik bus.",
+              "Datang dengan berjalan kaki.",
+              "Datang naik sepeda."
+            ],
+            answer: 2,
+            quickAnswer: "Berjalan kaki (歩いて 来ました); catatan khusus Bab 5: 歩いて tidak memakai partikel で.",
+            explain: "Setiap hari Sato naik kereta bawah tanah (地下鉄で 来ます), tetapi hari ini ia menyangkal dan datang dengan berjalan kaki (「きょうは 歩いて 来ました」). Ingat bahwa 「歩いて」 tidak disertai partikel 「で」.",
+            optionExplains: [
+              "A (地下鉄で 来ました): Salah, kereta bawah tanah adalah transportasi rutinnya setiap hari, bukan hari ini.",
+              "B (バスで 来ました): Salah, bus tidak disebutkan.",
+              "C (歩いて 来ました): Benar, sesuai jawaban Sato pada baris terakhir.",
+              "D (自転車で 来ました): Salah, sepeda tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch5_s2_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Di stasiun, seorang penumpang menanyakan peron keberangkatan kereta biasa, kereta ekspres, dan kereta super ekspres.",
+            audioLines: [
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "すみません。次[つぎ]の 急行[きゅうこう]は 何番線[なんばんせん]ですか。",
+                id: "Permisi. Kereta ekspres berikutnya di peron nomor berapa?"
+              },
+              {
+                speaker: "駅員[えきいん]",
+                gender: "male",
+                slot: 1,
+                jp: "急行[きゅうこう]は 3番線[ばんせん]です。普通[ふつう]は 1番線[ばんせん]です。",
+                id: "Kereta ekspres di peron 3. Kereta biasa di peron 1."
+              },
+              {
+                speaker: "男[おとこ]の 人[ひと]",
+                gender: "male",
+                slot: 0,
+                jp: "特急[とっきゅう]も 3番線[ばんせん]ですか。",
+                id: "Apakah kereta super ekspres juga di peron 3?"
+              },
+              {
+                speaker: "駅員[えきいん]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、特急[とっきゅう]は 5番線[ばんせん]です。",
+                id: "Bukan, kereta super ekspres di peron 5."
+              }
+            ],
+            prompt: "次[つぎ]の 急行[きゅうこう]は 何番線[なんばんせん]ですか。",
+            promptId: "Di peron nomor berapakah kereta ekspres berikutnya?",
+            options: [
+              "1番線[ばんせん]です。",
+              "3番線[ばんせん]です。",
+              "5番線[ばんせん]です。",
+              "2番線[ばんせん]です。"
+            ],
+            optionsId: [
+              "Peron 1.",
+              "Peron 3.",
+              "Peron 5.",
+              "Peron 2."
+            ],
+            answer: 1,
+            quickAnswer: "Peron 3 (3番線); peron 1 untuk kereta biasa (普通) dan peron 5 untuk kereta super ekspres (特急).",
+            explain: "Petugas stasiun menyebutkan tiga jenis kereta dan peronnya masing-masing: 普通 (biasa) di peron 1, 急行 (ekspres) di peron 3, dan 特急 (super ekspres) di peron 5.",
+            optionExplains: [
+              "A (1番線です): Salah, peron 1 adalah untuk kereta biasa (普通).",
+              "B (3番線です): Benar, sesuai jawaban petugas stasiun untuk kereta ekspres (急行).",
+              "C (5番線です): Salah, peron 5 adalah untuk kereta super ekspres (特急).",
+              "D (2番線です): Salah, peron 2 tidak disebutkan."
+            ]
+          },
+          {
+            id: "ch5_s2_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Sato bertanya kepada Miller bersama siapa ia akan pergi ke supermarket pada hari Minggu.",
+            audioLines: [
+              {
+                speaker: "佐藤[さとう]",
+                gender: "female",
+                slot: 0,
+                jp: "ミラーさん、日曜日[にちようび] だれと スーパーへ 行[い]きますか。",
+                id: "Pak Miller, hari Minggu pergi ke supermarket bersama siapa?"
+              }
+            ],
+            prompt: "ミラーさんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Miller?",
+            options: [
+              "はい、友達[ともだち]と 行[い]きます。",
+              "バスで 行[い]きます。",
+              "来月[らいげつ]の 3日[みっか]に 行[い]きます。",
+              "一人[ひとり]で 行[い]きます。"
+            ],
+            optionsId: [
+              "Ya, pergi bersama teman.",
+              "Pergi naik bus.",
+              "Pergi pada tanggal 3 bulan depan.",
+              "Pergi sendirian."
+            ],
+            answer: 3,
+            quickAnswer: "Pertanyaan だれと dijawab dengan [orang] + と atau 一人で ('sendirian') tanpa はい/いいえ.",
+            explain: "Pertanyaan 「だれと」 menanyakan teman seperjalanan, jadi tidak boleh memakai 「はい」 dan tidak dijawab dengan alat transportasi atau tanggal. Jika pergi sendiri, gunakan ungkapan 「一人で 行きます」.",
+            optionExplains: [
+              "A (はい、友達と 行きます): Salah, pertanyaan kata tanya だれと tidak dijawab dengan はい.",
+              "B (バスで 行きます): Salah, menjawab sarana transportasi (何で), bukan bersama siapa.",
+              "C (来月の 3日に 行きます): Salah, menjawab tanggal (いつ), bukan bersama siapa.",
+              "D (一人で 行きます): Benar, ungkapan tepat jika pergi tanpa teman."
+            ]
+          },
+          {
+            id: "ch5_s2_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Di kantor, Tanaka menjelaskan rencana perjalanan dinasnya ke Tokyo kepada Miller.",
+            audioLines: [
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 0,
+                jp: "田中[たなか]さん、いつ 東京[とうきょう]へ 行[い]きますか。",
+                id: "Pak Tanaka, kapan pergi ke Tokyo?"
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 1,
+                jp: "3月[がつ] 14日[じゅうよっか]に 行[い]きます。16日[にち]に 大阪[おおさか]へ 帰[かえ]ります。",
+                id: "Saya pergi tanggal 14 Maret. Tanggal 16 pulang ke Osaka."
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 0,
+                jp: "一人[ひとり]で 行[い]きますか。",
+                id: "Apakah pergi sendirian?"
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 1,
+                jp: "いいえ、山田[やまだ]さんと 新幹線[しんかんせん]で 行[い]きます。",
+                id: "Tidak, saya pergi bersama Pak Yamada naik Shinkansen."
+              }
+            ],
+            prompt: "田中[たなか]さんは いつ だれと 東京[とうきょう]へ 行[い]きますか。",
+            promptId: "Kapan dan bersama siapakah Tanaka pergi ke Tokyo?",
+            options: [
+              "3月[がつ] 14日[じゅうよっか]に 山田[やまだ]さんと 行[い]きます。",
+              "3月[がつ] 16日[にち]に 山田[やまだ]さんと 行[い]きます。",
+              "3月[がつ] 14日[じゅうよっか]に 一人[ひとり]で 行[い]きます。",
+              "3月[がつ] 4日[よっか]に ミラーさんと 行[い]きます。"
+            ],
+            optionsId: [
+              "Pergi bersama Pak Yamada pada tanggal 14 Maret.",
+              "Pergi bersama Pak Yamada pada tanggal 16 Maret.",
+              "Pergi sendirian pada tanggal 14 Maret.",
+              "Pergi bersama Pak Miller pada tanggal 4 Maret."
+            ],
+            answer: 0,
+            quickAnswer: "Tanggal 14 Maret (3月 14日[じゅうよっか]) bersama Yamada (山田さんと); tanggal 16 Maret adalah tanggal pulang.",
+            explain: "Tanaka berangkat ke Tokyo tanggal 14 Maret (「3月 14日[じゅうよっか]」) dan pulang ke Osaka tanggal 16 Maret. Ia tidak pergi sendirian melainkan bersama Yamada naik Shinkansen.",
+            optionExplains: [
+              "A (3月 14日に 山田さんと 行きます): Benar, tanggal keberangkatan dan teman seperjalanannya tepat.",
+              "B (3月 16日に 山田さんと 行きます): Salah, 16 Maret adalah tanggal kembali ke Osaka.",
+              "C (3月 14日に 一人で 行きます): Salah, Tanaka menyangkal pergi sendirian.",
+              "D (3月 4日に ミラーさんと 行きます): Salah, bukan tanggal 4 (よっか) dan bukan bersama Miller."
+            ]
+          }
+        ]
+      },
+      {
+        session: 3,
+        label: "Tantangan Gaya Ujian",
+        title: "Bab 5 (Sesi 3): Tantangan Tanggal Khusus, Rute & Revisi Rencana",
+        grammarFocus: "へ 行[い]きます・来[き]ます・帰[かえ]ります, どこ［へ］も～ません, で, と, ～月～日",
+        questions: [
+          {
+            id: "ch5_s3_1",
+            mondaiType: "task",
+            mondaiLabel: "Pemahaman Tugas (課題理解)",
+            situation: "Karina menceritakan rencana perjalanannya ke Hiroshima kepada Miller, lalu mengubah tanggal dan transportasinya di tengah percakapan.",
+            audioLines: [
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 0,
+                jp: "カリナさん、7月[がつ] 20日[はつか]に 広島[ひろしま]へ 行[い]きますか。",
+                id: "Karina, apakah tanggal 20 Juli pergi ke Hiroshima?"
+              },
+              {
+                speaker: "カリナ",
+                gender: "female",
+                slot: 1,
+                jp: "はい、新幹線[しんかんせん]で 行[い]きます。あ、すみません、20日[はつか]じゃ ありません。7月[がつ] 24日[にじゅうよっか]です。",
+                id: "Ya, naik Shinkansen. Eh, maaf, bukan tanggal 20. Tanggal 24 Juli."
+              },
+              {
+                speaker: "ミラー",
+                gender: "male",
+                slot: 0,
+                jp: "24日[にじゅうよっか]ですね。新幹線[しんかんせん]で 行[い]きますか。",
+                id: "Tanggal 24 ya. Pergi naik Shinkansen?"
+              },
+              {
+                speaker: "カリナ",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、新幹線[しんかんせん]じゃ ありません。飛行機[ひこうき]で 行[い]きます。",
+                id: "Bukan, bukan Shinkansen. Saya pergi naik pesawat."
+              }
+            ],
+            prompt: "カリナさんは いつ 何[なん]で 広島[ひろしま]へ 行[い]きますか。",
+            promptId: "Kapan dan naik apakah Karina pergi ke Hiroshima?",
+            options: [
+              "7月[がつ] 20日[はつか]に 新幹線[しんかんせん]で 行[い]きます。",
+              "7月[がつ] 24日[にじゅうよっか]に 飛行機[ひこうき]で 行[い]きます。",
+              "7月[がつ] 24日[にじゅうよっか]に 新幹線[しんかんせん]で 行[い]きます。",
+              "7月[がつ] 20日[はつか]に 飛行機[ひこうき]で 行[い]きます。"
+            ],
+            optionsId: [
+              "Pergi pada tanggal 20 Juli naik Shinkansen.",
+              "Pergi pada tanggal 24 Juli naik pesawat.",
+              "Pergi pada tanggal 24 Juli naik Shinkansen.",
+              "Pergi pada tanggal 20 Juli naik pesawat."
+            ],
+            answer: 1,
+            quickAnswer: "Tanggal 24 Juli (24日[にじゅうよっか]) naik pesawat (飛行機で); baik tanggal 20 maupun Shinkansen diralat.",
+            explain: "Karina meralat dua hal sekaligus: tanggal 20 Juli (はつか) diubah menjadi 24 Juli (にじゅうよっか), dan transportasi Shinkansen diralat menjadi pesawat (飛行機で 行きます).",
+            optionExplains: [
+              "A (7月 20日に 新幹線で 行きます): Salah, keduanya adalah rencana awal sebelum diralat.",
+              "B (7月 24日に 飛行機で 行きます): Benar, sesuai dua ralat yang disampaikan Karina.",
+              "C (7月 24日に 新幹線で 行きます): Salah, transportasinya juga diubah menjadi pesawat, bukan Shinkansen.",
+              "D (7月 20日に 飛行機で 行きます): Salah, tanggalnya bukan tanggal 20 melainkan 24 Juli."
+            ]
+          },
+          {
+            id: "ch5_s3_2",
+            mondaiType: "point",
+            mondaiLabel: "Pemahaman Poin (ポイント理解)",
+            situation: "Tanaka dan Santos membicarakan tanggal penting di bulan Mei: hari kedatangan ke Jepang dan ulang tahun.",
+            audioLines: [
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 0,
+                jp: "サントスさんは 5月[がつ] 8日[ようか]に 日本[にほん]へ 来[き]ましたね。",
+                id: "Pak Santos datang ke Jepang pada tanggal 8 Mei ya."
+              },
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 1,
+                jp: "はい、そうです。わたしの 誕生日[たんじょうび]は 5月[がつ] 2日[ふつか]です。",
+                id: "Ya, betul. Ulang tahun saya tanggal 2 Mei."
+              },
+              {
+                speaker: "田中[たなか]",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。彼女[かのじょ]の 誕生日[たんじょうび]も 5月[がつ]ですか。",
+                id: "Begitu ya. Apakah ulang tahun pacar Anda juga di bulan Mei?"
+              },
+              {
+                speaker: "サントス",
+                gender: "male",
+                slot: 1,
+                jp: "はい、5月[がつ] 20日[はつか]です。",
+                id: "Ya, tanggal 20 Mei."
+              }
+            ],
+            prompt: "彼女[かのじょ]の 誕生日[たんじょうび]は いつですか。",
+            promptId: "Kapankah ulang tahun pacar Pak Santos?",
+            options: [
+              "5月[がつ] 8日[ようか]です。",
+              "5月[がつ] 2日[ふつか]です。",
+              "5月[がつ] 4日[よっか]です。",
+              "5月[がつ] 20日[はつか]です。"
+            ],
+            optionsId: [
+              "Tanggal 8 Mei.",
+              "Tanggal 2 Mei.",
+              "Tanggal 4 Mei.",
+              "Tanggal 20 Mei."
+            ],
+            answer: 3,
+            quickAnswer: "Tanggal 20 Mei (5月 20日[はつか]); 2 Mei ulang tahun Santos dan 8 Mei tanggal tiba di Jepang.",
+            explain: "Soal ini menguji pendengaran terhadap bacaan tanggal khusus bulan Mei: 8日 (ようか, tiba di Jepang), 2日 (ふつか, ulang tahun Santos), dan 20日 (はつか, ulang tahun pacarnya).",
+            optionExplains: [
+              "A (5月 8日です): Salah, 8 Mei adalah tanggal kedatangan Santos ke Jepang.",
+              "B (5月 2日です): Salah, 2 Mei adalah ulang tahun Santos sendiri.",
+              "C (5月 4日です): Salah, tanggal 4 (よっか) tidak disebutkan.",
+              "D (5月 20日です): Benar, sesuai jawaban Santos di baris terakhir."
+            ]
+          },
+          {
+            id: "ch5_s3_3",
+            mondaiType: "quick_response",
+            mondaiLabel: "Respons Cepat (即時応答)",
+            situation: "Yamada bertanya kepada Miller apakah ia akan pergi ke suatu tempat pada siang/sore hari ini.",
+            audioLines: [
+              {
+                speaker: "山田[やまだ]",
+                gender: "male",
+                slot: 0,
+                jp: "ミラーさん、きょうの 午後[ごご] どこかへ 行[い]きますか。",
+                id: "Pak Miller, apakah siang/sore ini pergi ke suatu tempat?"
+              }
+            ],
+            prompt: "ミラーさんの 返事[へんじ]は？",
+            promptId: "Manakah respons yang tepat dari Miller?",
+            options: [
+              "いいえ、どこへも 行[い]きませんでした。",
+              "はい、どこへも 行[い]きません。",
+              "いいえ、どこへも 行[い]きません。",
+              "いいえ、あした 学校[がっこう]へ 行[い]きます。"
+            ],
+            optionsId: [
+              "Tidak, saya tidak pergi ke mana pun (lampau).",
+              "Ya, tidak pergi ke mana pun.",
+              "Tidak, saya tidak pergi ke mana pun.",
+              "Tidak, besok pergi ke sekolah."
+            ],
+            answer: 2,
+            quickAnswer: "Penyangkalan どこかへ 行きますか (non-lampau) adalah いいえ、どこへも 行きません.",
+            explain: "Pertanyaan memakai kala non-lampau (「きょうの 午後 … 行きますか」), sehingga penyangkalan totalnya wajib memakai 「いいえ、どこへも 行きません」 dan bukan bentuk lampau 「行きませんでした」.",
+            optionExplains: [
+              "A (いいえ、どこへも 行きませんでした): Salah kala (tense), pertanyaannya tentang nanti siang/sore (non-lampau).",
+              "B (はい、どこへも 行きません): Salah, kontradiksi antara はい dan 行きません.",
+              "C (いいえ、どこへも 行きません): Benar, pola penyangkalan total tempat sekaligus sesuai kala non-lampau.",
+              "D (いいえ、あした 学校へ 行きます): Salah, tidak menjawab rencana hari ini melainkan berbicara soal besok."
+            ]
+          },
+          {
+            id: "ch5_s3_4",
+            mondaiType: "nuance",
+            mondaiLabel: "Nuansa & Konteks (概要・ニュアンス)",
+            situation: "Gupta dan Anna saling bertanya tentang kegiatan mereka pada hari Minggu minggu lalu.",
+            audioLines: [
+              {
+                speaker: "グプタ",
+                gender: "male",
+                slot: 0,
+                jp: "アンナさん、先週[せんしゅう]の 日曜日[にちようび] どこかへ 行[い]きましたか。",
+                id: "Anna, apakah hari Minggu minggu lalu pergi ke suatu tempat?"
+              },
+              {
+                speaker: "アンナ",
+                gender: "female",
+                slot: 1,
+                jp: "いいえ、どこへも 行[い]きませんでした。休[やす]みました。",
+                id: "Tidak, saya tidak pergi ke mana pun. Saya beristirahat."
+              },
+              {
+                speaker: "グプタ",
+                gender: "male",
+                slot: 0,
+                jp: "そうですか。わたしは 家族[かぞく]と 自転車[じてんしゃ]で デパートへ 行[い]きました。",
+                id: "Begitu ya. Saya pergi ke toserba bersama keluarga naik sepeda."
+              }
+            ],
+            prompt: "アンナさんは 先週[せんしゅう]の 日曜日[にちようび] どこへ 行[い]きましたか。",
+            promptId: "Ke manakah Anna pergi pada hari Minggu minggu lalu?",
+            options: [
+              "どこへも 行[い]きませんでした。",
+              "デパートへ 行[い]きました。",
+              "学校[がっこう]へ 行[い]きました。",
+              "駅[えき]へ 行[い]きました。"
+            ],
+            optionsId: [
+              "Tidak pergi ke mana pun.",
+              "Pergi ke toserba.",
+              "Pergi ke sekolah.",
+              "Pergi ke stasiun."
+            ],
+            answer: 0,
+            quickAnswer: "Tidak pergi ke mana pun (どこへも 行きませんでした); yang pergi ke toserba adalah Gupta.",
+            explain: "Anna menjawab langsung 「いいえ、どこへも 行きませんでした」. Toserba (デパート) adalah tempat yang dikunjungi Gupta bersama keluarganya, bukan Anna.",
+            optionExplains: [
+              "A (どこへも 行きませんでした): Benar, sesuai jawaban Anna.",
+              "B (デパートへ 行きました): Salah, yang pergi ke toserba adalah Gupta.",
+              "C (学校へ 行きました): Salah, sekolah tidak disebutkan.",
+              "D (駅へ 行きました): Salah, stasiun tidak disebutkan."
+            ]
+          }
         ]
       }
     ]

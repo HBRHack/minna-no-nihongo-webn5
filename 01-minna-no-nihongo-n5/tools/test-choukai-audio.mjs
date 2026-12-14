@@ -142,7 +142,7 @@ check("jpFuriganaToRomaji mengonversi partikel, kanji berfurigana, angka, & Kata
   assert.equal(S.jpFuriganaToRomaji("4日[よっか]に 2人[ふたり]で 会[あ]います。"), "Yokka ni futari de aimasu.");
 });
 
-check("Seluruh 400 opsi Choukai Bab 1–25 menghasilkan romaji bersih tanpa sisa kana/kanji", () => {
+check("Seluruh 1200 opsi Choukai Bab 1–25 × 3 sesi menghasilkan romaji bersih tanpa sisa kana/kanji", () => {
   const dataDir = new URL("../web/data/", import.meta.url);
   const ckSandbox = { window: {} };
   vm.createContext(ckSandbox);
@@ -154,17 +154,151 @@ check("Seluruh 400 opsi Choukai Bab 1–25 menghasilkan romaji bersih tanpa sisa
   let totalOpts = 0;
   for (let b = 1; b <= 25; b++) {
     const ch = ckSandbox.window.MNN_CHOUKAI[String(b)];
-    assert.ok(ch && Array.isArray(ch.questions));
-    for (const q of ch.questions) {
-      for (const opt of q.options) {
-        const rom = S.jpFuriganaToRomaji(opt);
-        assert.ok(rom && rom.length > 0, `Romaji kosong untuk ${q.id}: ${opt}`);
-        assert.equal(/[\u3040-\u30ff\u4e00-\u9faf]/.test(rom), false, `Sisa huruf Jepang di ${q.id}: ${rom}`);
-        totalOpts += 1;
+    const sessions = S.getSkillSessions(ch);
+    assert.equal(sessions.length, 3, `Choukai Bab ${b} harus punya 3 sesi (ditemukan ${sessions.length})`);
+    for (const ses of sessions) {
+      assert.ok(Array.isArray(ses.questions) && ses.questions.length === 4, `Bab ${b} Sesi ${ses.session} harus 4 soal`);
+      for (const q of ses.questions) {
+        for (const opt of q.options) {
+          const rom = S.jpFuriganaToRomaji(opt);
+          assert.ok(rom && rom.length > 0, `Romaji kosong untuk ${q.id}: ${opt}`);
+          assert.equal(/[\u3040-\u30ff\u4e00-\u9faf]/.test(rom), false, `Sisa huruf Jepang di ${q.id}: ${rom}`);
+          totalOpts += 1;
+        }
       }
     }
   }
-  assert.equal(totalOpts, 400);
+  assert.equal(totalOpts, 1200);
+});
+
+check("getSkillSessions menormalkan format 1-sesi lama & format 3-sesi dengan label default", () => {
+  const emptySes = S.getSkillSessions(null);
+  assert.equal(Array.isArray(emptySes) || emptySes.length === 0, true);
+  assert.equal(emptySes.length, 0);
+  const legacyOnly = S.getSkillSessions({
+    bab: 1,
+    title: "Dasar",
+    grammarFocus: "N1 は N2 です",
+    passage: [{ jp: "a", id: "a" }],
+    questions: [{ id: "d1_1" }, { id: "d1_2" }, { id: "d1_3" }, { id: "d1_4" }]
+  });
+  assert.equal(legacyOnly.length, 1);
+  assert.equal(legacyOnly[0].session, 1);
+  assert.equal(legacyOnly[0].label, "Dasar Buku");
+  assert.equal(legacyOnly[0].questions.length, 4);
+
+  const threeSessions = S.getSkillSessions({
+    bab: 1,
+    title: "Judul Sesi 1",
+    grammarFocus: "Fokus 1",
+    questions: [{ id: "ch1_1" }, { id: "ch1_2" }, { id: "ch1_3" }, { id: "ch1_4" }],
+    extraSessions: [
+      {
+        session: 3,
+        title: "Judul Sesi 3",
+        grammarFocus: "Fokus 3",
+        questions: [{ id: "ch1_s3_1" }, { id: "ch1_s3_2" }, { id: "ch1_s3_3" }, { id: "ch1_s3_4" }]
+      },
+      {
+        session: 2,
+        title: "Judul Sesi 2",
+        grammarFocus: "Fokus 2",
+        questions: [{ id: "ch1_s2_1" }, { id: "ch1_s2_2" }, { id: "ch1_s2_3" }, { id: "ch1_s2_4" }]
+      }
+    ]
+  });
+  assert.equal(threeSessions.length, 3);
+  assert.deepEqual([...threeSessions.map((s) => s.session)], [1, 2, 3]);
+  assert.equal(threeSessions[0].label, "Dasar Buku");
+  assert.equal(threeSessions[1].label, "Situasi Sehari-hari / Kerja");
+  assert.equal(threeSessions[2].label, "Tantangan Gaya Ujian");
+});
+
+check("recordSkillSessionScore memigrasi profil lama ke Sesi 1 dan mengakumulasi total 3 sesi", () => {
+  const allSessions = S.getSkillSessions({
+    bab: 1,
+    title: "S1",
+    grammarFocus: "G1",
+    questions: [{ id: "d1_1" }, { id: "d1_2" }, { id: "d1_3" }, { id: "d1_4" }],
+    extraSessions: [
+      { session: 2, title: "S2", grammarFocus: "G2", questions: [{ id: "d1_s2_1" }, { id: "d1_s2_2" }, { id: "d1_s2_3" }, { id: "d1_s2_4" }] },
+      { session: 3, title: "S3", grammarFocus: "G3", questions: [{ id: "d1_s3_1" }, { id: "d1_s3_2" }, { id: "d1_s3_3" }, { id: "d1_s3_4" }] }
+    ]
+  });
+
+  const legacyProf = { correct: 3, total: 4, bestPct: 75, attempts: 2 };
+  const afterS2 = S.recordSkillSessionScore(legacyProf, 2, 4, 4, allSessions);
+  assert.equal(afterS2.sessions["1"].bestCorrect, 3);
+  assert.equal(afterS2.sessions["1"].bestPct, 75);
+  assert.equal(afterS2.sessions["1"].attempts, 2);
+  assert.equal(afterS2.sessions["2"].bestCorrect, 4);
+  assert.equal(afterS2.sessions["2"].bestPct, 100);
+  assert.equal(afterS2.correct, 7);
+  assert.equal(afterS2.total, 12);
+  assert.equal(afterS2.bestPct, 58);
+  assert.equal(afterS2.doneSessions, 2);
+  assert.equal(afterS2.sessionCount, 3);
+  assert.equal(afterS2.attempts, 3);
+
+  const afterS3 = S.recordSkillSessionScore(afterS2, 3, 2, 4, allSessions);
+  assert.equal(afterS3.correct, 9);
+  assert.equal(afterS3.total, 12);
+  assert.equal(afterS3.bestPct, 75);
+  assert.equal(afterS3.doneSessions, 3);
+
+  const afterS3Lower = S.recordSkillSessionScore(afterS3, 3, 1, 4, allSessions);
+  assert.equal(afterS3Lower.sessions["3"].bestCorrect, 2);
+  assert.equal(afterS3Lower.sessions["3"].attempts, 2);
+  assert.equal(afterS3Lower.correct, 9);
+  assert.equal(afterS3Lower.bestPct, 75);
+
+  const afterS3Higher = S.recordSkillSessionScore(afterS3Lower, 3, 4, 4, allSessions);
+  assert.equal(afterS3Higher.sessions["3"].bestCorrect, 4);
+  assert.equal(afterS3Higher.correct, 11);
+  assert.equal(afterS3Higher.bestPct, 92);
+});
+
+check("summarizeSkillBabProgress read-only dan memetakan profil lama ke Sesi 1 secara akurat", () => {
+  const allSessions = S.getSkillSessions({
+    bab: 2,
+    title: "S1",
+    grammarFocus: "G1",
+    questions: [{ id: "c2_1" }, { id: "c2_2" }, { id: "c2_3" }, { id: "c2_4" }],
+    extraSessions: [
+      { session: 2, title: "S2", grammarFocus: "G2", questions: [{ id: "c2_s2_1" }, { id: "c2_s2_2" }, { id: "c2_s2_3" }, { id: "c2_s2_4" }] },
+      { session: 3, title: "S3", grammarFocus: "G3", questions: [{ id: "c2_s3_1" }, { id: "c2_s3_2" }, { id: "c2_s3_3" }, { id: "c2_s3_4" }] }
+    ]
+  });
+
+  const emptySum = S.summarizeSkillBabProgress(undefined, allSessions);
+  assert.equal(emptySum.totalCorrect, 0);
+  assert.equal(emptySum.totalQuestions, 12);
+  assert.equal(emptySum.totalPct, 0);
+  assert.equal(emptySum.doneSessions, 0);
+  assert.equal(emptySum.sessionCount, 3);
+  assert.equal(emptySum.isTuntas, false);
+
+  const legacySaved = { correct: 4, total: 4, bestPct: 100, attempts: 1 };
+  const legacySum = S.summarizeSkillBabProgress(legacySaved, allSessions);
+  assert.equal("sessions" in legacySaved, false);
+  assert.equal(legacySum.totalCorrect, 4);
+  assert.equal(legacySum.totalQuestions, 12);
+  assert.equal(legacySum.totalPct, 33);
+  assert.equal(legacySum.doneSessions, 1);
+  assert.equal(legacySum.isTuntas, false);
+  assert.equal(legacySum.bySession["1"].bestPct, 100);
+  assert.equal(legacySum.bySession["2"].done, false);
+
+  const fullSaved = S.recordSkillSessionScore(
+    S.recordSkillSessionScore(legacySaved, 2, 3, 4, allSessions),
+    3, 2, 4, allSessions
+  );
+  const fullSum = S.summarizeSkillBabProgress(fullSaved, allSessions);
+  assert.equal(fullSum.totalCorrect, 9);
+  assert.equal(fullSum.totalQuestions, 12);
+  assert.equal(fullSum.totalPct, 75);
+  assert.equal(fullSum.doneSessions, 3);
+  assert.equal(fullSum.isTuntas, true);
 });
 
 check("renderOptionBreakdownHtml menampilkan romaji & furigana untuk opsi Choukai bertipe string", () => {

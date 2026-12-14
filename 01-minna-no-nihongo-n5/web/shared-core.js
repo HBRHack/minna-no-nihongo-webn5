@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261213-v59";
+  const ASSET_VERSION = "20261214-v63";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -155,6 +155,13 @@
     }
     if (!prof.dokkai || typeof prof.dokkai !== "object" || Array.isArray(prof.dokkai)) {
       prof.dokkai = {};
+    }
+    if (!Array.isArray(prof.jftHistory)) prof.jftHistory = [];
+    if (!prof.jftSeenCounts || typeof prof.jftSeenCounts !== "object" || Array.isArray(prof.jftSeenCounts)) {
+      prof.jftSeenCounts = {};
+    }
+    if (!prof.finalSeenCounts || typeof prof.finalSeenCounts !== "object" || Array.isArray(prof.finalSeenCounts)) {
+      prof.finalSeenCounts = {};
     }
     if (!prof.mensetsu || typeof prof.mensetsu !== "object" || Array.isArray(prof.mensetsu)) {
       prof.mensetsu = { practicedIds: [], quizBest: null };
@@ -2000,6 +2007,206 @@
     return Math.min(18000, Math.max(4500, Math.round((len * 220) / r + 2500)));
   }
 
+  function defaultSkillSessionLabel(sessionNo) {
+    if (sessionNo === 1) return "Dasar Buku";
+    if (sessionNo === 2) return "Situasi Sehari-hari / Kerja";
+    if (sessionNo === 3) return "Tantangan Gaya Ujian";
+    return `Sesi ${sessionNo}`;
+  }
+
+  function getSkillSessions(entry) {
+    if (!entry || typeof entry !== "object") return [];
+    const sessions = [];
+    const hasTop = Array.isArray(entry.questions) || Boolean(entry.title) || Array.isArray(entry.passage);
+    if (hasTop) {
+      sessions.push({
+        session: 1,
+        label: entry.label || defaultSkillSessionLabel(1),
+        title: entry.title || "",
+        grammarFocus: entry.grammarFocus || "",
+        passage: entry.passage,
+        questions: Array.isArray(entry.questions) ? entry.questions : []
+      });
+    }
+    const extra = Array.isArray(entry.extraSessions) ? entry.extraSessions : [];
+    extra.forEach((s, idx) => {
+      if (!s || typeof s !== "object") return;
+      const sesNo = Number(s.session) || idx + 2;
+      sessions.push({
+        session: sesNo,
+        label: s.label || defaultSkillSessionLabel(sesNo),
+        title: s.title || entry.title || "",
+        grammarFocus: s.grammarFocus || entry.grammarFocus || "",
+        passage: s.passage,
+        questions: Array.isArray(s.questions) ? s.questions : []
+      });
+    });
+    return sessions.sort((a, b) => a.session - b.session);
+  }
+
+  function extractNormalizedSkillSessionsMap(savedEntry) {
+    const out = {};
+    if (!savedEntry || typeof savedEntry !== "object") return out;
+    if (savedEntry.sessions && typeof savedEntry.sessions === "object" && !Array.isArray(savedEntry.sessions)) {
+      Object.keys(savedEntry.sessions).forEach((k) => {
+        const s = savedEntry.sessions[k];
+        if (!s || typeof s !== "object") return;
+        const total = Math.max(0, Number(s.total) || 0);
+        const bestPct = Math.max(0, Math.min(100, Number(s.bestPct) || 0));
+        const bestCorrect = Number.isFinite(Number(s.bestCorrect))
+          ? Math.max(0, Number(s.bestCorrect))
+          : Number.isFinite(Number(s.correct))
+          ? Math.max(0, Number(s.correct))
+          : total > 0
+          ? Math.round((bestPct / 100) * total)
+          : 0;
+        const attempts = Math.max(0, Number(s.attempts) || 0);
+        out[String(k)] = { bestCorrect, total, bestPct, attempts };
+      });
+      return out;
+    }
+    if (
+      Number.isFinite(Number(savedEntry.bestPct)) ||
+      Number.isFinite(Number(savedEntry.correct)) ||
+      Number.isFinite(Number(savedEntry.total))
+    ) {
+      const total = Math.max(0, Number(savedEntry.total) || 0);
+      const bestPct = Math.max(0, Math.min(100, Number(savedEntry.bestPct) || 0));
+      const rawCorrect = Number.isFinite(Number(savedEntry.correct))
+        ? Math.max(0, Number(savedEntry.correct))
+        : total > 0
+        ? Math.round((bestPct / 100) * total)
+        : 0;
+      const fromPct = total > 0 ? Math.round((bestPct / 100) * total) : rawCorrect;
+      const bestCorrect = total > 0 ? Math.min(total, Math.max(rawCorrect, fromPct)) : rawCorrect;
+      const attempts = Math.max(1, Number(savedEntry.attempts) || 1);
+      out["1"] = { bestCorrect, total, bestPct, attempts };
+    }
+    return out;
+  }
+
+  function recordSkillSessionScore(prevEntry, sessionNo, right, total, allSessions) {
+    const sessions = extractNormalizedSkillSessionsMap(prevEntry);
+    const key = String(Number(sessionNo) || 1);
+    const sesTotal = Math.max(0, Number(total) || 0);
+    const sesRight = Math.max(0, sesTotal > 0 ? Math.min(sesTotal, Number(right) || 0) : Number(right) || 0);
+    const sesPct = sesTotal > 0 ? Math.round((sesRight / sesTotal) * 100) : 0;
+
+    const prevSes = sessions[key];
+    const prevBestCorrect = prevSes
+      ? Number.isFinite(Number(prevSes.bestCorrect))
+        ? Number(prevSes.bestCorrect)
+        : sesTotal > 0
+        ? Math.round(((Number(prevSes.bestPct) || 0) / 100) * sesTotal)
+        : 0
+      : 0;
+    const bestCorrect = Math.max(prevBestCorrect, sesRight);
+    const bestPct = prevSes ? Math.max(Number(prevSes.bestPct) || 0, sesPct) : sesPct;
+    const attempts = (prevSes && Number(prevSes.attempts) ? Number(prevSes.attempts) : 0) + 1;
+    sessions[key] = { bestCorrect, total: sesTotal, bestPct, attempts };
+
+    const sesList = Array.isArray(allSessions) && allSessions.length > 0 ? allSessions : null;
+    let totalCorrect = 0;
+    let totalQuestions = 0;
+    let doneSessions = 0;
+
+    if (sesList) {
+      sesList.forEach((s) => {
+        const sKey = String(Number(s.session) || 1);
+        const sTotal = Array.isArray(s.questions) ? s.questions.length : Math.max(0, Number(s.total) || 0);
+        totalQuestions += sTotal;
+        const savedSes = sessions[sKey];
+        if (savedSes) {
+          const rawBest = Number.isFinite(Number(savedSes.bestCorrect))
+            ? Number(savedSes.bestCorrect)
+            : Math.round(((Number(savedSes.bestPct) || 0) / 100) * sTotal);
+          totalCorrect += Math.max(0, Math.min(sTotal, rawBest));
+          const hasAttempt = Number(savedSes.attempts) > 0 || (Number.isFinite(Number(savedSes.bestPct)) && Number(savedSes.bestPct) >= 0);
+          if (hasAttempt) doneSessions += 1;
+        }
+      });
+    } else {
+      Object.values(sessions).forEach((savedSes) => {
+        const sTotal = Math.max(0, Number(savedSes.total) || 0);
+        totalQuestions += sTotal;
+        totalCorrect += Math.max(0, Math.min(sTotal, Number(savedSes.bestCorrect) || 0));
+        const hasAttempt = Number(savedSes.attempts) > 0 || (Number.isFinite(Number(savedSes.bestPct)) && Number(savedSes.bestPct) >= 0);
+        if (hasAttempt) doneSessions += 1;
+      });
+    }
+
+    const totalPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const totalAttempts = Object.values(sessions).reduce((sum, x) => sum + (Number(x && x.attempts) || 0), 0);
+
+    return {
+      correct: totalCorrect,
+      total: totalQuestions,
+      bestPct: totalPct,
+      attempts: totalAttempts,
+      doneSessions,
+      sessionCount: sesList ? sesList.length : Object.keys(sessions).length,
+      sessions
+    };
+  }
+
+  function summarizeSkillBabProgress(savedEntry, allSessions) {
+    const sessionsMap = extractNormalizedSkillSessionsMap(savedEntry);
+    const sesList = Array.isArray(allSessions) && allSessions.length > 0 ? allSessions : null;
+    const bySession = {};
+    let totalCorrect = 0;
+    let totalQuestions = 0;
+    let doneSessions = 0;
+
+    if (sesList) {
+      sesList.forEach((s) => {
+        const key = String(Number(s.session) || 1);
+        const sTotal = Array.isArray(s.questions) ? s.questions.length : Math.max(0, Number(s.total) || 0);
+        totalQuestions += sTotal;
+        const raw = sessionsMap[key];
+        if (raw) {
+          const bestCorrect = Math.max(0, Math.min(sTotal, Number(raw.bestCorrect) || 0));
+          const bestPct = Number.isFinite(Number(raw.bestPct))
+            ? Math.max(0, Math.min(100, Number(raw.bestPct)))
+            : sTotal > 0
+            ? Math.round((bestCorrect / sTotal) * 100)
+            : 0;
+          const attempts = Math.max(0, Number(raw.attempts) || 0);
+          const done = attempts > 0 || Number.isFinite(Number(raw.bestPct));
+          if (done) doneSessions += 1;
+          totalCorrect += bestCorrect;
+          bySession[key] = { bestCorrect, total: sTotal, bestPct, attempts, done };
+        } else {
+          bySession[key] = { bestCorrect: 0, total: sTotal, bestPct: 0, attempts: 0, done: false };
+        }
+      });
+    } else {
+      Object.keys(sessionsMap).forEach((key) => {
+        const raw = sessionsMap[key];
+        const sTotal = Math.max(0, Number(raw.total) || 0);
+        const bestCorrect = Math.max(0, Math.min(sTotal, Number(raw.bestCorrect) || 0));
+        const bestPct = Math.max(0, Math.min(100, Number(raw.bestPct) || 0));
+        const attempts = Math.max(0, Number(raw.attempts) || 0);
+        const done = attempts > 0 || Number.isFinite(Number(raw.bestPct));
+        totalQuestions += sTotal;
+        totalCorrect += bestCorrect;
+        if (done) doneSessions += 1;
+        bySession[key] = { bestCorrect, total: sTotal, bestPct, attempts, done };
+      });
+    }
+
+    const totalPct = totalQuestions > 0 ? Math.round((totalCorrect / totalQuestions) * 100) : 0;
+    const sessionCount = sesList ? sesList.length : Object.keys(sessionsMap).length;
+    return {
+      totalCorrect,
+      totalQuestions,
+      totalPct,
+      doneSessions,
+      sessionCount,
+      isTuntas: totalPct >= 75,
+      bySession
+    };
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
@@ -2007,6 +2214,9 @@
     filterJapaneseVoices,
     assessN5AudioSupport,
     calcN5SpeechSafetyTimeoutMs,
+    getSkillSessions,
+    recordSkillSessionScore,
+    summarizeSkillBabProgress,
     detectDeviceProfile,
     esc,
     stripFuriganaMarkup,
@@ -2090,4 +2300,7 @@
     recordKanjiReadProgress,
     buildN5KanjiQuizDeck
   };
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = root.MNN_SHARED;
+  }
 })(typeof window !== "undefined" ? window : globalThis);
