@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261214-v63";
+const CACHE_VERSION = "20261214-v64";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -118,10 +118,11 @@ self.addEventListener("fetch", (event) => {
       : isJftPage
       ? "./jft/index.html"
       : "./index.html";
+    const isKnownShell = isRootPage || isMobileFinalPage || isMobilePage || isJftPage;
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && isKnownShell) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(shellKey, copy));
           }

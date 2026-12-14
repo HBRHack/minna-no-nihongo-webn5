@@ -239,4 +239,70 @@ check("Service Worker sw.js mencache seluruh aset /jft/* dan fallback offline ha
   assert.match(sw, /isJftPage/);
 });
 
+check("Tombol JFT berbeda warna & tanpa garis bawah, link kembali ke Peta Bab #/, & boot Desktop bebas crash", () => {
+  const desktopHtml = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const stylesCss = fs.readFileSync(new URL("../web/styles.css", import.meta.url), "utf8");
+  assert.match(desktopHtml, /class="pill-btn pill-btn-jft"[^>]*id="linkJftN5"/);
+  assert.match(stylesCss, /\.pill-btn\s*\{[^}]*text-decoration:\s*none;/s);
+  assert.match(stylesCss, /\.pill-btn-jft\s*\{/);
+  assert.match(jftHtml, /id="jftExitLink"[^>]*href="\.\.\/#\/"/);
+
+  const appJs = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const dokMatches = appJs.match(/const dokSessions = DOKKAI_BY_BAB/g) || [];
+  assert.equal(dokMatches.length, 1, `dokSessions seharusnya hanya muncul 1x di renderChapter, ditemukan ${dokMatches.length}x`);
+
+  const desktopSrcs = [...desktopHtml.matchAll(/<script\s+src="([^"]+)"/g)].map((m) => m[1].split("?")[0]);
+  const desktopIds = [...desktopHtml.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
+  const makeEl = (id) => ({
+    id, hidden: false, innerHTML: "", textContent: "", value: "", style: {}, dataset: {},
+    classList: { toggle() {}, add() {}, remove() {}, contains() { return false; } },
+    setAttribute() {}, getAttribute() { return ""; },
+    addEventListener() {},
+    querySelectorAll() { return []; },
+    querySelector() { return null; },
+    closest() { return null; }
+  });
+  const elMap = new Map(desktopIds.map((id) => [id, makeEl(id)]));
+  const bootCtx = {
+    console, setTimeout, clearTimeout, setInterval, clearInterval, URL, URLSearchParams,
+    navigator: { userAgent: "Mozilla/5.0 (X11; Linux x86_64)", maxTouchPoints: 0 },
+    screen: { width: 1440, height: 900 },
+    location: { pathname: "/", search: "", hash: "#/", protocol: "https:", hostname: "minna-no-nihongo-n5.netlify.app", replace() {}, href: "https://minna-no-nihongo-n5.netlify.app/#/" },
+    history: { pushState() {}, replaceState() {} },
+    localStorage: { _m: {}, getItem(k) { return this._m[k] || null; }, setItem(k, v) { this._m[k] = String(v); }, removeItem(k) { delete this._m[k]; } },
+    document: {
+      documentElement: makeEl("html"),
+      body: makeEl("body"),
+      addEventListener(ev, fn) { if (ev === "DOMContentLoaded") this._domReady = fn; },
+      getElementById(id) {
+        if (elMap.has(id)) return elMap.get(id);
+        const wsHtml = (elMap.get("workspace") && elMap.get("workspace").innerHTML) || "";
+        if (wsHtml.includes(`id="${id}"`)) {
+          const el = makeEl(id);
+          elMap.set(id, el);
+          return el;
+        }
+        return null;
+      },
+      querySelectorAll() { return []; },
+      querySelector() { return null; }
+    },
+    addEventListener() {},
+    matchMedia() { return { matches: false }; },
+    MNN_MODULES: [], MNN_EXTRA_QUESTIONS: {}, MNN_BANK: {}
+  };
+  bootCtx.window = bootCtx;
+  bootCtx.globalThis = bootCtx;
+  vm.createContext(bootCtx);
+  const webRoot = path.resolve(jftDir, "..");
+  for (const rel of desktopSrcs) {
+    const abs = path.resolve(webRoot, rel);
+    vm.runInContext(fs.readFileSync(abs, "utf8"), bootCtx, { filename: abs });
+  }
+  bootCtx.document._domReady();
+  const ws = elMap.get("workspace");
+  assert.ok(ws && ws.innerHTML.length > 500, "Workspace Peta Bab harus terisi setelah boot");
+  assert.match(ws.innerHTML, /Studio Belajar Jepang Lengkap/);
+});
+
 console.log(`ALL PASSED (${passed} checks)`);

@@ -433,7 +433,7 @@
         </div>
         <div class="jft-actions">
           <a class="jft-btn jft-btn-primary" href="../mobile/">📱 Kembali ke Mode Mobile N5</a>
-          <a class="jft-btn" href="../?mode=desktop">🖥️ Buka Studio Desktop (jika di Tablet/PC)</a>
+          <a class="jft-btn" href="../?mode=desktop#/">🖥️ Buka Studio Desktop (jika di Tablet/PC)</a>
         </div>
       </section>
     `;

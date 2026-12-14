@@ -1843,13 +1843,6 @@
     const kotobaBabTuntas = ALL_CHAPTERS.filter((c) => prof.kotoba.chapterScores[c.num] && prof.kotoba.chapterScores[c.num].bestPct >= 80).length;
     const recallAch = getRecallAchSummary(prof);
 
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
     ws.innerHTML = `
       <p class="eyebrow">MINNA NO NIHONGO I · KANA + ${totalKotoba} KOTOBA + BAB 1–25 + ${REFERENCES.length} REFERENSI</p>
       <h1 class="page-title">Studio Belajar Jepang Lengkap, Flashcard Kotoba, Audio 🔊, &amp; Kuis</h1>
@@ -3912,13 +3905,6 @@
     const prof = activeProfile();
     const savedAll = prof.kana && prof.kana.all;
     const kanaSum = typeof summarizeKanaProgress === "function" ? summarizeKanaProgress(prof) : { kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
-
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="chapter-header">
@@ -6806,13 +6792,6 @@
       </div>
     ` : "";
 
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
     ws.innerHTML = `
       <section class="chapter-header ${romajiOffCls}">
         <div class="chapter-header-top">
@@ -7505,13 +7484,6 @@
       </div>
     `;
 
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
     ws.innerHTML = `
       <section class="chapter-header">
         <div class="chapter-header-top">
@@ -7982,13 +7954,6 @@
     updateCheatButtonLabel();
     renderSidebar();
     const ws = document.getElementById("workspace");
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
     ws.innerHTML = `
       <section class="chapter-header" id="finalExamHeader"></section>
       <div id="chapterBody"></div>
@@ -10108,27 +10073,13 @@
     const ws = document.getElementById("workspace");
     const sc = KAIWA_CASUAL.find((k) => k.id === state.kaiwaCasualId) || KAIWA_CASUAL[0];
     if (!sc) {
-      const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
-    ws.innerHTML = `<div class="result-card"><p>Data Kaiwa Kasual belum dimuat.</p></div>`;
+      ws.innerHTML = `<div class="result-card"><p>Data Kaiwa Kasual belum dimuat.</p></div>`;
       return;
     }
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
     const savedQuiz = prof.kaiwa[sc.id];
     const { routerSummary, rolesHtml, linesHtml, toolbarHtml } = buildKaiwaPanelParts(sc, { showPolite: true });
-
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="chapter-header">
@@ -10210,13 +10161,6 @@
     syncRoute();
     const ws = document.getElementById("workspace");
     const fd = FONDASI_DATA;
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
-
     ws.innerHTML = `
       <section class="feature-hero">
         <div class="chapter-header-top">
@@ -10639,13 +10583,6 @@
     const filteredHistory = state.statsFilterKind === "all"
       ? history
       : history.filter((h) => h.kind === state.statsFilterKind);
-
-    const dokSessions = DOKKAI_BY_BAB[ch.num] ? getSkillSessions(DOKKAI_BY_BAB[ch.num]) : [];
-    const dokTotalQ = dokSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const dokTabMeta = dokSessions.length > 1 ? `${dokSessions.length} Sesi · ${dokTotalQ} Soal` : dokTotalQ > 0 ? `${dokTotalQ} Soal` : "-";
-    const choSessions = CHOUKAI_BY_BAB[ch.num] ? getSkillSessions(CHOUKAI_BY_BAB[ch.num]) : [];
-    const choTotalQ = choSessions.reduce((s, x) => s + (x.questions || []).length, 0);
-    const choTabMeta = choSessions.length > 1 ? `${choSessions.length} Sesi · ${choTotalQ} Soal` : choTotalQ > 0 ? `${choTotalQ} Soal` : "-";
 
     ws.innerHTML = `
       <section class="feature-hero">
@@ -11136,7 +11073,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261205-v43").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261214-v64").catch(() => {});
       });
     }
   }
