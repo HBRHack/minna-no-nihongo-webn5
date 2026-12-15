@@ -84,6 +84,8 @@
     buildCombinedN5KanjiCatalog,
     recordKanjiReadProgress,
     buildN5KanjiQuizDeck,
+    buildCoreKanjiWritePlaylist,
+    filterN5KanjiQuizPool,
     getSkillSessions,
     recordSkillSessionScore,
     summarizeSkillBabProgress
@@ -93,7 +95,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261214-v64";
+  const BANK_VERSION = ASSET_VERSION || "20261214-v65";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -661,6 +663,7 @@
     kanjiSearch: "",
     kanjiSelectedChars: [],
     kanjiQuizScope: "core",
+    kanjiQuizBabFilter: "all",
     kanjiQuizType: "mix",
     kanjiQuizCount: "10",
     kanjiQuizDeck: [],
@@ -767,7 +770,10 @@
     kanjiBab: 1,
     kanjiWordId: "",
     kanjiChar: "先",
-    kanjiOutline: true
+    kanjiOutline: true,
+    kanjiWriteMode: "core_playlist",
+    kanjiCoreBabFilter: "all",
+    kanjiCoreAutoNext: true
   };
 
   // ===== URL ROUTING (hash) =====
@@ -4934,7 +4940,8 @@
         });
 
         const launchMobKanjiQuiz = (poolItems) => {
-          const generated = buildN5KanjiQuizDeck(poolItems, catalog, state.kanjiQuizType, state.kanjiQuizCount);
+          const distCatalog = state.kanjiQuizScope === "core" ? catalog.filter((x) => x.priority === "core") : catalog;
+          const generated = buildN5KanjiQuizDeck(poolItems, distCatalog, state.kanjiQuizType, state.kanjiQuizCount);
           if (!generated.length) return;
           state.kanjiSubMode = "quiz";
           state.kanjiQuizDeck = generated;
@@ -5023,11 +5030,17 @@
           app.querySelectorAll("[data-mkjwrite]").forEach((b) => b.addEventListener("click", () => {
             const ch = b.dataset.mkjwrite;
             const entry = catalog.find((x) => x.kanji === ch);
-            if (entry) {
-              state.kanjiBab = entry.bab || 1;
-              const bWords = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
-              const matchW = bWords.find((w) => Array.isArray(w.chars) && w.chars.includes(ch));
-              if (matchW) state.kanjiWordId = matchW.id;
+            if (entry && entry.priority === "core") {
+              state.kanjiWriteMode = "core_playlist";
+              state.kanjiCoreBabFilter = state.kanjiBabFilter !== "all" ? String(state.kanjiBabFilter) : "all";
+            } else {
+              state.kanjiWriteMode = "per_bab";
+              if (entry) {
+                state.kanjiBab = entry.bab || 1;
+                const bWords = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
+                const matchW = bWords.find((w) => Array.isArray(w.chars) && w.chars.includes(ch));
+                if (matchW) state.kanjiWordId = matchW.id;
+              }
             }
             state.kanjiChar = ch;
             state.kanjiSubMode = "write";
@@ -5036,24 +5049,24 @@
           const bCus = document.getElementById("btnMobKanjiStartCustom");
           if (bCus) bCus.addEventListener("click", () => {
             state.kanjiQuizScope = "custom";
+            state.kanjiQuizBabFilter = "all";
             launchMobKanjiQuiz(catalog.filter((it) => pickedSet.has(it.kanji)));
           });
           const bFlt = document.getElementById("btnMobKanjiStartFilt");
           if (bFlt) bFlt.addEventListener("click", () => {
             state.kanjiQuizScope = state.kanjiPriorityFilter;
+            state.kanjiQuizBabFilter = state.kanjiBabFilter || "all";
             launchMobKanjiQuiz(filtered);
           });
           const bClr = document.getElementById("btnMobKanjiClearPick");
           if (bClr) bClr.addEventListener("click", () => { state.kanjiSelectedChars = []; renderKanaTab(app); });
         } else if (state.kanjiSubMode === "quiz") {
           if (!state.kanjiQuizActive) {
-            const scopeItems = state.kanjiQuizScope === "core"
-              ? catalog.filter((x) => x.priority === "core")
-              : state.kanjiQuizScope === "extra"
-              ? catalog.filter((x) => x.priority === "extra")
-              : state.kanjiQuizScope === "custom"
-              ? catalog.filter((x) => pickedSet.has(x.kanji))
-              : catalog;
+            const scopeItems = filterN5KanjiQuizPool(catalog, {
+              scope: state.kanjiQuizScope,
+              babFilter: state.kanjiQuizBabFilter,
+              selectedChars: state.kanjiSelectedChars
+            });
             const customBrowsePool = getMobFilteredCatalog();
 
             app.innerHTML = `
@@ -5062,11 +5075,29 @@
               <section class="m-controls-card">
                 <strong style="font-size:15px;">⚡ Kuis Baca &amp; Arti Kanji N5</strong>
                 <div class="m-chip-row">
-                  <button type="button" class="m-chip ${state.kanjiQuizScope === "core" ? "is-active" : ""}" data-mkjscope="core">🎯 Inti N5 (${coreCount})</button>
-                  <button type="button" class="m-chip ${state.kanjiQuizScope === "extra" ? "is-active" : ""}" data-mkjscope="extra">📚 Ref Non-Prioritas (${extraCount})</button>
+                  <button type="button" class="m-chip ${state.kanjiQuizScope === "core" ? "is-active" : ""}" data-mkjscope="core">🎯 Inti · Mudah (${coreCount})</button>
+                  <button type="button" class="m-chip ${state.kanjiQuizScope === "extra" ? "is-active" : ""}" data-mkjscope="extra">📚 Ref (${extraCount})</button>
                   <button type="button" class="m-chip ${state.kanjiQuizScope === "all" ? "is-active" : ""}" data-mkjscope="all">🌐 Semua (${catalog.length})</button>
                   <button type="button" class="m-chip ${state.kanjiQuizScope === "custom" ? "is-active" : ""}" data-mkjscope="custom">✅ Pilihan (${pickedSet.size})</button>
                 </div>
+                <div style="display:flex; gap:6px; align-items:center;">
+                  <select class="m-select" id="mSelKanjiQuizBab" style="flex:1;" aria-label="Filter Bab Kuis Kanji">
+                    <option value="all" ${state.kanjiQuizBabFilter === "all" ? "selected" : ""}>Semua Bab (1–25)</option>
+                    ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => {
+                      const cnt = filterN5KanjiQuizPool(catalog, {
+                        scope: state.kanjiQuizScope,
+                        babFilter: String(n),
+                        selectedChars: state.kanjiSelectedChars
+                      }).length;
+                      return `<option value="${n}" ${String(state.kanjiQuizBabFilter) === String(n) ? "selected" : ""}>Bab ${n} (${cnt} Kanji)</option>`;
+                    }).join("")}
+                  </select>
+                </div>
+                ${state.kanjiQuizScope === "core" && state.kanjiQuizBabFilter !== "all" && scopeItems.length === 0 ? `
+                  <div style="font-size:12px; color:var(--zone-amber-fg); background:var(--zone-amber-bg); padding:6px 8px; border-radius:8px;">
+                    Bab ${esc(state.kanjiQuizBabFilter)} tidak memiliki Kanji Inti (Core). Pilih "Semua" untuk kanji referensi bab ini, atau pilih "Semua Bab".
+                  </div>
+                ` : ""}
                 ${state.kanjiQuizScope === "custom" ? `
                   <div class="m-custom-box">
                     <div class="m-chip-row">
@@ -5097,6 +5128,8 @@
             `;
             bindCommonMobKanjiSub();
             app.querySelectorAll("[data-mkjscope]").forEach((b) => b.addEventListener("click", () => { state.kanjiQuizScope = b.dataset.mkjscope; renderKanaTab(app); }));
+            const mQBab = document.getElementById("mSelKanjiQuizBab");
+            if (mQBab) mQBab.addEventListener("change", () => { state.kanjiQuizBabFilter = mQBab.value; renderKanaTab(app); });
             app.querySelectorAll("[data-mkjprio]").forEach((b) => b.addEventListener("click", () => { state.kanjiPriorityFilter = b.dataset.mkjprio; renderKanaTab(app); }));
             app.querySelectorAll("[data-mkjpick]").forEach((b) => b.addEventListener("click", () => {
               const ch = b.dataset.mkjpick;
@@ -5129,13 +5162,11 @@
               `;
               bindCommonMobKanjiSub();
               document.getElementById("btnMobKjAgain").addEventListener("click", () => {
-                const pool = state.kanjiQuizScope === "core"
-                  ? catalog.filter((x) => x.priority === "core")
-                  : state.kanjiQuizScope === "extra"
-                  ? catalog.filter((x) => x.priority === "extra")
-                  : state.kanjiQuizScope === "custom"
-                  ? catalog.filter((x) => pickedSet.has(x.kanji))
-                  : catalog;
+                const pool = filterN5KanjiQuizPool(catalog, {
+                  scope: state.kanjiQuizScope,
+                  babFilter: state.kanjiQuizBabFilter,
+                  selectedChars: state.kanjiSelectedChars
+                });
                 launchMobKanjiQuiz(pool.length > 0 ? pool : catalog);
               });
               document.getElementById("btnMobKjBack").addEventListener("click", () => { state.kanjiQuizActive = false; renderKanaTab(app); });
@@ -5178,7 +5209,8 @@
                 if (ok) state.kanjiQuizCorrect += 1;
                 recordKanjiReadProgress(prof, q.kanji, ok);
                 if (state.kanjiQuizIdx + 1 >= total && typeof recordProfileHistory === "function") {
-                  recordProfileHistory(prof, { kind: "kanji_read", scope: state.kanjiQuizScope, label: "Kuis Kanji Mobile", correct: state.kanjiQuizCorrect, total });
+                  const babLbl = state.kanjiQuizBabFilter !== "all" ? ` Bab ${state.kanjiQuizBabFilter}` : "";
+                  recordProfileHistory(prof, { kind: "kanji_read", scope: state.kanjiQuizScope, label: `Kuis Kanji Mobile${babLbl}`, correct: state.kanjiQuizCorrect, total });
                 }
                 persistProfile();
                 renderKanaTab(app);
@@ -5188,6 +5220,112 @@
             }
           }
         } else {
+        const wKanji = prof.kanaProgress.writtenKanji || {};
+        const writeModePills = `
+          <div class="m-chip-row">
+            <button type="button" class="m-chip ${state.kanjiWriteMode === "core_playlist" ? "is-active" : ""}" data-mkjwmode="core_playlist">🎯 Core Playlist (${coreCount})</button>
+            <button type="button" class="m-chip ${state.kanjiWriteMode === "per_bab" ? "is-active" : ""}" data-mkjwmode="per_bab">📚 Per-Bab Kosakata</button>
+          </div>
+        `;
+
+        if (state.kanjiWriteMode === "core_playlist") {
+          const playlist = buildCoreKanjiWritePlaylist(catalog, state.kanjiCoreBabFilter, kStrokes);
+          let activeItem = playlist.find((x) => x.kanji === state.kanjiChar) || playlist[0] || null;
+          if (activeItem) state.kanjiChar = activeItem.kanji;
+          const activeIdx = activeItem ? playlist.findIndex((x) => x.kanji === activeItem.kanji) : -1;
+
+          app.innerHTML = `
+            ${topBar}
+            ${kanjiSubBar}
+            <section class="m-controls-card">
+              ${writeModePills}
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <select class="m-select" id="mSelKanjiCoreBab" style="flex:1;">
+                  <option value="all" ${state.kanjiCoreBabFilter === "all" ? "selected" : ""}>Semua Core (${buildCoreKanjiWritePlaylist(catalog, "all", kStrokes).length} Kanji)</option>
+                  ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => {
+                    const cnt = buildCoreKanjiWritePlaylist(catalog, String(n), kStrokes).length;
+                    return `<option value="${n}" ${String(state.kanjiCoreBabFilter) === String(n) ? "selected" : ""}>Bab ${n} (${cnt} Core)</option>`;
+                  }).join("")}
+                </select>
+                <label style="font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:4px;">
+                  <input type="checkbox" id="chkMobCoreAutoNext" ${state.kanjiCoreAutoNext ? "checked" : ""}> Auto-lanjut
+                </label>
+              </div>
+            </section>
+            ${activeItem ? `
+              <div class="m-writer-card">
+                <div style="text-align:center;">
+                  <span style="font-size:11.5px; font-weight:700; color:var(--color-accent);">🎯 Core #${activeIdx + 1}/${playlist.length} · Bab ${activeItem.bab} (0 Extra)</span>
+                  <div><strong style="font-size:28px;">${esc(activeItem.kanji)}</strong></div>
+                  <div style="font-size:12.5px; color:var(--color-ink-muted);">On: ${esc(activeItem.on || "—")} · Kun: ${esc(activeItem.kun || "—")}</div>
+                  <div style="font-size:13px; font-weight:700;">${esc(activeItem.arti)}</div>
+                </div>
+                <div class="m-writer-stage" id="mobKanjiWriterStage"></div>
+                <div class="m-writer-actions">
+                  <button type="button" class="m-btn-soft" id="btnMobCorePrev" ${activeIdx <= 0 ? "disabled" : ""}>←</button>
+                  <button type="button" class="m-btn-soft" id="btnMobKanjiAnim">▶️</button>
+                  <button type="button" class="m-btn-primary" id="btnMobKanjiQuiz">✍️ Koreksi</button>
+                  <button type="button" class="m-btn-soft" id="btnMobKanjiOutline">${state.kanjiOutline ? "👁️ ON" : "👁️ OFF"}</button>
+                  <button type="button" class="m-tts-btn" data-mspeak="${esc(activeItem.primaryReading || activeItem.kanji)}">🔊</button>
+                  <button type="button" class="m-btn-soft" id="btnMobCoreNext" ${activeIdx >= playlist.length - 1 ? "disabled" : ""}>→</button>
+                </div>
+                <p class="m-writer-status" id="mobKanjiWriterStatus">Tulis Kanji Core JLPT N5 secara berurutan.</p>
+              </div>
+              <section class="m-controls-card">
+                <strong style="font-size:13px;">Daftar Core Playlist (${playlist.length})</strong>
+                <div class="m-char-grid">
+                  ${playlist.map((it, idx) => `<button type="button" class="m-char-btn ${idx === activeIdx ? "is-active" : ""} ${wKanji[it.kanji] && wKanji[it.kanji].mastered ? "is-mastered" : ""}" data-mcorechar="${esc(it.kanji)}">${esc(it.kanji)}</button>`).join("")}
+                </div>
+              </section>
+            ` : `
+              <section class="m-fondasi-card">
+                <p style="margin:0 0 8px;">Bab ${esc(state.kanjiCoreBabFilter)} tidak memiliki Kanji Core khusus.</p>
+                <button type="button" class="m-btn-primary" id="btnMobCoreAll">Lihat Semua Core (110)</button>
+              </section>
+            `}
+          `;
+          const ctrl = activeItem && kStrokes[state.kanjiChar] ? mountMobileStrokeWriter({
+            stageId: "mobKanjiWriterStage",
+            statusId: "mobKanjiWriterStatus",
+            char: state.kanjiChar,
+            charData: kStrokes[state.kanjiChar],
+            outline: state.kanjiOutline,
+            kind: "kanji",
+            onMastered: () => {
+              const btn = app.querySelector(`[data-mcorechar="${state.kanjiChar}"]`);
+              if (btn) btn.classList.add("is-mastered");
+              if (state.kanjiCoreAutoNext && activeIdx >= 0 && activeIdx + 1 < playlist.length) {
+                const nextChar = playlist[activeIdx + 1].kanji;
+                setTimeout(() => {
+                  if (state.tab === "kana" && state.kanaMode === "kanji" && state.kanjiSubMode === "write" && state.kanjiWriteMode === "core_playlist") {
+                    state.kanjiChar = nextChar;
+                    renderKanaTab(app);
+                  }
+                }, 750);
+              }
+            }
+          }) : null;
+          if (ctrl) ctrl.startQuiz();
+          const bAnim = document.getElementById("btnMobKanjiAnim");
+          if (bAnim && ctrl && ctrl.writer) bAnim.addEventListener("click", () => ctrl.writer.animateCharacter({ onComplete: () => ctrl.startQuiz() }));
+          const bQ = document.getElementById("btnMobKanjiQuiz");
+          if (bQ && ctrl) bQ.addEventListener("click", () => ctrl.startQuiz());
+          const bO = document.getElementById("btnMobKanjiOutline");
+          if (bO) bO.addEventListener("click", () => { state.kanjiOutline = !state.kanjiOutline; renderKanaTab(app); });
+          const bPrev = document.getElementById("btnMobCorePrev");
+          if (bPrev && activeIdx > 0) bPrev.addEventListener("click", () => { state.kanjiChar = playlist[activeIdx - 1].kanji; renderKanaTab(app); });
+          const bNext = document.getElementById("btnMobCoreNext");
+          if (bNext && activeIdx >= 0 && activeIdx + 1 < playlist.length) bNext.addEventListener("click", () => { state.kanjiChar = playlist[activeIdx + 1].kanji; renderKanaTab(app); });
+          const selCB = document.getElementById("mSelKanjiCoreBab");
+          if (selCB) selCB.addEventListener("change", () => { state.kanjiCoreBabFilter = selCB.value; state.kanjiChar = ""; renderKanaTab(app); });
+          const chkMA = document.getElementById("chkMobCoreAutoNext");
+          if (chkMA) chkMA.addEventListener("change", () => { state.kanjiCoreAutoNext = chkMA.checked; });
+          const bAllM = document.getElementById("btnMobCoreAll");
+          if (bAllM) bAllM.addEventListener("click", () => { state.kanjiCoreBabFilter = "all"; state.kanjiChar = ""; renderKanaTab(app); });
+          app.querySelectorAll("[data-mcorechar]").forEach((b) => b.addEventListener("click", () => { state.kanjiChar = b.dataset.mcorechar; renderKanaTab(app); }));
+          app.querySelectorAll("[data-mkjwmode]").forEach((b) => b.addEventListener("click", () => { state.kanjiWriteMode = b.dataset.mkjwmode; renderKanaTab(app); }));
+          bindCommonMobKanjiSub();
+        } else {
         const words = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
         let activeWord = words.find((w) => w.id === state.kanjiWordId) || words[0] || null;
         if (activeWord) {
@@ -5195,10 +5333,10 @@
           const validChars = (activeWord.chars || []).filter((c) => kStrokes[c]);
           if (!validChars.includes(state.kanjiChar) && validChars[0]) state.kanjiChar = validChars[0];
         }
-        const wKanji = prof.kanaProgress.writtenKanji || {};
         app.innerHTML = `
           ${topBar}
           ${kanjiSubBar}
+          <section class="m-controls-card" style="padding:10px 12px;">${writeModePills}</section>
           <div class="m-pill-rail">
             ${Array.from({ length: 25 }, (_, i) => i + 1).map((n) => `<button type="button" class="m-rail-pill ${state.kanjiBab === n ? "is-active" : ""}" data-mkbab="${n}">Bab ${n}</button>`).join("")}
           </div>
@@ -5249,6 +5387,7 @@
         const bO = document.getElementById("btnMobKanjiOutline");
         if (bO) bO.addEventListener("click", () => { state.kanjiOutline = !state.kanjiOutline; renderKanaTab(app); });
         bindCommonMobKanjiSub();
+        app.querySelectorAll("[data-mkjwmode]").forEach((b) => b.addEventListener("click", () => { state.kanjiWriteMode = b.dataset.mkjwmode; renderKanaTab(app); }));
         app.querySelectorAll("[data-mkbab]").forEach((b) => b.addEventListener("click", () => {
           state.kanjiBab = Number(b.dataset.mkbab) || 1;
           const list = (kData.byBab && kData.byBab[String(state.kanjiBab)]) || [];
@@ -5260,6 +5399,7 @@
           const target = words.find((w) => w.id === b.dataset.mkword);
           if (target) { state.kanjiWordId = target.id; state.kanjiChar = (target.chars && target.chars.find((c) => kStrokes[c])) || state.kanjiChar; renderKanaTab(app); }
         }));
+        }
         }
       }
     }

@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261214-v64";
+  const ASSET_VERSION = "20261214-v65";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -1929,6 +1929,67 @@
     });
   }
 
+  function formatExamDurationLabel(sec) {
+    const total = Math.max(0, Math.round(Number(sec) || 0));
+    const hrs = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+    if (hrs > 0) {
+      return mins > 0 ? `${hrs} jam ${mins} menit` : `${hrs} jam`;
+    }
+    if (mins > 0) {
+      return secs > 0 ? `${mins} menit ${secs} detik` : `${mins} menit`;
+    }
+    return `${secs} detik`;
+  }
+
+  function matchesKanjiBabFilter(item, babFilter) {
+    if (!item) return false;
+    if (babFilter === undefined || babFilter === null || babFilter === "all" || babFilter === "") return true;
+    const bNum = Number(babFilter);
+    if (!Number.isInteger(bNum) || bNum < 1 || bNum > 25) return true;
+    if (Array.isArray(item.babs) && item.babs.length > 0) {
+      return item.babs.includes(bNum);
+    }
+    return Number(item.bab) === bNum;
+  }
+
+  function buildCoreKanjiWritePlaylist(catalog, babFilter = "all", strokesMap = null) {
+    const arr = Array.isArray(catalog) ? catalog : [];
+    const hasStrokes = strokesMap && typeof strokesMap === "object";
+    return arr
+      .filter((item) => {
+        if (!item || item.priority !== "core") return false;
+        if (hasStrokes && !strokesMap[item.kanji]) return false;
+        return matchesKanjiBabFilter(item, babFilter);
+      })
+      .slice()
+      .sort((a, b) => (Number(a.bab) || 99) - (Number(b.bab) || 99));
+  }
+
+  function filterN5KanjiQuizPool(catalog, opts = {}) {
+    const arr = Array.isArray(catalog) ? catalog : [];
+    const scope = String(opts.scope || "core");
+    const babFilter = opts.babFilter !== undefined ? opts.babFilter : "all";
+    const selectedSet = new Set(Array.isArray(opts.selectedChars) ? opts.selectedChars : []);
+
+    let base;
+    if (scope === "core") {
+      base = arr.filter((x) => x && x.priority === "core");
+    } else if (scope === "extra") {
+      base = arr.filter((x) => x && x.priority === "extra");
+    } else if (scope === "custom") {
+      base = arr.filter((x) => x && selectedSet.has(x.kanji));
+    } else {
+      base = arr.filter(Boolean);
+    }
+
+    if (babFilter !== undefined && babFilter !== null && babFilter !== "all" && babFilter !== "") {
+      return base.filter((x) => matchesKanjiBabFilter(x, babFilter));
+    }
+    return base;
+  }
+
   const N5_AUDIO_STARTUP_WATCHDOG_MS = 3800;
 
   function filterJapaneseVoices(voices) {
@@ -2298,7 +2359,10 @@
     extractFuriganaReading,
     buildCombinedN5KanjiCatalog,
     recordKanjiReadProgress,
-    buildN5KanjiQuizDeck
+    buildN5KanjiQuizDeck,
+    formatExamDurationLabel,
+    buildCoreKanjiWritePlaylist,
+    filterN5KanjiQuizPool
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = root.MNN_SHARED;

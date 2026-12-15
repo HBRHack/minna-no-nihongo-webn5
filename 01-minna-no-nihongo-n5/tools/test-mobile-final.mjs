@@ -234,17 +234,100 @@ check("Audio Gate kondisional, Listening 2x (Simulasi) vs Bebas (Drill), Input G
     questions: sampleQs,
     step: 1,
     answers: { q1: { ok: true } },
+    elapsedSec: 135,
     timeLeftSec: 1200,
     timerMode: "total_60",
     perQSeconds: 30,
+    totalMinutes: 45,
     correctionMode: "end",
     choukaiPlays: { q3: 1 }
   });
   const parsed = ENGINE.deserializeDraft(json);
   assert.equal(parsed.step, 1);
+  assert.equal(parsed.elapsedSec, 135);
   assert.equal(parsed.timeLeftSec, 1200);
+  assert.equal(parsed.timerMode, "total_min");
+  assert.equal(parsed.totalMinutes, 45);
   assert.equal(parsed.correctionMode, "end");
   assert.equal(ENGINE.deserializeDraft("bad-json"), null);
+});
+
+check("v65: Custom timer total_min (1-180m), migrasi total_60 -> total_min, & formatExamDurationLabel", () => {
+  const migrated = SAMPLER.sanitizeMobileFinalSetup({ timerMode: "total_60" });
+  assert.equal(migrated.timerMode, "total_min");
+  assert.equal(migrated.totalMinutes, 60);
+
+  [1, 45, 180].forEach((m) => {
+    const res = SAMPLER.validateMobileFinalSetup({
+      ...SAMPLER.defaultMobileFinalSetup(),
+      timerMode: "total_min",
+      totalMinutes: m,
+      totalMinutesInput: String(m)
+    });
+    assert.equal(res.valid, true, `totalMinutes=${m} seharusnya valid`);
+  });
+
+  [0, 181].forEach((m) => {
+    const res = SAMPLER.validateMobileFinalSetup({
+      ...SAMPLER.defaultMobileFinalSetup(),
+      timerMode: "total_min",
+      totalMinutes: m,
+      totalMinutesInput: String(m)
+    });
+    assert.equal(res.valid, false, `totalMinutes=${m} seharusnya ditolak`);
+  });
+
+  assert.equal(S.formatExamDurationLabel(0), "0 detik");
+  assert.equal(S.formatExamDurationLabel(65), "1 menit 5 detik");
+  assert.equal(S.formatExamDurationLabel(3665), "1 jam 1 menit");
+});
+
+check("v65: Stopwatch mode none, Waktu Mengerjakan/Sisa, & renderOptionBreakdownHtml ada di Mobile + PC", () => {
+  const uaCode = fs.readFileSync(new URL("../web/mobile/ujian-akhir/ujian-akhir.js", import.meta.url), "utf8");
+  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  assert.match(uaCode, /renderOptionBreakdownHtml\(/);
+  assert.match(appCode, /renderOptionBreakdownHtml\(/);
+  assert.match(uaCode, /Waktu Mengerjakan/);
+  assert.match(uaCode, /Waktu Sisa/);
+  assert.match(appCode, /Waktu Mengerjakan/);
+  assert.match(appCode, /Waktu Sisa/);
+});
+
+check("v65: buildCoreKanjiWritePlaylist (110 Core, 0 extra) & filterN5KanjiQuizPool (Per-Bab + Core Mudah)", () => {
+  const kCtx = { window: {}, globalThis: {} };
+  kCtx.window = kCtx;
+  kCtx.globalThis = kCtx;
+  vm.createContext(kCtx);
+  vm.runInContext(fs.readFileSync(new URL("../web/data/kanji-n5-deck.js", import.meta.url), "utf8"), kCtx);
+  const kotobaJson = JSON.parse(fs.readFileSync(new URL("../web/data/kanji-kotoba-n5.json", import.meta.url), "utf8"));
+  const catalog = S.buildCombinedN5KanjiCatalog(kCtx.MNN_N5_KANJI_DECK, kotobaJson);
+
+  const allCore = S.buildCoreKanjiWritePlaylist(catalog, "all");
+  assert.equal(allCore.length, 110);
+  assert.equal(allCore.some((it) => it.priority !== "core"), false);
+
+  for (let bab = 1; bab <= 25; bab += 1) {
+    const byBab = S.buildCoreKanjiWritePlaylist(catalog, bab);
+    assert.equal(byBab.some((it) => it.priority !== "core"), false, `Bab ${bab} membocorkan non-core!`);
+    assert.equal(
+      byBab.every((it) => (Array.isArray(it.babs) && it.babs.includes(bab)) || it.bab === bab),
+      true,
+      `Bab ${bab} playlist tidak sesuai bab`
+    );
+  }
+  assert.equal(S.buildCoreKanjiWritePlaylist(catalog, 20).length, 0, "Bab 20 harus 0 di Core playlist");
+
+  const coreBab1 = S.filterN5KanjiQuizPool(catalog, { scope: "core", babFilter: 1 });
+  assert.ok(coreBab1.length > 0);
+  assert.equal(coreBab1.some((it) => it.priority !== "core"), false);
+  assert.equal(coreBab1.every((it) => it.babs.includes(1)), true);
+
+  const coreBab20 = S.filterN5KanjiQuizPool(catalog, { scope: "core", babFilter: 20 });
+  assert.equal(coreBab20.length, 0, "Kuis Core Bab 20 harus 0, tidak boleh bocor extra");
+
+  const allBab20 = S.filterN5KanjiQuizPool(catalog, { scope: "all", babFilter: 20 });
+  assert.ok(allBab20.length > 0);
+  assert.equal(allBab20.every((it) => it.babs.includes(20)), true);
 });
 
 check("Service Worker sw.js mencache aset /mobile/ujian-akhir/* sebelum routing Mobile & Root", () => {

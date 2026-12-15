@@ -693,3 +693,100 @@ rt {
 .ua-review-item.is-bad {
   border-left: 4px solid var(--zone-red-border);
 }
+
+.ua-time-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.opt-exp-heading {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-ink-muted);
+  margin: 10px 0 6px;
+}
+
+.opt-exp-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.opt-exp-item {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper-muted);
+}
+
+.opt-exp-item.is-correct {
+  border-color: var(--zone-green-border);
+  background: var(--zone-green-bg);
+}
+
+.opt-exp-item.is-picked-wrong {
+  border-color: var(--zone-red-border);
+  background: var(--zone-red-bg);
+}
+
+.opt-exp-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.opt-exp-letter {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+.opt-exp-jp {
+  font-family: var(--font-jp);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.opt-exp-romaji {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.opt-exp-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.opt-exp-badge.is-correct {
+  color: var(--zone-green-fg);
+  border-color: var(--zone-green-border);
+}
+
+.opt-exp-badge.is-picked-wrong {
+  color: var(--zone-red-fg);
+  border-color: var(--zone-red-border);
+}
+
+.opt-exp-text {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}

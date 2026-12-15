@@ -116,6 +116,16 @@
     return `${mm}:${ss}`;
   }
 
+  function formatDuration(sec) {
+    if (shared && typeof shared.formatExamDurationLabel === "function") {
+      return shared.formatExamDurationLabel(sec);
+    }
+    const s = Math.max(0, Math.round(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return m > 0 ? `${m} menit ${rem} detik` : `${rem} detik`;
+  }
+
   function serializeDraft(session) {
     if (!session || !Array.isArray(session.questions) || session.questions.length === 0) return "";
     return JSON.stringify({
@@ -125,9 +135,11 @@
       questions: session.questions,
       step: Math.max(0, Math.min(session.questions.length - 1, Number(session.step) || 0)),
       answers: session.answers || {},
+      elapsedSec: Math.max(0, Number(session.elapsedSec) || 0),
       timeLeftSec: Math.max(0, Number(session.timeLeftSec) || 0),
       timerMode: session.timerMode || "none",
       perQSeconds: Math.max(5, Number(session.perQSeconds) || 30),
+      totalMinutes: Math.max(1, Math.min(180, Number(session.totalMinutes) || 60)),
       correctionMode: session.correctionMode === "end" ? "end" : "drill",
       choukaiPlays: session.choukaiPlays || {},
       isWrongRetry: Boolean(session.isWrongRetry)
@@ -140,15 +152,19 @@
       const d = typeof rawStr === "string" ? JSON.parse(rawStr) : rawStr;
       if (!d || d.version !== 1 || !Array.isArray(d.questions) || d.questions.length === 0) return null;
       const step = Number.isInteger(d.step) ? Math.max(0, Math.min(d.questions.length - 1, d.step)) : 0;
+      const rawTm = d.timerMode === "total_60" ? "total_min" : d.timerMode;
+      const timerMode = ["none", "per_q", "total_min"].includes(rawTm) ? rawTm : "none";
       return {
         savedAt: Number(d.savedAt) || Date.now(),
         setup: d.setup || null,
         questions: d.questions,
         step,
         answers: d.answers && typeof d.answers === "object" ? d.answers : {},
+        elapsedSec: Math.max(0, Number(d.elapsedSec) || 0),
         timeLeftSec: Math.max(0, Number(d.timeLeftSec) || 0),
-        timerMode: ["none", "per_q", "total_60"].includes(d.timerMode) ? d.timerMode : "none",
+        timerMode,
         perQSeconds: Math.max(5, Number(d.perQSeconds) || 30),
+        totalMinutes: Math.max(1, Math.min(180, Number(d.totalMinutes) || 60)),
         correctionMode: d.correctionMode === "end" ? "end" : "drill",
         choukaiPlays: d.choukaiPlays && typeof d.choukaiPlays === "object" ? d.choukaiPlays : {},
         isWrongRetry: Boolean(d.isWrongRetry)
@@ -570,34 +586,48 @@
     render();
   }
 
+  function renderClockBadgeText(s) {
+    if (!s) return "⏱ 00:00";
+    if (s.timerMode === "none") return `⏱ ${formatClock(s.elapsedSec)} · Santai`;
+    if (s.timerMode === "per_q") return `⏱ ${formatClock(s.timeLeftSec)} / soal`;
+    return `⏱ ${formatClock(s.timeLeftSec)}`;
+  }
+
   function startSessionTimer() {
     stopExamTimer();
     const s = state.session;
-    if (!s || s.timerMode === "none") return;
+    if (!s) return;
     examTimerId = setInterval(() => {
       if (state.phase !== "running" || !state.session) {
         stopExamTimer();
         return;
       }
-      state.session.timeLeftSec = Math.max(0, state.session.timeLeftSec - 1);
+      const curS = state.session;
+      curS.elapsedSec = (Number(curS.elapsedSec) || 0) + 1;
+
+      const curQ = curS.questions[curS.step];
+      const perQPaused = curS.correctionMode === "drill" && curS.timerMode === "per_q" && curQ && Boolean(curS.answers[curQ.uid]);
+      if (curS.timerMode !== "none" && !perQPaused) {
+        curS.timeLeftSec = Math.max(0, curS.timeLeftSec - 1);
+      }
+
       const clockEl = document.getElementById("uaClockBadge");
       if (clockEl) {
-        clockEl.textContent = `⏱ ${formatClock(state.session.timeLeftSec)}`;
+        clockEl.textContent = renderClockBadgeText(curS);
       }
-      if (state.session.timeLeftSec % 5 === 0) saveDraftNow();
+      if (curS.elapsedSec % 5 === 0) saveDraftNow();
 
-      if (state.session.timeLeftSec <= 0) {
-        if (state.session.timerMode === "total_60") {
-          finishSession("Waktu 60 menit habis");
-        } else if (state.session.timerMode === "per_q") {
-          const q = state.session.questions[state.session.step];
-          if (q && !state.session.answers[q.uid]) {
-            state.session.answers[q.uid] = { selectedOption: null, inputValue: "", ok: false, timedOut: true };
+      if (curS.timerMode !== "none" && !perQPaused && curS.timeLeftSec <= 0) {
+        if (curS.timerMode === "total_min") {
+          finishSession(`Waktu ${curS.totalMinutes} menit habis`);
+        } else if (curS.timerMode === "per_q") {
+          if (curQ && !curS.answers[curQ.uid]) {
+            curS.answers[curQ.uid] = { selectedOption: null, inputValue: "", ok: false, timedOut: true };
             saveDraftNow();
           }
-          if (state.session.step + 1 < state.session.questions.length) {
-            state.session.step += 1;
-            state.session.timeLeftSec = state.session.perQSeconds;
+          if (curS.step + 1 < curS.questions.length) {
+            curS.step += 1;
+            curS.timeLeftSec = curS.perQSeconds;
             saveDraftNow();
             render();
           } else {
@@ -611,9 +641,11 @@
   function beginExamSession({ setup, questions, isWrongRetry = false }) {
     stopAudio();
     stopExamTimer();
-    const timerMode = setup.timerMode || "none";
+    const rawTm = setup.timerMode === "total_60" ? "total_min" : setup.timerMode;
+    const timerMode = ["none", "per_q", "total_min"].includes(rawTm) ? rawTm : "none";
     const perQSeconds = Math.max(5, Math.min(300, Number(setup.perQSeconds) || 30));
-    const timeLeftSec = timerMode === "total_60" ? TOTAL_60_SECONDS : timerMode === "per_q" ? perQSeconds : 0;
+    const totalMinutes = Math.max(1, Math.min(180, Number(setup.totalMinutes) || 60));
+    const timeLeftSec = timerMode === "total_min" ? totalMinutes * 60 : timerMode === "per_q" ? perQSeconds : 0;
 
     state.session = {
       setup,
@@ -623,6 +655,8 @@
       choukaiPlays: {},
       timerMode,
       perQSeconds,
+      totalMinutes,
+      elapsedSec: 0,
       timeLeftSec,
       correctionMode: setup.correctionMode === "end" ? "end" : "drill",
       isWrongRetry
@@ -634,7 +668,7 @@
     state.phase = "running";
     saveDraftNow();
     render();
-    if (timerMode !== "none") startSessionTimer();
+    startSessionTimer();
   }
 
   function finishSession(reason = "Selesai dikerjakan") {
@@ -651,6 +685,10 @@
       answers: s.answers,
       setup: s.setup,
       score,
+      elapsedSec: Math.max(0, Number(s.elapsedSec) || 0),
+      remainingSec: s.timerMode === "none" ? null : Math.max(0, Number(s.timeLeftSec) || 0),
+      timerMode: s.timerMode,
+      totalMinutes: s.totalMinutes || 60,
       finishReason: reason,
       correctionMode: s.correctionMode,
       isWrongRetry: s.isWrongRetry
@@ -818,16 +856,16 @@
 
         <div class="ua-choice-grid" style="margin-bottom:10px;">
           <button type="button" class="ua-choice-card ${s.timerMode === "none" ? "is-selected" : ""}" data-ua-timer="none">
-            <span class="ua-choice-title">🌿 Santai (Tanpa Timer)</span>
-            <span class="ua-choice-desc">Fokus memahami pola kalimat tanpa batasan waktu.</span>
+            <span class="ua-choice-title">🌿 Santai (Stopwatch Berjalan)</span>
+            <span class="ua-choice-desc">Tanpa batas waktu — jam stopwatch tetap tampil agar durasimu tercatat.</span>
           </button>
           <button type="button" class="ua-choice-card ${s.timerMode === "per_q" ? "is-selected" : ""}" data-ua-timer="per_q">
             <span class="ua-choice-title">⏱ Waktu Per Soal (5–300 detik)</span>
             <span class="ua-choice-desc">Setiap soal memiliki hitungan mundur sendiri.</span>
           </button>
-          <button type="button" class="ua-choice-card ${s.timerMode === "total_60" ? "is-selected" : ""}" data-ua-timer="total_60">
-            <span class="ua-choice-title">⌛ Total 60 Menit</span>
-            <span class="ua-choice-desc">Simulasi 60:00 penuh untuk seluruh paket soal.</span>
+          <button type="button" class="ua-choice-card ${s.timerMode === "total_min" ? "is-selected" : ""}" data-ua-timer="total_min">
+            <span class="ua-choice-title">⌛ Total Menit Bebas (${Number(s.totalMinutes) || 60} Menit)</span>
+            <span class="ua-choice-desc">Atur batas total waktu ujian sendiri dari 1 sampai 180 menit.</span>
           </button>
         </div>
 
@@ -838,6 +876,16 @@
               <input type="number" class="ua-num-input" style="max-width:110px;" id="inpUaPerQSec" min="5" max="300" value="${esc(s.perQSecondsInput ?? s.perQSeconds)}">
               ${[15, 20, 30, 45, 60].map((sec) => `
                 <button type="button" class="ua-chip ${Number(s.perQSeconds) === sec ? "is-active" : ""}" data-ua-psec="${sec}">${sec}d</button>
+              `).join("")}
+            </div>
+          </div>
+        ` : s.timerMode === "total_min" ? `
+          <div class="ua-field" style="margin-bottom:12px;">
+            <label for="inpUaTotalMin">Total Waktu Ujian (1–180 Menit)</label>
+            <div class="ua-row">
+              <input type="number" class="ua-num-input" style="max-width:110px;" id="inpUaTotalMin" min="1" max="180" value="${esc(s.totalMinutesInput ?? s.totalMinutes)}">
+              ${[15, 30, 45, 60, 90].map((m) => `
+                <button type="button" class="ua-chip ${Number(s.totalMinutes) === m ? "is-active" : ""}" data-ua-tmin="${m}">${m}m</button>
               `).join("")}
             </div>
           </div>
@@ -1020,10 +1068,13 @@
 
     let drillFeedbackHtml = "";
     if (isDrill && isAnswered) {
+      const optExpHtml = q.type === "mcq" && shared && typeof shared.renderOptionBreakdownHtml === "function"
+        ? shared.renderOptionBreakdownHtml(q, rec.selectedOption, { showRomaji: state.showRomaji })
+        : "";
       drillFeedbackHtml = `
         <div class="ua-banner ${rec.ok ? "is-ok" : "is-danger"}" style="margin-top:12px;">
           <strong>${rec.ok ? "✓ Benar!" : rec.timedOut ? "⏱ Waktu Soal Habis!" : "✕ Belum Tepat"}</strong>
-          ${q.quickAnswer ? `<div style="margin-top:4px;"><strong>⚡ Kunci:</strong> ${formatJpHtml(q.quickAnswer)}</div>` : ""}
+          ${q.quickAnswer ? `<div style="margin-top:4px;"><strong>⚡ Kunci Cepat:</strong> ${formatJpHtml(q.quickAnswer)}</div>` : ""}
           ${q.explain ? `<div style="margin-top:4px;">${formatJpHtml(q.explain)}</div>` : ""}
           ${q.category === "choukai" && Array.isArray(q.audioLines) ? `
             <div style="margin-top:8px; padding-top:8px; border-top:1px solid var(--color-border);">
@@ -1037,6 +1088,7 @@
             </div>
           ` : ""}
         </div>
+        ${optExpHtml ? `<div class="opt-exp-heading">📋 Rincian Pilihan A / B / C / D</div>${optExpHtml}` : ""}
       `;
     }
 
@@ -1069,7 +1121,7 @@
         <div class="ua-run-meta">
           <span class="ua-badge is-accent">${esc(q.badge || q.category.toUpperCase())}</span>
           <div class="ua-row">
-            ${s.timerMode !== "none" ? `<span class="ua-badge ua-clock" id="uaClockBadge">⏱ ${formatClock(s.timeLeftSec)}</span>` : ""}
+            <span class="ua-badge ua-clock" id="uaClockBadge">${renderClockBadgeText(s)}</span>
             <span class="ua-badge">${s.step + 1} / ${total}</span>
           </div>
         </div>
@@ -1123,6 +1175,10 @@
           ${sc.totalCorrect} / ${sc.totalQuestions} <span style="font-size:20px; color:var(--color-accent);">(${sc.pct}%)</span>
         </div>
         <p class="ua-muted" style="margin:0;">${esc(state.savedBanner)}</p>
+        <div class="ua-time-summary">
+          <span class="ua-badge is-accent">⏱ Waktu Mengerjakan: ${esc(formatDuration(res.elapsedSec))}</span>
+          <span class="ua-badge">${res.timerMode === "none" ? "⌛ Waktu Sisa: Mode Santai (Stopwatch)" : `⌛ Waktu Sisa: ${esc(formatDuration(res.remainingSec))}`}</span>
+        </div>
 
         <div class="ua-stat-grid">
           ${sc.categories
@@ -1192,8 +1248,11 @@
                   ` : ""}
                   <div style="font-family:var(--font-jp); font-weight:600;">${formatPromptHtml(q.prompt)}</div>
                   <div style="font-size:13px;">Jawaban Anda: <strong>${formatJpHtml(userAns)}</strong>${!ok ? ` · Kunci: <strong>${formatJpHtml(keyAns)}</strong>` : ""}</div>
-                  ${q.quickAnswer ? `<div style="font-size:13px;"><strong>⚡ Kunci:</strong> ${formatJpHtml(q.quickAnswer)}</div>` : ""}
+                  ${q.quickAnswer ? `<div style="font-size:13px;"><strong>⚡ Kunci Cepat:</strong> ${formatJpHtml(q.quickAnswer)}</div>` : ""}
                   ${q.explain ? `<div class="ua-muted">${formatJpHtml(q.explain)}</div>` : ""}
+                  ${q.type === "mcq" && shared && typeof shared.renderOptionBreakdownHtml === "function"
+                    ? `<div class="opt-exp-heading">📋 Rincian Pilihan A / B / C / D</div>${shared.renderOptionBreakdownHtml(q, rec.selectedOption, { showRomaji: state.showRomaji })}`
+                    : ""}
                 </article>
               `;
             })
@@ -1276,7 +1335,7 @@
         state.phase = "running";
         state.drawerOpen = false;
         render();
-        if (draft.timerMode !== "none") startSessionTimer();
+        startSessionTimer();
       });
     }
     const btnDiscard = document.getElementById("btnUaDiscardDraft");
@@ -1422,6 +1481,24 @@
         render();
       });
     });
+    const inpTMin = document.getElementById("inpUaTotalMin");
+    if (inpTMin) {
+      inpTMin.addEventListener("change", () => {
+        state.setup.totalMinutesInput = inpTMin.value;
+        state.setup.totalMinutes = Math.max(1, Math.min(180, Math.floor(Number(inpTMin.value)) || 60));
+        saveSetupAndSyncTotal(false);
+        render();
+      });
+    }
+    document.querySelectorAll("[data-ua-tmin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const m = Number(btn.getAttribute("data-ua-tmin")) || 60;
+        state.setup.totalMinutes = m;
+        state.setup.totalMinutesInput = String(m);
+        saveSetupAndSyncTotal(false);
+        render();
+      });
+    });
     document.querySelectorAll("[data-ua-corr]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.setup.correctionMode = btn.getAttribute("data-ua-corr") === "end" ? "end" : "drill";
@@ -1482,7 +1559,6 @@
         const optIdx = Number(btn.getAttribute("data-ua-opt"));
         const ok = gradeFinalQuestion(q, { selectedOption: optIdx });
         s.answers[q.uid] = { selectedOption: optIdx, inputValue: "", ok, timedOut: false };
-        if (isDrill && s.timerMode === "per_q") stopExamTimer();
         saveDraftNow();
         render();
       });
@@ -1498,7 +1574,6 @@
       stopAudio();
       const ok = gradeFinalQuestion(q, { inputValue: val });
       s.answers[q.uid] = { selectedOption: null, inputValue: val, ok, timedOut: false };
-      if (isDrill && s.timerMode === "per_q") stopExamTimer();
       saveDraftNow();
       render();
     };

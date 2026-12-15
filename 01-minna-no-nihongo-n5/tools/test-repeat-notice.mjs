@@ -213,15 +213,27 @@ check("summarizeKotobaRecallAchievements & getKotobaRecallBabStatus terpisah tot
   assert.equal(full.unlockedCount, 8);
 });
 
-check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v64), dan tidak ada versi lama tersisa", () => {
+check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v65), dan tidak ada versi lama tersisa", () => {
   const sw = fs.readFileSync(new URL("../web/sw.js", import.meta.url), "utf8");
   const swVersion = (sw.match(/CACHE_VERSION = "([^"]+)"/) || [])[1];
   assert.equal(swVersion, S.ASSET_VERSION);
-  assert.equal(S.ASSET_VERSION, "20261214-v64");
-  const files = ["../web/index.html", "../web/jft/index.html", "../web/mobile/index.html", "../web/mobile/ujian-akhir/index.html", "../web/mobile/mobile.js", "../web/sw.js"];
+  assert.equal(S.ASSET_VERSION, "20261214-v65");
+  const files = [
+    "../web/index.html",
+    "../web/jft/index.html",
+    "../web/mobile/index.html",
+    "../web/mobile/ujian-akhir/index.html",
+    "../web/mobile/mobile.js",
+    "../web/app.js",
+    "../web/sw.js"
+  ];
   files.forEach((rel) => {
     const text = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
-    assert.doesNotMatch(text, /20261207-v57|20261208-v58|20261213-v59|20261214-v60|20261214-v61|20261214-v62|20261214-v63/, `${rel} masih memakai versi lama`);
+    assert.doesNotMatch(
+      text,
+      /20261207-v57|20261208-v58|20261213-v59|20261214-v60|20261214-v61|20261214-v62|20261214-v63|20261214-v64/,
+      `${rel} masih memakai versi lama`
+    );
   });
 });
 
