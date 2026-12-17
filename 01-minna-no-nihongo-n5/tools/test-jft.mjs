@@ -305,4 +305,12 @@ check("Tombol JFT berbeda warna & tanpa garis bawah, link kembali ke Peta Bab #/
   assert.match(ws.innerHTML, /Studio Belajar Jepang Lengkap/);
 });
 
+check("v66: JFT PC memakai modal konfirmasi terpusat, jump ragu-ragu, & filter hasil Ragu-ragu", () => {
+  const jftCode = fs.readFileSync(new URL("../web/jft/jft.js", import.meta.url), "utf8");
+  assert.match(jftCode, /id="jftConfirmModal"/);
+  assert.match(jftCode, /id="btnJftConfirmJumpFlag"/);
+  assert.match(jftCode, /state\.reviewFilter === "flagged"/);
+  assert.match(jftCode, /\["flagged", `🚩 Ragu-ragu/);
+});
+
 console.log(`ALL PASSED (${passed} checks)`);

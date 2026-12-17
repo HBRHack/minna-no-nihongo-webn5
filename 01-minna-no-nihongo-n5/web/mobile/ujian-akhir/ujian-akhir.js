@@ -135,6 +135,7 @@
       questions: session.questions,
       step: Math.max(0, Math.min(session.questions.length - 1, Number(session.step) || 0)),
       answers: session.answers || {},
+      flagged: session.flagged && typeof session.flagged === "object" ? session.flagged : {},
       elapsedSec: Math.max(0, Number(session.elapsedSec) || 0),
       timeLeftSec: Math.max(0, Number(session.timeLeftSec) || 0),
       timerMode: session.timerMode || "none",
@@ -160,6 +161,7 @@
         questions: d.questions,
         step,
         answers: d.answers && typeof d.answers === "object" ? d.answers : {},
+        flagged: d.flagged && typeof d.flagged === "object" && !Array.isArray(d.flagged) ? d.flagged : {},
         elapsedSec: Math.max(0, Number(d.elapsedSec) || 0),
         timeLeftSec: Math.max(0, Number(d.timeLeftSec) || 0),
         timerMode,
@@ -344,6 +346,7 @@
     // Running session
     session: null,
     drawerOpen: false,
+    confirmFinishOpen: false,
     // Result
     result: null,
     reviewFilter: "all",
@@ -652,6 +655,7 @@
       questions,
       step: 0,
       answers: {},
+      flagged: {},
       choukaiPlays: {},
       timerMode,
       perQSeconds,
@@ -662,6 +666,7 @@
       isWrongRetry
     };
     state.drawerOpen = false;
+    state.confirmFinishOpen = false;
     state.result = null;
     state.reviewFilter = "all";
     state.savedBanner = "";
@@ -683,6 +688,7 @@
     state.result = {
       questions: s.questions,
       answers: s.answers,
+      flagged: s.flagged && typeof s.flagged === "object" ? { ...s.flagged } : {},
       setup: s.setup,
       score,
       elapsedSec: Math.max(0, Number(s.elapsedSec) || 0),
@@ -696,6 +702,7 @@
     state.savedBanner = saved ? "Skor & rotasi soal tersimpan ke Profil N5 (Statistik)." : "Selesai (gagal simpan localStorage).";
     state.session = null;
     state.drawerOpen = false;
+    state.confirmFinishOpen = false;
     state.phase = "result";
     state.reviewFilter = "all";
     render();
@@ -967,15 +974,51 @@
     `;
   }
 
+  function isQuestionAnswered(q, rec) {
+    if (!q || !rec) return false;
+    if (q.type === "mcq") return Number.isInteger(rec.selectedOption);
+    return String(rec.inputValue || "").trim() !== "" || Boolean(rec.timedOut);
+  }
+
+  function getSessionSummary(s) {
+    const questions = Array.isArray(s && s.questions) ? s.questions : [];
+    const answers = (s && s.answers) || {};
+    const flagged = (s && s.flagged) || {};
+    let answeredCount = 0;
+    let flaggedCount = 0;
+    let firstUnansweredIdx = -1;
+    let firstFlaggedIdx = -1;
+    questions.forEach((item, idx) => {
+      const answered = isQuestionAnswered(item, answers[item.uid]);
+      if (answered) answeredCount += 1;
+      else if (firstUnansweredIdx < 0) firstUnansweredIdx = idx;
+      if (flagged[item.uid]) {
+        flaggedCount += 1;
+        if (firstFlaggedIdx < 0) firstFlaggedIdx = idx;
+      }
+    });
+    return {
+      total: questions.length,
+      answeredCount,
+      unansweredCount: Math.max(0, questions.length - answeredCount),
+      flaggedCount,
+      firstUnansweredIdx,
+      firstFlaggedIdx
+    };
+  }
+
   function renderRunningScreen() {
     const s = state.session;
     if (!s) return "";
+    if (!s.flagged || typeof s.flagged !== "object") s.flagged = {};
     const q = s.questions[s.step];
     const total = s.questions.length;
     const isDrill = s.correctionMode === "drill";
     const rec = s.answers[q.uid] || null;
-    const isAnswered = Boolean(rec);
-    const answeredCount = Object.keys(s.answers).length;
+    const isAnswered = isQuestionAnswered(q, rec);
+    const summary = getSessionSummary(s);
+    const { answeredCount, unansweredCount, flaggedCount, firstUnansweredIdx, firstFlaggedIdx } = summary;
+    const isFlaggedCurrent = !isDrill && Boolean(s.flagged[q.uid]);
     const pct = Math.round(((s.step + 1) / total) * 100);
 
     let extraTopHtml = "";
@@ -1097,17 +1140,67 @@
         <div class="ua-drawer-overlay" id="uaDrawerOverlay">
           <div class="ua-drawer-sheet">
             <div class="ua-run-meta">
-              <strong>Peta Nomor Soal (${answeredCount}/${total} Terjawab)</strong>
+              <strong>Peta Nomor (${answeredCount}/${total} Terjawab)</strong>
               <button type="button" class="ua-chip" id="btnUaCloseDrawer">✕ Tutup</button>
+            </div>
+            <div class="ua-drawer-legend">
+              <span class="ua-badge is-ok">Hijau: Terjawab (${answeredCount})</span>
+              <span class="ua-badge ${flaggedCount > 0 ? "is-warn" : ""}">🚩 Ragu: ${flaggedCount}</span>
+              <span class="ua-badge">Belum: ${unansweredCount}</span>
             </div>
             <div class="ua-num-grid">
               ${s.questions
                 .map((item, idx) => {
-                  const ans = Boolean(s.answers[item.uid]);
+                  const ans = isQuestionAnswered(item, s.answers[item.uid]);
+                  const flg = Boolean(s.flagged[item.uid]);
                   const cur = idx === s.step;
-                  return `<button type="button" class="ua-num-cell ${cur ? "is-current" : ""} ${ans ? "is-answered" : ""}" data-ua-jump="${idx}">${idx + 1}</button>`;
+                  return `<button type="button" class="ua-num-cell ${cur ? "is-current" : ""} ${ans ? "is-answered" : ""} ${flg ? "is-flagged" : ""}" data-ua-jump="${idx}">${idx + 1}</button>`;
                 })
                 .join("")}
+            </div>
+            ${!isDrill ? `
+              <div class="ua-drawer-footer">
+                <button type="button" class="ua-btn ua-btn-ok" id="btnUaFinishDrawer" style="width:100%;">
+                  ✓ Selesai &amp; Kumpulkan Ujian (${answeredCount}/${total})
+                </button>
+              </div>
+            ` : ""}
+          </div>
+        </div>
+      `
+      : "";
+
+    const confirmModalHtml = state.confirmFinishOpen
+      ? `
+        <div class="ua-modal-overlay" id="uaConfirmModal" role="dialog" aria-modal="true" aria-labelledby="uaConfirmTitle">
+          <div class="ua-modal-dialog">
+            <span class="ua-badge is-warn">KONFIRMASI SELESAI UJIAN</span>
+            <h2 id="uaConfirmTitle" style="margin:8px 0 4px;">Apakah kamu yakin ingin menyelesaikan ujian?</h2>
+            <p class="ua-muted" style="margin:0 0 10px;">Periksa kembali status jawaban sebelum skor dikunci.</p>
+
+            <div class="ua-banner" style="margin-bottom:8px;">
+              <strong>Terjawab:</strong> ${answeredCount} / ${total} soal
+            </div>
+            ${unansweredCount > 0 ? `
+              <div class="ua-banner is-warn" style="margin-bottom:8px;">
+                ⚠️ Masih ada <strong>${unansweredCount} soal</strong> belum dijawab.
+                ${!isDrill && s.timerMode !== "per_q" && firstUnansweredIdx >= 0 ? `<div style="margin-top:6px;"><button type="button" class="ua-chip" id="btnUaConfirmJumpEmpty">Cek Soal Kosong #${firstUnansweredIdx + 1}</button></div>` : ""}
+              </div>
+            ` : `
+              <div class="ua-banner is-ok" style="margin-bottom:8px;">
+                ✓ Semua ${total} soal sudah terjawab.
+              </div>
+            `}
+            ${!isDrill && flaggedCount > 0 ? `
+              <div class="ua-banner is-warn" style="margin-bottom:8px;">
+                🚩 Masih ada <strong>${flaggedCount} soal</strong> ditandai Ragu-ragu.
+                ${s.timerMode !== "per_q" && firstFlaggedIdx >= 0 ? `<div style="margin-top:6px;"><button type="button" class="ua-chip" id="btnUaConfirmJumpFlag">Cek Soal Ragu #${firstFlaggedIdx + 1}</button></div>` : ""}
+              </div>
+            ` : ""}
+
+            <div class="ua-modal-actions">
+              <button type="button" class="ua-btn" id="btnUaConfirmCancel">← Lanjut Kerjakan</button>
+              <button type="button" class="ua-btn ua-btn-ok" id="btnUaConfirmOk">✓ Ya, Selesai &amp; Lihat Skor</button>
             </div>
           </div>
         </div>
@@ -1119,16 +1212,25 @@
     return `
       <section class="ua-card">
         <div class="ua-run-meta">
-          <span class="ua-badge is-accent">${esc(q.badge || q.category.toUpperCase())}</span>
           <div class="ua-row">
+            <span class="ua-badge is-accent">${esc(q.badge || q.category.toUpperCase())}</span>
             <span class="ua-badge ua-clock" id="uaClockBadge">${renderClockBadgeText(s)}</span>
             <span class="ua-badge">${s.step + 1} / ${total}</span>
           </div>
+          ${!isDrill ? `<button type="button" class="ua-chip ua-top-finish-btn" id="btnUaFinishTop" title="Kumpulkan ujian dari panel atas">✓ Kumpulkan</button>` : ""}
         </div>
         <div class="ua-progress-track"><div class="ua-progress-fill" style="width:${pct}%"></div></div>
       </section>
 
       <section class="ua-card">
+        ${!isDrill ? `
+          <div class="ua-run-meta" style="margin-bottom:10px;">
+            <span class="ua-muted">${flaggedCount > 0 ? `🚩 ${flaggedCount} soal ditandai ragu` : "Bisa tandai ragu untuk dicek lagi"}</span>
+            <button type="button" class="ua-chip ${isFlaggedCurrent ? "is-flagged-active" : ""}" id="btnUaFlag">
+              ${isFlaggedCurrent ? "🚩 Ditandai Ragu" : "🏳️ Ragu-ragu"}
+            </button>
+          </div>
+        ` : ""}
         ${extraTopHtml}
         ${showPromptText ? `
           <div class="ua-prompt-jp">${formatPromptHtml(q.prompt)}</div>
@@ -1141,18 +1243,18 @@
         <div class="ua-run-meta" style="margin-top:14px;">
           <div class="ua-row">
             ${!isDrill ? `<button type="button" class="ua-btn" id="btnUaPrev" ${s.step === 0 ? "disabled" : ""}>←</button>` : ""}
-            ${!isDrill ? `<button type="button" class="ua-btn" id="btnUaDrawer">☰ Nomor (${answeredCount}/${total})</button>` : ""}
+            ${!isDrill ? `<button type="button" class="ua-btn" id="btnUaDrawer">☰ Nomor (${answeredCount}/${total}${flaggedCount > 0 ? ` · 🚩${flaggedCount}` : ""})</button>` : ""}
           </div>
           <div class="ua-row">
             ${s.step + 1 < total
               ? `<button type="button" class="ua-btn ua-btn-primary" id="btnUaNext">Lanjut →</button>`
               : `<button type="button" class="ua-btn ua-btn-ok" id="btnUaFinish">✓ Selesai & Lihat Skor</button>`
             }
-            ${!isDrill && s.step + 1 < total ? `<button type="button" class="ua-btn ua-btn-ok" id="btnUaFinishEarly">Kumpulkan</button>` : ""}
           </div>
         </div>
       </section>
       ${drawerHtml}
+      ${confirmModalHtml}
     `;
   }
 
@@ -1160,11 +1262,14 @@
     const res = state.result;
     if (!res) return "";
     const sc = res.score;
+    const flaggedMap = res.flagged && typeof res.flagged === "object" ? res.flagged : {};
     const wrongQuestions = res.questions.filter((q) => !(res.answers[q.uid] && res.answers[q.uid].ok));
+    const flaggedQuestions = res.questions.filter((q) => Boolean(flaggedMap[q.uid]));
     const filtered = res.questions.filter((q) => {
       const ok = Boolean(res.answers[q.uid] && res.answers[q.uid].ok);
       if (state.reviewFilter === "wrong") return !ok;
       if (state.reviewFilter === "correct") return ok;
+      if (state.reviewFilter === "flagged") return Boolean(flaggedMap[q.uid]);
       return true;
     });
 
@@ -1218,6 +1323,7 @@
           <button type="button" class="ua-chip ${state.reviewFilter === "all" ? "is-active" : ""}" data-ua-rfilter="all">Semua (${sc.totalQuestions})</button>
           <button type="button" class="ua-chip ${state.reviewFilter === "wrong" ? "is-active" : ""}" data-ua-rfilter="wrong">Salah (${wrongQuestions.length})</button>
           <button type="button" class="ua-chip ${state.reviewFilter === "correct" ? "is-active" : ""}" data-ua-rfilter="correct">Benar (${sc.totalCorrect})</button>
+          ${res.correctionMode === "end" || flaggedQuestions.length > 0 ? `<button type="button" class="ua-chip ${state.reviewFilter === "flagged" ? "is-active" : ""}" data-ua-rfilter="flagged">🚩 Ragu-ragu (${flaggedQuestions.length})</button>` : ""}
         </div>
 
         <div class="ua-choice-grid">
@@ -1225,6 +1331,7 @@
             .map((q) => {
               const rec = res.answers[q.uid] || {};
               const ok = Boolean(rec.ok);
+              const isFlagged = Boolean(flaggedMap[q.uid]);
               let userAns = "(Kosong)";
               let keyAns = "";
               if (q.type === "mcq") {
@@ -1238,7 +1345,10 @@
                 <article class="ua-review-item ${ok ? "is-ok" : "is-bad"}">
                   <div class="ua-run-meta">
                     <span class="ua-badge">#${q.number} · ${esc(q.badge)}</span>
-                    <span class="ua-badge ${ok ? "is-ok" : "is-danger"}">${ok ? "✓ Benar" : "✕ Salah"}</span>
+                    <div class="ua-row">
+                      ${isFlagged ? `<span class="ua-badge is-warn">🚩 Ditandai Ragu</span>` : ""}
+                      <span class="ua-badge ${ok ? "is-ok" : "is-danger"}">${ok ? "✓ Benar" : "✕ Salah"}</span>
+                    </div>
                   </div>
                   ${q.category === "choukai" && Array.isArray(q.audioLines) ? `
                     <div class="ua-muted" style="background:var(--color-paper-muted); padding:8px; border-radius:9px;">
@@ -1334,6 +1444,7 @@
         state.session = draft;
         state.phase = "running";
         state.drawerOpen = false;
+        state.confirmFinishOpen = false;
         render();
         startSessionTimer();
       });
@@ -1637,15 +1748,83 @@
       });
     });
 
-    const btnFinish = document.getElementById("btnUaFinish");
-    if (btnFinish) btnFinish.addEventListener("click", () => finishSession("Selesai dikerjakan"));
-    const btnFinishEarly = document.getElementById("btnUaFinishEarly");
-    if (btnFinishEarly) {
-      btnFinishEarly.addEventListener("click", () => {
-        if (window.confirm("Kumpulkan jawaban sekarang dan lihat skor akhir?")) {
-          finishSession("Dikumpulkan peserta");
+    const btnFlag = document.getElementById("btnUaFlag");
+    if (btnFlag && !isDrill) {
+      btnFlag.addEventListener("click", () => {
+        if (!s.flagged || typeof s.flagged !== "object") s.flagged = {};
+        if (s.flagged[q.uid]) delete s.flagged[q.uid];
+        else s.flagged[q.uid] = true;
+        saveDraftNow();
+        render();
+      });
+    }
+
+    const drawerOverlay = document.getElementById("uaDrawerOverlay");
+    if (drawerOverlay) {
+      drawerOverlay.addEventListener("click", (ev) => {
+        if (ev.target === drawerOverlay) {
+          state.drawerOpen = false;
+          render();
         }
       });
+    }
+
+    const openFinishConfirm = () => {
+      state.drawerOpen = false;
+      state.confirmFinishOpen = true;
+      render();
+    };
+
+    const btnFinish = document.getElementById("btnUaFinish");
+    if (btnFinish) btnFinish.addEventListener("click", openFinishConfirm);
+    const btnFinishTop = document.getElementById("btnUaFinishTop");
+    if (btnFinishTop) btnFinishTop.addEventListener("click", openFinishConfirm);
+    const btnFinishDrawer = document.getElementById("btnUaFinishDrawer");
+    if (btnFinishDrawer) btnFinishDrawer.addEventListener("click", openFinishConfirm);
+
+    const confirmModal = document.getElementById("uaConfirmModal");
+    if (confirmModal) {
+      const summary = getSessionSummary(s);
+      confirmModal.addEventListener("click", (ev) => {
+        if (ev.target === confirmModal) {
+          state.confirmFinishOpen = false;
+          render();
+        }
+      });
+      const btnConfirmCancel = document.getElementById("btnUaConfirmCancel");
+      if (btnConfirmCancel) {
+        btnConfirmCancel.addEventListener("click", () => {
+          state.confirmFinishOpen = false;
+          render();
+        });
+      }
+      const btnConfirmOk = document.getElementById("btnUaConfirmOk");
+      if (btnConfirmOk) {
+        btnConfirmOk.addEventListener("click", () => {
+          state.confirmFinishOpen = false;
+          finishSession(s.step + 1 >= s.questions.length ? "Selesai dikerjakan" : "Dikumpulkan peserta");
+        });
+      }
+      const btnJumpEmpty = document.getElementById("btnUaConfirmJumpEmpty");
+      if (btnJumpEmpty && summary.firstUnansweredIdx >= 0) {
+        btnJumpEmpty.addEventListener("click", () => {
+          stopAudio();
+          state.confirmFinishOpen = false;
+          s.step = summary.firstUnansweredIdx;
+          saveDraftNow();
+          render();
+        });
+      }
+      const btnJumpFlag = document.getElementById("btnUaConfirmJumpFlag");
+      if (btnJumpFlag && summary.firstFlaggedIdx >= 0) {
+        btnJumpFlag.addEventListener("click", () => {
+          stopAudio();
+          state.confirmFinishOpen = false;
+          s.step = summary.firstFlaggedIdx;
+          saveDraftNow();
+          render();
+        });
+      }
     }
   }
 
@@ -1717,6 +1896,12 @@
       });
     }
 
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && state.confirmFinishOpen) {
+        state.confirmFinishOpen = false;
+        render();
+      }
+    });
     window.addEventListener("pagehide", saveDraftNow);
     render();
   }

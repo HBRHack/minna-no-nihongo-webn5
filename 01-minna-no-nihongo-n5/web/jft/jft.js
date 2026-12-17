@@ -710,6 +710,10 @@
     const secInfo = JFT_SECTION_BLUEPRINT.find((b) => b.section === state.activeSection) || JFT_SECTION_BLUEPRINT[0];
     const answeredInSec = secQs.filter((q) => Number.isInteger(state.answers[q.uid])).length;
     const unansweredInSec = secQs.length - answeredInSec;
+    const flaggedQsInSec = secQs.filter((q) => state.flagged && state.flagged.has(q.uid));
+    const flaggedInSec = flaggedQsInSec.length;
+    const firstUnansweredQ = secQs.find((q) => !Number.isInteger(state.answers[q.uid])) || null;
+    const firstFlaggedQ = flaggedQsInSec[0] || null;
     const clockCls = state.remainingSec <= 300 ? "is-danger" : state.remainingSec <= 600 ? "is-warn" : "";
     const pickedOpt = state.answers[activeQ.uid];
 
@@ -790,7 +794,7 @@
         <section class="jft-card" style="margin-bottom:0;">
           <div class="jft-top-actions" style="justify-content:space-between;">
             <span class="jft-pill is-accent">Seksi ${secInfo.section} (${esc(secInfo.jpTitle)}) · Soal ${activeIdxInSec + 1} / ${secQs.length}</span>
-            <button type="button" class="jft-btn ${state.flagged.has(activeQ.uid) ? "jft-btn-danger" : ""}" id="btnJftFlag">
+            <button type="button" class="jft-btn ${state.flagged.has(activeQ.uid) ? "jft-btn-warn" : ""}" id="btnJftFlag">
               ${state.flagged.has(activeQ.uid) ? "🚩 Ditandai Ragu" : "🏳️ Tandai Ragu-ragu"}
             </button>
           </div>
@@ -806,7 +810,7 @@
 
         <aside class="jft-card jft-nav-panel" style="margin-bottom:0;">
           <h3 style="margin-bottom:4px;">Peta Seksi ${state.activeSection}</h3>
-          <div class="jft-muted" style="font-size:12.5px;">Terjawab: <strong>${answeredInSec}/${secQs.length}</strong></div>
+          <div class="jft-muted" style="font-size:12.5px;">Terjawab: <strong>${answeredInSec}/${secQs.length}</strong> · 🚩 Ragu: <strong>${flaggedInSec}</strong></div>
           <div class="jft-num-grid">
             ${secQs.map((q, idx) => {
               const cls = [
@@ -821,25 +825,50 @@
 
           <p class="jft-muted" style="font-size:12px;">Seksi yang sudah dikunci tidak dapat dibuka kembali (aturan CAT).</p>
 
-          ${state.pendingLockConfirm ? `
-            <div class="jft-banner is-warn" style="font-size:12.5px; padding:10px 12px;">
-              ${unansweredInSec > 0
-                ? `Masih ada <strong>${unansweredInSec} soal</strong> belum dijawab di Seksi ${state.activeSection}.`
-                : `Semua soal Seksi ${state.activeSection} terjawab.`}
-              <div class="jft-actions" style="margin-top:8px;">
-                <button type="button" class="jft-btn jft-btn-ok" id="btnJftConfirmAdvance" style="width:100%;">
-                  ${isLastSection ? "Ya, Kumpulkan Sekarang" : `Ya, Kunci & Masuk Seksi ${state.activeSection + 1}`}
-                </button>
-                <button type="button" class="jft-btn" id="btnJftCancelAdvance" style="width:100%;">Batal</button>
-              </div>
-            </div>
-          ` : `
-            <button type="button" class="jft-btn ${isLastSection ? "jft-btn-ok" : "jft-btn-primary"}" id="btnJftAdvanceSection" style="width:100%;">
-              ${actionLabel}
-            </button>
-          `}
+          <button type="button" class="jft-btn ${isLastSection ? "jft-btn-ok" : "jft-btn-primary"}" id="btnJftAdvanceSection" style="width:100%;">
+            ${actionLabel}
+          </button>
         </aside>
       </div>
+
+      ${state.pendingLockConfirm ? `
+        <div class="jft-modal-overlay" id="jftConfirmModal" role="dialog" aria-modal="true" aria-labelledby="jftConfirmTitle">
+          <div class="jft-modal-dialog">
+            <span class="jft-pill is-warn">${isLastSection ? "KONFIRMASI SELESAI UJIAN JFT" : `KONFIRMASI KUNCI SEKSI ${state.activeSection}`}</span>
+            <h2 id="jftConfirmTitle" style="margin:8px 0 4px;">
+              ${isLastSection ? "Apakah kamu yakin ingin mengumpulkan Ujian JFT?" : `Kunci Seksi ${state.activeSection} &amp; lanjut ke Seksi ${state.activeSection + 1}?`}
+            </h2>
+            <p class="jft-muted" style="margin:0 0 12px;">Seksi yang sudah dikunci tidak dapat dibuka kembali (aturan CAT).</p>
+
+            <div class="jft-banner" style="margin:0 0 8px; padding:10px 12px;">
+              <strong>Terjawab di Seksi ${state.activeSection}:</strong> ${answeredInSec} / ${secQs.length} soal
+            </div>
+            ${unansweredInSec > 0 ? `
+              <div class="jft-banner is-warn" style="margin:0 0 8px; padding:10px 12px;">
+                ⚠️ Masih ada <strong>${unansweredInSec} soal</strong> belum dijawab di Seksi ${state.activeSection}.
+                ${firstUnansweredQ ? `<div style="margin-top:6px;"><button type="button" class="jft-btn" id="btnJftConfirmJumpEmpty" data-jump-uid="${esc(firstUnansweredQ.uid)}" style="padding:5px 10px; font-size:12px;">Cek Soal Kosong #${firstUnansweredQ.number}</button></div>` : ""}
+              </div>
+            ` : `
+              <div class="jft-banner is-ok" style="margin:0 0 8px; padding:10px 12px;">
+                ✓ Semua ${secQs.length} soal di Seksi ${state.activeSection} sudah terjawab.
+              </div>
+            `}
+            ${flaggedInSec > 0 ? `
+              <div class="jft-banner is-warn" style="margin:0 0 8px; padding:10px 12px;">
+                🚩 Masih ada <strong>${flaggedInSec} soal</strong> ditandai Ragu-ragu di Seksi ${state.activeSection}.
+                ${firstFlaggedQ ? `<div style="margin-top:6px;"><button type="button" class="jft-btn" id="btnJftConfirmJumpFlag" data-jump-uid="${esc(firstFlaggedQ.uid)}" style="padding:5px 10px; font-size:12px;">Cek Soal Ragu #${firstFlaggedQ.number}</button></div>` : ""}
+              </div>
+            ` : ""}
+
+            <div class="jft-modal-actions">
+              <button type="button" class="jft-btn" id="btnJftCancelAdvance">← Lanjut Kerjakan</button>
+              <button type="button" class="jft-btn jft-btn-ok" id="btnJftConfirmAdvance">
+                ${isLastSection ? "✓ Ya, Kumpulkan Sekarang" : `🔒 Ya, Kunci &amp; Masuk Seksi ${state.activeSection + 1}`}
+              </button>
+            </div>
+          </div>
+        </div>
+      ` : ""}
     `;
   }
 
@@ -849,9 +878,11 @@
     if (!res || !pack) return "";
     const sc = res.score;
     const allQs = pack.questions || [];
+    const flaggedQs = allQs.filter((q) => state.flagged && state.flagged.has(q.uid));
     const filteredQs = allQs.filter((q) => {
       const ok = Number.isInteger(state.answers[q.uid]) && state.answers[q.uid] === q.answer;
       if (state.reviewFilter === "wrong") return !ok;
+      if (state.reviewFilter === "flagged") return Boolean(state.flagged && state.flagged.has(q.uid));
       if (/^sec[1-4]$/.test(state.reviewFilter)) return q.section === Number(state.reviewFilter.slice(3));
       return true;
     });
@@ -900,6 +931,7 @@
             ${[
               ["all", "Semua"],
               ["wrong", `Salah Saja (${sc.totalQuestions - sc.totalCorrect})`],
+              ["flagged", `🚩 Ragu-ragu (${flaggedQs.length})`],
               ["sec1", "S1 Vocab"],
               ["sec2", "S2 Kaiwa"],
               ["sec3", "S3 Listening"],
@@ -913,11 +945,15 @@
         ${filteredQs.map((q) => {
           const picked = state.answers[q.uid];
           const isOk = Number.isInteger(picked) && picked === q.answer;
+          const isFlagged = Boolean(state.flagged && state.flagged.has(q.uid));
           return `
             <article class="jft-review-item ${isOk ? "is-ok" : "is-bad"}">
               <div class="jft-top-actions" style="justify-content:space-between; margin-bottom:6px;">
                 <span class="jft-pill">#${q.number} · ${esc(q.badge)}</span>
-                <span class="jft-pill ${isOk ? "is-ok" : ""}">${isOk ? "✓ Benar" : Number.isInteger(picked) ? `✕ Jawaban Anda: ${"ABCD"[picked]} · Kunci: ${"ABCD"[q.answer]}` : `⚠ Kosong · Kunci: ${"ABCD"[q.answer]}`}</span>
+                <div class="jft-top-actions">
+                  ${isFlagged ? `<span class="jft-pill is-warn">🚩 Ditandai Ragu</span>` : ""}
+                  <span class="jft-pill ${isOk ? "is-ok" : ""}">${isOk ? "✓ Benar" : Number.isInteger(picked) ? `✕ Jawaban Anda: ${"ABCD"[picked]} · Kunci: ${"ABCD"[q.answer]}` : `⚠ Kosong · Kunci: ${"ABCD"[q.answer]}`}</span>
+                </div>
               </div>
 
               ${q.section === 3 && q.situation ? `<div class="jft-muted" style="margin-bottom:6px;"><strong>Situasi:</strong> ${esc(q.situation)}</div>` : ""}
@@ -1234,6 +1270,34 @@
         render();
       });
     }
+
+    const jftModal = document.getElementById("jftConfirmModal");
+    if (jftModal) {
+      jftModal.addEventListener("click", (ev) => {
+        if (ev.target === jftModal) {
+          state.pendingLockConfirm = false;
+          render();
+        }
+      });
+      const btnJumpEmpty = document.getElementById("btnJftConfirmJumpEmpty");
+      if (btnJumpEmpty) {
+        btnJumpEmpty.addEventListener("click", () => {
+          const uid = btnJumpEmpty.getAttribute("data-jump-uid");
+          state.pendingLockConfirm = false;
+          if (uid) state.activeUid = uid;
+          render();
+        });
+      }
+      const btnJumpFlag = document.getElementById("btnJftConfirmJumpFlag");
+      if (btnJumpFlag) {
+        btnJumpFlag.addEventListener("click", () => {
+          const uid = btnJumpFlag.getAttribute("data-jump-uid");
+          state.pendingLockConfirm = false;
+          if (uid) state.activeUid = uid;
+          render();
+        });
+      }
+    }
   }
 
   function wireResultEvents() {
@@ -1288,6 +1352,13 @@
     if (themeBtn) {
       themeBtn.addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
     }
+
+    window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && state.phase === "exam" && state.pendingLockConfirm) {
+        state.pendingLockConfirm = false;
+        render();
+      }
+    });
 
     window.addEventListener("beforeunload", (ev) => {
       if (state.phase === "exam") {

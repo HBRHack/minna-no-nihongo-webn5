@@ -248,6 +248,18 @@ html, body {
   color: var(--color-accent);
 }
 
+.ua-chip.is-flagged-active {
+  background: var(--zone-amber-bg);
+  border-color: var(--zone-amber-border);
+  color: var(--zone-amber-fg);
+}
+
+.ua-top-finish-btn {
+  background: var(--zone-green-bg);
+  border-color: var(--zone-green-border);
+  color: var(--zone-green-fg);
+}
+
 .ua-btn {
   display: inline-flex;
   align-items: center;
@@ -639,6 +651,7 @@ rt {
 }
 
 .ua-num-cell {
+  position: relative;
   min-height: 36px;
   border-radius: 9px;
   border: 1px solid var(--color-border-strong);
@@ -659,6 +672,60 @@ rt {
   background: var(--zone-green-bg);
   border-color: var(--zone-green-border);
   color: var(--zone-green-fg);
+}
+
+.ua-num-cell.is-flagged {
+  background: var(--zone-amber-bg);
+  border-color: var(--zone-amber-border);
+  color: var(--zone-amber-fg);
+}
+
+.ua-num-cell.is-flagged::after {
+  content: "🚩";
+  position: absolute;
+  top: -5px;
+  right: -3px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.ua-drawer-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.ua-drawer-footer {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.ua-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(12, 16, 24, 0.72);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.ua-modal-dialog {
+  width: min(440px, 100%);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.ua-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
 }
 
 .ua-stat-grid {

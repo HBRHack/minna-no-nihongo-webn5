@@ -728,7 +728,8 @@
     finalSetup: initialPrefs.finalSetup,
     finalPhase: "setup", // 'setup' | 'running' | 'result'
     finalSession: null,
-    finalReviewFilter: "all" // 'all' | 'wrong' | 'correct'
+    finalConfirmOpen: false,
+    finalReviewFilter: "all" // 'all' | 'wrong' | 'correct' | 'flagged'
   };
 
   // ===== URL ROUTING (hash) =====
@@ -8164,6 +8165,7 @@
     state.activeTab = "kuis";
     state.finalPhase = "setup";
     state.finalSession = null;
+    state.finalConfirmOpen = false;
     state.finalReviewFilter = "all";
     updateCheatButtonLabel();
     renderSidebar();
@@ -8594,10 +8596,12 @@
       isWrongRetry: !!cfg.isWrongRetry,
       step: 0,
       answers: {}, // { [q.id]: { selectedOption, inputValue, ok, timedOut } }
+      flagged: {}, // { [q.id]: true } (Simulasi Akhir)
       finishReason: "manual",
       savedToProfile: false
     };
     state.finalPhase = "running";
+    state.finalConfirmOpen = false;
     state.finalReviewFilter = "all";
     renderFinalExamView();
     startFinalTimer();
@@ -8738,11 +8742,46 @@
     }
   }
 
+  function isFinalQuestionAnswered(item, rec) {
+    if (!item || !rec) return false;
+    if (item.type === "mcq") return rec.selectedOption !== null && rec.selectedOption !== undefined;
+    return norm(rec.inputValue || "") !== "" || Boolean(rec.timedOut);
+  }
+
+  function getFinalExamStatusSummary(s) {
+    const questions = Array.isArray(s && s.questions) ? s.questions : [];
+    const total = questions.length;
+    const answers = (s && s.answers) || {};
+    const flagged = (s && s.flagged) || {};
+    let answeredCount = 0;
+    let flaggedCount = 0;
+    let firstUnansweredIdx = -1;
+    let firstFlaggedIdx = -1;
+    questions.forEach((item, idx) => {
+      const answered = isFinalQuestionAnswered(item, answers[item.id]);
+      if (answered) answeredCount += 1;
+      else if (firstUnansweredIdx < 0) firstUnansweredIdx = idx;
+      if (flagged[item.id]) {
+        flaggedCount += 1;
+        if (firstFlaggedIdx < 0) firstFlaggedIdx = idx;
+      }
+    });
+    return {
+      total,
+      answeredCount,
+      unansweredCount: Math.max(0, total - answeredCount),
+      flaggedCount,
+      firstUnansweredIdx,
+      firstFlaggedIdx
+    };
+  }
+
   function nextFinalQ() {
     const s = state.finalSession;
     if (!isFinalExamActive() || !s) return;
     if (s.step + 1 >= s.questions.length) {
-      finishFinalExam("manual");
+      state.finalConfirmOpen = true;
+      renderFinalExamRunning();
       return;
     }
     s.step += 1;
@@ -8755,6 +8794,7 @@
 
   function finishFinalExam(reason) {
     clearFinalTimer();
+    state.finalConfirmOpen = false;
     const s = state.finalSession;
     if (!s) return;
     s.finishReason = reason || "manual";
@@ -8788,20 +8828,18 @@
     const body = document.getElementById("chapterBody");
     const s = state.finalSession;
     if (!body || !s) return;
+    if (!s.flagged || typeof s.flagged !== "object") s.flagged = {};
     const total = s.questions.length;
     const q = s.questions[s.step];
     const rec = s.answers[q.id] || null;
     const isDrill = s.correctionMode === "drill";
     const locked = isDrill && !!rec;
 
-    const answeredCount = s.questions.filter((item) => {
-      const a = s.answers[item.id];
-      if (!a) return false;
-      if (item.type === "mcq") return a.selectedOption !== null && a.selectedOption !== undefined;
-      return norm(a.inputValue || "") !== "" || a.timedOut;
-    }).length;
+    const summary = getFinalExamStatusSummary(s);
+    const { answeredCount, unansweredCount, flaggedCount, firstUnansweredIdx, firstFlaggedIdx } = summary;
     const correctSoFar = s.questions.filter((item) => s.answers[item.id] && s.answers[item.id].ok).length;
     const pctBar = Math.round(((s.step + (locked ? 1 : 0)) / total) * 100);
+    const isFlaggedCurrent = !isDrill && Boolean(s.flagged[q.id]);
 
     const timerUrgent = s.timerMode === "per_q"
       ? s.timeLeftSec <= 10
@@ -8812,13 +8850,26 @@
       ? `<span class="final-timer-pill" id="finalTimerPill">⏱ <span id="finalTimerValue">${formatCountdown(s.elapsedSec)}</span> · Santai</span>`
       : `<span class="final-timer-pill ${timerUrgent ? "is-urgent" : ""}" id="finalTimerPill">⏱ <span id="finalTimerValue">${formatCountdown(s.timeLeftSec)}</span>${s.timerMode === "per_q" ? " / soal" : ""}</span>`;
 
+    const nextFlaggedIdx = !isDrill
+      ? s.questions.findIndex((item, idx) => idx > s.step && s.flagged[item.id])
+      : -1;
+    const targetNextFlagIdx = nextFlaggedIdx >= 0 ? nextFlaggedIdx : firstFlaggedIdx;
+
     const simStripHtml = !isDrill && s.timerMode !== "per_q" ? `
       <div class="sim-nav-strip" aria-label="Navigasi nomor soal">
-        ${s.questions.map((item, idx) => {
-          const a = s.answers[item.id];
-          const isAns = a && (item.type === "mcq" ? a.selectedOption !== null && a.selectedOption !== undefined : norm(a.inputValue || "") !== "");
-          return `<button type="button" class="sim-num-btn ${isAns ? "is-answered" : ""} ${idx === s.step ? "is-current" : ""}" data-sim-jump="${idx}">${idx + 1}</button>`;
-        }).join("")}
+        <div class="sim-nav-legend">
+          <span class="zone-pill zone-green">✓ Terjawab: ${answeredCount}/${total}</span>
+          <span class="zone-pill ${flaggedCount > 0 ? "zone-amber" : "zone-neutral"}">🚩 Ragu-ragu: ${flaggedCount}</span>
+          <span class="zone-pill zone-neutral">Belum: ${unansweredCount}</span>
+          ${flaggedCount > 0 && targetNextFlagIdx >= 0 ? `<button type="button" class="link-btn" id="btnJumpNextFlagged">🚩 Lompat ke Ragu #${targetNextFlagIdx + 1}</button>` : ""}
+        </div>
+        <div class="sim-nav-nums">
+          ${s.questions.map((item, idx) => {
+            const isAns = isFinalQuestionAnswered(item, s.answers[item.id]);
+            const isFlag = Boolean(s.flagged[item.id]);
+            return `<button type="button" class="sim-num-btn ${isAns ? "is-answered" : ""} ${isFlag ? "is-flagged" : ""} ${idx === s.step ? "is-current" : ""}" data-sim-jump="${idx}" title="${isFlag ? "Ditandai Ragu-ragu" : isAns ? "Sudah dijawab" : "Belum dijawab"}">${idx + 1}</button>`;
+          }).join("")}
+        </div>
       </div>
     ` : "";
 
@@ -8878,16 +8929,40 @@
     }
 
     const navRightHtml = isDrill
-      ? (rec ? `<button type="button" class="btn-primary" id="btnFinalNext">${s.step + 1 < total ? "Soal Berikutnya →" : "Lihat Hasil →"}</button>` : "")
+      ? (rec ? `<button type="button" class="btn-primary" id="btnFinalNext">${s.step + 1 < total ? "Soal Berikutnya →" : "✓ Selesai & Lihat Skor"}</button>` : "")
       : `
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           ${s.timerMode !== "per_q" && s.step > 0 ? `<button type="button" class="btn-secondary" id="btnFinalPrev">← Sebelumnya</button>` : ""}
           ${s.step + 1 < total
             ? `<button type="button" class="btn-secondary" id="btnFinalNext">Berikutnya →</button>`
-            : ""}
-          <button type="button" class="btn-primary" id="btnSubmitAllFinal">✓ Kumpulkan &amp; Koreksi (${answeredCount}/${total})</button>
+            : `<button type="button" class="btn-primary" id="btnFinalLastFinish">✓ Selesai &amp; Lihat Skor</button>`}
         </div>
       `;
+
+    const confirmModalHtml = state.finalConfirmOpen ? `
+      <div class="exam-confirm-overlay" id="finalConfirmModal" role="dialog" aria-modal="true" aria-labelledby="finalConfirmTitle">
+        <div class="exam-confirm-dialog">
+          <div class="exam-confirm-head">
+            <span class="zone-pill zone-amber">KONFIRMASI SELESAI UJIAN</span>
+            <h2 id="finalConfirmTitle" style="margin:8px 0 4px; font-size:18px;">Apakah kamu yakin ingin menyelesaikan ujian?</h2>
+            <p style="margin:0; font-size:13px; color:var(--color-ink-muted);">Periksa kembali status pengerjaan sebelum skor dikunci &amp; ditampilkan.</p>
+          </div>
+          <div class="exam-confirm-summary">
+            <div class="exam-confirm-stat"><strong>Terjawab:</strong> ${answeredCount} / ${total} soal</div>
+            ${unansweredCount > 0
+              ? `<div class="exam-confirm-warn">⚠️ Masih ada <strong>${unansweredCount} soal</strong> yang belum dijawab.${!isDrill && s.timerMode !== "per_q" && firstUnansweredIdx >= 0 ? ` <button type="button" class="link-btn" id="btnFinalConfirmJumpEmpty">Cek Soal Kosong #${firstUnansweredIdx + 1}</button>` : ""}</div>`
+              : `<div class="exam-confirm-ok">✓ Semua ${total} soal sudah terjawab.</div>`}
+            ${!isDrill && flaggedCount > 0
+              ? `<div class="exam-confirm-warn is-flag">🚩 Masih ada <strong>${flaggedCount} soal</strong> ditandai Ragu-ragu.${s.timerMode !== "per_q" && firstFlaggedIdx >= 0 ? ` <button type="button" class="link-btn" id="btnFinalConfirmJumpFlag">Cek Soal Ragu #${firstFlaggedIdx + 1}</button>` : ""}</div>`
+              : ""}
+          </div>
+          <div class="exam-confirm-actions">
+            <button type="button" class="btn-secondary" id="btnFinalConfirmCancel">← Lanjut Kerjakan</button>
+            <button type="button" class="btn-primary" id="btnFinalConfirmOk">✓ Ya, Selesai &amp; Lihat Skor</button>
+          </div>
+        </div>
+      </div>
+    ` : "";
 
     body.innerHTML = `
       <div class="quiz-shell">
@@ -8898,7 +8973,8 @@
               ${isDrill ? "⚡ Langsung Koreksi (Drill)" : "📝 Simulasi Ujian (Koreksi di Akhir)"} · ${s.selectedBabs.length} Bab
             </span>
           </div>
-          <div class="quiz-filter-btns">
+          <div class="quiz-filter-btns" style="gap:10px;">
+            ${!isDrill ? `<button type="button" class="pill-btn chip-green" id="btnSubmitAllFinal" title="Kumpulkan ujian dari bar atas (jauh dari tombol lanjut)">✓ Selesai / Kumpulkan (${answeredCount}/${total})</button>` : ""}
             <button type="button" class="pill-btn chip-red final-exit-btn" id="btnExitFinalExam">✕ Keluar Tes</button>
           </div>
         </div>
@@ -8908,7 +8984,7 @@
 
         <div class="quiz-progress-head">
           <span>Soal ${s.step + 1} dari ${total} ${q.bab ? `(Bab ${q.bab})` : ""}</span>
-          <span>${isDrill ? `Benar sejauh ini: <strong>${correctSoFar} / ${answeredCount}</strong>` : `Terjawab: <strong>${answeredCount} / ${total}</strong>`}</span>
+          <span>${isDrill ? `Benar sejauh ini: <strong>${correctSoFar} / ${answeredCount}</strong>` : `Terjawab: <strong>${answeredCount} / ${total}</strong>${flaggedCount > 0 ? ` · <span style="color:var(--zone-amber-fg); font-weight:700;">🚩 ${flaggedCount} Ragu</span>` : ""}`}</span>
         </div>
         <div class="progress-track" style="margin-bottom: 16px;">
           <div class="progress-fill" style="width: ${pctBar}%"></div>
@@ -8918,6 +8994,7 @@
           <div class="quiz-tag-row">
             <span class="quiz-type-badge">${formatJpHtml(q.badge || `Bab ${q.bab || ""}`)}</span>
             ${s.isWrongRetry ? `<span class="zone-pill zone-amber">🔁 Diulang dari daftar salah</span>` : ""}
+            ${!isDrill ? `<button type="button" class="pill-btn ${isFlaggedCurrent ? "chip-amber is-flagged" : ""}" id="btnFinalFlag">${isFlaggedCurrent ? "🚩 Ditandai Ragu" : "🏳️ Tandai Ragu-ragu"}</button>` : ""}
             <button type="button" class="link-btn" id="btnPeekCheat">${q.bab ? `Intip Rumus Cepat Bab ${q.bab}` : "Intip Master Rumus Cepat"}</button>
           </div>
 
@@ -8942,16 +9019,34 @@
           ` : ""}
 
           <div class="quiz-nav-row">
-            <span class="kbd-hint">${q.type === "mcq" ? (isDrill ? "Pintasan: angka 1–4 pilih · Enter lanjut" : "Pilih jawaban lalu lanjut atau kumpulkan") : "Ketik Hiragana atau Romaji"}</span>
+            <span class="kbd-hint">${q.type === "mcq" ? (isDrill ? "Pintasan: angka 1–4 pilih · Enter lanjut" : "Pilih jawaban lalu lanjut · Selesai ada di kanan atas") : "Ketik Hiragana atau Romaji"}</span>
             ${navRightHtml}
           </div>
         </div>
       </div>
+      ${confirmModalHtml}
     `;
 
     document.getElementById("btnExitFinalExam").addEventListener("click", () => {
       guardFinalExamExit(() => openFinalExam());
     });
+
+    const btnFlag = document.getElementById("btnFinalFlag");
+    if (btnFlag && !isDrill) {
+      btnFlag.addEventListener("click", () => {
+        if (s.flagged[q.id]) delete s.flagged[q.id];
+        else s.flagged[q.id] = true;
+        renderFinalExamRunning();
+      });
+    }
+
+    const btnJumpFlagTop = document.getElementById("btnJumpNextFlagged");
+    if (btnJumpFlagTop && targetNextFlagIdx >= 0) {
+      btnJumpFlagTop.addEventListener("click", () => {
+        s.step = targetNextFlagIdx;
+        renderFinalExamRunning();
+      });
+    }
 
     document.getElementById("btnPeekCheat").addEventListener("click", () => {
       if (q.bab) openCheatModalForChapter(q.bab);
@@ -8973,12 +9068,8 @@
           s.answers[q.id] = { selectedOption: null, inputValue: val, ok, timedOut: false };
           const submitBtn = document.getElementById("btnSubmitAllFinal");
           if (submitBtn) {
-            const cnt = s.questions.filter((item) => {
-              const a = s.answers[item.id];
-              if (!a) return false;
-              return item.type === "mcq" ? a.selectedOption !== null && a.selectedOption !== undefined : norm(a.inputValue || "") !== "";
-            }).length;
-            submitBtn.textContent = `✓ Kumpulkan & Koreksi (${cnt}/${total})`;
+            const cnt = s.questions.filter((item) => isFinalQuestionAnswered(item, s.answers[item.id])).length;
+            submitBtn.textContent = `✓ Selesai / Kumpulkan (${cnt}/${total})`;
           }
         });
       }
@@ -9010,7 +9101,52 @@
     if (nextBtn) nextBtn.addEventListener("click", () => nextFinalQ());
 
     const submitAllBtn = document.getElementById("btnSubmitAllFinal");
-    if (submitAllBtn) submitAllBtn.addEventListener("click", () => finishFinalExam("manual"));
+    if (submitAllBtn) submitAllBtn.addEventListener("click", () => {
+      state.finalConfirmOpen = true;
+      renderFinalExamRunning();
+    });
+
+    const lastFinishBtn = document.getElementById("btnFinalLastFinish");
+    if (lastFinishBtn) lastFinishBtn.addEventListener("click", () => {
+      state.finalConfirmOpen = true;
+      renderFinalExamRunning();
+    });
+
+    const confirmOverlay = document.getElementById("finalConfirmModal");
+    if (confirmOverlay) {
+      confirmOverlay.addEventListener("click", (e) => {
+        if (e.target === confirmOverlay) {
+          state.finalConfirmOpen = false;
+          renderFinalExamRunning();
+        }
+      });
+      const btnCancel = document.getElementById("btnFinalConfirmCancel");
+      if (btnCancel) btnCancel.addEventListener("click", () => {
+        state.finalConfirmOpen = false;
+        renderFinalExamRunning();
+      });
+      const btnOk = document.getElementById("btnFinalConfirmOk");
+      if (btnOk) btnOk.addEventListener("click", () => {
+        state.finalConfirmOpen = false;
+        finishFinalExam("manual");
+      });
+      const btnJumpEmpty = document.getElementById("btnFinalConfirmJumpEmpty");
+      if (btnJumpEmpty && firstUnansweredIdx >= 0) {
+        btnJumpEmpty.addEventListener("click", () => {
+          state.finalConfirmOpen = false;
+          s.step = firstUnansweredIdx;
+          renderFinalExamRunning();
+        });
+      }
+      const btnJumpFlag = document.getElementById("btnFinalConfirmJumpFlag");
+      if (btnJumpFlag && firstFlaggedIdx >= 0) {
+        btnJumpFlag.addEventListener("click", () => {
+          state.finalConfirmOpen = false;
+          s.step = firstFlaggedIdx;
+          renderFinalExamRunning();
+        });
+      }
+    }
   }
 
   function renderFinalExamResult() {
@@ -9030,11 +9166,18 @@
       : `Skor ${pct}% (${correctCount}/${total}). Periksa pembahasan di bawah atau ulangi khusus soal yang masih meleset.`;
 
     const filter = state.finalReviewFilter || "all";
+    const flaggedMap = (s.flagged && typeof s.flagged === "object") ? s.flagged : {};
+    const flaggedQuestions = s.questions.filter((q) => Boolean(flaggedMap[q.id]));
     const reviewItems = s.questions
-      .map((q, idx) => ({ q, idx, rec: s.answers[q.id] || { ok: false } }))
-      .filter(({ rec }) => (filter === "wrong" ? !rec.ok : filter === "correct" ? rec.ok : true));
+      .map((q, idx) => ({ q, idx, rec: s.answers[q.id] || { ok: false }, isFlagged: Boolean(flaggedMap[q.id]) }))
+      .filter(({ rec, isFlagged }) => (
+        filter === "wrong" ? !rec.ok
+        : filter === "correct" ? rec.ok
+        : filter === "flagged" ? isFlagged
+        : true
+      ));
 
-    const reviewHtml = reviewItems.map(({ q, idx, rec }) => {
+    const reviewHtml = reviewItems.map(({ q, idx, rec, isFlagged }) => {
       let userAnsText = "(Tidak dijawab)";
       let correctAnsText = "";
       if (q.type === "mcq") {
@@ -9051,7 +9194,10 @@
         <article class="final-review-item ${rec.ok ? "is-correct" : "is-wrong"}">
           <div class="final-review-meta">
             <span><strong>No. ${idx + 1}</strong> · ${q.bab ? `Bab ${q.bab}` : "Lintas Bab"} · ${formatJpHtml(q.badge || "")}</span>
-            <span class="zone-pill ${rec.ok ? "zone-green" : "zone-red"}">${rec.ok ? "✓ Benar" : rec.timedOut ? "⏱ Waktu Habis" : "✕ Salah"}</span>
+            <span style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${isFlagged ? `<span class="zone-pill zone-amber">🚩 Ditandai Ragu</span>` : ""}
+              <span class="zone-pill ${rec.ok ? "zone-green" : "zone-red"}">${rec.ok ? "✓ Benar" : rec.timedOut ? "⏱ Waktu Habis" : "✕ Salah"}</span>
+            </span>
           </div>
           <div class="final-review-prompt">${formatPromptHtml(q.prompt)}</div>
           <div class="final-review-ans">
@@ -9095,6 +9241,7 @@
             <button type="button" class="filter-chip ${filter === "all" ? "is-active" : ""}" data-rev-filter="all">Semua (${total})</button>
             <button type="button" class="filter-chip chip-red ${filter === "wrong" ? "is-active" : ""}" data-rev-filter="wrong">Salah (${wrongQuestions.length})</button>
             <button type="button" class="filter-chip chip-green ${filter === "correct" ? "is-active" : ""}" data-rev-filter="correct">Benar (${correctCount})</button>
+            ${s.correctionMode !== "drill" || flaggedQuestions.length > 0 ? `<button type="button" class="filter-chip chip-amber ${filter === "flagged" ? "is-active" : ""}" data-rev-filter="flagged">🚩 Ragu-ragu (${flaggedQuestions.length})</button>` : ""}
           </div>
         </div>
 
@@ -11220,6 +11367,11 @@
     // Keyboard shortcuts
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
+        if (state.finalConfirmOpen && isFinalExamActive()) {
+          state.finalConfirmOpen = false;
+          renderFinalExamRunning();
+          return;
+        }
         closeExitExamModal();
         closeCheatModal();
         closeProfileModal();
@@ -11227,7 +11379,7 @@
         return;
       }
       const exitModalEl = document.getElementById("exitExamModal");
-      if ((exitModalEl && !exitModalEl.hidden) || !document.getElementById("cheatModal").hidden || !document.getElementById("profileModal").hidden) return;
+      if ((exitModalEl && !exitModalEl.hidden) || state.finalConfirmOpen || !document.getElementById("cheatModal").hidden || !document.getElementById("profileModal").hidden) return;
       const tag = (e.target && e.target.tagName || "").toLowerCase();
       if (tag === "input" || tag === "select" || tag === "textarea") return;
 
@@ -11352,7 +11504,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261214-v65").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261214-v66").catch(() => {});
       });
     }
   }

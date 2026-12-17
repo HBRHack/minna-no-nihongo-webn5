@@ -234,6 +234,7 @@ check("Audio Gate kondisional, Listening 2x (Simulasi) vs Bebas (Drill), Input G
     questions: sampleQs,
     step: 1,
     answers: { q1: { ok: true } },
+    flagged: { q2: true },
     elapsedSec: 135,
     timeLeftSec: 1200,
     timerMode: "total_60",
@@ -244,12 +245,39 @@ check("Audio Gate kondisional, Listening 2x (Simulasi) vs Bebas (Drill), Input G
   });
   const parsed = ENGINE.deserializeDraft(json);
   assert.equal(parsed.step, 1);
+  assert.deepEqual(JSON.parse(JSON.stringify(parsed.flagged)), { q2: true });
   assert.equal(parsed.elapsedSec, 135);
   assert.equal(parsed.timeLeftSec, 1200);
   assert.equal(parsed.timerMode, "total_min");
   assert.equal(parsed.totalMinutes, 45);
   assert.equal(parsed.correctionMode, "end");
   assert.equal(ENGINE.deserializeDraft("bad-json"), null);
+});
+
+check("v66: Peletakan aman tombol Selesai, Modal Konfirmasi, & dukungan 🚩 Ragu-ragu di PC + HP", () => {
+  const uaCode = fs.readFileSync(new URL("../web/mobile/ujian-akhir/ujian-akhir.js", import.meta.url), "utf8");
+  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+
+  // HP: tidak ada lagi tombol Kumpulkan menempel di sebelah Lanjut, pindah ke top card + drawer + modal
+  assert.doesNotMatch(uaCode, /btnUaFinishEarly/);
+  assert.doesNotMatch(uaCode, /window\.confirm\("Kumpulkan/);
+  assert.match(uaCode, /id="btnUaFinishTop"/);
+  assert.match(uaCode, /id="btnUaFinishDrawer"/);
+  assert.match(uaCode, /id="btnUaFlag"/);
+  assert.match(uaCode, /id="uaConfirmModal"/);
+  assert.match(uaCode, /data-ua-rfilter="flagged"/);
+
+  // PC: #btnSubmitAllFinal ada di topbar quiz-mode-bar, bukan di dalam navRightHtml, plus modal + flag
+  const navStart = appCode.indexOf("const navRightHtml = isDrill");
+  const navEnd = appCode.indexOf("const confirmModalHtml =", navStart);
+  assert.ok(navStart > 0 && navEnd > navStart);
+  const navSlice = appCode.slice(navStart, navEnd);
+  assert.doesNotMatch(navSlice, /btnSubmitAllFinal/);
+  assert.match(appCode, /quiz-filter-btns[\s\S]{0,220}id="btnSubmitAllFinal"/);
+  assert.match(appCode, /function nextFinalQ\(\)[\s\S]{0,200}state\.finalConfirmOpen = true/);
+  assert.match(appCode, /id="btnFinalFlag"/);
+  assert.match(appCode, /id="finalConfirmModal"/);
+  assert.match(appCode, /data-rev-filter="flagged"/);
 });
 
 check("v65: Custom timer total_min (1-180m), migrasi total_60 -> total_min, & formatExamDurationLabel", () => {
