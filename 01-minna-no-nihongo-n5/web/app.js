@@ -1,4 +1,4 @@
-/* Studio Lengkap Minna no Nihongo I (Bab 1 – 25) + Kana + 11 Referensi + Audio + Multi-Profil localStorage
+/* Studio Lengkap Minna no Nihongo I (Bab 1 – 25) + Kana + 21 Referensi + Audio + Multi-Profil localStorage
  * - Menggabungkan Bab 17 ASLI (bab-17.js) secara utuh tanpa membuat ulang
  * - Penyimpanan lokal penuh per perangkat & per profil (Bab 1–25, Kana, Referensi, Tes Akhir, Wrong Bank, Preferensi Audio/Romaji)
  * - Mode Teman/Pemula (0% bersih) vs Mode Diagnostik Tes Lama (47/100)
@@ -76,6 +76,9 @@
     recordKanaWriteProgress,
     summarizeKanaProgress,
     getKanaWriterItems,
+    isKanaTownInputMatch,
+    evaluateMasteryRetry,
+    isN5KanjiQuizInputCorrect,
     buildKanaTownQuestion,
     buildMensetsuQuizDeck,
     sanitizeLoopTarget,
@@ -541,6 +544,12 @@
     townGoal: "loop", // 'loop' | 'test'
     townLoopTarget: 1, // 0 = Infinite, 1..20 = custom loop count
     townMode: "kana2rom", // 'kana2rom' | 'rom2kana' | 'pair' | 'audio'
+    townAnswerFormat: "mcq", // 'mcq' | 'input' | 'mix'
+    townRetryWrong: true,
+    townRetryMap: {},
+    townWrongItems: [],
+    townLastRetryMsg: "",
+    townGraduatedCount: 0,
     townDeck: [],
     townIdx: 0,
     townInput: "",
@@ -592,11 +601,23 @@
     kanjiSelectedChars: [],
     kanjiQuizScope: "core", // 'core' | 'extra' | 'all' | 'custom'
     kanjiQuizBabFilter: "all", // 'all' | '1'..'25'
+    kanjiQuizDistractorMode: "pool_first", // 'pool_first' | 'catalog'
+    kanjiQuizFormat: "mcq", // 'mcq' | 'input' | 'mix'
+    kanjiQuizRetryWrong: true,
     kanjiQuizType: "mix", // 'read' | 'meaning' | 'jukugo' | 'mix'
     kanjiQuizCount: "10", // '10' | '20' | 'all'
     kanjiQuizDeck: [],
     kanjiQuizIdx: 0,
     kanjiQuizPicked: null,
+    kanjiQuizInput: "",
+    kanjiQuizAnswered: false,
+    kanjiQuizLastOk: false,
+    kanjiQuizRetryMap: {},
+    kanjiQuizWrongItems: [],
+    kanjiQuizInitialTotal: 0,
+    kanjiQuizFirstTryCorrect: 0,
+    kanjiQuizLastRetryMsg: "",
+    kanjiQuizGraduatedCount: 0,
     kanjiQuizCorrect: 0,
     kanjiQuizActive: false,
     dokkaiHideId: true,
@@ -674,6 +695,7 @@
     kotobaSearch: "",
     // Referensi state
     selectedRefId: (REFERENCES[0] && REFERENCES[0].id) || "warna",
+    refGroupFilter: "all",
     refTab: "materi",
     flashcardMode: false,
     converterVal: 3800,
@@ -701,6 +723,7 @@
     kaiwaQuizLabel: "",
     kaiwaQuizScopeKey: "",
     // Mensetsu 33, Fondasi, & Statistik
+    fondasiCategory: "dasar",
     mensetsuCat: "all",
     mensetsuOnlyRed: false,
     mensetsuSearch: "",
@@ -4135,10 +4158,11 @@
     });
   }
 
-  function prepareTownDeck(districts, mode) {
+  function prepareTownDeck(districts, mode, overridePool) {
     const custom = buildCustomTownPool(districts || [], state.townSelectedPosIds, state.townSelectedChars);
+    const basePool = Array.isArray(overridePool) && overridePool.length > 0 ? overridePool : custom.pool;
     const effectiveLoop = state.townGoal === "test" ? 1 : sanitizeLoopTarget(state.townLoopTarget);
-    state.townDeck = buildLoopedDeck(custom.pool, effectiveLoop);
+    state.townDeck = buildLoopedDeck(basePool, effectiveLoop);
     state.townIdx = 0;
     state.townInput = "";
     state.townAnswered = false;
@@ -4148,6 +4172,10 @@
     state.townStreak = 0;
     state.townFinishedManually = false;
     state.townPicked = null;
+    state.townRetryMap = {};
+    state.townWrongItems = [];
+    state.townLastRetryMsg = "";
+    state.townGraduatedCount = 0;
     if (mode) state.townMode = mode;
     state.townMcqOpts = [];
   }
@@ -4187,8 +4215,16 @@
     const isFinished = state.townFinishedManually || (!isInf && totalDeck > 0 && state.townIdx >= totalDeck);
     const curItem = !isFinished && totalDeck > 0 ? state.townDeck[state.townIdx] : null;
     const activeDist = (curItem && districts.find((d) => d.id === curItem._distId)) || customInfo.selectedDistricts[0] || districts[0];
-    const qObj = curItem ? buildKanaTownQuestion(activeDist, curItem, state.townMode, districts) : null;
-    if (qObj && (!state.townMcqOpts.length || !state.townMcqOpts.includes(qObj.answerVal))) state.townMcqOpts = qObj.options;
+    const qObj = curItem
+      ? buildKanaTownQuestion(activeDist, curItem, state.townMode, districts, {
+          selectedPool: customInfo.pool,
+          answerFormat: state.townAnswerFormat,
+          itemIdx: state.townIdx
+        })
+      : null;
+    if (qObj && qObj.showMcq && (!state.townMcqOpts.length || !state.townMcqOpts.includes(qObj.answerVal))) {
+      state.townMcqOpts = qObj.options;
+    }
 
     const savedPos = prof.kanaProgress.townPos || {};
     const selPosSet = new Set(state.townSelectedPosIds);
@@ -4224,12 +4260,23 @@
           <button type="button" class="filter-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-tgoal="loop">🔁 Mode Hafalan (Loop)</button>
           <button type="button" class="filter-chip ${state.townGoal === "test" ? "is-active" : ""}" data-tgoal="test">📝 Mode Testing (Ujian 1×)</button>
           ${state.townGoal === "loop" ? `
+            <button type="button" class="filter-chip ${state.townRetryWrong ? "chip-amber is-active" : ""}" id="btnTownRetryToggle" title="Huruf yang salah akan diulang sampai 2× benar beruntun">
+              🔁 Ulangi Salah (2× Benar): ${state.townRetryWrong ? "ON" : "OFF"}
+            </button>
             <span style="font-size:12.5px; color:var(--color-ink-muted); margin-left:6px;">Loop:</span>
             ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️ Infinite"]].map(([lv, lbl]) => `
               <button type="button" class="filter-chip ${activeLoopVal === lv ? "is-active" : ""}" data-tloop="${lv}">${esc(lbl)}</button>
             `).join("")}
             <input type="number" min="1" max="20" id="townLoopInput" class="loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" title="Atur jumlah putaran bebas (1–20)" />
           ` : `<span class="zone-pill zone-amber">Setiap huruf diuji tepat 1× tanpa pengulangan</span>`}
+        </div>
+        <div class="loop-bar" style="margin-top:6px;">
+          <span style="font-size:12.5px; font-weight:700;">Format Jawab:</span>
+          ${[["mcq","🔤 ABCD"],["input","⌨️ Isian Murni"],["mix","🔀 Campur"]].map(([fk, fl]) => `
+            <button type="button" class="filter-chip ${state.townAnswerFormat === fk ? "is-active" : ""}" data-tformat="${fk}">${esc(fl)}</button>
+          `).join("")}
+          <span class="zone-pill zone-green">🎯 Opsi ketat dari ${customInfo.pool.length} huruf terpilih</span>
+          ${customInfo.pool.length === 1 ? `<span class="zone-pill zone-amber">1 huruf → otomatis Isian Murni</span>` : ""}
         </div>
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
@@ -4281,34 +4328,35 @@
           ${isFinished ? `
             <div style="text-align:center; padding:18px 10px;">
               <div style="font-size:42px; font-weight:800; color:var(--color-accent);">${pctDone}%</div>
-              <p style="margin:8px 0 16px;">Selesai! <strong>${state.townCorrect}/${state.townTotalAnswered}</strong> jawaban tepat (${state.townGoal === "loop" ? "Mode Hafalan Loop" : "Mode Testing Resmi"}).</p>
+              <p style="margin:8px 0 16px;">Selesai! <strong>${state.townCorrect}/${state.townTotalAnswered}</strong> jawaban tepat (${state.townGoal === "loop" ? "Mode Hafalan Loop" : "Mode Testing Resmi"})${state.townGraduatedCount > 0 ? ` · <strong>${state.townGraduatedCount}</strong> huruf yang sempat salah berhasil matang!` : ""}.</p>
               <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+                ${state.townWrongItems.length > 0 ? `<button type="button" class="btn-primary" id="btnTownRetryWrong">🔁 Latih Ulang ${state.townWrongItems.length} Huruf Salah</button>` : ""}
                 <button type="button" class="btn-secondary" id="btnTownRestart">↻ Ulangi Sesi Ini</button>
-                <button type="button" class="btn-primary" id="btnTownNextPos">Pos Berikutnya →</button>
+                <button type="button" class="btn-secondary" id="btnTownNextPos">Pos Berikutnya →</button>
               </div>
             </div>
           ` : qObj ? `
             <div style="text-align:center; padding:14px 10px; background:var(--color-paper); border-radius:14px; border:1px solid var(--color-border);">
-              ${curItem._loopRound && activeLoopVal > 1 ? `<div class="zone-pill zone-neutral" style="margin-bottom:6px;">Putaran ke-${curItem._loopRound}/${activeLoopVal} ${curItem._requeued ? "· 🔁 Ulangi Salah" : ""}</div>` : curItem._requeued ? `<div class="zone-pill zone-amber" style="margin-bottom:6px;">🔁 Ulangi Yang Salah</div>` : ""}
+              ${curItem._retryConfirm ? `<div class="zone-pill zone-green" style="margin-bottom:6px;">🔁 Konfirmasi Matang (2/2 Benar Beruntun)</div>` : curItem._requeued ? `<div class="zone-pill zone-amber" style="margin-bottom:6px;">🔁 Ulangi Yang Salah (Wajib 2× Benar)</div>` : curItem._loopRound && activeLoopVal > 1 ? `<div class="zone-pill zone-neutral" style="margin-bottom:6px;">Putaran ke-${curItem._loopRound}/${activeLoopVal}</div>` : ""}
               <div class="${qObj.effectiveMode === "rom2kana" ? "romaji" : "jp"}" style="font-size:58px; font-weight:800; line-height:1.15;">${esc(qObj.promptMain)}</div>
               ${qObj.effectiveMode === "audio" || state.townAnswered ? `<div style="margin-top:10px;"><button type="button" class="pill-btn" data-speak="${esc(qObj.speakText)}">🔊 Putar Audio Huruf</button></div>` : ""}
             </div>
 
-            ${qObj.isTextInputEligible ? `
+            ${qObj.showInput ? `
               <form id="townRomajiForm" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                <input type="text" id="townRomajiInput" class="search-input" style="flex:1; min-width:180px;" placeholder="Ketik romaji (mis. shi / si, tsu / tu)..." value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" />
+                <input type="text" id="townRomajiInput" class="search-input" style="flex:1; min-width:180px;" placeholder="${esc(qObj.inputPlaceholder || "Ketik jawaban...")}" value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" />
                 <button type="submit" class="btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek Jawaban</button>
               </form>
-            ` : ""}
-
-            <div class="quiz-options" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-              ${state.townMcqOpts.map((opt) => {
-                const isSel = state.townPicked === opt;
-                const isRight = state.townAnswered && (opt === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(opt, qObj.answerVal, qObj.altAnswers)));
-                const cls = state.townAnswered ? (isRight ? "is-correct" : isSel ? "is-wrong" : "") : "";
-                return `<button type="button" class="quiz-option ${cls}" data-townopt="${esc(opt)}" ${state.townAnswered ? "disabled" : ""}><span class="jp" style="font-size:20px;">${esc(opt)}</span></button>`;
-              }).join("")}
-            </div>
+            ` : `
+              <div class="quiz-options" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+                ${state.townMcqOpts.map((opt) => {
+                  const isSel = state.townPicked === opt;
+                  const isRight = state.townAnswered && (opt === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(opt, qObj.answerVal, qObj.altAnswers)));
+                  const cls = state.townAnswered ? (isRight ? "is-correct" : isSel ? "is-wrong" : "") : "";
+                  return `<button type="button" class="quiz-option ${cls}" data-townopt="${esc(opt)}" ${state.townAnswered ? "disabled" : ""}><span class="jp" style="font-size:20px;">${esc(opt)}</span></button>`;
+                }).join("")}
+              </div>
+            `}
 
             ${state.townAnswered ? `
               <div class="trap-note" style="margin-top:12px; border-left:4px solid ${state.townOk ? "#16a34a" : "#dc2626"};">
@@ -4317,6 +4365,7 @@
                 ${curItem.altR && curItem.altR.length ? `(atau ${esc(curItem.altR.join(", "))})` : ""}
                 ${curItem.pair ? ` · Pasangan: <span class="jp">${esc(curItem.pair)}</span>` : ""}
                 ${curItem.example ? ` · Contoh: <span class="jp">${esc(curItem.example)}</span> (${esc(curItem.arti || "")})` : ""}
+                ${state.townLastRetryMsg ? `<div style="margin-top:6px; font-size:12.5px; font-weight:700;">${esc(state.townLastRetryMsg)}</div>` : ""}
                 <div style="margin-top:10px;">
                   <button type="button" class="btn-primary" id="btnTownNextCard">Lanjut Soal Berikutnya →</button>
                 </div>
@@ -4355,12 +4404,27 @@
       state.townOk = !!okVal;
       state.townPicked = pickedLabel;
       state.townTotalAnswered += 1;
+      state.townLastRetryMsg = "";
       if (state.townOk) {
         state.townCorrect += 1;
         state.townStreak += 1;
       } else {
         state.townStreak = 0;
-        if (state.townGoal === "loop") queueRequeueItem(state.townDeck, state.townIdx, curItem, 2);
+        if (curItem && !state.townWrongItems.some((w) => w.k === curItem.k)) {
+          state.townWrongItems.push({ ...curItem, _requeued: false, _retryConfirm: false });
+        }
+      }
+      if (state.townGoal === "loop" && state.townRetryWrong && curItem) {
+        const retryRes = evaluateMasteryRetry(state.townRetryMap, curItem.k, state.townOk, { needClean: 2, maxRequeues: 5 });
+        if (retryRes.shouldRequeue) {
+          queueRequeueItem(state.townDeck, state.townIdx, { ...curItem, _retryConfirm: retryRes.stage === "confirm_retry" }, retryRes.gap);
+          state.townLastRetryMsg = retryRes.stage === "wrong_retry"
+            ? "🔁 Huruf ini akan muncul lagi sampai 2× benar beruntun biar matang!"
+            : `✓ Lolos ${retryRes.cleanCount}/${retryRes.needClean} — muncul 1× lagi untuk konfirmasi matang!`;
+        } else if (retryRes.stage === "graduated") {
+          state.townGraduatedCount += 1;
+          state.townLastRetryMsg = "🌟 Matang! Berhasil 2× benar beruntun.";
+        }
       }
       if (!isInf && state.townIdx + 1 >= state.townDeck.length) finishTownSession();
       renderKanaView();
@@ -4448,6 +4512,17 @@
       renderKanaView();
     });
 
+    body.querySelectorAll("[data-tformat]").forEach((btn) => btn.addEventListener("click", () => {
+      state.townAnswerFormat = btn.dataset.tformat;
+      state.townMcqOpts = [];
+      state.townInput = "";
+      renderKanaView();
+    }));
+    const btnTownRetryTog = document.getElementById("btnTownRetryToggle");
+    if (btnTownRetryTog) btnTownRetryTog.addEventListener("click", () => {
+      state.townRetryWrong = !state.townRetryWrong;
+      renderKanaView();
+    });
     const romForm = document.getElementById("townRomajiForm");
     if (romForm && qObj) {
       romForm.addEventListener("submit", (e) => {
@@ -4455,7 +4530,7 @@
         const inp = document.getElementById("townRomajiInput");
         const val = inp ? inp.value : "";
         state.townInput = val;
-        submitTownAnswer(isKanaTownRomajiMatch(val, qObj.answerVal, qObj.altAnswers), val);
+        submitTownAnswer(isKanaTownInputMatch(val, curItem, qObj.effectiveMode), val);
       });
     }
     body.querySelectorAll("[data-townopt]").forEach((btn) => btn.addEventListener("click", () => {
@@ -4476,7 +4551,17 @@
       state.townOk = false;
       state.townInput = "";
       state.townPicked = null;
+      state.townLastRetryMsg = "";
       state.townMcqOpts = [];
+      renderKanaView();
+    });
+    const btnTownRetryWrong = document.getElementById("btnTownRetryWrong");
+    if (btnTownRetryWrong) btnTownRetryWrong.addEventListener("click", () => {
+      const retryPool = state.townWrongItems.slice();
+      if (!retryPool.length) return;
+      state.townGoal = "loop";
+      state.townRetryWrong = true;
+      prepareTownDeck(districts, null, retryPool);
       renderKanaView();
     });
     const btnFinInf = document.getElementById("btnTownFinishInf");
@@ -5108,12 +5193,24 @@
 
     const launchDesktopKanjiQuiz = (poolItems) => {
       const distCatalog = state.kanjiQuizScope === "core" ? catalog.filter((x) => x.priority === "core") : catalog;
-      const generated = buildN5KanjiQuizDeck(poolItems, distCatalog, state.kanjiQuizType, state.kanjiQuizCount);
+      const generated = buildN5KanjiQuizDeck(poolItems, distCatalog, state.kanjiQuizType, state.kanjiQuizCount, {
+        distractorMode: state.kanjiQuizDistractorMode,
+        answerFormat: state.kanjiQuizFormat
+      });
       if (!generated.length) return;
       state.kanjiSubMode = "quiz";
       state.kanjiQuizDeck = generated;
       state.kanjiQuizIdx = 0;
       state.kanjiQuizPicked = null;
+      state.kanjiQuizInput = "";
+      state.kanjiQuizAnswered = false;
+      state.kanjiQuizLastOk = false;
+      state.kanjiQuizRetryMap = {};
+      state.kanjiQuizWrongItems = [];
+      state.kanjiQuizInitialTotal = generated.length;
+      state.kanjiQuizFirstTryCorrect = 0;
+      state.kanjiQuizLastRetryMsg = "";
+      state.kanjiQuizGraduatedCount = 0;
       state.kanjiQuizCorrect = 0;
       state.kanjiQuizActive = true;
       renderKanaView();
@@ -5341,7 +5438,23 @@
               ` : ""}
 
               <div>
-                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">2. Tipe Pertanyaan:</div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">3. Sumber Opsi &amp; Format Jawab:</div>
+                <div class="kotoba-setting-pills" style="margin-bottom:6px;">
+                  <button type="button" class="filter-chip ${state.kanjiQuizDistractorMode === "pool_first" ? "is-active" : ""}" data-kjdist="pool_first">🎯 Dari Pilihan (Ketat · ${scopeItems.length} Kanji)</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizDistractorMode === "catalog" ? "is-active" : ""}" data-kjdist="catalog">🌐 Acak Katalog Luas</button>
+                </div>
+                <div class="kotoba-setting-pills">
+                  <button type="button" class="filter-chip ${state.kanjiQuizFormat === "mcq" ? "is-active" : ""}" data-kjfmt="mcq">🔤 ABCD</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizFormat === "input" ? "is-active" : ""}" data-kjfmt="input">⌨️ Isian Murni</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizFormat === "mix" ? "is-active" : ""}" data-kjfmt="mix">🔀 Campur</button>
+                  <button type="button" class="filter-chip ${state.kanjiQuizRetryWrong ? "chip-amber is-active" : ""}" id="btnKanjiRetryToggle">
+                    🔁 Ulangi Salah (2× Benar): ${state.kanjiQuizRetryWrong ? "ON" : "OFF"}
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">4. Tipe Pertanyaan:</div>
                 <div class="kotoba-setting-pills">
                   <button type="button" class="filter-chip ${state.kanjiQuizType === "mix" ? "is-active" : ""}" data-kjtype="mix">🔀 Campur</button>
                   <button type="button" class="filter-chip ${state.kanjiQuizType === "read" ? "is-active" : ""}" data-kjtype="read">🗣️ Baca Kanji (On/Kun)</button>
@@ -5351,7 +5464,7 @@
               </div>
 
               <div>
-                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">3. Jumlah Soal (Pool Aktif: ${scopeItems.length} Kanji):</div>
+                <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">5. Jumlah Soal (Pool Aktif: ${scopeItems.length} Kanji):</div>
                 <div class="kotoba-setting-pills">
                   <button type="button" class="filter-chip ${state.kanjiQuizCount === "10" ? "is-active" : ""}" data-kjcnt="10">10 Soal</button>
                   <button type="button" class="filter-chip ${state.kanjiQuizCount === "20" ? "is-active" : ""}" data-kjcnt="20">20 Soal</button>
@@ -5396,6 +5509,19 @@
         }));
         const btnQClr = document.getElementById("btnKanjiQuizClearPick");
         if (btnQClr) btnQClr.addEventListener("click", () => { state.kanjiSelectedChars = []; renderKanaView(); });
+        body.querySelectorAll("[data-kjdist]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiQuizDistractorMode = btn.dataset.kjdist;
+          renderKanaView();
+        }));
+        body.querySelectorAll("[data-kjfmt]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiQuizFormat = btn.dataset.kjfmt;
+          renderKanaView();
+        }));
+        const btnKjRetry = document.getElementById("btnKanjiRetryToggle");
+        if (btnKjRetry) btnKjRetry.addEventListener("click", () => {
+          state.kanjiQuizRetryWrong = !state.kanjiQuizRetryWrong;
+          renderKanaView();
+        });
         body.querySelectorAll("[data-kjtype]").forEach((btn) => btn.addEventListener("click", () => {
           state.kanjiQuizType = btn.dataset.kjtype;
           renderKanaView();
@@ -5411,24 +5537,35 @@
       const deck = state.kanjiQuizDeck || [];
       const total = deck.length;
       if (state.kanjiQuizIdx >= total) {
-        const pct = total > 0 ? Math.round((state.kanjiQuizCorrect / total) * 100) : 0;
+        const initTotal = Math.max(1, state.kanjiQuizInitialTotal || total);
+        const firstTry = state.kanjiQuizFirstTryCorrect || 0;
+        const pct = Math.round((firstTry / initTotal) * 100);
         body.innerHTML = `
           ${subTabsHtml}
           <div class="result-card" style="margin-top:12px;">
             <p class="eyebrow">HASIL KUIS BACA &amp; ARTI KANJI</p>
-            <div class="result-score">${state.kanjiQuizCorrect} / ${total} (${pct}%)</div>
-            <p class="result-msg">Progres penguasaan bacaan tiap Kanji telah dicatat ke profil &amp; Statistik.</p>
+            <div class="result-score">${firstTry} / ${initTotal} (${pct}%)</div>
+            <p class="result-msg">
+              Skor Percobaan Pertama: <strong>${firstTry}/${initTotal}</strong>${state.kanjiQuizGraduatedCount > 0 ? ` · <strong>${state.kanjiQuizGraduatedCount}</strong> kanji yang sempat salah berhasil matang (2× benar beruntun)!` : ""}. Progres dicatat ke profil &amp; Statistik.
+            </p>
             <div class="result-actions">
-              <button type="button" class="btn-primary" id="btnKanjiQuizAgain">🔄 Kuis Ulang</button>
+              ${state.kanjiQuizWrongItems.length > 0 ? `<button type="button" class="btn-primary" id="btnKanjiQuizRetryWrong">🔁 Latih Ulang ${state.kanjiQuizWrongItems.length} Kanji Salah</button>` : ""}
+              <button type="button" class="${state.kanjiQuizWrongItems.length > 0 ? "btn-secondary" : "btn-primary"}" id="btnKanjiQuizAgain">🔄 Kuis Ulang</button>
               <button type="button" class="btn-secondary" id="btnKanjiQuizBackCfg">⚙️ Ubah Pool / Pengaturan</button>
             </div>
           </div>
         `;
         bindCommonKanjiMode();
-    body.querySelectorAll("[data-kjwmode]").forEach((btn) => btn.addEventListener("click", () => {
-      state.kanjiWriteMode = btn.dataset.kjwmode;
-      renderKanaView();
-    }));
+        body.querySelectorAll("[data-kjwmode]").forEach((btn) => btn.addEventListener("click", () => {
+          state.kanjiWriteMode = btn.dataset.kjwmode;
+          renderKanaView();
+        }));
+        const btnKjRW = document.getElementById("btnKanjiQuizRetryWrong");
+        if (btnKjRW) btnKjRW.addEventListener("click", () => {
+          const wrongPool = state.kanjiQuizWrongItems.slice();
+          if (!wrongPool.length) return;
+          launchDesktopKanjiQuiz(wrongPool);
+        });
         document.getElementById("btnKanjiQuizAgain").addEventListener("click", () => {
           state.kanjiQuizActive = false;
           const pool = filterN5KanjiQuizPool(catalog, {
@@ -5446,14 +5583,20 @@
       }
 
       const q = deck[state.kanjiQuizIdx];
-      const answered = state.kanjiQuizPicked !== null;
-      const isOk = answered && state.kanjiQuizPicked === q.answer;
+      const answered = Boolean(state.kanjiQuizAnswered);
+      const isOk = answered && Boolean(state.kanjiQuizLastOk);
+      const isInputQ = q.qFormat === "input";
+      const inputPlaceholder = q.qType === "meaning"
+        ? "Ketik arti bahasa Indonesia..."
+        : "Ketik bacaan Hiragana / Romaji...";
+
       body.innerHTML = `
         ${subTabsHtml}
         <article class="quiz-card" style="margin-top:12px;">
           <div class="quiz-progress-row">
-            <span>Soal ${state.kanjiQuizIdx + 1} / ${total} · Benar: ${state.kanjiQuizCorrect}</span>
-            <div style="display:flex; gap:6px; align-items:center;">
+            <span>Soal ${state.kanjiQuizIdx + 1} / ${total} · Skor Awal: ${state.kanjiQuizFirstTryCorrect}/${state.kanjiQuizInitialTotal || total}</span>
+            <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+              ${q._retryConfirm ? `<span class="zone-pill zone-green">🔁 Konfirmasi Matang (2/2)</span>` : q._requeued ? `<span class="zone-pill zone-amber">🔁 Diulang (Salah)</span>` : ""}
               <span class="zone-pill ${q.priority === "core" ? "zone-green" : "zone-amber"}">${esc(q.priorityLabel)}</span>
               <button type="button" class="pill-btn" id="btnKanjiQuizExit">← Kembali</button>
             </div>
@@ -5463,21 +5606,29 @@
             <p class="section-sub" style="margin:6px 0 0;">${esc(q.promptSub)}</p>
             ${answered ? `<button type="button" class="pill-btn" style="margin-top:8px;" data-speak="${esc(q.speakText || q.kanji)}">🔊 Dengarkan</button>` : ""}
           </div>
-          <div class="options-grid">
-            ${(q.options || []).map((opt, oi) => {
-              let cls = "option-btn";
-              if (answered) {
-                if (oi === q.answer) cls += " is-correct";
-                else if (oi === state.kanjiQuizPicked) cls += " is-wrong";
-              }
-              return `<button type="button" class="${cls}" data-kjqopt="${oi}" ${answered ? "disabled" : ""}><span class="opt-letter">${"ABCD"[oi]}</span><span class="jp">${esc(opt)}</span></button>`;
-            }).join("")}
-          </div>
+          ${isInputQ ? `
+            <form id="kanjiQuizInputForm" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <input type="text" id="kanjiQuizTextInput" class="search-input" style="flex:1; min-width:200px;" placeholder="${esc(inputPlaceholder)}" value="${esc(state.kanjiQuizInput)}" ${answered ? "disabled" : ""} autocomplete="off" />
+              <button type="submit" class="btn-primary" ${answered ? "disabled" : ""}>Cek Jawaban</button>
+            </form>
+          ` : `
+            <div class="options-grid">
+              ${(q.options || []).map((opt, oi) => {
+                let cls = "option-btn";
+                if (answered) {
+                  if (oi === q.answer) cls += " is-correct";
+                  else if (oi === state.kanjiQuizPicked) cls += " is-wrong";
+                }
+                return `<button type="button" class="${cls}" data-kjqopt="${oi}" ${answered ? "disabled" : ""}><span class="opt-letter">${"ABCD"[oi] || oi + 1}</span><span class="jp">${esc(opt)}</span></button>`;
+              }).join("")}
+            </div>
+          `}
           ${answered ? `
             <div class="feedback-banner ${isOk ? "is-ok" : "is-bad"}" style="margin-top:12px;">
-              ${isOk ? "✓ Tepat!" : `✕ Kurang tepat · Jawaban: ${esc(q.options[q.answer])}`}
+              ${isOk ? "✓ Tepat!" : `✕ Kurang tepat · Jawaban: ${esc(q.displayAnswer || (q.options && q.options[q.answer]) || "")}`}
             </div>
             <div class="quick-answer-box" style="margin-top:8px;">💡 ${esc(q.explain)}</div>
+            ${state.kanjiQuizLastRetryMsg ? `<div style="margin-top:8px; font-size:12.5px; font-weight:700;">${esc(state.kanjiQuizLastRetryMsg)}</div>` : ""}
             <div style="margin-top:12px; display:flex; justify-content:flex-end;">
               <button type="button" class="btn-primary" id="btnKanjiQuizNext">${state.kanjiQuizIdx + 1 < total ? "Soal Berikutnya →" : "Lihat Hasil →"}</button>
             </div>
@@ -5486,38 +5637,79 @@
       `;
 
       bindCommonKanjiMode();
-    body.querySelectorAll("[data-kjwmode]").forEach((btn) => btn.addEventListener("click", () => {
-      state.kanjiWriteMode = btn.dataset.kjwmode;
-      renderKanaView();
-    }));
+      body.querySelectorAll("[data-kjwmode]").forEach((btn) => btn.addEventListener("click", () => {
+        state.kanjiWriteMode = btn.dataset.kjwmode;
+        renderKanaView();
+      }));
       document.getElementById("btnKanjiQuizExit").addEventListener("click", () => {
         state.kanjiQuizActive = false;
         renderKanaView();
       });
-      body.querySelectorAll("[data-kjqopt]").forEach((btn) => btn.addEventListener("click", () => {
-        if (state.kanjiQuizPicked !== null) return;
-        const pick = Number(btn.dataset.kjqopt);
-        const ok = pick === q.answer;
-        state.kanjiQuizPicked = pick;
-        if (ok) state.kanjiQuizCorrect += 1;
-        recordKanjiReadProgress(prof, q.kanji, ok);
-        if (state.kanjiQuizIdx + 1 >= total) {
+
+      const submitDesktopKanjiAnswer = (ok, pickedIdxOrNull) => {
+        if (state.kanjiQuizAnswered) return;
+        state.kanjiQuizAnswered = true;
+        state.kanjiQuizLastOk = Boolean(ok);
+        state.kanjiQuizPicked = pickedIdxOrNull;
+        state.kanjiQuizLastRetryMsg = "";
+        if (ok) {
+          state.kanjiQuizCorrect += 1;
+          if (!q._requeued) state.kanjiQuizFirstTryCorrect += 1;
+        } else {
+          const origItem = catalog.find((x) => x.kanji === q.kanji);
+          if (origItem && !state.kanjiQuizWrongItems.some((w) => w.kanji === origItem.kanji)) {
+            state.kanjiQuizWrongItems.push(origItem);
+          }
+        }
+        recordKanjiReadProgress(prof, q.kanji, Boolean(ok));
+        if (state.kanjiQuizRetryWrong) {
+          const retryRes = evaluateMasteryRetry(state.kanjiQuizRetryMap, q.itemKey || q.kanji, Boolean(ok), { needClean: 2, maxRequeues: 5 });
+          if (retryRes.shouldRequeue) {
+            queueRequeueItem(state.kanjiQuizDeck, state.kanjiQuizIdx, { ...q, _retryConfirm: retryRes.stage === "confirm_retry" }, retryRes.gap);
+            state.kanjiQuizLastRetryMsg = retryRes.stage === "wrong_retry"
+              ? "🔁 Kanji ini akan muncul lagi sampai 2× benar beruntun biar matang!"
+              : `✓ Lolos ${retryRes.cleanCount}/${retryRes.needClean} — muncul 1× lagi untuk konfirmasi matang!`;
+          } else if (retryRes.stage === "graduated") {
+            state.kanjiQuizGraduatedCount += 1;
+            state.kanjiQuizLastRetryMsg = "🌟 Matang! Berhasil 2× benar beruntun.";
+          }
+        }
+        if (state.kanjiQuizIdx + 1 >= state.kanjiQuizDeck.length) {
           const babLbl = state.kanjiQuizBabFilter !== "all" ? ` · Bab ${state.kanjiQuizBabFilter}` : "";
           recordProfileHistory(prof, {
             kind: "kanji_read",
             scope: state.kanjiQuizScope,
             label: `Kuis Kanji (${state.kanjiQuizScope === "extra" ? "Referensi" : state.kanjiQuizScope === "custom" ? "Pilihan" : "Inti"}${babLbl})`,
-            correct: state.kanjiQuizCorrect,
-            total
+            correct: state.kanjiQuizFirstTryCorrect,
+            total: Math.max(1, state.kanjiQuizInitialTotal || total)
           });
         }
         persistProfiles();
         renderKanaView();
+      };
+
+      const kjForm = document.getElementById("kanjiQuizInputForm");
+      if (kjForm) {
+        kjForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = document.getElementById("kanjiQuizTextInput");
+          const val = inp ? inp.value : "";
+          state.kanjiQuizInput = val;
+          submitDesktopKanjiAnswer(isN5KanjiQuizInputCorrect(q, val), null);
+        });
+      }
+      body.querySelectorAll("[data-kjqopt]").forEach((btn) => btn.addEventListener("click", () => {
+        const pick = Number(btn.dataset.kjqopt);
+        submitDesktopKanjiAnswer(pick === q.answer, pick);
       }));
       const btnNext = document.getElementById("btnKanjiQuizNext");
       if (btnNext) btnNext.addEventListener("click", () => {
         state.kanjiQuizIdx += 1;
         state.kanjiQuizPicked = null;
+        state.kanjiQuizInput = "";
+        state.kanjiQuizAnswered = false;
+        state.kanjiQuizLastOk = false;
+        state.kanjiQuizLastRetryMsg = "";
         renderKanaView();
       });
       return;
@@ -7659,6 +7851,13 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  const REF_GROUPS = [
+    { id: "waktu_angka", label: "🔢 Angka, Waktu & Tata Bahasa", ids: ["angka", "tanggal", "tanya_adverbia", "antonim", "konjugasi_partikel"] },
+    { id: "keseharian", label: "🏠 Rumah, Makanan & Tubuh", ids: ["warna", "makanan", "keluarga", "tubuh", "olahraga", "rumah"] },
+    { id: "kota_kerja", label: "🚉 Kota, Transpor & Profesi", ids: ["stasiun", "kota", "profesi", "atm_pos", "lalu_lintas", "depato_libur"] },
+    { id: "budaya_mensetsu", label: "🎭 Salam, Budaya & Mensetsu", ids: ["budaya", "aisatsu", "survival", "aksi_sapaan", "mensetsu"] }
+  ];
+
   function renderReferencesView() {
     syncRoute();
     const ws = document.getElementById("workspace");
@@ -7671,9 +7870,35 @@
     const refScores = prof.refs || {};
     const msPracticedCount = (prof.mensetsu && Array.isArray(prof.mensetsu.practicedIds)) ? prof.mensetsu.practicedIds.length : 0;
 
+    const activeGroupId = REF_GROUPS.some((g) => g.id === state.refGroupFilter) ? state.refGroupFilter : "all";
+    state.refGroupFilter = activeGroupId;
+    const activeGroup = REF_GROUPS.find((g) => g.id === activeGroupId) || null;
+    const groupSet = activeGroup ? new Set(activeGroup.ids) : null;
+    const activeId = isMensetsu ? "mensetsu" : cat.id;
+    const visibleRefs = groupSet ? REFERENCES.filter((r) => groupSet.has(r.id) || r.id === activeId) : REFERENCES;
+    const showMensetsuCard = !groupSet || groupSet.has("mensetsu") || activeId === "mensetsu";
+    const countForGroup = (g) => g.ids.reduce((acc, id) => {
+      if (id === "mensetsu") return acc + 1;
+      return acc + (REFERENCES.some((r) => r.id === id) ? 1 : 0);
+    }, 0);
+
+    const groupFilterHtml = `
+      <div class="mode-tabs" role="tablist" aria-label="Filter kelompok referensi" style="margin-bottom:10px; flex-wrap:wrap;">
+        <button type="button" class="mode-tab ${activeGroupId === "all" ? "is-active" : ""}" data-refgroup="all" role="tab">
+          📚 Semua (${REFERENCES.length + 1})
+        </button>
+        ${REF_GROUPS.map((g) => `
+          <button type="button" class="mode-tab ${activeGroupId === g.id ? "is-active" : ""}" data-refgroup="${esc(g.id)}" role="tab">
+            ${esc(g.label)} (${countForGroup(g)})
+          </button>
+        `).join("")}
+      </div>
+    `;
+
     const catGridHtml = `
+      ${groupFilterHtml}
       <div class="ref-cat-grid" role="tablist" aria-label="Pilih kategori referensi">
-        ${REFERENCES.map((r) => {
+        ${visibleRefs.map((r) => {
           const sc = refScores[r.id];
           return `
             <button type="button" class="ref-cat-btn ${!isMensetsu && r.id === cat.id ? "is-active" : ""}" data-ref-id="${esc(r.id)}">
@@ -7683,11 +7908,13 @@
             </button>
           `;
         }).join("")}
+        ${showMensetsuCard ? `
         <button type="button" class="ref-cat-btn ${isMensetsu ? "is-active" : ""}" data-ref-id="mensetsu">
           <span class="ref-cat-icon" aria-hidden="true">🎤</span>
           <span class="ref-cat-name">Mensetsu Wajib (33)</span>
           <span class="ref-cat-count">${msPracticedCount}/33 dilatih · ${prof.mensetsu && prof.mensetsu.quizBest ? `Best ${prof.mensetsu.quizBest.bestPct}%` : "10 soal kuis"}</span>
         </button>
+        ` : ""}
       </div>
     `;
 
@@ -7727,6 +7954,12 @@
       <div id="chapterBody"></div>
     `;
 
+    ws.querySelectorAll("[data-refgroup]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.refGroupFilter = btn.dataset.refgroup || "all";
+        renderReferencesView();
+      });
+    });
     ws.querySelectorAll("[data-ref-id]").forEach((btn) => {
       btn.addEventListener("click", () => openReferences(btn.dataset.refId, "materi"));
     });
@@ -10587,18 +10820,50 @@
     syncRoute();
     const ws = document.getElementById("workspace");
     const fd = FONDASI_DATA;
+    const cats = Array.isArray(fd.categories) && fd.categories.length > 0
+      ? fd.categories
+      : [{ id: "dasar", label: "🧱 Dasar", desc: "" }];
+    const allSecs = Array.isArray(fd.sections) ? fd.sections : [];
+    const tricks = Array.isArray(fd.tricks) ? fd.tricks : [];
+    const validCatIds = new Set([...cats.map((c) => c.id), "all"]);
+    const resolvedCat = validCatIds.has(state.fondasiCategory) ? state.fondasiCategory : cats[0].id;
+    state.fondasiCategory = resolvedCat;
+    const activeCatMeta = cats.find((c) => c.id === resolvedCat) || null;
+    const visibleSecs = resolvedCat === "all"
+      ? allSecs
+      : resolvedCat === "trik"
+      ? []
+      : allSecs.filter((s) => s.category === resolvedCat);
+    const showTricks = resolvedCat === "trik" || resolvedCat === "all";
+    const countForCat = (cid) => cid === "trik" ? tricks.length : allSecs.filter((s) => s.category === cid).length;
+
     ws.innerHTML = `
       <section class="feature-hero">
         <div class="chapter-header-top">
           <span class="zone-pill zone-green">🧱 BAB 0 · PONDASI NOL BAHASA JEPANG</span>
+          <span class="zone-pill zone-neutral">${allSecs.length} Pilar · ${tricks.length} Trik Jitu</span>
         </div>
         <h1 class="page-title">${formatJpHtml(fd.title || "Fondasi Dasar N5 & Trik Cepat")}</h1>
         <p class="page-lead">${formatJpHtml(fd.subtitle || "")}</p>
+        <div class="mode-tabs" role="tablist" aria-label="Kategori fondasi N5" style="margin-top:12px; flex-wrap:wrap;">
+          ${cats.map((c) => `
+            <button type="button" class="mode-tab ${resolvedCat === c.id ? "is-active" : ""}" data-fdcat="${esc(c.id)}" role="tab">${esc(c.label)} (${countForCat(c.id)})</button>
+          `).join("")}
+          <button type="button" class="mode-tab ${resolvedCat === "all" ? "is-active" : ""}" data-fdcat="all" role="tab">📚 Semua (${allSecs.length})</button>
+        </div>
+        ${activeCatMeta && activeCatMeta.desc ? `<p style="margin:8px 0 0; font-size:13px; color:var(--color-ink-muted);">${esc(activeCatMeta.desc)}</p>` : ""}
+        ${visibleSecs.length > 1 ? `
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
+            ${visibleSecs.map((sec) => `
+              <button type="button" class="btn-secondary btn-sm" data-fdjump="fondasi-${esc(sec.id)}">${esc((sec.badge || sec.title).replace(/^Pilar\s+\d+\s*·\s*/i, ""))}</button>
+            `).join("")}
+          </div>
+        ` : ""}
       </section>
 
       <div class="fondasi-grid">
-        ${(fd.sections || []).map((sec, sIdx) => `
-          <article class="grammar-card">
+        ${visibleSecs.map((sec) => `
+          <article class="grammar-card" id="fondasi-${esc(sec.id)}">
             <span class="zone-pill zone-neutral">${esc(sec.badge || "")}</span>
             <h2 class="grammar-title" style="margin-top:8px;">${formatJpHtml(sec.title || "")}</h2>
             <p class="grammar-explain">${formatJpHtml(sec.summary || "")}</p>
@@ -10715,14 +10980,15 @@
               </div>
             `).join("") : ""}
             ${renderNonExamplesHtml(sec.nonExamples)}
-            ${renderMiniCheckHtml(sec.miniCheck, `fondasi_s${sIdx}`)}
+            ${renderMiniCheckHtml(sec.miniCheck, `fondasi_${sec.id}`)}
           </article>
         `).join("")}
 
+        ${showTricks ? `
         <section class="study-section">
-          <h2 class="study-section-title">⚡ 5 Trik Jitu Mengerjakan Soal Pilihan Ganda N5</h2>
+          <h2 class="study-section-title">⚡ ${tricks.length} Trik Jitu Mengerjakan Soal Pilihan Ganda N5</h2>
           <div class="fondasi-grid">
-            ${(fd.tricks || []).map((tr) => `
+            ${tricks.map((tr) => `
               <article class="trick-card">
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
                   <h3 style="margin:0; font-size:16px;">Trik #${tr.no}: ${formatJpHtml(tr.title)}</h3>
@@ -10745,8 +11011,22 @@
             `).join("")}
           </div>
         </section>
+        ` : ""}
       </div>
     `;
+    ws.querySelectorAll("[data-fdcat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.fondasiCategory = btn.dataset.fdcat || cats[0].id;
+        renderFondasiView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    ws.querySelectorAll("[data-fdjump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.fdjump);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     bindMiniCheckHandlers(ws);
   }
 
@@ -11504,7 +11784,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261214-v66").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261214-v67").catch(() => {});
       });
     }
   }

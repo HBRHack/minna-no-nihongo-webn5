@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261214-v66";
+  const ASSET_VERSION = "20261214-v67";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -1557,30 +1557,124 @@
     return strokeMap ? raw.filter((c) => c && c.k && strokeMap[c.k]) : raw;
   }
 
-  function buildKanaTownQuestion(district, item, mode, allDistricts) {
-    const effectiveMode = mode === "pair" && !item.pair ? "kana2rom" : mode;
-    const pool = [...(district && district.items ? district.items : [])];
-    if (Array.isArray(allDistricts)) {
-      allDistricts.forEach((d) => {
-        if (!district || d.group === district.group) pool.push(...(d.items || []));
-      });
-      if (pool.length < 8) {
-        allDistricts.forEach((d) => pool.push(...(d.items || [])));
-      }
+  function isKanaTownInputMatch(rawInput, item, effectiveMode) {
+    const raw = String(rawInput == null ? "" : rawInput).trim();
+    if (!raw || !item) return false;
+    const mode = effectiveMode || "kana2rom";
+    if (mode === "kana2rom") {
+      return isKanaTownRomajiMatch(raw, item.r, item.altR);
     }
+    if (mode === "rom2kana") {
+      return raw === String(item.k || "").trim();
+    }
+    if (mode === "pair") {
+      const pairTarget = String(item.pair || "").trim();
+      return Boolean(pairTarget) && raw === pairTarget;
+    }
+    // audio: accept either kana match or romaji match
+    const normIn = normalizeKanaCompare(raw);
+    const normTarget = normalizeKanaCompare(item.k);
+    if (normIn && normTarget && normIn === normTarget) return true;
+    return isKanaTownRomajiMatch(raw, item.r, item.altR);
+  }
+
+  function evaluateMasteryRetry(retryMap, itemKey, isCorrect, opts = {}) {
+    const map = retryMap && typeof retryMap === "object" ? retryMap : {};
+    const key = String(itemKey || "").trim();
+    const needClean = Math.max(1, Number(opts.needClean) || 2);
+    const maxRequeues = Math.max(1, Number(opts.maxRequeues) || 5);
+    if (!key) {
+      return { shouldRequeue: false, gap: 2, stage: isCorrect ? "first_try_ok" : "capped", cleanCount: 0, needClean, requeues: 0 };
+    }
+    const prev = map[key] && typeof map[key] === "object"
+      ? map[key]
+      : { wrongs: 0, cleanAfterWrong: 0, requeues: 0, masteredAfterWrong: false };
+    const rec = {
+      wrongs: Number(prev.wrongs) || 0,
+      cleanAfterWrong: Number(prev.cleanAfterWrong) || 0,
+      requeues: Number(prev.requeues) || 0,
+      masteredAfterWrong: Boolean(prev.masteredAfterWrong)
+    };
+    if (!isCorrect) {
+      rec.wrongs += 1;
+      rec.cleanAfterWrong = 0;
+      rec.masteredAfterWrong = false;
+      if (rec.requeues < maxRequeues) {
+        rec.requeues += 1;
+        map[key] = rec;
+        return { shouldRequeue: true, gap: 2, stage: "wrong_retry", cleanCount: 0, needClean, requeues: rec.requeues };
+      }
+      map[key] = rec;
+      return { shouldRequeue: false, gap: 2, stage: "capped", cleanCount: 0, needClean, requeues: rec.requeues };
+    }
+    if (rec.wrongs === 0) {
+      map[key] = rec;
+      return { shouldRequeue: false, gap: 2, stage: "first_try_ok", cleanCount: 0, needClean, requeues: 0 };
+    }
+    rec.cleanAfterWrong += 1;
+    if (rec.cleanAfterWrong < needClean && rec.requeues < maxRequeues) {
+      rec.requeues += 1;
+      map[key] = rec;
+      return { shouldRequeue: true, gap: 3, stage: "confirm_retry", cleanCount: rec.cleanAfterWrong, needClean, requeues: rec.requeues };
+    }
+    rec.masteredAfterWrong = true;
+    map[key] = rec;
+    return { shouldRequeue: false, gap: 3, stage: "graduated", cleanCount: rec.cleanAfterWrong, needClean, requeues: rec.requeues };
+  }
+
+  function buildKanaTownQuestion(district, item, mode, allDistricts, opts = {}) {
+    const optionsCfg = opts && typeof opts === "object" ? opts : {};
+    const effectiveMode = mode === "pair" && !item.pair ? "kana2rom" : mode;
+    const hasSelectedPool = Array.isArray(optionsCfg.selectedPool) && optionsCfg.selectedPool.length > 0;
     const field = effectiveMode === "kana2rom" ? "r" : effectiveMode === "pair" ? "pair" : "k";
     const answerVal = String(item[field] || item.r || item.k);
+
+    let sameGroupCandidates = [];
+    let otherCandidates = [];
+    if (hasSelectedPool) {
+      const targetGroup = (item && item._distGroup) || (district && district.group) || "";
+      optionsCfg.selectedPool.forEach((cand) => {
+        if (!cand) return;
+        const g = cand._distGroup || "";
+        if (targetGroup && g === targetGroup) sameGroupCandidates.push(cand);
+        else otherCandidates.push(cand);
+      });
+    } else {
+      sameGroupCandidates = [...(district && district.items ? district.items : [])];
+      if (Array.isArray(allDistricts)) {
+        allDistricts.forEach((d) => {
+          if (!district || d.group === district.group) sameGroupCandidates.push(...(d.items || []));
+          else otherCandidates.push(...(d.items || []));
+        });
+      }
+    }
+
     const seen = new Set([answerVal]);
     const distractors = [];
-    const shuffledPool = shuffleCopy(pool);
-    for (const candidate of shuffledPool) {
-      if (distractors.length >= 3) break;
-      const val = candidate && candidate[field] ? String(candidate[field]) : "";
-      if (!val || seen.has(val)) continue;
-      seen.add(val);
-      distractors.push(val);
+    const takeFrom = (list) => {
+      for (const candidate of shuffleCopy(list)) {
+        if (distractors.length >= 3) break;
+        const val = candidate && candidate[field] ? String(candidate[field]) : "";
+        if (!val || seen.has(val)) continue;
+        seen.add(val);
+        distractors.push(val);
+      }
+    };
+    takeFrom(sameGroupCandidates);
+    if (hasSelectedPool) {
+      takeFrom(otherCandidates);
+    } else if (sameGroupCandidates.length < 8) {
+      takeFrom(otherCandidates);
     }
+
     const options = shuffleCopy([answerVal, ...distractors]);
+
+    const reqFormat = ["mcq", "input", "mix"].includes(optionsCfg.answerFormat) ? optionsCfg.answerFormat : "mcq";
+    let effectiveFormat = reqFormat === "mix"
+      ? ((Number(optionsCfg.itemIdx) || 0) % 2 === 1 ? "input" : "mcq")
+      : reqFormat;
+    if (options.length < 2) effectiveFormat = "input";
+
     let promptMain = item.k;
     const promptSub = "";
     const hintText = "";
@@ -1593,15 +1687,28 @@
     } else {
       promptMain = "🔊";
     }
+
+    const inputPlaceholder = effectiveMode === "kana2rom"
+      ? "Ketik romaji (mis. shi / si, tsu / tu)..."
+      : effectiveMode === "audio"
+      ? "Ketik kana atau romaji (mis. あ / a)..."
+      : effectiveMode === "rom2kana"
+      ? "Ketik huruf Kana sesuai romaji (keyboard Jepang)..."
+      : "Ketik huruf pasangan Kana (keyboard Jepang)...";
+
     return {
       effectiveMode,
+      effectiveFormat,
+      showMcq: effectiveFormat === "mcq",
+      showInput: effectiveFormat === "input",
+      inputPlaceholder,
       promptMain,
       promptSub,
       hintText,
       answerVal,
       altAnswers: Array.isArray(item.altR) ? item.altR : [],
       options,
-      isTextInputEligible: effectiveMode === "kana2rom",
+      isTextInputEligible: effectiveFormat === "input",
       speakText: item.k
     };
   }
@@ -1828,26 +1935,118 @@
     return out;
   }
 
-  function buildN5KanjiQuizDeck(poolItems, fullCatalog, quizMode, count) {
+  function extractKanjiAcceptedReadings(item, extraReading) {
+    const out = new Set();
+    const pushToken = (raw) => {
+      const cleaned = String(raw || "").trim();
+      if (!cleaned || cleaned === "—") return;
+      // Split by dot, slash, comma, whitespace
+      cleaned.split(/[・/／,、\s]+/).forEach((part) => {
+        const p = part.trim();
+        if (!p || p === "—") return;
+        const m = p.match(/^([^(（]+)[(（]([^)）]+)[)）]$/);
+        if (m) {
+          const stem = normalizeKanaCompare(m[1]);
+          const full = normalizeKanaCompare(m[1] + m[2]);
+          if (stem) out.add(stem);
+          if (full) out.add(full);
+        } else {
+          const normVal = normalizeKanaCompare(p.replace(/[()（）]/g, ""));
+          if (normVal) out.add(normVal);
+        }
+      });
+    };
+    if (item && typeof item === "object") {
+      pushToken(item.on);
+      pushToken(item.kun);
+      pushToken(item.primaryReading);
+      pushToken(item.readingSummary);
+    }
+    if (extraReading) pushToken(extraReading);
+    return Array.from(out);
+  }
+
+  function pickSmartDistinctStrings(correctStr, primaryPool, fallbackPool, targetCount, allowFallback = false) {
+    const cleanCorrect = String(correctStr || "").trim();
+    const out = [cleanCorrect];
+    const seen = new Set([cleanCorrect.toLowerCase()]);
+    const targetLen = cleanCorrect.length;
+
+    const takeLengthBucketed = (pool) => {
+      const buckets = new Map();
+      (Array.isArray(pool) ? pool : []).forEach((c) => {
+        const s = String(c || "").trim();
+        if (!s || seen.has(s.toLowerCase())) return;
+        const dist = Math.abs(s.length - targetLen);
+        if (!buckets.has(dist)) buckets.set(dist, []);
+        buckets.get(dist).push(s);
+      });
+      const sortedDists = Array.from(buckets.keys()).sort((a, b) => a - b);
+      for (const dist of sortedDists) {
+        for (const s of shuffleCopy(buckets.get(dist))) {
+          if (seen.has(s.toLowerCase())) continue;
+          seen.add(s.toLowerCase());
+          out.push(s);
+          if (out.length >= targetCount) return;
+        }
+      }
+    };
+
+    takeLengthBucketed(primaryPool);
+    if (allowFallback && out.length < targetCount) {
+      takeLengthBucketed(fallbackPool);
+    }
+    return out;
+  }
+
+  function isN5KanjiQuizInputCorrect(q, rawInput) {
+    const raw = String(rawInput == null ? "" : rawInput).trim();
+    if (!raw || !q) return false;
+    if (q.qType === "meaning") {
+      const targetText = String(q.meaningRaw || q.displayAnswer || "").trim();
+      if (!targetText) return false;
+      if (raw.toLowerCase() === targetText.toLowerCase()) return true;
+      return isKotobaMeaningMatch(raw, { arti: targetText });
+    }
+    const accepted = Array.isArray(q.acceptedReadings) ? q.acceptedReadings : [];
+    const directNorm = normalizeKanaCompare(raw);
+    const convertedNorm = normalizeKanaCompare(convertMixedRomajiToKana(raw));
+    return (Boolean(directNorm) && accepted.includes(directNorm))
+      || (Boolean(convertedNorm) && accepted.includes(convertedNorm));
+  }
+
+  function buildN5KanjiQuizDeck(poolItems, fullCatalog, quizMode, count, opts = {}) {
     const pool = Array.isArray(poolItems) ? poolItems.filter(Boolean) : [];
     const catalog = Array.isArray(fullCatalog) && fullCatalog.length > 0 ? fullCatalog : pool;
     if (!pool.length) return [];
+
+    const optionsCfg = opts && typeof opts === "object" ? opts : {};
+    const distractorMode = optionsCfg.distractorMode === "catalog" ? "catalog" : "pool_first";
+    const answerFormat = ["mcq", "input", "mix"].includes(optionsCfg.answerFormat) ? optionsCfg.answerFormat : "mcq";
 
     const limit = count === "all" ? pool.length : Math.min(pool.length, Math.max(1, Number(count) || 10));
     const chosen = shuffleCopy(pool).slice(0, limit);
     const modeCycle = ["read", "meaning", "jukugo"];
 
-    const allReadings = catalog.map((it) => it.readingSummary || it.primaryReading).filter(Boolean);
-    const allWordReadings = catalog.flatMap((it) => {
-      const arr = [];
-      if (it.primaryReading) arr.push(it.primaryReading);
+    const collectReadings = (arr) => arr.map((it) => it.readingSummary || it.primaryReading).filter(Boolean);
+    const collectWordReadings = (arr) => arr.flatMap((it) => {
+      const res = [];
+      if (it.primaryReading) res.push(it.primaryReading);
       (it.examples || []).forEach((ex) => {
         const r = ex.kana || extractFuriganaReading(ex.jp);
-        if (r) arr.push(r);
+        if (r) res.push(r);
       });
-      return arr;
+      return res;
     }).filter(Boolean);
-    const allMeanings = catalog.map((it) => it.arti).filter(Boolean);
+    const collectMeanings = (arr) => arr.map((it) => it.arti).filter(Boolean);
+
+    const poolReadings = collectReadings(pool);
+    const poolWordReadings = collectWordReadings(pool);
+    const poolMeanings = collectMeanings(pool);
+
+    const allReadings = collectReadings(catalog);
+    const allWordReadings = collectWordReadings(catalog);
+    const allMeanings = collectMeanings(catalog);
 
     return chosen.map((item, idx) => {
       const targetMode = quizMode === "mix" ? modeCycle[idx % modeCycle.length] : quizMode;
@@ -1856,8 +2055,10 @@
       let promptSub = "";
       let speakText = item.primaryReading || item.kanji;
       let correctOpt = "";
-      let distractorPool = [];
+      let primaryDist = [];
+      let fallbackDist = [];
       let explain = "";
+      let acceptedReadings = [];
 
       if (qType === "jukugo" && Array.isArray(item.examples) && item.examples.length > 0) {
         const ex = item.examples[idx % item.examples.length];
@@ -1868,7 +2069,9 @@
           promptSub = `Bab ${item.bab} · Apa cara baca kosakata/jukugo ini? (${ex.arti || item.arti})`;
           speakText = exRead;
           correctOpt = exRead;
-          distractorPool = allWordReadings;
+          primaryDist = poolWordReadings;
+          fallbackDist = allWordReadings;
+          acceptedReadings = extractKanjiAcceptedReadings(null, exRead);
           explain = `${bareWord} dibaca 「${exRead}」 (${ex.arti || item.arti}).`;
         } else {
           qType = "read";
@@ -1886,7 +2089,8 @@
           promptSub = `Inti N5 Bab ${item.bab} · Apa arti kanji ini?`;
         }
         correctOpt = item.arti || "—";
-        distractorPool = allMeanings;
+        primaryDist = poolMeanings;
+        fallbackDist = allMeanings;
         explain = `${item.kanji} berarti 「${item.arti}」${item.readingSummary ? ` (bacaan: ${item.readingSummary})` : ""}.`;
       } else if (qType === "read") {
         if (item.priority === "extra") {
@@ -1894,33 +2098,47 @@
           promptJp = wShow;
           promptSub = `Referensi Bab ${item.bab} (${item.kanji}) · Apa cara baca kata ini?`;
           correctOpt = item.primaryReading || item.readingSummary || "—";
-          distractorPool = allWordReadings;
+          primaryDist = poolWordReadings;
+          fallbackDist = allWordReadings;
+          acceptedReadings = extractKanjiAcceptedReadings(null, item.primaryReading || item.readingSummary);
           speakText = item.primaryReading || wShow;
           explain = `${wShow} (kanji ${item.kanji}) dibaca 「${correctOpt}」 = ${item.arti}.`;
         } else {
           promptJp = item.kanji;
           promptSub = `Inti N5 Bab ${item.bab} · Apa On/Kun kanji ini?`;
           correctOpt = item.readingSummary || item.primaryReading || "—";
-          distractorPool = allReadings;
+          primaryDist = poolReadings;
+          fallbackDist = allReadings;
+          acceptedReadings = extractKanjiAcceptedReadings(item);
           speakText = item.primaryReading || item.kanji;
           explain = `Kanji ${item.kanji} (${item.arti}): On [${item.on || "—"}] / Kun [${item.kun || "—"}].`;
         }
       }
 
-      const rawOptions = pickDistinctStrings(correctOpt, distractorPool, 4);
+      const rawOptions = distractorMode === "catalog"
+        ? pickSmartDistinctStrings(correctOpt, fallbackDist, fallbackDist, 4, true)
+        : pickSmartDistinctStrings(correctOpt, primaryDist, fallbackDist, 4, false);
       const shuffledOptions = shuffleCopy(rawOptions);
       const answerIdx = shuffledOptions.indexOf(correctOpt);
 
+      let qFormat = answerFormat === "mix" ? (idx % 2 === 1 ? "input" : "mcq") : answerFormat;
+      if (shuffledOptions.length < 2) qFormat = "input";
+
       return {
         id: `kq_${item.id}_${idx}`,
+        itemKey: item.id || item.kanji,
         kanji: item.kanji,
         priority: item.priority,
         priorityLabel: item.priorityLabel,
         bab: item.bab,
         qType,
+        qFormat,
         promptJp,
         promptSub,
         speakText,
+        displayAnswer: correctOpt,
+        meaningRaw: qType === "meaning" ? (item.arti || "") : "",
+        acceptedReadings,
         options: shuffledOptions,
         answer: Math.max(0, answerIdx),
         explain,
@@ -2343,6 +2561,8 @@
     normalizeKanaTownRomaji,
     getAcceptedKanaRomaji,
     isKanaTownRomajiMatch,
+    isKanaTownInputMatch,
+    evaluateMasteryRetry,
     loadVendorScriptOnce,
     createStrokeWriterSession,
     recordKanaWriteProgress,
@@ -2359,6 +2579,8 @@
     extractFuriganaReading,
     buildCombinedN5KanjiCatalog,
     recordKanjiReadProgress,
+    extractKanjiAcceptedReadings,
+    isN5KanjiQuizInputCorrect,
     buildN5KanjiQuizDeck,
     formatExamDurationLabel,
     buildCoreKanjiWritePlaylist,

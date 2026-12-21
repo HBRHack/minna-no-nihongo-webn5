@@ -1,5 +1,5 @@
-/* REFERENSI PENTING MINNA NO NIHONGO I (参考語彙と情報 / Sankou Goi)
- * 8 Kategori Lengkap di luar inti tata bahasa Bab 1–25 + 80 Soal Kuis Interaktif (10 soal per kategori, tanpa timer!)
+/* REFERENSI PENTING MINNA NO NIHONGO I (参考語彙と情報 / Sankou Goi & Lampiran I–V)
+ * 21 Kategori Referensi Lengkap (Bab 1–25) + 210 Soal Kuis Interaktif (10 soal per kategori, tanpa timer!)
  */
 window.MNN_REFERENCES = [
   // ==================== 1. WARNA & RASA ====================
@@ -93,6 +93,18 @@ window.MNN_REFERENCES = [
           { jp: "～そく (sepasang sepatu / kaus kaki)", kanji: "～足", romaji: "1:いっそく, 3:さんぞく, 8:はっそく, 10:じゅっそく", arti: "pasang (tanya: なんぞく)" },
           { jp: "～けん (rumah / toko / gedung kecil)", kanji: "～軒", romaji: "1:いっけん, 3:さんげん, 6:ろっけん, 10:じゅっけん", arti: "unit bangunan (tanya: なんげん)" }
         ]
+      },
+      {
+        name: "Satuan Hitung Dasar Wajib (～つ・～にん・～だい・～まい・～かい・～さい・～ふん)",
+        items: [
+          { jp: "～つ (benda umum 1–10)", kanji: "一つ〜十", romaji: "hitotsu, futatsu, mittsu, yottsu, itsutsu, muttsu, nanatsu, yattsu, kokonotsu, too", arti: "buah (tanya: いくつ · 11 ke atas pakai angka biasa)" },
+          { jp: "～にん (jumlah orang)", kanji: "～人", romaji: "1:ひとり, 2:ふたり, 3:さんにん, 4:よにん, 7:しちにん/ななにん", arti: "orang (waspadai 1, 2, & 4! · tanya: なんにん)" },
+          { jp: "～だい (mesin & kendaraan)", kanji: "～台", romaji: "ichidai, nidai, sandai, yondai, ...", arti: "unit (mobil, sepeda, TV, laptop · tanya: なんだい)" },
+          { jp: "～まい (benda tipis & datar)", kanji: "～枚", romaji: "ichimai, nimai, sanmai, yonmai, ...", arti: "lembar / helai (kertas, prangko, kemeja, piring · tanya: なんまい)" },
+          { jp: "～かい (lantai gedung & frekuensi)", kanji: "～階 / ～回", romaji: "1:いっかい, 3:さんがい (lantai) / さんかい (kali), 6:ろっかい, 8:はっかい, 10:じゅっかい", arti: "lantai / kali (tanya: なんがい / なんかい)" },
+          { jp: "～さい (umur / usia)", kanji: "～歳", romaji: "1:いっさい, 8:はっさい, 10:じゅっさい, 20:はたち (khusus!)", arti: "tahun usia (tanya: なんさい / おいくつ)" },
+          { jp: "～ふん / ～ぷん (menit)", kanji: "～分", romaji: "1:いっぷん, 3:さんぷん, 4:よんぷん, 6:ろっぷん, 8:はっぷん, 10:じゅっぷん", arti: "menit (tanya: なんぷん)" }
+        ]
       }
     ],
     questions: [
@@ -133,6 +145,23 @@ window.MNN_REFERENCES = [
         items: [
           { jp: "げつようび / かようび / すいようび", kanji: "月・火・水曜日", romaji: "getsuyoubi / kayoubi / suiyoubi", arti: "Senin (Bulan) / Selasa (Api) / Rabu (Air)" },
           { jp: "もくようび / きんようび / どようび / にちようび", kanji: "木・金・土・日曜日", romaji: "mokuyoubi / kinyoubi / doyoubi / nichiyoubi", arti: "Kamis (Pohon) / Jumat (Emas) / Sabtu (Tanah) / Minggu (Matahari)" }
+        ]
+      },
+      {
+        name: "Kata Waktu Relatif (Hari, Minggu, Bulan, Tahun)",
+        items: [
+          { jp: "おととい / きのう / きょう / あした / あさって", kanji: "一昨日・昨日・今日・明日・明後日", romaji: "ototoi / kinou / kyou / ashita / asatte", arti: "kemarin lusa / kemarin / hari ini / besok / lusa" },
+          { jp: "せんせんしゅう / せんしゅう / こんしゅう / らいしゅう / さらいしゅう", kanji: "先々週〜再来週", romaji: "sensenshuu / senshuu / konshuu / raishuu / saraishuu", arti: "2 minggu lalu / minggu lalu / minggu ini / minggu depan / 2 minggu lagi" },
+          { jp: "せんせんげつ / せんげつ / こんげつ / らいげつ / さらいげつ", kanji: "先々月〜再来月", romaji: "sensengetsu / sengetsu / kongetsu / raigetsu / saraigetsu", arti: "2 bulan lalu / bulan lalu / bulan ini / bulan depan / 2 bulan lagi" },
+          { jp: "おととし / きょねん / ことし / らいねん / さらいねん", kanji: "一昨年・去年・今年・来年・再来年", romaji: "ototoshi / kyonen / kotoshi / rainen / sarainen", arti: "2 tahun lalu / tahun lalu / tahun ini / tahun depan / 2 tahun lagi" }
+        ]
+      },
+      {
+        name: "Jam, Menit, & Durasi Waktu (～じ・～ふん・～じかん・～かげつ)",
+        items: [
+          { jp: "4じ (よじ!) / 7じ (しちじ!) / 9じ (くじ!)", kanji: "4時・7時・9時", romaji: "YOJI / SHICHIJI / KUJI", arti: "jam 4 / jam 7 / jam 9 (pengecualian wajib!)" },
+          { jp: "ごぜん / ごご / ～じはん / ～じまえ / ～じすぎ", kanji: "午前・午後・半", romaji: "gozen / gogo / ~jihan / ~jimae / ~jisugi", arti: "AM (pagi) / PM (siang–malam) / lewat 30 mnt / sebelum jam / lewat jam" },
+          { jp: "～じかん / ～しゅうかん / ～かげつ / ～ねんかん", kanji: "～時間・～週間・～か月・～年間", romaji: "~jikan / ~shuukan / ~kagetsu / ~nenkan", arti: "durasi jam / minggu / bulan (1: いっかげつ, 6: ろっかげつ) / tahun" }
         ]
       }
     ],
@@ -330,6 +359,26 @@ window.MNN_REFERENCES = [
           { jp: "ジャケット / うわぎ / したぎ / セーター / コート / スーツ", kanji: "上着 / 下着", romaji: "jaketto / uwagi / shitagi / seetaa / kooto / suutsu", arti: "jaket / baju luar / pakaian dalam / sweter / mantel / jas (pakai きます!)" },
           { jp: "ズボン / ジーンズ / スカート / くつ / くつした / ブーツ", kanji: "靴 / 靴下", romaji: "zubon / jiinzu / sukaato / kutsu / kutsushita / buutsu", arti: "celana panjang / jeans / rok / sepatu / kaus kaki / sepatu bot (pakai はきます!)" },
           { jp: "ぼうし / めがね / マフラー / てぶくろ / ゆびわ", kanji: "帽子 / 眼鏡 / 手袋 / 指輪", romaji: "boushi / megane / mafuraa / tebukuro / yubiwa", arti: "topi (かぶります) / kacamata (かけます) / syal / sarung tangan / cincin (します)" }
+        ]
+      },
+      {
+        name: "Nama Poli Rumah Sakit di Jepang (びょういんの か)",
+        items: [
+          { jp: "ないか / げか", kanji: "内科 / 外科", romaji: "naika / geka", arti: "poli penyakit dalam / poli bedah" },
+          { jp: "しか (はいしゃ) / がんか", kanji: "歯科 / 眼科", romaji: "shika (haisha) / ganka", arti: "poli gigi / poli mata" },
+          { jp: "じびか (じびいんこうか)", kanji: "耳鼻科", romaji: "jibika", arti: "poli THT (telinga, hidung, tenggorokan)" },
+          { jp: "しょうにか / ひふか", kanji: "小児科 / 皮膚科", romaji: "shounika / hifuka", arti: "poli anak / poli kulit" }
+        ]
+      },
+      {
+        name: "6 Kata Kerja Memakai & Melepas Pakaian (Ref. Bab 22 — Sering Tertukar!)",
+        items: [
+          { jp: "きます (上着・シャツ)", kanji: "着ます", romaji: "kimasu", arti: "memakai atasan (kemeja, jaket, sweter, mantel, kimono)" },
+          { jp: "はきます (ズボン・くつ)", kanji: "履きます", romaji: "hakimasu", arti: "memakai bawahan & alas kaki (celana, rok, kaus kaki, sepatu)" },
+          { jp: "かぶります (ぼうし)", kanji: "被ります", romaji: "kaburimasu", arti: "memakai di kepala (topi, helm)" },
+          { jp: "かけます (めがね)", kanji: "掛けます", romaji: "kakemasu", arti: "mengenakan kacamata" },
+          { jp: "します (ネクタイ・とけい・ゆびわ)", kanji: "します", romaji: "shimasu", arti: "memasang aksesoris (dasi, jam tangan, cincin, sabuk)" },
+          { jp: "ぬぎます (ふく・くつ)", kanji: "脱ぎます", romaji: "nugimasu", arti: "melepas pakaian / sepatu / topi" }
         ]
       }
     ],
@@ -640,6 +689,408 @@ window.MNN_REFERENCES = [
       { id: "rais_8", type: "mcq", badge: "Aisatsu · Duka", prompt: "Saat mendengar berita duka ada anggota keluarga kenalan Jepang meninggal dunia, ucapan belasungkawa resminya adalah...", promptRomaji: "Turut berduka cita = ?", sub: "Jangan salah ucap おめでとう atau おだいじに!", options: [{ jp: "ごしゅうしょうさまです", romaji: "goshuushousama desu" }, { jp: "かんぱい", romaji: "kanpai" }, { jp: "おじゃまします", romaji: "ojama shimasu" }, { jp: "いらっしゃいませ", romaji: "irasshaimase" }], answer: 0, explain: "BENAR: ごしゅうしょうさまです (Turut berduka cita sedalam-dalamnya)." },
       { id: "rais_9", type: "input", badge: "Ketik · Sebelum Makan", prompt: "Ketik ucapan yang wajib diucapkan tepat SEBELUM mulai makan/minum di Jepang!", promptRomaji: "Selamat makan = ?", sub: "Ketik Hiragana atau Romaji.", placeholder: "Ketik jawaban…", accepted: ["いただきます", "itadakimasu"], displayAnswer: "いただきます (itadakimasu)", explain: "BENAR: いただきます (sebelum makan), lalu sesudah makan → ごちそうさまでした!" },
       { id: "rais_10", type: "input", badge: "Ketik · Lama Tak Jumpa", prompt: "Ketik salam 「Lama tidak berjumpa!」 dalam bahasa Jepang (pakai ひさしぶり)!", promptRomaji: "o + hisashiburi + desu", sub: "Ketik Hiragana atau Romaji.", placeholder: "Ketik jawaban…", accepted: ["おひさしぶりです", "ohisashiburi desu", "ohisashiburi"], displayAnswer: "おひさしぶりです (ohisashiburi desu)", explain: "BENAR: おひさしぶりです!" }
+    ]
+  },
+
+  // ==================== 13. DI DALAM RUMAH & PERABOT (いえの なか) ====================
+  {
+    id: "rumah",
+    icon: "🏠",
+    title: "Di Dalam Rumah & Perabot (いえの なか)",
+    refSource: "Reference Words Bab 10 Minna no Nihongo I",
+    summary: "Bagian-bagian rumah Jepang tradisional & modern serta perabot wajib untuk pola posisi Bab 10.",
+    tip: "Kombinasikan dengan pola Bab 10: [Ruangan/Perabot] の [うえ/した/なか/となり] に [Benda] が あります! Ingat, masuk rumah di Jepang wajib melepas sepatu di げんかん (genkan).",
+    groups: [
+      {
+        name: "Ruangan & Bagian Rumah (へや・ばしょ)",
+        items: [
+          { jp: "げんかん / ろうか / かいだん", kanji: "玄関 / 廊下 / 階段", romaji: "genkan / rouka / kaidan", arti: "teras pintu masuk (lepas sepatu) / koridor / tangga" },
+          { jp: "だいどころ (キッチン) / いま (リビング)", kanji: "台所 / 居間", romaji: "daidokoro / ima (ribingu)", arti: "dapur / ruang keluarga (tamu)" },
+          { jp: "しんしつ / おふろ / せんめんじょ", kanji: "寝室 / お風呂 / 洗面所", romaji: "shinshitsu / ofuro / senmenjo", arti: "kamar tidur / kamar mandi (bak rendam) / tempat cuci muka & mesin cuci" },
+          { jp: "ベランダ / にわ / ものおき", kanji: "庭 / 物置", romaji: "beranda / niwa / monooki", arti: "balkon / halaman kebun / gudang kecil" }
+        ]
+      },
+      {
+        name: "Perabot & Ciri Khas Rumah Jepang (かぐ)",
+        items: [
+          { jp: "おしいれ / クローゼット / ほんだな / タンス", kanji: "押入れ / 本棚", romaji: "oshiire / kuroozetto / hondana / tansu", arti: "lemari dinding geser futon / lemari pakaian / rak buku / laci lemari" },
+          { jp: "たたみ / ふすま / しょうじ / ふとん", kanji: "畳 / 襖 / 障子 / 布団", romaji: "tatami / fusuma / shouji / futon", arti: "tikar jerami lantai / pintu geser kertas tebal / pintu kertas cahaya / kasur lipat Jepang" },
+          { jp: "れいぞうこ / でんしレンジ / すいはんき", kanji: "冷蔵庫 / 電子レンジ / 炊飯器", romaji: "reizoko / denshi renji / suihanki", arti: "kulkas / microwave / penanak nasi (rice cooker)" },
+          { jp: "せんたくき / そうじき / エアコン", kanji: "洗濯機 / 掃除機", romaji: "sentakuki / soujiki / eakon", arti: "mesin cuci / penyedot debu / AC" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rrmh_1", type: "mcq", badge: "Rumah · Ref. Bab 10", prompt: "Area pintu masuk rumah Jepang tempat melepas sepatu sebelum naik ke lantai utama disebut...", promptRomaji: "玄関 = ?", sub: "Wajib diingat dalam etika rumah Jepang.", options: [{ jp: "ろうか", romaji: "rouka" }, { jp: "げんかん", romaji: "genkan" }, { jp: "ベランダ", romaji: "beranda" }, { jp: "いま", romaji: "ima" }], answer: 1, explain: "BENAR: げんかん (genkan) adalah area pintu masuk tempat melepas sepatu." },
+      { id: "rrmh_2", type: "mcq", badge: "Rumah · Ruangan", prompt: "Pasangan arti untuk 「だいどころ」 dan 「しんしつ」 adalah...", promptRomaji: "daidokoro & shinshitsu", sub: "台所 & 寝室.", options: [{ jp: "dapur & kamar tidur", romaji: "" }, { jp: "kamar mandi & balkon", romaji: "" }, { jp: "ruang tamu & koridor", romaji: "" }, { jp: "halaman & gudang", romaji: "" }], answer: 0, explain: "BENAR: だいどころ = dapur, しんしつ = kamar tidur." },
+      { id: "rrmh_3", type: "mcq", badge: "Rumah · Tradisional", prompt: "Tikar jerami khas lantai kamar Jepang disebut...", promptRomaji: "畳 = ?", sub: "Kamar berlantai ini disebut わしつ.", options: [{ jp: "ふとん", romaji: "futon" }, { jp: "たたみ", romaji: "tatami" }, { jp: "タンス", romaji: "tansu" }, { jp: "おしいれ", romaji: "oshiire" }], answer: 1, explain: "BENAR: たたみ (tatami) adalah tikar jerami lantai khas Jepang." },
+      { id: "rrmh_4", type: "mcq", badge: "Rumah · Lemari", prompt: "「ほんだな」 dan 「おしいれ」 artinya...", promptRomaji: "hondana & oshiire", sub: "ほん = buku, おしいれ = lemari futon.", options: [{ jp: "kulkas & microwave", romaji: "" }, { jp: "rak buku & lemari geser dinding", romaji: "" }, { jp: "meja makan & kursi", romaji: "" }, { jp: "mesin cuci & bak mandi", romaji: "" }], answer: 1, explain: "BENAR: ほんだな = rak buku, おしいれ = lemari dinding geser untuk menyimpan futon." },
+      { id: "rrmh_5", type: "mcq", badge: "Rumah · Elektronik", prompt: "Alat dapur 「すいはんき」 digunakan untuk...", promptRomaji: "suihanki (炊飯器)", sub: "Alat wajib di dapur Jepang.", options: [{ jp: "menanak nasi", romaji: "" }, { jp: "mencuci baju", romaji: "" }, { jp: "mendinginkan ruangan", romaji: "" }, { jp: "menyedot debu", romaji: "" }], answer: 0, explain: "BENAR: すいはんき = penanak nasi (rice cooker)." },
+      { id: "rrmh_6", type: "mcq", badge: "Rumah · Posisi", prompt: "「せんたくき」 (mesin cuci) biasanya diletakkan di...", promptRomaji: "sentakuki", sub: "Area mencuci muka/kamar ganti.", options: [{ jp: "せんめんじょ", romaji: "senmenjo" }, { jp: "にわ", romaji: "niwa" }, { jp: "ほんだな", romaji: "hondana" }, { jp: "げんかん", romaji: "genkan" }], answer: 0, explain: "BENAR: せんめんじょ (senmenjo) = ruang wastafel/cuci baju." },
+      { id: "rrmh_7", type: "mcq", badge: "Rumah · Lantai", prompt: "Benda untuk naik-turun antar lantai di dalam rumah adalah...", promptRomaji: "階段 = ?", sub: "Bukan エレベーター.", options: [{ jp: "かいだん", romaji: "kaidan" }, { jp: "ろうか", romaji: "rouka" }, { jp: "にわ", romaji: "niwa" }, { jp: "しょうじ", romaji: "shouji" }], answer: 0, explain: "BENAR: かいだん (kaidan) = tangga." },
+      { id: "rrmh_8", type: "mcq", badge: "Rumah · Kebersihan", prompt: "「そうじき」 dan 「れいぞうこ」 artinya...", promptRomaji: "soujiki & reizouko", sub: "そうじ = bersih-bersih.", options: [{ jp: "AC & pemanas", romaji: "" }, { jp: "penyedot debu & kulkas", romaji: "" }, { jp: "kompor & kulkas", romaji: "" }, { jp: "kipas angin & mesin cuci", romaji: "" }], answer: 1, explain: "BENAR: そうじき = penyedot debu (vacuum), れいぞうこ = kulkas." },
+      { id: "rrmh_9", type: "mcq", badge: "Rumah · Luar", prompt: "Di apartemen Jepang, tempat menjemur baju di luar kamar disebut...", promptRomaji: "beranda", sub: "Kata serapan.", options: [{ jp: "おふろ", romaji: "ofuro" }, { jp: "ベランダ", romaji: "beranda" }, { jp: "タンス", romaji: "tansu" }, { jp: "いま", romaji: "ima" }], answer: 1, explain: "BENAR: ベランダ (beranda) = balkon." },
+      { id: "rrmh_10", type: "mcq", badge: "Rumah · Kalimat Bab 10", prompt: "「Buku ada di dalam rak buku」: 本は （　　　　） の なかに あります。", promptRomaji: "rak buku = ?", sub: "Gunakan kosakata Bab 10.", options: [{ jp: "ほんだな", romaji: "hondana" }, { jp: "でんしレンジ", romaji: "denshi renji" }, { jp: "おふろ", romaji: "ofuro" }, { jp: "ベランダ", romaji: "beranda" }], answer: 0, explain: "BENAR: ほんだなの なかに あります = ada di dalam rak buku." }
+    ]
+  },
+
+  // ==================== 14. STASIUN, KERETA & TIKET JEPANG (えき) ====================
+  {
+    id: "stasiun",
+    icon: "🚉",
+    title: "Stasiun, Kereta & Tiket Jepang (えき)",
+    refSource: "Reference Words Bab 14 Minna no Nihongo I",
+    summary: "Kosakata penting di stasiun Jepang: pembelian tiket, gerbang IC, jenis kereta, dan jadwal keberangkatan.",
+    tip: "Bedakan jenis kereta dari paling cepat ke paling lambat: とっきゅう (ekspres terbatas) → きゅうこう (ekspres) → ふつう (lokal berhenti di tiap stasiun).",
+    groups: [
+      {
+        name: "Fasilitas Stasiun & Gerbang (えきの なか)",
+        items: [
+          { jp: "きっぷうりば / じどうはんばいき", kanji: "切符売り場 / 自動販売機", romaji: "kippu uriba / jidou hanbaiki", arti: "loket/mesin penjual tiket / mesin penjual otomatis" },
+          { jp: "かいさつぐち / せいさんき", kanji: "改札口 / 精算機", romaji: "kaisatsuguchi / seisanki", arti: "gerbang tiket / mesin penyesuaian kekurangan tarif" },
+          { jp: "ホーム / のりば / でぐち / いりぐち", kanji: "乗り場 / 出口 / 入口", romaji: "hoomu / noriba / deguchi / iriguchi", arti: "peron / tempat naik / pintu keluar / pintu masuk" },
+          { jp: "じこくひょう / コインロッカー", kanji: "時刻表", romaji: "jikokuhyou / koin rokkaa", arti: "tabel jadwal kereta / loker koin" }
+        ]
+      },
+      {
+        name: "Jenis Kereta & Tiket (でんしゃ・きっぷ)",
+        items: [
+          { jp: "しんかんせん / とっきゅう / きゅうこう / ふつう", kanji: "新幹線 / 特急 / 急行 / 普通", romaji: "shinkansen / tokkyuu / kyuukou / futsuu", arti: "kereta cepat peluru / ekspres terbatas / ekspres / lokal (semua stasiun)" },
+          { jp: "ていきけん / かいすうけん", kanji: "定期券 / 回数券", romaji: "teikiken / kaisuuken", arti: "tiket langganan bulanan / buku tiket kupon" },
+          { jp: "かたみち / おうふく", kanji: "片道 / 往復", romaji: "katamichi / oufuku", arti: "tiket sekali jalan / pulang-pergi (PP)" },
+          { jp: "ICカード / していせき / じゆうせき", kanji: "指定席 / 自由席", romaji: "IC kaado / shiteiseki / jiyuuseki", arti: "kartu tap (Suica/ICOCA) / kursi bernomor / kursi bebas" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rsts_1", type: "mcq", badge: "Stasiun · Ref. Bab 14", prompt: "Gerbang tempat menempelkan ICカード atau memasukkan tiket di stasiun disebut...", promptRomaji: "改札口 = ?", sub: "Ada di pintu masuk/keluar peron.", options: [{ jp: "かいさつぐち", romaji: "kaisatsuguchi" }, { jp: "じこくひょう", romaji: "jikokuhyou" }, { jp: "のりば", romaji: "noriba" }, { jp: "きっぷうりば", romaji: "kippu uriba" }], answer: 0, explain: "BENAR: かいさつぐち (kaisatsuguchi) = gerbang tiket." },
+      { id: "rsts_2", type: "mcq", badge: "Stasiun · Mesin", prompt: "Kalau saldo tiketmu kurang saat mau keluar stasiun, kamu bayar selisihnya di...", promptRomaji: "精算機 = ?", sub: "Mesin di dekat gerbang keluar.", options: [{ jp: "せいさんき", romaji: "seisanki" }, { jp: "コインロッカー", romaji: "koin rokkaa" }, { jp: "ホーム", romaji: "hoomu" }, { jp: "していせき", romaji: "shiteiseki" }], answer: 0, explain: "BENAR: せいさんき (seisanki) = mesin penyesuaian tarif." },
+      { id: "rsts_3", type: "mcq", badge: "Kereta · Kecepatan", prompt: "Kereta lokal yang berhenti di SEMUA stasiun adalah...", promptRomaji: "普通電車 = ?", sub: "Lawan dari きゅうこう / とっきゅう.", options: [{ jp: "とっきゅう", romaji: "tokkyuu" }, { jp: "きゅうこう", romaji: "kyuukou" }, { jp: "ふつう", romaji: "futsuu" }, { jp: "しんかんせん", romaji: "shinkansen" }], answer: 2, explain: "BENAR: ふつう (futsuu) = kereta lokal." },
+      { id: "rsts_4", type: "mcq", badge: "Tiket · Arah", prompt: "Pasangan arti 「かたみち」 dan 「おうふく」 adalah...", promptRomaji: "katamichi & oufuku", sub: "片道 & 往復.", options: [{ jp: "sekali jalan & pulang-pergi", romaji: "" }, { jp: "kursi bebas & kursi pesan", romaji: "" }, { jp: "tiket anak & tiket dewasa", romaji: "" }, { jp: "kereta cepat & lokal", romaji: "" }], answer: 0, explain: "BENAR: かたみち = sekali jalan, おうふく = pulang-pergi." },
+      { id: "rsts_5", type: "mcq", badge: "Tiket · Langganan", prompt: "Karyawan & pelajar Jepang biasa memakai tiket langganan bulanan bernama...", promptRomaji: "定期券 = ?", sub: "Untuk rute pulang-pergi rutin.", options: [{ jp: "ていきけん", romaji: "teikiken" }, { jp: "じこくひょう", romaji: "jikokuhyou" }, { jp: "ふつう", romaji: "futsuu" }, { jp: "ホーム", romaji: "hoomu" }], answer: 0, explain: "BENAR: ていきけん (teikiken) = tiket terusan/langganan." },
+      { id: "rsts_6", type: "mcq", badge: "Stasiun · Kursi", prompt: "Saat naik Shinkansen, kursi yang nomor kursinya sudah dipesan disebut...", promptRomaji: "指定席 = ?", sub: "Lawan dari じゆうせき (bebas).", options: [{ jp: "じゆうせき", romaji: "jiyuuseki" }, { jp: "していせき", romaji: "shiteiseki" }, { jp: "かいさつぐち", romaji: "kaisatsuguchi" }, { jp: "おうふく", romaji: "oufuku" }], answer: 1, explain: "BENAR: していせき (shiteiseki) = kursi reservasi bernomor." },
+      { id: "rsts_7", type: "mcq", badge: "Stasiun · Jadwal", prompt: "Untuk mengecek jam keberangkatan kereta, kita melihat...", promptRomaji: "時刻表 = ?", sub: "Ada di peron & dekat loket.", options: [{ jp: "じこくひょう", romaji: "jikokuhyou" }, { jp: "せいさんき", romaji: "seisanki" }, { jp: "ていきけん", romaji: "teikiken" }, { jp: "じどうはんばいき", romaji: "jidou hanbaiki" }], answer: 0, explain: "BENAR: じこくひょう (jikokuhyou) = jadwal keberangkatan." },
+      { id: "rsts_8", type: "mcq", badge: "Stasiun · Tempat Naik", prompt: "Peron tempat menunggu kereta datang dalam bahasa Jepang disebut...", promptRomaji: "hoomu / noriba", sub: "1ばんせん = jalur 1.", options: [{ jp: "ホーム", romaji: "hoomu" }, { jp: "かいさつぐち", romaji: "kaisatsuguchi" }, { jp: "かたみち", romaji: "katamichi" }, { jp: "きっぷうりば", romaji: "kippu uriba" }], answer: 0, explain: "BENAR: ホーム (hoomu) = peron kereta." },
+      { id: "rsts_9", type: "mcq", badge: "Stasiun · Mesin", prompt: "「じどうはんばいき」 artinya...", promptRomaji: "jidou hanbaiki", sub: "Sering ada di stasiun maupun pinggir jalan Jepang.", options: [{ jp: "mesin penjual otomatis (vending machine)", romaji: "" }, { jp: "mesin cuci koin", romaji: "" }, { jp: "loket informasi wisata", romaji: "" }, { jp: "loker penitipan tas", romaji: "" }], answer: 0, explain: "BENAR: じどうはんばいき = vending machine." },
+      { id: "rsts_10", type: "mcq", badge: "Stasiun · Ekspres", prompt: "Urutan kereta dari PALING CEPAT ke PALING LAMBAT yang tepat adalah...", promptRomaji: "とっきゅう / きゅうこう / ふつう", sub: "Berhenti paling sedikit → semua stasiun.", options: [{ jp: "ふつう → きゅうこう → とっきゅう", romaji: "" }, { jp: "とっきゅう → きゅうこう → ふつう", romaji: "" }, { jp: "きゅうこう → ふつう → とっきゅう", romaji: "" }, { jp: "とっきゅう → ふつう → きゅうこう", romaji: "" }], answer: 1, explain: "BENAR: とっきゅう (tercepat) → きゅうこう → ふつう (lokal)." }
+    ]
+  },
+
+  // ==================== 15. FASILITAS KOTA & BANGUNAN UMUM (まちの なか) ====================
+  {
+    id: "kota",
+    icon: "🏙️",
+    title: "Fasilitas Kota & Bangunan Umum (まちの なか)",
+    refSource: "Reference Words Bab 13 Minna no Nihongo I",
+    summary: "Nama-nama gedung layanan publik, fasilitas umum, dan tempat ibadah di kota Jepang.",
+    tip: "Akhiran ～かん (館) menandai gedung publik besar (としょかん, びじゅつかん, はくぶつかん). Akhiran ～しょ (署/所) menandai kantor layanan resmi (しやくしょ, けいさつしょ, しょうぼうしょ).",
+    groups: [
+      {
+        name: "Kantor Resmi & Layanan Publik",
+        items: [
+          { jp: "しやくしょ / くやくしょ", kanji: "市役所 / 区役所", romaji: "shiyakusho / kuyakusho", arti: "balai kota / kantor distrik" },
+          { jp: "けいさつしょ / こうばん / しょうぼうしょ", kanji: "警察署 / 交番 / 消防署", romaji: "keisatsusho / kouban / shoubousho", arti: "kantor polisi / pos polisi kecil / pemadam kebakaran" },
+          { jp: "びょういん / ぎんこう / ゆうびんきょく", kanji: "病院 / 銀行 / 郵便局", romaji: "byouin / ginkou / yuubinkyoku", arti: "rumah sakit / bank / kantor pos" }
+        ]
+      },
+      {
+        name: "Budaya, Wisata & Tempat Ibadah",
+        items: [
+          { jp: "としょかん / びじゅつかん / はくぶつかん", kanji: "図書館 / 美術館 / 博物館", romaji: "toshokan / bijutsukan / hakubutsukan", arti: "perpustakaan / museum seni / museum sejarah & sains" },
+          { jp: "どうぶつえん / しょくぶつえん / こうえん", kanji: "動物園 / 植物園 / 公園", romaji: "doubutsuen / shokubutsuen / kouen", arti: "kebun binatang / kebun raya / taman" },
+          { jp: "じんじゃ / おてら / きょうかい", kanji: "神社 / お寺 / 教会", romaji: "jinja / otera / kyoukai", arti: "kuil Shinto (gerbang torii) / kuil Buddha / gereja" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rkot_1", type: "mcq", badge: "Kota · Ref. Bab 13", prompt: "Untuk mengurus registrasi tempat tinggal di Jepang, kamu datang ke...", promptRomaji: "市役所 = ?", sub: "Kantor pemerintah kota.", options: [{ jp: "しやくしょ", romaji: "shiyakusho" }, { jp: "こうばん", romaji: "kouban" }, { jp: "びじゅつかん", romaji: "bijutsukan" }, { jp: "じんじゃ", romaji: "jinja" }], answer: 0, explain: "BENAR: しやくしょ (shiyakusho) = balai kota." },
+      { id: "rkot_2", type: "mcq", badge: "Kota · Keamanan", prompt: "Pos polisi kecil yang sering ada di dekat stasiun Jepang disebut...", promptRomaji: "交番 = ?", sub: "Tempat melapor barang hilang.", options: [{ jp: "しょうぼうしょ", romaji: "shoubousho" }, { jp: "こうばん", romaji: "kouban" }, { jp: "ゆうびんきょく", romaji: "yuubinkyoku" }, { jp: "おてら", romaji: "otera" }], answer: 1, explain: "BENAR: こうばん (kouban) = pos polisi lingkungan." },
+      { id: "rkot_3", type: "mcq", badge: "Kota · Museum", prompt: "Pasangan arti 「びじゅつかん」 dan 「はくぶつかん」 adalah...", promptRomaji: "bijutsukan & hakubutsukan", sub: "美術館 & 博物館.", options: [{ jp: "museum seni & museum umum/sejarah", romaji: "" }, { jp: "perpustakaan & taman kota", romaji: "" }, { jp: "kebun binatang & akuarium", romaji: "" }, { jp: "kantor pos & bank", romaji: "" }], answer: 0, explain: "BENAR: びじゅつかん = museum seni, はくぶつかん = museum sejarah/ilmu." },
+      { id: "rkot_4", type: "mcq", badge: "Kota · Ibadah", prompt: "Kuil Shinto yang bercirikan gerbang merah torii disebut...", promptRomaji: "神社 = ?", sub: "Bedakan dengan おてら (Buddha).", options: [{ jp: "おてら", romaji: "otera" }, { jp: "きょうかい", romaji: "kyoukai" }, { jp: "じんじゃ", romaji: "jinja" }, { jp: "としょかん", romaji: "toshokan" }], answer: 2, explain: "BENAR: じんじゃ (jinja) = kuil Shinto." },
+      { id: "rkot_5", type: "mcq", badge: "Kota · Darurat", prompt: "「しょうぼうしょ」 adalah kantor untuk...", promptRomaji: "消防署 = ?", sub: "Nomor darurat 119.", options: [{ jp: "pemadam kebakaran", romaji: "" }, { jp: "perpustakaan umum", romaji: "" }, { jp: "kantor pajak", romaji: "" }, { jp: "museum seni", romaji: "" }], answer: 0, explain: "BENAR: しょうぼうしょ (shoubousho) = stasiun pemadam kebakaran." },
+      { id: "rkot_6", type: "mcq", badge: "Kota · Wisata", prompt: "「どうぶつえん」 (動物園) dan 「しょくぶつえん」 (植物園) artinya...", promptRomaji: "doubutsuen & shokubutsuen", sub: "どうぶつ = hewan, しょくぶつ = tumbuhan.", options: [{ jp: "kebun binatang & kebun raya", romaji: "" }, { jp: "taman bermain & bioskop", romaji: "" }, { jp: "rumah sakit & apotek", romaji: "" }, { jp: "pasar & minimarket", romaji: "" }], answer: 0, explain: "BENAR: どうぶつえん = kebun binatang, しょくぶつえん = kebun raya." },
+      { id: "rkot_7", type: "mcq", badge: "Kota · Surat", prompt: "Untuk mengirim paket dan membeli prangko, kamu pergi ke...", promptRomaji: "郵便局 = ?", sub: "Lambangnya 〒.", options: [{ jp: "ぎんこう", romaji: "ginkou" }, { jp: "ゆうびんきょく", romaji: "yuubinkyoku" }, { jp: "けいさつしょ", romaji: "keisatsusho" }, { jp: "こうえん", romaji: "kouen" }], answer: 1, explain: "BENAR: ゆうびんきょく (yuubinkyoku) = kantor pos." },
+      { id: "rkot_8", type: "mcq", badge: "Kota · Buddha", prompt: "Tempat ibadah umat Buddha (biasanya ada lonceng & kuburan keluarga) adalah...", promptRomaji: "お寺 = ?", sub: "Bukan じんじゃ.", options: [{ jp: "おてら", romaji: "otera" }, { jp: "じんじゃ", romaji: "jinja" }, { jp: "きょうかい", romaji: "kyoukai" }, { jp: "しやくしょ", romaji: "shiyakusho" }], answer: 0, explain: "BENAR: おてら (otera) = kuil Buddha." },
+      { id: "rkot_9", type: "mcq", badge: "Kota · Buku", prompt: "Tempat meminjam buku secara gratis di kota adalah...", promptRomaji: "図書館 = ?", sub: "Jangan tertukar dengan ほんや (toko buku).", options: [{ jp: "ほんや", romaji: "honya" }, { jp: "としょかん", romaji: "toshokan" }, { jp: "びじゅつかん", romaji: "bijutsukan" }, { jp: "はくぶつかん", romaji: "hakubutsukan" }], answer: 1, explain: "BENAR: としょかん (toshokan) = perpustakaan." },
+      { id: "rkot_10", type: "mcq", badge: "Kota · Gereja", prompt: "「きょうかい」 (教会) adalah...", promptRomaji: "kyoukai", sub: "Tempat ibadah.", options: [{ jp: "gereja", romaji: "" }, { jp: "kantor polisi", romaji: "" }, { jp: "bank", romaji: "" }, { jp: "balai kota", romaji: "" }], answer: 0, explain: "BENAR: きょうかい (kyoukai) = gereja." }
+    ]
+  },
+
+  // ==================== 16. DAFTAR PROFESI & PEKERJAAN (しょくぎょう) ====================
+  {
+    id: "profesi",
+    icon: "👩‍💼",
+    title: "Daftar Profesi & Pekerjaan (しょくぎょう)",
+    refSource: "Reference Words Bab 15 Minna no Nihongo I",
+    summary: "17 nama profesi penting untuk perkenalan diri, mensetsu, dan soal bacaan N5.",
+    tip: "Banyak profesi memakai akhiran ～いん (員 = pegawai: かいしゃいん, てんいん, えきいん), ～し (師/士 = tenaga ahli bersertifikat: ちょうりし, びようし, べんごし, かんごし), atau Katakana.",
+    groups: [
+      {
+        name: "Pegawai, Kantor & Layanan Publik (～いん・～し)",
+        items: [
+          { jp: "かいしゃいん / こうむいん", kanji: "会社員 / 公務員", romaji: "kaishain / koumuin", arti: "karyawan perusahaan / pegawai negeri (PNS)" },
+          { jp: "ぎんこういん / えきいん / てんいん", kanji: "銀行員 / 駅員 / 店員", romaji: "ginkouin / ekiin / tenin", arti: "pegawai bank / petugas stasiun / pelayan toko" },
+          { jp: "ちょうりし / びようし / うんてんしゅ", kanji: "調理師 / 美容師 / 運転手", romaji: "chourishi / biyoushi / untenshu", arti: "koki (juru masak) / penata rambut / sopir" },
+          { jp: "けいさつかん / べんごし / きょうし", kanji: "警察官 / 弁護士 / 教師", romaji: "keisatsukan / bengoshi / kyoushi", arti: "polisi / pengacara / guru (sebutan profesi sendiri)" }
+        ]
+      },
+      {
+        name: "Medis, Riset & Profesi Modern",
+        items: [
+          { jp: "いしゃ / かんごし / けんきゅうしゃ", kanji: "医者 / 看護師 / 研究者", romaji: "isha / kangoshi / kenkyuusha", arti: "dokter / perawat / peneliti" },
+          { jp: "エンジニア / デザイナー", kanji: "", romaji: "enjinia / dezainaa", arti: "insinyur (engineer) / desainer" },
+          { jp: "スポーツせんしゅ / さっか / ジャーナリスト", kanji: "スポーツ選手 / 作家", romaji: "supootsu senshu / sakka / jaanarisuto", arti: "atlet olahraga / penulis novel / jurnalis" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rprf_1", type: "mcq", badge: "Profesi · Ref. Bab 15", prompt: "Pasangan arti untuk 「こうむいん」 dan 「てんいん」 adalah...", promptRomaji: "koumuin & tenin", sub: "公務員 & 店員.", options: [{ jp: "PNS & pelayan toko", romaji: "" }, { jp: "dokter & perawat", romaji: "" }, { jp: "sopir & polisi", romaji: "" }, { jp: "koki & pengacara", romaji: "" }], answer: 0, explain: "BENAR: こうむいん = pegawai negeri, てんいん = pegawai/pelayan toko." },
+      { id: "rprf_2", type: "mcq", badge: "Profesi · Tenaga Ahli", prompt: "「ちょうりし」 (調理師) adalah profesi...", promptRomaji: "chourishi", sub: "Bekerja di restoran / dapur.", options: [{ jp: "penata rambut", romaji: "" }, { jp: "koki / juru masak", romaji: "" }, { jp: "pengacara", romaji: "" }, { jp: "sopir bus", romaji: "" }], answer: 1, explain: "BENAR: ちょうりし = koki / juru masak bersertifikat." },
+      { id: "rprf_3", type: "mcq", badge: "Profesi · Salon", prompt: "Orang yang pekerjaannya memotong & menata rambut di salon adalah...", promptRomaji: "美容師 = ?", sub: "Bekerja di びよういん.", options: [{ jp: "びようし", romaji: "biyoushi" }, { jp: "びょういん", romaji: "byouin" }, { jp: "べんごし", romaji: "bengoshi" }, { jp: "かんごし", romaji: "kangoshi" }], answer: 0, explain: "BENAR: びようし (biyoushi) = penata rambut." },
+      { id: "rprf_4", type: "mcq", badge: "Profesi · Medis", prompt: "Di rumah sakit, asisten medis yang merawat pasien bersama dokter adalah...", promptRomaji: "看護師 = ?", sub: "Bedakan dengan いしゃ (dokter).", options: [{ jp: "かんごし", romaji: "kangoshi" }, { jp: "けいさつかん", romaji: "keisatsukan" }, { jp: "うんてんしゅ", romaji: "untenshu" }, { jp: "えきいん", romaji: "ekiin" }], answer: 0, explain: "BENAR: かんごし (kangoshi) = perawat." },
+      { id: "rprf_5", type: "mcq", badge: "Profesi · Hukum", prompt: "「べんごし」 (弁護士) artinya...", promptRomaji: "bengoshi", sub: "Profesi hukum.", options: [{ jp: "hakim", romaji: "" }, { jp: "pengacara", romaji: "" }, { jp: "polisi", romaji: "" }, { jp: "peneliti", romaji: "" }], answer: 1, explain: "BENAR: べんごし = pengacara." },
+      { id: "rprf_6", type: "mcq", badge: "Profesi · Transportasi", prompt: "Sopir taksi atau bus disebut...", promptRomaji: "運転手 = ?", sub: "うんてん = menyetir.", options: [{ jp: "うんてんしゅ", romaji: "untenshu" }, { jp: "えきいん", romaji: "ekiin" }, { jp: "こうむいん", romaji: "koumuin" }, { jp: "デザイナー", romaji: "dezainaa" }], answer: 0, explain: "BENAR: うんてんしゅ (untenshu) = pengemudi/sopir." },
+      { id: "rprf_7", type: "mcq", badge: "Profesi · Stasiun", prompt: "Petugas yang membantu penumpang di stasiun kereta disebut...", promptRomaji: "駅員 = ?", sub: "えき + いん.", options: [{ jp: "てんいん", romaji: "tenin" }, { jp: "えきいん", romaji: "ekiin" }, { jp: "ぎんこういん", romaji: "ginkouin" }, { jp: "かいしゃいん", romaji: "kaishain" }], answer: 1, explain: "BENAR: えきいん (ekiin) = petugas stasiun." },
+      { id: "rprf_8", type: "mcq", badge: "Profesi · Guru", prompt: "Saat menyebut profesi DIRI SENDIRI 'Saya guru' di hadapan orang lain, paling tepat memakai...", promptRomaji: "きょうし vs せんせい", sub: "Jangan meninggikan diri sendiri dengan せんせい!", options: [{ jp: "きょうし", romaji: "kyoushi" }, { jp: "せんせい", romaji: "sensei" }, { jp: "けんきゅうしゃ", romaji: "kenkyuusha" }, { jp: "さっか", romaji: "sakka" }], answer: 0, explain: "BENAR: きょうし (kyoushi) dipakai menyebut profesi guru untuk diri sendiri." },
+      { id: "rprf_9", type: "mcq", badge: "Profesi · Olahraga", prompt: "「スポーツせんしゅ」 artinya...", promptRomaji: "supootsu senshu", sub: "せんしゅ = pemain/atlet.", options: [{ jp: "atlet / pemain olahraga", romaji: "" }, { jp: "jurnalis", romaji: "" }, { jp: "penulis buku", romaji: "" }, { jp: "desainer", romaji: "" }], answer: 0, explain: "BENAR: スポーツせんしゅ = atlet olahraga." },
+      { id: "rprf_10", type: "mcq", badge: "Profesi · Seni & Tulis", prompt: "Pasangan arti 「さっか」 dan 「けんきゅうしゃ」 adalah...", promptRomaji: "sakka & kenkyuusha", sub: "作家 & 研究者.", options: [{ jp: "penulis & peneliti", romaji: "" }, { jp: "polisi & PNS", romaji: "" }, { jp: "koki & pegawai bank", romaji: "" }, { jp: "dokter & insinyur", romaji: "" }], answer: 0, explain: "BENAR: さっか = penulis/pengarang, けんきゅうしゃ = peneliti." }
+    ]
+  },
+
+  // ==================== 17. ATM BANK, TELEPON DARURAT & KANTOR POS ====================
+  {
+    id: "atm_pos",
+    icon: "🏧",
+    title: "ATM Bank, Telepon Darurat & Kantor Pos (ATM・でんわ・てがみ)",
+    refSource: "Reference Words Bab 4, 11 & 16 Minna no Nihongo I",
+    summary: "Panduan tombol layar ATM Jepang, nomor telepon darurat/informasi penting, dan istilah pengiriman surat/paket pos.",
+    tip: "Di ATM Jepang, 3 tombol yang paling sering dipakai adalah おひきだし (tarik tunai), おあずけいれ (setor tunai), dan ざんだかしょうかい (cek saldo). Jika salah tekan, tekan とりけし (batal)!",
+    groups: [
+      {
+        name: "Tombol Layar ATM Bank Jepang (ATM の つかいかた — Ref. Bab 16)",
+        items: [
+          { jp: "おひきだし / おあずけいれ", kanji: "お引き出し / お預入れ", romaji: "ohikidashi / oazukeire", arti: "tarik tunai / setor tunai" },
+          { jp: "おふりこみ / ざんだかしょうかい", kanji: "お振込み / 残高照会", romaji: "ofurikomi / zandaka shoukai", arti: "transfer bank / cek saldo" },
+          { jp: "つうちょうきにゅう / あんしょうばんごう", kanji: "通帳記入 / 暗証番号", romaji: "tsuuchou kinyuu / anshou bangou", arti: "cetak buku tabungan / nomor PIN rahasia" },
+          { jp: "きんがく / かくにん / とりけし", kanji: "金額 / 確認 / 取消", romaji: "kingaku / kakunin / torikeshi", arti: "jumlah uang / konfirmasi (OK) / batal" }
+        ]
+      },
+      {
+        name: "Nomor Telepon Darurat & Layanan Jepang (Ref. Bab 4)",
+        items: [
+          { jp: "110ばん (けいさつ) / 119ばん (きゅうきゅう・かじ)", kanji: "110番 / 119番", romaji: "hyaku-tou-ban / hyaku-juukyuu-ban", arti: "110: Polisi / 119: Ambulans & Pemadam Kebakaran" },
+          { jp: "117ばん (じほう) / 177ばん (てんきよほう) / 104ばん", kanji: "117番 / 177番 / 104番", romaji: "117 / 177 / 104", arti: "117: Cek jam tepat / 177: Prakiraan cuaca / 104: Informasi nomor telepon" }
+        ]
+      },
+      {
+        name: "Kantor Pos & Pengiriman Surat/Paket (Ref. Bab 11)",
+        items: [
+          { jp: "はがき / きって / ふうとう", kanji: "葉書 / 切手 / 封筒", romaji: "hagaki / kitte / fuutou", arti: "kartu pos / prangko / amplop" },
+          { jp: "こうくうびん (エアメール) / ふなびん", kanji: "航空便 / 船便", romaji: "koukuubin / funabin", arti: "pos udara (cepat) / pos laut (murah, lebih lama)" },
+          { jp: "かきとめ / そくたつ / こづつみ", kanji: "書留 / 速達 / 小包", romaji: "kakitome / sokutatsu / kodzutsumi", arti: "surat tercatat / kilat ekspres / paket pos kecil" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "ratm_1", type: "mcq", badge: "ATM · Ref. Bab 16", prompt: "Untuk mengambil uang tunai dari ATM Jepang, tombol yang harus kamu tekan adalah...", promptRomaji: "お引き出し = ?", sub: "Lawan dari おあずけいれ (setor).", options: [{ jp: "おひきだし", romaji: "ohikidashi" }, { jp: "おあずけいれ", romaji: "oazukeire" }, { jp: "おふりこみ", romaji: "ofurikomi" }, { jp: "とりけし", romaji: "torikeshi" }], answer: 0, explain: "BENAR: おひきだし (ohikidashi) = tarik tunai." },
+      { id: "ratm_2", type: "mcq", badge: "ATM · PIN & Saldo", prompt: "「あんしょうばんごう」 dan 「ざんだかしょうかい」 artinya...", promptRomaji: "anshou bangou & zandaka shoukai", sub: "暗証番号 & 残高照会.", options: [{ jp: "nomor PIN & cek saldo", romaji: "" }, { jp: "transfer & batal", romaji: "" }, { jp: "jumlah uang & cetak buku", romaji: "" }, { jp: "kartu ATM & buku tabungan", romaji: "" }], answer: 0, explain: "BENAR: あんしょうばんごう = PIN, ざんだかしょうかい = cek saldo." },
+      { id: "ratm_3", type: "mcq", badge: "ATM · Tombol", prompt: "Kalau kamu salah memasukkan nominal uang di ATM, tombol untuk membatalkan adalah...", promptRomaji: "取消 = ?", sub: "Bukan かくにん (konfirmasi).", options: [{ jp: "かくにん", romaji: "kakunin" }, { jp: "とりけし", romaji: "torikeshi" }, { jp: "きんがく", romaji: "kingaku" }, { jp: "つうちょうきにゅう", romaji: "tsuuchou kinyuu" }], answer: 1, explain: "BENAR: とりけし (torikeshi) = batal." },
+      { id: "ratm_4", type: "mcq", badge: "ATM · Transfer", prompt: "Istilah untuk melakukan transfer uang antar rekening di ATM adalah...", promptRomaji: "お振込み = ?", sub: "Penting untuk bayar sewa/tagihan di Jepang.", options: [{ jp: "おふりこみ", romaji: "ofurikomi" }, { jp: "おひきだし", romaji: "ohikidashi" }, { jp: "ざんだかしょうかい", romaji: "zandaka shoukai" }, { jp: "あんしょうばんごう", romaji: "anshou bangou" }], answer: 0, explain: "BENAR: おふりこみ (ofurikomi) = transfer bank." },
+      { id: "ratm_5", type: "mcq", badge: "Darurat · Ref. Bab 4", prompt: "Saat terjadi kecelakaan lalu lintas dan butuh AMBULANS di Jepang, nomor yang ditekan adalah...", promptRomaji: "110 vs 119", sub: "110 = Polisi, 119 = Ambulans & Damkar.", options: [{ jp: "110ばん", romaji: "110" }, { jp: "119ばん", romaji: "119" }, { jp: "117ばん", romaji: "117" }, { jp: "177ばん", romaji: "177" }], answer: 1, explain: "BENAR: 119ばん untuk ambulans & pemadam kebakaran!" },
+      { id: "ratm_6", type: "mcq", badge: "Telepon · Layanan", prompt: "Nomor telepon 「177ばん」 di Jepang digunakan untuk mendengar...", promptRomaji: "177", sub: "117 = jam, 177 = cuaca.", options: [{ jp: "prakiraan cuaca", romaji: "" }, { jp: "waktu / jam tepat", romaji: "" }, { jp: "polisi", romaji: "" }, { jp: "nomor telepon toko", romaji: "" }], answer: 0, explain: "BENAR: 177ばん = layanan prakiraan cuaca." },
+      { id: "ratm_7", type: "mcq", badge: "Pos · Ref. Bab 11", prompt: "Pasangan arti 「こうくうびん」 dan 「ふなびん」 adalah...", promptRomaji: "koukuubin & funabin", sub: "航空便 & 船便.", options: [{ jp: "pos udara & pos laut", romaji: "" }, { jp: "surat tercatat & paket", romaji: "" }, { jp: "prangko & amplop", romaji: "" }, { jp: "kartu pos & kilat", romaji: "" }], answer: 0, explain: "BENAR: こうくうびん = pos udara (airmail), ふなびん = pos laut (surface mail)." },
+      { id: "ratm_8", type: "mcq", badge: "Pos · Amplop", prompt: "Untuk memasukkan surat sebelum ditempeli prangko (きって), kita memakai...", promptRomaji: "封筒 = ?", sub: "はがき = kartu pos (tanpa amplop).", options: [{ jp: "ふうとう", romaji: "fuutou" }, { jp: "はがき", romaji: "hagaki" }, { jp: "かきとめ", romaji: "kakitome" }, { jp: "こづつみ", romaji: "kodzutsumi" }], answer: 0, explain: "BENAR: ふうとう (fuutou) = amplop." },
+      { id: "ratm_9", type: "mcq", badge: "Pos · Cepat", prompt: "Kalau ingin surat sampai lebih cepat (ekspres kilat), kamu meminta...", promptRomaji: "速達 = ?", sub: "そく = cepat.", options: [{ jp: "そくたつ", romaji: "sokutatsu" }, { jp: "ふなびん", romaji: "funabin" }, { jp: "きんがく", romaji: "kingaku" }, { jp: "かきとめ", romaji: "kakitome" }], answer: 0, explain: "BENAR: そくたつ (sokutatsu) = layanan kilat ekspres." },
+      { id: "ratm_10", type: "mcq", badge: "ATM · Konfirmasi", prompt: "Sebelum ATM memproses transaksi, layar meminta kamu menekan tombol konfirmasi OK bertuliskan...", promptRomaji: "確認 = ?", sub: "Bukan とりけし.", options: [{ jp: "かくにん", romaji: "kakunin" }, { jp: "とりけし", romaji: "torikeshi" }, { jp: "おあずけいれ", romaji: "oazukeire" }, { jp: "ふなびん", romaji: "funabin" }], answer: 0, explain: "BENAR: かくにん (kakunin) = konfirmasi / OK." }
+    ]
+  },
+
+  // ==================== 18. JALAN RAYA, ARAH & RAMBU LALU LINTAS ====================
+  {
+    id: "lalu_lintas",
+    icon: "🚦",
+    title: "Jalan Raya, Arah & Rambu Lalu Lintas (どうろ・こうつう)",
+    refSource: "Reference Words Bab 23 Minna no Nihongo I",
+    summary: "Kosakata petunjuk jalan (pasangan pola と Bab 23) serta rambu lalu lintas paling sering ditemui di Jepang.",
+    tip: "Gabungkan dengan pola Bab 23: 「しんごうを みぎへ まがると、はしが あります」(Kalau belok kanan di lampu merah, ada jembatan)!",
+    groups: [
+      {
+        name: "Bagian Jalan & Penunjuk Arah (みちあんない)",
+        items: [
+          { jp: "こうさてん / しんごう / かど", kanji: "交差点 / 信号 / 角", romaji: "kousaten / shingou / kado", arti: "persimpangan / lampu lalu lintas / tikungan sudut jalan" },
+          { jp: "おうだんほどう / ほどうきょう / はし", kanji: "横断歩道 / 歩道橋 / 橋", romaji: "oudan hodou / hodoukyou / hashi", arti: "zebra cross / jembatan penyeberangan / jembatan" },
+          { jp: "ちゅうしゃじょう / ちゅうりんじょう / たてもの", kanji: "駐車場 / 駐輪場 / 建物", romaji: "chuushajou / chuurinjou / tatemono", arti: "parkir mobil / parkir sepeda / gedung" }
+        ]
+      },
+      {
+        name: "Rambu Lalu Lintas Umum di Jepang (ひょうしき)",
+        items: [
+          { jp: "とまれ", kanji: "止まれ", romaji: "tomare", arti: "BERHENTI! (rambu segitiga merah)" },
+          { jp: "しんにゅうきんし / つうこうどめ", kanji: "進入禁止 / 通行止め", romaji: "shinnyuu kinshi / tsuukoudome", arti: "dilarang masuk / jalan ditutup" },
+          { jp: "いっぽうつうこう / ちゅうしゃきんし", kanji: "一方通行 / 駐車禁止", romaji: "ippou tsuukou / chuusha kinshi", arti: "satu arah / dilarang parkir" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rll_1", type: "mcq", badge: "Jalan · Ref. Bab 23", prompt: "「こうさてん」 dan 「しんごう」 artinya...", promptRomaji: "kousaten & shingou", sub: "交差点 & 信号.", options: [{ jp: "persimpangan & lampu lalu lintas", romaji: "" }, { jp: "jembatan & parkir sepeda", romaji: "" }, { jp: "trotoar & rambu berhenti", romaji: "" }, { jp: "tikungan & stasiun", romaji: "" }], answer: 0, explain: "BENAR: こうさてん = persimpangan, しんごう = lampu lalu lintas." },
+      { id: "rll_2", type: "mcq", badge: "Jalan · Penyeberangan", prompt: "Jalur garis putih di jalan untuk pejalan kaki menyeberang (zebra cross) adalah...", promptRomaji: "横断歩道 = ?", sub: "おうだん = menyeberang.", options: [{ jp: "おうだんほどう", romaji: "oudan hodou" }, { jp: "ほどうきょう", romaji: "hodoukyou" }, { jp: "ちゅうりんじょう", romaji: "chuurinjou" }, { jp: "かど", romaji: "kado" }], answer: 0, explain: "BENAR: おうだんほどう (oudan hodou) = zebra cross." },
+      { id: "rll_3", type: "mcq", badge: "Jalan · Parkir", prompt: "Bedakan! Tempat parkir khusus SEPEDA di dekat stasiun Jepang disebut...", promptRomaji: "駐輪場 vs 駐車場", sub: "輪 (りん) = roda sepeda!", options: [{ jp: "ちゅうしゃじょう", romaji: "chuushajou" }, { jp: "ちゅうりんじょう", romaji: "chuurinjou" }, { jp: "こうさてん", romaji: "kousaten" }, { jp: "つうこうどめ", romaji: "tsuukoudome" }], answer: 1, explain: "BENAR: ちゅうりんじょう = parkir sepeda, ちゅうしゃじょう = parkir mobil." },
+      { id: "rll_4", type: "mcq", badge: "Rambu · Wajib", prompt: "Rambu segitiga merah bertuliskan 「止まれ (とまれ)」 berarti...", promptRomaji: "tomare", sub: "Banyak di persimpangan kecil Jepang.", options: [{ jp: "berhenti sepenuhnya", romaji: "" }, { jp: "dilarang parkir", romaji: "" }, { jp: "satu arah", romaji: "" }, { jp: "jalan ditutup", romaji: "" }], answer: 0, explain: "BENAR: とまれ = berhenti!" },
+      { id: "rll_5", type: "mcq", badge: "Rambu · Arah", prompt: "Rambu 「一方通行 (いっぽうつうこう)」 artinya...", promptRomaji: "ippou tsuukou", sub: "一方 = satu arah.", options: [{ jp: "satu arah", romaji: "" }, { jp: "dilarang masuk", romaji: "" }, { jp: "belok kanan saja", romaji: "" }, { jp: "batas kecepatan", romaji: "" }], answer: 0, explain: "BENAR: いっぽうつうこう = jalan satu arah." },
+      { id: "rll_6", type: "mcq", badge: "Rambu · Larangan", prompt: "「駐車禁止 (ちゅうしゃきんし)」 melarang kita untuk...", promptRomaji: "chuusha kinshi", sub: "きんし = dilarang.", options: [{ jp: "memarkir mobil", romaji: "" }, { jp: "menyeberang jalan", romaji: "" }, { jp: "berjalan lurus", romaji: "" }, { jp: "berhenti di lampu merah", romaji: "" }], answer: 0, explain: "BENAR: ちゅうしゃきんし = dilarang parkir!" },
+      { id: "rll_7", type: "mcq", badge: "Rambu · Tutup", prompt: "Jika ada perbaikan jalan sehingga tidak boleh dilewati, terpasang papan...", promptRomaji: "通行止め = ?", sub: "つうこう = lalu lintas.", options: [{ jp: "つうこうどめ", romaji: "tsuukoudome" }, { jp: "いっぽうつうこう", romaji: "ippou tsuukou" }, { jp: "おうだんほどう", romaji: "oudan hodou" }, { jp: "かど", romaji: "kado" }], answer: 0, explain: "BENAR: つうこうどめ (tsuukoudome) = jalan ditutup." },
+      { id: "rll_8", type: "mcq", badge: "Jalan · Jembatan", prompt: "「ほどうきょう」 (歩道橋) adalah...", promptRomaji: "hodoukyou", sub: "ほどう (trotoar) + きょう (jembatan).", options: [{ jp: "jembatan penyeberangan orang (JPO)", romaji: "" }, { jp: "zebra cross", romaji: "" }, { jp: "parkir mobil", romaji: "" }, { jp: "sudut jalan", romaji: "" }], answer: 0, explain: "BENAR: ほどうきょう = jembatan penyeberangan orang." },
+      { id: "rll_9", type: "mcq", badge: "Jalan · Sudut", prompt: "「みぎの （　　） を まがって ください」 (Tolong belok di SUDUT kanan).", promptRomaji: "sudut = ?", sub: "角.", options: [{ jp: "かど", romaji: "kado" }, { jp: "はし", romaji: "hashi" }, { jp: "しんごう", romaji: "shingou" }, { jp: "とまれ", romaji: "tomare" }], answer: 0, explain: "BENAR: かど (kado) = sudut/pojok jalan." },
+      { id: "rll_10", type: "mcq", badge: "Rambu · Masuk", prompt: "「進入禁止 (しんにゅうきんし)」 artinya...", promptRomaji: "shinnyuu kinshi", sub: "Tanda bulat merah dengan garis putih horizontal.", options: [{ jp: "dilarang masuk", romaji: "" }, { jp: "dilarang merokok", romaji: "" }, { jp: "dilarang memotret", romaji: "" }, { jp: "bebas parkir", romaji: "" }], answer: 0, explain: "BENAR: しんにゅうきんし = dilarang masuk." }
+    ]
+  },
+
+  // ==================== 19. DEPARTMENT STORE, HARI LIBUR & FESTIVAL JEPANG ====================
+  {
+    id: "depato_libur",
+    icon: "🏬",
+    title: "Department Store, Hari Libur & Festival Jepang (デパート・しゅくじつ・まつり)",
+    refSource: "Reference Words Bab 3, 5, 12 & 19 Minna no Nihongo I",
+    summary: "Lantai & bagian belanja department store Jepang, hari libur nasional, perayaan musiman, dan budaya tradisional.",
+    tip: "Di department store Jepang, makanan lezat (depachika) hampir selalu berada di ちかいっかい (B1F), dan taman/atap ada di おくじょう (RF)!",
+    groups: [
+      {
+        name: "Lantai & Bagian Department Store (Ref. Bab 3)",
+        items: [
+          { jp: "ちかいっかい (B1F) / いっかい (1F) / おくじょう (RF)", kanji: "地下一階 / 一階 / 屋上", romaji: "chika ikkai / ikkai / okujou", arti: "basement 1 / lantai 1 / atap gedung" },
+          { jp: "しょくりょうひん / けしょうひん", kanji: "食料品 / 化粧品", romaji: "shokuryouhin / keshouhin", arti: "bahan makanan & bento / kosmetik" },
+          { jp: "しんしふく / ふじんふく / こどもふく / スポーツようひん", kanji: "紳士服 / 婦人服 / 子供服", romaji: "shinshifuku / fujinfuku / kodomofuku / supootsu youhin", arti: "baju pria / baju wanita / baju anak / alat olahraga" }
+        ]
+      },
+      {
+        name: "Hari Libur Nasional Jepang (しゅくじつ — Ref. Bab 5)",
+        items: [
+          { jp: "がんじつ (1/1) / せいじんのひ", kanji: "元日 / 成人の日", romaji: "ganjitsu / seijin no hi", arti: "Tahun Baru (1 Jan) / Hari Kedewasaan (Senin ke-2 Jan)" },
+          { jp: "しゅんぶんのひ / こどものひ (5/5)", kanji: "春分の日 / こどもの日", romaji: "shunbun no hi / kodomo no hi", arti: "Ekuinoks Musim Semi / Hari Anak (5 Mei)" },
+          { jp: "うみのひ / やまのひ / けいろうのひ", kanji: "海の日 / 山の日 / 敬老の日", romaji: "umi no hi / yama no hi / keirou no hi", arti: "Hari Laut / Hari Gunung / Hari Menghormati Lansia" },
+          { jp: "ぶんかのひ (11/3) / てんのうたんじょうび (2/23)", kanji: "文化の日 / 天皇誕生日", romaji: "bunka no hi / tennou tanjoubi", arti: "Hari Kebudayaan / Hari Ulang Tahun Kaisar" }
+        ]
+      },
+      {
+        name: "Festival & Budaya Tradisional (Ref. Bab 12 & 19)",
+        items: [
+          { jp: "おしょうがつ / せつぶん / ひなまつり", kanji: "お正月 / 節分 / 雛祭り", romaji: "oshougatsu / setsubun / hinamatsuri", arti: "Tahun Baru / lempar kacang usir roh jahat / festival boneka anak perempuan (3/3)" },
+          { jp: "おはなみ / たなばた / おぼん / おおみそか", kanji: "お花見 / 七夕 / お盆 / 大晦日", romaji: "ohanami / tanabata / obon / oomisoka", arti: "lihat sakura / festival bintang (7/7) / libur arwah leluhur (Ags) / malam pergantian tahun (31/12)" },
+          { jp: "さどう / かどう / しょどう / かぶき / おりがみ / しょうぎ", kanji: "茶道 / 華道 / 書道 / 歌舞伎 / 将棋", romaji: "sadou / kadou / shodou / kabuki / origami / shougi", arti: "upacara teh / merangkai bunga / kaligrafi / teater kabuki / lipat kertas / catur Jepang" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rdep_1", type: "mcq", badge: "Depato · Ref. Bab 3", prompt: "Lantai paling bawah (B1F) di department store Jepang yang terkenal menjual bento & kue adalah...", promptRomaji: "地下一階 = ?", sub: "Lawan dari おくじょう (atap).", options: [{ jp: "ちかいっかい", romaji: "chika ikkai" }, { jp: "おくじょう", romaji: "okujou" }, { jp: "いっかい", romaji: "ikkai" }, { jp: "さんがい", romaji: "sangai" }], answer: 0, explain: "BENAR: ちかいっかい (chika ikkai) = lantai basement 1 (B1F)." },
+      { id: "rdep_2", type: "mcq", badge: "Depato · Bagian", prompt: "Pasangan arti 「けしょうひん」 dan 「しょくりょうひん」 adalah...", promptRomaji: "keshouhin & shokuryouhin", sub: "化粧品 & 食料品.", options: [{ jp: "kosmetik & bahan makanan", romaji: "" }, { jp: "baju pria & baju wanita", romaji: "" }, { jp: "alat tulis & mainan", romaji: "" }, { jp: "sepatu & tas", romaji: "" }], answer: 0, explain: "BENAR: けしょうひん = kosmetik, しょくりょうひん = bahan makanan." },
+      { id: "rdep_3", type: "mcq", badge: "Depato · Pakaian", prompt: "Bagian lantai yang menjual baju wanita (pakaian ibu/perempuan) adalah...", promptRomaji: "婦人服 = ?", sub: "しんし = pria, ふじん = wanita.", options: [{ jp: "しんしふく", romaji: "shinshifuku" }, { jp: "ふじんふく", romaji: "fujinfuku" }, { jp: "こどもふく", romaji: "kodomofuku" }, { jp: "おくじょう", romaji: "okujou" }], answer: 1, explain: "BENAR: ふじんふく = pakaian wanita." },
+      { id: "rdep_4", type: "mcq", badge: "Libur · Ref. Bab 5", prompt: "Tanggal 5 Mei adalah 「こどものひ」, yaitu hari libur...", promptRomaji: "kodomo no hi", sub: "Biasa ada bendera ikan koinobori.", options: [{ jp: "Hari Anak-anak", romaji: "" }, { jp: "Hari Gunung", romaji: "" }, { jp: "Hari Laut", romaji: "" }, { jp: "Hari Kebudayaan", romaji: "" }], answer: 0, explain: "BENAR: こどものひ = Hari Anak-anak (5 Mei)." },
+      { id: "rdep_5", type: "mcq", badge: "Libur · Lansia", prompt: "「けいろうのひ」 (敬老の日) artinya...", promptRomaji: "keirou no hi", sub: "老 = orang tua / lansia.", options: [{ jp: "Hari Menghormati Lansia", romaji: "" }, { jp: "Hari Kedewasaan", romaji: "" }, { jp: "Tahun Baru", romaji: "" }, { jp: "Hari Ulang Tahun Kaisar", romaji: "" }], answer: 0, explain: "BENAR: けいろうのひ = Hari Menghormati Lansia." },
+      { id: "rdep_6", type: "mcq", badge: "Festival · Ref. Bab 12", prompt: "Tradisi melihat bunga sakura mekar sambil piknik di bawah pohon disebut...", promptRomaji: "お花見 = ?", sub: "はな = bunga, み = melihat.", options: [{ jp: "おはなみ", romaji: "ohanami" }, { jp: "たなばた", romaji: "tanabata" }, { jp: "おぼん", romaji: "obon" }, { jp: "せつぶん", romaji: "setsubun" }], answer: 0, explain: "BENAR: おはなみ (ohanami) = menikmati bunga sakura." },
+      { id: "rdep_7", type: "mcq", badge: "Festival · Akhir Tahun", prompt: "Malam tanggal 31 Desember (malam pergantian tahun di Jepang) disebut...", promptRomaji: "大晦日 = ?", sub: "Biasa makan toshikoshi soba.", options: [{ jp: "おおみそか", romaji: "oomisoka" }, { jp: "がんじつ", romaji: "ganjitsu" }, { jp: "ひなまつり", romaji: "hinamatsuri" }, { jp: "おぼん", romaji: "obon" }], answer: 0, explain: "BENAR: おおみそか (oomisoka) = malam tahun baru (31 Des)." },
+      { id: "rdep_8", type: "mcq", badge: "Budaya · Ref. Bab 19", prompt: "Pasangan arti 「さどう」, 「かどう」, dan 「しょどう」 adalah...", promptRomaji: "sadou, kadou, shodou", sub: "茶道, 華道, 書道.", options: [{ jp: "upacara teh, merangkai bunga, kaligrafi", romaji: "" }, { jp: "catur Jepang, karate, sumo", romaji: "" }, { jp: "teater kabuki, origami, judo", romaji: "" }, { jp: "festival bintang, sakura, obon", romaji: "" }], answer: 0, explain: "BENAR: さどう = upacara teh, かどう = merangkai bunga (ikebana), しょどう = kaligrafi." },
+      { id: "rdep_9", type: "mcq", badge: "Budaya · Permainan", prompt: "Permainan papan catur tradisional Jepang disebut...", promptRomaji: "将棋 = ?", sub: "Bukan おりがみ.", options: [{ jp: "しょうぎ", romaji: "shougi" }, { jp: "かぶき", romaji: "kabuki" }, { jp: "おりがみ", romaji: "origami" }, { jp: "ひなまつり", romaji: "hinamatsuri" }], answer: 0, explain: "BENAR: しょうぎ (shougi) = catur tradisional Jepang." },
+      { id: "rdep_10", type: "mcq", badge: "Festival · Musim Panas", prompt: "Festival bintang tanggal 7 Juli di mana orang menulis harapan di kertas warna-warni adalah...", promptRomaji: "七夕 = ?", sub: "Dipasang di ranting bambu.", options: [{ jp: "たなばた", romaji: "tanabata" }, { jp: "せつぶん", romaji: "setsubun" }, { jp: "ひなまつり", romaji: "hinamatsuri" }, { jp: "おしょうがつ", romaji: "oshougatsu" }], answer: 0, explain: "BENAR: たなばた (tanabata) = festival bintang 7 Juli." }
+    ]
+  },
+
+  // ==================== 20. GERAKAN TUBUH, SAPAAN ORANG, BERITA & TAHAPAN HIDUP ====================
+  {
+    id: "aksi_sapaan",
+    icon: "🏃",
+    title: "Gerakan Tubuh, Sapaan Orang, Berita & Tahapan Hidup (うごき・よびかた・じんせい)",
+    refSource: "Reference Words Bab 18, 20, 21, 24 & 25 Minna no Nihongo I",
+    summary: "Kumpulan kata kerja gerakan dasar, cara memanggil orang dengan tepat, kosakata berita/bencana, hadiah, & siklus hidup.",
+    tip: "Hati-hati memanggil orang asing di Jepang: pakai ～さん / おにいさん / おばさん sesuai konteks, dan JANGAN sembarangan memakai きみ atau おれ ke orang yang belum akrab atau atasan!",
+    groups: [
+      {
+        name: "Gerakan Tubuh / Aksi Fisik (うごき — Ref. Bab 18)",
+        items: [
+          { jp: "とぶ / のぼる / はしる / およぐ", kanji: "飛ぶ / 登る / 走る / 泳ぐ", romaji: "tobu / noboru / hashiru / oyogu", arti: "melompat/terbang / memanjat/mendaki / berlari / berenang" },
+          { jp: "ける / なげる / たたく / ひく / おす", kanji: "蹴る / 投げる / 叩く / 引く / 押す", romaji: "keru / nageru / tataku / hiku / osu", arti: "menendang / melempar / memukul/menepuk / menarik / mendorong" },
+          { jp: "まげる / ころぶ / ふりむく", kanji: "曲げる / 転ぶ / 振り向く", romaji: "mageru / korobu / furimuku", arti: "menekuk / terjatuh/terpeleset / menoleh ke belakang" }
+        ]
+      },
+      {
+        name: "Sapaan & Panggilan Orang (ひとを よぶ とき — Ref. Bab 20)",
+        items: [
+          { jp: "～さん / ～ちゃん / ～くん / ～せんせい", kanji: "～先生", romaji: "~san / ~chan / ~kun / ~sensei", arti: "sopan umum / akrab (anak/cewek) / anak laki-laki & junior / guru-dokter" },
+          { jp: "おにいさん / おねえさん / おじさん / おばさん", kanji: "お兄さん / お姉さん", romaji: "oniisan / oneesan / ojisan / obasan", arti: "panggilan ramah ke mas / mbak / bapak / ibu" },
+          { jp: "ぼく / きみ / おれ (Kasual — Laki-laki/Teman)", kanji: "僕 / 君 / 俺", romaji: "boku / kimi / ore", arti: "aku (cowok sopan) / kamu (ke teman/junior) / gue (sangat kasual)" }
+        ]
+      },
+      {
+        name: "Berita, Bencana, Hadiah & Siklus Hidup (Ref. Bab 21, 24 & 25)",
+        items: [
+          { jp: "せいじ / けいざい / せんきょ / ニュース", kanji: "政治 / 経済 / 選挙", romaji: "seiji / keizai / senkyo / nyuusu", arti: "politik / ekonomi / pemilu / berita" },
+          { jp: "じこ / じけん / じしん / たいふう / てんきよほう", kanji: "事故 / 事件 / 地震 / 台風 / 天気予報", romaji: "jiko / jiken / jishin / taifuu / tenki yohou", arti: "kecelakaan / kasus kriminal / gempa bumi / topan / prakiraan cuaca" },
+          { jp: "しゅっさんいわい / けっこんいわい / おみまい / おみやげ", kanji: "出産祝い / 結婚祝い / お見舞い / お土産", romaji: "shussan iwai / kekkon iwai / omimai / omiyage", arti: "hadiah kelahiran / hadiah nikah / bingkisan jenguk sakit / oleh-oleh" },
+          { jp: "おちゅうげん / おせいぼ / おとしだま", kanji: "お中元 / お歳暮 / お年玉", romaji: "ochuugen / oseibo / otoshidama", arti: "hadiah pertengahan tahun / hadiah akhir tahun / uang angpao Tahun Baru" },
+          { jp: "うまれます → にゅうがく → そつぎょう → しゅうしょく → けっこん → ていねん", kanji: "生まれます・入学・卒業・就職・結婚・定年", romaji: "umaremasu → nyuugaku → sotsugyou → shuushoku → kekkon → teinen", arti: "lahir → masuk sekolah → lulus → dapat kerja → menikah → pensiun" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "raks_1", type: "mcq", badge: "Gerakan · Ref. Bab 18", prompt: "Pasangan arti 「なげる」 dan 「ける」 adalah...", promptRomaji: "nageru & keru", sub: "Sering muncul dalam olahraga baseball/sepak bola.", options: [{ jp: "melempar & menendang", romaji: "" }, { jp: "menarik & mendorong", romaji: "" }, { jp: "melompat & berenang", romaji: "" }, { jp: "menekuk & terjatuh", romaji: "" }], answer: 0, explain: "BENAR: なげる = melempar, ける = menendang." },
+      { id: "raks_2", type: "mcq", badge: "Gerakan · Ref. Bab 18", prompt: "「ころぶ」 (転ぶ) artinya...", promptRomaji: "korobu", sub: "Hati-hati saat jalan licin/bersalju.", options: [{ jp: "terjatuh / terpeleset", romaji: "" }, { jp: "berlari cepat", romaji: "" }, { jp: "menoleh ke belakang", romaji: "" }, { jp: "mendaki gunung", romaji: "" }], answer: 0, explain: "BENAR: ころぶ = terjatuh / terpeleset." },
+      { id: "raks_3", type: "mcq", badge: "Sapaan · Ref. Bab 20", prompt: "Saat memanggil nama sendiri maupun rekan kerja baru secara sopan dan netral, akhiran yang wajib dipakai adalah...", promptRomaji: "~san vs ~chan / ~kun", sub: "Standar umum di kantor & perkenalan.", options: [{ jp: "～さん", romaji: "~san" }, { jp: "～ちゃん", romaji: "~chan" }, { jp: "きみ", romaji: "kimi" }, { jp: "おれ", romaji: "ore" }], answer: 0, explain: "BENAR: ～さん adalah akhiran sopan standar di segala situasi." },
+      { id: "raks_4", type: "mcq", badge: "Berita · Ref. Bab 21", prompt: "「じしん」 (地震) dan 「たいふう」 (台風) adalah berita tentang...", promptRomaji: "jishin & taifuu", sub: "Bencana alam yang sering terjadi di Jepang.", options: [{ jp: "gempa bumi & topan", romaji: "" }, { jp: "politik & ekonomi", romaji: "" }, { jp: "pemilu & kecelakaan", romaji: "" }, { jp: "kasus kriminal & cuaca cerah", romaji: "" }], answer: 0, explain: "BENAR: じしん = gempa bumi, たいふう = badai topan." },
+      { id: "raks_5", type: "mcq", badge: "Berita · Ref. Bab 21", prompt: "Pasangan arti 「じこ」 dan 「せんきょ」 adalah...", promptRomaji: "jiko & senkyo", sub: "事故 & 選挙.", options: [{ jp: "kecelakaan & pemilu", romaji: "" }, { jp: "ekonomi & politik", romaji: "" }, { jp: "gempa & banjir", romaji: "" }, { jp: "berita & koran", romaji: "" }], answer: 0, explain: "BENAR: じこ = kecelakaan, せんきょ = pemilihan umum." },
+      { id: "raks_6", type: "mcq", badge: "Hadiah · Ref. Bab 24", prompt: "Uang hadiah/angpao yang diberikan kepada anak-anak saat Tahun Baru di Jepang disebut...", promptRomaji: "お年玉 = ?", sub: "Tradisi tiap bulan Januari.", options: [{ jp: "おとしだま", romaji: "otoshidama" }, { jp: "おみまい", romaji: "omimai" }, { jp: "おちゅうげん", romaji: "ochuugen" }, { jp: "おみやげ", romaji: "omiyage" }], answer: 0, explain: "BENAR: おとしだま (otoshidama) = uang angpao Tahun Baru." },
+      { id: "raks_7", type: "mcq", badge: "Hadiah · Sakit", prompt: "Saat menjenguk teman yang sedang dirawat di rumah sakit, bingkisan yang dibawa disebut...", promptRomaji: "お見舞い = ?", sub: "Bedakan dengan おみやげ (oleh-oleh liburan).", options: [{ jp: "おみまい", romaji: "omimai" }, { jp: "おみやげ", romaji: "omiyage" }, { jp: "しゅっさんいわい", romaji: "shussan iwai" }, { jp: "おせいぼ", romaji: "oseibo" }], answer: 0, explain: "BENAR: おみまい (omimai) = hadiah/kunjungan jenguk orang sakit." },
+      { id: "raks_8", type: "mcq", badge: "Hadiah · Musim", prompt: "Pasangan tradisi hadiah musiman 「おちゅうげん」 dan 「おせいぼ」 diberikan pada...", promptRomaji: "ochuugen & oseibo", sub: "Ucapan terima kasih ke atasan/relasi.", options: [{ jp: "pertengahan tahun & akhir tahun", romaji: "" }, { jp: "pernikahan & kelahiran", romaji: "" }, { jp: "kelulusan & masuk sekolah", romaji: "" }, { jp: "ulang tahun & wisuda", romaji: "" }], answer: 0, explain: "BENAR: おちゅうげん = pertengahan tahun (Juli), おせいぼ = akhir tahun (Desember)." },
+      { id: "raks_9", type: "mcq", badge: "Hidup · Ref. Bab 25", prompt: "Urutan tahapan hidup 「しゅうしょく → けっこん → ていねん」 artinya...", promptRomaji: "shuushoku → kekkon → teinen", sub: "就職 → 結婚 → 定年.", options: [{ jp: "dapat kerja → menikah → pensiun", romaji: "" }, { jp: "lahir → lulus → masuk sekolah", romaji: "" }, { jp: "masuk kuliah → lulus → lahir", romaji: "" }, { jp: "pensiun → menikah → kerja", romaji: "" }], answer: 0, explain: "BENAR: しゅうしょく = dapat kerja, けっこん = menikah, ていねん = pensiun." },
+      { id: "raks_10", type: "mcq", badge: "Aksi · Menoleh", prompt: "「ふりむく」 (振り向く) berarti...", promptRomaji: "furimuku", sub: "Saat dipanggil dari belakang.", options: [{ jp: "menoleh ke belakang", romaji: "" }, { jp: "melompat ke depan", romaji: "" }, { jp: "duduk bersila", romaji: "" }, { jp: "menarik pintu", romaji: "" }], answer: 0, explain: "BENAR: ふりむく = menoleh ke belakang." }
+    ]
+  },
+
+  // ==================== 21. LAMPIRAN MASTER: KONJUGASI, PARTIKEL & TRANSITIF/INTRANSITIF ====================
+  {
+    id: "konjugasi_partikel",
+    icon: "🧩",
+    title: "Lampiran Master: 6 Bentuk Kata Kerja, Partikel Penjebak & Kata Sifat",
+    refSource: "Lampiran IV & V Minna no Nihongo I (Bab 1–25)",
+    summary: "Rujukan ringkas sekali lihat + kuis khusus untuk 6 bentuk kata kerja (Grup I/II/III), 4 kontras partikel rawan tertukar, dan 3 sifat な penjebak.",
+    tip: "Kuasai 3 bentuk kunci (て・ない・辞書) untuk Grup I terlebih dahulu: begitu て形 (te) beres, た形 (ta) tinggal ganti て→た dan で→だ!",
+    groups: [
+      {
+        name: "6 Bentuk Konjugasi Kata Kerja N5 (Grup I, II, & III)",
+        items: [
+          { jp: "Grup I (い/ち/り → って・った)", kanji: "買います / 待ちます / 帰ります", romaji: "kaimasu → katte / kawanai / kau / katta", arti: "V-i/chi/ri berubah jadi ～って (te), ～った (ta), dan ～わない (khusus い → わ!)" },
+          { jp: "Grup I (み/び/に → んで・んだ)", kanji: "飲みます / 遊びます / 死にます", romaji: "nomimasu → nonde / nomanai / nomu / nonda", arti: "V-mi/bi/ni berubah jadi ～んで (de), ～んだ (da)" },
+          { jp: "Grup I (き → いて, ぎ → いで, し → して)", kanji: "書きます / 泳ぎます / 話します", romaji: "kakimasu → kaite | oyogimasu → oyoide | ikimasu → itte (khusus!)", arti: "Waspadai pengecualian wajib: 行きます → いって / いった!" },
+          { jp: "Grup II (Buang ます + akhiran)", kanji: "食べます / 見ます / 起きます", romaji: "tabemasu → tabete / tabenai / taberu / tabeta", arti: "Paling gampang! Cukup lepas ます lalu tempel て / ない / る / た" },
+          { jp: "Grup III (Hanya 2 kata: します & きます)", kanji: "します / 来ます", romaji: "shimasu → shite / shinai / suru / shita | kimasu → kite / konai / kuru / kita", arti: "Perhatikan bacaan き → こ pada こない (tidak datang)!" }
+        ]
+      },
+      {
+        name: "4 Pasangan Partikel Penjebak N5 (Wajib Hafal Kontrasnya!)",
+        items: [
+          { jp: "に (diam / titik waktu) vs で (aksi / alat)", kanji: "に vs で", romaji: "ni vs de", arti: "つくえに あります (ada diam) · レストランで たべます (aksi di tempat) · バスで いきます (alat)" },
+          { jp: "は (topik) vs が (subjek baru / suka-bisa-ada)", kanji: "は vs が", romaji: "wa vs ga", arti: "わたしは インドネシア人です (topik) · コーヒーが すきです / わかります / あります" },
+          { jp: "を (objek aksi / melintas) vs に (masuk / bertemu)", kanji: "を vs に", romaji: "o vs ni", arti: "こうえんを さんぽします / でんしゃを おります ↔ でんしゃに のります / ともだちに あいます" },
+          { jp: "～から (alasan) vs ～まで (sampai batas)", kanji: "から vs まで", romaji: "kara vs made", arti: "9じから 5じまで (rentang waktu) · あめが ふりますから (karena hujan)" }
+        ]
+      },
+      {
+        name: "3 Kata Sifat な Berujung Bunyi -i & Pengecualian いい",
+        items: [
+          { jp: "きれい / ゆうめい / きらい (+ な)", kanji: "綺麗 / 有名 / 嫌い", romaji: "kirei / yuumei / kirai (+ na)", arti: "Ketiganya kata sifat な! Negatif: じゃありません (BUKAN くない!)" },
+          { jp: "いい (よい) → よくない / よかった / よくて", kanji: "良い", romaji: "ii (yoi) → yokunai / yokatta / yokute", arti: "Semua perubahan いい WAJIB memakai akar よ (yo)!" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rkon_1", type: "mcq", badge: "Konjugasi · Pengecualian", prompt: "Bentuk て形 (te-kei) dan た形 (ta-kei) yang benar untuk 「いきます (pergi)」 adalah...", promptRomaji: "ikimasu → ?", sub: "Pengecualian wajib Grup I!", options: [{ jp: "いいて ・ いいた", romaji: "iite · iita" }, { jp: "いって ・ いった", romaji: "itte · itta" }, { jp: "いで ・ いだ", romaji: "ide · ida" }, { jp: "いきって ・ いきた", romaji: "ikitte · ikita" }], answer: 1, explain: "BENAR: いって / いった (satu-satunya pengecualian di pola ～き!)." },
+      { id: "rkon_2", type: "mcq", badge: "Konjugasi · Grup III", prompt: "Bentuk ない形 (negatif biasa) untuk 「きます (datang)」 adalah...", promptRomaji: "kimasu → ?", sub: "Bunyi depan berubah dari ki ke ko!", options: [{ jp: "きない", romaji: "kinai" }, { jp: "こない", romaji: "konai" }, { jp: "くらない", romaji: "kuranai" }, { jp: "かいない", romaji: "kainai" }], answer: 1, explain: "BENAR: きます → こない (konai)." },
+      { id: "rkon_3", type: "mcq", badge: "Konjugasi · Grup I (い)", prompt: "Bentuk ない形 (negatif biasa) untuk 「かいます (membeli)」 adalah...", promptRomaji: "kaimasu → ?", sub: "Huruf い berubah menjadi わ, bukan あ!", options: [{ jp: "かあない", romaji: "kaanai" }, { jp: "かわない", romaji: "kawanai" }, { jp: "かない", romaji: "kanai" }, { jp: "かえない", romaji: "kaenai" }], answer: 1, explain: "BENAR: かいます → かわない (kawanai)." },
+      { id: "rkon_4", type: "mcq", badge: "Konjugasi · Grup I (み/び/に)", prompt: "Bentuk て形 untuk 「よびます (memanggil)」 adalah...", promptRomaji: "yobimasu → ?", sub: "Pola mi/bi/ni → んで!", options: [{ jp: "よびて", romaji: "yobite" }, { jp: "よんで", romaji: "yonde" }, { jp: "よって", romaji: "yotte" }, { jp: "よんて", romaji: "yonte" }], answer: 1, explain: "BENAR: よびます → よんで (yonde)." },
+      { id: "rkon_5", type: "mcq", badge: "Partikel · Naik/Turun", prompt: "Pilih pasangan partikel yang benar: 「でんしゃ （　） のります。／ でんしゃ （　） おります。」", promptRomaji: "Naik kereta / Turun kereta", sub: "のります pakai に, おります pakai を!", options: [{ jp: "に ・ を", romaji: "ni · o" }, { jp: "を ・ に", romaji: "o · ni" }, { jp: "で ・ から", romaji: "de · kara" }, { jp: "へ ・ が", romaji: "e · ga" }], answer: 0, explain: "BENAR: でんしゃに のります (naik) dan でんしゃを おります (turun)!" },
+      { id: "rkon_6", type: "mcq", badge: "Partikel · Tempat", prompt: "「こうえんの なか （　） さんぽします。」 (Jalan-jalan menyusuri taman).", promptRomaji: "Kata kerja bergerak melewati area!", sub: "さんぽします / わたります / でます.", options: [{ jp: "を", romaji: "o" }, { jp: "に", romaji: "ni" }, { jp: "へ", romaji: "e" }, { jp: "と", romaji: "to" }], answer: 0, explain: "BENAR: を (o) dipakai untuk area yang dilintasi seperti さんぽします!" },
+      { id: "rkon_7", type: "mcq", badge: "Partikel · Kemampuan", prompt: "「わたしは りょうり （　） じょうずです。」 (Saya pandai memasak).", promptRomaji: "じょうず / へた / すき / わかります", sub: "Wajib partikel fokus kemampuan.", options: [{ jp: "が", romaji: "ga" }, { jp: "を", romaji: "o" }, { jp: "で", romaji: "de" }, { jp: "に", romaji: "ni" }], answer: 0, explain: "BENAR: が (ga) berpasangan dengan じょうず / へた / すき / きらい / わかります." },
+      { id: "rkon_8", type: "mcq", badge: "KS · Pengecualian いい", prompt: "Bentuk lampau dan negatif dari 「いいです (bagus)」 adalah...", promptRomaji: "ii → ?", sub: "Wajib pakai akar よ (yo)!", options: [{ jp: "いいかったです ・ いいくないです", romaji: "iikatta · iikunai" }, { jp: "よかったです ・ よくないです", romaji: "yokatta desu · yokunai desu" }, { jp: "いいでした ・ いいじゃありません", romaji: "ii deshita · ii ja arimasen" }, { jp: "よったです ・ よないです", romaji: "yotta · yonai" }], answer: 1, explain: "BENAR: よかったです / よくないです (pakai akar よ)." },
+      { id: "rkon_9", type: "mcq", badge: "KS · な Berujung -i", prompt: "Bentuk negatif yang benar untuk 「ゆうめい (terkenal)」 adalah...", promptRomaji: "yuumei (sifat な)", sub: "Jangan terkecoh bunyi -ei!", options: [{ jp: "ゆうめくないです", romaji: "yuumekunai desu" }, { jp: "ゆうめいじゃありません", romaji: "yuumei ja arimasen" }, { jp: "ゆうめいくないです", romaji: "yuumeikunai desu" }, { jp: "ゆうめいなありません", romaji: "yuumei na arimasen" }], answer: 1, explain: "BENAR: ゆうめいじゃありません (karena ゆうめい adalah kata sifat な)." },
+      { id: "rkon_10", type: "mcq", badge: "Partikel · Bertemu", prompt: "「えきで ともだち （　） あいます。」 (Bertemu teman di stasiun).", promptRomaji: "tomodachi (?) aimasu", sub: "Target bertemu memakai に!", options: [{ jp: "に", romaji: "ni" }, { jp: "を", romaji: "o" }, { jp: "で", romaji: "de" }, { jp: "から", romaji: "kara" }], answer: 0, explain: "BENAR: ともだちに あいます (target bertemu memakai に)." }
     ]
   }
 ];

@@ -348,6 +348,10 @@ rt {
   min-width: 0;
 }
 
+.m-tab-btn-wide {
+  grid-column: 1 / -1;
+}
+
 .m-tab-icon {
   font-size: 15px;
   line-height: 1;
@@ -1345,7 +1349,7 @@ rt {
   border-style: dashed;
 }
 
-/* Referensi 11 Kategori */
+/* Referensi 21 Kategori */
 .m-ref-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1638,7 +1642,7 @@ rt {
   max-width: 560px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: center;
   gap: 8px;
   padding: 0 12px 8px;
