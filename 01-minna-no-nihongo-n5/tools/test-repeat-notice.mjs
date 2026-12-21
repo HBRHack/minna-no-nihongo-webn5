@@ -213,11 +213,11 @@ check("summarizeKotobaRecallAchievements & getKotobaRecallBabStatus terpisah tot
   assert.equal(full.unlockedCount, 8);
 });
 
-check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v67), dan tidak ada versi lama tersisa", () => {
+check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v68), dan tidak ada versi lama tersisa", () => {
   const sw = fs.readFileSync(new URL("../web/sw.js", import.meta.url), "utf8");
   const swVersion = (sw.match(/CACHE_VERSION = "([^"]+)"/) || [])[1];
   assert.equal(swVersion, S.ASSET_VERSION);
-  assert.equal(S.ASSET_VERSION, "20261214-v67");
+  assert.equal(S.ASSET_VERSION, "20261214-v68");
   const files = [
     "../web/index.html",
     "../web/jft/index.html",

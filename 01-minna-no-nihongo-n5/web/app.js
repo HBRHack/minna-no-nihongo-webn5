@@ -11784,7 +11784,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261214-v67").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261214-v68").catch(() => {});
       });
     }
   }
