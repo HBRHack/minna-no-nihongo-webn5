@@ -46,6 +46,7 @@
   const S = window.MNN_SHARED || {};
   const AUDIO = window.MNN_IRODORI_AUDIO || null;
   const T = window.MNN_IRODORI_TOOLS || null;
+  const EMOJI = window.MNN_IRODORI_A1_EMOJI || null;
   const META = window.MNN_IRODORI_A1_META || { topics: [], lessons: [], candos: [] };
   const LESSONS_DATA = window.MNN_IRODORI_A1_LESSONS || {};
   const POCKET = window.MNN_IRODORI_A1_POCKET || {
@@ -93,8 +94,31 @@
       bestStreak: Math.max(0, Math.floor(Number(src.bestStreak) || 0)),
       history: Array.isArray(src.history) ? src.history.slice(0, 30) : [],
       speechRate: Number(src.speechRate) === 0.75 ? 0.75 : 1.0,
+      voiceSwapGender: Boolean(src.voiceSwapGender),
+      voiceMaleURI: typeof src.voiceMaleURI === "string" ? src.voiceMaleURI.trim() : "",
+      voiceFemaleURI: typeof src.voiceFemaleURI === "string" ? src.voiceFemaleURI.trim() : "",
       autoKanaLive: typeof src.autoKanaLive === "boolean" ? src.autoKanaLive : true,
-      showRomaji: typeof src.showRomaji === "boolean" ? src.showRomaji : true
+      showRomaji: typeof src.showRomaji === "boolean" ? src.showRomaji : true,
+      showEmoji: typeof src.showEmoji === "boolean" ? src.showEmoji : true,
+      emojiSize: src.emojiSize === "md" || src.emojiSize === "lg" ? src.emojiSize : "lg",
+      autoAudio: typeof src.autoAudio === "boolean" ? src.autoAudio : false
+    };
+  }
+
+  function getPhraseEmoji(itemId, babNum) {
+    const api = EMOJI || window.MNN_IRODORI_A1_EMOJI;
+    if (api && typeof api.getPhraseEmoji === "function") {
+      return api.getPhraseEmoji(itemId, babNum) || "💬";
+    }
+    return "💬";
+  }
+
+  function getVoicePrefs() {
+    return {
+      rate: Number(store.speechRate) === 0.75 ? 0.75 : 1.0,
+      voiceSwapGender: Boolean(store.voiceSwapGender),
+      voiceMaleURI: String(store.voiceMaleURI || ""),
+      voiceFemaleURI: String(store.voiceFemaleURI || "")
     };
   }
 
@@ -258,8 +282,13 @@
     activeDialogIsUserTurn: false,
     flashcards: {
       scope: "all", // "all" | "1" | "2" | "3" | "bab-N"
+      selectedBabs: [], // array angka 1..18; kosong = ikut preset scope
       status: "all", // "all" | "todo"
       front: "id2jp", // "id2jp" | "jp2id"
+      viewMode: "card", // "card" | "grid" | "table"
+      search: "",
+      gridFlipped: {}, // itemId -> bool
+      pickerOpen: true,
       deck: [],
       index: 0,
       flipped: false
@@ -267,10 +296,13 @@
     drill: {
       wave: "all", // "all" | "1" | "2" | "3" | "wrong"
       size: "10",
+      inputMode: "type", // "type" | "blocks"
       scopeKey: "all-10",
       items: [],
       index: 0,
       input: "",
+      currentBlocks: null,
+      selectedBlockIndices: [],
       hintKana: false,
       hintRomaji: false,
       feedback: null,
@@ -364,13 +396,17 @@
     clearDialogHighlights();
   }
 
-  function speakJp(rawText, btnEl, speakerIndex) {
-    const rate = Number(store.speechRate) === 0.75 ? 0.75 : 1.0;
+  function speakJp(rawText, btnEl, speakerIndex, gender, slot) {
+    const vp = getVoicePrefs();
+    const rate = vp.rate;
     if (AUDIO && typeof AUDIO.speakLine === "function") {
       clearDialogHighlights();
       return AUDIO.speakLine(rawText, {
         speakerIndex: Number(speakerIndex) || 0,
+        gender: gender === "male" || gender === "female" ? gender : "",
+        slot: Number.isFinite(Number(slot)) ? Number(slot) : (Number(speakerIndex) || 0),
         rate,
+        voicePrefs: vp,
         btnEl: btnEl || null
       });
     }
@@ -441,6 +477,7 @@
 
     const lines = (rawLines || []).map((ln) => ({
       speaker: String(ln.speaker || ""),
+      gender: ln.gender === "male" || ln.gender === "female" ? ln.gender : "",
       text: String(ln.audio || ln.jp || "")
     }));
     if (!lines.length) return;
@@ -453,6 +490,7 @@
       }
       AUDIO.playDialog(lines, {
         rate,
+        voicePrefs: getVoicePrefs(),
         btnEl: btnEl || null,
         skipSpeaker: ds.skipSpeaker || "",
         onLineStart: (idx, meta) => {
@@ -894,6 +932,9 @@
           const spk = String((ln && ln.speaker) || "").trim();
           if (spk && !uniqueSpeakers.includes(spk)) uniqueSpeakers.push(spk);
         });
+        const speakerMap = AUDIO && typeof AUDIO.buildDialogSpeakerMap === "function"
+          ? AUDIO.buildDialogSpeakerMap(lines)
+          : {};
         const speakerIdxMap = new Map();
         uniqueSpeakers.forEach((s, idx) => speakerIdxMap.set(s, idx));
 
@@ -913,11 +954,14 @@
                   `).join("")}
                 </select>
               </label>
+              <a class="ir-chip" href="#/stats" title="Atur suara Pria &amp; Wanita">🎙️ Atur Suara ♂/♀</a>
             </div>
             ${ds.skipSpeaker ? `<div class="ir-roleplay-note">🎭 Mode Roleplay aktif: giliran <strong>${esc(ds.skipSpeaker)}</strong> akan dijeda sejenak supaya kamu bisa mengucapkan dialognya.</div>` : ""}
             ${lines.map((ln, li) => {
               const spk = String(ln.speaker || "");
-              const spkIdx = speakerIdxMap.has(spk) ? speakerIdxMap.get(spk) : 0;
+              const spkInfo = speakerMap[spk] || { gender: li % 2 === 0 ? "male" : "female", slot: 0, index: speakerIdxMap.has(spk) ? speakerIdxMap.get(spk) : 0 };
+              const spkIdx = Number.isFinite(Number(spkInfo.index)) ? Number(spkInfo.index) : 0;
+              const isFemale = spkInfo.gender === "female";
               const isHidden = ds.hideScript && !ds.revealedLines[li];
               const isSpeaking = ui.activeDialogKey === dKey && ui.activeDialogLineIdx === li;
               const isUserTurn = isSpeaking && ui.activeDialogIsUserTurn;
@@ -925,6 +969,7 @@
                 <div class="ir-dialog-line ${isSpeaking ? "is-speaking" : ""} ${isUserTurn ? "is-user-turn" : ""}" data-dialog-line="${esc(dKey)}:${li}">
                   <div style="min-width:0;flex:1;">
                     <div class="ir-dialog-spk-row">
+                      <span class="ir-gender-badge ${isFemale ? "is-female" : "is-male"}" title="${isFemale ? "Suara Perempuan" : "Suara Laki-laki"}">${isFemale ? "♀" : "♂"}</span>
                       <span class="ir-dialog-spk">${esc(spk)}</span>
                       ${ds.skipSpeaker === spk ? `<span class="ir-badge ir-badge-warn">Giliran Kamu</span>` : ""}
                     </div>
@@ -939,7 +984,7 @@
                       ${ln.id ? `<div style="font-size:12.5px;color:var(--ir-ink-muted);">${esc(ln.id)}</div>` : ""}
                     `}
                   </div>
-                  <button type="button" class="ir-btn-audio" data-speak="${esc(ln.audio || ln.jp || "")}" data-speaker-idx="${spkIdx}" title="Dengar baris ini">🔊</button>
+                  <button type="button" class="ir-btn-audio" data-speak="${esc(ln.audio || ln.jp || "")}" data-speaker-idx="${spkIdx}" data-speak-gender="${esc(spkInfo.gender)}" data-speak-slot="${esc(spkInfo.slot)}" title="Dengar baris ini (${isFemale ? "Wanita" : "Pria"})">🔊</button>
                 </div>
               `;
             }).join("")}
@@ -951,7 +996,10 @@
         <div class="ir-panel">
           <div class="ir-panel-head-row">
             <h3 style="margin:0;">Frasa Kunci (${phrases.length})</h3>
-            <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards/bab/${lesson.num}">🃏 Flashcard Bab ${lesson.num}</a>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <button type="button" class="ir-chip ${store.showEmoji ? "is-active" : ""}" id="btnLessonToggleEmoji" aria-pressed="${store.showEmoji ? "true" : "false"}">🎨 Emoji: ${store.showEmoji ? "ON" : "OFF"}</button>
+              <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards/bab/${lesson.num}">🃏 Flashcard Bab ${lesson.num}</a>
+            </div>
           </div>
           <div class="ir-phrase-grid">
             ${phrases.map((p, pi) => {
@@ -959,8 +1007,11 @@
               const mastered = store.cardMastered.includes(pKey);
               return `
                 <div class="ir-phrase-card" style="${mastered ? "border-color:var(--ir-ok);" : ""}">
-                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;">
-                    <div style="font-size:15.5px;font-weight:700;line-height:1.7;">${formatJp(p.jp || "")}</div>
+                  <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+                    <div style="display:flex;align-items:flex-start;gap:8px;min-width:0;flex:1;">
+                      ${store.showEmoji ? `<span class="ir-phrase-emoji" aria-hidden="true">${esc(getPhraseEmoji(pKey, lesson.num))}</span>` : ""}
+                      <div style="font-size:15.5px;font-weight:700;line-height:1.7;min-width:0;">${formatJp(p.jp || "")}</div>
+                    </div>
                     <button type="button" class="ir-btn-audio" data-speak="${esc(p.audio || p.jp || "")}">🔊</button>
                   </div>
                   ${store.showRomaji && p.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;">${esc(p.romaji)}</div>` : ""}
@@ -1219,9 +1270,24 @@
 
     root.querySelectorAll("[data-speak]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        speakJp(btn.dataset.speak, btn, Number(btn.dataset.speakerIdx) || 0);
+        speakJp(
+          btn.dataset.speak,
+          btn,
+          Number(btn.dataset.speakerIdx) || 0,
+          btn.dataset.speakGender || "",
+          btn.dataset.speakSlot
+        );
       });
     });
+
+    const lessonEmojiBtn = document.getElementById("btnLessonToggleEmoji");
+    if (lessonEmojiBtn) {
+      lessonEmojiBtn.addEventListener("click", () => {
+        store.showEmoji = !store.showEmoji;
+        saveStore();
+        renderLessonView();
+      });
+    }
 
     root.querySelectorAll("[data-master-card]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1364,30 +1430,107 @@
   }
 
   /* =========================================================================
-   * View 3: Flashcard Frasa (#/flashcards & #/flashcards/bab/<N>)
+   * View 3: Kotoba & Ucapan Studio (#/flashcards & #/flashcards/bab/<N>)
    * ========================================================================= */
-  function buildFlashcardDeck(scope, status) {
-    const rawPool = getDrillPool(scope);
-    const masteredSet = new Set(store.cardMastered || []);
-    const filtered = status === "todo"
-      ? rawPool.filter((it) => !masteredSet.has(it.itemId))
-      : rawPool;
-    return filtered;
+  let lastFcSwipeAt = 0;
+
+  function normalizeSelectedBabs(list) {
+    if (!Array.isArray(list)) return [];
+    const set = new Set();
+    list.forEach((n) => {
+      const num = Number(n);
+      if (Number.isInteger(num) && num >= 1 && num <= ((META.lessons || []).length || 18)) {
+        set.add(num);
+      }
+    });
+    return Array.from(set).sort((a, b) => a - b);
   }
 
-  function resetFlashcards(scope, status, shouldShuffle) {
+  function getSelectedBabsPool(selectedBabs) {
+    const nums = normalizeSelectedBabs(selectedBabs);
+    const pool = [];
+    nums.forEach((babNum) => {
+      const d = LESSONS_DATA[babNum];
+      if (!d || !Array.isArray(d.phrases)) return;
+      d.phrases.forEach((p, phraseIdx) => {
+        if (!p || !p.jp || !p.id) return;
+        pool.push({
+          babNum,
+          phraseIdx,
+          itemId: `b${babNum}-p${phraseIdx}`,
+          jp: String(p.jp),
+          romaji: String(p.romaji || ""),
+          id: String(p.id),
+          audio: String(p.audio || p.jp)
+        });
+      });
+    });
+    return pool;
+  }
+
+  function getFlashcardsBasePool(scope, selectedBabs) {
+    const normBabs = normalizeSelectedBabs(selectedBabs);
+    if (normBabs.length > 0) return getSelectedBabsPool(normBabs);
+    return getDrillPool(scope || "all");
+  }
+
+  function filterFlashcardsBySearch(items, query) {
+    const q = String(query || "").trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((it) => {
+      const hay = `${it.jp} ${it.romaji} ${it.id} bab ${it.babNum} ${String(it.babNum).padStart(2, "0")}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function buildFlashcardDeck(scope, status, selectedBabs) {
+    const rawPool = getFlashcardsBasePool(scope, selectedBabs);
+    const masteredSet = new Set(store.cardMastered || []);
+    return status === "todo"
+      ? rawPool.filter((it) => !masteredSet.has(it.itemId))
+      : rawPool;
+  }
+
+  function resetFlashcards(scope, status, shouldShuffle, nextSelectedBabs) {
     const safeScope = scope || "all";
     const safeStatus = status === "todo" ? "todo" : "all";
-    const deck = buildFlashcardDeck(safeScope, safeStatus);
+    let babs;
+    if (Array.isArray(nextSelectedBabs)) {
+      babs = normalizeSelectedBabs(nextSelectedBabs);
+    } else if (/^bab-(\d+)$/.test(safeScope)) {
+      babs = normalizeSelectedBabs([Number(safeScope.slice(4))]);
+    } else {
+      babs = [];
+    }
+    const deck = buildFlashcardDeck(safeScope, safeStatus, babs);
     ui.flashcards.scope = safeScope;
+    ui.flashcards.selectedBabs = babs;
     ui.flashcards.status = safeStatus;
+    ui.flashcards.gridFlipped = {};
     ui.flashcards.deck = shouldShuffle ? shuffleList(deck) : deck;
     ui.flashcards.index = 0;
     ui.flashcards.flipped = false;
   }
 
+  function getFlashcardScopeLabel(fc) {
+    const babs = normalizeSelectedBabs(fc.selectedBabs);
+    if (babs.length === 1) return `Bab ${babs[0]}`;
+    if (babs.length > 1) return `${babs.length} Bab Dipilih`;
+    if (fc.scope === "1") return "Bab 1–6";
+    if (fc.scope === "2") return "Bab 7–12";
+    if (fc.scope === "3") return "Bab 13–18";
+    return "Semua 18 Bab";
+  }
+
+  function maybeAutoPlayFlashcardAudio(item) {
+    if (!store.autoAudio || ui.flashcards.viewMode !== "card" || !item) return;
+    if (window.speechSynthesis) {
+      speakJp(item.audio || item.jp, null, 0);
+    }
+  }
+
   function flipFlashcard() {
-    if (!ui.flashcards.deck.length) return;
+    if (!ui.flashcards.deck.length || ui.flashcards.viewMode !== "card") return;
     ui.flashcards.flipped = !ui.flashcards.flipped;
     const cardEl = document.getElementById("irFlashcardInner");
     if (cardEl) {
@@ -1404,29 +1547,62 @@
     ui.flashcards.index = (ui.flashcards.index + delta + len) % len;
     ui.flashcards.flipped = false;
     renderFlashcardsView();
+    maybeAutoPlayFlashcardAudio(ui.flashcards.deck[ui.flashcards.index]);
+  }
+
+  function toggleCardMasteredInStudio(itemId) {
+    const idx = store.cardMastered.indexOf(itemId);
+    if (idx >= 0) {
+      store.cardMastered.splice(idx, 1);
+      saveStore();
+    } else {
+      store.cardMastered.push(itemId);
+      saveStore();
+      if (ui.flashcards.status === "todo") {
+        const deckIdx = ui.flashcards.deck.findIndex((it) => it.itemId === itemId);
+        if (deckIdx >= 0) {
+          ui.flashcards.deck.splice(deckIdx, 1);
+          if (ui.flashcards.index >= ui.flashcards.deck.length) {
+            ui.flashcards.index = 0;
+          }
+          ui.flashcards.flipped = false;
+        }
+      }
+    }
+    renderFlashcardsView();
   }
 
   function renderFlashcardsView() {
     const root = document.getElementById("irodoriRoot");
     if (!root) return;
     const fc = ui.flashcards;
-    const allPool = getDrillPool(fc.scope);
+    const normBabs = normalizeSelectedBabs(fc.selectedBabs);
+    const allPool = getFlashcardsBasePool(fc.scope, normBabs);
     const masteredInScope = allPool.filter((it) => store.cardMastered.includes(it.itemId)).length;
     const lessonsList = (META.lessons || []).slice().sort((a, b) => Number(a.num) - Number(b.num));
     const current = fc.deck[fc.index] || null;
-    const isBabScope = /^bab-(\d+)$/.test(fc.scope);
-    const scopeBabNum = isBabScope ? Number(fc.scope.slice(4)) : 0;
+    const singleBabNum = normBabs.length === 1 ? normBabs[0] : (/^bab-(\d+)$/.test(fc.scope) ? Number(fc.scope.slice(4)) : 0);
+    const emojiSizeCls = store.emojiSize === "md" ? "is-md" : "is-lg";
+    const filteredList = (fc.viewMode === "grid" || fc.viewMode === "table")
+      ? filterFlashcardsBySearch(fc.deck, fc.search)
+      : fc.deck;
 
     const waveChips = [
-      ["all", "Semua 18 Bab"],
+      ["all", "Semua 18"],
       ["1", "Bab 1–6"],
       ["2", "Bab 7–12"],
       ["3", "Bab 13–18"]
     ];
 
-    let cardHtml = "";
-    if (!current) {
-      cardHtml = `
+    const viewChips = [
+      ["card", "🃏 Kartu Gede"],
+      ["grid", "🗂️ Grid Kartu"],
+      ["table", "📋 Tabel Hafalan"]
+    ];
+
+    let bodyHtml = "";
+    if (!fc.deck.length) {
+      bodyHtml = `
         <div class="ir-panel ir-placeholder">
           <div class="ir-placeholder-icon" aria-hidden="true">🎉</div>
           <h3>${fc.status === "todo" ? "Semua frasa di filter ini sudah hafal!" : "Belum ada kartu frasa di filter ini"}</h3>
@@ -1434,27 +1610,34 @@
           ${fc.status === "todo" ? `<button type="button" class="ir-btn ir-btn-primary" id="btnFcShowAll">Tampilkan Semua Kartu</button>` : ""}
         </div>
       `;
-    } else {
+    } else if (fc.viewMode === "card" && current) {
       const isMastered = store.cardMastered.includes(current.itemId);
       const isIdFront = fc.front === "id2jp";
+      const emojiHtml = store.showEmoji
+        ? `<div class="ir-fc-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getPhraseEmoji(current.itemId, current.babNum))}</div>`
+        : "";
       const frontContent = isIdFront
-        ? `<div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+        ? `${emojiHtml}
+           <div class="ir-fc-eyebrow">ARTI INDONESIA</div>
            <div class="ir-fc-meaning">${esc(current.id)}</div>
-           <div class="ir-fc-hint">Ketuk kartu / tekan Space untuk lihat bahasa Jepang</div>`
-        : `<div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+           <div class="ir-fc-hint">Ketuk / geser kiri–kanan · tekan Space untuk balik</div>`
+        : `${emojiHtml}
+           <div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
            <div class="ir-fc-jp">${formatJp(current.jp)}</div>
            ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
-           <div class="ir-fc-hint">Ketuk kartu / tekan Space untuk lihat artinya</div>`;
+           <div class="ir-fc-hint">Ketuk / geser kiri–kanan · tekan Space untuk balik</div>`;
       const backContent = isIdFront
-        ? `<div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+        ? `${emojiHtml}
+           <div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
            <div class="ir-fc-jp">${formatJp(current.jp)}</div>
            ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
            <div class="ir-fc-sub">${esc(current.id)}</div>`
-        : `<div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+        : `${emojiHtml}
+           <div class="ir-fc-eyebrow">ARTI INDONESIA</div>
            <div class="ir-fc-meaning">${esc(current.id)}</div>
            <div class="ir-fc-sub">${formatJp(current.jp)}</div>`;
 
-      cardHtml = `
+      bodyHtml = `
         <div class="ir-fc-meta-row">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="ir-badge ir-badge-accent">KARTU ${fc.index + 1} / ${fc.deck.length}</span>
@@ -1474,15 +1657,120 @@
         <div class="ir-fc-controls">
           <button type="button" class="ir-btn ir-btn-primary" data-speak="${esc(current.audio || current.jp)}" data-idle-label="🔊 Dengar">🔊 Dengar</button>
           <button type="button" class="ir-btn" id="btnFcFlip">🔄 Balik Kartu</button>
-          <button type="button" class="ir-btn ${isMastered ? "ir-btn-ok" : "ir-btn-accent"}" id="btnFcMaster">${isMastered ? "✓ Sudah Hafal" : "✓ Tandai Hafal"}</button>
+          <button type="button" class="ir-btn ${isMastered ? "ir-btn-ok" : "ir-btn-accent"}" id="btnFcMaster">${isMastered ? "✓ Sudah Hafal" : "✓ Hafal"}</button>
           <button type="button" class="ir-btn ir-btn-ghost" id="btnFcLater">↻ Ulangi Nanti</button>
         </div>
 
         <div class="ir-fc-nav">
           <button type="button" class="ir-btn" id="btnFcPrev" ${fc.deck.length <= 1 ? "disabled" : ""}>← Sebelumnya</button>
-          <span class="ir-fc-kbd-hint">Pintasan: <code>Space</code> balik · <code>←</code>/<code>→</code> pindah</span>
+          <span class="ir-fc-kbd-hint">Pintasan: <code>Space</code> balik · <code>←</code>/<code>→</code> pindah · Geser layar di HP</span>
           <button type="button" class="ir-btn ir-btn-primary" id="btnFcNext" ${fc.deck.length <= 1 ? "disabled" : ""}>Berikutnya →</button>
         </div>
+      `;
+    } else if (fc.viewMode === "grid") {
+      const isIdFront = fc.front === "id2jp";
+      bodyHtml = `
+        <div class="ir-fc-search-row">
+          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari frasa kana, romaji, atau arti…" aria-label="Cari frasa di Grid Kartu">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} kartu</span>
+            <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
+          </div>
+        </div>
+        ${filteredList.length ? `
+          <div class="ir-fc-grid">
+            ${filteredList.map((it) => {
+              const isMastered = store.cardMastered.includes(it.itemId);
+              const isFlipped = Boolean(fc.gridFlipped && fc.gridFlipped[it.itemId]);
+              const emojiHtml = store.showEmoji
+                ? `<div class="ir-fc-emoji ir-fc-grid-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getPhraseEmoji(it.itemId, it.babNum))}</div>`
+                : "";
+              const frontHtml = isIdFront
+                ? `${emojiHtml}
+                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · ARTI</div>
+                   <div class="ir-fc-grid-meaning">${esc(it.id)}</div>`
+                : `${emojiHtml}
+                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · KANA</div>
+                   <div class="ir-fc-grid-jp">${formatJp(it.jp)}</div>
+                   ${store.showRomaji && it.romaji ? `<div class="ir-fc-grid-romaji">${esc(it.romaji)}</div>` : ""}`;
+              const backHtml = isIdFront
+                ? `${emojiHtml}
+                   <div class="ir-fc-grid-jp">${formatJp(it.jp)}</div>
+                   ${store.showRomaji && it.romaji ? `<div class="ir-fc-grid-romaji">${esc(it.romaji)}</div>` : ""}
+                   <div style="font-size:12px;color:var(--ir-ink-muted);">${esc(it.id)}</div>`
+                : `${emojiHtml}
+                   <div class="ir-fc-grid-meaning">${esc(it.id)}</div>
+                   <div class="ir-fc-grid-jp" style="font-size:14px;">${formatJp(it.jp)}</div>`;
+              return `
+                <div class="ir-fc-grid-item ${isMastered ? "is-mastered" : ""}">
+                  <div class="ir-fc-grid-scene">
+                    <div class="ir-fc-grid-card ${isFlipped ? "is-flipped" : ""}" data-fc-grid-flip="${esc(it.itemId)}" role="button" tabindex="0" aria-label="Balik kartu ${esc(it.id)}">
+                      <div class="ir-fc-grid-face ir-fc-grid-front">${frontHtml}</div>
+                      <div class="ir-fc-grid-face ir-fc-grid-back">${backHtml}</div>
+                    </div>
+                  </div>
+                  <div class="ir-fc-grid-foot">
+                    <button type="button" class="ir-btn-audio" data-speak="${esc(it.audio || it.jp)}" title="Dengar frasa">🔊</button>
+                    <button type="button" class="ir-chip ${isMastered ? "is-active" : ""}" data-fc-master-id="${esc(it.itemId)}">${isMastered ? "✓ Hafal" : "Hafal"}</button>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `
+          <div class="ir-panel ir-placeholder">
+            <p style="margin:0;">Tidak ada frasa yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
+          </div>
+        `}
+      `;
+    } else if (fc.viewMode === "table") {
+      bodyHtml = `
+        <div class="ir-fc-search-row">
+          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari frasa kana, romaji, atau arti…" aria-label="Cari frasa di Tabel Hafalan">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} frasa</span>
+            <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
+          </div>
+        </div>
+        ${filteredList.length ? `
+          <div class="ir-fc-table-wrap">
+            <table class="ir-fc-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Bab</th>
+                  ${store.showEmoji ? `<th>Emoji</th>` : ""}
+                  <th>Bahasa Jepang (Kana)</th>
+                  ${store.showRomaji ? `<th>Romaji</th>` : ""}
+                  <th>Arti Indonesia</th>
+                  <th>Audio</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredList.map((it, idx) => {
+                  const isMastered = store.cardMastered.includes(it.itemId);
+                  return `
+                    <tr class="ir-fc-table-row ${isMastered ? "is-mastered" : ""}">
+                      <td>${idx + 1}</td>
+                      <td><a class="ir-badge ir-badge-link" href="#/bab/${it.babNum}/dialog">${String(it.babNum).padStart(2, "0")}</a></td>
+                      ${store.showEmoji ? `<td><span class="ir-table-emoji" aria-hidden="true">${esc(getPhraseEmoji(it.itemId, it.babNum))}</span></td>` : ""}
+                      <td class="ir-fc-table-jp">${formatJp(it.jp)}</td>
+                      ${store.showRomaji ? `<td class="ir-fc-table-romaji">${esc(it.romaji)}</td>` : ""}
+                      <td>${esc(it.id)}</td>
+                      <td><button type="button" class="ir-btn-audio" data-speak="${esc(it.audio || it.jp)}" title="Dengar">🔊</button></td>
+                      <td><button type="button" class="ir-chip ${isMastered ? "is-active" : ""}" data-fc-master-id="${esc(it.itemId)}">${isMastered ? "✓ Hafal" : "Hafal"}</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        ` : `
+          <div class="ir-panel ir-placeholder">
+            <p style="margin:0;">Tidak ada frasa yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
+          </div>
+        `}
       `;
     }
 
@@ -1491,16 +1779,16 @@
       <div class="ir-breadcrumb">
         <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          ${isBabScope ? `<a class="ir-btn ir-btn-ghost" href="#/bab/${scopeBabNum}/dialog">← Kembali ke Bab ${scopeBabNum}</a>` : ""}
+          ${singleBabNum ? `<a class="ir-btn ir-btn-ghost" href="#/bab/${singleBabNum}/dialog">← Kembali ke Bab ${singleBabNum}</a>` : ""}
           <a class="ir-btn ir-btn-ghost" href="#/drill">🎧 Latihan Ketik</a>
         </div>
       </div>
 
       <section class="ir-detail-hero">
-        <p class="ir-eyebrow">FLASHCARD FRASA · HAFALAN CEPAT KANA</p>
-        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🃏 Flashcard Frasa Kunci</h1>
+        <p class="ir-eyebrow">KOTOBA &amp; UCAPAN STUDIO · HAFALAN CEPAT KANA</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🃏 Studio Frasa &amp; Flashcard</h1>
         <p class="ir-hero-lead" style="margin:4px 0 0;">
-          Balik kartu untuk melatih ingatan aktif dua arah. Status hafal tersinkron otomatis dengan tombol <em>Tandai Hafal</em> di tab Dialog tiap bab.
+          Pilih multi-bab bebas (misal Bab 1 + 3 + 10), ganti tampilan <strong>Kartu Gede</strong>, <strong>Grid Kartu</strong>, atau <strong>Tabel Hafalan</strong>. Status hafal tersinkron otomatis dengan tiap bab.
         </p>
       </section>
 
@@ -1509,38 +1797,76 @@
           <span class="ir-control-lbl">Cakupan:</span>
           <div class="ir-chip-group" role="group" aria-label="Filter Gelombang Flashcard">
             ${waveChips.map(([id, lbl]) => `
-              <button type="button" class="ir-chip ${fc.scope === id ? "is-active" : ""}" data-fc-scope="${id}">${esc(lbl)}</button>
+              <button type="button" class="ir-chip ${normBabs.length === 0 && fc.scope === id ? "is-active" : ""}" data-fc-scope="${id}">${esc(lbl)}</button>
+            `).join("")}
+            <button type="button" class="ir-chip ${fc.pickerOpen || normBabs.length > 0 ? "is-active" : ""}" id="btnFcTogglePicker" aria-expanded="${fc.pickerOpen ? "true" : "false"}">
+              ${normBabs.length > 0 ? `🎯 Bab Dipilih (${normBabs.length})` : "🎯 Multi-Bab"}
+            </button>
+          </div>
+          <span class="ir-badge ir-badge-accent">${esc(getFlashcardScopeLabel(fc))} · ${allPool.length} frasa</span>
+        </div>
+
+        <div class="ir-fc-bab-picker" id="irFcBabPicker" ${fc.pickerOpen ? "" : "hidden"}>
+          <div class="ir-fc-bab-picker-head">
+            <span>Pilih satu atau beberapa bab sekaligus:</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="ir-chip" id="btnFcBabAll">Pilih Semua</button>
+              <button type="button" class="ir-chip" id="btnFcBabReset">Reset</button>
+            </div>
+          </div>
+          <div class="ir-fc-bab-pills" role="group" aria-label="Pilih Bab 1 sampai 18">
+            ${lessonsList.map((l) => {
+              const isPicked = normBabs.includes(Number(l.num));
+              return `<button type="button" class="ir-bab-pill ${isPicked ? "is-active" : ""}" data-fc-bab-toggle="${l.num}" aria-pressed="${isPicked ? "true" : "false"}" title="Bab ${l.num}: ${esc(l.titleId)}">${l.num}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Tampilan:</span>
+          <div class="ir-chip-group" role="group" aria-label="Mode Tampilan Studio">
+            ${viewChips.map(([id, lbl]) => `
+              <button type="button" class="ir-chip ${fc.viewMode === id ? "is-active" : ""}" data-fc-view="${id}">${esc(lbl)}</button>
             `).join("")}
           </div>
-          <select class="ir-select-sm" id="fcBabSelect" aria-label="Pilih bab spesifik">
-            <option value="">Pilih Bab Spesifik…</option>
-            ${lessonsList.map((l) => `
-              <option value="bab-${l.num}" ${fc.scope === `bab-${l.num}` ? "selected" : ""}>Bab ${String(l.num).padStart(2, "0")}: ${esc(l.titleId)}</option>
-            `).join("")}
-          </select>
         </div>
+
         <div class="ir-drill-control-row">
           <span class="ir-control-lbl">Status:</span>
           <div class="ir-chip-group" role="group" aria-label="Filter Status Hafal">
             <button type="button" class="ir-chip ${fc.status === "all" ? "is-active" : ""}" data-fc-status="all">Semua</button>
             <button type="button" class="ir-chip ${fc.status === "todo" ? "is-active" : ""}" data-fc-status="todo">Belum Hafal</button>
           </div>
-          <span class="ir-control-lbl">Sisi Depan:</span>
-          <div class="ir-chip-group" role="group" aria-label="Arah Kartu">
-            <button type="button" class="ir-chip ${fc.front === "id2jp" ? "is-active" : ""}" data-fc-front="id2jp">Arti ID → Kana</button>
-            <button type="button" class="ir-chip ${fc.front === "jp2id" ? "is-active" : ""}" data-fc-front="jp2id">Kana → Arti ID</button>
+          ${fc.viewMode !== "table" ? `
+            <span class="ir-control-lbl">Depan:</span>
+            <div class="ir-chip-group" role="group" aria-label="Arah Kartu">
+              <button type="button" class="ir-chip ${fc.front === "id2jp" ? "is-active" : ""}" data-fc-front="id2jp">Arti → Kana</button>
+              <button type="button" class="ir-chip ${fc.front === "jp2id" ? "is-active" : ""}" data-fc-front="jp2id">Kana → Arti</button>
+            </div>
+          ` : ""}
+        </div>
+
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Opsi:</span>
+          <div class="ir-chip-group">
+            <button type="button" class="ir-chip ${store.showEmoji ? "is-active" : ""}" id="btnFcEmoji" aria-pressed="${store.showEmoji ? "true" : "false"}">🎨 Emoji: ${store.showEmoji ? "ON" : "OFF"}</button>
+            ${store.showEmoji ? `
+              <button type="button" class="ir-chip ${store.emojiSize === "md" ? "is-active" : ""}" data-fc-emoji-size="md" aria-pressed="${store.emojiSize === "md" ? "true" : "false"}">M</button>
+              <button type="button" class="ir-chip ${store.emojiSize === "lg" ? "is-active" : ""}" data-fc-emoji-size="lg" aria-pressed="${store.emojiSize === "lg" ? "true" : "false"}">L</button>
+            ` : ""}
+            <button type="button" class="ir-chip ${store.autoAudio ? "is-active" : ""}" id="btnFcAutoAudio" aria-pressed="${store.autoAudio ? "true" : "false"}">🔊 Auto-Audio: ${store.autoAudio ? "ON" : "OFF"}</button>
+            <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnFcShuffle">🔀 Acak</button>
           </div>
-          <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnFcShuffle">🔀 Acak</button>
         </div>
       </div>
 
-      ${cardHtml}
+      ${bodyHtml}
     `;
 
     root.querySelectorAll("[data-fc-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextScope = btn.dataset.fcScope || "all";
-        resetFlashcards(nextScope, ui.flashcards.status, false);
+        resetFlashcards(nextScope, ui.flashcards.status, false, []);
         if (/^#\/flashcards\/bab\//i.test(window.location.hash || "")) {
           window.location.hash = "#/flashcards";
         }
@@ -1548,19 +1874,59 @@
       });
     });
 
-    const babSel = document.getElementById("fcBabSelect");
-    if (babSel) {
-      babSel.addEventListener("change", () => {
-        const val = babSel.value;
-        if (!val) return;
-        const babNum = val.replace(/^bab-/, "");
-        window.location.hash = `#/flashcards/bab/${babNum}`;
+    const togglePickerBtn = document.getElementById("btnFcTogglePicker");
+    if (togglePickerBtn) {
+      togglePickerBtn.addEventListener("click", () => {
+        ui.flashcards.pickerOpen = !ui.flashcards.pickerOpen;
+        renderFlashcardsView();
       });
     }
 
+    root.querySelectorAll("[data-fc-bab-toggle]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const num = Number(btn.dataset.fcBabToggle);
+        if (!Number.isInteger(num)) return;
+        const currentSet = new Set(normalizeSelectedBabs(ui.flashcards.selectedBabs));
+        if (currentSet.has(num)) currentSet.delete(num);
+        else currentSet.add(num);
+        const nextBabs = Array.from(currentSet).sort((a, b) => a - b);
+        const nextScope = nextBabs.length === 0 ? "all" : (nextBabs.length === 1 ? `bab-${nextBabs[0]}` : "custom");
+        resetFlashcards(nextScope, ui.flashcards.status, false, nextBabs);
+        renderFlashcardsView();
+      });
+    });
+
+    const babAllBtn = document.getElementById("btnFcBabAll");
+    if (babAllBtn) {
+      babAllBtn.addEventListener("click", () => {
+        const allNums = lessonsList.map((l) => Number(l.num));
+        resetFlashcards("custom", ui.flashcards.status, false, allNums);
+        renderFlashcardsView();
+      });
+    }
+
+    const babResetBtn = document.getElementById("btnFcBabReset");
+    if (babResetBtn) {
+      babResetBtn.addEventListener("click", () => {
+        resetFlashcards("all", ui.flashcards.status, false, []);
+        if (/^#\/flashcards\/bab\//i.test(window.location.hash || "")) {
+          window.location.hash = "#/flashcards";
+        }
+        renderFlashcardsView();
+      });
+    }
+
+    root.querySelectorAll("[data-fc-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.fcView;
+        ui.flashcards.viewMode = mode === "grid" || mode === "table" ? mode : "card";
+        renderFlashcardsView();
+      });
+    });
+
     root.querySelectorAll("[data-fc-status]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        resetFlashcards(ui.flashcards.scope, btn.dataset.fcStatus || "all", false);
+        resetFlashcards(ui.flashcards.scope, btn.dataset.fcStatus || "all", false, ui.flashcards.selectedBabs);
         renderFlashcardsView();
       });
     });
@@ -1569,14 +1935,41 @@
       btn.addEventListener("click", () => {
         ui.flashcards.front = btn.dataset.fcFront === "jp2id" ? "jp2id" : "id2jp";
         ui.flashcards.flipped = false;
+        ui.flashcards.gridFlipped = {};
         renderFlashcardsView();
       });
     });
 
+    const emojiBtn = document.getElementById("btnFcEmoji");
+    if (emojiBtn) {
+      emojiBtn.addEventListener("click", () => {
+        store.showEmoji = !store.showEmoji;
+        saveStore();
+        renderFlashcardsView();
+      });
+    }
+
+    root.querySelectorAll("[data-fc-emoji-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        store.emojiSize = btn.dataset.fcEmojiSize === "md" ? "md" : "lg";
+        saveStore();
+        renderFlashcardsView();
+      });
+    });
+
+    const autoAudioBtn = document.getElementById("btnFcAutoAudio");
+    if (autoAudioBtn) {
+      autoAudioBtn.addEventListener("click", () => {
+        store.autoAudio = !store.autoAudio;
+        saveStore();
+        renderFlashcardsView();
+      });
+    }
+
     const shuffleBtn = document.getElementById("btnFcShuffle");
     if (shuffleBtn) {
       shuffleBtn.addEventListener("click", () => {
-        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, true);
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, true, ui.flashcards.selectedBabs);
         renderFlashcardsView();
       });
     }
@@ -1584,14 +1977,50 @@
     const showAllBtn = document.getElementById("btnFcShowAll");
     if (showAllBtn) {
       showAllBtn.addEventListener("click", () => {
-        resetFlashcards(ui.flashcards.scope, "all", false);
+        resetFlashcards(ui.flashcards.scope, "all", false, ui.flashcards.selectedBabs);
         renderFlashcardsView();
+      });
+    }
+
+    const fcSearch = document.getElementById("irFcSearch");
+    if (fcSearch) {
+      fcSearch.addEventListener("input", () => {
+        ui.flashcards.search = fcSearch.value;
+        const pos = fcSearch.selectionStart;
+        renderFlashcardsView();
+        const nextEl = document.getElementById("irFcSearch");
+        if (nextEl) {
+          nextEl.focus();
+          try { nextEl.setSelectionRange(pos, pos); } catch {}
+        }
       });
     }
 
     const cardEl = document.getElementById("irFlashcardInner");
     if (cardEl) {
-      cardEl.addEventListener("click", () => flipFlashcard());
+      let touchStartX = 0;
+      let touchStartY = 0;
+      cardEl.addEventListener("touchstart", (ev) => {
+        const t = ev.touches && ev.touches[0];
+        if (!t) return;
+        touchStartX = t.clientX;
+        touchStartY = t.clientY;
+      }, { passive: true });
+      cardEl.addEventListener("touchend", (ev) => {
+        const t = ev.changedTouches && ev.changedTouches[0];
+        if (!t) return;
+        const dx = t.clientX - touchStartX;
+        const dy = t.clientY - touchStartY;
+        if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          lastFcSwipeAt = Date.now();
+          if (dx < 0) moveFlashcard(1);
+          else moveFlashcard(-1);
+        }
+      }, { passive: true });
+      cardEl.addEventListener("click", () => {
+        if (Date.now() - lastFcSwipeAt < 400) return;
+        flipFlashcard();
+      });
       cardEl.addEventListener("keydown", (ev) => {
         if (ev.key === "Enter") {
           ev.preventDefault();
@@ -1600,31 +2029,39 @@
       });
     }
 
+    root.querySelectorAll("[data-fc-grid-flip]").forEach((el) => {
+      const doFlip = () => {
+        const id = el.dataset.fcGridFlip;
+        if (!id) return;
+        if (!ui.flashcards.gridFlipped) ui.flashcards.gridFlipped = {};
+        const next = !ui.flashcards.gridFlipped[id];
+        ui.flashcards.gridFlipped[id] = next;
+        el.classList.toggle("is-flipped", next);
+      };
+      el.addEventListener("click", doFlip);
+      el.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          doFlip();
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-fc-master-id]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const id = btn.dataset.fcMasterId;
+        if (!id) return;
+        toggleCardMasteredInStudio(id);
+      });
+    });
+
     const flipBtn = document.getElementById("btnFcFlip");
     if (flipBtn) flipBtn.addEventListener("click", () => flipFlashcard());
 
     const masterBtn = document.getElementById("btnFcMaster");
     if (masterBtn && current) {
-      masterBtn.addEventListener("click", () => {
-        const key = current.itemId;
-        const idx = store.cardMastered.indexOf(key);
-        if (idx >= 0) {
-          store.cardMastered.splice(idx, 1);
-          saveStore();
-          renderFlashcardsView();
-        } else {
-          store.cardMastered.push(key);
-          saveStore();
-          if (ui.flashcards.status === "todo") {
-            ui.flashcards.deck.splice(ui.flashcards.index, 1);
-            if (ui.flashcards.index >= ui.flashcards.deck.length) {
-              ui.flashcards.index = 0;
-            }
-            ui.flashcards.flipped = false;
-          }
-          renderFlashcardsView();
-        }
-      });
+      masterBtn.addEventListener("click", () => toggleCardMasteredInStudio(current.itemId));
     }
 
     const laterBtn = document.getElementById("btnFcLater");
@@ -1639,6 +2076,7 @@
         }
         ui.flashcards.flipped = false;
         renderFlashcardsView();
+        maybeAutoPlayFlashcardAudio(ui.flashcards.deck[ui.flashcards.index]);
       });
     }
 
@@ -1648,7 +2086,10 @@
     if (nextBtn) nextBtn.addEventListener("click", () => moveFlashcard(1));
 
     root.querySelectorAll("[data-speak]").forEach((btn) => {
-      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        speakJp(btn.dataset.speak, btn, 0);
+      });
     });
   }
 
@@ -1803,6 +2244,43 @@
     return "Ketik Semua Bab";
   }
 
+  function maybeAutoPlayDrillAudio(item) {
+    if (!store.autoAudio || !item) return;
+    if (window.speechSynthesis) {
+      speakJp(item.audio || item.jp, null, 0);
+    }
+  }
+
+  function ensureDrillBlocks(item) {
+    if (!item) return { itemId: "", chunks: [], answer: "", blocks: [], distractors: [] };
+    if (ui.drill.currentBlocks && ui.drill.currentBlocks.itemId === item.itemId) {
+      return ui.drill.currentBlocks;
+    }
+    let built;
+    if (T && typeof T.buildPhraseKanaBlocks === "function") {
+      built = T.buildPhraseKanaBlocks(item.jp);
+    } else {
+      const clean = stripDrillPunct(toSpeechText(item.jp));
+      const chunks = Array.from(clean);
+      built = {
+        chunks,
+        answer: clean,
+        blocks: shuffleList(chunks).map((text, idx) => ({ text, uid: `${idx}-${text}` })),
+        distractors: []
+      };
+    }
+    const cached = {
+      itemId: item.itemId,
+      chunks: Array.isArray(built.chunks) ? built.chunks.slice() : [],
+      answer: typeof built.answer === "string" ? built.answer : "",
+      blocks: Array.isArray(built.blocks) ? built.blocks.slice() : [],
+      distractors: Array.isArray(built.distractors) ? built.distractors.slice() : []
+    };
+    ui.drill.currentBlocks = cached;
+    ui.drill.selectedBlockIndices = [];
+    return cached;
+  }
+
   function startDrillSession(wave, size) {
     const safeWave = ["all", "1", "2", "3", "wrong"].includes(String(wave)) ? String(wave) : "all";
     const safeSize = ["10", "20", "all"].includes(String(size)) ? String(size) : "10";
@@ -1810,13 +2288,17 @@
     const seenMap = store.seenCounts && store.seenCounts.drill ? store.seenCounts.drill : {};
     const ordered = orderLeastSeen(rawPool, (it) => it.itemId, seenMap);
     const items = safeSize === "all" ? ordered : ordered.slice(0, Math.min(Number(safeSize), ordered.length));
+    const prevMode = ui.drill.inputMode === "blocks" ? "blocks" : "type";
     ui.drill = {
       wave: safeWave,
       size: safeSize,
+      inputMode: prevMode,
       scopeKey: buildDrillScopeKey(safeWave, safeSize),
       items,
       index: 0,
       input: "",
+      currentBlocks: null,
+      selectedBlockIndices: [],
       hintKana: false,
       hintRomaji: false,
       feedback: null,
@@ -1885,8 +2367,16 @@
               <button type="button" class="ir-chip ${d.size === id ? "is-active" : ""}" data-drill-size="${id}">${esc(lbl)}</button>
             `).join("")}
           </div>
-          <button type="button" class="ir-chip ${store.autoKanaLive ? "is-active" : ""}" id="btnAutoKanaLive" aria-pressed="${store.autoKanaLive ? "true" : "false"}">⚡ Auto-Kana Live: ${store.autoKanaLive ? "ON" : "OFF"}</button>
           <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnDrillRestart">↻ Acak Ulang</button>
+        </div>
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Mode:</span>
+          <div class="ir-chip-group" role="group" aria-label="Mode Input Latihan">
+            <button type="button" class="ir-chip ${d.inputMode !== "blocks" ? "is-active" : ""}" data-drill-mode="type">⌨️ Ketik</button>
+            <button type="button" class="ir-chip ${d.inputMode === "blocks" ? "is-active" : ""}" data-drill-mode="blocks">🧱 Blok Kana</button>
+          </div>
+          <button type="button" class="ir-chip ${store.autoAudio ? "is-active" : ""}" id="btnDrillAutoAudio" aria-pressed="${store.autoAudio ? "true" : "false"}">🔊 Auto-Audio: ${store.autoAudio ? "ON" : "OFF"}</button>
+          ${d.inputMode !== "blocks" ? `<button type="button" class="ir-chip ${store.autoKanaLive ? "is-active" : ""}" id="btnAutoKanaLive" aria-pressed="${store.autoKanaLive ? "true" : "false"}">⚡ Auto-Kana Live: ${store.autoKanaLive ? "ON" : "OFF"}</button>` : ""}
         </div>
       </div>
     `;
@@ -1963,7 +2453,7 @@
             <div class="ir-progress-fill" style="width:${pctBar}%"></div>
           </div>
 
-          <div class="ir-drill-prompt-label">Ketik bahasa Jepang (Hiragana/Katakana atau Romaji) untuk:</div>
+          <div class="ir-drill-prompt-label">${d.inputMode === "blocks" ? "Susun blok kana untuk kalimat berikut:" : "Ketik bahasa Jepang (Hiragana/Katakana atau Romaji) untuk:"}</div>
           <div class="ir-drill-meaning">${esc(item.id)}</div>
 
           <div class="ir-drill-audio-row">
@@ -1979,12 +2469,41 @@
             </div>
           ` : ""}
 
-          ${!d.feedback ? `
+          ${!d.feedback ? (d.inputMode === "blocks" ? (() => {
+            const cb = ensureDrillBlocks(item);
+            const selected = Array.isArray(d.selectedBlockIndices) ? d.selectedBlockIndices : [];
+            const selectedSet = new Set(selected);
+            return `
+              <div class="ir-drill-blocks-wrap">
+                <div class="ir-block-tray" aria-label="Susunan jawabanmu">
+                  ${selected.length
+                    ? selected.map((bIdx, pos) => {
+                        const blk = cb.blocks[bIdx];
+                        return `<button type="button" class="ir-block-chip is-selected" data-block-remove="${pos}" title="Ketuk untuk hapus blok">${esc(blk ? blk.text : "")}</button>`;
+                      }).join("")
+                    : `<span class="ir-block-placeholder">Ketuk blok kana di bawah untuk menyusun kalimat…</span>`}
+                </div>
+                <div class="ir-block-pool" role="group" aria-label="Pilihan blok kana">
+                  ${cb.blocks.map((blk, bIdx) => {
+                    const isUsed = selectedSet.has(bIdx);
+                    return `<button type="button" class="ir-block-chip ${isUsed ? "is-used" : ""}" data-block-pick="${bIdx}" ${isUsed ? "disabled" : ""}>${esc(blk.text)}</button>`;
+                  }).join("")}
+                </div>
+                <div class="ir-block-actions">
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnDrillBlockBack" ${selected.length === 0 ? "disabled" : ""}>⌫ Hapus</button>
+                    <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnDrillBlockClear" ${selected.length === 0 ? "disabled" : ""}>↻ Ulang</button>
+                  </div>
+                  <button type="button" class="ir-btn ir-btn-primary" id="btnDrillCheckBlocks" ${selected.length === 0 ? "disabled" : ""}>Periksa</button>
+                </div>
+              </div>
+            `;
+          })() : `
             <form class="ir-drill-form" id="irDrillForm">
               <input type="text" id="irDrillInput" class="ir-drill-input" value="${esc(d.input)}" placeholder="${store.autoKanaLive ? "Ketik romaji otomatis jadi kana, contoh: ohayou" : "Contoh: おはようございます atau ohayou gozaimasu"}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ketik jawaban bahasa Jepang">
               <button type="submit" class="ir-btn ir-btn-primary">Periksa</button>
             </form>
-          ` : `
+          `) : `
             <div class="ir-drill-feedback ${d.feedback.correct ? "is-correct" : "is-wrong"}">
               <div class="ir-drill-fb-title">${d.feedback.correct ? "✓ Benar! Hebat!" : "✕ Belum tepat, cek jawabannya:"}</div>
               <div class="ir-drill-fb-row">
@@ -2039,6 +2558,90 @@
         renderDrillView();
       });
     });
+
+    root.querySelectorAll("[data-drill-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.drillMode === "blocks" ? "blocks" : "type";
+        if (ui.drill.inputMode === mode) return;
+        const inp = document.getElementById("irDrillInput");
+        if (inp) ui.drill.input = inp.value;
+        ui.drill.inputMode = mode;
+        if (mode === "blocks" && ui.drill.items[ui.drill.index] && !ui.drill.feedback) {
+          ensureDrillBlocks(ui.drill.items[ui.drill.index]);
+        }
+        renderDrillView();
+      });
+    });
+
+    const drillAutoAudioBtn = document.getElementById("btnDrillAutoAudio");
+    if (drillAutoAudioBtn) {
+      drillAutoAudioBtn.addEventListener("click", () => {
+        const inp = document.getElementById("irDrillInput");
+        if (inp) ui.drill.input = inp.value;
+        store.autoAudio = !store.autoAudio;
+        saveStore();
+        renderDrillView();
+      });
+    }
+
+    root.querySelectorAll("[data-block-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bIdx = Number(btn.dataset.blockPick);
+        if (!Number.isInteger(bIdx) || ui.drill.feedback) return;
+        if (!Array.isArray(ui.drill.selectedBlockIndices)) ui.drill.selectedBlockIndices = [];
+        if (ui.drill.selectedBlockIndices.includes(bIdx)) return;
+        ui.drill.selectedBlockIndices.push(bIdx);
+        renderDrillView();
+      });
+    });
+
+    root.querySelectorAll("[data-block-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const pos = Number(btn.dataset.blockRemove);
+        if (!Number.isInteger(pos) || ui.drill.feedback) return;
+        ui.drill.selectedBlockIndices.splice(pos, 1);
+        renderDrillView();
+      });
+    });
+
+    const blockBackBtn = document.getElementById("btnDrillBlockBack");
+    if (blockBackBtn) {
+      blockBackBtn.addEventListener("click", () => {
+        if (!ui.drill.feedback && Array.isArray(ui.drill.selectedBlockIndices)) {
+          ui.drill.selectedBlockIndices.pop();
+          renderDrillView();
+        }
+      });
+    }
+
+    const blockClearBtn = document.getElementById("btnDrillBlockClear");
+    if (blockClearBtn) {
+      blockClearBtn.addEventListener("click", () => {
+        if (!ui.drill.feedback) {
+          ui.drill.selectedBlockIndices = [];
+          renderDrillView();
+        }
+      });
+    }
+
+    const checkBlocksBtn = document.getElementById("btnDrillCheckBlocks");
+    if (checkBlocksBtn) {
+      checkBlocksBtn.addEventListener("click", () => {
+        const item = ui.drill.items[ui.drill.index];
+        if (!item || ui.drill.feedback) return;
+        const cb = ensureDrillBlocks(item);
+        const selected = Array.isArray(ui.drill.selectedBlockIndices) ? ui.drill.selectedBlockIndices : [];
+        if (!selected.length) return;
+        const assembled = selected.map((bIdx) => (cb.blocks[bIdx] ? cb.blocks[bIdx].text : "")).join("");
+        const correct = (cb.answer && assembled === cb.answer) || isDrillAnswerCorrect(assembled, item);
+        ui.drill.input = assembled;
+        ui.drill.feedback = { correct, typed: assembled };
+        ui.drill.results.push({ item, typed: assembled, correct });
+        recordAttempt(store, "drill", item.itemId, correct);
+        saveStore();
+        renderDrillView();
+      });
+    }
 
     const autoKanaBtn = document.getElementById("btnAutoKanaLive");
     if (autoKanaBtn) {
@@ -2159,11 +2762,16 @@
         } else {
           ui.drill.index += 1;
           ui.drill.input = "";
+          ui.drill.currentBlocks = null;
+          ui.drill.selectedBlockIndices = [];
           ui.drill.hintKana = false;
           ui.drill.hintRomaji = false;
           ui.drill.feedback = null;
         }
         renderDrillView();
+        if (!ui.drill.done && ui.drill.items[ui.drill.index]) {
+          maybeAutoPlayDrillAudio(ui.drill.items[ui.drill.index]);
+        }
       });
     }
 
@@ -2895,8 +3503,8 @@
             <span class="ir-badge ${stats.wrong.drill > 0 ? "ir-badge-danger" : "ir-badge-ok"}">Ketik: ${stats.wrong.drill}</span>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-            <a class="ir-btn ir-btn-sm" href="#/quiz-hub">🎯 Latih Kuis Salah</a>
-            <a class="ir-btn ir-btn-sm" href="#/drill">🎧 Latih Ketik Salah</a>
+            <a class="ir-btn ir-btn-sm" href="#/quiz-hub/wrong">🎯 Latih Kuis Salah</a>
+            <a class="ir-btn ir-btn-sm" href="#/drill/wrong">🎧 Latih Ketik Salah</a>
           </div>
         </div>
       </div>
@@ -2909,6 +3517,47 @@
       <div class="ir-panel">
         <h3 style="margin:0 0 10px;">Riwayat Sesi Terbaru (${stats.history.length}/30)</h3>
         <div class="ir-history-list">${historyHtml}</div>
+      </div>
+
+      <div class="ir-panel ir-voice-panel" id="voice-settings">
+        <h3 style="margin:0 0 6px;">🎙️ Pengaturan Suara Dialog Pria (♂) &amp; Wanita (♀)</h3>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">
+          48 dari 53 dialog otomatis dipasangkan ♂ ↔ ♀; 5 dialog sesama pria (Raka &amp; Kenji) dibedakan suara/pitch-nya. Jika perangkat hanya punya 1 suara <code>ja-JP</code>, pembeda pitch otomatis aktif.
+        </p>
+        <div class="ir-voice-status" id="irVoiceStatusText">${esc(
+          AUDIO && typeof AUDIO.describeVoiceStatus === "function"
+            ? AUDIO.describeVoiceStatus(getVoicePrefs())
+            : "Voice router belum termuat."
+        )}</div>
+        <div class="ir-voice-grid">
+          <label class="ir-voice-field">
+            <span>♂ Suara Pria</span>
+            <select id="irVoiceMaleSelect" class="ir-select-sm" aria-label="Pilih suara pria">
+              <option value="">Otomatis</option>
+              ${(AUDIO && typeof AUDIO.getVoices === "function" ? AUDIO.getVoices() : []).map((v) => {
+                const key = AUDIO.getVoiceKey ? AUDIO.getVoiceKey(v) : (v.voiceURI || v.name || "");
+                return `<option value="${esc(key)}" ${store.voiceMaleURI === key ? "selected" : ""}>${esc(v.name || key)} (${esc(v.lang || "ja-JP")})</option>`;
+              }).join("")}
+            </select>
+          </label>
+          <label class="ir-voice-field">
+            <span>♀ Suara Wanita</span>
+            <select id="irVoiceFemaleSelect" class="ir-select-sm" aria-label="Pilih suara wanita">
+              <option value="">Otomatis</option>
+              ${(AUDIO && typeof AUDIO.getVoices === "function" ? AUDIO.getVoices() : []).map((v) => {
+                const key = AUDIO.getVoiceKey ? AUDIO.getVoiceKey(v) : (v.voiceURI || v.name || "");
+                return `<option value="${esc(key)}" ${store.voiceFemaleURI === key ? "selected" : ""}>${esc(v.name || key)} (${esc(v.lang || "ja-JP")})</option>`;
+              }).join("")}
+            </select>
+          </label>
+        </div>
+        <div class="ir-voice-actions">
+          <button type="button" class="ir-chip ${store.voiceSwapGender ? "is-active" : ""}" id="btnIrodoriSwapGender">
+            🔁 Tukar Suara ♂ ↔ ♀: ${store.voiceSwapGender ? "ON" : "OFF"}
+          </button>
+          <button type="button" class="ir-btn ir-btn-sm" id="btnTestIrMale" data-idle-label="🔊 Tes Pria (♂)">🔊 Tes Pria (♂)</button>
+          <button type="button" class="ir-btn ir-btn-sm" id="btnTestIrFemale" data-idle-label="🔊 Tes Wanita (♀)">🔊 Tes Wanita (♀)</button>
+        </div>
       </div>
 
       <div class="ir-panel">
@@ -2927,6 +3576,43 @@
         </div>
       </div>
     `;
+
+    const maleSel = document.getElementById("irVoiceMaleSelect");
+    if (maleSel) {
+      maleSel.addEventListener("change", () => {
+        store.voiceMaleURI = maleSel.value || "";
+        saveStore();
+        renderStatsView();
+      });
+    }
+    const femaleSel = document.getElementById("irVoiceFemaleSelect");
+    if (femaleSel) {
+      femaleSel.addEventListener("change", () => {
+        store.voiceFemaleURI = femaleSel.value || "";
+        saveStore();
+        renderStatsView();
+      });
+    }
+    const swapBtn = document.getElementById("btnIrodoriSwapGender");
+    if (swapBtn) {
+      swapBtn.addEventListener("click", () => {
+        store.voiceSwapGender = !store.voiceSwapGender;
+        saveStore();
+        renderStatsView();
+      });
+    }
+    const testMale = document.getElementById("btnTestIrMale");
+    if (testMale) {
+      testMale.addEventListener("click", () => {
+        speakJp("おはようございます。らかです。どうぞよろしく。", testMale, 0, "male", 0);
+      });
+    }
+    const testFemale = document.getElementById("btnTestIrFemale");
+    if (testFemale) {
+      testFemale.addEventListener("click", () => {
+        speakJp("おはようございます。ゆきです。どうぞよろしく。", testFemale, 1, "female", 0);
+      });
+    }
 
     const exportBtn = document.getElementById("btnExportBackup");
     if (exportBtn) {
@@ -3036,18 +3722,26 @@
     if (fcBabMatch) {
       const num = Math.max(1, Math.min((META.lessons || []).length || 18, Number(fcBabMatch[1])));
       ui.view = "flashcards";
-      resetFlashcards(`bab-${num}`, ui.flashcards.status, false);
+      resetFlashcards(`bab-${num}`, ui.flashcards.status, false, [num]);
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
     }
     if (/^\/flashcards\/?$/i.test(raw)) {
       ui.view = "flashcards";
-      if (/^bab-/.test(ui.flashcards.scope)) {
-        resetFlashcards("all", ui.flashcards.status, false);
+      if (/^bab-/.test(ui.flashcards.scope) && ui.flashcards.selectedBabs.length === 1) {
+        resetFlashcards("all", ui.flashcards.status, false, []);
       } else if (!ui.flashcards.deck.length && ui.flashcards.status === "all") {
-        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false);
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs);
       }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (/^\/drill\/wrong\/?$/i.test(raw)) {
+      ui.view = "drill";
+      startDrillSession("wrong", ui.drill.size);
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
@@ -3058,6 +3752,14 @@
       if (!ui.drill.items.length && !ui.drill.done) {
         startDrillSession(ui.drill.wave, ui.drill.size);
       }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (/^\/quiz-hub\/wrong\/?$/i.test(raw)) {
+      ui.view = "quiz-hub";
+      startQuizHubMode("wrong");
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
@@ -3127,6 +3829,9 @@
         store.speechRate = Number(store.speechRate) === 0.75 ? 1.0 : 0.75;
         saveStore();
         syncRateBtn();
+        if (ui.view === "stats") {
+          renderCurrentView();
+        }
       });
     }
 
@@ -3154,7 +3859,7 @@
     }
 
     window.addEventListener("keydown", (ev) => {
-      if (ui.view !== "flashcards") return;
+      if (ui.view !== "flashcards" || ui.flashcards.viewMode !== "card") return;
       const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
       if (ev.code === "Space" || ev.key === " ") {
@@ -3172,9 +3877,10 @@
     window.addEventListener("hashchange", applyHashRoute);
     if (window.speechSynthesis && typeof window.speechSynthesis.addEventListener === "function") {
       window.speechSynthesis.addEventListener("voiceschanged", () => {
-        if (ui.view === "map") {
+        if (ui.view === "map" || ui.view === "stats") {
           const active = document.activeElement;
-          if (!active || (active.tagName !== "INPUT" && active.tagName !== "TEXTAREA")) {
+          const tag = active && active.tagName ? active.tagName.toUpperCase() : "";
+          if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") {
             renderCurrentView();
           }
         }

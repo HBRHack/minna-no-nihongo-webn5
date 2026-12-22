@@ -22,8 +22,41 @@
     "bestStreak",
     "history",
     "speechRate",
+    "voiceSwapGender",
+    "voiceMaleURI",
+    "voiceFemaleURI",
     "autoKanaLive",
-    "showRomaji"
+    "showRomaji",
+    "showEmoji",
+    "emojiSize",
+    "autoAudio"
+  ];
+
+  const PHRASE_PUNCT_RE = /[\s。、．，！？!?「」『』（）()・…〜～—\-'\"‘’“”,.:;/\\~]+/g;
+  const PHRASE_SMALL_KANA_RE = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]/;
+  const PHRASE_KANA_CHAR_RE = /[\u3040-\u309f\u30a0-\u30ffー]/;
+  const PHRASE_PURE_KANA_RE = /^[\u3040-\u309f\u30a0-\u30ffー]+$/;
+  const PHRASE_DIGIT_CHAR_RE = /[0-9０-９]/;
+  const PHRASE_LATIN_CHAR_RE = /[A-Za-z]/;
+  const PHRASE_SHORT_DISTRACTORS = [
+    "あ", "い", "う", "え", "お",
+    "か", "き", "く", "け", "こ",
+    "さ", "し", "す", "せ", "そ",
+    "た", "ち", "つ", "て", "と",
+    "な", "に", "ぬ", "ね", "の",
+    "は", "ひ", "ふ", "へ", "ほ",
+    "ま", "み", "む", "め", "も",
+    "ら", "り", "る", "れ", "ろ",
+    "ん"
+  ];
+  const PHRASE_CHUNK_DISTRACTORS = [
+    "です", "ます", "ました", "ません", "ですか",
+    "から", "まで", "ください", "ありが", "ござい",
+    "おねがい", "すみま", "では", "けど", "よね",
+    "だね", "いいえ", "もっと", "ちょっと", "まだ",
+    "いま", "きょう", "ここ", "そこ", "どこ",
+    "なに", "だれ", "いつ", "とても", "すぐに",
+    "いっしょ", "ぜんぶ"
   ];
 
   function isPlainObject(val) {
@@ -199,8 +232,14 @@
       bestStreak,
       history,
       speechRate,
+      voiceSwapGender: Boolean(src.voiceSwapGender),
+      voiceMaleURI: typeof src.voiceMaleURI === "string" ? src.voiceMaleURI.trim() : "",
+      voiceFemaleURI: typeof src.voiceFemaleURI === "string" ? src.voiceFemaleURI.trim() : "",
       autoKanaLive: typeof src.autoKanaLive === "boolean" ? src.autoKanaLive : true,
-      showRomaji: typeof src.showRomaji === "boolean" ? src.showRomaji : true
+      showRomaji: typeof src.showRomaji === "boolean" ? src.showRomaji : true,
+      showEmoji: typeof src.showEmoji === "boolean" ? src.showEmoji : true,
+      emojiSize: src.emojiSize === "md" || src.emojiSize === "lg" ? src.emojiSize : "lg",
+      autoAudio: typeof src.autoAudio === "boolean" ? src.autoAudio : false
     };
   }
 
@@ -565,6 +604,163 @@
     return { ok: false, error: "Struktur JSON bukan cadangan Irodori A1 yang valid." };
   }
 
+  function toKatakanaIfNeeded(str, useKatakana) {
+    if (!useKatakana) return str;
+    return String(str || "").replace(/[\u3041-\u3096]/g, function (ch) {
+      return String.fromCharCode(ch.charCodeAt(0) + 0x60);
+    });
+  }
+
+  function isMajorityKatakanaText(clean) {
+    const chars = Array.from(String(clean || ""));
+    let hira = 0;
+    let kata = 0;
+    for (let i = 0; i < chars.length; i++) {
+      const ch = chars[i];
+      if (/[\u3040-\u309f]/.test(ch)) hira += 1;
+      else if (/[\u30a0-\u30ff]/.test(ch)) kata += 1;
+    }
+    return kata > hira;
+  }
+
+  function tokenizePhraseUnits(clean) {
+    const chars = Array.from(String(clean || ""));
+    const units = [];
+    let i = 0;
+    while (i < chars.length) {
+      const ch = chars[i];
+      if (PHRASE_DIGIT_CHAR_RE.test(ch)) {
+        let token = ch;
+        i += 1;
+        while (i < chars.length && PHRASE_DIGIT_CHAR_RE.test(chars[i])) {
+          token += chars[i];
+          i += 1;
+        }
+        if (i < chars.length && PHRASE_KANA_CHAR_RE.test(chars[i])) {
+          token += chars[i];
+          i += 1;
+          while (
+            i < chars.length &&
+            (PHRASE_SMALL_KANA_RE.test(chars[i]) || chars[i] === "ー")
+          ) {
+            token += chars[i];
+            i += 1;
+          }
+        }
+        units.push(token);
+        continue;
+      }
+      if (PHRASE_LATIN_CHAR_RE.test(ch)) {
+        let word = ch;
+        i += 1;
+        while (i < chars.length && PHRASE_LATIN_CHAR_RE.test(chars[i])) {
+          word += chars[i];
+          i += 1;
+        }
+        units.push(word);
+        continue;
+      }
+      if (PHRASE_KANA_CHAR_RE.test(ch)) {
+        if (PHRASE_SMALL_KANA_RE.test(ch) && units.length > 0) {
+          units[units.length - 1] += ch;
+        } else if (ch === "ー" && units.length > 0) {
+          units[units.length - 1] += ch;
+        } else {
+          units.push(ch);
+        }
+        i += 1;
+        continue;
+      }
+      units.push(ch);
+      i += 1;
+    }
+    return units;
+  }
+
+  function splitUnitsIntoChunks(units) {
+    const n = units.length;
+    if (n <= 7) return units.slice();
+    let targetChunks;
+    if (n <= 12) targetChunks = 4;
+    else if (n <= 15) targetChunks = 5;
+    else targetChunks = 6;
+    const baseSize = Math.floor(n / targetChunks);
+    const extra = n % targetChunks;
+    const chunks = [];
+    let cursor = 0;
+    for (let i = 0; i < targetChunks; i++) {
+      const size = baseSize + (i < extra ? 1 : 0);
+      chunks.push(units.slice(cursor, cursor + size).join(""));
+      cursor += size;
+    }
+    return chunks;
+  }
+
+  function pickPhraseDistractors(chunks, pool, useKatakana, count) {
+    const used = new Set(chunks);
+    const distractors = [];
+    const shuffled = getShuffleCopy(pool);
+    for (let i = 0; i < shuffled.length && distractors.length < count; i++) {
+      const candidate = toKatakanaIfNeeded(shuffled[i], useKatakana);
+      if (!used.has(candidate)) {
+        used.add(candidate);
+        distractors.push(candidate);
+      }
+    }
+    return distractors;
+  }
+
+  function buildPhraseKanaBlocks(rawKana) {
+    const clean = String(rawKana == null ? "" : rawKana).replace(PHRASE_PUNCT_RE, "");
+    if (!clean) {
+      return { chunks: [], answer: "", blocks: [], distractors: [] };
+    }
+
+    const units = tokenizePhraseUnits(clean);
+    if (units.length === 0) {
+      return { chunks: [], answer: "", blocks: [], distractors: [] };
+    }
+
+    const shared = root && root.MNN_SHARED;
+    if (
+      units.length <= 7 &&
+      PHRASE_PURE_KANA_RE.test(clean) &&
+      shared &&
+      typeof shared.buildKotobaKanaBlocks === "function"
+    ) {
+      const delegated = shared.buildKotobaKanaBlocks({ kana: clean });
+      if (
+        delegated &&
+        Array.isArray(delegated.units) &&
+        delegated.units.length > 0 &&
+        delegated.units.join("") === clean &&
+        Array.isArray(delegated.blocks)
+      ) {
+        return {
+          chunks: delegated.units.slice(),
+          answer: typeof delegated.answer === "string" ? delegated.answer : clean,
+          blocks: delegated.blocks.slice(),
+          distractors: Array.isArray(delegated.distractors) ? delegated.distractors.slice() : []
+        };
+      }
+    }
+
+    const useKatakana = isMajorityKatakanaText(clean);
+    const chunks = splitUnitsIntoChunks(units);
+    const pool = units.length <= 7 ? PHRASE_SHORT_DISTRACTORS : PHRASE_CHUNK_DISTRACTORS;
+    const distractors = pickPhraseDistractors(chunks, pool, useKatakana, 2);
+    const blocks = getShuffleCopy(chunks.concat(distractors)).map(function (text, idx) {
+      return { text, uid: idx + "-" + text };
+    });
+
+    return {
+      chunks,
+      answer: chunks.join(""),
+      blocks,
+      distractors
+    };
+  }
+
   root.MNN_IRODORI_TOOLS = {
     STORAGE_KEY,
     normalizeStore,
@@ -576,6 +772,7 @@
     recordSessionHistory,
     summarizeStats,
     buildBackupJson,
-    parseBackupJson
+    parseBackupJson,
+    buildPhraseKanaBlocks
   };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0c1415"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#0d9488" stroke-width="14"/>
+  <circle cx="402" cy="110" r="34" fill="#2dd4bf"/>
+  <text x="256" y="286" text-anchor="middle" font-family="Noto Sans CJK JP, Noto Sans JP, sans-serif" font-size="96" font-weight="700" fill="#eaf5f4">いろどり</text>
+  <text x="256" y="394" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="72" font-weight="700" fill="#2dd4bf">A1</text>
+</svg>

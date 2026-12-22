@@ -15,6 +15,29 @@
   var FURIGANA_PAIR_RE = /([0-9\uff10-\uff19,]*[\u4e00-\u9faf\u3005\u30f6]+)\[([\u3040-\u309f\u30a0-\u30ff\u30fc]+)\]/g;
   var JA_LANG_RE = /^ja(?:[-_]|$)/i;
   var JA_JP_RE = /^ja[-_]jp$/i;
+  var MALE_VOICE_RE = /keita|ichiro|otoya|takumi|daichi|naoki|kenji|\bmale\b|ja-jp-x-jab|ja-jp-x-jad|\bjab\b|\bjad\b/i;
+  var FEMALE_VOICE_RE = /nanami|haruka|ayumi|kyoko|mizuki|kaho|mayu|o-ren|\bfemale\b|ja-jp-x-jac|ja-jp-x-htm|\bjac\b|\bhtm\b/i;
+  var GOOGLE_FEMALE_DEFAULT_RE = /google\s*(?:\u65e5\u672c\u8a9e|japanese)/i;
+  var CLOUD_VOICE_RE = /online|natural|google/i;
+
+  var FIXED_MALE_SPEAKERS = {
+    Raka: true,
+    Kenji: true,
+    Bima: true,
+    Arif: true,
+    Fajar: true
+  };
+  var FIXED_FEMALE_SPEAKERS = {
+    Yuki: true,
+    Miki: true,
+    Dina: true,
+    Rina: true,
+    Hana: true,
+    Nadia: true,
+    Yuka: true,
+    Sato: true,
+    Resepsionis: true
+  };
 
   var playing = false;
   var dialogActive = false;
@@ -216,6 +239,246 @@
     return fallbackFilterJapaneseVoices(rawVoices);
   }
 
+  function getVoiceKey(v) {
+    return v ? String(v.voiceURI || v.name || "") : "";
+  }
+
+  function isCloudNeuralVoice(v) {
+    if (!v) return false;
+    if (v.localService === false) return true;
+    var vTag = String((v.name || "") + " " + (v.voiceURI || ""));
+    return CLOUD_VOICE_RE.test(vTag);
+  }
+
+  function buildDialogSpeakerMap(lines) {
+    var list = Array.isArray(lines) ? lines : [];
+    var unique = [];
+    var explicitGender = Object.create(null);
+    for (var i = 0; i < list.length; i += 1) {
+      var item = list[i] || {};
+      var spk = String(item.speaker || "").trim();
+      if (!spk) continue;
+      if (unique.indexOf(spk) < 0) unique.push(spk);
+      if ((item.gender === "male" || item.gender === "female") && !(spk in explicitGender)) {
+        explicitGender[spk] = item.gender;
+      }
+    }
+
+    var genderOf = Object.create(null);
+    var hasMale = false;
+    var hasFemale = false;
+
+    for (var j = 0; j < unique.length; j += 1) {
+      var s = unique[j];
+      if (s in explicitGender) {
+        genderOf[s] = explicitGender[s];
+      } else if (FIXED_MALE_SPEAKERS[s]) {
+        genderOf[s] = "male";
+      } else if (FIXED_FEMALE_SPEAKERS[s]) {
+        genderOf[s] = "female";
+      }
+      if (genderOf[s] === "male") hasMale = true;
+      if (genderOf[s] === "female") hasFemale = true;
+    }
+
+    for (var k = 0; k < unique.length; k += 1) {
+      var name = unique[k];
+      if (name in genderOf) continue;
+      if (hasMale && !hasFemale) {
+        genderOf[name] = "female";
+        hasFemale = true;
+      } else if (hasFemale && !hasMale) {
+        genderOf[name] = "male";
+        hasMale = true;
+      } else {
+        genderOf[name] = k % 2 === 0 ? "male" : "female";
+      }
+    }
+
+    var maleSlot = 0;
+    var femaleSlot = 0;
+    var result = Object.create(null);
+    for (var m = 0; m < unique.length; m += 1) {
+      var sp = unique[m];
+      var g = genderOf[sp] === "female" ? "female" : "male";
+      var slot = g === "male" ? maleSlot++ : femaleSlot++;
+      result[sp] = { gender: g, slot: slot, index: m };
+    }
+    return result;
+  }
+
+  function applyGenderPitchRate(voice, effectiveGender, slot, baseRate, tier, forcedSingleFallback, allowAutoPitchFix) {
+    var vTag = String(((voice && voice.name) || "") + " " + ((voice && voice.voiceURI) || ""));
+    var isFemaleSoundingMale = Boolean(
+      allowAutoPitchFix &&
+      effectiveGender === "male" &&
+      voice &&
+      !MALE_VOICE_RE.test(vTag) &&
+      (FEMALE_VOICE_RE.test(vTag) || GOOGLE_FEMALE_DEFAULT_RE.test(vTag))
+    );
+
+    if (forcedSingleFallback || isFemaleSoundingMale) {
+      if (effectiveGender === "male") {
+        var mPitch = slot > 0 ? 0.72 : 0.85;
+        var mRate = Number(clampRate(baseRate * (slot > 0 ? 0.88 : 0.95)).toFixed(2));
+        return {
+          voice: voice || null,
+          pitch: mPitch,
+          rate: mRate,
+          lang: "ja-JP",
+          tier: tier,
+          gender: effectiveGender,
+          label: voice ? (voice.name + " (Pitch " + mPitch + " \u00b7 " + mRate + "\u00d7)") : ("Fallback Pria (Pitch " + mPitch + ")")
+        };
+      }
+      if (effectiveGender === "female") {
+        var fPitch = slot > 0 ? 1.24 : 1.12;
+        var fRate = Number(clampRate(baseRate * (slot > 0 ? 1.06 : 1.0)).toFixed(2));
+        return {
+          voice: voice || null,
+          pitch: fPitch,
+          rate: fRate,
+          lang: "ja-JP",
+          tier: tier,
+          gender: effectiveGender,
+          label: voice ? (voice.name + " (Pitch " + fPitch + " \u00b7 " + fRate + "\u00d7)") : ("Fallback Wanita (Pitch " + fPitch + ")")
+        };
+      }
+    }
+
+    if (slot > 0 && effectiveGender === "male") {
+      var mSlotRate = Number(clampRate(baseRate * 0.88).toFixed(2));
+      return {
+        voice: voice || null,
+        pitch: 0.82,
+        rate: mSlotRate,
+        lang: "ja-JP",
+        tier: tier,
+        gender: effectiveGender,
+        label: voice ? (voice.name + " (Pitch 0.82 \u00b7 " + mSlotRate + "\u00d7)") : ("Pria #" + (slot + 1))
+      };
+    }
+
+    if (slot > 0 && effectiveGender === "female") {
+      var fSlotRate = Number(clampRate(baseRate * 0.88).toFixed(2));
+      return {
+        voice: voice || null,
+        pitch: 1.16,
+        rate: fSlotRate,
+        lang: "ja-JP",
+        tier: tier,
+        gender: effectiveGender,
+        label: voice ? (voice.name + " (Pitch 1.16 \u00b7 " + fSlotRate + "\u00d7)") : ("Wanita #" + (slot + 1))
+      };
+    }
+
+    var normalRate = Number(clampRate(baseRate).toFixed(2));
+    return {
+      voice: voice || null,
+      pitch: 1.0,
+      rate: normalRate,
+      lang: "ja-JP",
+      tier: tier,
+      gender: effectiveGender,
+      label: (voice && voice.name) || "Default ja-JP"
+    };
+  }
+
+  function resolveVoiceForGender(gender, opts) {
+    var options = opts || {};
+    var baseRate = clampRate(options.rate);
+    var slot = normalizeSpeakerIndex(options.slot);
+    var normGender = gender === "male" || gender === "female" ? gender : "neutral";
+    var swap = Boolean(options.voiceSwapGender);
+    var effectiveGender = normGender === "neutral"
+      ? "neutral"
+      : (swap ? (normGender === "male" ? "female" : "male") : normGender);
+
+    var jpVoices = getVoices();
+    var tagOf = function (v) {
+      return String(((v && v.name) || "") + " " + ((v && v.voiceURI) || ""));
+    };
+
+    var manualURI = effectiveGender === "male"
+      ? String(options.voiceMaleURI || "")
+      : effectiveGender === "female"
+        ? String(options.voiceFemaleURI || "")
+        : "";
+    if (manualURI) {
+      for (var i = 0; i < jpVoices.length; i += 1) {
+        if (getVoiceKey(jpVoices[i]) === manualURI) {
+          return applyGenderPitchRate(jpVoices[i], effectiveGender, slot, baseRate, 1, false, false);
+        }
+      }
+    }
+
+    var malePool = jpVoices.filter(function (v) { return MALE_VOICE_RE.test(tagOf(v)); });
+    var femalePool = jpVoices.filter(function (v) { return FEMALE_VOICE_RE.test(tagOf(v)); });
+    var googleFemale = jpVoices.find(function (v) { return GOOGLE_FEMALE_DEFAULT_RE.test(tagOf(v)); }) || null;
+
+    // Prioritas 1: deteksi label suara pria vs wanita
+    if (effectiveGender === "male" && malePool.length > 0) {
+      var chosenM = malePool[slot % malePool.length];
+      var splitM = malePool.length === 1 ? slot : (slot >= malePool.length ? slot : 0);
+      return applyGenderPitchRate(chosenM, "male", splitM, baseRate, 1, false, true);
+    }
+    if (effectiveGender === "female" && femalePool.length > 0) {
+      var chosenF = femalePool[slot % femalePool.length];
+      var splitF = femalePool.length === 1 ? slot : (slot >= femalePool.length ? slot : 0);
+      return applyGenderPitchRate(chosenF, "female", splitF, baseRate, 1, false, true);
+    }
+
+    // Prioritas 2: 2+ suara ja-JP -> pasangkan suara berbeda
+    if (jpVoices.length >= 2 && (effectiveGender === "male" || effectiveGender === "female")) {
+      var vMale = malePool[0] || null;
+      var vFemale = femalePool[0] || (!vMale || googleFemale !== vMale ? googleFemale : null) || null;
+      if (!vMale) {
+        vMale = jpVoices.find(function (v) { return v !== vFemale && !GOOGLE_FEMALE_DEFAULT_RE.test(tagOf(v)); })
+          || jpVoices.find(function (v) { return v !== vFemale; })
+          || jpVoices[0];
+      }
+      if (!vFemale || vFemale === vMale) {
+        vFemale = jpVoices.find(function (v) { return v !== vMale; }) || jpVoices[1];
+      }
+      var picked = effectiveGender === "male" ? vMale : vFemale;
+      return applyGenderPitchRate(picked, effectiveGender, slot, baseRate, 2, false, true);
+    }
+
+    // Prioritas 3: fallback 1 suara via pitch & tempo
+    var single = jpVoices[0] || null;
+    if (effectiveGender === "male" || effectiveGender === "female") {
+      return applyGenderPitchRate(single, effectiveGender, slot, baseRate, 3, true, true);
+    }
+    return {
+      voice: single,
+      pitch: 1.0,
+      rate: baseRate,
+      lang: "ja-JP",
+      tier: single ? 1 : 3,
+      gender: "neutral",
+      label: (single && single.name) || "Default ja-JP"
+    };
+  }
+
+  function describeVoiceStatus(voicePrefs) {
+    var prefs = voicePrefs || {};
+    var jpVoices = getVoices();
+    var m0 = resolveVoiceForGender("male", { slot: 0, rate: prefs.rate || 1.0, voiceMaleURI: prefs.voiceMaleURI, voiceFemaleURI: prefs.voiceFemaleURI, voiceSwapGender: prefs.voiceSwapGender });
+    var m1 = resolveVoiceForGender("male", { slot: 1, rate: prefs.rate || 1.0, voiceMaleURI: prefs.voiceMaleURI, voiceFemaleURI: prefs.voiceFemaleURI, voiceSwapGender: prefs.voiceSwapGender });
+    var f0 = resolveVoiceForGender("female", { slot: 0, rate: prefs.rate || 1.0, voiceMaleURI: prefs.voiceMaleURI, voiceFemaleURI: prefs.voiceFemaleURI, voiceSwapGender: prefs.voiceSwapGender });
+    var swapTag = prefs.voiceSwapGender ? " [Mode Tukar \u2642\u2194\u2640 Aktif]" : "";
+    if (jpVoices.length === 0) {
+      return "\u26a0\ufe0f Suara ja-JP belum terdeteksi; pembeda pitch aktif (\u2642 pitch 0.85 \u00b7 \u2642 #2 pitch 0.72 \u00b7 \u2640 pitch 1.12)" + swapTag + ".";
+    }
+    var cloudNote = (isCloudNeuralVoice(m0.voice) || isCloudNeuralVoice(f0.voice))
+      ? " \u00b7 Neural/Online: pembeda multi-tokoh lewat tempo & pitch"
+      : "";
+    var secondMale = (m1.pitch !== m0.pitch || m1.rate !== m0.rate || getVoiceKey(m1.voice) !== getVoiceKey(m0.voice))
+      ? (" \u00b7 \u2642 #2: " + m1.label)
+      : "";
+    return "\u2713 " + jpVoices.length + " suara ja-JP" + swapTag + " \u00b7 \u2642 Pria: [P" + m0.tier + "] " + m0.label + secondMale + " \u00b7 \u2640 Wanita: [P" + f0.tier + "] " + f0.label + cloudNote;
+  }
+
   function resolveVoiceForSpeaker(speakerIndex, rate) {
     var idx = normalizeSpeakerIndex(speakerIndex);
     var safeRate = clampRate(rate);
@@ -308,7 +571,16 @@
       return false;
     }
 
-    var cfg = resolveVoiceForSpeaker(options.speakerIndex, options.rate);
+    var vp = options.voicePrefs || {};
+    var cfg = (options.gender === "male" || options.gender === "female")
+      ? resolveVoiceForGender(options.gender, {
+          slot: options.slot !== undefined ? options.slot : options.speakerIndex,
+          rate: options.rate,
+          voiceMaleURI: options.voiceMaleURI || vp.voiceMaleURI || "",
+          voiceFemaleURI: options.voiceFemaleURI || vp.voiceFemaleURI || "",
+          voiceSwapGender: Boolean(options.voiceSwapGender || vp.voiceSwapGender)
+        })
+      : resolveVoiceForSpeaker(options.speakerIndex, options.rate);
     var mySessionId = ++activeSessionId;
     var done = false;
 
@@ -440,15 +712,8 @@
       return false;
     }
 
-    var speakerMap = Object.create(null);
-    var nextSpeakerIdx = 0;
-    for (var i = 0; i < list.length; i += 1) {
-      var spkName = String((list[i] && list[i].speaker) || "");
-      if (!(spkName in speakerMap)) {
-        speakerMap[spkName] = nextSpeakerIdx;
-        nextSpeakerIdx += 1;
-      }
-    }
+    var speakerInfoMap = buildDialogSpeakerMap(list);
+    var vp = options.voicePrefs || {};
 
     var myDialogId = ++activeDialogId;
     var finished = false;
@@ -515,12 +780,13 @@
       var line = list[idx] || {};
       var speaker = String(line.speaker || "");
       var text = String(line.text || "");
-      var spkIdx = speaker in speakerMap ? speakerMap[speaker] : 0;
+      var spkInfo = speakerInfoMap[speaker] || { gender: line.gender === "female" ? "female" : "male", slot: 0, index: 0 };
       var isUserTurn = Boolean(skipSpeaker && speaker === skipSpeaker);
 
       safeCall(onLineStart, idx, {
         isUserTurn: isUserTurn,
-        speaker: speaker
+        speaker: speaker,
+        gender: spkInfo.gender
       });
 
       if (myDialogId !== activeDialogId || finished) {
@@ -535,8 +801,11 @@
       startUtterance(
         text,
         {
-          speakerIndex: spkIdx,
+          speakerIndex: spkInfo.index,
+          gender: spkInfo.gender,
+          slot: spkInfo.slot,
           rate: safeRate,
+          voicePrefs: vp,
           onEnd: function (meta) {
             if (myDialogId !== activeDialogId || finished) {
               return;
@@ -562,6 +831,10 @@
 
   root.MNN_IRODORI_AUDIO = {
     getVoices: getVoices,
+    getVoiceKey: getVoiceKey,
+    buildDialogSpeakerMap: buildDialogSpeakerMap,
+    resolveVoiceForGender: resolveVoiceForGender,
+    describeVoiceStatus: describeVoiceStatus,
     resolveVoiceForSpeaker: resolveVoiceForSpeaker,
     speakLine: speakLine,
     playDialog: playDialog,

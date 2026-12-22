@@ -16,9 +16,9 @@ const webDir = join(n5Root, "web");
 const irodoriDir = join(webDir, "irodori");
 const dataDir = join(irodoriDir, "data");
 
-const KANJI_RE = /[\u4e00-\u9faf々ヶ]/;
-const KANJI_GLOBAL_RE = /[\u4e00-\u9faf々ヶ]+/g;
-const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
+const KANJI_RE = /[\u4e00-\u9faf\u3005\u30f6]/;
+const KANJI_GLOBAL_RE = /[\u4e00-\u9faf\u3005\u30f6]+/g;
+const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf\u3005\u30f6]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 const WAVE_FILES = ["bab-01-06.js", "bab-07-12.js", "bab-13-18.js"];
 
 const problems = [];
@@ -291,7 +291,53 @@ if (!existsSync(pocketPath)) {
 }
 
 /* =========================================================================
- * 2c. Validasi manifest.webmanifest Irodori A1
+ * 2c. Validasi Ikon Mandiri, Emoji Kontekstual & Blok Kana Tool
+ * ========================================================================= */
+const iconSvgPath = join(irodoriDir, "icon-irodori.svg");
+if (!existsSync(iconSvgPath)) {
+  fail("File web/irodori/icon-irodori.svg tidak ditemukan");
+} else {
+  const svg = readFileSync(iconSvgPath, "utf8");
+  const badSvgKanji = svg.match(KANJI_GLOBAL_RE);
+  if (badSvgKanji) {
+    fail(`web/irodori/icon-irodori.svg: ditemukan Kanji -> ${[...new Set(badSvgKanji)].join(", ")}`);
+  }
+}
+
+const emojiPath = join(dataDir, "irodori-emoji.js");
+let emojiCovered = 0;
+let emojiExpected = 0;
+if (!existsSync(emojiPath)) {
+  fail("File web/irodori/data/irodori-emoji.js tidak ditemukan");
+} else {
+  const emojiSrc = readFileSync(emojiPath, "utf8");
+  const badEmojiKanji = emojiSrc.match(KANJI_GLOBAL_RE);
+  if (badEmojiKanji) {
+    fail(`web/irodori/data/irodori-emoji.js: ditemukan Kanji -> ${[...new Set(badEmojiKanji)].join(", ")}`);
+  }
+  loadScriptIntoSandbox(emojiPath, sandbox);
+  const emojiMod = sandbox.window.MNN_IRODORI_A1_EMOJI;
+  if (!emojiMod || typeof emojiMod.getPhraseEmoji !== "function" || !emojiMod.byId) {
+    fail("web/irodori/data/irodori-emoji.js: export MNN_IRODORI_A1_EMOJI tidak lengkap");
+  } else {
+    for (let b = 1; b <= 18; b++) {
+      const d = lessons[b] || lessons[String(b)];
+      const phrases = d && Array.isArray(d.phrases) ? d.phrases : [];
+      for (let i = 0; i < phrases.length; i++) {
+        emojiExpected += 1;
+        const pid = `b${b}-p${i}`;
+        if (Object.prototype.hasOwnProperty.call(emojiMod.byId, pid) && String(emojiMod.byId[pid]).trim()) {
+          emojiCovered += 1;
+        } else {
+          fail(`web/irodori/data/irodori-emoji.js: emoji hilang untuk ${pid}`);
+        }
+      }
+    }
+  }
+}
+
+/* =========================================================================
+ * 2d. Validasi manifest.webmanifest Irodori A1
  * ========================================================================= */
 const manifestPath = join(irodoriDir, "manifest.webmanifest");
 if (!existsSync(manifestPath)) {
@@ -402,6 +448,19 @@ for (const modName of ["irodori-audio.js", "irodori-tools.js"]) {
   if (badModKanji) {
     fail(`web/irodori/${modName}: ditemukan Kanji literal -> ${[...new Set(badModKanji)].join(", ")}`);
   }
+  if (modName === "irodori-tools.js") {
+    try {
+      const toolsSandbox = { window: {} };
+      vm.createContext(toolsSandbox);
+      vm.runInContext(src, toolsSandbox, { filename: modPath });
+      const api = toolsSandbox.window.MNN_IRODORI_TOOLS;
+      if (!api || typeof api.buildPhraseKanaBlocks !== "function") {
+        fail("web/irodori/irodori-tools.js: fungsi buildPhraseKanaBlocks tidak diekspor pada MNN_IRODORI_TOOLS");
+      }
+    } catch (err) {
+      fail(`web/irodori/irodori-tools.js: gagal memuat modul (${err.message})`);
+    }
+  }
 }
 
 for (const rel of ["mobile/index.html", "mobile/mobile.js"]) {
@@ -443,12 +502,14 @@ if (!existsSync(swPath)) {
     "./irodori/",
     "./irodori/index.html",
     "./irodori/manifest.webmanifest",
+    "./irodori/icon-irodori.svg",
     "./irodori/irodori.css",
     "./irodori/irodori-audio.js",
     "./irodori/irodori-tools.js",
     "./irodori/irodori.js",
     "./irodori/data/irodori-meta.js",
     "./irodori/data/irodori-pocket.js",
+    "./irodori/data/irodori-emoji.js",
     "./irodori/data/bab-01-06.js",
     "./irodori/data/bab-07-12.js",
     "./irodori/data/bab-13-18.js"
@@ -470,7 +531,7 @@ console.log(`Topik          : ${topics.length}`);
 console.log(`Bab            : ${totals.lessons}/${lessonsMeta.length}`);
 console.log(`Can-do         : ${candos.length}`);
 console.log(`Dialog         : ${totals.dialogs} (${totals.dialogLines} baris)`);
-console.log(`Frasa Kunci    : ${totals.phrases}`);
+console.log(`Frasa Kunci    : ${totals.phrases} (emoji: ${emojiCovered}/${emojiExpected})`);
 console.log(`Bunpou Note    : ${totals.grammarNotes}`);
 console.log(`Real-World Card: ${totals.realWorldCards} (keepKanji: ${totals.keepKanjiCards})`);
 console.log(`Seikatsu TIPS  : ${totals.lifeTips}`);
