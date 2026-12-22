@@ -280,6 +280,94 @@ html[data-theme="dark"] .pill-btn-jft:hover {
   border-color: #93c5fd;
   background: rgba(59, 130, 246, 0.32);
 }
+.pill-btn-irodori {
+  border-color: #0d9488;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pill-btn-irodori:hover {
+  border-color: #0f766e;
+  background: #ccfbf1;
+}
+html[data-theme="dark"] .pill-btn-irodori {
+  border-color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+}
+html[data-theme="dark"] .pill-btn-irodori:hover {
+  border-color: #5eead4;
+  background: rgba(45, 212, 191, 0.28);
+}
+.irodori-entry-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 18px 0 22px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  border: 1px solid rgba(13, 148, 136, 0.42);
+  background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+  color: #112221;
+  text-decoration: none;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+.irodori-entry-card:hover {
+  border-color: #0d9488;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(13, 148, 136, 0.14);
+}
+html[data-theme="dark"] .irodori-entry-card {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.18) 0%, rgba(19, 32, 34, 0.96) 100%);
+  color: #eaf5f4;
+}
+html[data-theme="dark"] .irodori-entry-card:hover {
+  border-color: #2dd4bf;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+.irodori-entry-info strong {
+  display: block;
+  font-size: 15.5px;
+  margin-bottom: 3px;
+}
+.irodori-entry-info span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+.irodori-entry-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.irodori-entry-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(13, 148, 136, 0.12);
+  color: #0f766e;
+  border: 1px solid rgba(13, 148, 136, 0.35);
+}
+html[data-theme="dark"] .irodori-entry-badge {
+  background: rgba(45, 212, 191, 0.16);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.4);
+}
+.irodori-entry-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d9488;
+}
+html[data-theme="dark"] .irodori-entry-cta {
+  color: #2dd4bf;
+}
 .pill-btn.chip-green {
   border-color: var(--zone-green-border);
   background: var(--zone-green-bg);

@@ -1884,6 +1884,13 @@
     const kotobaHafal = prof.kotoba.masteredIds.length;
     const kotobaBabTuntas = ALL_CHAPTERS.filter((c) => prof.kotoba.chapterScores[c.num] && prof.kotoba.chapterScores[c.num].bestPct >= 80).length;
     const recallAch = getRecallAchSummary(prof);
+    let irodoriDoneCount = 0;
+    try {
+      const irRaw = JSON.parse(localStorage.getItem("mnn_irodori_a1_v1") || "{}");
+      if (irRaw && irRaw.candoDone && typeof irRaw.candoDone === "object") {
+        irodoriDoneCount = Object.values(irRaw.candoDone).filter(Boolean).length;
+      }
+    } catch {}
 
     ws.innerHTML = `
       <p class="eyebrow">MINNA NO NIHONGO I · KANA + ${totalKotoba} KOTOBA + BAB 1–25 + ${REFERENCES.length} REFERENSI</p>
@@ -1967,6 +1974,17 @@
           </button>
         </div>
       </div>
+
+      <a class="irodori-entry-card" id="cardOverviewIrodori" href="./irodori/">
+        <div class="irodori-entry-info">
+          <strong>🎨 Irodori A1 · Hidup di Jepang (18 Bab · 79 Can-do)</strong>
+          <span>Jalur pendamping praktis berbasis situasi nyata hidup &amp; kerja — penyimpanan progres terpisah dari JLPT Minna N5.</span>
+        </div>
+        <div class="irodori-entry-right">
+          <span class="irodori-entry-badge">${irodoriDoneCount} / 79 Can-do</span>
+          <span class="irodori-entry-cta">Buka Irodori A1 →</span>
+        </div>
+      </a>
 
       ${groupsHtml}
     `;
@@ -11784,7 +11802,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261214-v68").catch(() => {});
+        navigator.serviceWorker.register("./sw.js?v=20261222-v70").catch(() => {});
       });
     }
   }

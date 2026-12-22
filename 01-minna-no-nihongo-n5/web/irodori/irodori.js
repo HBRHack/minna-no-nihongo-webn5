@@ -1,0 +1,3198 @@
+/* Irodori A1 (にゅうもん) — Shell Engine Mandiri (Mode Percakapan Kana Murni: 0 Kanji)
+ * Storage terisolasi: mnn_irodori_a1_v1 (tidak menyentuh data atau skor Minna N5).
+ * Memakai utilitas window.MNN_SHARED, window.MNN_IRODORI_AUDIO, window.MNN_IRODORI_TOOLS,
+ * dan window.MNN_IRODORI_A1_POCKET bila tersedia (dengan fallback aman).
+ */
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "mnn_irodori_a1_v1";
+  const STORAGE_THEME = "mnn_theme_mode_v1";
+  const VALID_TABS = ["cando", "dialog", "cards", "grammar", "tips", "quiz"];
+  const VALID_POCKET_TABS = ["emergency", "numbers", "signs", "tasks"];
+
+  const QUIZ_HUB_MODES = [
+    { key: "wave-1", label: "Gelombang 1 (Bab 1–6)", wave: "1", limit: null },
+    { key: "wave-2", label: "Gelombang 2 (Bab 7–12)", wave: "2", limit: null },
+    { key: "wave-3", label: "Gelombang 3 (Bab 13–18)", wave: "3", limit: null },
+    { key: "all-10", label: "Acak Semua (10 soal)", wave: "all", limit: 10 },
+    { key: "all-20", label: "Acak Semua (20 soal)", wave: "all", limit: 20 },
+    { key: "wrong", label: "🔁 Soal Salah Saja", wave: "wrong", limit: null }
+  ];
+
+  const TAB_META = [
+    { id: "cando", label: "✅ Can-do" },
+    { id: "dialog", label: "💬 Dialog & Frasa" },
+    { id: "cards", label: "🪪 Kartu Situasi" },
+    { id: "grammar", label: "📘 ぶんぽうノート" },
+    { id: "tips", label: "🇯🇵 せいかつ TIPS" },
+    { id: "quiz", label: "🎯 Kuis" }
+  ];
+
+  const POCKET_TABS = [
+    { id: "emergency", label: "🆘 Frasa Darurat" },
+    { id: "numbers", label: "🔢 Angka, Jam & Hitungan" },
+    { id: "signs", label: "🪧 Papan & Rambu Jepang" },
+    { id: "tasks", label: "✍️ Simulasi Praktik" }
+  ];
+
+  const CANDO_LEVELS = [
+    { level: 0, label: "Belum", cls: "" },
+    { level: 1, label: "☆ Bantuan", cls: "is-help" },
+    { level: 2, label: "☆☆ Hampir", cls: "is-almost" },
+    { level: 3, label: "☆☆☆ Mandiri", cls: "is-done" }
+  ];
+
+  const S = window.MNN_SHARED || {};
+  const AUDIO = window.MNN_IRODORI_AUDIO || null;
+  const T = window.MNN_IRODORI_TOOLS || null;
+  const META = window.MNN_IRODORI_A1_META || { topics: [], lessons: [], candos: [] };
+  const LESSONS_DATA = window.MNN_IRODORI_A1_LESSONS || {};
+  const POCKET = window.MNN_IRODORI_A1_POCKET || {
+    emergencyPhrases: [],
+    numbersAndCounters: [],
+    signboardGlossary: [],
+    miniTasks: []
+  };
+
+  const candoByNo = new Map();
+  (META.candos || []).forEach((c) => candoByNo.set(String(c.no), c));
+
+  const lessonByNum = new Map();
+  (META.lessons || []).forEach((l) => lessonByNum.set(Number(l.num), l));
+
+  const topicById = new Map();
+  (META.topics || []).forEach((t) => topicById.set(String(t.id), t));
+
+  const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf\u3005\u30f6]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
+
+  /* =========================================================================
+   * Store & Tools Helpers (isolated mnn_irodori_a1_v1)
+   * ========================================================================= */
+  function fallbackNormalizeStore(raw) {
+    const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+    const candoDone = src.candoDone && typeof src.candoDone === "object" && !Array.isArray(src.candoDone) ? { ...src.candoDone } : {};
+    const candoLevels = src.candoLevels && typeof src.candoLevels === "object" && !Array.isArray(src.candoLevels) ? { ...src.candoLevels } : {};
+    Object.keys(candoDone).forEach((k) => {
+      if (candoDone[k] === true && !(k in candoLevels)) candoLevels[k] = 3;
+    });
+    const seenRaw = src.seenCounts && typeof src.seenCounts === "object" ? src.seenCounts : {};
+    return {
+      candoDone,
+      candoLevels,
+      cardMastered: Array.isArray(src.cardMastered) ? src.cardMastered.filter((x) => typeof x === "string") : [],
+      quizScores: src.quizScores && typeof src.quizScores === "object" && !Array.isArray(src.quizScores) ? { ...src.quizScores } : {},
+      drillBest: src.drillBest && typeof src.drillBest === "object" && !Array.isArray(src.drillBest) ? { ...src.drillBest } : {},
+      wrongQuizIds: Array.isArray(src.wrongQuizIds) ? src.wrongQuizIds.filter((x) => typeof x === "string") : [],
+      wrongDrillIds: Array.isArray(src.wrongDrillIds) ? src.wrongDrillIds.filter((x) => typeof x === "string") : [],
+      seenCounts: {
+        quiz: seenRaw.quiz && typeof seenRaw.quiz === "object" ? { ...seenRaw.quiz } : {},
+        drill: seenRaw.drill && typeof seenRaw.drill === "object" ? { ...seenRaw.drill } : {}
+      },
+      streak: Math.max(0, Math.floor(Number(src.streak) || 0)),
+      bestStreak: Math.max(0, Math.floor(Number(src.bestStreak) || 0)),
+      history: Array.isArray(src.history) ? src.history.slice(0, 30) : [],
+      speechRate: Number(src.speechRate) === 0.75 ? 0.75 : 1.0,
+      autoKanaLive: typeof src.autoKanaLive === "boolean" ? src.autoKanaLive : true,
+      showRomaji: typeof src.showRomaji === "boolean" ? src.showRomaji : true
+    };
+  }
+
+  function normalizeStore(raw) {
+    return T && typeof T.normalizeStore === "function"
+      ? T.normalizeStore(raw)
+      : fallbackNormalizeStore(raw);
+  }
+
+  function getCandoLevel(st, no) {
+    if (T && typeof T.getCandoLevel === "function") return T.getCandoLevel(st, no);
+    const key = String(no == null ? "" : no).trim();
+    if (st.candoLevels && Object.prototype.hasOwnProperty.call(st.candoLevels, key)) {
+      return Math.max(0, Math.min(3, Math.round(Number(st.candoLevels[key]) || 0)));
+    }
+    return st.candoDone && st.candoDone[key] ? 3 : 0;
+  }
+
+  function setCandoLevel(st, no, lvl) {
+    if (T && typeof T.setCandoLevel === "function") return T.setCandoLevel(st, no, lvl);
+    const key = String(no == null ? "" : no).trim();
+    const clamped = Math.max(0, Math.min(3, Math.round(Number(lvl) || 0)));
+    if (!st.candoLevels) st.candoLevels = {};
+    if (!st.candoDone) st.candoDone = {};
+    st.candoLevels[key] = clamped;
+    if (clamped >= 3) st.candoDone[key] = true;
+    else delete st.candoDone[key];
+    return clamped;
+  }
+
+  function prepareQuizQuestion(q) {
+    if (T && typeof T.prepareQuizQuestion === "function") return T.prepareQuizQuestion(q);
+    return {
+      ...q,
+      options: Array.isArray(q.options) ? q.options.slice() : [],
+      optionRomajis: Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : []
+    };
+  }
+
+  function orderLeastSeen(items, idFn, seenMap) {
+    if (T && typeof T.orderLeastSeen === "function") return T.orderLeastSeen(items, idFn, seenMap);
+    return shuffleList(items);
+  }
+
+  function recordAttempt(st, kind, itemId, isCorrect) {
+    if (T && typeof T.recordAttempt === "function") return T.recordAttempt(st, kind, itemId, isCorrect);
+    const safeKind = kind === "drill" ? "drill" : "quiz";
+    if (!st.seenCounts) st.seenCounts = { quiz: {}, drill: {} };
+    st.seenCounts[safeKind][itemId] = (Number(st.seenCounts[safeKind][itemId]) || 0) + 1;
+    const wrongKey = safeKind === "drill" ? "wrongDrillIds" : "wrongQuizIds";
+    const idx = st[wrongKey].indexOf(itemId);
+    if (isCorrect) {
+      if (idx >= 0) st[wrongKey].splice(idx, 1);
+      st.streak = (Number(st.streak) || 0) + 1;
+    } else {
+      if (idx < 0) st[wrongKey].push(itemId);
+      st.streak = 0;
+    }
+    st.bestStreak = Math.max(Number(st.bestStreak) || 0, st.streak);
+    return st;
+  }
+
+  function recordSessionHistory(st, entry) {
+    if (T && typeof T.recordSessionHistory === "function") return T.recordSessionHistory(st, entry);
+    const clean = {
+      at: entry.at || new Date().toISOString(),
+      kind: entry.kind || "quiz",
+      label: entry.label || "",
+      correct: Number(entry.correct) || 0,
+      total: Number(entry.total) || 0,
+      pct: entry.total > 0 ? Math.round((entry.correct / entry.total) * 100) : 0
+    };
+    st.history = [clean].concat(Array.isArray(st.history) ? st.history : []).slice(0, 30);
+    return clean;
+  }
+
+  function summarizeStats(st) {
+    if (T && typeof T.summarizeStats === "function") return T.summarizeStats(st, META, LESSONS_DATA);
+    const candos = Array.isArray(META.candos) ? META.candos : [];
+    let lvl0 = 0;
+    let lvl1 = 0;
+    let lvl2 = 0;
+    let lvl3 = 0;
+    candos.forEach((c) => {
+      const l = getCandoLevel(st, c.no);
+      if (l >= 3) lvl3 += 1;
+      else if (l === 2) lvl2 += 1;
+      else if (l === 1) lvl1 += 1;
+      else lvl0 += 1;
+    });
+    const total = candos.length;
+    let totalPhrases = 0;
+    Object.values(LESSONS_DATA).forEach((d) => {
+      if (d && Array.isArray(d.phrases)) totalPhrases += d.phrases.length;
+    });
+    return {
+      cando: { total, lvl3, lvl2, lvl1, lvl0, pctDone: total > 0 ? Math.round((lvl3 / total) * 100) : 0 },
+      phrases: { mastered: (st.cardMastered || []).length, total: totalPhrases },
+      wrong: {
+        quiz: (st.wrongQuizIds || []).length,
+        drill: (st.wrongDrillIds || []).length,
+        total: (st.wrongQuizIds || []).length + (st.wrongDrillIds || []).length
+      },
+      streak: Number(st.streak) || 0,
+      bestStreak: Number(st.bestStreak) || 0,
+      weakLessons: [],
+      history: Array.isArray(st.history) ? st.history : []
+    };
+  }
+
+  function buildBackupJson(st) {
+    if (T && typeof T.buildBackupJson === "function") return T.buildBackupJson(st);
+    return JSON.stringify({ app: "Irodori A1", storageKey: STORAGE_KEY, version: 2, exportedAt: new Date().toISOString(), data: normalizeStore(st) }, null, 2);
+  }
+
+  function parseBackupJson(text) {
+    if (T && typeof T.parseBackupJson === "function") return T.parseBackupJson(text);
+    try {
+      const parsed = JSON.parse(text);
+      const data = parsed && typeof parsed.data === "object" ? parsed.data : parsed;
+      return { ok: true, data: normalizeStore(data) };
+    } catch {
+      return { ok: false, error: "Format JSON tidak valid." };
+    }
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return normalizeStore({});
+      const parsed = JSON.parse(raw);
+      return normalizeStore(parsed);
+    } catch {
+      return normalizeStore({});
+    }
+  }
+
+  function saveStore() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch {
+      // Abaikan error quota / private mode agar UI tetap berjalan lancar.
+    }
+  }
+
+  let store = loadStore();
+
+  const ui = {
+    view: "map", // "map" | "lesson" | "flashcards" | "drill" | "quiz-hub" | "pocket" | "stats"
+    lessonNum: 1,
+    tab: "cando",
+    waveFilter: "all", // "all" | "1" | "2" | "3"
+    statusFilter: "all", // "all" | "todo" | "done"
+    searchQuery: "",
+    theme: document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark",
+    deferredInstallPrompt: null,
+    quizState: {}, // per bab: { deck: [...], answers: { idx: optIdx }, submitted: bool }
+    dialogState: {}, // per key `bN-dI`: { hideScript: bool, revealedLines: {}, skipSpeaker: "" }
+    activeDialogKey: null,
+    activeDialogLineIdx: -1,
+    activeDialogIsUserTurn: false,
+    flashcards: {
+      scope: "all", // "all" | "1" | "2" | "3" | "bab-N"
+      status: "all", // "all" | "todo"
+      front: "id2jp", // "id2jp" | "jp2id"
+      deck: [],
+      index: 0,
+      flipped: false
+    },
+    drill: {
+      wave: "all", // "all" | "1" | "2" | "3" | "wrong"
+      size: "10",
+      scopeKey: "all-10",
+      items: [],
+      index: 0,
+      input: "",
+      hintKana: false,
+      hintRomaji: false,
+      feedback: null,
+      results: [],
+      done: false
+    },
+    quizHub: {
+      modeKey: null,
+      items: [],
+      index: 0,
+      picked: null,
+      results: [],
+      done: false
+    },
+    pocket: {
+      tab: "emergency", // "emergency" | "numbers" | "signs" | "tasks"
+      signCategory: "all",
+      signQuery: "",
+      taskValues: {} // per taskId: { fieldKey: value }
+    },
+    stats: {
+      notice: null, // { type: "ok" | "error", text: string }
+      resetArmed: false
+    },
+    activeSpeechBtn: null,
+    speechTimer: null
+  };
+
+  /* =========================================================================
+   * Formatting & Audio Helpers
+   * ========================================================================= */
+  function esc(val) {
+    if (typeof S.esc === "function") return S.esc(val);
+    return String(val == null ? "" : val)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatJp(val) {
+    const kanaOnly = String(val == null ? "" : val).replace(FURIGANA_PAIR_RE, "$2");
+    return esc(kanaOnly).replace(/\r?\n/g, "<br>");
+  }
+
+  function formatSignJp(val) {
+    if (typeof S.formatJpHtml === "function") return S.formatJpHtml(val);
+    return esc(String(val == null ? "" : val))
+      .replace(FURIGANA_PAIR_RE, "<ruby>$1<rt>$2</rt></ruby>")
+      .replace(/\r?\n/g, "<br>");
+  }
+
+  function toSpeechText(val) {
+    if (typeof S.cleanJpSpeech === "function") return S.cleanJpSpeech(val);
+    return String(val || "").replace(FURIGANA_PAIR_RE, "$2").trim();
+  }
+
+  function clearDialogHighlights() {
+    ui.activeDialogKey = null;
+    ui.activeDialogLineIdx = -1;
+    ui.activeDialogIsUserTurn = false;
+    document.querySelectorAll(".ir-dialog-line.is-speaking, .ir-dialog-line.is-user-turn").forEach((el) => {
+      el.classList.remove("is-speaking", "is-user-turn");
+    });
+    document.querySelectorAll("[data-play-dialog]").forEach((btn) => {
+      btn.classList.remove("is-playing");
+      btn.setAttribute("aria-pressed", "false");
+      if (btn.dataset.idleLabel) btn.textContent = btn.dataset.idleLabel;
+    });
+  }
+
+  function stopSpeech() {
+    if (ui.speechTimer) {
+      clearTimeout(ui.speechTimer);
+      ui.speechTimer = null;
+    }
+    if (ui.activeSpeechBtn) {
+      ui.activeSpeechBtn.classList.remove("is-playing");
+      ui.activeSpeechBtn.textContent = ui.activeSpeechBtn.dataset.idleLabel || "🔊 Dengar";
+      ui.activeSpeechBtn = null;
+    }
+    if (AUDIO && typeof AUDIO.stop === "function") {
+      AUDIO.stop();
+    } else {
+      try {
+        if (window.speechSynthesis && typeof window.speechSynthesis.cancel === "function") {
+          window.speechSynthesis.cancel();
+        }
+      } catch {}
+    }
+    clearDialogHighlights();
+  }
+
+  function speakJp(rawText, btnEl, speakerIndex) {
+    const rate = Number(store.speechRate) === 0.75 ? 0.75 : 1.0;
+    if (AUDIO && typeof AUDIO.speakLine === "function") {
+      clearDialogHighlights();
+      return AUDIO.speakLine(rawText, {
+        speakerIndex: Number(speakerIndex) || 0,
+        rate,
+        btnEl: btnEl || null
+      });
+    }
+    const text = toSpeechText(rawText);
+    if (!text) return false;
+    if (btnEl && ui.activeSpeechBtn === btnEl) {
+      stopSpeech();
+      return false;
+    }
+    stopSpeech();
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance !== "function") {
+      return false;
+    }
+    try {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "ja-JP";
+      utter.rate = rate;
+      const voices = typeof window.speechSynthesis.getVoices === "function"
+        ? window.speechSynthesis.getVoices() || []
+        : [];
+      const jaVoices = typeof S.filterJapaneseVoices === "function"
+        ? S.filterJapaneseVoices(voices)
+        : voices.filter((v) => v && /^ja(?:[-_]|$)/i.test(String(v.lang || "")));
+      if (jaVoices.length > 0) utter.voice = jaVoices[0];
+
+      if (btnEl) {
+        btnEl.dataset.idleLabel = btnEl.dataset.idleLabel || btnEl.textContent || "🔊 Dengar";
+        btnEl.classList.add("is-playing");
+        btnEl.textContent = "⏹ Stop";
+        ui.activeSpeechBtn = btnEl;
+      }
+
+      const timeoutMs = typeof S.calcN5SpeechSafetyTimeoutMs === "function"
+        ? S.calcN5SpeechSafetyTimeoutMs(text, utter.rate)
+        : 8000;
+      ui.speechTimer = setTimeout(() => stopSpeech(), timeoutMs);
+
+      utter.onend = () => stopSpeech();
+      utter.onerror = () => stopSpeech();
+      window.speechSynthesis.speak(utter);
+      return true;
+    } catch {
+      stopSpeech();
+      return false;
+    }
+  }
+
+  function applyDialogLineHighlight(dKey, lineIdx, isUserTurn) {
+    document.querySelectorAll(".ir-dialog-line.is-speaking, .ir-dialog-line.is-user-turn").forEach((el) => {
+      el.classList.remove("is-speaking", "is-user-turn");
+    });
+    const el = document.querySelector(`[data-dialog-line="${dKey}:${lineIdx}"]`);
+    if (el) {
+      el.classList.add("is-speaking");
+      if (isUserTurn) el.classList.add("is-user-turn");
+    }
+  }
+
+  function playDialogSequence(dKey, rawLines, btnEl) {
+    const ds = getDialogState(dKey);
+    const rate = Number(store.speechRate) === 0.75 ? 0.75 : 1.0;
+    const isSamePlaying = ui.activeDialogKey === dKey && AUDIO && typeof AUDIO.isPlaying === "function" && AUDIO.isPlaying();
+    if (isSamePlaying) {
+      stopSpeech();
+      return;
+    }
+    stopSpeech();
+
+    const lines = (rawLines || []).map((ln) => ({
+      speaker: String(ln.speaker || ""),
+      text: String(ln.audio || ln.jp || "")
+    }));
+    if (!lines.length) return;
+
+    ui.activeDialogKey = dKey;
+
+    if (AUDIO && typeof AUDIO.playDialog === "function") {
+      if (btnEl && !btnEl.dataset.idleLabel) {
+        btnEl.dataset.idleLabel = "▶ Putar Dialog Penuh";
+      }
+      AUDIO.playDialog(lines, {
+        rate,
+        btnEl: btnEl || null,
+        skipSpeaker: ds.skipSpeaker || "",
+        onLineStart: (idx, meta) => {
+          ui.activeDialogKey = dKey;
+          ui.activeDialogLineIdx = idx;
+          ui.activeDialogIsUserTurn = Boolean(meta && meta.isUserTurn);
+          applyDialogLineHighlight(dKey, idx, ui.activeDialogIsUserTurn);
+        },
+        onDone: () => {
+          if (ui.activeDialogKey === dKey) {
+            clearDialogHighlights();
+          }
+        }
+      });
+      return;
+    }
+
+    // Fallback tanpa irodori-audio.js: putar baris pertama
+    applyDialogLineHighlight(dKey, 0, false);
+    speakJp(lines[0].text, btnEl, 0);
+  }
+
+  /* =========================================================================
+   * Theme, Romaji, Rate & Install Chrome
+   * ========================================================================= */
+  function applyTheme(next) {
+    ui.theme = next === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", ui.theme);
+    try { localStorage.setItem(STORAGE_THEME, ui.theme); } catch {}
+    const btn = document.getElementById("btnIrodoriTheme");
+    if (btn) {
+      btn.setAttribute("aria-pressed", ui.theme === "dark" ? "true" : "false");
+      btn.textContent = ui.theme === "dark" ? "🌙 Gelap" : "☀️ Terang";
+    }
+  }
+
+  function syncRomajiBtn() {
+    const btn = document.getElementById("btnIrodoriRomaji");
+    if (btn) {
+      btn.setAttribute("aria-pressed", store.showRomaji ? "true" : "false");
+      btn.textContent = store.showRomaji ? "R: ON" : "R: OFF";
+    }
+  }
+
+  function syncRateBtn() {
+    const btn = document.getElementById("btnIrodoriRate");
+    if (btn) {
+      const slow = Number(store.speechRate) === 0.75;
+      btn.setAttribute("aria-pressed", slow ? "true" : "false");
+      btn.textContent = slow ? "0.75×" : "1.0×";
+      btn.title = slow ? "Kecepatan lambat aktif (ketuk untuk 1.0×)" : "Kecepatan normal (ketuk untuk 0.75×)";
+    }
+  }
+
+  function syncTopNavActive() {
+    const pocketLink = document.getElementById("linkIrodoriPocket");
+    const statsLink = document.getElementById("linkIrodoriStats");
+    if (pocketLink) pocketLink.classList.toggle("is-nav-active", ui.view === "pocket");
+    if (statsLink) statsLink.classList.toggle("is-nav-active", ui.view === "stats");
+  }
+
+  /* =========================================================================
+   * Progress Helpers
+   * ========================================================================= */
+  function getLessonProgress(lesson) {
+    const ids = Array.isArray(lesson.candoIds) ? lesson.candoIds : [];
+    const done = ids.filter((id) => getCandoLevel(store, id) >= 3).length;
+    const total = ids.length;
+    return { done, total, isComplete: total > 0 && done === total };
+  }
+
+  function getGlobalProgress() {
+    const all = Array.isArray(META.candos) ? META.candos : [];
+    let lvl3 = 0;
+    let lvl2 = 0;
+    let lvl1 = 0;
+    all.forEach((c) => {
+      const lvl = getCandoLevel(store, c.no);
+      if (lvl >= 3) lvl3 += 1;
+      else if (lvl === 2) lvl2 += 1;
+      else if (lvl === 1) lvl1 += 1;
+    });
+    const total = all.length;
+    const pct = total > 0 ? Math.round((lvl3 / total) * 100) : 0;
+    const lessonsDone = (META.lessons || []).filter((l) => getLessonProgress(l).isComplete).length;
+    const lessonsReady = (META.lessons || []).filter((l) => hasLessonContent(l.num)).length;
+    return {
+      done: lvl3,
+      lvl3,
+      lvl2,
+      lvl1,
+      lvl0: Math.max(0, total - lvl3 - lvl2 - lvl1),
+      total,
+      pct,
+      lessonsDone,
+      totalLessons: (META.lessons || []).length,
+      lessonsReady
+    };
+  }
+
+  function hasLessonContent(num) {
+    const d = LESSONS_DATA[num];
+    if (!d || typeof d !== "object") return false;
+    return Boolean(
+      (Array.isArray(d.dialogs) && d.dialogs.length) ||
+      (Array.isArray(d.phrases) && d.phrases.length) ||
+      (Array.isArray(d.realWorldCards) && d.realWorldCards.length) ||
+      (Array.isArray(d.grammarNotes) && d.grammarNotes.length) ||
+      (Array.isArray(d.lifeTips) && d.lifeTips.length) ||
+      (Array.isArray(d.quiz) && d.quiz.length)
+    );
+  }
+
+  function renderAudioBannerHtml() {
+    if (typeof S.assessN5AudioSupport !== "function") return "";
+    const status = S.assessN5AudioSupport(window);
+    if (!status || !status.hardWarn) return "";
+    return `
+      <div class="ir-audio-banner" role="status">
+        <span>🔇 ${esc(status.voiceLabel || "Suara Jepang (ja-JP) belum terdeteksi di browser ini.")}</span>
+        <span>Checklist &amp; teks tetap bisa dipakai penuh.</span>
+      </div>
+    `;
+  }
+
+  function lessonMatchesSearch(lesson, topic, q) {
+    if (!q) return true;
+    const haystack = [
+      `bab ${lesson.num}`,
+      topic ? topic.titleId : "",
+      topic ? topic.titleEn : "",
+      topic ? topic.titleRomaji : "",
+      lesson.titleJp || "",
+      lesson.titleRomaji || "",
+      lesson.titleId || "",
+      lesson.themeId || "",
+      ...(lesson.candoIds || []).map((id) => {
+        const c = candoByNo.get(id);
+        return c ? `${c.no} ${c.titleJp} ${c.titleRomaji} ${c.descId}` : "";
+      })
+    ].join(" ").toLowerCase();
+    return haystack.includes(q);
+  }
+
+  /* =========================================================================
+   * View 1: Peta 9 Topik (#/)
+   * ========================================================================= */
+  function renderMapView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    const prog = getGlobalProgress();
+    const wrongTotal = (store.wrongQuizIds || []).length + (store.wrongDrillIds || []).length;
+    const q = ui.searchQuery.trim().toLowerCase();
+
+    const waveChips = [
+      ["all", `Semua (${prog.totalLessons})`],
+      ["1", "Bab 1–6"],
+      ["2", "Bab 7–12"],
+      ["3", "Bab 13–18"]
+    ];
+    const statusChips = [
+      ["all", "Semua"],
+      ["todo", "Belum Tuntas"],
+      ["done", "Tuntas"]
+    ];
+
+    let visibleCount = 0;
+    const topicsHtml = (META.topics || []).map((topic) => {
+      if (ui.waveFilter !== "all" && String(topic.wave) !== ui.waveFilter) return "";
+      const cards = (topic.babIds || []).map((babNum) => {
+        const lesson = lessonByNum.get(Number(babNum));
+        if (!lesson) return "";
+        const lp = getLessonProgress(lesson);
+        if (ui.statusFilter === "done" && !lp.isComplete) return "";
+        if (ui.statusFilter === "todo" && lp.isComplete) return "";
+        if (!lessonMatchesSearch(lesson, topic, q)) return "";
+        visibleCount += 1;
+        const pct = lp.total > 0 ? Math.round((lp.done / lp.total) * 100) : 0;
+        const ready = hasLessonContent(lesson.num);
+        const rangeTxt = lesson.candoIds.length > 0
+          ? `Can-do ${lesson.candoIds[0]}–${lesson.candoIds[lesson.candoIds.length - 1]}`
+          : "";
+        return `
+          <a class="ir-lesson-card" href="#/bab/${lesson.num}">
+            <div class="ir-lesson-top">
+              <span class="ir-lesson-num">BAB ${String(lesson.num).padStart(2, "0")} · ${esc(rangeTxt)}</span>
+              <span class="ir-badge ${lp.isComplete ? "ir-badge-ok" : "ir-badge-accent"}">${lp.isComplete ? "✓ " : ""}${lp.done}/${lp.total} Can-do</span>
+            </div>
+            ${lesson.highlightBadge ? `<div><span class="ir-badge ir-badge-warn">${esc(lesson.highlightBadge)}</span></div>` : ""}
+            <h3 class="ir-lesson-jp">${formatJp(lesson.titleJp)}</h3>
+            ${store.showRomaji ? `<div class="ir-lesson-romaji">${esc(lesson.titleRomaji)}</div>` : ""}
+            <div class="ir-lesson-id">${esc(lesson.titleId)}</div>
+            <p class="ir-lesson-desc">${esc(lesson.themeId)}</p>
+            <div class="ir-mini-bar" aria-hidden="true"><span style="width:${pct}%"></span></div>
+            <div class="ir-lesson-foot">
+              <span>${ready ? "📘 Materi lengkap siap" : `🗓️ Gelombang ${lesson.wave} · Checklist aktif`}</span>
+              <span>Buka →</span>
+            </div>
+          </a>
+        `;
+      }).join("");
+
+      if (!cards) return "";
+      return `
+        <section class="ir-topic-section">
+          <div class="ir-topic-head">
+            <div class="ir-topic-title-wrap">
+              <span class="ir-topic-icon" aria-hidden="true">${esc(topic.icon || "📘")}</span>
+              <div>
+                <h2>Topik ${topic.num}: ${formatJp(topic.titleJp)}</h2>
+                <div class="ir-topic-sub">
+                  ${store.showRomaji ? `<em>${esc(topic.titleRomaji)}</em> · ` : ""}${esc(topic.titleId)} · ${esc(topic.titleEn)}
+                </div>
+              </div>
+            </div>
+            <span class="ir-badge">Gelombang ${topic.wave}</span>
+          </div>
+          <div class="ir-lesson-grid">${cards}</div>
+        </section>
+      `;
+    }).join("");
+
+    const streakChip = (store.streak > 0 || store.bestStreak > 0)
+      ? `<span class="ir-badge ir-badge-warn">🔥 Streak: ${store.streak}${store.bestStreak > store.streak ? ` (Terbaik ${store.bestStreak})` : ""}</span>`
+      : "";
+    const wrongChip = wrongTotal > 0
+      ? `<a class="ir-badge ir-badge-danger ir-badge-link" href="#/stats">🔁 Bank Salah: ${wrongTotal}</a>`
+      : "";
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <section class="ir-hero">
+        <p class="ir-eyebrow">IRODORI · JAPANESE FOR LIFE IN JAPAN (A1 / にゅうもん · KANA ONLY)</p>
+        <h1>Peta 9 Topik × 18 Bab · 79 Target Can-do</h1>
+        <p class="ir-hero-lead">
+          Jalur percakapan praktis <strong>Hiragana &amp; Katakana saja (tanpa Kanji)</strong> untuk situasi nyata hidup dan bekerja di Jepang — mendampingi Minna no Nihongo N5 tanpa mencampur bank soal maupun progres JLPT.
+        </p>
+        <div class="ir-stats-row">
+          <div class="ir-stat-box">
+            <span class="ir-stat-num">${prog.done}/${prog.total}</span>
+            <span class="ir-stat-lbl">Can-do Mandiri (${prog.pct}%)</span>
+          </div>
+          <div class="ir-stat-box">
+            <span class="ir-stat-num">${prog.lessonsDone}/${prog.totalLessons}</span>
+            <span class="ir-stat-lbl">Bab Tuntas (Semua Can-do ✓)</span>
+          </div>
+          <div class="ir-stat-box">
+            <span class="ir-stat-num">${prog.lessonsReady}/${prog.totalLessons}</span>
+            <span class="ir-stat-lbl">Bab Konten Lengkap Siap</span>
+          </div>
+        </div>
+        <div class="ir-progress-wrap">
+          <div class="ir-progress-meta">
+            <span>Progres Global Irodori A1</span>
+            <span>${prog.done} / ${prog.total} Mandiri</span>
+          </div>
+          <div class="ir-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}">
+            <div class="ir-progress-fill" style="width:${prog.pct}%"></div>
+          </div>
+          <div class="ir-cando-breakdown">
+            <span class="ir-bd-item is-done">☆☆☆ Mandiri: <strong>${prog.lvl3}</strong></span>
+            <span class="ir-bd-item is-almost">☆☆ Hampir: <strong>${prog.lvl2}</strong></span>
+            <span class="ir-bd-item is-help">☆ Bantuan: <strong>${prog.lvl1}</strong></span>
+            <span class="ir-bd-item">Belum: <strong>${prog.lvl0}</strong></span>
+          </div>
+        </div>
+        <div class="ir-quick-actions">
+          <a class="ir-btn ir-btn-primary" href="#/flashcards">🃏 Flashcard Frasa</a>
+          <a class="ir-btn ir-btn-accent" href="#/drill">🎧 Latihan Ketik Kana</a>
+          <a class="ir-btn ir-btn-accent" href="#/quiz-hub">🎯 Kuis Skenario</a>
+          <a class="ir-btn" href="#/pocket">⚡ Buku Saku &amp; Rambu</a>
+          ${streakChip}
+          ${wrongChip}
+        </div>
+      </section>
+
+      <div class="ir-toolbar">
+        <div class="ir-chip-group" role="group" aria-label="Filter Gelombang">
+          ${waveChips.map(([id, lbl]) => `
+            <button type="button" class="ir-chip ${ui.waveFilter === id ? "is-active" : ""}" data-wave="${id}">${esc(lbl)}</button>
+          `).join("")}
+        </div>
+        <div class="ir-chip-group" role="group" aria-label="Filter Status">
+          ${statusChips.map(([id, lbl]) => `
+            <button type="button" class="ir-chip ${ui.statusFilter === id ? "is-active" : ""}" data-status="${id}">${esc(lbl)}</button>
+          `).join("")}
+        </div>
+        <input type="search" class="ir-search" id="irSearchInput" value="${esc(ui.searchQuery)}" placeholder="Cari topik, bab, atau Can-do…" aria-label="Cari topik, bab, atau Can-do">
+      </div>
+
+      ${visibleCount > 0 ? topicsHtml : `
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">🔍</div>
+          <h3>Tidak ada bab yang cocok</h3>
+          <p>Coba ubah filter gelombang, status, atau kata kunci pencarian.</p>
+          <button type="button" class="ir-btn ir-btn-primary" id="btnResetFilters">Reset Filter</button>
+        </div>
+      `}
+    `;
+
+    root.querySelectorAll("[data-wave]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.waveFilter = btn.dataset.wave || "all";
+        renderMapView();
+      });
+    });
+    root.querySelectorAll("[data-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.statusFilter = btn.dataset.status || "all";
+        renderMapView();
+      });
+    });
+    const searchEl = document.getElementById("irSearchInput");
+    if (searchEl) {
+      searchEl.addEventListener("input", () => {
+        ui.searchQuery = searchEl.value;
+        const pos = searchEl.selectionStart;
+        renderMapView();
+        const nextEl = document.getElementById("irSearchInput");
+        if (nextEl) {
+          nextEl.focus();
+          try { nextEl.setSelectionRange(pos, pos); } catch {}
+        }
+      });
+    }
+    const resetBtn = document.getElementById("btnResetFilters");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        ui.waveFilter = "all";
+        ui.statusFilter = "all";
+        ui.searchQuery = "";
+        renderMapView();
+      });
+    }
+  }
+
+  /* =========================================================================
+   * View 2: Detail Bab (#/bab/<N>/<tab>)
+   * ========================================================================= */
+  function getDialogState(dKey) {
+    if (!ui.dialogState[dKey]) {
+      ui.dialogState[dKey] = {
+        hideScript: false,
+        revealedLines: {},
+        skipSpeaker: ""
+      };
+    }
+    return ui.dialogState[dKey];
+  }
+
+  function ensureLessonQuizState(lessonNum, rawQuiz) {
+    const existing = ui.quizState[lessonNum];
+    if (existing && Array.isArray(existing.deck) && existing.deck.length === rawQuiz.length) {
+      return existing;
+    }
+    const deck = rawQuiz.map((q, origIdx) => {
+      const prepared = prepareQuizQuestion(q);
+      prepared.origIdx = origIdx;
+      return prepared;
+    });
+    const state = { deck, answers: {}, submitted: false };
+    ui.quizState[lessonNum] = state;
+    return state;
+  }
+
+  function renderPlaceholder(lesson, tabLabel) {
+    return `
+      <div class="ir-panel ir-placeholder">
+        <div class="ir-placeholder-icon" aria-hidden="true">🧩</div>
+        <h3>${esc(tabLabel)} — Segera Hadir (Gelombang ${lesson.wave})</h3>
+        <p>
+          Struktur shell untuk <strong>Bab ${lesson.num}</strong> sudah siap dipakai. Konten lengkap (dialog audio, kartu situasi nyata, <code>ぶんぽうノート</code>, <code>せいかつ TIPS</code>, &amp; kuis skenario) akan diisi pada paket konten Gelombang ${lesson.wave}.
+        </p>
+        <button type="button" class="ir-btn ir-btn-primary" data-jump-tab="cando">← Buka Checklist Can-do Bab ${lesson.num}</button>
+      </div>
+    `;
+  }
+
+  function renderLessonTabBody(lesson, data) {
+    if (ui.tab === "cando") {
+      const itemsHtml = (lesson.candoIds || []).map((id) => {
+        const c = candoByNo.get(String(id));
+        if (!c) return "";
+        const lvl = getCandoLevel(store, c.no);
+        const lvlCls = lvl >= 3 ? "is-done" : lvl === 2 ? "is-almost" : lvl === 1 ? "is-help" : "";
+        const badgeHtml = lvl >= 3
+          ? `<span class="ir-badge ir-badge-ok">☆☆☆ Mandiri</span>`
+          : lvl === 2
+          ? `<span class="ir-badge ir-badge-accent">☆☆ Hampir</span>`
+          : lvl === 1
+          ? `<span class="ir-badge ir-badge-warn">☆ Bantuan</span>`
+          : `<span class="ir-badge">Belum dinilai</span>`;
+        return `
+          <div class="ir-cando-item ${lvlCls}" data-cando-wrap="${esc(c.no)}">
+            <div class="ir-cando-body">
+              <div class="ir-cando-head">
+                <span class="ir-cando-no">Can-do ${esc(c.no)}</span>
+                ${badgeHtml}
+              </div>
+              <div class="ir-cando-jp">${formatJp(c.titleJp)}</div>
+              ${store.showRomaji ? `<div class="ir-cando-romaji">${esc(c.titleRomaji)}</div>` : ""}
+              <p class="ir-cando-desc">${esc(c.descId)}</p>
+              <div class="ir-cando-levels" role="group" aria-label="Tingkat penguasaan Can-do ${esc(c.no)}">
+                ${CANDO_LEVELS.map((lv) => `
+                  <button type="button" class="ir-lvl-btn ${lv.cls} ${lvl === lv.level ? "is-active" : ""}" data-cando-no="${esc(c.no)}" data-cando-lvl="${lv.level}" aria-pressed="${lvl === lv.level ? "true" : "false"}">${esc(lv.label)}</button>
+                `).join("")}
+              </div>
+            </div>
+            <button type="button" class="ir-btn-audio" data-speak="${esc(c.audio || c.titleJp)}" title="Putar audio Jepang">🔊 Dengar</button>
+          </div>
+        `;
+      }).join("");
+      return `
+        <div class="ir-cando-legend">
+          <span><strong>Self-check 3 Tingkat Irodori:</strong></span>
+          <span>☆ Bantuan (masih lihat contoh)</span>
+          <span>☆☆ Hampir (sedikit ragu)</span>
+          <span>☆☆☆ Mandiri (dihitung tuntas)</span>
+        </div>
+        <div class="ir-cando-list">${itemsHtml}</div>
+      `;
+    }
+
+    if (!data || typeof data !== "object") {
+      const meta = TAB_META.find((t) => t.id === ui.tab);
+      return renderPlaceholder(lesson, meta ? meta.label : ui.tab);
+    }
+
+    if (ui.tab === "dialog") {
+      const dialogs = Array.isArray(data.dialogs) ? data.dialogs : [];
+      const phrases = Array.isArray(data.phrases) ? data.phrases : [];
+      if (!dialogs.length && !phrases.length) return renderPlaceholder(lesson, "💬 Dialog & Frasa");
+      const dialogsHtml = dialogs.map((d, di) => {
+        const dKey = `b${lesson.num}-d${di}`;
+        const ds = getDialogState(dKey);
+        const lines = Array.isArray(d.lines) ? d.lines : [];
+        const uniqueSpeakers = [];
+        lines.forEach((ln) => {
+          const spk = String((ln && ln.speaker) || "").trim();
+          if (spk && !uniqueSpeakers.includes(spk)) uniqueSpeakers.push(spk);
+        });
+        const speakerIdxMap = new Map();
+        uniqueSpeakers.forEach((s, idx) => speakerIdxMap.set(s, idx));
+
+        return `
+          <div class="ir-panel" data-dialog-panel="${esc(dKey)}">
+            <h3 style="margin:0 0 4px;">${esc(d.title || `Dialog ${di + 1}`)}</h3>
+            ${d.context ? `<p style="margin:0 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">${esc(d.context)}</p>` : ""}
+            <div class="ir-dialog-controls">
+              <button type="button" class="ir-btn ir-btn-primary ir-btn-sm" data-play-dialog="${esc(dKey)}" data-dialog-index="${di}" data-idle-label="▶ Putar Dialog Penuh" aria-pressed="false">▶ Putar Dialog Penuh</button>
+              <button type="button" class="ir-chip ${ds.hideScript ? "is-active" : ""}" data-toggle-listen="${esc(dKey)}">${ds.hideScript ? "👁 Tampilkan Semua Skrip" : "🙈 Mode Listening (Tutup Skrip)"}</button>
+              <label class="ir-roleplay-wrap">
+                <span class="ir-roleplay-lbl">🎭 Roleplay</span>
+                <select class="ir-select-sm" data-roleplay-select="${esc(dKey)}" aria-label="Pilih peran roleplay">
+                  <option value="" ${!ds.skipSpeaker ? "selected" : ""}>Semua Pembicara</option>
+                  ${uniqueSpeakers.map((spk) => `
+                    <option value="${esc(spk)}" ${ds.skipSpeaker === spk ? "selected" : ""}>Saya: ${esc(spk)}</option>
+                  `).join("")}
+                </select>
+              </label>
+            </div>
+            ${ds.skipSpeaker ? `<div class="ir-roleplay-note">🎭 Mode Roleplay aktif: giliran <strong>${esc(ds.skipSpeaker)}</strong> akan dijeda sejenak supaya kamu bisa mengucapkan dialognya.</div>` : ""}
+            ${lines.map((ln, li) => {
+              const spk = String(ln.speaker || "");
+              const spkIdx = speakerIdxMap.has(spk) ? speakerIdxMap.get(spk) : 0;
+              const isHidden = ds.hideScript && !ds.revealedLines[li];
+              const isSpeaking = ui.activeDialogKey === dKey && ui.activeDialogLineIdx === li;
+              const isUserTurn = isSpeaking && ui.activeDialogIsUserTurn;
+              return `
+                <div class="ir-dialog-line ${isSpeaking ? "is-speaking" : ""} ${isUserTurn ? "is-user-turn" : ""}" data-dialog-line="${esc(dKey)}:${li}">
+                  <div style="min-width:0;flex:1;">
+                    <div class="ir-dialog-spk-row">
+                      <span class="ir-dialog-spk">${esc(spk)}</span>
+                      ${ds.skipSpeaker === spk ? `<span class="ir-badge ir-badge-warn">Giliran Kamu</span>` : ""}
+                    </div>
+                    ${isHidden ? `
+                      <div class="ir-listen-mask">
+                        <span>🎧 Skrip ditutup — dengarkan audionya dulu</span>
+                        <button type="button" class="ir-chip" data-reveal-line="${esc(dKey)}" data-line-idx="${li}">👁 Intip</button>
+                      </div>
+                    ` : `
+                      <div style="font-size:15px;line-height:1.75;">${formatJp(ln.jp || "")}</div>
+                      ${store.showRomaji && ln.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;">${esc(ln.romaji)}</div>` : ""}
+                      ${ln.id ? `<div style="font-size:12.5px;color:var(--ir-ink-muted);">${esc(ln.id)}</div>` : ""}
+                    `}
+                  </div>
+                  <button type="button" class="ir-btn-audio" data-speak="${esc(ln.audio || ln.jp || "")}" data-speaker-idx="${spkIdx}" title="Dengar baris ini">🔊</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }).join("");
+
+      const phrasesHtml = phrases.length ? `
+        <div class="ir-panel">
+          <div class="ir-panel-head-row">
+            <h3 style="margin:0;">Frasa Kunci (${phrases.length})</h3>
+            <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards/bab/${lesson.num}">🃏 Flashcard Bab ${lesson.num}</a>
+          </div>
+          <div class="ir-phrase-grid">
+            ${phrases.map((p, pi) => {
+              const pKey = `b${lesson.num}-p${pi}`;
+              const mastered = store.cardMastered.includes(pKey);
+              return `
+                <div class="ir-phrase-card" style="${mastered ? "border-color:var(--ir-ok);" : ""}">
+                  <div style="display:flex;justify-content:space-between;gap:6px;align-items:flex-start;">
+                    <div style="font-size:15.5px;font-weight:700;line-height:1.7;">${formatJp(p.jp || "")}</div>
+                    <button type="button" class="ir-btn-audio" data-speak="${esc(p.audio || p.jp || "")}">🔊</button>
+                  </div>
+                  ${store.showRomaji && p.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;">${esc(p.romaji)}</div>` : ""}
+                  <div style="font-size:12.5px;color:var(--ir-ink-muted);margin:4px 0 8px;">${esc(p.id || "")}</div>
+                  <button type="button" class="ir-chip ${mastered ? "is-active" : ""}" data-master-card="${esc(pKey)}">${mastered ? "✓ Hafal" : "Tandai Hafal"}</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+      return dialogsHtml + phrasesHtml;
+    }
+
+    if (ui.tab === "cards") {
+      const cards = Array.isArray(data.realWorldCards) ? data.realWorldCards : [];
+      if (!cards.length) return renderPlaceholder(lesson, "🪪 Kartu Situasi");
+      return cards.map((card) => {
+        const layout = String(card.layout || "list").replace(/[^a-z0-9_-]/gi, "");
+        const fmt = card.keepKanji ? formatSignJp : formatJp;
+        const linesHtml = (card.lines || []).map((ln) => `
+          <div class="ir-rw-item">
+            <div class="ir-rw-item-main">
+              ${(ln.tag || ln.badge) ? `
+                <div class="ir-rw-meta">
+                  ${ln.tag ? `<span class="ir-rw-tag">${fmt(ln.tag)}</span>` : ""}
+                  ${ln.badge ? `<span class="ir-rw-price">${esc(ln.badge)}</span>` : ""}
+                </div>
+              ` : ""}
+              <div class="ir-rw-jp">${fmt(ln.jp || "")}</div>
+              ${store.showRomaji && ln.romaji ? `<div class="ir-rw-romaji">${esc(ln.romaji)}</div>` : ""}
+              ${ln.id ? `<div class="ir-rw-id">${fmt(ln.id)}</div>` : ""}
+            </div>
+            ${ln.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(ln.audio)}" title="Dengar audio">🔊</button>` : ""}
+          </div>
+        `).join("");
+        return `
+          <div class="ir-panel">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;">
+              <h3 style="margin:0;">${fmt(card.title || "Kartu Situasi Nyata")}</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                ${card.keepKanji ? `<span class="ir-badge ir-badge-warn">Kanji + Furigana</span>` : ""}
+                ${card.kind ? `<span class="ir-badge ir-badge-accent">${esc(card.kind)}</span>` : ""}
+              </div>
+            </div>
+            ${card.note ? `<p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">${fmt(card.note)}</p>` : ""}
+            ${card.html ? `<div>${card.html}</div>` : `<div class="ir-rw-grid ir-rw-${esc(layout)}">${linesHtml}</div>`}
+          </div>
+        `;
+      }).join("");
+    }
+
+    if (ui.tab === "grammar") {
+      const notes = Array.isArray(data.grammarNotes) ? data.grammarNotes : [];
+      if (!notes.length) return renderPlaceholder(lesson, "📘 ぶんぽうノート");
+      return notes.map((n) => `
+        <div class="ir-panel">
+          <h3 style="margin:0 0 6px;">${formatJp(n.title || "")}</h3>
+          ${n.formula ? `<div style="padding:8px 12px;border-radius:9px;background:var(--ir-accent-soft);border:1px solid var(--ir-accent-border);font-weight:700;margin-bottom:8px;">${formatJp(n.formula)}</div>` : ""}
+          ${n.explain ? `<p style="margin:0 0 8px;font-size:13.5px;">${formatJp(n.explain)}</p>` : ""}
+          ${(n.examples || []).map((ex) => `
+            <div class="ir-dialog-line">
+              <div>
+                <div>${formatJp(ex.jp || "")}</div>
+                ${store.showRomaji && ex.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;">${esc(ex.romaji)}</div>` : ""}
+                <div style="font-size:12.5px;color:var(--ir-ink-muted);">${esc(ex.id || "")}</div>
+              </div>
+              <button type="button" class="ir-btn-audio" data-speak="${esc(ex.audio || ex.jp || "")}">🔊</button>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    if (ui.tab === "tips") {
+      const tips = Array.isArray(data.lifeTips) ? data.lifeTips : [];
+      if (!tips.length) return renderPlaceholder(lesson, "🇯🇵 せいかつ TIPS");
+      return tips.map((t) => `
+        <div class="ir-panel">
+          <h3 style="margin:0 0 6px;">🇯🇵 ${formatJp(t.title || "")}</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--ir-ink-muted);">${formatJp(t.body || "")}</p>
+        </div>
+      `).join("");
+    }
+
+    if (ui.tab === "quiz") {
+      const rawQs = Array.isArray(data.quiz) ? data.quiz : [];
+      if (!rawQs.length) return renderPlaceholder(lesson, "🎯 Kuis");
+      const qsState = ensureLessonQuizState(lesson.num, rawQs);
+      const deck = qsState.deck;
+      const best = store.quizScores[String(lesson.num)];
+      const cardsHtml = deck.map((q, qi) => {
+        const picked = qsState.answers[qi];
+        const optRomajis = Array.isArray(q.optionRomajis) ? q.optionRomajis : [];
+        return `
+          <div class="ir-panel">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div style="font-size:11.5px;font-weight:800;color:var(--ir-accent);">SOAL ${qi + 1} / ${deck.length}</div>
+              ${q.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(q.audio)}" title="Dengar skenario soal">🔊 Dengar Skenario</button>` : ""}
+            </div>
+            <div style="font-size:14.5px;font-weight:700;line-height:1.7;">${formatJp(q.prompt || "")}</div>
+            ${(q.options || []).map((opt, oi) => {
+              let cls = "ir-quiz-opt";
+              if (qsState.submitted) {
+                if (oi === q.answer) cls += " is-correct";
+                else if (picked === oi) cls += " is-wrong";
+              } else if (picked === oi) {
+                cls += " is-selected";
+              }
+              const rText = optRomajis[oi] || "";
+              return `
+                <button type="button" class="${cls}" data-quiz-q="${qi}" data-quiz-opt="${oi}" ${qsState.submitted ? "disabled" : ""}>
+                  <strong>${String.fromCharCode(65 + oi)}.</strong>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <span style="line-height:1.65;">${formatJp(opt)}</span>
+                    ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+            ${qsState.submitted && q.explain ? `<p style="margin:10px 0 0;font-size:12.5px;color:var(--ir-ink-muted);line-height:1.7;">${formatJp(q.explain)}</p>` : ""}
+          </div>
+        `;
+      }).join("");
+      const answeredCount = Object.keys(qsState.answers).length;
+      const scoreNow = qsState.submitted
+        ? deck.reduce((acc, q, i) => acc + (qsState.answers[i] === q.answer ? 1 : 0), 0)
+        : 0;
+      return `
+        ${best ? `<div style="margin-bottom:10px;"><span class="ir-badge ir-badge-ok">Skor terbaik bab ini: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+        ${cardsHtml}
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          ${!qsState.submitted
+            ? `<button type="button" class="ir-btn ir-btn-primary" id="btnSubmitQuiz" ${answeredCount < deck.length ? "disabled" : ""}>Periksa Jawaban (${answeredCount}/${deck.length})</button>`
+            : `<span class="ir-badge ir-badge-accent">Hasil: ${scoreNow}/${deck.length} (${Math.round((scoreNow / deck.length) * 100)}%)</span>
+               <button type="button" class="ir-btn" id="btnRetryQuiz">↻ Ulangi Kuis (Acak Opsi)</button>`}
+        </div>
+      `;
+    }
+
+    return "";
+  }
+
+  function renderLessonView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    const lesson = lessonByNum.get(Number(ui.lessonNum)) || lessonByNum.get(1);
+    if (!lesson) {
+      renderMapView();
+      return;
+    }
+    const topic = topicById.get(String(lesson.topicId));
+    const lp = getLessonProgress(lesson);
+    const data = LESSONS_DATA[lesson.num];
+    const prev = lesson.num > 1 ? lesson.num - 1 : null;
+    const next = lesson.num < (META.lessons || []).length ? lesson.num + 1 : null;
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <span class="ir-badge ${lp.isComplete ? "ir-badge-ok" : "ir-badge-accent"}" id="irLessonBadge">${lp.done}/${lp.total} Can-do Mandiri</span>
+      </div>
+
+      <section class="ir-detail-hero">
+        <div class="ir-detail-title-row">
+          <div style="min-width:0;flex:1;">
+            <p class="ir-eyebrow">TOPIK ${topic ? topic.num : ""} · BAB ${String(lesson.num).padStart(2, "0")} · GELOMBANG ${lesson.wave}</p>
+            <h1 class="ir-detail-jp">${formatJp(lesson.titleJp)}</h1>
+            ${store.showRomaji ? `<div class="ir-lesson-romaji">${esc(lesson.titleRomaji)}</div>` : ""}
+            <div style="font-size:14.5px;font-weight:700;margin-top:4px;">${esc(lesson.titleId)}</div>
+            <p class="ir-hero-lead" style="margin:6px 0 0;">${esc(lesson.themeId)}</p>
+            ${lesson.highlightBadge ? `<div style="margin-top:8px;"><span class="ir-badge ir-badge-warn">${esc(lesson.highlightBadge)}</span></div>` : ""}
+          </div>
+          <button type="button" class="ir-btn-audio" data-speak="${esc(lesson.titleJp)}" title="Dengar judul bab">🔊 Judul Bab</button>
+        </div>
+      </section>
+
+      <nav class="ir-tabs" role="tablist" aria-label="Bagian Bab ${lesson.num}">
+        ${TAB_META.map((t) => `
+          <button type="button" role="tab" aria-selected="${ui.tab === t.id ? "true" : "false"}" class="ir-tab ${ui.tab === t.id ? "is-active" : ""}" data-tab="${t.id}">${esc(t.label)}</button>
+        `).join("")}
+      </nav>
+
+      <div id="irTabContent">${renderLessonTabBody(lesson, data)}</div>
+
+      <div class="ir-lesson-nav">
+        ${prev ? `<a class="ir-btn" href="#/bab/${prev}/${ui.tab}">← Bab ${prev}</a>` : `<span></span>`}
+        ${next ? `<a class="ir-btn ir-btn-primary" href="#/bab/${next}/${ui.tab}">Bab ${next} →</a>` : `<a class="ir-btn ir-btn-primary" href="#/">Selesai · Peta 9 Topik →</a>`}
+      </div>
+    `;
+
+    root.querySelectorAll("[data-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.tab || "cando";
+        window.location.hash = `#/bab/${lesson.num}/${nextTab}`;
+      });
+    });
+
+    root.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        window.location.hash = `#/bab/${lesson.num}/${btn.dataset.jumpTab || "cando"}`;
+      });
+    });
+
+    root.querySelectorAll("[data-cando-lvl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const no = String(btn.dataset.candoNo || "");
+        const lvl = Number(btn.dataset.candoLvl);
+        if (!no) return;
+        setCandoLevel(store, no, lvl);
+        saveStore();
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-play-dialog]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dKey = btn.dataset.playDialog;
+        const di = Number(btn.dataset.dialogIndex);
+        const dialogObj = data && Array.isArray(data.dialogs) ? data.dialogs[di] : null;
+        if (!dialogObj) return;
+        playDialogSequence(dKey, dialogObj.lines || [], btn);
+      });
+    });
+
+    root.querySelectorAll("[data-toggle-listen]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dKey = btn.dataset.toggleListen;
+        const ds = getDialogState(dKey);
+        ds.hideScript = !ds.hideScript;
+        if (!ds.hideScript) ds.revealedLines = {};
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-reveal-line]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const dKey = btn.dataset.revealLine;
+        const li = Number(btn.dataset.lineIdx);
+        const ds = getDialogState(dKey);
+        ds.revealedLines[li] = true;
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-roleplay-select]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        stopSpeech();
+        const dKey = sel.dataset.roleplaySelect;
+        const ds = getDialogState(dKey);
+        ds.skipSpeaker = sel.value || "";
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        speakJp(btn.dataset.speak, btn, Number(btn.dataset.speakerIdx) || 0);
+      });
+    });
+
+    root.querySelectorAll("[data-master-card]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.masterCard;
+        const idx = store.cardMastered.indexOf(key);
+        if (idx >= 0) store.cardMastered.splice(idx, 1);
+        else store.cardMastered.push(key);
+        saveStore();
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-quiz-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qi = Number(btn.dataset.quizQ);
+        const oi = Number(btn.dataset.quizOpt);
+        const cur = ui.quizState[lesson.num];
+        if (!cur || cur.submitted) return;
+        cur.answers[qi] = oi;
+        renderLessonView();
+      });
+    });
+
+    const submitQuiz = document.getElementById("btnSubmitQuiz");
+    if (submitQuiz && data && Array.isArray(data.quiz)) {
+      submitQuiz.addEventListener("click", () => {
+        const cur = ensureLessonQuizState(lesson.num, data.quiz);
+        cur.submitted = true;
+        const deck = cur.deck;
+        const total = deck.length;
+        let correct = 0;
+        deck.forEach((q, i) => {
+          const isOk = cur.answers[i] === q.answer;
+          if (isOk) correct += 1;
+          const origIdx = Number.isInteger(q.origIdx) ? q.origIdx : i;
+          recordAttempt(store, "quiz", `b${lesson.num}-q${origIdx}`, isOk);
+        });
+        const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+        recordSessionHistory(store, {
+          kind: "quiz",
+          label: `Kuis Bab ${lesson.num}`,
+          correct,
+          total,
+          pct
+        });
+        const prevBest = store.quizScores[String(lesson.num)];
+        if (!prevBest || pct >= Number(prevBest.bestPct || 0)) {
+          store.quizScores[String(lesson.num)] = { correct, total, bestPct: pct };
+        }
+        saveStore();
+        renderLessonView();
+      });
+    }
+
+    const retryQuiz = document.getElementById("btnRetryQuiz");
+    if (retryQuiz && data && Array.isArray(data.quiz)) {
+      retryQuiz.addEventListener("click", () => {
+        delete ui.quizState[lesson.num];
+        ensureLessonQuizState(lesson.num, data.quiz);
+        renderLessonView();
+      });
+    }
+  }
+
+  /* =========================================================================
+   * Shared Pool Helpers (Shuffle, Phrases, Quiz)
+   * ========================================================================= */
+  function shuffleList(arr) {
+    if (typeof S.shuffleCopy === "function") return S.shuffleCopy(arr);
+    const out = Array.isArray(arr) ? arr.slice() : [];
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }
+
+  function getLessonNumsForWave(wave) {
+    const lessons = (META.lessons || []).slice().sort((a, b) => Number(a.num) - Number(b.num));
+    if (wave === "all" || wave === "wrong") return lessons.map((l) => Number(l.num));
+    if (/^bab-(\d+)$/.test(String(wave))) {
+      const num = Number(String(wave).slice(4));
+      return Number.isFinite(num) ? [num] : [];
+    }
+    return lessons.filter((l) => String(l.wave) === String(wave)).map((l) => Number(l.num));
+  }
+
+  function getDrillPool(wave) {
+    const nums = getLessonNumsForWave(wave);
+    const wrongSet = new Set(store.wrongDrillIds || []);
+    const pool = [];
+    nums.forEach((babNum) => {
+      const d = LESSONS_DATA[babNum];
+      if (!d || !Array.isArray(d.phrases)) return;
+      d.phrases.forEach((p, phraseIdx) => {
+        if (!p || !p.jp || !p.id) return;
+        const itemId = `b${babNum}-p${phraseIdx}`;
+        if (wave === "wrong" && !wrongSet.has(itemId)) return;
+        pool.push({
+          babNum,
+          phraseIdx,
+          itemId,
+          jp: String(p.jp),
+          romaji: String(p.romaji || ""),
+          id: String(p.id),
+          audio: String(p.audio || p.jp)
+        });
+      });
+    });
+    return pool;
+  }
+
+  function getQuizPool(wave) {
+    const nums = getLessonNumsForWave(wave);
+    const wrongSet = new Set(store.wrongQuizIds || []);
+    const pool = [];
+    nums.forEach((babNum) => {
+      const d = LESSONS_DATA[babNum];
+      if (!d || !Array.isArray(d.quiz)) return;
+      d.quiz.forEach((q, quizIdx) => {
+        if (!q || !Array.isArray(q.options) || q.options.length < 2) return;
+        const itemId = `b${babNum}-q${quizIdx}`;
+        if (wave === "wrong" && !wrongSet.has(itemId)) return;
+        pool.push({
+          babNum,
+          quizIdx,
+          itemId,
+          prompt: String(q.prompt || ""),
+          audio: String(q.audio || ""),
+          options: q.options.slice(),
+          optionRomajis: Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : [],
+          answer: Number(q.answer),
+          explain: String(q.explain || "")
+        });
+      });
+    });
+    return pool;
+  }
+
+  /* =========================================================================
+   * View 3: Flashcard Frasa (#/flashcards & #/flashcards/bab/<N>)
+   * ========================================================================= */
+  function buildFlashcardDeck(scope, status) {
+    const rawPool = getDrillPool(scope);
+    const masteredSet = new Set(store.cardMastered || []);
+    const filtered = status === "todo"
+      ? rawPool.filter((it) => !masteredSet.has(it.itemId))
+      : rawPool;
+    return filtered;
+  }
+
+  function resetFlashcards(scope, status, shouldShuffle) {
+    const safeScope = scope || "all";
+    const safeStatus = status === "todo" ? "todo" : "all";
+    const deck = buildFlashcardDeck(safeScope, safeStatus);
+    ui.flashcards.scope = safeScope;
+    ui.flashcards.status = safeStatus;
+    ui.flashcards.deck = shouldShuffle ? shuffleList(deck) : deck;
+    ui.flashcards.index = 0;
+    ui.flashcards.flipped = false;
+  }
+
+  function flipFlashcard() {
+    if (!ui.flashcards.deck.length) return;
+    ui.flashcards.flipped = !ui.flashcards.flipped;
+    const cardEl = document.getElementById("irFlashcardInner");
+    if (cardEl) {
+      cardEl.classList.toggle("is-flipped", ui.flashcards.flipped);
+    } else {
+      renderFlashcardsView();
+    }
+  }
+
+  function moveFlashcard(delta) {
+    const len = ui.flashcards.deck.length;
+    if (!len) return;
+    stopSpeech();
+    ui.flashcards.index = (ui.flashcards.index + delta + len) % len;
+    ui.flashcards.flipped = false;
+    renderFlashcardsView();
+  }
+
+  function renderFlashcardsView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    const fc = ui.flashcards;
+    const allPool = getDrillPool(fc.scope);
+    const masteredInScope = allPool.filter((it) => store.cardMastered.includes(it.itemId)).length;
+    const lessonsList = (META.lessons || []).slice().sort((a, b) => Number(a.num) - Number(b.num));
+    const current = fc.deck[fc.index] || null;
+    const isBabScope = /^bab-(\d+)$/.test(fc.scope);
+    const scopeBabNum = isBabScope ? Number(fc.scope.slice(4)) : 0;
+
+    const waveChips = [
+      ["all", "Semua 18 Bab"],
+      ["1", "Bab 1–6"],
+      ["2", "Bab 7–12"],
+      ["3", "Bab 13–18"]
+    ];
+
+    let cardHtml = "";
+    if (!current) {
+      cardHtml = `
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">🎉</div>
+          <h3>${fc.status === "todo" ? "Semua frasa di filter ini sudah hafal!" : "Belum ada kartu frasa di filter ini"}</h3>
+          <p>${fc.status === "todo" ? "Luar biasa! Ubah status ke \"Semua\" untuk meninjau ulang kartu." : "Pilih gelombang atau bab lain."}</p>
+          ${fc.status === "todo" ? `<button type="button" class="ir-btn ir-btn-primary" id="btnFcShowAll">Tampilkan Semua Kartu</button>` : ""}
+        </div>
+      `;
+    } else {
+      const isMastered = store.cardMastered.includes(current.itemId);
+      const isIdFront = fc.front === "id2jp";
+      const frontContent = isIdFront
+        ? `<div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+           <div class="ir-fc-meaning">${esc(current.id)}</div>
+           <div class="ir-fc-hint">Ketuk kartu / tekan Space untuk lihat bahasa Jepang</div>`
+        : `<div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+           <div class="ir-fc-jp">${formatJp(current.jp)}</div>
+           ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
+           <div class="ir-fc-hint">Ketuk kartu / tekan Space untuk lihat artinya</div>`;
+      const backContent = isIdFront
+        ? `<div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+           <div class="ir-fc-jp">${formatJp(current.jp)}</div>
+           ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
+           <div class="ir-fc-sub">${esc(current.id)}</div>`
+        : `<div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+           <div class="ir-fc-meaning">${esc(current.id)}</div>
+           <div class="ir-fc-sub">${formatJp(current.jp)}</div>`;
+
+      cardHtml = `
+        <div class="ir-fc-meta-row">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="ir-badge ir-badge-accent">KARTU ${fc.index + 1} / ${fc.deck.length}</span>
+            <a class="ir-badge ir-badge-link" href="#/bab/${current.babNum}/dialog">Bab ${String(current.babNum).padStart(2, "0")}</a>
+            ${isMastered ? `<span class="ir-badge ir-badge-ok">✓ Hafal</span>` : `<span class="ir-badge">Belum hafal</span>`}
+          </div>
+          <span class="ir-badge ir-badge-ok">Hafal di cakupan ini: ${masteredInScope}/${allPool.length}</span>
+        </div>
+
+        <div class="ir-fc-scene">
+          <div class="ir-fc-card ${fc.flipped ? "is-flipped" : ""}" id="irFlashcardInner" role="button" tabindex="0" aria-label="Balik kartu flashcard">
+            <div class="ir-fc-face ir-fc-front">${frontContent}</div>
+            <div class="ir-fc-face ir-fc-back">${backContent}</div>
+          </div>
+        </div>
+
+        <div class="ir-fc-controls">
+          <button type="button" class="ir-btn ir-btn-primary" data-speak="${esc(current.audio || current.jp)}" data-idle-label="🔊 Dengar">🔊 Dengar</button>
+          <button type="button" class="ir-btn" id="btnFcFlip">🔄 Balik Kartu</button>
+          <button type="button" class="ir-btn ${isMastered ? "ir-btn-ok" : "ir-btn-accent"}" id="btnFcMaster">${isMastered ? "✓ Sudah Hafal" : "✓ Tandai Hafal"}</button>
+          <button type="button" class="ir-btn ir-btn-ghost" id="btnFcLater">↻ Ulangi Nanti</button>
+        </div>
+
+        <div class="ir-fc-nav">
+          <button type="button" class="ir-btn" id="btnFcPrev" ${fc.deck.length <= 1 ? "disabled" : ""}>← Sebelumnya</button>
+          <span class="ir-fc-kbd-hint">Pintasan: <code>Space</code> balik · <code>←</code>/<code>→</code> pindah</span>
+          <button type="button" class="ir-btn ir-btn-primary" id="btnFcNext" ${fc.deck.length <= 1 ? "disabled" : ""}>Berikutnya →</button>
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          ${isBabScope ? `<a class="ir-btn ir-btn-ghost" href="#/bab/${scopeBabNum}/dialog">← Kembali ke Bab ${scopeBabNum}</a>` : ""}
+          <a class="ir-btn ir-btn-ghost" href="#/drill">🎧 Latihan Ketik</a>
+        </div>
+      </div>
+
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">FLASHCARD FRASA · HAFALAN CEPAT KANA</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🃏 Flashcard Frasa Kunci</h1>
+        <p class="ir-hero-lead" style="margin:4px 0 0;">
+          Balik kartu untuk melatih ingatan aktif dua arah. Status hafal tersinkron otomatis dengan tombol <em>Tandai Hafal</em> di tab Dialog tiap bab.
+        </p>
+      </section>
+
+      <div class="ir-panel ir-drill-controls">
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Cakupan:</span>
+          <div class="ir-chip-group" role="group" aria-label="Filter Gelombang Flashcard">
+            ${waveChips.map(([id, lbl]) => `
+              <button type="button" class="ir-chip ${fc.scope === id ? "is-active" : ""}" data-fc-scope="${id}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+          <select class="ir-select-sm" id="fcBabSelect" aria-label="Pilih bab spesifik">
+            <option value="">Pilih Bab Spesifik…</option>
+            ${lessonsList.map((l) => `
+              <option value="bab-${l.num}" ${fc.scope === `bab-${l.num}` ? "selected" : ""}>Bab ${String(l.num).padStart(2, "0")}: ${esc(l.titleId)}</option>
+            `).join("")}
+          </select>
+        </div>
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Status:</span>
+          <div class="ir-chip-group" role="group" aria-label="Filter Status Hafal">
+            <button type="button" class="ir-chip ${fc.status === "all" ? "is-active" : ""}" data-fc-status="all">Semua</button>
+            <button type="button" class="ir-chip ${fc.status === "todo" ? "is-active" : ""}" data-fc-status="todo">Belum Hafal</button>
+          </div>
+          <span class="ir-control-lbl">Sisi Depan:</span>
+          <div class="ir-chip-group" role="group" aria-label="Arah Kartu">
+            <button type="button" class="ir-chip ${fc.front === "id2jp" ? "is-active" : ""}" data-fc-front="id2jp">Arti ID → Kana</button>
+            <button type="button" class="ir-chip ${fc.front === "jp2id" ? "is-active" : ""}" data-fc-front="jp2id">Kana → Arti ID</button>
+          </div>
+          <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnFcShuffle">🔀 Acak</button>
+        </div>
+      </div>
+
+      ${cardHtml}
+    `;
+
+    root.querySelectorAll("[data-fc-scope]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextScope = btn.dataset.fcScope || "all";
+        resetFlashcards(nextScope, ui.flashcards.status, false);
+        if (/^#\/flashcards\/bab\//i.test(window.location.hash || "")) {
+          window.location.hash = "#/flashcards";
+        }
+        renderFlashcardsView();
+      });
+    });
+
+    const babSel = document.getElementById("fcBabSelect");
+    if (babSel) {
+      babSel.addEventListener("change", () => {
+        const val = babSel.value;
+        if (!val) return;
+        const babNum = val.replace(/^bab-/, "");
+        window.location.hash = `#/flashcards/bab/${babNum}`;
+      });
+    }
+
+    root.querySelectorAll("[data-fc-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        resetFlashcards(ui.flashcards.scope, btn.dataset.fcStatus || "all", false);
+        renderFlashcardsView();
+      });
+    });
+
+    root.querySelectorAll("[data-fc-front]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.flashcards.front = btn.dataset.fcFront === "jp2id" ? "jp2id" : "id2jp";
+        ui.flashcards.flipped = false;
+        renderFlashcardsView();
+      });
+    });
+
+    const shuffleBtn = document.getElementById("btnFcShuffle");
+    if (shuffleBtn) {
+      shuffleBtn.addEventListener("click", () => {
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, true);
+        renderFlashcardsView();
+      });
+    }
+
+    const showAllBtn = document.getElementById("btnFcShowAll");
+    if (showAllBtn) {
+      showAllBtn.addEventListener("click", () => {
+        resetFlashcards(ui.flashcards.scope, "all", false);
+        renderFlashcardsView();
+      });
+    }
+
+    const cardEl = document.getElementById("irFlashcardInner");
+    if (cardEl) {
+      cardEl.addEventListener("click", () => flipFlashcard());
+      cardEl.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter") {
+          ev.preventDefault();
+          flipFlashcard();
+        }
+      });
+    }
+
+    const flipBtn = document.getElementById("btnFcFlip");
+    if (flipBtn) flipBtn.addEventListener("click", () => flipFlashcard());
+
+    const masterBtn = document.getElementById("btnFcMaster");
+    if (masterBtn && current) {
+      masterBtn.addEventListener("click", () => {
+        const key = current.itemId;
+        const idx = store.cardMastered.indexOf(key);
+        if (idx >= 0) {
+          store.cardMastered.splice(idx, 1);
+          saveStore();
+          renderFlashcardsView();
+        } else {
+          store.cardMastered.push(key);
+          saveStore();
+          if (ui.flashcards.status === "todo") {
+            ui.flashcards.deck.splice(ui.flashcards.index, 1);
+            if (ui.flashcards.index >= ui.flashcards.deck.length) {
+              ui.flashcards.index = 0;
+            }
+            ui.flashcards.flipped = false;
+          }
+          renderFlashcardsView();
+        }
+      });
+    }
+
+    const laterBtn = document.getElementById("btnFcLater");
+    if (laterBtn && current && ui.flashcards.deck.length > 1) {
+      laterBtn.addEventListener("click", () => {
+        stopSpeech();
+        const [moved] = ui.flashcards.deck.splice(ui.flashcards.index, 1);
+        const insertAt = Math.min(ui.flashcards.deck.length, ui.flashcards.index + 3);
+        ui.flashcards.deck.splice(insertAt, 0, moved);
+        if (ui.flashcards.index >= ui.flashcards.deck.length) {
+          ui.flashcards.index = 0;
+        }
+        ui.flashcards.flipped = false;
+        renderFlashcardsView();
+      });
+    }
+
+    const prevBtn = document.getElementById("btnFcPrev");
+    if (prevBtn) prevBtn.addEventListener("click", () => moveFlashcard(-1));
+    const nextBtn = document.getElementById("btnFcNext");
+    if (nextBtn) nextBtn.addEventListener("click", () => moveFlashcard(1));
+
+    root.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+    });
+  }
+
+  /* =========================================================================
+   * View 4: Latihan Ketik & Listening Kana (#/drill)
+   * ========================================================================= */
+  const FALLBACK_ROMAJI_MAP = {
+    kya: "きゃ", kyu: "きゅ", kyo: "きょ", sha: "しゃ", shu: "しゅ", sho: "しょ",
+    cha: "ちゃ", chu: "ちゅ", cho: "ちょ", nya: "にゃ", nyu: "にゅ", nyo: "にょ",
+    hya: "ひゃ", hyu: "ひゅ", hyo: "ひょ", mya: "みゃ", myu: "みゅ", myo: "みょ",
+    rya: "りゃ", ryu: "りゅ", ryo: "りょ", gya: "ぎゃ", gyu: "ぎゅ", gyo: "ぎょ",
+    bya: "びゃ", byu: "びゅ", byo: "びょ", pya: "ぴゃ", pyu: "ぴゅ", pyo: "ぴょ",
+    ja: "じゃ", ju: "じゅ", jo: "じょ", jya: "じゃ", jyu: "じゅ", jyo: "じょ",
+    shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ",
+    ka: "か", ki: "き", ku: "く", ke: "け", ko: "こ",
+    sa: "さ", si: "し", su: "す", se: "せ", so: "そ",
+    ta: "た", ti: "ち", tu: "つ", te: "て", to: "と",
+    na: "な", ni: "に", nu: "ぬ", ne: "ね", no: "の",
+    ha: "は", hi: "ひ", hu: "ふ", he: "へ", ho: "ほ",
+    ma: "ま", mi: "み", mu: "む", me: "め", mo: "も",
+    ya: "や", yu: "ゆ", yo: "よ",
+    ra: "ら", ri: "り", ru: "る", re: "れ", ro: "ろ",
+    wa: "わ", wo: "を", nn: "ん",
+    ga: "が", gi: "ぎ", gu: "ぐ", ge: "げ", go: "ご",
+    za: "ざ", zi: "じ", zu: "ず", ze: "ぜ", zo: "ぞ",
+    da: "だ", di: "ぢ", du: "づ", de: "で", do: "ど",
+    ba: "ば", bi: "び", bu: "ぶ", be: "べ", bo: "ぼ",
+    pa: "ぱ", pi: "ぴ", pu: "ぷ", pe: "ぺ", po: "ぽ",
+    a: "あ", i: "い", u: "う", e: "え", o: "お", n: "ん"
+  };
+  const FALLBACK_ROMAJI_KEYS = Object.keys(FALLBACK_ROMAJI_MAP).sort((a, b) => b.length - a.length);
+
+  function localRomajiToKana(raw) {
+    const s = String(raw || "").toLowerCase();
+    let out = "";
+    let i = 0;
+    while (i < s.length) {
+      const rest = s.slice(i);
+      if (rest.startsWith("n'")) { out += "ん"; i += 2; continue; }
+      if (rest.startsWith("tch")) { out += "っ"; i += 1; continue; }
+      if (s[i] === s[i + 1] && /[bcdfghjklmpqrstvwxyz]/.test(s[i]) && s[i] !== "n") {
+        out += "っ";
+        i += 1;
+        continue;
+      }
+      let matched = false;
+      for (let k = 0; k < FALLBACK_ROMAJI_KEYS.length; k += 1) {
+        const key = FALLBACK_ROMAJI_KEYS[k];
+        if (rest.startsWith(key)) {
+          out += FALLBACK_ROMAJI_MAP[key];
+          i += key.length;
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        out += s[i];
+        i += 1;
+      }
+    }
+    return out;
+  }
+
+  function stripDrillPunct(str) {
+    let s = String(str == null ? "" : str);
+    if (typeof s.normalize === "function") s = s.normalize("NFKC");
+    return s
+      .toLowerCase()
+      .replace(/[\s\u3000。、．，！？!?「」『』（）()・…〜～—\-'"‘’“”,.:;/\\~]+/g, "");
+  }
+
+  function localNormalizeKana(str) {
+    const base = stripDrillPunct(str).replace(/[\u30a1-\u30f6]/g, (ch) =>
+      String.fromCharCode(ch.charCodeAt(0) - 0x60)
+    );
+    let out = "";
+    for (const ch of base) {
+      if (ch === "ー" && out.length > 0) {
+        const prev = out[out.length - 1];
+        if ("あかさたなはまやらわがざだばぱぁゃゎ".includes(prev)) out += "あ";
+        else if ("いきしちにひみりゐぎじぢびぴぃ".includes(prev)) out += "い";
+        else if ("うくすつぬふむゆるぐずづぶぷぅゅゔ".includes(prev)) out += "う";
+        else if ("えけせてねへめれゑげぜでべぺぇ".includes(prev)) out += "え";
+        else if ("おこそとのほもよろをごぞどぼぽぉょ".includes(prev)) out += "お";
+        else out += ch;
+      } else {
+        out += ch;
+      }
+    }
+    return out;
+  }
+
+  function normalizeKanaForDrill(str) {
+    const clean = stripDrillPunct(str);
+    if (typeof S.normalizeKanaCompare === "function") {
+      return stripDrillPunct(S.normalizeKanaCompare(clean));
+    }
+    return localNormalizeKana(clean);
+  }
+
+  function convertDrillInputToKana(raw) {
+    const base = String(raw == null ? "" : raw);
+    const norm = typeof base.normalize === "function" ? base.normalize("NFKC") : base;
+    const fn = typeof S.romajiToKana === "function" ? S.romajiToKana : localRomajiToKana;
+    return norm.replace(/[a-zA-Z']+/g, (run) => fn(run));
+  }
+
+  function normalizeRomajiLoose(str) {
+    return stripDrillPunct(str)
+      .replace(/ō/g, "ou")
+      .replace(/ū/g, "uu")
+      .replace(/ē/g, "ee")
+      .replace(/ā/g, "aa")
+      .replace(/ī/g, "ii");
+  }
+
+  function isDrillAnswerCorrect(rawInput, item) {
+    if (!item) return false;
+    const rawClean = stripDrillPunct(rawInput);
+    if (!rawClean) return false;
+
+    const targetRaw = stripDrillPunct(toSpeechText(item.jp || ""));
+    if (targetRaw && rawClean === targetRaw) return true;
+
+    const targetNormKana = normalizeKanaForDrill(targetRaw);
+    const rawNormKana = normalizeKanaForDrill(rawClean);
+    const convertedNormKana = normalizeKanaForDrill(convertDrillInputToKana(rawInput));
+
+    if (targetNormKana && (rawNormKana === targetNormKana || convertedNormKana === targetNormKana)) {
+      return true;
+    }
+
+    if (item.romaji) {
+      const inputRomaji = normalizeRomajiLoose(rawInput);
+      const targetRomaji = normalizeRomajiLoose(item.romaji);
+      if (targetRomaji && inputRomaji === targetRomaji) return true;
+    }
+
+    return false;
+  }
+
+  function buildDrillScopeKey(wave, size) {
+    if (wave === "wrong") return `wrong-${size}`;
+    return `${wave === "all" ? "all" : `wave-${wave}`}-${size}`;
+  }
+
+  function getDrillScopeLabel(wave) {
+    if (wave === "1") return "Ketik Bab 1–6";
+    if (wave === "2") return "Ketik Bab 7–12";
+    if (wave === "3") return "Ketik Bab 13–18";
+    if (wave === "wrong") return "Ketik Soal Salah";
+    return "Ketik Semua Bab";
+  }
+
+  function startDrillSession(wave, size) {
+    const safeWave = ["all", "1", "2", "3", "wrong"].includes(String(wave)) ? String(wave) : "all";
+    const safeSize = ["10", "20", "all"].includes(String(size)) ? String(size) : "10";
+    const rawPool = getDrillPool(safeWave);
+    const seenMap = store.seenCounts && store.seenCounts.drill ? store.seenCounts.drill : {};
+    const ordered = orderLeastSeen(rawPool, (it) => it.itemId, seenMap);
+    const items = safeSize === "all" ? ordered : ordered.slice(0, Math.min(Number(safeSize), ordered.length));
+    ui.drill = {
+      wave: safeWave,
+      size: safeSize,
+      scopeKey: buildDrillScopeKey(safeWave, safeSize),
+      items,
+      index: 0,
+      input: "",
+      hintKana: false,
+      hintRomaji: false,
+      feedback: null,
+      results: [],
+      done: false
+    };
+  }
+
+  function saveDrillBest(scopeKey, correct, total) {
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const prev = store.drillBest[scopeKey];
+    if (!prev || pct >= Number(prev.bestPct || 0)) {
+      store.drillBest[scopeKey] = { correct, total, bestPct: pct };
+      saveStore();
+      return true;
+    }
+    return false;
+  }
+
+  function renderFirstKanaHint(jp) {
+    const clean = stripDrillPunct(toSpeechText(jp));
+    const chars = Array.from(clean);
+    if (!chars.length) return "";
+    if (chars.length === 1) return chars[0];
+    return `${chars[0]} ${Array(Math.min(chars.length - 1, 8)).fill("_").join(" ")}${chars.length > 9 ? " …" : ""} (${chars.length} kana)`;
+  }
+
+  function renderDrillView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    if (!ui.drill.items.length && !ui.drill.done && ui.drill.wave !== "wrong") {
+      startDrillSession(ui.drill.wave, ui.drill.size);
+    }
+
+    const d = ui.drill;
+    const best = store.drillBest[d.scopeKey];
+    const poolLen = getDrillPool(d.wave).length;
+    const wrongLen = (store.wrongDrillIds || []).length;
+    const waveChips = [
+      ["all", "Semua 18 Bab"],
+      ["1", "Bab 1–6"],
+      ["2", "Bab 7–12"],
+      ["3", "Bab 13–18"],
+      ["wrong", `🔁 Soal Salah Saja (${wrongLen})`]
+    ];
+    const sizeChips = [
+      ["10", "10 soal"],
+      ["20", "20 soal"],
+      ["all", `Semua (${poolLen})`]
+    ];
+
+    const controlsHtml = `
+      <div class="ir-panel ir-drill-controls">
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Cakupan:</span>
+          <div class="ir-chip-group" role="group" aria-label="Filter Gelombang Latihan">
+            ${waveChips.map(([id, lbl]) => `
+              <button type="button" class="ir-chip ${d.wave === id ? "is-active" : ""}" data-drill-wave="${id}" ${id === "wrong" && wrongLen === 0 ? "disabled" : ""}>${esc(lbl)}</button>
+            `).join("")}
+          </div>
+        </div>
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Jumlah:</span>
+          <div class="ir-chip-group" role="group" aria-label="Jumlah Soal Latihan">
+            ${sizeChips.map(([id, lbl]) => `
+              <button type="button" class="ir-chip ${d.size === id ? "is-active" : ""}" data-drill-size="${id}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+          <button type="button" class="ir-chip ${store.autoKanaLive ? "is-active" : ""}" id="btnAutoKanaLive" aria-pressed="${store.autoKanaLive ? "true" : "false"}">⚡ Auto-Kana Live: ${store.autoKanaLive ? "ON" : "OFF"}</button>
+          <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnDrillRestart">↻ Acak Ulang</button>
+        </div>
+      </div>
+    `;
+
+    let bodyHtml = "";
+    if (!d.items.length) {
+      bodyHtml = `
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">${d.wave === "wrong" ? "🎉" : "🎧"}</div>
+          <h3>${d.wave === "wrong" ? "Tidak ada soal ketik di Bank Salah" : "Belum ada frasa pada filter ini"}</h3>
+          <p>${d.wave === "wrong" ? "Mantap! Semua frasa yang pernah salah sudah dijawab benar atau belum ada catatan salah." : "Pilih cakupan gelombang lain untuk mulai berlatih."}</p>
+          ${d.wave === "wrong" ? `<button type="button" class="ir-btn ir-btn-primary" id="btnDrillFallbackAll">Mulai Latihan Semua 18 Bab</button>` : ""}
+        </div>
+      `;
+    } else if (d.done) {
+      const total = d.results.length;
+      const correct = d.results.filter((r) => r.correct).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const reviewHtml = d.results.map((r, idx) => `
+        <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
+          <div style="min-width:0;flex:1;">
+            <div class="ir-review-meta">
+              <span class="ir-badge ${r.correct ? "ir-badge-ok" : "ir-badge-danger"}">${r.correct ? "✓ Benar" : "✕ Salah"}</span>
+              <span class="ir-badge">Bab ${String(r.item.babNum).padStart(2, "0")}</span>
+              <span style="font-size:11.5px;color:var(--ir-ink-muted);">Soal ${idx + 1}</span>
+            </div>
+            <div style="font-size:15px;font-weight:700;line-height:1.7;">${formatJp(r.item.jp)}</div>
+            ${r.item.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;">${esc(r.item.romaji)}</div>` : ""}
+            <div style="font-size:12.5px;color:var(--ir-ink-muted);">${esc(r.item.id)}</div>
+            ${!r.correct ? `<div style="font-size:12px;color:var(--ir-danger);margin-top:3px;">Jawabanmu: <strong>${esc(r.typed || "(kosong)")}</strong></div>` : ""}
+          </div>
+          <button type="button" class="ir-btn-audio" data-speak="${esc(r.item.audio || r.item.jp)}" title="Dengar audio">🔊</button>
+        </div>
+      `).join("");
+
+      bodyHtml = `
+        <div class="ir-panel ir-summary-panel">
+          <p class="ir-eyebrow">SELESAI · LATIHAN KETIK KANA</p>
+          <div class="ir-summary-score">${correct} / ${total} <span>(${pct}%)</span></div>
+          <p class="ir-hero-lead" style="margin:6px auto 14px;">
+            ${pct >= 80 ? "Mantap! Refleks mendengar dan mengetik Kana kamu semakin tajam." : "Bagus sudah menyelesaikan sesi. Putar ulang audio frasa yang terlewat lalu coba lagi!"}
+          </p>
+          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik (${esc(d.scopeKey)}): ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          <div class="ir-quick-actions" style="justify-content:center;">
+            <button type="button" class="ir-btn ir-btn-primary" id="btnDrillRetry">↻ Ulangi Sesi</button>
+            <a class="ir-btn" href="#/quiz-hub">🎯 Kuis Skenario Gabungan</a>
+            <a class="ir-btn ir-btn-ghost" href="#/stats">📊 Statistik &amp; Bank Salah</a>
+          </div>
+        </div>
+        <div class="ir-panel">
+          <h3 style="margin:0 0 10px;">Ringkasan Jawaban (${total} frasa)</h3>
+          <div class="ir-review-list">${reviewHtml}</div>
+        </div>
+      `;
+    } else {
+      const item = d.items[d.index];
+      const total = d.items.length;
+      const answeredCount = d.results.length;
+      const correctCount = d.results.filter((r) => r.correct).length;
+      const pctBar = Math.round(((d.feedback ? d.index + 1 : d.index) / total) * 100);
+      const isLast = d.index + 1 >= total;
+
+      bodyHtml = `
+        <div class="ir-panel ir-drill-card">
+          <div class="ir-drill-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="ir-badge ir-badge-accent">SOAL ${d.index + 1} / ${total}</span>
+              <span class="ir-badge">Bab ${String(item.babNum).padStart(2, "0")}</span>
+              ${store.streak > 0 ? `<span class="ir-badge ir-badge-warn">🔥 ${store.streak}</span>` : ""}
+            </div>
+            <span class="ir-badge ir-badge-ok">Benar: ${correctCount}/${answeredCount}</span>
+          </div>
+          <div class="ir-progress-track" style="margin:10px 0 16px;" aria-hidden="true">
+            <div class="ir-progress-fill" style="width:${pctBar}%"></div>
+          </div>
+
+          <div class="ir-drill-prompt-label">Ketik bahasa Jepang (Hiragana/Katakana atau Romaji) untuk:</div>
+          <div class="ir-drill-meaning">${esc(item.id)}</div>
+
+          <div class="ir-drill-audio-row">
+            <button type="button" class="ir-btn ir-btn-primary" data-speak="${esc(item.audio || item.jp)}" data-idle-label="🔊 Dengar Audio">🔊 Dengar Audio</button>
+            <button type="button" class="ir-chip ${d.hintKana ? "is-active" : ""}" id="btnHintKana">${d.hintKana ? "Sembunyikan Huruf Awal" : "💡 Huruf Pertama"}</button>
+            <button type="button" class="ir-chip ${d.hintRomaji ? "is-active" : ""}" id="btnHintRomaji">${d.hintRomaji ? "Sembunyikan Romaji" : "🔤 Petunjuk Romaji"}</button>
+          </div>
+
+          ${(d.hintKana || d.hintRomaji) ? `
+            <div class="ir-drill-hints">
+              ${d.hintKana ? `<div><strong>Huruf pertama:</strong> <code>${esc(renderFirstKanaHint(item.jp))}</code></div>` : ""}
+              ${d.hintRomaji && item.romaji ? `<div><strong>Romaji:</strong> <em>${esc(item.romaji)}</em></div>` : ""}
+            </div>
+          ` : ""}
+
+          ${!d.feedback ? `
+            <form class="ir-drill-form" id="irDrillForm">
+              <input type="text" id="irDrillInput" class="ir-drill-input" value="${esc(d.input)}" placeholder="${store.autoKanaLive ? "Ketik romaji otomatis jadi kana, contoh: ohayou" : "Contoh: おはようございます atau ohayou gozaimasu"}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ketik jawaban bahasa Jepang">
+              <button type="submit" class="ir-btn ir-btn-primary">Periksa</button>
+            </form>
+          ` : `
+            <div class="ir-drill-feedback ${d.feedback.correct ? "is-correct" : "is-wrong"}">
+              <div class="ir-drill-fb-title">${d.feedback.correct ? "✓ Benar! Hebat!" : "✕ Belum tepat, cek jawabannya:"}</div>
+              <div class="ir-drill-fb-row">
+                <div style="min-width:0;flex:1;">
+                  <div class="ir-drill-fb-jp">${formatJp(item.jp)}</div>
+                  ${item.romaji ? `<div class="ir-drill-fb-romaji">${esc(item.romaji)}</div>` : ""}
+                  <div style="font-size:12px;color:var(--ir-ink-muted);margin-top:4px;">Jawabanmu: <strong>${esc(d.feedback.typed || "(kosong)")}</strong></div>
+                </div>
+                <button type="button" class="ir-btn-audio" data-speak="${esc(item.audio || item.jp)}">🔊 Dengar</button>
+              </div>
+              <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+                <button type="button" class="ir-btn ir-btn-primary" id="btnDrillNext">${isLast ? "Lihat Hasil →" : "Lanjut →"}</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          ${best ? `<span class="ir-badge ir-badge-ok">Terbaik: ${best.bestPct}% (${best.correct}/${best.total})</span>` : ""}
+          <a class="ir-btn ir-btn-ghost" href="#/quiz-hub">🎯 Kuis Gabungan</a>
+        </div>
+      </div>
+
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">LATIHAN AKTIF · LISTENING &amp; TYPING KANA</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🎧 Latihan Ketik &amp; Dengar Kana</h1>
+        <p class="ir-hero-lead" style="margin:4px 0 0;">
+          Soal diurutkan dari yang paling jarang muncul. Aktifkan <strong>Auto-Kana Live</strong> untuk mengubah romaji menjadi hiragana langsung saat mengetik.
+        </p>
+      </section>
+
+      ${controlsHtml}
+      ${bodyHtml}
+    `;
+
+    root.querySelectorAll("[data-drill-wave]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startDrillSession(btn.dataset.drillWave || "all", ui.drill.size);
+        renderDrillView();
+      });
+    });
+
+    root.querySelectorAll("[data-drill-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startDrillSession(ui.drill.wave, btn.dataset.drillSize || "10");
+        renderDrillView();
+      });
+    });
+
+    const autoKanaBtn = document.getElementById("btnAutoKanaLive");
+    if (autoKanaBtn) {
+      autoKanaBtn.addEventListener("click", () => {
+        const inp = document.getElementById("irDrillInput");
+        if (inp) ui.drill.input = inp.value;
+        store.autoKanaLive = !store.autoKanaLive;
+        saveStore();
+        renderDrillView();
+      });
+    }
+
+    const fallbackAllBtn = document.getElementById("btnDrillFallbackAll");
+    if (fallbackAllBtn) {
+      fallbackAllBtn.addEventListener("click", () => {
+        startDrillSession("all", ui.drill.size);
+        renderDrillView();
+      });
+    }
+
+    const restartBtn = document.getElementById("btnDrillRestart");
+    if (restartBtn) {
+      restartBtn.addEventListener("click", () => {
+        startDrillSession(ui.drill.wave, ui.drill.size);
+        renderDrillView();
+      });
+    }
+
+    const retryBtn = document.getElementById("btnDrillRetry");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        startDrillSession(ui.drill.wave, ui.drill.size);
+        renderDrillView();
+      });
+    }
+
+    const hintKanaBtn = document.getElementById("btnHintKana");
+    if (hintKanaBtn) {
+      hintKanaBtn.addEventListener("click", () => {
+        const inp = document.getElementById("irDrillInput");
+        if (inp) ui.drill.input = inp.value;
+        ui.drill.hintKana = !ui.drill.hintKana;
+        renderDrillView();
+      });
+    }
+
+    const hintRomajiBtn = document.getElementById("btnHintRomaji");
+    if (hintRomajiBtn) {
+      hintRomajiBtn.addEventListener("click", () => {
+        const inp = document.getElementById("irDrillInput");
+        if (inp) ui.drill.input = inp.value;
+        ui.drill.hintRomaji = !ui.drill.hintRomaji;
+        renderDrillView();
+      });
+    }
+
+    const formEl = document.getElementById("irDrillForm");
+    const inputEl = document.getElementById("irDrillInput");
+    if (inputEl) {
+      let isComposing = false;
+      inputEl.addEventListener("compositionstart", () => { isComposing = true; });
+      inputEl.addEventListener("compositionend", () => { isComposing = false; });
+      inputEl.addEventListener("input", () => {
+        if (store.autoKanaLive && !isComposing && typeof S.convertLiveRomajiInput === "function") {
+          const rawVal = inputEl.value;
+          const pos = inputEl.selectionStart;
+          const converted = S.convertLiveRomajiInput(rawVal);
+          if (converted !== rawVal) {
+            const delta = converted.length - rawVal.length;
+            inputEl.value = converted;
+            if (typeof pos === "number") {
+              const nextPos = Math.max(0, Math.min(converted.length, pos + delta));
+              try { inputEl.setSelectionRange(nextPos, nextPos); } catch {}
+            }
+          }
+        }
+        ui.drill.input = inputEl.value;
+      });
+      if (!ui.drill.feedback) {
+        try { inputEl.focus(); } catch {}
+      }
+    }
+
+    if (formEl) {
+      formEl.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const item = ui.drill.items[ui.drill.index];
+        if (!item || ui.drill.feedback) return;
+        const typed = inputEl ? inputEl.value.trim() : ui.drill.input.trim();
+        const correct = isDrillAnswerCorrect(typed, item);
+        ui.drill.input = typed;
+        ui.drill.feedback = { correct, typed };
+        ui.drill.results.push({ item, typed, correct });
+        recordAttempt(store, "drill", item.itemId, correct);
+        saveStore();
+        renderDrillView();
+      });
+    }
+
+    const nextBtn = document.getElementById("btnDrillNext");
+    if (nextBtn) {
+      try { nextBtn.focus(); } catch {}
+      nextBtn.addEventListener("click", () => {
+        if (ui.drill.index + 1 >= ui.drill.items.length) {
+          const total = ui.drill.results.length;
+          const correct = ui.drill.results.filter((r) => r.correct).length;
+          const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+          recordSessionHistory(store, {
+            kind: "drill",
+            label: getDrillScopeLabel(ui.drill.wave),
+            correct,
+            total,
+            pct
+          });
+          saveDrillBest(ui.drill.scopeKey, correct, total);
+          saveStore();
+          ui.drill.done = true;
+        } else {
+          ui.drill.index += 1;
+          ui.drill.input = "";
+          ui.drill.hintKana = false;
+          ui.drill.hintRomaji = false;
+          ui.drill.feedback = null;
+        }
+        renderDrillView();
+      });
+    }
+
+    root.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+    });
+  }
+
+  /* =========================================================================
+   * View 5: Kuis Skenario Gabungan (#/quiz-hub)
+   * ========================================================================= */
+  function startQuizHubMode(modeKey) {
+    const mode = QUIZ_HUB_MODES.find((m) => m.key === modeKey);
+    if (!mode) return;
+    const rawPool = getQuizPool(mode.wave);
+    const seenMap = store.seenCounts && store.seenCounts.quiz ? store.seenCounts.quiz : {};
+    const ordered = orderLeastSeen(rawPool, (it) => it.itemId, seenMap);
+    const sliced = mode.limit ? ordered.slice(0, Math.min(mode.limit, ordered.length)) : ordered;
+    const items = sliced.map((it) => {
+      const prepared = prepareQuizQuestion(it);
+      prepared.babNum = it.babNum;
+      prepared.quizIdx = it.quizIdx;
+      prepared.itemId = it.itemId;
+      return prepared;
+    });
+    ui.quizHub = {
+      modeKey: mode.key,
+      items,
+      index: 0,
+      picked: null,
+      results: [],
+      done: false
+    };
+  }
+
+  function saveQuizHubBest(modeKey, correct, total) {
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    const prev = store.quizScores[modeKey];
+    if (!prev || pct >= Number(prev.bestPct || 0)) {
+      store.quizScores[modeKey] = { correct, total, bestPct: pct };
+      saveStore();
+      return true;
+    }
+    return false;
+  }
+
+  function renderQuizHubView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+
+    const qh = ui.quizHub;
+    const activeMode = QUIZ_HUB_MODES.find((m) => m.key === qh.modeKey) || null;
+
+    const modeGridHtml = `
+      <div class="ir-hub-modes">
+        ${QUIZ_HUB_MODES.map((m) => {
+          const poolLen = getQuizPool(m.wave).length;
+          const count = m.limit ? Math.min(m.limit, poolLen) : poolLen;
+          const best = store.quizScores[m.key];
+          const isActive = qh.modeKey === m.key && !qh.done;
+          const isDisabled = m.key === "wrong" && poolLen === 0;
+          const title = m.key === "wrong" ? `${m.label} (${poolLen})` : m.label;
+          return `
+            <button type="button" class="ir-hub-mode-card ${isActive ? "is-active" : ""}" data-hub-mode="${esc(m.key)}" ${isDisabled ? "disabled" : ""}>
+              <div class="ir-hub-mode-top">
+                <span class="ir-hub-mode-title">${esc(title)}</span>
+                <span class="ir-badge ${m.key === "wrong" && poolLen > 0 ? "ir-badge-danger" : "ir-badge-accent"}">${count} soal</span>
+              </div>
+              <div class="ir-hub-mode-foot">
+                ${m.key === "wrong"
+                  ? `<span style="font-size:11.5px;color:var(--ir-ink-muted);">${poolLen > 0 ? "Fokus perbaiki salahmu" : "Belum ada catatan salah"}</span>`
+                  : best
+                  ? `<span class="ir-badge ir-badge-ok">✓ Terbaik: ${best.bestPct}% (${best.correct}/${best.total})</span>`
+                  : `<span style="font-size:11.5px;color:var(--ir-ink-muted);">Belum dikerjakan</span>`}
+                <span style="font-size:12px;font-weight:700;color:var(--ir-accent-strong);">${isDisabled ? "Kosong" : "Mulai →"}</span>
+              </div>
+            </button>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    let sessionHtml = "";
+    if (!activeMode) {
+      sessionHtml = `
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">🎯</div>
+          <h3>Pilih mode kuis skenario di atas</h3>
+          <p>Semua soal diurutkan dari yang paling jarang dilihat &amp; opsi ABCD diacak otomatis. Lengkap dengan audio, romaji <code>R: ON/OFF</code>, dan pembahasan langsung.</p>
+        </div>
+      `;
+    } else if (!qh.items.length) {
+      sessionHtml = `
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">🎉</div>
+          <h3>Soal belum tersedia untuk mode ini</h3>
+          <p>${activeMode.key === "wrong" ? "Tidak ada soal kuis di Bank Salah. Bagus sekali!" : "Pilih mode lain untuk memulai."}</p>
+        </div>
+      `;
+    } else if (qh.done) {
+      const total = qh.results.length;
+      const correct = qh.results.filter((r) => r.correct).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const best = store.quizScores[activeMode.key];
+      const reviewHtml = qh.results.map((r, idx) => `
+        <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
+          <div style="min-width:0;flex:1;">
+            <div class="ir-review-meta">
+              <span class="ir-badge ${r.correct ? "ir-badge-ok" : "ir-badge-danger"}">${r.correct ? "✓ Benar" : "✕ Salah"}</span>
+              <span class="ir-badge">Bab ${String(r.item.babNum).padStart(2, "0")}</span>
+              <span style="font-size:11.5px;color:var(--ir-ink-muted);">Soal ${idx + 1}</span>
+            </div>
+            <div style="font-size:14px;font-weight:700;line-height:1.65;">${formatJp(r.item.prompt)}</div>
+            <div style="font-size:12.5px;color:var(--ir-ok);margin-top:4px;">Jawaban benar: <strong>${String.fromCharCode(65 + r.item.answer)}.</strong> ${formatJp(r.item.options[r.item.answer] || "")}</div>
+            ${!r.correct ? `<div style="font-size:12px;color:var(--ir-danger);margin-top:2px;">Pilihanmu: <strong>${String.fromCharCode(65 + r.picked)}.</strong> ${formatJp(r.item.options[r.picked] || "")}</div>` : ""}
+            ${r.item.explain ? `<div style="font-size:12px;color:var(--ir-ink-muted);margin-top:4px;">${formatJp(r.item.explain)}</div>` : ""}
+          </div>
+          ${r.item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(r.item.audio)}" title="Dengar skenario">🔊</button>` : ""}
+        </div>
+      `).join("");
+
+      sessionHtml = `
+        <div class="ir-panel ir-summary-panel">
+          <p class="ir-eyebrow">HASIL · ${esc(activeMode.label.toUpperCase())}</p>
+          <div class="ir-summary-score">${correct} / ${total} <span>(${pct}%)</span></div>
+          <p class="ir-hero-lead" style="margin:6px auto 14px;">
+            ${pct >= 80 ? "Luar biasa! Pemahaman skenario hidup & kerja kamu sangat kuat." : "Kerja bagus! Pelajari pembahasan di bawah lalu ulangi untuk menaikkan skor terbaik."}
+          </p>
+          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          <div class="ir-quick-actions" style="justify-content:center;">
+            <button type="button" class="ir-btn ir-btn-primary" id="btnHubRetry">↻ Ulangi Mode Ini</button>
+            <button type="button" class="ir-btn" id="btnHubClear">Pilih Mode Lain</button>
+            <a class="ir-btn ir-btn-ghost" href="#/stats">📊 Statistik &amp; Bank Salah</a>
+          </div>
+        </div>
+        <div class="ir-panel">
+          <h3 style="margin:0 0 10px;">Pembahasan Lengkap (${total} soal)</h3>
+          <div class="ir-review-list">${reviewHtml}</div>
+        </div>
+      `;
+    } else {
+      const item = qh.items[qh.index];
+      const total = qh.items.length;
+      const answeredCount = qh.results.length;
+      const correctCount = qh.results.filter((r) => r.correct).length;
+      const pctBar = Math.round(((qh.picked !== null ? qh.index + 1 : qh.index) / total) * 100);
+      const isLast = qh.index + 1 >= total;
+
+      sessionHtml = `
+        <div class="ir-panel">
+          <div class="ir-drill-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="ir-badge ir-badge-accent">SOAL ${qh.index + 1} / ${total}</span>
+              <span class="ir-badge">Bab ${String(item.babNum).padStart(2, "0")}</span>
+              <span class="ir-badge">${esc(activeMode.label)}</span>
+              ${store.streak > 0 ? `<span class="ir-badge ir-badge-warn">🔥 ${store.streak}</span>` : ""}
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="ir-badge ir-badge-ok">Benar: ${correctCount}/${answeredCount}</span>
+              ${item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(item.audio)}" data-idle-label="🔊 Dengar Skenario">🔊 Dengar Skenario</button>` : ""}
+            </div>
+          </div>
+          <div class="ir-progress-track" style="margin:10px 0 16px;" aria-hidden="true">
+            <div class="ir-progress-fill" style="width:${pctBar}%"></div>
+          </div>
+
+          <div style="font-size:15.5px;font-weight:700;line-height:1.75;margin-bottom:8px;">${formatJp(item.prompt)}</div>
+
+          ${item.options.map((opt, oi) => {
+            let cls = "ir-quiz-opt";
+            if (qh.picked !== null) {
+              if (oi === item.answer) cls += " is-correct";
+              else if (qh.picked === oi) cls += " is-wrong";
+            }
+            const rText = (item.optionRomajis && item.optionRomajis[oi]) || "";
+            return `
+              <button type="button" class="${cls}" data-hub-opt="${oi}" ${qh.picked !== null ? "disabled" : ""}>
+                <strong>${String.fromCharCode(65 + oi)}.</strong>
+                <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                  <span style="line-height:1.65;">${formatJp(opt)}</span>
+                  ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
+                </span>
+              </button>
+            `;
+          }).join("")}
+
+          ${qh.picked !== null ? `
+            <div class="ir-drill-feedback ${qh.picked === item.answer ? "is-correct" : "is-wrong"}" style="margin-top:14px;">
+              <div class="ir-drill-fb-title">${qh.picked === item.answer ? "✓ Jawaban benar!" : `✕ Kurang tepat. Jawaban yang benar: ${String.fromCharCode(65 + item.answer)}.`}</div>
+              ${item.explain ? `<p style="margin:6px 0 0;font-size:13px;line-height:1.7;">${formatJp(item.explain)}</p>` : ""}
+              <div style="margin-top:12px;display:flex;justify-content:flex-end;">
+                <button type="button" class="ir-btn ir-btn-primary" id="btnHubNext">${isLast ? "Lihat Hasil →" : "Soal Berikutnya →"}</button>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <a class="ir-btn ir-btn-ghost" href="#/drill">🎧 Latihan Ketik Kana</a>
+      </div>
+
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">EVALUASI GABUNGAN · SKENARIO NYATA</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🎯 Kuis Skenario Gabungan</h1>
+        <p class="ir-hero-lead" style="margin:4px 0 0;">
+          Uji respons percakapan nyata lintas bab per gelombang atau fokus ulang pada <strong>Bank Salah</strong>. Semua opsi ABCD diacak otomatis.
+        </p>
+      </section>
+
+      ${modeGridHtml}
+      ${sessionHtml}
+    `;
+
+    root.querySelectorAll("[data-hub-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        startQuizHubMode(btn.dataset.hubMode);
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-hub-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (ui.quizHub.picked !== null) return;
+        const item = ui.quizHub.items[ui.quizHub.index];
+        if (!item) return;
+        const picked = Number(btn.dataset.hubOpt);
+        const correct = picked === item.answer;
+        ui.quizHub.picked = picked;
+        ui.quizHub.results.push({ item, picked, correct });
+        recordAttempt(store, "quiz", item.itemId, correct);
+        saveStore();
+        renderQuizHubView();
+      });
+    });
+
+    const nextBtn = document.getElementById("btnHubNext");
+    if (nextBtn) {
+      try { nextBtn.focus(); } catch {}
+      nextBtn.addEventListener("click", () => {
+        if (ui.quizHub.index + 1 >= ui.quizHub.items.length) {
+          const total = ui.quizHub.results.length;
+          const correct = ui.quizHub.results.filter((r) => r.correct).length;
+          const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+          if (ui.quizHub.modeKey) {
+            recordSessionHistory(store, {
+              kind: "quiz",
+              label: activeMode ? activeMode.label : ui.quizHub.modeKey,
+              correct,
+              total,
+              pct
+            });
+            saveQuizHubBest(ui.quizHub.modeKey, correct, total);
+            saveStore();
+          }
+          ui.quizHub.done = true;
+        } else {
+          ui.quizHub.index += 1;
+          ui.quizHub.picked = null;
+        }
+        renderQuizHubView();
+      });
+    }
+
+    const retryBtn = document.getElementById("btnHubRetry");
+    if (retryBtn && ui.quizHub.modeKey) {
+      retryBtn.addEventListener("click", () => {
+        startQuizHubMode(ui.quizHub.modeKey);
+        renderQuizHubView();
+      });
+    }
+
+    const clearBtn = document.getElementById("btnHubClear");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        ui.quizHub.modeKey = null;
+        ui.quizHub.items = [];
+        ui.quizHub.done = false;
+        ui.quizHub.picked = null;
+        ui.quizHub.results = [];
+        renderQuizHubView();
+      });
+    }
+
+    root.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+    });
+  }
+
+  /* =========================================================================
+   * View 6: Buku Saku, Rambu Papan & Simulasi Praktik (#/pocket)
+   * ========================================================================= */
+  function getTaskValues(task) {
+    if (!ui.pocket.taskValues[task.id]) {
+      const init = {};
+      (task.fields || []).forEach((f) => {
+        init[f.key] = f.defaultValue != null ? String(f.defaultValue) : "";
+      });
+      ui.pocket.taskValues[task.id] = init;
+    }
+    return ui.pocket.taskValues[task.id];
+  }
+
+  function findTaskOption(task, fieldKey, val) {
+    const field = (task.fields || []).find((f) => f.key === fieldKey);
+    if (!field || !Array.isArray(field.options)) return null;
+    return field.options.find((o) => o.value === val) || field.options[0] || null;
+  }
+
+  function buildMiniTaskPreview(task) {
+    const vals = getTaskValues(task);
+    if (task.id === "form") {
+      const name = (vals.name || "").trim() || "アディ";
+      const country = (vals.country || "").trim() || "インドネシア";
+      const city = (vals.city || "").trim() || "おおさか";
+      const birthday = (vals.birthday || "").trim() || "5がつ 12にち";
+      return {
+        jp: `なまえ：${name} ／ くに：${country}\nすんでいるところ：${city} ／ たんじょうび：${birthday}`,
+        audio: `なまえは ${name} です。くには ${country} です。すんでいるところは ${city} です。たんじょうびは ${birthday} です。`,
+        romaji: `Namae wa ${name} desu. Kuni wa ${country} desu. Sunde iru tokoro wa ${city} desu. Tanjoubi wa ${birthday} desu.`,
+        id: `Nama: ${name} · Asal: ${country} · Tinggal di: ${city} · Tanggal lahir: ${birthday}`
+      };
+    }
+    if (task.id === "invite_reply") {
+      const ev = findTaskOption(task, "event", vals.event) || { jp: "ばんごはん", romaji: "bangohan", id: "makan malam" };
+      const dec = findTaskOption(task, "decision", vals.decision) || { jp: "いいですね！いきます。", romaji: "Ii desu ne! Ikimasu.", id: "Boleh! Saya ikut." };
+      const rsn = findTaskOption(task, "reason", vals.reason) || { jp: "たのしみに しています。", romaji: "Tanoshimi ni shite imasu.", id: "Saya sangat menantikannya." };
+      return {
+        jp: `${ev.jp} の さそい、ありがとうございます。\n${dec.jp} ${rsn.jp}`,
+        audio: `${ev.jp}のさそい、ありがとうございます。${dec.jp}${rsn.jp}`,
+        romaji: `${ev.romaji} no sasoi, arigatou gozaimasu. ${dec.romaji} ${rsn.romaji}`,
+        id: `Terima kasih atas ajakan ${ev.id}. ${dec.id} ${rsn.id}`
+      };
+    }
+    if (task.id === "konbini_pay") {
+      const dining = findTaskOption(task, "dining", vals.dining);
+      const warm = findTaskOption(task, "warm", vals.warm);
+      const bag = findTaskOption(task, "bag", vals.bag);
+      const pay = findTaskOption(task, "payment", vals.payment);
+      const parts = [dining, warm, bag, pay].filter(Boolean);
+      return {
+        jp: parts.map((p) => p.jp).join("\n"),
+        audio: parts.map((p) => p.jp).join(" "),
+        romaji: parts.map((p) => p.romaji).join(" "),
+        id: parts.map((p) => p.id).join(" ")
+      };
+    }
+    if (task.id === "ssw_confirm") {
+      const act = findTaskOption(task, "action", vals.action) || { jp: "もって いきます。", romaji: "Motte ikimasu.", id: "mengantar / membawa" };
+      const cnt = findTaskOption(task, "count", vals.count) || { jp: "5こ / いつつ", romaji: "goko / itsutsu", id: "5 buah / set" };
+      const plc = findTaskOption(task, "place", vals.place) || { jp: "かいぎしつ", romaji: "kaigishitsu", id: "ruang rapat" };
+      const cntSpeak = String(cnt.jp).split("/")[0].trim();
+      const cntRom = String(cnt.romaji).split("/")[0].trim();
+      return {
+        jp: `わかりました！${plc.jp} で ${cntSpeak} ${act.jp} かくにん おねがいします。`,
+        audio: `わかりました！${plc.jp}で ${cntSpeak} ${act.jp} かくにんおねがいします。`,
+        romaji: `Wakarimashita! ${plc.romaji} de ${cntRom} ${act.romaji} Kakunin onegaishimasu.`,
+        id: `Baik, dimengerti! Di ${plc.id}, ${cnt.id}, ${act.id}. Mohon konfirmasi.`
+      };
+    }
+    return { jp: "", audio: "", romaji: "", id: "" };
+  }
+
+  function renderPocketTabBody() {
+    const tab = ui.pocket.tab;
+    if (tab === "emergency") {
+      const list = Array.isArray(POCKET.emergencyPhrases) ? POCKET.emergencyPhrases : [];
+      return `
+        <div class="ir-panel">
+          <h3 style="margin:0 0 6px;">🆘 Frasa Darurat &amp; Penyelamat Percakapan (${list.length})</h3>
+          <p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">Simpan dan latih frasa ini agar tetap tenang saat bicara terlalu cepat, butuh bantuan, atau kondisi darurat.</p>
+          <div class="ir-phrase-grid">
+            ${list.map((p) => `
+              <div class="ir-phrase-card ir-pocket-card">
+                <div class="ir-pocket-sit">${esc(p.situation || "")}</div>
+                <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
+                  <div style="font-size:15.5px;font-weight:700;line-height:1.7;">${formatJp(p.jp || "")}</div>
+                  <button type="button" class="ir-btn-audio" data-speak="${esc(p.audio || p.jp || "")}">🔊</button>
+                </div>
+                ${store.showRomaji && p.romaji ? `<div style="font-size:12px;color:var(--ir-accent-strong);font-style:italic;margin-top:2px;">${esc(p.romaji)}</div>` : ""}
+                <div style="font-size:12.5px;color:var(--ir-ink-muted);margin-top:4px;">${esc(p.id || "")}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    if (tab === "numbers") {
+      const groups = Array.isArray(POCKET.numbersAndCounters) ? POCKET.numbersAndCounters : [];
+      return groups.map((g) => `
+        <div class="ir-panel">
+          <h3 style="margin:0 0 4px;">${esc(g.title || "")}</h3>
+          ${g.note ? `<p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">${esc(g.note)}</p>` : ""}
+          <div class="ir-counter-grid">
+            ${(g.items || []).map((it) => `
+              <div class="ir-counter-item">
+                <div style="min-width:0;flex:1;">
+                  <div class="ir-counter-jp">${formatJp(it.jp || "")}</div>
+                  ${store.showRomaji && it.romaji ? `<div class="ir-counter-romaji">${esc(it.romaji)}</div>` : ""}
+                  <div class="ir-counter-id">${esc(it.id || "")}</div>
+                </div>
+                <button type="button" class="ir-btn-audio" data-speak="${esc(it.audio || it.jp || "")}" title="Dengar">🔊</button>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    if (tab === "signs") {
+      const allSigns = Array.isArray(POCKET.signboardGlossary) ? POCKET.signboardGlossary : [];
+      const categories = [];
+      allSigns.forEach((s) => {
+        if (s.category && !categories.includes(s.category)) categories.push(s.category);
+      });
+      const q = ui.pocket.signQuery.trim().toLowerCase();
+      const filtered = allSigns.filter((s) => {
+        if (ui.pocket.signCategory !== "all" && s.category !== ui.pocket.signCategory) return false;
+        if (!q) return true;
+        const hay = `${s.category || ""} ${s.jp || ""} ${s.romaji || ""} ${s.id || ""} ${s.audio || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+      return `
+        <div class="ir-panel">
+          <div class="ir-panel-head-row">
+            <div>
+              <h3 style="margin:0 0 2px;">🪧 Glosarium Papan &amp; Rambu Nyata (${filtered.length}/${allSigns.length})</h3>
+              <p style="margin:0;font-size:12.5px;color:var(--ir-ink-muted);">Pengecualian khusus <code>keepKanji: true</code> dengan furigana penuh di atas setiap Kanji agar familier dengan rambu stasiun, toko, tempat kerja, &amp; alat rumah.</p>
+            </div>
+            <span class="ir-badge ir-badge-warn">Kanji + Furigana</span>
+          </div>
+          <div class="ir-toolbar" style="margin:12px 0;">
+            <div class="ir-chip-group" role="group" aria-label="Kategori Rambu">
+              <button type="button" class="ir-chip ${ui.pocket.signCategory === "all" ? "is-active" : ""}" data-sign-cat="all">Semua (${allSigns.length})</button>
+              ${categories.map((cat) => `
+                <button type="button" class="ir-chip ${ui.pocket.signCategory === cat ? "is-active" : ""}" data-sign-cat="${esc(cat)}">${esc(cat)}</button>
+              `).join("")}
+            </div>
+            <input type="search" class="ir-search" id="irSignSearch" value="${esc(ui.pocket.signQuery)}" placeholder="Cari rambu, romaji, atau arti…" aria-label="Cari rambu Jepang">
+          </div>
+          ${filtered.length ? `
+            <div class="ir-rw-grid ir-rw-signs">
+              ${filtered.map((s) => `
+                <div class="ir-rw-item">
+                  <div class="ir-rw-item-main">
+                    <div class="ir-rw-meta">
+                      <span class="ir-rw-tag">${esc(s.category || "")}</span>
+                    </div>
+                    <div class="ir-rw-jp ir-sign-jp">${formatSignJp(s.jp || "")}</div>
+                    ${store.showRomaji && s.romaji ? `<div class="ir-rw-romaji">${esc(s.romaji)}</div>` : ""}
+                    <div class="ir-rw-id">${esc(s.id || "")}</div>
+                  </div>
+                  <button type="button" class="ir-btn-audio" data-speak="${esc(s.audio || s.jp || "")}" title="Dengar pengucapan">🔊</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : `
+            <div class="ir-placeholder" style="padding:24px 12px;">
+              <p style="margin:0;">Tidak ada rambu yang cocok dengan pencarianmu.</p>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    if (tab === "tasks") {
+      const tasks = Array.isArray(POCKET.miniTasks) ? POCKET.miniTasks : [];
+      return tasks.map((task) => {
+        const vals = getTaskValues(task);
+        const preview = buildMiniTaskPreview(task);
+        return `
+          <div class="ir-panel ir-task-card" data-task-card="${esc(task.id)}">
+            <div class="ir-panel-head-row" style="margin-bottom:4px;">
+              <h3 style="margin:0;">${esc(task.title || "")}</h3>
+              <span class="ir-badge ir-badge-accent">${esc(task.bab || "")}</span>
+            </div>
+            <p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">${esc(task.desc || "")}</p>
+            <div class="ir-task-fields">
+              ${(task.fields || []).map((f) => {
+                const fId = `task-${task.id}-${f.key}`;
+                if (f.type === "select") {
+                  return `
+                    <label class="ir-field-label" for="${esc(fId)}">
+                      <span>${esc(f.label || "")}</span>
+                      <select class="ir-field-control" id="${esc(fId)}" data-task-id="${esc(task.id)}" data-task-key="${esc(f.key)}">
+                        ${(f.options || []).map((opt) => `
+                          <option value="${esc(opt.value)}" ${vals[f.key] === opt.value ? "selected" : ""}>${esc(opt.id)} (${formatJp(opt.jp)})</option>
+                        `).join("")}
+                      </select>
+                    </label>
+                  `;
+                }
+                return `
+                  <label class="ir-field-label" for="${esc(fId)}">
+                    <span>${esc(f.label || "")}</span>
+                    <input type="text" class="ir-field-control" id="${esc(fId)}" value="${esc(vals[f.key] || "")}" placeholder="${esc(f.placeholder || "")}" data-task-id="${esc(task.id)}" data-task-key="${esc(f.key)}">
+                  </label>
+                `;
+              }).join("")}
+            </div>
+            <div class="ir-task-preview" id="task-preview-${esc(task.id)}">
+              <div class="ir-task-preview-head">
+                <span class="ir-badge ir-badge-ok">Hasil Kalimat Jepang (Live)</span>
+                <button type="button" class="ir-btn ir-btn-primary ir-btn-sm" data-speak="${esc(preview.audio)}" data-idle-label="🔊 Dengar Hasil">🔊 Dengar Hasil</button>
+              </div>
+              <div class="ir-task-preview-jp">${formatJp(preview.jp)}</div>
+              ${store.showRomaji ? `<div class="ir-task-preview-romaji">${esc(preview.romaji)}</div>` : ""}
+              <div class="ir-task-preview-id">${esc(preview.id)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    return "";
+  }
+
+  function updateMiniTaskPreviewDom(taskId) {
+    const task = (POCKET.miniTasks || []).find((t) => t.id === taskId);
+    const box = document.getElementById(`task-preview-${taskId}`);
+    if (!task || !box) return;
+    const preview = buildMiniTaskPreview(task);
+    box.innerHTML = `
+      <div class="ir-task-preview-head">
+        <span class="ir-badge ir-badge-ok">Hasil Kalimat Jepang (Live)</span>
+        <button type="button" class="ir-btn ir-btn-primary ir-btn-sm" data-speak="${esc(preview.audio)}" data-idle-label="🔊 Dengar Hasil">🔊 Dengar Hasil</button>
+      </div>
+      <div class="ir-task-preview-jp">${formatJp(preview.jp)}</div>
+      ${store.showRomaji ? `<div class="ir-task-preview-romaji">${esc(preview.romaji)}</div>` : ""}
+      <div class="ir-task-preview-id">${esc(preview.id)}</div>
+    `;
+    box.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+    });
+  }
+
+  function renderPocketView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <a class="ir-btn ir-btn-ghost" href="#/flashcards">🃏 Flashcard Frasa</a>
+      </div>
+
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">BUKU SAKU · SIAP PAKAI DI JEPANG</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">⚡ Buku Saku, Rambu Papan &amp; Simulasi Praktik</h1>
+        <p class="ir-hero-lead" style="margin:4px 0 0;">
+          Akses cepat frasa darurat, hitungan &amp; jam, 54 rambu papan nyata (<code>keepKanji: true</code> + furigana penuh), serta 4 simulasi kalimat interaktif.
+        </p>
+      </section>
+
+      <nav class="ir-tabs" role="tablist" aria-label="Bagian Buku Saku">
+        ${POCKET_TABS.map((t) => `
+          <button type="button" role="tab" aria-selected="${ui.pocket.tab === t.id ? "true" : "false"}" class="ir-tab ${ui.pocket.tab === t.id ? "is-active" : ""}" data-pocket-tab="${t.id}">${esc(t.label)}</button>
+        `).join("")}
+      </nav>
+
+      <div id="irPocketContent">${renderPocketTabBody()}</div>
+    `;
+
+    root.querySelectorAll("[data-pocket-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        ui.pocket.tab = btn.dataset.pocketTab || "emergency";
+        window.location.hash = `#/pocket/${ui.pocket.tab}`;
+      });
+    });
+
+    root.querySelectorAll("[data-sign-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.pocket.signCategory = btn.dataset.signCat || "all";
+        renderPocketView();
+      });
+    });
+
+    const signSearch = document.getElementById("irSignSearch");
+    if (signSearch) {
+      signSearch.addEventListener("input", () => {
+        ui.pocket.signQuery = signSearch.value;
+        const pos = signSearch.selectionStart;
+        renderPocketView();
+        const nextEl = document.getElementById("irSignSearch");
+        if (nextEl) {
+          nextEl.focus();
+          try { nextEl.setSelectionRange(pos, pos); } catch {}
+        }
+      });
+    }
+
+    root.querySelectorAll("[data-task-id][data-task-key]").forEach((el) => {
+      const evt = el.tagName === "SELECT" ? "change" : "input";
+      el.addEventListener(evt, () => {
+        const taskId = el.dataset.taskId;
+        const key = el.dataset.taskKey;
+        const task = (POCKET.miniTasks || []).find((t) => t.id === taskId);
+        if (!task) return;
+        const vals = getTaskValues(task);
+        vals[key] = el.value;
+        updateMiniTaskPreviewDom(taskId);
+      });
+    });
+
+    root.querySelectorAll("[data-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+    });
+  }
+
+  /* =========================================================================
+   * View 7: Statistik, Wrong Bank, & Backup JSON (#/stats)
+   * ========================================================================= */
+  function formatHistoryTime(iso) {
+    try {
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso || "");
+      return d.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch {
+      return String(iso || "");
+    }
+  }
+
+  function renderStatsView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    const stats = summarizeStats(store);
+    const totalCando = stats.cando.total || 1;
+    const w3 = Math.round((stats.cando.lvl3 / totalCando) * 100);
+    const w2 = Math.round((stats.cando.lvl2 / totalCando) * 100);
+    const w1 = Math.round((stats.cando.lvl1 / totalCando) * 100);
+
+    const noticeHtml = ui.stats.notice
+      ? `<div class="ir-notice ${ui.stats.notice.type === "error" ? "is-error" : "is-ok"}" role="status">${esc(ui.stats.notice.text)}</div>`
+      : "";
+
+    const weakHtml = stats.weakLessons && stats.weakLessons.length
+      ? stats.weakLessons.map((w) => `
+          <a class="ir-weak-item" href="#/bab/${w.num}">
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:800;font-size:13.5px;">Bab ${String(w.num).padStart(2, "0")} — ${esc(w.titleId || "")}</div>
+              <div style="font-size:12px;color:var(--ir-ink-muted);margin-top:2px;">
+                Can-do Mandiri: ${w.candoDone}/${w.candoTotal}
+                · Kuis Terbaik: ${w.quizPct === null ? "Belum" : `${w.quizPct}%`}
+                ${w.wrongCount > 0 ? ` · <strong style="color:var(--ir-danger);">${w.wrongCount} di Bank Salah</strong>` : ""}
+              </div>
+            </div>
+            <span class="ir-badge ir-badge-accent">Buka →</span>
+          </a>
+        `).join("")
+      : `<p style="margin:0;font-size:13px;color:var(--ir-ink-muted);">Semua bab berada dalam kondisi sangat baik! Terus jaga latihanmu.</p>`;
+
+    const historyHtml = stats.history && stats.history.length
+      ? stats.history.map((h) => `
+          <div class="ir-history-row">
+            <div style="min-width:0;flex:1;">
+              <span class="ir-badge ${h.kind === "drill" ? "ir-badge-warn" : "ir-badge-accent"}">${h.kind === "drill" ? "Ketik" : "Kuis"}</span>
+              <strong style="margin-left:6px;font-size:13px;">${esc(h.label || h.kind)}</strong>
+              <span class="ir-history-time">${esc(formatHistoryTime(h.at))}</span>
+            </div>
+            <span class="ir-badge ${h.pct >= 80 ? "ir-badge-ok" : h.pct >= 60 ? "ir-badge-warn" : "ir-badge-danger"}">${h.correct}/${h.total} (${h.pct}%)</span>
+          </div>
+        `).join("")
+      : `<p style="margin:0;font-size:13px;color:var(--ir-ink-muted);">Belum ada riwayat sesi. Selesaikan kuis atau latihan ketik untuk mencatat progres di sini.</p>`;
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        <a class="ir-btn ir-btn-ghost" href="#/pocket">⚡ Buku Saku</a>
+      </div>
+
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">STATISTIK &amp; CADANGAN DATA (TERISOLASI)</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">📊 Statistik, Bank Salah &amp; Backup</h1>
+        <p class="ir-hero-lead" style="margin:4px 0 0;">
+          Seluruh data di halaman ini berasal eksklusif dari <code>mnn_irodori_a1_v1</code> — tidak pernah menyentuh data atau profil <strong>Minna no Nihongo N5</strong>.
+        </p>
+      </section>
+
+      ${noticeHtml}
+
+      <div class="ir-stats-grid">
+        <div class="ir-panel">
+          <div class="ir-eyebrow" style="margin-bottom:4px;">DISTRIBUSI CAN-DO 3 TINGKAT</div>
+          <div class="ir-big-metric">${stats.cando.lvl3}/${stats.cando.total} <span>(${stats.cando.pctDone}% Mandiri)</span></div>
+          <div class="ir-seg-bar" aria-hidden="true">
+            <span class="is-done" style="width:${w3}%"></span>
+            <span class="is-almost" style="width:${w2}%"></span>
+            <span class="is-help" style="width:${w1}%"></span>
+          </div>
+          <div class="ir-cando-breakdown" style="margin-top:10px;">
+            <span class="ir-bd-item is-done">☆☆☆ Mandiri: <strong>${stats.cando.lvl3}</strong></span>
+            <span class="ir-bd-item is-almost">☆☆ Hampir: <strong>${stats.cando.lvl2}</strong></span>
+            <span class="ir-bd-item is-help">☆ Bantuan: <strong>${stats.cando.lvl1}</strong></span>
+            <span class="ir-bd-item">Belum: <strong>${stats.cando.lvl0}</strong></span>
+          </div>
+        </div>
+
+        <div class="ir-panel">
+          <div class="ir-eyebrow" style="margin-bottom:4px;">FRASA HAFAL</div>
+          <div class="ir-big-metric">${stats.phrases.mastered}/${stats.phrases.total}</div>
+          <p style="margin:6px 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">Frasa kunci yang ditandai hafal di Flashcard &amp; Dialog.</p>
+          <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards">🃏 Buka Flashcard →</a>
+        </div>
+
+        <div class="ir-panel">
+          <div class="ir-eyebrow" style="margin-bottom:4px;">STREAK LATIHAN</div>
+          <div class="ir-big-metric">🔥 ${stats.streak} <span>(Terbaik: ${stats.bestStreak})</span></div>
+          <p style="margin:6px 0 0;font-size:12.5px;color:var(--ir-ink-muted);">Rentetan jawaban benar beruntun pada Kuis &amp; Latihan Ketik.</p>
+        </div>
+
+        <div class="ir-panel">
+          <div class="ir-eyebrow" style="margin-bottom:4px;">BANK SALAH (WRONG BANK)</div>
+          <div class="ir-big-metric">${stats.wrong.total}</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0;">
+            <span class="ir-badge ${stats.wrong.quiz > 0 ? "ir-badge-danger" : "ir-badge-ok"}">Kuis: ${stats.wrong.quiz}</span>
+            <span class="ir-badge ${stats.wrong.drill > 0 ? "ir-badge-danger" : "ir-badge-ok"}">Ketik: ${stats.wrong.drill}</span>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <a class="ir-btn ir-btn-sm" href="#/quiz-hub">🎯 Latih Kuis Salah</a>
+            <a class="ir-btn ir-btn-sm" href="#/drill">🎧 Latih Ketik Salah</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ir-panel">
+        <h3 style="margin:0 0 10px;">5 Bab Perlu Penguatan</h3>
+        <div class="ir-weak-list">${weakHtml}</div>
+      </div>
+
+      <div class="ir-panel">
+        <h3 style="margin:0 0 10px;">Riwayat Sesi Terbaru (${stats.history.length}/30)</h3>
+        <div class="ir-history-list">${historyHtml}</div>
+      </div>
+
+      <div class="ir-panel">
+        <h3 style="margin:0 0 6px;">Cadangan &amp; Reset Progres (<code>mnn_irodori_a1_v1</code>)</h3>
+        <p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">Simpan file JSON agar progres Irodori A1 aman saat ganti perangkat. Reset di bawah hanya menghapus progres Irodori A1.</p>
+        <div class="ir-backup-actions">
+          <button type="button" class="ir-btn ir-btn-primary" id="btnExportBackup">⬇️ Export JSON</button>
+          <label class="ir-btn ir-file-btn">
+            ⬆️ Import JSON
+            <input type="file" id="inputImportBackup" accept="application/json,.json" hidden>
+          </label>
+          ${!ui.stats.resetArmed
+            ? `<button type="button" class="ir-btn ir-btn-danger" id="btnResetArm">🗑️ Reset Progres Irodori</button>`
+            : `<button type="button" class="ir-btn ir-btn-danger-solid" id="btnResetConfirm">Konfirmasi Hapus Progres Irodori</button>
+               <button type="button" class="ir-btn ir-btn-ghost" id="btnResetCancel">Batal</button>`}
+        </div>
+      </div>
+    `;
+
+    const exportBtn = document.getElementById("btnExportBackup");
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        try {
+          const json = buildBackupJson(store);
+          const dateStr = new Date().toISOString().slice(0, 10);
+          const blob = new Blob([json], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `irodori-a1-backup-${dateStr}.json`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          ui.stats.notice = { type: "ok", text: `Cadangan berhasil diunduh: irodori-a1-backup-${dateStr}.json` };
+        } catch {
+          ui.stats.notice = { type: "error", text: "Gagal mengekspor file JSON cadangan." };
+        }
+        renderStatsView();
+      });
+    }
+
+    const importInp = document.getElementById("inputImportBackup");
+    if (importInp) {
+      importInp.addEventListener("change", () => {
+        const file = importInp.files && importInp.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = parseBackupJson(String(reader.result || ""));
+          if (!res || !res.ok) {
+            ui.stats.notice = { type: "error", text: (res && res.error) || "Gagal membaca file cadangan." };
+          } else {
+            store = res.data;
+            saveStore();
+            syncRomajiBtn();
+            syncRateBtn();
+            ui.stats.resetArmed = false;
+            ui.stats.notice = { type: "ok", text: "Cadangan Irodori A1 berhasil dipulihkan!" };
+          }
+          renderStatsView();
+        };
+        reader.onerror = () => {
+          ui.stats.notice = { type: "error", text: "Gagal membaca file dari perangkat." };
+          renderStatsView();
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    const resetArmBtn = document.getElementById("btnResetArm");
+    if (resetArmBtn) {
+      resetArmBtn.addEventListener("click", () => {
+        ui.stats.resetArmed = true;
+        ui.stats.notice = null;
+        renderStatsView();
+      });
+    }
+    const resetCancelBtn = document.getElementById("btnResetCancel");
+    if (resetCancelBtn) {
+      resetCancelBtn.addEventListener("click", () => {
+        ui.stats.resetArmed = false;
+        renderStatsView();
+      });
+    }
+    const resetConfirmBtn = document.getElementById("btnResetConfirm");
+    if (resetConfirmBtn) {
+      resetConfirmBtn.addEventListener("click", () => {
+        store = normalizeStore({});
+        ui.quizState = {};
+        ui.drill.items = [];
+        ui.drill.done = false;
+        ui.quizHub.items = [];
+        ui.quizHub.done = false;
+        ui.flashcards.deck = [];
+        ui.stats.resetArmed = false;
+        saveStore();
+        syncRomajiBtn();
+        syncRateBtn();
+        ui.stats.notice = { type: "ok", text: "Progres Irodori A1 (mnn_irodori_a1_v1) telah direset." };
+        renderStatsView();
+      });
+    }
+  }
+
+  /* =========================================================================
+   * Router & Bootstrap
+   * ========================================================================= */
+  function renderCurrentView() {
+    syncTopNavActive();
+    if (ui.view === "lesson") renderLessonView();
+    else if (ui.view === "flashcards") renderFlashcardsView();
+    else if (ui.view === "drill") renderDrillView();
+    else if (ui.view === "quiz-hub") renderQuizHubView();
+    else if (ui.view === "pocket") renderPocketView();
+    else if (ui.view === "stats") renderStatsView();
+    else renderMapView();
+  }
+
+  function applyHashRoute() {
+    stopSpeech();
+    const raw = String(window.location.hash || "").replace(/^#/, "");
+
+    const fcBabMatch = /^\/flashcards\/bab\/(\d+)\/?$/i.exec(raw);
+    if (fcBabMatch) {
+      const num = Math.max(1, Math.min((META.lessons || []).length || 18, Number(fcBabMatch[1])));
+      ui.view = "flashcards";
+      resetFlashcards(`bab-${num}`, ui.flashcards.status, false);
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    if (/^\/flashcards\/?$/i.test(raw)) {
+      ui.view = "flashcards";
+      if (/^bab-/.test(ui.flashcards.scope)) {
+        resetFlashcards("all", ui.flashcards.status, false);
+      } else if (!ui.flashcards.deck.length && ui.flashcards.status === "all") {
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false);
+      }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (/^\/drill\/?$/i.test(raw)) {
+      ui.view = "drill";
+      if (!ui.drill.items.length && !ui.drill.done) {
+        startDrillSession(ui.drill.wave, ui.drill.size);
+      }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (/^\/quiz-hub\/?$/i.test(raw)) {
+      ui.view = "quiz-hub";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    const pocketMatch = /^\/pocket(?:\/([a-z]+))?\/?$/i.exec(raw);
+    if (pocketMatch) {
+      ui.view = "pocket";
+      if (pocketMatch[1] && VALID_POCKET_TABS.includes(pocketMatch[1].toLowerCase())) {
+        ui.pocket.tab = pocketMatch[1].toLowerCase();
+      }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    if (/^\/stats\/?$/i.test(raw)) {
+      ui.view = "stats";
+      ui.stats.resetArmed = false;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    const m = /^\/bab\/(\d+)(?:\/([a-z]+))?$/i.exec(raw);
+    if (m) {
+      const num = Math.max(1, Math.min((META.lessons || []).length || 18, Number(m[1])));
+      const tab = VALID_TABS.includes(m[2]) ? m[2] : "cando";
+      ui.view = "lesson";
+      ui.lessonNum = num;
+      ui.tab = tab;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    ui.view = "map";
+    renderCurrentView();
+  }
+
+  function bindChrome() {
+    const themeBtn = document.getElementById("btnIrodoriTheme");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        applyTheme(ui.theme === "dark" ? "light" : "dark");
+      });
+    }
+    const romajiBtn = document.getElementById("btnIrodoriRomaji");
+    if (romajiBtn) {
+      romajiBtn.addEventListener("click", () => {
+        store.showRomaji = !store.showRomaji;
+        saveStore();
+        syncRomajiBtn();
+        renderCurrentView();
+      });
+    }
+    const rateBtn = document.getElementById("btnIrodoriRate");
+    if (rateBtn) {
+      rateBtn.addEventListener("click", () => {
+        store.speechRate = Number(store.speechRate) === 0.75 ? 1.0 : 0.75;
+        saveStore();
+        syncRateBtn();
+      });
+    }
+
+    const installBtn = document.getElementById("btnIrodoriInstall");
+    window.addEventListener("beforeinstallprompt", (ev) => {
+      ev.preventDefault();
+      ui.deferredInstallPrompt = ev;
+      if (installBtn) installBtn.hidden = false;
+    });
+    window.addEventListener("appinstalled", () => {
+      ui.deferredInstallPrompt = null;
+      if (installBtn) installBtn.hidden = true;
+    });
+    if (installBtn) {
+      installBtn.addEventListener("click", async () => {
+        const promptEv = ui.deferredInstallPrompt;
+        if (!promptEv) return;
+        try {
+          promptEv.prompt();
+          await promptEv.userChoice;
+        } catch {}
+        ui.deferredInstallPrompt = null;
+        installBtn.hidden = true;
+      });
+    }
+
+    window.addEventListener("keydown", (ev) => {
+      if (ui.view !== "flashcards") return;
+      const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (ev.code === "Space" || ev.key === " ") {
+        ev.preventDefault();
+        flipFlashcard();
+      } else if (ev.key === "ArrowLeft") {
+        ev.preventDefault();
+        moveFlashcard(-1);
+      } else if (ev.key === "ArrowRight") {
+        ev.preventDefault();
+        moveFlashcard(1);
+      }
+    });
+
+    window.addEventListener("hashchange", applyHashRoute);
+    if (window.speechSynthesis && typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", () => {
+        if (ui.view === "map") {
+          const active = document.activeElement;
+          if (!active || (active.tagName !== "INPUT" && active.tagName !== "TEXTAREA")) {
+            renderCurrentView();
+          }
+        }
+      });
+    }
+  }
+
+  function boot() {
+    applyTheme(ui.theme);
+    syncRomajiBtn();
+    syncRateBtn();
+    bindChrome();
+    applyHashRoute();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

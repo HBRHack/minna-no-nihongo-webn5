@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261214-v68";
+const CACHE_VERSION = "20261222-v70";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -54,6 +54,18 @@ const PRECACHE_URLS = [
   `./jft/jft-sampler.js?v=${CACHE_VERSION}`,
   `./jft/jft-pdf.js?v=${CACHE_VERSION}`,
   `./jft/jft.js?v=${CACHE_VERSION}`,
+  "./irodori/",
+  "./irodori/index.html",
+  `./irodori/manifest.webmanifest?v=${CACHE_VERSION}`,
+  `./irodori/irodori.css?v=${CACHE_VERSION}`,
+  `./irodori/irodori-audio.js?v=${CACHE_VERSION}`,
+  `./irodori/irodori-tools.js?v=${CACHE_VERSION}`,
+  `./irodori/irodori.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-meta.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-pocket.js?v=${CACHE_VERSION}`,
+  `./irodori/data/bab-01-06.js?v=${CACHE_VERSION}`,
+  `./irodori/data/bab-07-12.js?v=${CACHE_VERSION}`,
+  `./irodori/data/bab-13-18.js?v=${CACHE_VERSION}`,
   "./mobile/",
   "./mobile/index.html",
   "./mobile/ujian-akhir/",
@@ -107,18 +119,21 @@ self.addEventListener("fetch", (event) => {
 
   const isMobileFinalPage = url.pathname === "/mobile/ujian-akhir" || url.pathname === "/mobile/ujian-akhir/" || url.pathname.endsWith("/mobile/ujian-akhir/index.html");
   const isMobilePage = url.pathname === "/mobile" || url.pathname === "/mobile/" || url.pathname.endsWith("/mobile/index.html");
+  const isIrodoriPage = url.pathname === "/irodori" || url.pathname === "/irodori/" || url.pathname.endsWith("/irodori/index.html");
   const isJftPage = url.pathname === "/jft" || url.pathname === "/jft/" || url.pathname.endsWith("/jft/index.html");
   const isRootPage = url.pathname === "/" || url.pathname.endsWith("/index.html");
-  const isNavigation = req.mode === "navigate" || isRootPage || isMobileFinalPage || isMobilePage || isJftPage;
+  const isNavigation = req.mode === "navigate" || isRootPage || isMobileFinalPage || isMobilePage || isIrodoriPage || isJftPage;
   if (isNavigation) {
     const shellKey = isMobileFinalPage
       ? "./mobile/ujian-akhir/index.html"
       : isMobilePage
       ? "./mobile/index.html"
+      : isIrodoriPage
+      ? "./irodori/index.html"
       : isJftPage
       ? "./jft/index.html"
       : "./index.html";
-    const isKnownShell = isRootPage || isMobileFinalPage || isMobilePage || isJftPage;
+    const isKnownShell = isRootPage || isMobileFinalPage || isMobilePage || isIrodoriPage || isJftPage;
     event.respondWith(
       fetch(req)
         .then((res) => {
@@ -128,7 +143,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => caches.match(shellKey).then((cached) => cached || caches.match(isMobileFinalPage ? "./mobile/ujian-akhir/" : isMobilePage ? "./mobile/" : isJftPage ? "./jft/" : "./")))
+        .catch(() => caches.match(shellKey).then((cached) => cached || caches.match(isMobileFinalPage ? "./mobile/ujian-akhir/" : isMobilePage ? "./mobile/" : isIrodoriPage ? "./irodori/" : isJftPage ? "./jft/" : "./")))
     );
     return;
   }

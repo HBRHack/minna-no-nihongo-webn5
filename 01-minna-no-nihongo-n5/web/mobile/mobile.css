@@ -1642,7 +1642,7 @@ rt {
   max-width: 560px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 8px;
   padding: 0 12px 8px;
@@ -1672,6 +1672,16 @@ rt {
   background: var(--color-accent-soft);
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+.m-quick-pill-irodori {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: #f0fdfa;
+  color: #0f766e;
+}
+html[data-theme="dark"] .m-quick-pill-irodori {
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(45, 212, 191, 0.14);
+  color: #5eead4;
 }
 
 .m-quick-answer {
