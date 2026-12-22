@@ -20,6 +20,11 @@ const KANJI_RE = /[\u4e00-\u9faf\u3005\u30f6]/;
 const KANJI_GLOBAL_RE = /[\u4e00-\u9faf\u3005\u30f6]+/g;
 const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf\u3005\u30f6]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 const WAVE_FILES = ["bab-01-06.js", "bab-07-12.js", "bab-13-18.js"];
+const CANDO_TEST_FILES = [
+  "irodori-cando-tests-01-06.js",
+  "irodori-cando-tests-07-12.js",
+  "irodori-cando-tests-13-18.js"
+];
 
 const problems = [];
 const fail = (msg) => problems.push(msg);
@@ -194,15 +199,27 @@ for (let b = 1; b <= 18; b++) {
   const lifeTips = Array.isArray(d.lifeTips) ? d.lifeTips : [];
   const quiz = Array.isArray(d.quiz) ? d.quiz : [];
 
-  if (dialogs.length < 2) fail(`Bab ${b}: dialogs harus >= 2 (ditemukan ${dialogs.length})`);
+  if (dialogs.length < 6) fail(`Bab ${b}: dialogs harus >= 6 (ditemukan ${dialogs.length})`);
+  const babDialogLines = dialogs.reduce((acc, dlg) => acc + (Array.isArray(dlg && dlg.lines) ? dlg.lines.length : 0), 0);
+  if (babDialogLines < 26) fail(`Bab ${b}: total baris dialog harus >= 26 (ditemukan ${babDialogLines})`);
+  dialogs.forEach((dlg, di) => {
+    if (!dlg || typeof dlg.note !== "string" || !dlg.note.trim()) {
+      fail(`Bab ${b} dialog[${di}]: field 'note' wajib terisi`);
+    }
+  });
   const minPhrases = b === 10 ? 8 : 6;
   if (phrases.length < minPhrases) {
     fail(`Bab ${b}: phrases harus >= ${minPhrases} (ditemukan ${phrases.length})`);
   }
   if (grammarNotes.length < 2) fail(`Bab ${b}: grammarNotes harus >= 2 (ditemukan ${grammarNotes.length})`);
+  grammarNotes.forEach((gn, gi) => {
+    if (!gn || typeof gn.pitfall !== "string" || !gn.pitfall.trim()) {
+      fail(`Bab ${b} grammarNotes[${gi}]: field 'pitfall' wajib terisi`);
+    }
+  });
   if (realWorldCards.length < 1) fail(`Bab ${b}: realWorldCards harus >= 1 (ditemukan ${realWorldCards.length})`);
   if (lifeTips.length < 2) fail(`Bab ${b}: lifeTips harus >= 2 (ditemukan ${lifeTips.length})`);
-  if (quiz.length < 4) fail(`Bab ${b}: quiz harus >= 4 (ditemukan ${quiz.length})`);
+  if (quiz.length < 5) fail(`Bab ${b}: quiz harus >= 5 (ditemukan ${quiz.length})`);
 
   totals.dialogs += dialogs.length;
   dialogs.forEach((dlg) => {
@@ -238,6 +255,10 @@ for (let b = 1; b <= 18; b++) {
       checkPureKanaString(p, s);
     }
   });
+}
+
+if (totals.grammarNotes < 70) {
+  fail(`Total grammarNotes harus >= 70 (ditemukan ${totals.grammarNotes})`);
 }
 
 // Marker konten kunci Bab 16 & Bab 18
@@ -457,9 +478,261 @@ for (const modName of ["irodori-audio.js", "irodori-tools.js"]) {
       if (!api || typeof api.buildPhraseKanaBlocks !== "function") {
         fail("web/irodori/irodori-tools.js: fungsi buildPhraseKanaBlocks tidak diekspor pada MNN_IRODORI_TOOLS");
       }
+      if (api && typeof api.normalizeStore === "function") {
+        const norm = api.normalizeStore({ vocabMastered: ["v1-0-0", "v1-0-0", 123, ""] });
+        if (!Array.isArray(norm.vocabMastered) || norm.vocabMastered.length !== 1 || norm.vocabMastered[0] !== "v1-0-0") {
+          fail("web/irodori/irodori-tools.js: normalizeStore tidak men-dedupe vocabMastered dengan benar");
+        }
+      }
     } catch (err) {
       fail(`web/irodori/irodori-tools.js: gagal memuat modul (${err.message})`);
     }
+  }
+}
+
+/* =========================================================================
+ * 2e. Validasi Kosakata Buku (irodori-vocab.js)
+ * ========================================================================= */
+const vocabPath = join(dataDir, "irodori-vocab.js");
+const vocabStats = { lessons: 0, groups: 0, words: 0, statements: 0, wordItems: 0 };
+if (!existsSync(vocabPath)) {
+  fail("File web/irodori/data/irodori-vocab.js tidak ditemukan");
+} else {
+  const vocabSrc = readFileSync(vocabPath, "utf8");
+  const badVocabKanji = vocabSrc.match(KANJI_GLOBAL_RE);
+  if (badVocabKanji) {
+    fail(`web/irodori/data/irodori-vocab.js: ditemukan Kanji -> ${[...new Set(badVocabKanji)].join(", ")}`);
+  }
+  loadScriptIntoSandbox(vocabPath, sandbox);
+  const vocabMap = sandbox.window.MNN_IRODORI_A1_VOCAB || {};
+  for (let b = 1; b <= 18; b++) {
+    const groups = vocabMap[b] || vocabMap[String(b)];
+    if (!Array.isArray(groups) || groups.length === 0) {
+      fail(`irodori-vocab.js: Bab ${b} tidak ditemukan atau kosong`);
+      continue;
+    }
+    vocabStats.lessons += 1;
+    vocabStats.groups += groups.length;
+    const seenJp = new Set();
+    let lessonWords = 0;
+    groups.forEach((grp, gi) => {
+      if (!grp || typeof grp.group !== "string" || !grp.group.trim() || !Array.isArray(grp.items)) {
+        fail(`irodori-vocab.js: Bab ${b} grup[${gi}] struktur tidak valid`);
+        return;
+      }
+      grp.items.forEach((it, ii) => {
+        const label = `irodori-vocab.js: Bab ${b} grup[${gi}] item[${ii}]`;
+        if (!it || typeof it !== "object") {
+          fail(`${label} bukan objek`);
+          return;
+        }
+        lessonWords += 1;
+        vocabStats.words += 1;
+        for (const f of ["jp", "romaji", "id", "audio", "emoji"]) {
+          if (typeof it[f] !== "string" || !it[f].trim()) {
+            fail(`${label}: field '${f}' kosong atau hilang`);
+          }
+        }
+        if (it.kind !== "word" && it.kind !== "statement") {
+          fail(`${label}: field 'kind' wajib 'word' atau 'statement' (ditemukan ${JSON.stringify(it.kind)})`);
+        }
+        if (it.kind === "statement") vocabStats.statements += 1;
+        if (it.kind === "word") vocabStats.wordItems += 1;
+        if (typeof it.jp === "string" && it.jp.trim()) {
+          if (seenJp.has(it.jp.trim())) {
+            fail(`${label}: duplikat jp '${it.jp}' di Bab ${b}`);
+          }
+          seenJp.add(it.jp.trim());
+        }
+      });
+    });
+    if (lessonWords < 25) {
+      fail(`irodori-vocab.js: Bab ${b} harus >= 25 kata (ditemukan ${lessonWords})`);
+    }
+  }
+  if (vocabStats.words < 450) {
+    fail(`irodori-vocab.js: total kata harus >= 450 (ditemukan ${vocabStats.words})`);
+  }
+  walkStrings(vocabMap, "vocab", (p, s) => checkPureKanaString(p, s));
+}
+
+/* =========================================================================
+ * 2f. Validasi Bank Soal Uji Can-do (irodori-cando-tests-*.js)
+ * ========================================================================= */
+const candoTestStats = { candos: 0, items: 0, audioChoice: 0, readingChoice: 0, typeAnswer: 0 };
+{
+  let bankFound = 0;
+  for (const tf of CANDO_TEST_FILES) {
+    const fp = join(dataDir, tf);
+    if (!existsSync(fp)) {
+      fail(`File bank uji Can-do hilang: web/irodori/data/${tf}`);
+      continue;
+    }
+    bankFound += 1;
+    loadScriptIntoSandbox(fp, sandbox);
+  }
+  const testBank = sandbox.window.MNN_IRODORI_A1_CANDO_TESTS || {};
+  if (bankFound === CANDO_TEST_FILES.length) {
+    const candosByNo = new Map(candos.map((c) => [String(c.no), c]));
+    const seenItemIds = new Set();
+    for (let i = 1; i <= 79; i++) {
+      const no = String(i).padStart(2, "0");
+      const label = `bank uji Can-do ${no}`;
+      const test = testBank[no];
+      if (!test || typeof test !== "object") {
+        fail(`${label}: tidak ditemukan di MNN_IRODORI_A1_CANDO_TESTS`);
+        continue;
+      }
+      candoTestStats.candos += 1;
+      if (String(test.candoNo) !== no) {
+        fail(`${label}: candoNo tidak cocok (${JSON.stringify(test.candoNo)})`);
+      }
+      const candoMeta = candosByNo.get(no);
+      if (!candoMeta || Number(test.lesson) !== Number(candoMeta.lesson)) {
+        fail(`${label}: lesson tidak cocok dengan metadata (${test.lesson} vs ${candoMeta ? candoMeta.lesson : "?"})`);
+      }
+      const items = Array.isArray(test.items) ? test.items : [];
+      if (items.length < 2) {
+        fail(`${label}: minimal 2 item uji (ditemukan ${items.length})`);
+      }
+      items.forEach((it, ii) => {
+        const ilabel = `${label} item[${ii}]`;
+        if (!it || typeof it !== "object") {
+          fail(`${ilabel}: bukan objek`);
+          return;
+        }
+        candoTestStats.items += 1;
+        if (typeof it.id !== "string" || !it.id.trim()) {
+          fail(`${ilabel}: field 'id' kosong`);
+        } else if (seenItemIds.has(it.id)) {
+          fail(`${ilabel}: id duplikat '${it.id}'`);
+        } else {
+          seenItemIds.add(it.id);
+        }
+        for (const f of ["instruction", "explain"]) {
+          if (typeof it[f] !== "string" || !it[f].trim()) {
+            fail(`${ilabel}: field '${f}' kosong atau hilang`);
+          }
+        }
+        if (it.type === "audio-choice") {
+          candoTestStats.audioChoice += 1;
+          if (typeof it.scenario !== "string" || !it.scenario.trim()) {
+            fail(`${ilabel}: audio-choice wajib punya 'scenario'`);
+          }
+          if (typeof it.audio !== "string" || !it.audio.trim()) {
+            fail(`${ilabel}: audio-choice wajib punya 'audio'`);
+          } else {
+            checkPureKanaString(`${ilabel}.audio`, it.audio);
+          }
+        } else if (it.type === "reading-choice") {
+          candoTestStats.readingChoice += 1;
+          if (typeof it.materialTitle !== "string" || !it.materialTitle.trim()) {
+            fail(`${ilabel}: reading-choice wajib punya 'materialTitle'`);
+          }
+          const lines = Array.isArray(it.materialLines) ? it.materialLines : [];
+          if (lines.length < 1) {
+            fail(`${ilabel}: reading-choice wajib punya >= 1 'materialLines'`);
+          }
+          lines.forEach((ln, li) => {
+            const llabel = `${ilabel}.materialLines[${li}]`;
+            if (!ln || typeof ln !== "object") {
+              fail(`${llabel}: bukan objek`);
+              return;
+            }
+            for (const f of ["jp", "romaji", "id"]) {
+              if (typeof ln[f] !== "string" || !ln[f].trim()) {
+                fail(`${llabel}: field '${f}' kosong atau hilang`);
+              }
+            }
+            if (typeof ln.jp === "string") {
+              checkScopedKanjiString(`${llabel}.jp`, ln.jp);
+            }
+          });
+          if (typeof it.question !== "string" || !it.question.trim()) {
+            fail(`${ilabel}: reading-choice wajib punya 'question'`);
+          }
+        } else if (it.type === "type-answer") {
+          candoTestStats.typeAnswer += 1;
+          for (const f of ["scenario", "prompt", "answer", "answerRomaji"]) {
+            if (typeof it[f] !== "string" || !it[f].trim()) {
+              fail(`${ilabel}: type-answer wajib punya '${f}'`);
+            }
+          }
+          if (typeof it.answer === "string") checkPureKanaString(`${ilabel}.answer`, it.answer);
+          const accepted = Array.isArray(it.accepted) ? it.accepted : [];
+          if (accepted.length < 2) {
+            fail(`${ilabel}: type-answer wajib punya >= 2 'accepted' (ditemukan ${accepted.length})`);
+          }
+          accepted.forEach((acc, ai) => {
+            if (typeof acc !== "string" || !acc.trim()) {
+              fail(`${ilabel}.accepted[${ai}]: kosong`);
+            } else {
+              checkPureKanaString(`${ilabel}.accepted[${ai}]`, acc);
+            }
+          });
+        } else {
+          fail(`${ilabel}: type tidak dikenal (${JSON.stringify(it.type)})`);
+        }
+
+        if (it.type === "audio-choice" || it.type === "reading-choice") {
+          const opts = Array.isArray(it.options) ? it.options : [];
+          const optRomajis = Array.isArray(it.optionRomajis) ? it.optionRomajis : [];
+          if (opts.length !== 4) fail(`${ilabel}: options harus 4 (ditemukan ${opts.length})`);
+          if (optRomajis.length !== 4) fail(`${ilabel}: optionRomajis harus 4 (ditemukan ${optRomajis.length})`);
+          if (!Number.isInteger(it.answer) || it.answer < 0 || it.answer > 3) {
+            fail(`${ilabel}: answer harus integer 0..3`);
+          }
+          opts.forEach((opt, oi) => {
+            if (typeof opt !== "string" || !opt.trim()) {
+              fail(`${ilabel}.options[${oi}]: kosong`);
+            } else {
+              checkPureKanaString(`${ilabel}.options[${oi}]`, opt);
+            }
+          });
+          optRomajis.forEach((rom, ri) => {
+            if (typeof rom !== "string") {
+              fail(`${ilabel}.optionRomajis[${ri}]: harus string`);
+            } else {
+              checkPureKanaString(`${ilabel}.optionRomajis[${ri}]`, rom);
+            }
+          });
+        }
+
+        // Cek semua string lain bebas Kanji & kurung siku (kecuali materialLines[].jp).
+        const visitField = (val, path) => {
+          if (typeof val === "string") {
+            if (path.endsWith(".instruction") || path.endsWith(".scenario") || path.endsWith(".prompt") ||
+                path.endsWith(".question") || path.endsWith(".explain") || path.endsWith(".materialTitle") ||
+                path.includes(".options[") || path.includes(".optionRomajis[") || path.endsWith(".answerRomaji") ||
+                path.includes(".accepted[") || path.endsWith(".id") || path.includes(".materialLines[") ||
+                path.endsWith(".romaji") || path.endsWith(".jp")) {
+              if (path.includes(".materialLines[") && path.endsWith(".jp")) {
+                // sudah divalidasi scoped di atas; pastikan tetap tidak ada kurung siku liar
+                checkScopedKanjiString(path, val);
+              } else {
+                checkPureKanaString(path, val);
+              }
+            }
+          } else if (Array.isArray(val)) {
+            val.forEach((v, idx) => visitField(v, `${path}[${idx}]`));
+          } else if (val && typeof val === "object") {
+            for (const [k, v] of Object.entries(val)) visitField(v, `${path}.${k}`);
+          }
+        };
+        for (const [k, v] of Object.entries(it)) visitField(v, `${ilabel}.${k}`);
+        // materialLines[].romaji/id juga sudah dicek pure di loop fields? pastikan:
+        if (Array.isArray(it.materialLines)) {
+          it.materialLines.forEach((ln, li) => {
+            if (ln && typeof ln === "object") {
+              if (typeof ln.romaji === "string") checkPureKanaString(`${ilabel}.materialLines[${li}].romaji`, ln.romaji);
+              if (typeof ln.id === "string") checkPureKanaString(`${ilabel}.materialLines[${li}].id`, ln.id);
+            }
+          });
+        }
+      });
+    }
+  } else if (bankFound === 0) {
+    // error file hilang sudah dicatat di atas
   }
 }
 
@@ -496,6 +769,8 @@ if (!existsSync(swPath)) {
     fail("web/shared-core.js: ASSET_VERSION tidak ditemukan");
   } else if (cacheVerMatch[1] !== assetVerMatch[1]) {
     fail(`Versi tidak sinkron: sw.js CACHE_VERSION (${cacheVerMatch[1]}) !== shared-core.js ASSET_VERSION (${assetVerMatch[1]})`);
+  } else if (cacheVerMatch[1] !== "20261222-v74") {
+    fail(`Versi harus 20261222-v74 (ditemukan ${cacheVerMatch[1]})`);
   }
 
   const requiredPrecache = [
@@ -510,9 +785,13 @@ if (!existsSync(swPath)) {
     "./irodori/data/irodori-meta.js",
     "./irodori/data/irodori-pocket.js",
     "./irodori/data/irodori-emoji.js",
+    "./irodori/data/irodori-vocab.js",
     "./irodori/data/bab-01-06.js",
     "./irodori/data/bab-07-12.js",
-    "./irodori/data/bab-13-18.js"
+    "./irodori/data/bab-13-18.js",
+    "./irodori/data/irodori-cando-tests-01-06.js",
+    "./irodori/data/irodori-cando-tests-07-12.js",
+    "./irodori/data/irodori-cando-tests-13-18.js"
   ];
   for (const entry of requiredPrecache) {
     const escaped = entry.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -532,10 +811,12 @@ console.log(`Bab            : ${totals.lessons}/${lessonsMeta.length}`);
 console.log(`Can-do         : ${candos.length}`);
 console.log(`Dialog         : ${totals.dialogs} (${totals.dialogLines} baris)`);
 console.log(`Frasa Kunci    : ${totals.phrases} (emoji: ${emojiCovered}/${emojiExpected})`);
+console.log(`Kosakata Buku  : ${vocabStats.words} butir (${vocabStats.lessons}/18 bab, ${vocabStats.groups} grup — ${vocabStats.wordItems} kata, ${vocabStats.statements} ungkapan)`);
 console.log(`Bunpou Note    : ${totals.grammarNotes}`);
 console.log(`Real-World Card: ${totals.realWorldCards} (keepKanji: ${totals.keepKanjiCards})`);
 console.log(`Seikatsu TIPS  : ${totals.lifeTips}`);
 console.log(`Kuis Skenario  : ${totals.quiz}`);
+console.log(`Uji Can-do     : ${candoTestStats.items} soal untuk ${candoTestStats.candos}/79 Can-do (${candoTestStats.audioChoice} dengar, ${candoTestStats.readingChoice} baca, ${candoTestStats.typeAnswer} output)`);
 console.log(`Pocket Darurat : ${pocketCounts.emergency}`);
 console.log(`Pocket Hitungan: ${pocketCounts.counterGroups} grup (${pocketCounts.counterItems} item)`);
 console.log(`Pocket Rambu   : ${pocketCounts.signs} (keepKanji: ${pocketCounts.signs})`);

@@ -12,7 +12,11 @@
   const EXPECTED_STORE_KEYS = [
     "candoDone",
     "candoLevels",
+    "candoVerified",
+    "candoTestLog",
+    "achievements",
     "cardMastered",
+    "vocabMastered",
     "quizScores",
     "drillBest",
     "wrongQuizIds",
@@ -31,6 +35,35 @@
     "emojiSize",
     "autoAudio"
   ];
+  const MAX_CANDO_LOG = 200;
+  const CANDO_ACHIEVEMENTS = [
+    { id: "klaim-pertama", icon: "☆", title: "Klaim Pertama", desc: "Pertama kali menandai satu Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "klaim-10", icon: "✍️", title: "10 Can-do Mandiri", desc: "Menandai 10 Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "klaim-semua", icon: "🏅", title: "Semua Can-do Mandiri", desc: "Menandai seluruh 79 Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "teruji-pertama", icon: "✅", title: "Lulus Uji Pertama", desc: "Lulus Uji Can-do pertamamu tanpa hint." },
+    { id: "teruji-5", icon: "🧪", title: "Teruji 5 Can-do", desc: "5 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-10", icon: "🔬", title: "Teruji 10 Can-do", desc: "10 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-25", icon: "🎯", title: "Teruji 25 Can-do", desc: "25 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-50", icon: "🚀", title: "Teruji 50 Can-do", desc: "50 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-79", icon: "👑", title: "Teruji 79 Can-do", desc: "Seluruh 79 Can-do sudah berstatus ✅ Teruji." },
+    { id: "gelombang-1", icon: "🌊", title: "Gelombang 1 Teruji", desc: "Semua Can-do Bab 1–6 (01–25) lulus uji." },
+    { id: "gelombang-2", icon: "🌊", title: "Gelombang 2 Teruji", desc: "Semua Can-do Bab 7–12 (26–51) lulus uji." },
+    { id: "gelombang-3", icon: "🌊", title: "Gelombang 3 Teruji", desc: "Semua Can-do Bab 13–18 (52–79) lulus uji." },
+    { id: "comeback", icon: "💪", title: "Bangkit Kembali", desc: "Lulus uji sebuah Can-do setelah sebelumnya gagal di Can-do yang sama." },
+    { id: "uji-ulang", icon: "🔁", title: "Tuntas Ulang", desc: "Lulus uji untuk kedua kalinya pada Can-do yang sama." },
+    { id: "kuis-pertama", icon: "🎯", title: "Kuis Bab Pertama", desc: "Menyelesaikan Kuis pada 1 Bab." },
+    { id: "kuis-9-bab", icon: "📘", title: "Separuh Kuis Bab", desc: "Menyelesaikan Kuis pada 9 Bab berbeda." },
+    { id: "kuis-semua-bab", icon: "🏆", title: "Semua Kuis Bab", desc: "Menyelesaikan Kuis pada seluruh 18 Bab." },
+    { id: "kuis-sempurna", icon: "💯", title: "Kuis Bab Sempurna", desc: "Meraih skor 100% pada salah satu Kuis Bab." },
+    { id: "gabungan-pertama", icon: "🧩", title: "Kuis Gabungan Pertama", desc: "Menyelesaikan 1 sesi Kuis Skenario Gabungan." },
+    { id: "gabungan-lulus", icon: "🔥", title: "Skenario Mantap (80%+)", desc: "Meraih skor minimal 80% pada Kuis Skenario Gabungan." },
+    { id: "gabungan-sempurna", icon: "🌟", title: "Kuis Gabungan Sempurna", desc: "Meraih skor 100% pada Kuis Skenario Gabungan." },
+    { id: "drill-pertama", icon: "🎧", title: "Latihan Ketik Pertama", desc: "Menyelesaikan 1 sesi Latihan Ketik Kana." },
+    { id: "drill-lulus", icon: "⌨️", title: "Ketik Kana Mantap (80%+)", desc: "Meraih skor minimal 80% pada Latihan Ketik Kana." },
+    { id: "drill-sempurna", icon: "💎", title: "Ketik Kana Sempurna", desc: "Meraih skor 100% pada Latihan Ketik Kana." },
+    { id: "drill-semua-wave", icon: "🗺️", title: "3 Gelombang Ketik", desc: "Menyelesaikan Latihan Ketik Kana di semua gelombang (Bab 1–6, 7–12, 13–18)." }
+  ];
+  const QUIZ_HUB_SCORE_KEYS = ["wave-1", "wave-2", "wave-3", "all-10", "all-20", "wrong"];
 
   const PHRASE_PUNCT_RE = /[\s。、．，！？!?「」『』（）()・…〜～—\-'\"‘’“”,.:;/\\~]+/g;
   const PHRASE_SMALL_KANA_RE = /[ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ]/;
@@ -114,6 +147,82 @@
       const k = keys[i];
       const count = toNonNegInt(raw[k]);
       if (count > 0) out[k] = count;
+    }
+    return out;
+  }
+
+  function toEpochMs(val) {
+    if (typeof val === "number" && Number.isFinite(val) && val > 0) return Math.floor(val);
+    if (typeof val === "string" && val.trim()) {
+      const n = Number(val);
+      if (Number.isFinite(n) && n > 0) return Math.floor(n);
+      const parsed = Date.parse(val);
+      if (Number.isFinite(parsed) && parsed > 0) return Math.floor(parsed);
+    }
+    return 0;
+  }
+
+  function normalizeCandoVerified(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    const keys = Object.keys(raw);
+    for (let i = 0; i < keys.length; i++) {
+      const key = String(keys[i]).trim();
+      if (!key) continue;
+      const val = raw[keys[i]];
+      if (val === true) {
+        out[key] = { at: 0, score: "" };
+        continue;
+      }
+      if (!isPlainObject(val)) continue;
+      const at = toEpochMs(val.at);
+      let score = "";
+      if (typeof val.score === "string") score = val.score.trim();
+      else if (val.score !== undefined && val.score !== null && Number.isFinite(Number(val.score))) score = String(val.score);
+      if (!at && !score) continue;
+      out[key] = { at, score };
+    }
+    return out;
+  }
+
+  function normalizeCandoLogEntry(entry) {
+    if (!isPlainObject(entry)) return null;
+    const type = typeof entry.type === "string" ? entry.type.trim() : "";
+    if (!type) return null;
+    const at = toEpochMs(entry.at);
+    const out = { at, type };
+    const noRaw = entry.candoNo;
+    const no = typeof noRaw === "string" || typeof noRaw === "number" ? String(noRaw).trim() : "";
+    if (no) out.candoNo = no;
+    out.label = typeof entry.label === "string" ? entry.label.trim() : "";
+    if (typeof entry.detail === "string" && entry.detail.trim()) out.detail = entry.detail.trim();
+    return out;
+  }
+
+  function normalizeCandoLog(raw) {
+    const out = [];
+    if (!Array.isArray(raw)) return out;
+    for (let i = 0; i < raw.length && out.length < MAX_CANDO_LOG; i++) {
+      const entry = normalizeCandoLogEntry(raw[i]);
+      if (entry) out.push(entry);
+    }
+    return out;
+  }
+
+  function normalizeAchievements(raw) {
+    const out = {};
+    if (!isPlainObject(raw)) return out;
+    const keys = Object.keys(raw);
+    for (let i = 0; i < keys.length; i++) {
+      const key = String(keys[i]).trim();
+      if (!key) continue;
+      const val = raw[keys[i]];
+      if (val === true) {
+        out[key] = 0;
+        continue;
+      }
+      const at = toEpochMs(val);
+      if (at > 0) out[key] = at;
     }
     return out;
   }
@@ -219,7 +328,11 @@
     return {
       candoDone,
       candoLevels,
+      candoVerified: normalizeCandoVerified(src.candoVerified),
+      candoTestLog: normalizeCandoLog(src.candoTestLog),
+      achievements: normalizeAchievements(src.achievements),
       cardMastered: dedupeStrings(src.cardMastered),
+      vocabMastered: dedupeStrings(src.vocabMastered),
       quizScores: cloneScoreMap(src.quizScores),
       drillBest: cloneScoreMap(src.drillBest),
       wrongQuizIds: dedupeStrings(src.wrongQuizIds),
@@ -280,6 +393,277 @@
     }
 
     return clamped;
+  }
+
+  function getCandoVerified(store, no) {
+    if (!isPlainObject(store) || !isPlainObject(store.candoVerified)) return null;
+    const key = String(no == null ? "" : no).trim();
+    if (!key) return null;
+    const val = store.candoVerified[key];
+    if (!isPlainObject(val)) return null;
+    return {
+      at: toEpochMs(val.at),
+      score: typeof val.score === "string" ? val.score : ""
+    };
+  }
+
+  function setCandoVerified(store, no, info) {
+    if (!isPlainObject(store)) return null;
+    const key = String(no == null ? "" : no).trim();
+    if (!key) return null;
+    let at = 0;
+    let score = "";
+    if (isPlainObject(info)) {
+      at = toEpochMs(info.at);
+      if (typeof info.score === "string") score = info.score.trim();
+      else if (info.score !== undefined && info.score !== null && Number.isFinite(Number(info.score))) score = String(info.score);
+    } else if (typeof info === "string") {
+      score = info.trim();
+    } else if (typeof info === "number") {
+      at = toEpochMs(info);
+    }
+    if (!at) at = Date.now();
+    if (!isPlainObject(store.candoVerified)) store.candoVerified = {};
+    store.candoVerified[key] = { at, score };
+    return { at, score };
+  }
+
+  function resetCandoVerified(store, no) {
+    if (!isPlainObject(store) || !isPlainObject(store.candoVerified)) return false;
+    const key = String(no == null ? "" : no).trim();
+    if (!key || !Object.prototype.hasOwnProperty.call(store.candoVerified, key)) return false;
+    delete store.candoVerified[key];
+    return true;
+  }
+
+  function resetLessonVerified(store, lessonNo, meta) {
+    if (!isPlainObject(store) || !isPlainObject(store.candoVerified)) return 0;
+    const num = Number(lessonNo);
+    if (!Number.isFinite(num)) return 0;
+    const ids = new Set();
+    const metaObj = isPlainObject(meta) ? meta : {};
+    if (Array.isArray(metaObj.lessons)) {
+      for (let i = 0; i < metaObj.lessons.length; i++) {
+        const l = metaObj.lessons[i];
+        if (!isPlainObject(l) || Number(l.num) !== num || !Array.isArray(l.candoIds)) continue;
+        for (let j = 0; j < l.candoIds.length; j++) {
+          const id = String(l.candoIds[j] == null ? "" : l.candoIds[j]).trim();
+          if (id) ids.add(id);
+        }
+      }
+    }
+    if (Array.isArray(metaObj.candos)) {
+      for (let i = 0; i < metaObj.candos.length; i++) {
+        const c = metaObj.candos[i];
+        if (!isPlainObject(c) || Number(c.lesson) !== num) continue;
+        const id = String(c.no == null ? "" : c.no).trim();
+        if (id) ids.add(id);
+      }
+    }
+    let removed = 0;
+    ids.forEach(function (key) {
+      if (Object.prototype.hasOwnProperty.call(store.candoVerified, key)) {
+        delete store.candoVerified[key];
+        removed += 1;
+      }
+    });
+    return removed;
+  }
+
+  function resetAllVerified(store) {
+    if (!isPlainObject(store)) return 0;
+    const count = isPlainObject(store.candoVerified) ? Object.keys(store.candoVerified).length : 0;
+    store.candoVerified = {};
+    return count;
+  }
+
+  function appendCandoLog(store, evt) {
+    if (!isPlainObject(store)) return null;
+    const src = isPlainObject(evt) ? { ...evt } : {};
+    if (!toEpochMs(src.at)) src.at = Date.now();
+    const entry = normalizeCandoLogEntry(src);
+    if (!entry) return null;
+    if (!Array.isArray(store.candoTestLog)) store.candoTestLog = [];
+    store.candoTestLog.unshift(entry);
+    if (store.candoTestLog.length > MAX_CANDO_LOG) {
+      store.candoTestLog = store.candoTestLog.slice(0, MAX_CANDO_LOG);
+    }
+    return entry;
+  }
+
+  function isCandoWaveVerified(metaCandos, from, to, verifiedMap) {
+    const keys = [];
+    const list = Array.isArray(metaCandos) ? metaCandos : [];
+    for (let i = 0; i < list.length; i++) {
+      const c = list[i];
+      if (!isPlainObject(c)) continue;
+      const noStr = String(c.no == null ? "" : c.no).trim();
+      const n = Number(noStr);
+      if (Number.isFinite(n) && n >= from && n <= to) keys.push(noStr);
+    }
+    if (keys.length < to - from + 1) {
+      for (let n = from; n <= to; n++) {
+        const padded = n < 10 ? "0" + n : String(n);
+        if (keys.indexOf(padded) < 0) keys.push(padded);
+      }
+    }
+    if (keys.length < to - from + 1) return false;
+    for (let i = 0; i < keys.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(verifiedMap, keys[i])) return false;
+    }
+    return true;
+  }
+
+  function evaluateCandoAchievements(store, meta) {
+    if (!isPlainObject(store)) return [];
+    if (!isPlainObject(store.achievements)) store.achievements = {};
+    if (!isPlainObject(store.candoVerified)) store.candoVerified = {};
+    const metaObj = isPlainObject(meta) ? meta : {};
+    const metaCandos = Array.isArray(metaObj.candos) ? metaObj.candos.filter(isPlainObject) : [];
+
+    const verifiedMap = {};
+    if (metaCandos.length > 0) {
+      for (let i = 0; i < metaCandos.length; i++) {
+        const key = String(metaCandos[i].no == null ? "" : metaCandos[i].no).trim();
+        if (key && isPlainObject(store.candoVerified[key])) verifiedMap[key] = true;
+      }
+    } else {
+      Object.keys(store.candoVerified).forEach(function (k) {
+        if (isPlainObject(store.candoVerified[k])) verifiedMap[k] = true;
+      });
+    }
+    const verifiedCount = Object.keys(verifiedMap).length;
+
+    let claimedCount = 0;
+    const levels = isPlainObject(store.candoLevels) ? store.candoLevels : {};
+    if (metaCandos.length > 0) {
+      for (let i = 0; i < metaCandos.length; i++) {
+        const key = String(metaCandos[i].no == null ? "" : metaCandos[i].no).trim();
+        if (key && clampCandoLevel(levels[key]) >= 3) claimedCount += 1;
+      }
+    } else {
+      Object.keys(levels).forEach(function (k) {
+        if (clampCandoLevel(levels[k]) >= 3) claimedCount += 1;
+      });
+    }
+    const totalCandos = metaCandos.length > 0 ? metaCandos.length : 79;
+
+    let cameBack = false;
+    let repeatedPass = false;
+    if (Array.isArray(store.candoTestLog)) {
+      const failedSet = new Set();
+      const passCounts = {};
+      for (let i = store.candoTestLog.length - 1; i >= 0; i--) {
+        const ev = store.candoTestLog[i];
+        if (!isPlainObject(ev)) continue;
+        const no = typeof ev.candoNo === "string" ? ev.candoNo : "";
+        if (ev.type === "test_fail" && no) {
+          failedSet.add(no);
+        } else if (ev.type === "test_pass" && no) {
+          if (failedSet.has(no)) cameBack = true;
+          passCounts[no] = (passCounts[no] || 0) + 1;
+          if (passCounts[no] >= 2) repeatedPass = true;
+        }
+      }
+    }
+
+    const unlocked = [];
+    const now = Date.now();
+    const unlockIf = function (id, condition) {
+      if (!condition) return;
+      if (Object.prototype.hasOwnProperty.call(store.achievements, id)) return;
+      let def = null;
+      for (let i = 0; i < CANDO_ACHIEVEMENTS.length; i++) {
+        if (CANDO_ACHIEVEMENTS[i].id === id) {
+          def = CANDO_ACHIEVEMENTS[i];
+          break;
+        }
+      }
+      if (!def) return;
+      store.achievements[id] = now;
+      appendCandoLog(store, {
+        at: now,
+        type: "achievement",
+        label: "Pencapaian terbuka: " + def.title,
+        detail: def.desc
+      });
+      unlocked.push({ ...def });
+    };
+
+    unlockIf("klaim-pertama", claimedCount >= 1);
+    unlockIf("klaim-10", claimedCount >= 10);
+    unlockIf("klaim-semua", claimedCount >= totalCandos);
+    unlockIf("teruji-pertama", verifiedCount >= 1);
+    unlockIf("teruji-5", verifiedCount >= 5);
+    unlockIf("teruji-10", verifiedCount >= 10);
+    unlockIf("teruji-25", verifiedCount >= 25);
+    unlockIf("teruji-50", verifiedCount >= 50);
+    unlockIf("teruji-79", verifiedCount >= 79);
+    unlockIf("gelombang-1", isCandoWaveVerified(metaCandos, 1, 25, verifiedMap));
+    unlockIf("gelombang-2", isCandoWaveVerified(metaCandos, 26, 51, verifiedMap));
+    unlockIf("gelombang-3", isCandoWaveVerified(metaCandos, 52, 79, verifiedMap));
+    let lessonQuizCount = 0;
+    let lessonQuizPerfect = false;
+    let hubQuizCount = 0;
+    let hubQuizPass80 = false;
+    let hubQuizPerfect = false;
+    const totalLessons = Array.isArray(metaObj.lessons) && metaObj.lessons.length > 0 ? metaObj.lessons.length : 18;
+    const scores = isPlainObject(store.quizScores) ? store.quizScores : {};
+    Object.keys(scores).forEach(function (k) {
+      const entry = scores[k];
+      if (!isPlainObject(entry)) return;
+      const pct = Number(entry.bestPct);
+      const total = Number(entry.total);
+      const hasScore = Number.isFinite(pct) || (Number.isFinite(total) && total > 0);
+      if (!hasScore) return;
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      if (/^\d+$/.test(k)) {
+        const babNum = Number(k);
+        if (babNum >= 1 && babNum <= totalLessons) {
+          lessonQuizCount += 1;
+          if (safePct >= 100) lessonQuizPerfect = true;
+        }
+      } else if (QUIZ_HUB_SCORE_KEYS.indexOf(k) >= 0) {
+        hubQuizCount += 1;
+        if (safePct >= 80) hubQuizPass80 = true;
+        if (safePct >= 100) hubQuizPerfect = true;
+      }
+    });
+
+    unlockIf("comeback", cameBack);
+    unlockIf("uji-ulang", repeatedPass);
+    unlockIf("kuis-pertama", lessonQuizCount >= 1);
+    unlockIf("kuis-9-bab", lessonQuizCount >= Math.ceil(totalLessons / 2));
+    unlockIf("kuis-semua-bab", lessonQuizCount >= totalLessons);
+    unlockIf("kuis-sempurna", lessonQuizPerfect);
+    let drillSessionCount = 0;
+    let drillPass80 = false;
+    let drillPerfect = false;
+    const drillWaves = new Set();
+    const drills = isPlainObject(store.drillBest) ? store.drillBest : {};
+    Object.keys(drills).forEach(function (k) {
+      const entry = drills[k];
+      if (!isPlainObject(entry)) return;
+      const pct = Number(entry.bestPct);
+      const total = Number(entry.total);
+      if (!Number.isFinite(pct) && !(Number.isFinite(total) && total > 0)) return;
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      drillSessionCount += 1;
+      if (safePct >= 80) drillPass80 = true;
+      if (safePct >= 100) drillPerfect = true;
+      if (/^wave-1-/.test(k)) drillWaves.add(1);
+      else if (/^wave-2-/.test(k)) drillWaves.add(2);
+      else if (/^wave-3-/.test(k)) drillWaves.add(3);
+    });
+
+    unlockIf("gabungan-pertama", hubQuizCount >= 1);
+    unlockIf("gabungan-lulus", hubQuizPass80);
+    unlockIf("gabungan-sempurna", hubQuizPerfect);
+    unlockIf("drill-pertama", drillSessionCount >= 1);
+    unlockIf("drill-lulus", drillPass80);
+    unlockIf("drill-sempurna", drillPerfect);
+    unlockIf("drill-semua-wave", drillWaves.size >= 3);
+    return unlocked;
   }
 
   function prepareQuizQuestion(q) {
@@ -404,12 +788,15 @@
     return clean;
   }
 
-  function summarizeStats(store, meta, lessonsData) {
+  function summarizeStats(store, meta, lessonsData, vocabData) {
     const norm = normalizeStore(store);
     const metaObj = isPlainObject(meta) ? meta : {};
     const candos = Array.isArray(metaObj.candos) ? metaObj.candos : [];
     const lessons = Array.isArray(metaObj.lessons) ? metaObj.lessons : [];
     const lessonsMap = isPlainObject(lessonsData) ? lessonsData : {};
+    const vocabMap = isPlainObject(vocabData)
+      ? vocabData
+      : (root && isPlainObject(root.MNN_IRODORI_A1_VOCAB) ? root.MNN_IRODORI_A1_VOCAB : {});
 
     let lvl0 = 0;
     let lvl1 = 0;
@@ -425,6 +812,16 @@
     }
     const candoTotal = candos.length;
     const pctDone = candoTotal > 0 ? Math.round((lvl3 / candoTotal) * 100) : 0;
+    let verifiedCount = 0;
+    if (candoTotal > 0) {
+      for (let i = 0; i < candos.length; i++) {
+        const c = candos[i];
+        if (c && getCandoVerified(norm, c.no)) verifiedCount += 1;
+      }
+    } else {
+      verifiedCount = Object.keys(norm.candoVerified).length;
+    }
+    const pctVerified = candoTotal > 0 ? Math.round((verifiedCount / candoTotal) * 100) : 0;
 
     let totalPhrases = 0;
     const seenLessonNums = new Set();
@@ -444,6 +841,19 @@
       const data = lessonsMap[dataKeys[i]];
       if (data && Array.isArray(data.phrases)) {
         totalPhrases += data.phrases.length;
+      }
+    }
+
+    let totalVocab = 0;
+    const vocabKeys = Object.keys(vocabMap);
+    for (let i = 0; i < vocabKeys.length; i++) {
+      const groups = vocabMap[vocabKeys[i]];
+      if (!Array.isArray(groups)) continue;
+      for (let g = 0; g < groups.length; g++) {
+        const grp = groups[g];
+        if (grp && Array.isArray(grp.items)) {
+          totalVocab += grp.items.length;
+        }
       }
     }
 
@@ -530,11 +940,17 @@
         lvl2,
         lvl1,
         lvl0,
-        pctDone
+        pctDone,
+        verified: verifiedCount,
+        pctVerified
       },
       phrases: {
         mastered: norm.cardMastered.length,
         total: totalPhrases
+      },
+      vocab: {
+        mastered: norm.vocabMastered.length,
+        total: totalVocab
       },
       wrong: {
         quiz: norm.wrongQuizIds.length,
@@ -763,9 +1179,19 @@
 
   root.MNN_IRODORI_TOOLS = {
     STORAGE_KEY,
+    EXPECTED_STORE_KEYS,
+    CANDO_ACHIEVEMENTS,
+    MAX_CANDO_LOG,
     normalizeStore,
     getCandoLevel,
     setCandoLevel,
+    getCandoVerified,
+    setCandoVerified,
+    resetCandoVerified,
+    resetLessonVerified,
+    resetAllVerified,
+    appendCandoLog,
+    evaluateCandoAchievements,
     prepareQuizQuestion,
     orderLeastSeen,
     recordAttempt,

@@ -8,7 +8,7 @@
 
   const STORAGE_KEY = "mnn_irodori_a1_v1";
   const STORAGE_THEME = "mnn_theme_mode_v1";
-  const VALID_TABS = ["cando", "dialog", "cards", "grammar", "tips", "quiz"];
+  const VALID_TABS = ["cando", "vocab", "dialog", "cards", "grammar", "tips", "quiz"];
   const VALID_POCKET_TABS = ["emergency", "numbers", "signs", "tasks"];
 
   const QUIZ_HUB_MODES = [
@@ -22,6 +22,7 @@
 
   const TAB_META = [
     { id: "cando", label: "✅ Can-do" },
+    { id: "vocab", label: "📚 ことば" },
     { id: "dialog", label: "💬 Dialog & Frasa" },
     { id: "cards", label: "🪪 Kartu Situasi" },
     { id: "grammar", label: "📘 ぶんぽうノート" },
@@ -49,6 +50,7 @@
   const EMOJI = window.MNN_IRODORI_A1_EMOJI || null;
   const META = window.MNN_IRODORI_A1_META || { topics: [], lessons: [], candos: [] };
   const LESSONS_DATA = window.MNN_IRODORI_A1_LESSONS || {};
+  const VOCAB_DATA = window.MNN_IRODORI_A1_VOCAB || {};
   const POCKET = window.MNN_IRODORI_A1_POCKET || {
     emergencyPhrases: [],
     numbersAndCounters: [],
@@ -66,6 +68,107 @@
   (META.topics || []).forEach((t) => topicById.set(String(t.id), t));
 
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf\u3005\u30f6]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
+  const MAX_CANDO_LOG_FALLBACK = 200;
+  const FALLBACK_CANDO_ACHIEVEMENTS = [
+    { id: "klaim-pertama", icon: "☆", title: "Klaim Pertama", desc: "Pertama kali menandai satu Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "klaim-10", icon: "✍️", title: "10 Can-do Mandiri", desc: "Menandai 10 Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "klaim-semua", icon: "🏅", title: "Semua Can-do Mandiri", desc: "Menandai seluruh 79 Can-do sebagai ☆☆☆ Mandiri." },
+    { id: "teruji-pertama", icon: "✅", title: "Lulus Uji Pertama", desc: "Lulus Uji Can-do pertamamu tanpa hint." },
+    { id: "teruji-5", icon: "🧪", title: "Teruji 5 Can-do", desc: "5 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-10", icon: "🔬", title: "Teruji 10 Can-do", desc: "10 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-25", icon: "🎯", title: "Teruji 25 Can-do", desc: "25 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-50", icon: "🚀", title: "Teruji 50 Can-do", desc: "50 Can-do sudah berstatus ✅ Teruji." },
+    { id: "teruji-79", icon: "👑", title: "Teruji 79 Can-do", desc: "Seluruh 79 Can-do sudah berstatus ✅ Teruji." },
+    { id: "gelombang-1", icon: "🌊", title: "Gelombang 1 Teruji", desc: "Semua Can-do Bab 1–6 (01–25) lulus uji." },
+    { id: "gelombang-2", icon: "🌊", title: "Gelombang 2 Teruji", desc: "Semua Can-do Bab 7–12 (26–51) lulus uji." },
+    { id: "gelombang-3", icon: "🌊", title: "Gelombang 3 Teruji", desc: "Semua Can-do Bab 13–18 (52–79) lulus uji." },
+    { id: "comeback", icon: "💪", title: "Bangkit Kembali", desc: "Lulus uji sebuah Can-do setelah sebelumnya gagal di Can-do yang sama." },
+    { id: "uji-ulang", icon: "🔁", title: "Tuntas Ulang", desc: "Lulus uji untuk kedua kalinya pada Can-do yang sama." },
+    { id: "kuis-pertama", icon: "🎯", title: "Kuis Bab Pertama", desc: "Menyelesaikan Kuis pada 1 Bab." },
+    { id: "kuis-9-bab", icon: "📘", title: "Separuh Kuis Bab", desc: "Menyelesaikan Kuis pada 9 Bab berbeda." },
+    { id: "kuis-semua-bab", icon: "🏆", title: "Semua Kuis Bab", desc: "Menyelesaikan Kuis pada seluruh 18 Bab." },
+    { id: "kuis-sempurna", icon: "💯", title: "Kuis Bab Sempurna", desc: "Meraih skor 100% pada salah satu Kuis Bab." },
+    { id: "gabungan-pertama", icon: "🧩", title: "Kuis Gabungan Pertama", desc: "Menyelesaikan 1 sesi Kuis Skenario Gabungan." },
+    { id: "gabungan-lulus", icon: "🔥", title: "Skenario Mantap (80%+)", desc: "Meraih skor minimal 80% pada Kuis Skenario Gabungan." },
+    { id: "gabungan-sempurna", icon: "🌟", title: "Kuis Gabungan Sempurna", desc: "Meraih skor 100% pada Kuis Skenario Gabungan." },
+    { id: "drill-pertama", icon: "🎧", title: "Latihan Ketik Pertama", desc: "Menyelesaikan 1 sesi Latihan Ketik Kana." },
+    { id: "drill-lulus", icon: "⌨️", title: "Ketik Kana Mantap (80%+)", desc: "Meraih skor minimal 80% pada Latihan Ketik Kana." },
+    { id: "drill-sempurna", icon: "💎", title: "Ketik Kana Sempurna", desc: "Meraih skor 100% pada Latihan Ketik Kana." },
+    { id: "drill-semua-wave", icon: "🗺️", title: "3 Gelombang Ketik", desc: "Menyelesaikan Latihan Ketik Kana di semua gelombang (Bab 1–6, 7–12, 13–18)." }
+  ];
+
+  function fbToEpochMs(val) {
+    if (typeof val === "number" && Number.isFinite(val) && val > 0) return Math.floor(val);
+    if (typeof val === "string" && val.trim()) {
+      const n = Number(val);
+      if (Number.isFinite(n) && n > 0) return Math.floor(n);
+      const parsed = Date.parse(val);
+      if (Number.isFinite(parsed) && parsed > 0) return Math.floor(parsed);
+    }
+    return 0;
+  }
+
+  function fbNormalizeCandoVerified(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      const key = String(k).trim();
+      if (!key) return;
+      const val = raw[k];
+      if (val === true) {
+        out[key] = { at: 0, score: "" };
+        return;
+      }
+      if (!val || typeof val !== "object" || Array.isArray(val)) return;
+      const at = fbToEpochMs(val.at);
+      let score = "";
+      if (typeof val.score === "string") score = val.score.trim();
+      else if (val.score !== undefined && val.score !== null && Number.isFinite(Number(val.score))) score = String(val.score);
+      if (!at && !score) return;
+      out[key] = { at, score };
+    });
+    return out;
+  }
+
+  function fbNormalizeCandoLogEntry(entry) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+    const type = typeof entry.type === "string" ? entry.type.trim() : "";
+    if (!type) return null;
+    const out = { at: fbToEpochMs(entry.at), type };
+    const noRaw = entry.candoNo;
+    const no = typeof noRaw === "string" || typeof noRaw === "number" ? String(noRaw).trim() : "";
+    if (no) out.candoNo = no;
+    out.label = typeof entry.label === "string" ? entry.label.trim() : "";
+    if (typeof entry.detail === "string" && entry.detail.trim()) out.detail = entry.detail.trim();
+    return out;
+  }
+
+  function fbNormalizeCandoLog(raw) {
+    const out = [];
+    if (!Array.isArray(raw)) return out;
+    for (let i = 0; i < raw.length && out.length < MAX_CANDO_LOG_FALLBACK; i++) {
+      const entry = fbNormalizeCandoLogEntry(raw[i]);
+      if (entry) out.push(entry);
+    }
+    return out;
+  }
+
+  function fbNormalizeAchievements(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      const key = String(k).trim();
+      if (!key) return;
+      const val = raw[k];
+      if (val === true) {
+        out[key] = 0;
+        return;
+      }
+      const at = fbToEpochMs(val);
+      if (at > 0) out[key] = at;
+    });
+    return out;
+  }
 
   /* =========================================================================
    * Store & Tools Helpers (isolated mnn_irodori_a1_v1)
@@ -81,7 +184,11 @@
     return {
       candoDone,
       candoLevels,
+      candoVerified: fbNormalizeCandoVerified(src.candoVerified),
+      candoTestLog: fbNormalizeCandoLog(src.candoTestLog),
+      achievements: fbNormalizeAchievements(src.achievements),
       cardMastered: Array.isArray(src.cardMastered) ? src.cardMastered.filter((x) => typeof x === "string") : [],
+      vocabMastered: Array.isArray(src.vocabMastered) ? src.vocabMastered.filter((x) => typeof x === "string") : [],
       quizScores: src.quizScores && typeof src.quizScores === "object" && !Array.isArray(src.quizScores) ? { ...src.quizScores } : {},
       drillBest: src.drillBest && typeof src.drillBest === "object" && !Array.isArray(src.drillBest) ? { ...src.drillBest } : {},
       wrongQuizIds: Array.isArray(src.wrongQuizIds) ? src.wrongQuizIds.filter((x) => typeof x === "string") : [],
@@ -149,6 +256,253 @@
     return clamped;
   }
 
+  function getCandoVerified(st, no) {
+    if (T && typeof T.getCandoVerified === "function") return T.getCandoVerified(st, no);
+    if (!st || typeof st !== "object" || !st.candoVerified || typeof st.candoVerified !== "object") return null;
+    const key = String(no == null ? "" : no).trim();
+    if (!key) return null;
+    const val = st.candoVerified[key];
+    if (!val || typeof val !== "object" || Array.isArray(val)) return null;
+    return { at: fbToEpochMs(val.at), score: typeof val.score === "string" ? val.score : "" };
+  }
+
+  function setCandoVerified(st, no, info) {
+    if (T && typeof T.setCandoVerified === "function") return T.setCandoVerified(st, no, info);
+    if (!st || typeof st !== "object") return null;
+    const key = String(no == null ? "" : no).trim();
+    if (!key) return null;
+    let at = 0;
+    let score = "";
+    if (info && typeof info === "object" && !Array.isArray(info)) {
+      at = fbToEpochMs(info.at);
+      if (typeof info.score === "string") score = info.score.trim();
+      else if (info.score != null && Number.isFinite(Number(info.score))) score = String(info.score);
+    } else if (typeof info === "string") {
+      score = info.trim();
+    } else if (typeof info === "number") {
+      at = fbToEpochMs(info);
+    }
+    if (!at) at = Date.now();
+    if (!st.candoVerified || typeof st.candoVerified !== "object" || Array.isArray(st.candoVerified)) st.candoVerified = {};
+    st.candoVerified[key] = { at, score };
+    return { at, score };
+  }
+
+  function resetCandoVerified(st, no) {
+    if (T && typeof T.resetCandoVerified === "function") return T.resetCandoVerified(st, no);
+    if (!st || typeof st !== "object" || !st.candoVerified || typeof st.candoVerified !== "object") return false;
+    const key = String(no == null ? "" : no).trim();
+    if (!key || !Object.prototype.hasOwnProperty.call(st.candoVerified, key)) return false;
+    delete st.candoVerified[key];
+    return true;
+  }
+
+  function resetLessonVerified(st, lessonNo, metaObj) {
+    if (T && typeof T.resetLessonVerified === "function") return T.resetLessonVerified(st, lessonNo, metaObj);
+    if (!st || typeof st !== "object" || !st.candoVerified || typeof st.candoVerified !== "object") return 0;
+    const num = Number(lessonNo);
+    if (!Number.isFinite(num)) return 0;
+    const m = metaObj && typeof metaObj === "object" ? metaObj : META;
+    const ids = new Set();
+    (Array.isArray(m.lessons) ? m.lessons : []).forEach((l) => {
+      if (l && Number(l.num) === num && Array.isArray(l.candoIds)) l.candoIds.forEach((id) => ids.add(String(id).trim()));
+    });
+    (Array.isArray(m.candos) ? m.candos : []).forEach((c) => {
+      if (c && Number(c.lesson) === num) ids.add(String(c.no).trim());
+    });
+    let removed = 0;
+    ids.forEach((key) => {
+      if (key && Object.prototype.hasOwnProperty.call(st.candoVerified, key)) {
+        delete st.candoVerified[key];
+        removed += 1;
+      }
+    });
+    return removed;
+  }
+
+  function resetAllVerified(st) {
+    if (T && typeof T.resetAllVerified === "function") return T.resetAllVerified(st);
+    if (!st || typeof st !== "object") return 0;
+    const count = st.candoVerified && typeof st.candoVerified === "object" ? Object.keys(st.candoVerified).length : 0;
+    st.candoVerified = {};
+    return count;
+  }
+
+  function appendCandoLog(st, evt) {
+    if (T && typeof T.appendCandoLog === "function") return T.appendCandoLog(st, evt);
+    if (!st || typeof st !== "object") return null;
+    const src = evt && typeof evt === "object" ? { ...evt } : {};
+    if (!fbToEpochMs(src.at)) src.at = Date.now();
+    const entry = fbNormalizeCandoLogEntry(src);
+    if (!entry) return null;
+    if (!Array.isArray(st.candoTestLog)) st.candoTestLog = [];
+    st.candoTestLog.unshift(entry);
+    if (st.candoTestLog.length > MAX_CANDO_LOG_FALLBACK) st.candoTestLog = st.candoTestLog.slice(0, MAX_CANDO_LOG_FALLBACK);
+    return entry;
+  }
+
+  function getAchievementDefs() {
+    if (T && Array.isArray(T.CANDO_ACHIEVEMENTS) && T.CANDO_ACHIEVEMENTS.length) return T.CANDO_ACHIEVEMENTS;
+    return FALLBACK_CANDO_ACHIEVEMENTS;
+  }
+
+  function fbIsCandoWaveVerified(metaCandos, from, to, verifiedMap) {
+    const keys = [];
+    (Array.isArray(metaCandos) ? metaCandos : []).forEach((c) => {
+      if (!c || typeof c !== "object") return;
+      const noStr = String(c.no == null ? "" : c.no).trim();
+      const n = Number(noStr);
+      if (Number.isFinite(n) && n >= from && n <= to) keys.push(noStr);
+    });
+    if (keys.length < to - from + 1) {
+      for (let n = from; n <= to; n++) {
+        const padded = n < 10 ? "0" + n : String(n);
+        if (keys.indexOf(padded) < 0) keys.push(padded);
+      }
+    }
+    if (keys.length < to - from + 1) return false;
+    for (let i = 0; i < keys.length; i++) {
+      if (!Object.prototype.hasOwnProperty.call(verifiedMap, keys[i])) return false;
+    }
+    return true;
+  }
+
+  function evaluateCandoAchievements(st, metaObj) {
+    if (T && typeof T.evaluateCandoAchievements === "function") return T.evaluateCandoAchievements(st, metaObj);
+    if (!st || typeof st !== "object") return [];
+    if (!st.achievements || typeof st.achievements !== "object" || Array.isArray(st.achievements)) st.achievements = {};
+    if (!st.candoVerified || typeof st.candoVerified !== "object" || Array.isArray(st.candoVerified)) st.candoVerified = {};
+    const m = metaObj && typeof metaObj === "object" ? metaObj : META;
+    const metaCandos = (Array.isArray(m.candos) ? m.candos : []).filter((c) => c && typeof c === "object");
+    const verifiedMap = {};
+    if (metaCandos.length > 0) {
+      metaCandos.forEach((c) => {
+        const key = String(c.no == null ? "" : c.no).trim();
+        if (key && st.candoVerified[key] && typeof st.candoVerified[key] === "object") verifiedMap[key] = true;
+      });
+    } else {
+      Object.keys(st.candoVerified).forEach((k) => {
+        if (st.candoVerified[k] && typeof st.candoVerified[k] === "object") verifiedMap[k] = true;
+      });
+    }
+    const verifiedCount = Object.keys(verifiedMap).length;
+    let claimedCount = 0;
+    const levels = st.candoLevels && typeof st.candoLevels === "object" ? st.candoLevels : {};
+    if (metaCandos.length > 0) {
+      metaCandos.forEach((c) => {
+        const key = String(c.no == null ? "" : c.no).trim();
+        if (key && Math.round(Number(levels[key]) || 0) >= 3) claimedCount += 1;
+      });
+    } else {
+      Object.keys(levels).forEach((k) => {
+        if (Math.round(Number(levels[k]) || 0) >= 3) claimedCount += 1;
+      });
+    }
+    const totalCandos = metaCandos.length > 0 ? metaCandos.length : 79;
+    let cameBack = false;
+    let repeatedPass = false;
+    if (Array.isArray(st.candoTestLog)) {
+      const failedSet = new Set();
+      const passCounts = {};
+      for (let i = st.candoTestLog.length - 1; i >= 0; i--) {
+        const ev = st.candoTestLog[i];
+        if (!ev || typeof ev !== "object") continue;
+        const no = typeof ev.candoNo === "string" ? ev.candoNo : "";
+        if (ev.type === "test_fail" && no) failedSet.add(no);
+        else if (ev.type === "test_pass" && no) {
+          if (failedSet.has(no)) cameBack = true;
+          passCounts[no] = (passCounts[no] || 0) + 1;
+          if (passCounts[no] >= 2) repeatedPass = true;
+        }
+      }
+    }
+    const defs = getAchievementDefs();
+    const unlocked = [];
+    const now = Date.now();
+    const unlockIf = (id, condition) => {
+      if (!condition || Object.prototype.hasOwnProperty.call(st.achievements, id)) return;
+      const def = defs.find((d) => d && d.id === id);
+      if (!def) return;
+      st.achievements[id] = now;
+      appendCandoLog(st, { at: now, type: "achievement", label: "Pencapaian terbuka: " + def.title, detail: def.desc });
+      unlocked.push({ ...def });
+    };
+    unlockIf("klaim-pertama", claimedCount >= 1);
+    unlockIf("klaim-10", claimedCount >= 10);
+    unlockIf("klaim-semua", claimedCount >= totalCandos);
+    unlockIf("teruji-pertama", verifiedCount >= 1);
+    unlockIf("teruji-5", verifiedCount >= 5);
+    unlockIf("teruji-10", verifiedCount >= 10);
+    unlockIf("teruji-25", verifiedCount >= 25);
+    unlockIf("teruji-50", verifiedCount >= 50);
+    unlockIf("teruji-79", verifiedCount >= 79);
+    unlockIf("gelombang-1", fbIsCandoWaveVerified(metaCandos, 1, 25, verifiedMap));
+    unlockIf("gelombang-2", fbIsCandoWaveVerified(metaCandos, 26, 51, verifiedMap));
+    unlockIf("gelombang-3", fbIsCandoWaveVerified(metaCandos, 52, 79, verifiedMap));
+    let lessonQuizCount = 0;
+    let lessonQuizPerfect = false;
+    let hubQuizCount = 0;
+    let hubQuizPass80 = false;
+    let hubQuizPerfect = false;
+    const totalLessons = Array.isArray(m.lessons) && m.lessons.length > 0 ? m.lessons.length : 18;
+    const hubKeys = QUIZ_HUB_MODES.map((mode) => mode.key);
+    const scores = st.quizScores && typeof st.quizScores === "object" && !Array.isArray(st.quizScores) ? st.quizScores : {};
+    Object.keys(scores).forEach((k) => {
+      const entry = scores[k];
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return;
+      const pct = Number(entry.bestPct);
+      const total = Number(entry.total);
+      if (!Number.isFinite(pct) && !(Number.isFinite(total) && total > 0)) return;
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      if (/^\d+$/.test(k)) {
+        const babNum = Number(k);
+        if (babNum >= 1 && babNum <= totalLessons) {
+          lessonQuizCount += 1;
+          if (safePct >= 100) lessonQuizPerfect = true;
+        }
+      } else if (hubKeys.indexOf(k) >= 0) {
+        hubQuizCount += 1;
+        if (safePct >= 80) hubQuizPass80 = true;
+        if (safePct >= 100) hubQuizPerfect = true;
+      }
+    });
+
+    unlockIf("comeback", cameBack);
+    unlockIf("uji-ulang", repeatedPass);
+    unlockIf("kuis-pertama", lessonQuizCount >= 1);
+    unlockIf("kuis-9-bab", lessonQuizCount >= Math.ceil(totalLessons / 2));
+    unlockIf("kuis-semua-bab", lessonQuizCount >= totalLessons);
+    unlockIf("kuis-sempurna", lessonQuizPerfect);
+    let drillSessionCount = 0;
+    let drillPass80 = false;
+    let drillPerfect = false;
+    const drillWaves = new Set();
+    const drills = st.drillBest && typeof st.drillBest === "object" && !Array.isArray(st.drillBest) ? st.drillBest : {};
+    Object.keys(drills).forEach((k) => {
+      const entry = drills[k];
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return;
+      const pct = Number(entry.bestPct);
+      const total = Number(entry.total);
+      if (!Number.isFinite(pct) && !(Number.isFinite(total) && total > 0)) return;
+      const safePct = Number.isFinite(pct) ? pct : 0;
+      drillSessionCount += 1;
+      if (safePct >= 80) drillPass80 = true;
+      if (safePct >= 100) drillPerfect = true;
+      if (/^wave-1-/.test(k)) drillWaves.add(1);
+      else if (/^wave-2-/.test(k)) drillWaves.add(2);
+      else if (/^wave-3-/.test(k)) drillWaves.add(3);
+    });
+
+    unlockIf("gabungan-pertama", hubQuizCount >= 1);
+    unlockIf("gabungan-lulus", hubQuizPass80);
+    unlockIf("gabungan-sempurna", hubQuizPerfect);
+    unlockIf("drill-pertama", drillSessionCount >= 1);
+    unlockIf("drill-lulus", drillPass80);
+    unlockIf("drill-sempurna", drillPerfect);
+    unlockIf("drill-semua-wave", drillWaves.size >= 3);
+    return unlocked;
+  }
+
   function prepareQuizQuestion(q) {
     if (T && typeof T.prepareQuizQuestion === "function") return T.prepareQuizQuestion(q);
     return {
@@ -196,7 +550,7 @@
   }
 
   function summarizeStats(st) {
-    if (T && typeof T.summarizeStats === "function") return T.summarizeStats(st, META, LESSONS_DATA);
+    if (T && typeof T.summarizeStats === "function") return T.summarizeStats(st, META, LESSONS_DATA, VOCAB_DATA);
     const candos = Array.isArray(META.candos) ? META.candos : [];
     let lvl0 = 0;
     let lvl1 = 0;
@@ -210,13 +564,25 @@
       else lvl0 += 1;
     });
     const total = candos.length;
-    let totalPhrases = 0;
-    Object.values(LESSONS_DATA).forEach((d) => {
-      if (d && Array.isArray(d.phrases)) totalPhrases += d.phrases.length;
+    let verified = 0;
+    candos.forEach((c) => {
+      if (getCandoVerified(st, c.no)) verified += 1;
     });
+    const totalPhrases = getTotalPhrasesCount();
+    const totalVocab = getTotalVocabCount();
     return {
-      cando: { total, lvl3, lvl2, lvl1, lvl0, pctDone: total > 0 ? Math.round((lvl3 / total) * 100) : 0 },
+      cando: {
+        total,
+        lvl3,
+        lvl2,
+        lvl1,
+        lvl0,
+        pctDone: total > 0 ? Math.round((lvl3 / total) * 100) : 0,
+        verified,
+        pctVerified: total > 0 ? Math.round((verified / total) * 100) : 0
+      },
       phrases: { mastered: (st.cardMastered || []).length, total: totalPhrases },
+      vocab: { mastered: (st.vocabMastered || []).length, total: totalVocab },
       wrong: {
         quiz: (st.wrongQuizIds || []).length,
         drill: (st.wrongDrillIds || []).length,
@@ -280,7 +646,14 @@
     activeDialogKey: null,
     activeDialogLineIdx: -1,
     activeDialogIsUserTurn: false,
+    vocab: {
+      viewMode: "cards", // "cards" | "table"
+      kindFilter: "all", // "all" | "statement" | "word"
+      search: ""
+    },
     flashcards: {
+      source: "phrases", // "phrases" | "vocab"
+      vocabKind: "all", // "all" | "statement" | "word"
       scope: "all", // "all" | "1" | "2" | "3" | "bab-N"
       selectedBabs: [], // array angka 1..18; kosong = ikut preset scope
       status: "all", // "all" | "todo"
@@ -307,7 +680,8 @@
       hintRomaji: false,
       feedback: null,
       results: [],
-      done: false
+      done: false,
+      unlocked: []
     },
     quizHub: {
       modeKey: null,
@@ -315,7 +689,8 @@
       index: 0,
       picked: null,
       results: [],
-      done: false
+      done: false,
+      unlocked: []
     },
     pocket: {
       tab: "emergency", // "emergency" | "numbers" | "signs" | "tasks"
@@ -325,8 +700,27 @@
     },
     stats: {
       notice: null, // { type: "ok" | "error", text: string }
-      resetArmed: false
+      resetArmed: false,
+      resetVerifiedArmed: false
     },
+    candoTest: {
+      active: false,
+      unavailable: false,
+      candoNo: "",
+      lessonNum: 1,
+      items: [],
+      index: 0,
+      picked: null,
+      inputMode: "type", // "type" | "blocks"
+      input: "",
+      blockSelected: [],
+      feedback: null,
+      results: [],
+      done: false,
+      unlocked: []
+    },
+    candoResetArmNo: "",
+    candoResetArmLesson: 0,
     activeSpeechBtn: null,
     speechTimer: null
   };
@@ -558,8 +952,9 @@
   function getLessonProgress(lesson) {
     const ids = Array.isArray(lesson.candoIds) ? lesson.candoIds : [];
     const done = ids.filter((id) => getCandoLevel(store, id) >= 3).length;
+    const verified = ids.filter((id) => Boolean(getCandoVerified(store, id))).length;
     const total = ids.length;
-    return { done, total, isComplete: total > 0 && done === total };
+    return { done, verified, total, isComplete: total > 0 && done === total };
   }
 
   function getGlobalProgress() {
@@ -567,24 +962,29 @@
     let lvl3 = 0;
     let lvl2 = 0;
     let lvl1 = 0;
+    let verified = 0;
     all.forEach((c) => {
       const lvl = getCandoLevel(store, c.no);
       if (lvl >= 3) lvl3 += 1;
       else if (lvl === 2) lvl2 += 1;
       else if (lvl === 1) lvl1 += 1;
+      if (getCandoVerified(store, c.no)) verified += 1;
     });
     const total = all.length;
     const pct = total > 0 ? Math.round((lvl3 / total) * 100) : 0;
+    const pctVerified = total > 0 ? Math.round((verified / total) * 100) : 0;
     const lessonsDone = (META.lessons || []).filter((l) => getLessonProgress(l).isComplete).length;
     const lessonsReady = (META.lessons || []).filter((l) => hasLessonContent(l.num)).length;
     return {
       done: lvl3,
+      verified,
       lvl3,
       lvl2,
       lvl1,
       lvl0: Math.max(0, total - lvl3 - lvl2 - lvl1),
       total,
       pct,
+      pctVerified,
       lessonsDone,
       totalLessons: (META.lessons || []).length,
       lessonsReady
@@ -677,7 +1077,10 @@
           <a class="ir-lesson-card" href="#/bab/${lesson.num}">
             <div class="ir-lesson-top">
               <span class="ir-lesson-num">BAB ${String(lesson.num).padStart(2, "0")} · ${esc(rangeTxt)}</span>
-              <span class="ir-badge ${lp.isComplete ? "ir-badge-ok" : "ir-badge-accent"}">${lp.isComplete ? "✓ " : ""}${lp.done}/${lp.total} Can-do</span>
+              <span style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                <span class="ir-badge ${lp.isComplete ? "ir-badge-ok" : "ir-badge-accent"}">${lp.isComplete ? "✓ " : ""}${lp.done}/${lp.total} Klaim</span>
+                <span class="ir-badge ${lp.verified > 0 ? "ir-badge-verified" : "ir-badge-unverified"}">✅ ${lp.verified}/${lp.total} Teruji</span>
+              </span>
             </div>
             ${lesson.highlightBadge ? `<div><span class="ir-badge ir-badge-warn">${esc(lesson.highlightBadge)}</span></div>` : ""}
             <h3 class="ir-lesson-jp">${formatJp(lesson.titleJp)}</h3>
@@ -731,7 +1134,11 @@
         <div class="ir-stats-row">
           <div class="ir-stat-box">
             <span class="ir-stat-num">${prog.done}/${prog.total}</span>
-            <span class="ir-stat-lbl">Can-do Mandiri (${prog.pct}%)</span>
+            <span class="ir-stat-lbl">Klaim Diri (${prog.pct}%)</span>
+          </div>
+          <div class="ir-stat-box is-verified">
+            <span class="ir-stat-num">${prog.verified}/${prog.total}</span>
+            <span class="ir-stat-lbl">✅ Teruji (${prog.pctVerified}%)</span>
           </div>
           <div class="ir-stat-box">
             <span class="ir-stat-num">${prog.lessonsDone}/${prog.totalLessons}</span>
@@ -744,17 +1151,25 @@
         </div>
         <div class="ir-progress-wrap">
           <div class="ir-progress-meta">
-            <span>Progres Global Irodori A1</span>
+            <span>Progres Klaim Mandiri (bintang manual)</span>
             <span>${prog.done} / ${prog.total} Mandiri</span>
           </div>
-          <div class="ir-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}">
+          <div class="ir-progress-track" role="progressbar" aria-label="Progres Klaim Mandiri" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.done}">
             <div class="ir-progress-fill" style="width:${prog.pct}%"></div>
+          </div>
+          <div class="ir-progress-meta" style="margin-top:6px;">
+            <span>Progres Teruji (lulus 🧪 Uji Can-do tanpa hint)</span>
+            <span>${prog.verified} / ${prog.total} Teruji</span>
+          </div>
+          <div class="ir-progress-track" role="progressbar" aria-label="Progres Teruji" aria-valuemin="0" aria-valuemax="${prog.total}" aria-valuenow="${prog.verified}">
+            <div class="ir-progress-fill is-verified" style="width:${prog.pctVerified}%"></div>
           </div>
           <div class="ir-cando-breakdown">
             <span class="ir-bd-item is-done">☆☆☆ Mandiri: <strong>${prog.lvl3}</strong></span>
             <span class="ir-bd-item is-almost">☆☆ Hampir: <strong>${prog.lvl2}</strong></span>
             <span class="ir-bd-item is-help">☆ Bantuan: <strong>${prog.lvl1}</strong></span>
             <span class="ir-bd-item">Belum: <strong>${prog.lvl0}</strong></span>
+            <span class="ir-bd-item is-verified">✅ Teruji: <strong>${prog.verified}</strong></span>
           </div>
         </div>
         <div class="ir-quick-actions">
@@ -856,6 +1271,85 @@
     return state;
   }
 
+  function getLessonVocabGroups(babNum) {
+    const groups = VOCAB_DATA[babNum] || VOCAB_DATA[String(babNum)];
+    return Array.isArray(groups) ? groups : [];
+  }
+
+  function getTotalPhrasesCount() {
+    let total = 0;
+    Object.values(LESSONS_DATA).forEach((d) => {
+      if (d && Array.isArray(d.phrases)) total += d.phrases.length;
+    });
+    return total;
+  }
+
+  function getTotalVocabCount() {
+    let total = 0;
+    Object.keys(VOCAB_DATA).forEach((k) => {
+      const groups = VOCAB_DATA[k];
+      if (!Array.isArray(groups)) return;
+      groups.forEach((g) => {
+        if (g && Array.isArray(g.items)) total += g.items.length;
+      });
+    });
+    return total;
+  }
+
+  function getMasteredArray(source) {
+    if (source === "vocab") {
+      if (!Array.isArray(store.vocabMastered)) store.vocabMastered = [];
+      return store.vocabMastered;
+    }
+    if (!Array.isArray(store.cardMastered)) store.cardMastered = [];
+    return store.cardMastered;
+  }
+
+  function getStudioItemEmoji(item) {
+    if (item && item.emoji) return String(item.emoji);
+    return getPhraseEmoji(item ? item.itemId : "", item ? item.babNum : 0);
+  }
+
+  function renderGrammarTableHtml(table) {
+    if (!Array.isArray(table) || !table.length) return "";
+    const extractCells = (row) => {
+      if (Array.isArray(row)) return row;
+      if (row && typeof row === "object") {
+        const keys = Object.keys(row);
+        if (!keys.length) return [];
+        const hasColKeys = keys.every((k) => /^col\d+$/.test(k));
+        const ordered = hasColKeys
+          ? keys.slice().sort((a, b) => Number(a.slice(3)) - Number(b.slice(3)))
+          : keys;
+        return ordered.map((k) => row[k]);
+      }
+      return [row];
+    };
+    const headerCells = extractCells(table[0]);
+    if (!headerCells.length) return "";
+    const bodyRows = table.slice(1).map((r) => extractCells(r)).filter((r) => r.length > 0);
+    return `
+      <div class="ir-gram-table-wrap">
+        <table class="ir-gram-table">
+          <thead>
+            <tr>
+              ${headerCells.map((cell) => `<th>${formatJp(cell == null ? "" : String(cell))}</th>`).join("")}
+            </tr>
+          </thead>
+          ${bodyRows.length ? `
+            <tbody>
+              ${bodyRows.map((cells) => `
+                <tr>
+                  ${headerCells.map((_, ci) => `<td>${formatJp(cells[ci] == null ? "" : String(cells[ci]))}</td>`).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          ` : ""}
+        </table>
+      </div>
+    `;
+  }
+
   function renderPlaceholder(lesson, tabLabel) {
     return `
       <div class="ir-panel ir-placeholder">
@@ -871,10 +1365,21 @@
 
   function renderLessonTabBody(lesson, data) {
     if (ui.tab === "cando") {
-      const itemsHtml = (lesson.candoIds || []).map((id) => {
+      const candoIds = Array.isArray(lesson.candoIds) ? lesson.candoIds : [];
+      let claimCount = 0;
+      let verifiedCount = 0;
+      candoIds.forEach((id) => {
+        if (getCandoLevel(store, id) >= 3) claimCount += 1;
+        if (getCandoVerified(store, id)) verifiedCount += 1;
+      });
+      const armCando = String(ui.candoResetArmNo || "");
+      const lessonArmed = Number(ui.candoResetArmLesson) === Number(lesson.num) && Number(lesson.num) > 0;
+      const itemsHtml = candoIds.map((id) => {
         const c = candoByNo.get(String(id));
         if (!c) return "";
         const lvl = getCandoLevel(store, c.no);
+        const verified = getCandoVerified(store, c.no);
+        const hasTest = Boolean(getCandoTestData(c.no));
         const lvlCls = lvl >= 3 ? "is-done" : lvl === 2 ? "is-almost" : lvl === 1 ? "is-help" : "";
         const badgeHtml = lvl >= 3
           ? `<span class="ir-badge ir-badge-ok">☆☆☆ Mandiri</span>`
@@ -883,20 +1388,36 @@
           : lvl === 1
           ? `<span class="ir-badge ir-badge-warn">☆ Bantuan</span>`
           : `<span class="ir-badge">Belum dinilai</span>`;
+        const verifiedBadge = verified
+          ? `<span class="ir-badge ir-badge-verified">✅ Teruji${verified.score ? ` · ${esc(verified.score)}` : ""}</span>`
+          : `<span class="ir-badge ir-badge-unverified">Belum teruji</span>`;
+        const isArmed = armCando === String(c.no);
+        const resetHtml = verified
+          ? (isArmed
+            ? `<button type="button" class="ir-btn ir-btn-danger-solid ir-btn-sm" data-reset-cando-verified="${esc(c.no)}">Yakin? Reset Teruji</button>
+               <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" data-cancel-reset-cando="${esc(c.no)}">Batal</button>`
+            : `<button type="button" class="ir-btn ir-btn-danger ir-btn-sm" data-reset-cando-verified="${esc(c.no)}" title="Hapus status Teruji Can-do ini (klaim bintang tetap)">↻ Reset Teruji</button>`)
+          : "";
         return `
-          <div class="ir-cando-item ${lvlCls}" data-cando-wrap="${esc(c.no)}">
+          <div class="ir-cando-item ${lvlCls} ${verified ? "is-verified" : ""}" data-cando-wrap="${esc(c.no)}">
             <div class="ir-cando-body">
               <div class="ir-cando-head">
                 <span class="ir-cando-no">Can-do ${esc(c.no)}</span>
                 ${badgeHtml}
+                ${verifiedBadge}
               </div>
               <div class="ir-cando-jp">${formatJp(c.titleJp)}</div>
               ${store.showRomaji ? `<div class="ir-cando-romaji">${esc(c.titleRomaji)}</div>` : ""}
               <p class="ir-cando-desc">${esc(c.descId)}</p>
-              <div class="ir-cando-levels" role="group" aria-label="Tingkat penguasaan Can-do ${esc(c.no)}">
+              <div class="ir-cando-levels" role="group" aria-label="Klaim mandiri Can-do ${esc(c.no)}">
                 ${CANDO_LEVELS.map((lv) => `
                   <button type="button" class="ir-lvl-btn ${lv.cls} ${lvl === lv.level ? "is-active" : ""}" data-cando-no="${esc(c.no)}" data-cando-lvl="${lv.level}" aria-pressed="${lvl === lv.level ? "true" : "false"}">${esc(lv.label)}</button>
                 `).join("")}
+              </div>
+              <div class="ir-cando-test-row">
+                <button type="button" class="ir-btn ${verified ? "ir-btn-ok" : "ir-btn-primary"} ir-btn-sm" data-cando-test="${esc(c.no)}" ${hasTest ? "" : "disabled"} title="${hasTest ? "Uji tanpa hint: lulus semua soal untuk status Teruji" : "Bank soal uji belum tersedia"}">🧪 ${verified ? "Uji Ulang" : "Uji Can-do"}</button>
+                ${hasTest ? "" : `<span class="ir-cando-test-unavailable">Bank soal uji belum tersedia</span>`}
+                ${resetHtml}
               </div>
             </div>
             <button type="button" class="ir-btn-audio" data-speak="${esc(c.audio || c.titleJp)}" title="Putar audio Jepang">🔊 Dengar</button>
@@ -904,14 +1425,200 @@
         `;
       }).join("");
       return `
+        <div class="ir-cando-dual-head">
+          <div class="ir-cando-dual-progress" aria-label="Progres ganda bab ini">
+            <span class="ir-badge ir-badge-ok">Klaim Mandiri: ${claimCount}/${candoIds.length}</span>
+            <span class="ir-badge ir-badge-verified">✅ Teruji: ${verifiedCount}/${candoIds.length}</span>
+            <span class="ir-badge ir-badge-unverified">Uji tanpa hint</span>
+          </div>
+          <div class="ir-cando-dual-actions">
+            <button type="button" class="ir-btn ${lessonArmed ? "ir-btn-danger-solid" : "ir-btn-danger"} ir-btn-sm" id="btnResetLessonVerified" data-reset-lesson-verified="${esc(lesson.num)}" ${verifiedCount === 0 ? "disabled" : ""}>${lessonArmed ? "Yakin? Reset Teruji Bab Ini" : "↻ Reset Teruji Bab Ini"}</button>
+            ${lessonArmed ? `<button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnCancelLessonVerified">Batal</button>` : ""}
+          </div>
+        </div>
         <div class="ir-cando-legend">
-          <span><strong>Self-check 3 Tingkat Irodori:</strong></span>
-          <span>☆ Bantuan (masih lihat contoh)</span>
-          <span>☆☆ Hampir (sedikit ragu)</span>
-          <span>☆☆☆ Mandiri (dihitung tuntas)</span>
+          <span><strong>Dua status terpisah:</strong></span>
+          <span>☆ Bantuan · ☆☆ Hampir · ☆☆☆ Mandiri = klaim bintang manual</span>
+          <span>✅ Teruji = terkunci, hanya terbuka setelah lulus semua soal 🧪 Uji Can-do tanpa hint</span>
+          <span>Reset Teruji tidak menghapus klaim bintang</span>
+        </div>
+        <div class="ir-panel ir-cando-honest-note">
+          Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.
         </div>
         <div class="ir-cando-list">${itemsHtml}</div>
       `;
+    }
+
+    if (ui.tab === "vocab") {
+      const groups = getLessonVocabGroups(lesson.num);
+      if (!groups.length) return renderPlaceholder(lesson, "📚 ことば");
+      if (!Array.isArray(store.vocabMastered)) store.vocabMastered = [];
+      const masteredSet = new Set(store.vocabMastered);
+      const rawQuery = String(ui.vocab.search || "").trim();
+      const q = rawQuery.toLowerCase();
+      const kindFilter = ui.vocab.kindFilter === "statement" || ui.vocab.kindFilter === "word"
+        ? ui.vocab.kindFilter
+        : "all";
+      let totalCount = 0;
+      let masteredCount = 0;
+      let statementCount = 0;
+      let wordCount = 0;
+      let matchedCount = 0;
+
+      const filteredGroups = groups.map((g, gi) => {
+        const rawItems = Array.isArray(g && g.items) ? g.items : [];
+        const groupName = String((g && g.group) || `Kelompok ${gi + 1}`);
+        const mapped = [];
+        rawItems.forEach((it, ii) => {
+          if (!it || !it.jp) return;
+          const itemId = `v${lesson.num}-${gi}-${ii}`;
+          const kind = it.kind === "statement" ? "statement" : "word";
+          totalCount += 1;
+          if (kind === "statement") statementCount += 1;
+          else wordCount += 1;
+          const isMastered = masteredSet.has(itemId);
+          if (isMastered) masteredCount += 1;
+          if (kindFilter !== "all" && kind !== kindFilter) return;
+          if (q) {
+            const hay = `${it.jp} ${it.romaji || ""} ${it.id || ""} ${groupName}`.toLowerCase();
+            if (!hay.includes(q)) return;
+          }
+          matchedCount += 1;
+          mapped.push({
+            itemId,
+            kind,
+            jp: String(it.jp),
+            romaji: String(it.romaji || ""),
+            id: String(it.id || ""),
+            audio: String(it.audio || it.jp),
+            emoji: String(it.emoji || "📝"),
+            isMastered
+          });
+        });
+        const kindBlocks = [
+          { kind: "statement", label: "💬 Ungkapan", items: mapped.filter((it) => it.kind === "statement") },
+          { kind: "word", label: "📖 Kata", items: mapped.filter((it) => it.kind === "word") }
+        ].filter((block) => block.items.length > 0);
+        return { groupName, items: mapped, kindBlocks };
+      }).filter((g) => g.items.length > 0);
+
+      const viewMode = ui.vocab.viewMode === "table" ? "table" : "cards";
+      const filterActive = q || kindFilter !== "all";
+      const toolbarHtml = `
+        <div class="ir-panel ir-vocab-toolbar">
+          <div class="ir-vocab-toolbar-top">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <h3 style="margin:0;">📚 Kosakata Buku Bab ${lesson.num}</h3>
+              <span class="ir-badge ir-badge-ok">Hafal: ${masteredCount} / ${totalCount} butir</span>
+              <span class="ir-badge ir-badge-accent">💬 ${statementCount} ungkapan</span>
+              <span class="ir-badge">📖 ${wordCount} kata</span>
+              ${filterActive ? `<span class="ir-badge ir-badge-accent">Cocok: ${matchedCount}</span>` : ""}
+            </div>
+            <div class="ir-vocab-toolbar-actions">
+              <div class="ir-chip-group" role="group" aria-label="Filter Jenis Kosakata">
+                <button type="button" class="ir-chip ${kindFilter === "all" ? "is-active" : ""}" data-vocab-kind="all" aria-pressed="${kindFilter === "all" ? "true" : "false"}">Semua</button>
+                <button type="button" class="ir-chip ${kindFilter === "statement" ? "is-active" : ""}" data-vocab-kind="statement" aria-pressed="${kindFilter === "statement" ? "true" : "false"}">💬 Ungkapan</button>
+                <button type="button" class="ir-chip ${kindFilter === "word" ? "is-active" : ""}" data-vocab-kind="word" aria-pressed="${kindFilter === "word" ? "true" : "false"}">📖 Kata</button>
+              </div>
+              <div class="ir-chip-group" role="group" aria-label="Tampilan Kosakata">
+                <button type="button" class="ir-chip ${viewMode === "cards" ? "is-active" : ""}" data-vocab-view="cards" aria-pressed="${viewMode === "cards" ? "true" : "false"}">🗂️ Kartu</button>
+                <button type="button" class="ir-chip ${viewMode === "table" ? "is-active" : ""}" data-vocab-view="table" aria-pressed="${viewMode === "table" ? "true" : "false"}">📋 Tabel</button>
+              </div>
+              <button type="button" class="ir-chip ${store.showEmoji ? "is-active" : ""}" id="btnVocabToggleEmoji" aria-pressed="${store.showEmoji ? "true" : "false"}">🎨 Emoji: ${store.showEmoji ? "ON" : "OFF"}</button>
+              <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards/vocab/bab/${lesson.num}">🃏 Flashcard Kosakata Bab ${lesson.num}</a>
+            </div>
+          </div>
+          <input type="search" class="ir-search" id="irVocabSearch" value="${esc(ui.vocab.search)}" placeholder="Cari kosakata kana, romaji, arti, atau kategori…" aria-label="Cari kosakata Bab ${lesson.num}">
+        </div>
+      `;
+
+      if (!filteredGroups.length) {
+        const filterBits = [];
+        if (kindFilter !== "all") {
+          filterBits.push(`jenis <strong>${kindFilter === "statement" ? "💬 Ungkapan" : "📖 Kata"}</strong>`);
+        }
+        if (q) filterBits.push(`kata kunci <strong>${esc(ui.vocab.search)}</strong>`);
+        const filterDesc = filterBits.length ? filterBits.join(" dan ") : "filter atau pencarian yang aktif";
+        return toolbarHtml + `
+          <div class="ir-panel ir-placeholder">
+            <p style="margin:0;">Tidak ada kosakata yang cocok dengan ${filterDesc}.</p>
+          </div>
+        `;
+      }
+
+      const renderKindHead = (block) => `<div class="ir-vocab-kind-head">${block.label} (${block.items.length})</div>`;
+
+      const renderKindCards = (block) => `
+        <div class="ir-vocab-kind-block" data-vocab-kind-block="${block.kind}">
+          ${renderKindHead(block)}
+          <div class="ir-vocab-grid">
+            ${block.items.map((it) => `
+              <div class="ir-vocab-card ${it.isMastered ? "is-mastered" : ""}">
+                <div class="ir-vocab-card-top">
+                  <div class="ir-vocab-jp-wrap">
+                    ${store.showEmoji ? `<span class="ir-phrase-emoji" aria-hidden="true">${esc(it.emoji)}</span>` : ""}
+                    <div class="ir-vocab-jp">${formatJp(it.jp)}</div>
+                  </div>
+                  <button type="button" class="ir-btn-audio" data-speak="${esc(it.audio)}" title="Dengar ${esc(it.romaji || it.jp)}">🔊</button>
+                </div>
+                ${store.showRomaji && it.romaji ? `<div class="ir-vocab-romaji">${esc(it.romaji)}</div>` : ""}
+                <div class="ir-vocab-id">${esc(it.id)}</div>
+                <div class="ir-vocab-card-foot">
+                  <button type="button" class="ir-chip ${it.isMastered ? "is-active" : ""}" data-master-vocab="${esc(it.itemId)}">${it.isMastered ? "✓ Hafal" : "Tandai Hafal"}</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      const renderKindTable = (block) => `
+        <div class="ir-vocab-kind-block" data-vocab-kind-block="${block.kind}">
+          ${renderKindHead(block)}
+          <div class="ir-fc-table-wrap">
+            <table class="ir-fc-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Jenis</th>
+                  ${store.showEmoji ? `<th>Emoji</th>` : ""}
+                  <th>Bahasa Jepang (Kana)</th>
+                  ${store.showRomaji ? `<th>Romaji</th>` : ""}
+                  <th>Arti Indonesia</th>
+                  <th>Audio</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${block.items.map((it, idx) => `
+                  <tr class="ir-fc-table-row ${it.isMastered ? "is-mastered" : ""}">
+                    <td>${idx + 1}</td>
+                    <td><span class="ir-badge ${it.kind === "statement" ? "ir-badge-accent" : ""}">${it.kind === "statement" ? "Ungkapan" : "Kata"}</span></td>
+                    ${store.showEmoji ? `<td><span class="ir-table-emoji" aria-hidden="true">${esc(it.emoji)}</span></td>` : ""}
+                    <td class="ir-fc-table-jp">${formatJp(it.jp)}</td>
+                    ${store.showRomaji ? `<td class="ir-fc-table-romaji">${esc(it.romaji)}</td>` : ""}
+                    <td>${esc(it.id)}</td>
+                    <td><button type="button" class="ir-btn-audio" data-speak="${esc(it.audio)}" title="Dengar">🔊</button></td>
+                    <td><button type="button" class="ir-chip ${it.isMastered ? "is-active" : ""}" data-master-vocab="${esc(it.itemId)}">${it.isMastered ? "✓ Hafal" : "Hafal"}</button></td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      const contentHtml = filteredGroups.map((grp) => `
+        <div class="ir-panel">
+          <div class="ir-vocab-group-head">
+            <h3 style="margin:0;">${esc(grp.groupName)}</h3>
+            <span class="ir-badge ir-badge-accent">${grp.items.length} butir</span>
+          </div>
+          ${grp.kindBlocks.map((block) => viewMode === "table" ? renderKindTable(block) : renderKindCards(block)).join("")}
+        </div>
+      `).join("");
+
+      return toolbarHtml + contentHtml;
     }
 
     if (!data || typeof data !== "object") {
@@ -988,6 +1695,7 @@
                 </div>
               `;
             }).join("")}
+            ${d.note ? `<div class="ir-dialog-note">💡 <strong>Catatan Ekspresi &amp; Nuansa:</strong> ${formatJp(d.note)}</div>` : ""}
           </div>
         `;
       }).join("");
@@ -1082,6 +1790,8 @@
               <button type="button" class="ir-btn-audio" data-speak="${esc(ex.audio || ex.jp || "")}">🔊</button>
             </div>
           `).join("")}
+          ${renderGrammarTableHtml(n.table)}
+          ${n.pitfall ? `<div class="ir-gram-pitfall">⚠️ <strong>Jebakan Umum &amp; Tips:</strong> ${formatJp(n.pitfall)}</div>` : ""}
         </div>
       `).join("");
     }
@@ -1140,8 +1850,28 @@
       const scoreNow = qsState.submitted
         ? deck.reduce((acc, q, i) => acc + (qsState.answers[i] === q.answer ? 1 : 0), 0)
         : 0;
+      const quizUnlocked = qsState.submitted && Array.isArray(qsState.unlocked) ? qsState.unlocked : [];
+      const quizUnlockedHtml = quizUnlocked.length
+        ? `
+          <div class="ir-ach-new-wrap" style="margin-bottom:14px;">
+            <div class="ir-eyebrow" style="margin-bottom:6px;">🏆 PENCAPAIAN BARU</div>
+            <div class="ir-achievement-grid">
+              ${quizUnlocked.map((a) => `
+                <div class="ir-achievement-card is-unlocked">
+                  <span class="ir-ach-icon" aria-hidden="true">${esc(a.icon || "🏆")}</span>
+                  <div style="min-width:0;">
+                    <div class="ir-ach-title">${esc(a.title || "")}</div>
+                    <div class="ir-ach-desc">${esc(a.desc || "")}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
       return `
         ${best ? `<div style="margin-bottom:10px;"><span class="ir-badge ir-badge-ok">Skor terbaik bab ini: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+        ${quizUnlockedHtml}
         ${cardsHtml}
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
           ${!qsState.submitted
@@ -1173,7 +1903,7 @@
       ${renderAudioBannerHtml()}
       <div class="ir-breadcrumb">
         <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
-        <span class="ir-badge ${lp.isComplete ? "ir-badge-ok" : "ir-badge-accent"}" id="irLessonBadge">${lp.done}/${lp.total} Can-do Mandiri</span>
+        <span class="ir-badge ${lp.total > 0 && lp.verified >= lp.total ? "ir-badge-verified" : "ir-badge-accent"}" id="irLessonBadge">Klaim ${lp.done}/${lp.total} · ✅ Teruji ${lp.verified}/${lp.total}</span>
       </div>
 
       <section class="ir-detail-hero">
@@ -1222,11 +1952,103 @@
         const no = String(btn.dataset.candoNo || "");
         const lvl = Number(btn.dataset.candoLvl);
         if (!no) return;
+        const prevLvl = getCandoLevel(store, no);
         setCandoLevel(store, no, lvl);
+        if (lvl >= 3 && prevLvl < 3) {
+          appendCandoLog(store, {
+            at: Date.now(),
+            type: "claim",
+            candoNo: no,
+            label: `Klaim ☆☆☆ Mandiri Can-do ${no}`,
+            detail: "Klaim bintang manual"
+          });
+          evaluateCandoAchievements(store, META);
+        }
+        ui.candoResetArmNo = "";
         saveStore();
         renderLessonView();
       });
     });
+
+    root.querySelectorAll("[data-cando-test]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const no = String(btn.dataset.candoTest || "");
+        if (!no || !getCandoTestData(no)) return;
+        stopSpeech();
+        const nextHash = `#/uji/${no}`;
+        if (window.location.hash === nextHash) {
+          startCandoTest(no);
+          ui.view = "cando-test";
+          renderCurrentView();
+        } else {
+          window.location.hash = nextHash;
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-reset-cando-verified]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const no = String(btn.dataset.resetCandoVerified || "");
+        if (!no) return;
+        if (ui.candoResetArmNo !== no) {
+          ui.candoResetArmNo = no;
+          renderLessonView();
+          return;
+        }
+        const removed = resetCandoVerified(store, no);
+        if (removed) {
+          appendCandoLog(store, {
+            at: Date.now(),
+            type: "reset_verified",
+            candoNo: no,
+            label: `Reset status Teruji Can-do ${no}`,
+            detail: "Klaim bintang & prestasi tetap tersimpan"
+          });
+        }
+        ui.candoResetArmNo = "";
+        saveStore();
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-cancel-reset-cando]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.candoResetArmNo = "";
+        renderLessonView();
+      });
+    });
+
+    const resetLessonVerifiedBtn = document.getElementById("btnResetLessonVerified");
+    if (resetLessonVerifiedBtn) {
+      resetLessonVerifiedBtn.addEventListener("click", () => {
+        const lessonNumNow = Number(lesson.num);
+        if (Number(ui.candoResetArmLesson) !== lessonNumNow) {
+          ui.candoResetArmLesson = lessonNumNow;
+          ui.candoResetArmNo = "";
+          renderLessonView();
+          return;
+        }
+        const removed = resetLessonVerified(store, lessonNumNow, META);
+        if (removed > 0) {
+          appendCandoLog(store, {
+            at: Date.now(),
+            type: "reset_verified",
+            label: `Reset status Teruji Bab ${lessonNumNow}`,
+            detail: `${removed} Can-do · klaim bintang tetap`
+          });
+        }
+        ui.candoResetArmLesson = 0;
+        saveStore();
+        renderLessonView();
+      });
+    }
+    const cancelLessonVerifiedBtn = document.getElementById("btnCancelLessonVerified");
+    if (cancelLessonVerifiedBtn) {
+      cancelLessonVerifiedBtn.addEventListener("click", () => {
+        ui.candoResetArmLesson = 0;
+        renderLessonView();
+      });
+    }
 
     root.querySelectorAll("[data-play-dialog]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1289,6 +2111,57 @@
       });
     }
 
+    const vocabEmojiBtn = document.getElementById("btnVocabToggleEmoji");
+    if (vocabEmojiBtn) {
+      vocabEmojiBtn.addEventListener("click", () => {
+        store.showEmoji = !store.showEmoji;
+        saveStore();
+        renderLessonView();
+      });
+    }
+
+    root.querySelectorAll("[data-vocab-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.vocab.viewMode = btn.dataset.vocabView === "table" ? "table" : "cards";
+        renderLessonView();
+      });
+    });
+
+    root.querySelectorAll("[data-vocab-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextKind = btn.dataset.vocabKind;
+        ui.vocab.kindFilter = nextKind === "statement" || nextKind === "word" ? nextKind : "all";
+        renderLessonView();
+      });
+    });
+
+    const vocabSearchEl = document.getElementById("irVocabSearch");
+    if (vocabSearchEl) {
+      vocabSearchEl.addEventListener("input", () => {
+        ui.vocab.search = vocabSearchEl.value;
+        const pos = vocabSearchEl.selectionStart;
+        renderLessonView();
+        const nextEl = document.getElementById("irVocabSearch");
+        if (nextEl) {
+          nextEl.focus();
+          try { nextEl.setSelectionRange(pos, pos); } catch {}
+        }
+      });
+    }
+
+    root.querySelectorAll("[data-master-vocab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.masterVocab;
+        if (!key) return;
+        const list = getMasteredArray("vocab");
+        const idx = list.indexOf(key);
+        if (idx >= 0) list.splice(idx, 1);
+        else list.push(key);
+        saveStore();
+        renderLessonView();
+      });
+    });
+
     root.querySelectorAll("[data-master-card]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const key = btn.dataset.masterCard;
@@ -1337,6 +2210,8 @@
         if (!prevBest || pct >= Number(prevBest.bestPct || 0)) {
           store.quizScores[String(lesson.num)] = { correct, total, bestPct: pct };
         }
+        const unlocked = evaluateCandoAchievements(store, META);
+        cur.unlocked = Array.isArray(unlocked) ? unlocked : [];
         saveStore();
         renderLessonView();
       });
@@ -1468,8 +2343,42 @@
     return pool;
   }
 
-  function getFlashcardsBasePool(scope, selectedBabs) {
+  function getSelectedBabsVocabPool(selectedBabs) {
+    const nums = normalizeSelectedBabs(selectedBabs);
+    const pool = [];
+    nums.forEach((babNum) => {
+      const groups = getLessonVocabGroups(babNum);
+      groups.forEach((g, groupIdx) => {
+        const items = Array.isArray(g && g.items) ? g.items : [];
+        const groupName = String((g && g.group) || "");
+        items.forEach((it, itemIdx) => {
+          if (!it || !it.jp || !it.id) return;
+          pool.push({
+            babNum,
+            groupIdx,
+            itemIdx,
+            group: groupName,
+            itemId: `v${babNum}-${groupIdx}-${itemIdx}`,
+            kind: it.kind === "statement" ? "statement" : "word",
+            jp: String(it.jp),
+            romaji: String(it.romaji || ""),
+            id: String(it.id),
+            audio: String(it.audio || it.jp),
+            emoji: String(it.emoji || "📝")
+          });
+        });
+      });
+    });
+    return pool;
+  }
+
+  function getFlashcardsBasePool(scope, selectedBabs, source) {
+    const activeSource = source === "vocab" ? "vocab" : "phrases";
     const normBabs = normalizeSelectedBabs(selectedBabs);
+    if (activeSource === "vocab") {
+      const nums = normBabs.length > 0 ? normBabs : getLessonNumsForWave(scope || "all");
+      return getSelectedBabsVocabPool(nums);
+    }
     if (normBabs.length > 0) return getSelectedBabsPool(normBabs);
     return getDrillPool(scope || "all");
   }
@@ -1478,20 +2387,32 @@
     const q = String(query || "").trim().toLowerCase();
     if (!q) return items;
     return items.filter((it) => {
-      const hay = `${it.jp} ${it.romaji} ${it.id} bab ${it.babNum} ${String(it.babNum).padStart(2, "0")}`.toLowerCase();
+      const kindSearch = it.kind ? (it.kind === "statement" ? "ungkapan" : "kata") : "";
+      const hay = `${it.jp} ${it.romaji} ${it.id} ${it.group || ""} bab ${it.babNum} ${String(it.babNum).padStart(2, "0")} ${kindSearch}`.toLowerCase();
       return hay.includes(q);
     });
   }
 
-  function buildFlashcardDeck(scope, status, selectedBabs) {
-    const rawPool = getFlashcardsBasePool(scope, selectedBabs);
-    const masteredSet = new Set(store.cardMastered || []);
+  function buildFlashcardDeck(scope, status, selectedBabs, source, vocabKind) {
+    const activeSource = source === "vocab" ? "vocab" : "phrases";
+    const safeKind = vocabKind === "statement" || vocabKind === "word" ? vocabKind : "all";
+    let rawPool = getFlashcardsBasePool(scope, selectedBabs, activeSource);
+    if (activeSource === "vocab" && safeKind !== "all") {
+      rawPool = rawPool.filter((it) => it.kind === safeKind);
+    }
+    const masteredSet = new Set(getMasteredArray(activeSource));
     return status === "todo"
       ? rawPool.filter((it) => !masteredSet.has(it.itemId))
       : rawPool;
   }
 
-  function resetFlashcards(scope, status, shouldShuffle, nextSelectedBabs) {
+  function resetFlashcards(scope, status, shouldShuffle, nextSelectedBabs, nextSource, nextVocabKind) {
+    const safeSource = nextSource === "vocab" || nextSource === "phrases"
+      ? nextSource
+      : (ui.flashcards.source === "vocab" ? "vocab" : "phrases");
+    const safeKind = nextVocabKind === "all" || nextVocabKind === "statement" || nextVocabKind === "word"
+      ? nextVocabKind
+      : (ui.flashcards.vocabKind === "statement" || ui.flashcards.vocabKind === "word" ? ui.flashcards.vocabKind : "all");
     const safeScope = scope || "all";
     const safeStatus = status === "todo" ? "todo" : "all";
     let babs;
@@ -1502,7 +2423,9 @@
     } else {
       babs = [];
     }
-    const deck = buildFlashcardDeck(safeScope, safeStatus, babs);
+    const deck = buildFlashcardDeck(safeScope, safeStatus, babs, safeSource, safeKind);
+    ui.flashcards.source = safeSource;
+    ui.flashcards.vocabKind = safeKind;
     ui.flashcards.scope = safeScope;
     ui.flashcards.selectedBabs = babs;
     ui.flashcards.status = safeStatus;
@@ -1551,12 +2474,13 @@
   }
 
   function toggleCardMasteredInStudio(itemId) {
-    const idx = store.cardMastered.indexOf(itemId);
+    const masteredArr = getMasteredArray(ui.flashcards.source);
+    const idx = masteredArr.indexOf(itemId);
     if (idx >= 0) {
-      store.cardMastered.splice(idx, 1);
+      masteredArr.splice(idx, 1);
       saveStore();
     } else {
-      store.cardMastered.push(itemId);
+      masteredArr.push(itemId);
       saveStore();
       if (ui.flashcards.status === "todo") {
         const deckIdx = ui.flashcards.deck.findIndex((it) => it.itemId === itemId);
@@ -1576,9 +2500,22 @@
     const root = document.getElementById("irodoriRoot");
     if (!root) return;
     const fc = ui.flashcards;
+    const activeSource = fc.source === "vocab" ? "vocab" : "phrases";
+    const isVocab = activeSource === "vocab";
+    const unitLabel = isVocab ? "kata" : "frasa";
+    const backTab = isVocab ? "vocab" : "dialog";
+    const masteredArr = getMasteredArray(activeSource);
+    const totalPhrasesCount = getTotalPhrasesCount();
+    const totalVocabCount = getTotalVocabCount();
     const normBabs = normalizeSelectedBabs(fc.selectedBabs);
-    const allPool = getFlashcardsBasePool(fc.scope, normBabs);
-    const masteredInScope = allPool.filter((it) => store.cardMastered.includes(it.itemId)).length;
+    const basePool = getFlashcardsBasePool(fc.scope, normBabs, activeSource);
+    const activeVocabKind = isVocab && (fc.vocabKind === "statement" || fc.vocabKind === "word") ? fc.vocabKind : "all";
+    const vocabStmtCount = isVocab ? basePool.filter((it) => it.kind === "statement").length : 0;
+    const vocabWordCount = isVocab ? basePool.filter((it) => it.kind === "word").length : 0;
+    const allPool = isVocab && activeVocabKind !== "all"
+      ? basePool.filter((it) => it.kind === activeVocabKind)
+      : basePool;
+    const masteredInScope = allPool.filter((it) => masteredArr.includes(it.itemId)).length;
     const lessonsList = (META.lessons || []).slice().sort((a, b) => Number(a.num) - Number(b.num));
     const current = fc.deck[fc.index] || null;
     const singleBabNum = normBabs.length === 1 ? normBabs[0] : (/^bab-(\d+)$/.test(fc.scope) ? Number(fc.scope.slice(4)) : 0);
@@ -1602,38 +2539,39 @@
 
     let bodyHtml = "";
     if (!fc.deck.length) {
+      const hasEmptyKind = isVocab && activeVocabKind !== "all" && allPool.length === 0;
       bodyHtml = `
         <div class="ir-panel ir-placeholder">
-          <div class="ir-placeholder-icon" aria-hidden="true">🎉</div>
-          <h3>${fc.status === "todo" ? "Semua frasa di filter ini sudah hafal!" : "Belum ada kartu frasa di filter ini"}</h3>
-          <p>${fc.status === "todo" ? "Luar biasa! Ubah status ke \"Semua\" untuk meninjau ulang kartu." : "Pilih gelombang atau bab lain."}</p>
-          ${fc.status === "todo" ? `<button type="button" class="ir-btn ir-btn-primary" id="btnFcShowAll">Tampilkan Semua Kartu</button>` : ""}
+          <div class="ir-placeholder-icon" aria-hidden="true">${hasEmptyKind ? "📭" : "🎉"}</div>
+          <h3>${hasEmptyKind ? `Tidak ada ${activeVocabKind === "statement" ? "ungkapan" : "kata"} di cakupan ini` : (fc.status === "todo" ? `Semua ${unitLabel} di filter ini sudah hafal!` : `Belum ada kartu ${unitLabel} di filter ini`)}</h3>
+          <p>${hasEmptyKind ? "Coba pilih \"Semua\" jenis atau tambahkan bab lain." : (fc.status === "todo" ? "Luar biasa! Ubah status ke \"Semua\" untuk meninjau ulang kartu." : "Pilih gelombang atau bab lain.")}</p>
+          ${hasEmptyKind ? `<button type="button" class="ir-btn ir-btn-primary" id="btnFcShowAllKind">Tampilkan Semua Jenis</button>` : (fc.status === "todo" ? `<button type="button" class="ir-btn ir-btn-primary" id="btnFcShowAll">Tampilkan Semua Kartu</button>` : "")}
         </div>
       `;
     } else if (fc.viewMode === "card" && current) {
-      const isMastered = store.cardMastered.includes(current.itemId);
+      const isMastered = masteredArr.includes(current.itemId);
       const isIdFront = fc.front === "id2jp";
       const emojiHtml = store.showEmoji
-        ? `<div class="ir-fc-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getPhraseEmoji(current.itemId, current.babNum))}</div>`
+        ? `<div class="ir-fc-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getStudioItemEmoji(current))}</div>`
         : "";
       const frontContent = isIdFront
         ? `${emojiHtml}
-           <div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+           <div class="ir-fc-eyebrow">${isVocab && current.group ? `${esc(current.group.toUpperCase())} · ` : ""}ARTI INDONESIA</div>
            <div class="ir-fc-meaning">${esc(current.id)}</div>
            <div class="ir-fc-hint">Ketuk / geser kiri–kanan · tekan Space untuk balik</div>`
         : `${emojiHtml}
-           <div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+           <div class="ir-fc-eyebrow">${isVocab && current.group ? `${esc(current.group.toUpperCase())} · ` : ""}BAHASA JEPANG (KANA)</div>
            <div class="ir-fc-jp">${formatJp(current.jp)}</div>
            ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
            <div class="ir-fc-hint">Ketuk / geser kiri–kanan · tekan Space untuk balik</div>`;
       const backContent = isIdFront
         ? `${emojiHtml}
-           <div class="ir-fc-eyebrow">BAHASA JEPANG (KANA)</div>
+           <div class="ir-fc-eyebrow">${isVocab && current.group ? `${esc(current.group.toUpperCase())} · ` : ""}BAHASA JEPANG (KANA)</div>
            <div class="ir-fc-jp">${formatJp(current.jp)}</div>
            ${store.showRomaji && current.romaji ? `<div class="ir-fc-romaji">${esc(current.romaji)}</div>` : ""}
            <div class="ir-fc-sub">${esc(current.id)}</div>`
         : `${emojiHtml}
-           <div class="ir-fc-eyebrow">ARTI INDONESIA</div>
+           <div class="ir-fc-eyebrow">${isVocab && current.group ? `${esc(current.group.toUpperCase())} · ` : ""}ARTI INDONESIA</div>
            <div class="ir-fc-meaning">${esc(current.id)}</div>
            <div class="ir-fc-sub">${formatJp(current.jp)}</div>`;
 
@@ -1641,7 +2579,9 @@
         <div class="ir-fc-meta-row">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="ir-badge ir-badge-accent">KARTU ${fc.index + 1} / ${fc.deck.length}</span>
-            <a class="ir-badge ir-badge-link" href="#/bab/${current.babNum}/dialog">Bab ${String(current.babNum).padStart(2, "0")}</a>
+            <a class="ir-badge ir-badge-link" href="#/bab/${current.babNum}/${backTab}">Bab ${String(current.babNum).padStart(2, "0")}</a>
+            ${isVocab && current.group ? `<span class="ir-badge">${esc(current.group)}</span>` : ""}
+            ${isVocab && current.kind ? `<span class="ir-badge ${current.kind === "statement" ? "ir-badge-accent" : ""}">${current.kind === "statement" ? "💬 Ungkapan" : "📖 Kata"}</span>` : ""}
             ${isMastered ? `<span class="ir-badge ir-badge-ok">✓ Hafal</span>` : `<span class="ir-badge">Belum hafal</span>`}
           </div>
           <span class="ir-badge ir-badge-ok">Hafal di cakupan ini: ${masteredInScope}/${allPool.length}</span>
@@ -1671,7 +2611,7 @@
       const isIdFront = fc.front === "id2jp";
       bodyHtml = `
         <div class="ir-fc-search-row">
-          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari frasa kana, romaji, atau arti…" aria-label="Cari frasa di Grid Kartu">
+          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari ${unitLabel} kana, romaji, atau arti…" aria-label="Cari ${unitLabel} di Grid Kartu">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} kartu</span>
             <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
@@ -1680,17 +2620,17 @@
         ${filteredList.length ? `
           <div class="ir-fc-grid">
             ${filteredList.map((it) => {
-              const isMastered = store.cardMastered.includes(it.itemId);
+              const isMastered = masteredArr.includes(it.itemId);
               const isFlipped = Boolean(fc.gridFlipped && fc.gridFlipped[it.itemId]);
               const emojiHtml = store.showEmoji
-                ? `<div class="ir-fc-emoji ir-fc-grid-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getPhraseEmoji(it.itemId, it.babNum))}</div>`
+                ? `<div class="ir-fc-emoji ir-fc-grid-emoji ${emojiSizeCls}" aria-hidden="true">${esc(getStudioItemEmoji(it))}</div>`
                 : "";
               const frontHtml = isIdFront
                 ? `${emojiHtml}
-                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · ARTI</div>
+                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · ${isVocab && it.group ? esc(it.group.toUpperCase()) : "ARTI"}</div>
                    <div class="ir-fc-grid-meaning">${esc(it.id)}</div>`
                 : `${emojiHtml}
-                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · KANA</div>
+                   <div class="ir-fc-eyebrow">BAB ${String(it.babNum).padStart(2, "0")} · ${isVocab && it.group ? esc(it.group.toUpperCase()) : "KANA"}</div>
                    <div class="ir-fc-grid-jp">${formatJp(it.jp)}</div>
                    ${store.showRomaji && it.romaji ? `<div class="ir-fc-grid-romaji">${esc(it.romaji)}</div>` : ""}`;
               const backHtml = isIdFront
@@ -1710,7 +2650,8 @@
                     </div>
                   </div>
                   <div class="ir-fc-grid-foot">
-                    <button type="button" class="ir-btn-audio" data-speak="${esc(it.audio || it.jp)}" title="Dengar frasa">🔊</button>
+                    <button type="button" class="ir-btn-audio" data-speak="${esc(it.audio || it.jp)}" title="Dengar ${unitLabel}">🔊</button>
+                    ${isVocab && it.kind ? `<span class="ir-badge ${it.kind === "statement" ? "ir-badge-accent" : ""}">${it.kind === "statement" ? "Ungkapan" : "Kata"}</span>` : ""}
                     <button type="button" class="ir-chip ${isMastered ? "is-active" : ""}" data-fc-master-id="${esc(it.itemId)}">${isMastered ? "✓ Hafal" : "Hafal"}</button>
                   </div>
                 </div>
@@ -1719,16 +2660,16 @@
           </div>
         ` : `
           <div class="ir-panel ir-placeholder">
-            <p style="margin:0;">Tidak ada frasa yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
+            <p style="margin:0;">Tidak ada ${unitLabel} yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
           </div>
         `}
       `;
     } else if (fc.viewMode === "table") {
       bodyHtml = `
         <div class="ir-fc-search-row">
-          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari frasa kana, romaji, atau arti…" aria-label="Cari frasa di Tabel Hafalan">
+          <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari ${unitLabel} kana, romaji, atau arti…" aria-label="Cari ${unitLabel} di Tabel Hafalan">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} frasa</span>
+            <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} ${unitLabel}</span>
             <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
           </div>
         </div>
@@ -1739,6 +2680,8 @@
                 <tr>
                   <th>#</th>
                   <th>Bab</th>
+                  ${isVocab ? `<th>Jenis</th>` : ""}
+                  ${isVocab ? `<th>Kelompok</th>` : ""}
                   ${store.showEmoji ? `<th>Emoji</th>` : ""}
                   <th>Bahasa Jepang (Kana)</th>
                   ${store.showRomaji ? `<th>Romaji</th>` : ""}
@@ -1749,12 +2692,14 @@
               </thead>
               <tbody>
                 ${filteredList.map((it, idx) => {
-                  const isMastered = store.cardMastered.includes(it.itemId);
+                  const isMastered = masteredArr.includes(it.itemId);
                   return `
                     <tr class="ir-fc-table-row ${isMastered ? "is-mastered" : ""}">
                       <td>${idx + 1}</td>
-                      <td><a class="ir-badge ir-badge-link" href="#/bab/${it.babNum}/dialog">${String(it.babNum).padStart(2, "0")}</a></td>
-                      ${store.showEmoji ? `<td><span class="ir-table-emoji" aria-hidden="true">${esc(getPhraseEmoji(it.itemId, it.babNum))}</span></td>` : ""}
+                      <td><a class="ir-badge ir-badge-link" href="#/bab/${it.babNum}/${backTab}">${String(it.babNum).padStart(2, "0")}</a></td>
+                      ${isVocab ? `<td><span class="ir-badge ${it.kind === "statement" ? "ir-badge-accent" : ""}">${it.kind === "statement" ? "Ungkapan" : "Kata"}</span></td>` : ""}
+                      ${isVocab ? `<td style="font-size:12px;color:var(--ir-ink-muted);">${esc(it.group || "")}</td>` : ""}
+                      ${store.showEmoji ? `<td><span class="ir-table-emoji" aria-hidden="true">${esc(getStudioItemEmoji(it))}</span></td>` : ""}
                       <td class="ir-fc-table-jp">${formatJp(it.jp)}</td>
                       ${store.showRomaji ? `<td class="ir-fc-table-romaji">${esc(it.romaji)}</td>` : ""}
                       <td>${esc(it.id)}</td>
@@ -1768,7 +2713,7 @@
           </div>
         ` : `
           <div class="ir-panel ir-placeholder">
-            <p style="margin:0;">Tidak ada frasa yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
+            <p style="margin:0;">Tidak ada ${unitLabel} yang cocok dengan kata kunci <strong>${esc(fc.search)}</strong>.</p>
           </div>
         `}
       `;
@@ -1779,20 +2724,39 @@
       <div class="ir-breadcrumb">
         <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          ${singleBabNum ? `<a class="ir-btn ir-btn-ghost" href="#/bab/${singleBabNum}/dialog">← Kembali ke Bab ${singleBabNum}</a>` : ""}
+          ${singleBabNum ? `<a class="ir-btn ir-btn-ghost" href="#/bab/${singleBabNum}/${backTab}">← Kembali ke Bab ${singleBabNum}</a>` : ""}
           <a class="ir-btn ir-btn-ghost" href="#/drill">🎧 Latihan Ketik</a>
         </div>
       </div>
 
       <section class="ir-detail-hero">
         <p class="ir-eyebrow">KOTOBA &amp; UCAPAN STUDIO · HAFALAN CEPAT KANA</p>
-        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🃏 Studio Frasa &amp; Flashcard</h1>
+        <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🃏 Studio Frasa &amp; Kosakata</h1>
         <p class="ir-hero-lead" style="margin:4px 0 0;">
-          Pilih multi-bab bebas (misal Bab 1 + 3 + 10), ganti tampilan <strong>Kartu Gede</strong>, <strong>Grid Kartu</strong>, atau <strong>Tabel Hafalan</strong>. Status hafal tersinkron otomatis dengan tiap bab.
+          Ganti sumber antara <strong>Frasa Kunci (${totalPhrasesCount})</strong> dan <strong>Kosakata Buku (${totalVocabCount})</strong>, pilih multi-bab bebas (misal Bab 1 + 10), dan gunakan tampilan <strong>Kartu Gede</strong>, <strong>Grid Kartu</strong>, atau <strong>Tabel Hafalan</strong>.
         </p>
       </section>
 
       <div class="ir-panel ir-drill-controls">
+        <div class="ir-drill-control-row">
+          <span class="ir-control-lbl">Sumber:</span>
+          <div class="ir-fc-source-row" role="group" aria-label="Pilih Sumber Kartu">
+            <button type="button" class="ir-chip ir-fc-source-chip ${!isVocab ? "is-active" : ""}" data-fc-source="phrases" aria-pressed="${!isVocab ? "true" : "false"}">💬 Frasa Kunci (${totalPhrasesCount})</button>
+            <button type="button" class="ir-chip ir-fc-source-chip ${isVocab ? "is-active" : ""}" data-fc-source="vocab" aria-pressed="${isVocab ? "true" : "false"}">📚 Kosakata Buku (${totalVocabCount})</button>
+          </div>
+        </div>
+
+        ${isVocab ? `
+          <div class="ir-drill-control-row">
+            <span class="ir-control-lbl">Jenis:</span>
+            <div class="ir-chip-group" role="group" aria-label="Filter Jenis Kosakata">
+              <button type="button" class="ir-chip ${activeVocabKind === "all" ? "is-active" : ""}" data-fc-vocab-kind="all" aria-pressed="${activeVocabKind === "all" ? "true" : "false"}">Semua (${basePool.length})</button>
+              <button type="button" class="ir-chip ${activeVocabKind === "statement" ? "is-active" : ""}" data-fc-vocab-kind="statement" aria-pressed="${activeVocabKind === "statement" ? "true" : "false"}">💬 Ungkapan (${vocabStmtCount})</button>
+              <button type="button" class="ir-chip ${activeVocabKind === "word" ? "is-active" : ""}" data-fc-vocab-kind="word" aria-pressed="${activeVocabKind === "word" ? "true" : "false"}">📖 Kata (${vocabWordCount})</button>
+            </div>
+          </div>
+        ` : ""}
+
         <div class="ir-drill-control-row">
           <span class="ir-control-lbl">Cakupan:</span>
           <div class="ir-chip-group" role="group" aria-label="Filter Gelombang Flashcard">
@@ -1803,7 +2767,7 @@
               ${normBabs.length > 0 ? `🎯 Bab Dipilih (${normBabs.length})` : "🎯 Multi-Bab"}
             </button>
           </div>
-          <span class="ir-badge ir-badge-accent">${esc(getFlashcardScopeLabel(fc))} · ${allPool.length} frasa</span>
+          <span class="ir-badge ir-badge-accent">${esc(getFlashcardScopeLabel(fc))} · ${allPool.length} ${unitLabel}</span>
         </div>
 
         <div class="ir-fc-bab-picker" id="irFcBabPicker" ${fc.pickerOpen ? "" : "hidden"}>
@@ -1863,12 +2827,39 @@
       ${bodyHtml}
     `;
 
+    root.querySelectorAll("[data-fc-source]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextSource = btn.dataset.fcSource === "vocab" ? "vocab" : "phrases";
+        ui.flashcards.search = "";
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, nextSource);
+        renderFlashcardsView();
+      });
+    });
+
+    root.querySelectorAll("[data-fc-vocab-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextKind = btn.dataset.fcVocabKind === "statement" || btn.dataset.fcVocabKind === "word"
+          ? btn.dataset.fcVocabKind
+          : "all";
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, "vocab", nextKind);
+        renderFlashcardsView();
+      });
+    });
+
+    const showAllKindBtn = document.getElementById("btnFcShowAllKind");
+    if (showAllKindBtn) {
+      showAllKindBtn.addEventListener("click", () => {
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, "vocab", "all");
+        renderFlashcardsView();
+      });
+    }
+
     root.querySelectorAll("[data-fc-scope]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const nextScope = btn.dataset.fcScope || "all";
         resetFlashcards(nextScope, ui.flashcards.status, false, []);
-        if (/^#\/flashcards\/bab\//i.test(window.location.hash || "")) {
-          window.location.hash = "#/flashcards";
+        if (/^#\/flashcards\/(?:vocab\/)?bab\//i.test(window.location.hash || "")) {
+          window.location.hash = ui.flashcards.source === "vocab" ? "#/flashcards/vocab" : "#/flashcards";
         }
         renderFlashcardsView();
       });
@@ -1909,8 +2900,8 @@
     if (babResetBtn) {
       babResetBtn.addEventListener("click", () => {
         resetFlashcards("all", ui.flashcards.status, false, []);
-        if (/^#\/flashcards\/bab\//i.test(window.location.hash || "")) {
-          window.location.hash = "#/flashcards";
+        if (/^#\/flashcards\/(?:vocab\/)?bab\//i.test(window.location.hash || "")) {
+          window.location.hash = ui.flashcards.source === "vocab" ? "#/flashcards/vocab" : "#/flashcards";
         }
         renderFlashcardsView();
       });
@@ -2303,7 +3294,8 @@
       hintRomaji: false,
       feedback: null,
       results: [],
-      done: false
+      done: false,
+      unlocked: []
     };
   }
 
@@ -2395,6 +3387,25 @@
       const total = d.results.length;
       const correct = d.results.filter((r) => r.correct).length;
       const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const drillUnlocked = Array.isArray(d.unlocked) ? d.unlocked : [];
+      const drillUnlockedHtml = drillUnlocked.length
+        ? `
+          <div class="ir-ach-new-wrap" style="margin-bottom:14px;text-align:left;">
+            <div class="ir-eyebrow" style="margin-bottom:6px;text-align:center;">🏆 PENCAPAIAN BARU</div>
+            <div class="ir-achievement-grid">
+              ${drillUnlocked.map((a) => `
+                <div class="ir-achievement-card is-unlocked">
+                  <span class="ir-ach-icon" aria-hidden="true">${esc(a.icon || "🏆")}</span>
+                  <div style="min-width:0;">
+                    <div class="ir-ach-title">${esc(a.title || "")}</div>
+                    <div class="ir-ach-desc">${esc(a.desc || "")}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
       const reviewHtml = d.results.map((r, idx) => `
         <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
           <div style="min-width:0;flex:1;">
@@ -2420,6 +3431,7 @@
             ${pct >= 80 ? "Mantap! Refleks mendengar dan mengetik Kana kamu semakin tajam." : "Bagus sudah menyelesaikan sesi. Putar ulang audio frasa yang terlewat lalu coba lagi!"}
           </p>
           ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik (${esc(d.scopeKey)}): ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          ${drillUnlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;">
             <button type="button" class="ir-btn ir-btn-primary" id="btnDrillRetry">↻ Ulangi Sesi</button>
             <a class="ir-btn" href="#/quiz-hub">🎯 Kuis Skenario Gabungan</a>
@@ -2757,6 +3769,8 @@
             pct
           });
           saveDrillBest(ui.drill.scopeKey, correct, total);
+          const unlocked = evaluateCandoAchievements(store, META);
+          ui.drill.unlocked = Array.isArray(unlocked) ? unlocked : [];
           saveStore();
           ui.drill.done = true;
         } else {
@@ -2778,6 +3792,672 @@
     root.querySelectorAll("[data-speak]").forEach((btn) => {
       btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
     });
+  }
+
+  /* =========================================================================
+   * View 4b: Uji Can-do Tanpa Hint (#/uji/<no>)
+   * ========================================================================= */
+  function getCandoTestData(no) {
+    const key = String(no == null ? "" : no).trim();
+    if (!key) return null;
+    const bank = window.MNN_IRODORI_A1_CANDO_TESTS;
+    if (!bank || typeof bank !== "object" || Array.isArray(bank)) return null;
+    const raw = bank[key];
+    if (!raw || typeof raw !== "object") return null;
+    const items = (Array.isArray(raw.items) ? raw.items : []).filter(
+      (it) => it && typeof it === "object" && typeof it.type === "string" && it.type && typeof it.id === "string" && it.id
+    );
+    if (!items.length) return null;
+    const metaCando = candoByNo.get(key);
+    return {
+      candoNo: key,
+      lesson: Number(raw.lesson) || (metaCando ? Number(metaCando.lesson) : 0) || 0,
+      items
+    };
+  }
+
+  function buildCandoKanaBlocks(answer) {
+    const clean = String(answer == null ? "" : answer);
+    if (!clean.trim()) return { blocks: [] };
+    let built = null;
+    if (T && typeof T.buildPhraseKanaBlocks === "function") {
+      built = T.buildPhraseKanaBlocks(clean);
+    }
+    let blocks = built && Array.isArray(built.blocks)
+      ? built.blocks
+          .filter((b) => b && typeof b.text === "string" && b.text)
+          .map((b, idx) => ({ text: b.text, uid: String(b.uid == null ? idx : b.uid) }))
+      : [];
+    if (!blocks.length) {
+      const chars = Array.from(stripDrillPunct(toSpeechText(clean)));
+      if (!chars.length) return { blocks: [] };
+      const distractorPool = [
+        "あ", "い", "う", "え", "お", "か", "き", "く", "け", "こ",
+        "さ", "し", "す", "せ", "そ", "た", "ち", "つ", "て", "と",
+        "な", "に", "ぬ", "ね", "の", "は", "ひ", "ふ", "へ", "ほ",
+        "ま", "み", "む", "め", "も", "や", "ゆ", "よ", "ら", "り",
+        "る", "れ", "ろ", "わ", "を", "ん"
+      ];
+      const used = new Set(chars);
+      const extras = [];
+      const poolShuffled = shuffleList(distractorPool);
+      for (let i = 0; i < poolShuffled.length && extras.length < 3; i++) {
+        if (!used.has(poolShuffled[i])) {
+          used.add(poolShuffled[i]);
+          extras.push(poolShuffled[i]);
+        }
+      }
+      blocks = shuffleList(chars.concat(extras)).map((text, idx) => ({ text, uid: `${idx}-${text}` }));
+    }
+    return { blocks };
+  }
+
+  function prepCandoTestItem(it) {
+    const copy = { ...it };
+    if (copy.type === "audio-choice" || copy.type === "reading-choice") {
+      const prepared = prepareQuizQuestion({
+        options: Array.isArray(it.options) ? it.options.slice() : [],
+        optionRomajis: Array.isArray(it.optionRomajis) ? it.optionRomajis.slice() : [],
+        answer: it.answer
+      });
+      copy.options = Array.isArray(prepared.options) ? prepared.options : [];
+      copy.optionRomajis = Array.isArray(prepared.optionRomajis) ? prepared.optionRomajis : [];
+      copy.answer = Number.isInteger(prepared.answer) ? prepared.answer : (Number(prepared.answer) || 0);
+    }
+    if (copy.type === "type-answer") {
+      copy.blocks = buildCandoKanaBlocks(it.answer);
+    }
+    return copy;
+  }
+
+  function createCandoTestState() {
+    return {
+      active: false,
+      unavailable: false,
+      candoNo: "",
+      lessonNum: 1,
+      items: [],
+      index: 0,
+      picked: null,
+      inputMode: "type",
+      input: "",
+      blockSelected: [],
+      feedback: null,
+      results: [],
+      done: false,
+      unlocked: []
+    };
+  }
+
+  function resetCandoTestState() {
+    ui.candoTest = createCandoTestState();
+  }
+
+  function startCandoTest(no) {
+    const key = String(no == null ? "" : no).trim();
+    const metaCando = candoByNo.get(key);
+    const data = getCandoTestData(key);
+    const state = createCandoTestState();
+    state.active = true;
+    state.candoNo = key;
+    state.lessonNum = data ? data.lesson : (metaCando ? Number(metaCando.lesson) || 1 : 1);
+    if (!state.lessonNum) state.lessonNum = metaCando ? Number(metaCando.lesson) || 1 : 1;
+    if (!data) {
+      state.unavailable = true;
+      ui.candoTest = state;
+      return false;
+    }
+    state.items = data.items.map(prepCandoTestItem);
+    ui.candoTest = state;
+    return true;
+  }
+
+  function isCandoTypeAnswerCorrect(rawInput, item) {
+    if (!item) return false;
+    const raw = String(rawInput == null ? "" : rawInput).trim();
+    if (!raw) return false;
+    const targets = [];
+    if (Array.isArray(item.accepted)) {
+      item.accepted.forEach((acc) => {
+        if (typeof acc === "string" && acc.trim()) targets.push(acc);
+      });
+    }
+    if (typeof item.answer === "string" && item.answer.trim() && targets.indexOf(item.answer) < 0) {
+      targets.push(item.answer);
+    }
+    const rawNorm = normalizeKanaForDrill(raw);
+    const convertedNorm = normalizeKanaForDrill(convertDrillInputToKana(raw));
+    for (let i = 0; i < targets.length; i++) {
+      const targetNorm = normalizeKanaForDrill(targets[i]);
+      if (targetNorm && (rawNorm === targetNorm || convertedNorm === targetNorm)) return true;
+    }
+    if (typeof item.answerRomaji === "string" && item.answerRomaji.trim()) {
+      if (normalizeRomajiLoose(raw) === normalizeRomajiLoose(item.answerRomaji)) return true;
+    }
+    return false;
+  }
+
+  function handleCandoAnswer(ct, item, correct, typed) {
+    const now = Date.now();
+    ct.feedback = { correct: Boolean(correct), typed: typed || "" };
+    if (correct) {
+      ct.results.push({ itemId: item.id, correct: true, at: now });
+      return;
+    }
+    appendCandoLog(store, {
+      at: now,
+      type: "test_fail",
+      candoNo: ct.candoNo,
+      label: `Uji Can-do ${ct.candoNo} belum lulus (soal ${ct.index + 1})`,
+      detail: `Item ${item.id || ct.index + 1} belum tepat`
+    });
+    saveStore();
+  }
+
+  function finalizeCandoTestPass(ct) {
+    const now = Date.now();
+    const total = ct.items.length;
+    const correct = ct.results.filter((r) => r.correct).length;
+    const wasVerified = Boolean(getCandoVerified(store, ct.candoNo));
+    const score = `${correct}/${total}`;
+    setCandoVerified(store, ct.candoNo, { at: now, score });
+    appendCandoLog(store, {
+      at: now,
+      type: "test_pass",
+      candoNo: ct.candoNo,
+      label: `Lulus Uji Can-do ${ct.candoNo} (${score})${wasVerified ? " · uji ulang" : ""}`,
+      detail: wasVerified ? "Uji ulang tetap lulus" : "Lulus tanpa hint"
+    });
+    const unlocked = evaluateCandoAchievements(store, META);
+    ct.unlocked = Array.isArray(unlocked) ? unlocked : [];
+    ct.done = true;
+    saveStore();
+    return ct.unlocked;
+  }
+
+  function renderCandoFeedbackHtml(ct, item, isLast) {
+    const fb = ct.feedback;
+    if (!fb) return "";
+    if (!fb.correct) {
+      let correctAnswerHtml = "";
+      if (item.type === "audio-choice" || item.type === "reading-choice") {
+        const opts = Array.isArray(item.options) ? item.options : [];
+        const ansIdx = Number.isInteger(item.answer) ? item.answer : (Number(item.answer) || 0);
+        const romajis = Array.isArray(item.optionRomajis) ? item.optionRomajis : [];
+        const rText = romajis[ansIdx] || "";
+        correctAnswerHtml = `<div class="ir-cando-answer-line">Jawaban benar: <strong>${String.fromCharCode(65 + ansIdx)}.</strong> ${formatJp(opts[ansIdx] || "")}${store.showRomaji && rText ? ` <em>(${esc(rText)})</em>` : ""}</div>`;
+      } else {
+        correctAnswerHtml = `<div class="ir-cando-answer-line">Jawaban benar: <strong>${formatJp(item.answer || "")}</strong>${store.showRomaji && item.answerRomaji ? ` <em>(${esc(item.answerRomaji)})</em>` : ""}</div>`;
+      }
+      let typedHtml = "";
+      if (item.type === "type-answer" && fb.typed) {
+        typedHtml = `<div class="ir-cando-typed">Jawabanmu: <strong>${esc(fb.typed)}</strong></div>`;
+      } else if ((item.type === "audio-choice" || item.type === "reading-choice") && Number.isInteger(ct.picked)) {
+        const opts = Array.isArray(item.options) ? item.options : [];
+        typedHtml = `<div class="ir-cando-typed">Pilihanmu: <strong>${String.fromCharCode(65 + ct.picked)}.</strong> ${formatJp(opts[ct.picked] || "")}</div>`;
+      }
+      return `
+        <div class="ir-drill-feedback is-wrong ir-cando-feedback" style="margin-top:14px;">
+          <div class="ir-drill-fb-title">✕ Belum tepat</div>
+          ${correctAnswerHtml}
+          ${typedHtml}
+          ${item.explain ? `<p class="ir-cando-explain">${formatJp(item.explain)}</p>` : ""}
+          <div class="ir-cando-feedback-actions">
+            <button type="button" class="ir-btn ir-btn-primary" id="btnCandoRetryFromStart">Coba Ulang dari Awal</button>
+          </div>
+        </div>
+      `;
+    }
+    let answerLine = "";
+    if (item.type === "type-answer") {
+      answerLine = `<div class="ir-cando-answer-line">Jawaban: <strong>${formatJp(item.answer || "")}</strong>${store.showRomaji && item.answerRomaji ? ` <em>(${esc(item.answerRomaji)})</em>` : ""}</div>`;
+    } else {
+      const opts = Array.isArray(item.options) ? item.options : [];
+      const ansIdx = Number.isInteger(item.answer) ? item.answer : (Number(item.answer) || 0);
+      const romajis = Array.isArray(item.optionRomajis) ? item.optionRomajis : [];
+      const rText = romajis[ansIdx] || "";
+      answerLine = `<div class="ir-cando-answer-line">Jawaban: <strong>${String.fromCharCode(65 + ansIdx)}.</strong> ${formatJp(opts[ansIdx] || "")}${store.showRomaji && rText ? ` <em>(${esc(rText)})</em>` : ""}</div>`;
+    }
+    return `
+      <div class="ir-drill-feedback is-correct ir-cando-feedback" style="margin-top:14px;">
+        <div class="ir-drill-fb-title">✓ Benar</div>
+        ${answerLine}
+        ${item.explain ? `<p class="ir-cando-explain">${formatJp(item.explain)}</p>` : ""}
+        <div class="ir-cando-feedback-actions">
+          <button type="button" class="ir-btn ir-btn-primary" id="btnCandoNext">Lanjut →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCandoTestView() {
+    const root = document.getElementById("irodoriRoot");
+    if (!root) return;
+    const ct = ui.candoTest;
+    const metaCando = candoByNo.get(String(ct.candoNo || ""));
+    const lessonNum = Number(ct.lessonNum) || (metaCando ? Number(metaCando.lesson) : 1) || 1;
+    const backHref = `#/bab/${lessonNum}/cando`;
+
+    if (!ct.active || ct.unavailable || !Array.isArray(ct.items) || !ct.items.length) {
+      root.innerHTML = `
+        ${renderAudioBannerHtml()}
+        <div class="ir-breadcrumb">
+          <a class="ir-btn ir-btn-ghost" href="${backHref}">← Kembali ke Can-do</a>
+          <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        </div>
+        <section class="ir-detail-hero">
+          <p class="ir-eyebrow">UJI CAN-DO · TANPA HINT</p>
+          <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🧪 Uji Can-do ${esc(ct.candoNo || "")}</h1>
+          <p class="ir-cando-honest-note" style="margin:8px 0 0;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
+        </section>
+        <div class="ir-panel ir-placeholder">
+          <div class="ir-placeholder-icon" aria-hidden="true">🧪</div>
+          <h3>Bank soal uji Can-do ini belum tersedia</h3>
+          <p>Data soal uji belum termuat di browser ini. Kamu tetap bisa belajar materi dan menandai klaim bintang ☆/☆☆/☆☆☆ secara manual.</p>
+          <a class="ir-btn ir-btn-primary" href="${backHref}">← Kembali ke Can-do</a>
+        </div>
+      `;
+      return;
+    }
+
+    if (ct.done) {
+      const total = ct.items.length;
+      const correct = ct.results.filter((r) => r.correct).length;
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const verified = getCandoVerified(store, ct.candoNo);
+      const unlocked = Array.isArray(ct.unlocked) ? ct.unlocked : [];
+      const unlockedHtml = unlocked.length
+        ? `
+          <div class="ir-ach-new-wrap">
+            <div class="ir-eyebrow" style="margin-bottom:6px;">🏆 PENCAPAIAN BARU</div>
+            <div class="ir-achievement-grid">
+              ${unlocked.map((a) => `
+                <div class="ir-achievement-card is-unlocked">
+                  <span class="ir-ach-icon" aria-hidden="true">${esc(a.icon || "🏆")}</span>
+                  <div style="min-width:0;">
+                    <div class="ir-ach-title">${esc(a.title || "")}</div>
+                    <div class="ir-ach-desc">${esc(a.desc || "")}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
+      root.innerHTML = `
+        ${renderAudioBannerHtml()}
+        <div class="ir-breadcrumb">
+          <a class="ir-btn ir-btn-ghost" href="${backHref}">← Kembali ke Can-do</a>
+          <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
+        </div>
+        <div class="ir-panel ir-summary-panel ir-cando-success-panel">
+          <p class="ir-eyebrow">HASIL UJI CAN-DO ${esc(ct.candoNo)} · TANPA HINT</p>
+          <div class="ir-cando-success-title">✅ Teruji!</div>
+          ${metaCando ? `<div class="ir-cando-success-cando">Can-do ${esc(ct.candoNo)} · ${formatJp(metaCando.titleJp)}</div>` : ""}
+          <div class="ir-summary-score">${correct} / ${total} <span>(${pct}%)</span></div>
+          <p class="ir-cando-honest-note" style="margin:8px auto 14px;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
+          ${verified ? `<div><span class="ir-badge ir-badge-verified">✅ Teruji tersimpan${verified.score ? ` · ${esc(verified.score)}` : ""}</span></div>` : ""}
+          ${unlockedHtml}
+          <div class="ir-quick-actions" style="justify-content:center;margin-top:14px;">
+            <a class="ir-btn ir-btn-primary" href="${backHref}">← Kembali ke Can-do</a>
+            <button type="button" class="ir-btn ir-btn-accent" id="btnCandoRetest">↻ Ulangi Tes</button>
+          </div>
+        </div>
+      `;
+      const retestBtn = document.getElementById("btnCandoRetest");
+      if (retestBtn) {
+        retestBtn.addEventListener("click", () => {
+          startCandoTest(ct.candoNo);
+          renderCandoTestView();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        });
+      }
+      return;
+    }
+
+    const item = ct.items[ct.index];
+    if (!item) {
+      ct.index = 0;
+      renderCandoTestView();
+      return;
+    }
+    const total = ct.items.length;
+    const isLast = ct.index + 1 >= total;
+    const fb = ct.feedback;
+    const progressPct = Math.round(((ct.index + (fb ? 1 : 0)) / total) * 100);
+    const instrHtml = item.instruction ? `<p class="ir-cando-test-instr">${formatJp(item.instruction)}</p>` : "";
+    const typeBadge = item.type === "audio-choice"
+      ? `<span class="ir-badge ir-badge-warn">🎧 Dengar</span>`
+      : item.type === "reading-choice"
+      ? `<span class="ir-badge ir-badge-warn">📖 Baca</span>`
+      : `<span class="ir-badge ir-badge-warn">✍️ Tulis</span>`;
+
+    let itemBodyHtml = "";
+
+    if (item.type === "audio-choice") {
+      const opts = Array.isArray(item.options) ? item.options : [];
+      const optionRomajis = Array.isArray(item.optionRomajis) ? item.optionRomajis : [];
+      const optionsHtml = opts.map((opt, oi) => {
+        let cls = "ir-quiz-opt";
+        if (fb) {
+          if (oi === item.answer) cls += " is-correct";
+          else if (ct.picked === oi && !fb.correct) cls += " is-wrong";
+        }
+        const rText = optionRomajis[oi] || "";
+        return `
+          <button type="button" class="${cls}" data-cando-opt="${oi}" ${fb ? "disabled" : ""}>
+            <strong>${String.fromCharCode(65 + oi)}.</strong>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="line-height:1.65;">${formatJp(opt)}</span>
+              ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
+            </span>
+          </button>
+        `;
+      }).join("");
+      itemBodyHtml = `
+        ${instrHtml}
+        ${item.scenario ? `<div class="ir-cando-scenario"><span class="ir-cando-scenario-lbl">Skenario</span><p>${formatJp(item.scenario)}</p></div>` : ""}
+        <div class="ir-cando-audio-row">
+          <button type="button" class="ir-btn ir-btn-primary" id="btnCandoPlayAudio" data-idle-label="🔊 Putar Audio">🔊 Putar Audio</button>
+          <span class="ir-cando-audio-note">Dengarkan audio, lalu pilih respons yang paling tepat.</span>
+        </div>
+        ${fb && item.audio ? `<div class="ir-cando-audio-reveal">Teks audio: <strong>${formatJp(item.audio)}</strong></div>` : ""}
+        <div class="ir-cando-options" role="group" aria-label="Pilihan jawaban">${optionsHtml}</div>
+        ${renderCandoFeedbackHtml(ct, item, isLast)}
+      `;
+    } else if (item.type === "reading-choice") {
+      const lines = Array.isArray(item.materialLines) ? item.materialLines : [];
+      const opts = Array.isArray(item.options) ? item.options : [];
+      const optionRomajis = Array.isArray(item.optionRomajis) ? item.optionRomajis : [];
+      const optionsHtml = opts.map((opt, oi) => {
+        let cls = "ir-quiz-opt";
+        if (fb) {
+          if (oi === item.answer) cls += " is-correct";
+          else if (ct.picked === oi && !fb.correct) cls += " is-wrong";
+        }
+        const rText = optionRomajis[oi] || "";
+        return `
+          <button type="button" class="${cls}" data-cando-opt="${oi}" ${fb ? "disabled" : ""}>
+            <strong>${String.fromCharCode(65 + oi)}.</strong>
+            <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+              <span style="line-height:1.65;">${formatJp(opt)}</span>
+              ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
+            </span>
+          </button>
+        `;
+      }).join("");
+      itemBodyHtml = `
+        ${instrHtml}
+        <div class="ir-cando-reading-card">
+          <div class="ir-cando-reading-title">${esc(item.materialTitle || "Papan")}</div>
+          <div class="ir-cando-reading-lines">
+            ${lines.map((ln) => `
+              <div class="ir-sign-line">
+                <div class="ir-sign-jp">${formatSignJp(ln && ln.jp ? ln.jp : "")}</div>
+                ${fb && store.showRomaji && ln && ln.romaji ? `<div class="ir-rw-romaji">${esc(ln.romaji)}</div>` : ""}
+                ${fb && ln && ln.id ? `<div class="ir-rw-id">${esc(ln.id)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          ${fb ? "" : `<div class="ir-cando-audio-note" style="margin-top:8px;">Baca papan di atas dulu — romaji &amp; arti Indonesia muncul setelah kamu menjawab.</div>`}
+        </div>
+        ${item.question ? `<div class="ir-cando-question">${formatJp(item.question)}</div>` : ""}
+        <div class="ir-cando-options" role="group" aria-label="Pilihan jawaban">${optionsHtml}</div>
+        ${renderCandoFeedbackHtml(ct, item, isLast)}
+      `;
+    } else {
+      const mode = ct.inputMode === "blocks" ? "blocks" : "type";
+      let answerAreaHtml = "";
+      if (mode === "blocks") {
+        const blocks = item.blocks && Array.isArray(item.blocks.blocks) ? item.blocks.blocks : [];
+        const selected = Array.isArray(ct.blockSelected) ? ct.blockSelected : [];
+        const selectedSet = new Set(selected);
+        answerAreaHtml = `
+          <div class="ir-drill-blocks-wrap ir-cando-blocks-wrap">
+            <div class="ir-block-tray" aria-label="Susunan jawabanmu">
+              ${selected.length
+                ? selected.map((bIdx, pos) => {
+                    const blk = blocks[bIdx];
+                    return `<button type="button" class="ir-block-chip is-selected" data-cando-block-remove="${pos}" title="Ketuk untuk hapus blok">${esc(blk ? blk.text : "")}</button>`;
+                  }).join("")
+                : `<span class="ir-block-placeholder">Ketuk blok kana di bawah untuk menyusun jawaban…</span>`}
+            </div>
+            <div class="ir-block-pool" role="group" aria-label="Pilihan blok kana">
+              ${blocks.map((blk, bIdx) => {
+                const isUsed = selectedSet.has(bIdx);
+                return `<button type="button" class="ir-block-chip ${isUsed ? "is-used" : ""}" data-cando-block-pick="${bIdx}" ${isUsed ? "disabled" : ""}>${esc(blk ? blk.text : "")}</button>`;
+              }).join("")}
+            </div>
+            <div class="ir-block-actions">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnCandoBlockBack" ${selected.length === 0 ? "disabled" : ""}>⌫ Hapus</button>
+                <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnCandoBlockClear" ${selected.length === 0 ? "disabled" : ""}>↻ Ulang</button>
+              </div>
+              <button type="button" class="ir-btn ir-btn-primary" id="btnCandoCheckBlocks" ${selected.length === 0 ? "disabled" : ""}>Periksa</button>
+            </div>
+          </div>
+        `;
+      } else {
+        answerAreaHtml = `
+          <form class="ir-drill-form ir-cando-type-form" id="irCandoTypeForm">
+            <input type="text" id="irCandoTypeInput" class="ir-drill-input" value="${esc(ct.input || "")}" placeholder="${store.autoKanaLive ? "Ketik romaji otomatis jadi kana, atau ketik kana langsung" : "Ketik kana (atau romaji) jawabanmu"}" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Ketik jawaban bahasa Jepang">
+            <button type="submit" class="ir-btn ir-btn-primary">Periksa</button>
+          </form>
+        `;
+      }
+      itemBodyHtml = `
+        ${instrHtml}
+        ${item.scenario ? `<div class="ir-cando-scenario"><span class="ir-cando-scenario-lbl">Skenario</span><p>${formatJp(item.scenario)}</p></div>` : ""}
+        ${item.prompt ? `<div class="ir-cando-question">${formatJp(item.prompt)}</div>` : ""}
+        ${fb ? "" : `
+          <div class="ir-cando-mode-row">
+            <span class="ir-cando-mode-lbl">Mode jawaban:</span>
+            <div class="ir-chip-group" role="group" aria-label="Mode input jawaban">
+              <button type="button" class="ir-chip ${mode === "type" ? "is-active" : ""}" data-cando-input-mode="type" aria-pressed="${mode === "type" ? "true" : "false"}">⌨️ Ketik</button>
+              <button type="button" class="ir-chip ${mode === "blocks" ? "is-active" : ""}" data-cando-input-mode="blocks" aria-pressed="${mode === "blocks" ? "true" : "false"}">🧱 Blok Kana</button>
+            </div>
+          </div>
+        `}
+        ${fb ? "" : answerAreaHtml}
+        ${renderCandoFeedbackHtml(ct, item, isLast)}
+      `;
+    }
+
+    root.innerHTML = `
+      ${renderAudioBannerHtml()}
+      <div class="ir-breadcrumb">
+        <a class="ir-btn ir-btn-ghost" href="${backHref}">← Kembali ke Can-do</a>
+        <span class="ir-badge ir-badge-verified">🧪 Uji Can-do ${esc(ct.candoNo)} · Tanpa Hint</span>
+      </div>
+      <section class="ir-detail-hero">
+        <p class="ir-eyebrow">UJI CAN-DO ${esc(ct.candoNo)} · TANPA HINT</p>
+        <h1 class="ir-detail-jp" style="font-size:clamp(19px,2.8vw,24px);">🧪 ${esc(metaCando ? metaCando.titleRomaji || metaCando.titleJp : "Uji Can-do")}</h1>
+        ${metaCando ? `<div class="ir-cando-test-target">${formatJp(metaCando.titleJp)}</div>` : ""}
+        <p class="ir-cando-honest-note" style="margin:8px 0 0;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
+      </section>
+      <div class="ir-panel ir-cando-test-card">
+        <div class="ir-drill-head">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="ir-badge ir-badge-accent">SOAL ${ct.index + 1} / ${total}</span>
+            <span class="ir-badge">Can-do ${esc(ct.candoNo)}</span>
+            ${typeBadge}
+          </div>
+          <span class="ir-badge ir-badge-ok">Benar: ${ct.results.filter((r) => r.correct).length}/${total}</span>
+        </div>
+        <div class="ir-progress-track" style="margin:10px 0 16px;" aria-hidden="true">
+          <div class="ir-progress-fill is-verified" style="width:${progressPct}%"></div>
+        </div>
+        ${itemBodyHtml}
+      </div>
+    `;
+
+    const playAudioBtn = document.getElementById("btnCandoPlayAudio");
+    if (playAudioBtn && item.type === "audio-choice" && item.audio) {
+      playAudioBtn.addEventListener("click", () => {
+        speakJp(item.audio, playAudioBtn, 0);
+      });
+    }
+
+    root.querySelectorAll("[data-cando-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const itemNow = cur.items[cur.index];
+        if (!itemNow) return;
+        const picked = Number(btn.dataset.candoOpt);
+        if (!Number.isInteger(picked)) return;
+        const correct = picked === Number(itemNow.answer);
+        cur.picked = picked;
+        handleCandoAnswer(cur, itemNow, correct, "");
+        renderCandoTestView();
+      });
+    });
+
+    root.querySelectorAll("[data-cando-input-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const inputEl = document.getElementById("irCandoTypeInput");
+        if (inputEl) cur.input = inputEl.value;
+        const mode = btn.dataset.candoInputMode === "blocks" ? "blocks" : "type";
+        if (cur.inputMode === mode) return;
+        cur.inputMode = mode;
+        cur.blockSelected = [];
+        renderCandoTestView();
+      });
+    });
+
+    root.querySelectorAll("[data-cando-block-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const bIdx = Number(btn.dataset.candoBlockPick);
+        if (!Number.isInteger(bIdx)) return;
+        if (!Array.isArray(cur.blockSelected)) cur.blockSelected = [];
+        if (cur.blockSelected.includes(bIdx)) return;
+        cur.blockSelected.push(bIdx);
+        renderCandoTestView();
+      });
+    });
+
+    root.querySelectorAll("[data-cando-block-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const pos = Number(btn.dataset.candoBlockRemove);
+        if (!Number.isInteger(pos) || !Array.isArray(cur.blockSelected)) return;
+        cur.blockSelected.splice(pos, 1);
+        renderCandoTestView();
+      });
+    });
+
+    const blockBackBtn = document.getElementById("btnCandoBlockBack");
+    if (blockBackBtn) {
+      blockBackBtn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done || !Array.isArray(cur.blockSelected)) return;
+        cur.blockSelected.pop();
+        renderCandoTestView();
+      });
+    }
+
+    const blockClearBtn = document.getElementById("btnCandoBlockClear");
+    if (blockClearBtn) {
+      blockClearBtn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        cur.blockSelected = [];
+        renderCandoTestView();
+      });
+    }
+
+    const checkBlocksBtn = document.getElementById("btnCandoCheckBlocks");
+    if (checkBlocksBtn) {
+      checkBlocksBtn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const itemNow = cur.items[cur.index];
+        if (!itemNow) return;
+        const blocks = itemNow.blocks && Array.isArray(itemNow.blocks.blocks) ? itemNow.blocks.blocks : [];
+        const selected = Array.isArray(cur.blockSelected) ? cur.blockSelected : [];
+        if (!selected.length) return;
+        const assembled = selected.map((bIdx) => (blocks[bIdx] ? blocks[bIdx].text : "")).join("");
+        const correct = isCandoTypeAnswerCorrect(assembled, itemNow);
+        cur.input = assembled;
+        handleCandoAnswer(cur, itemNow, correct, assembled);
+        renderCandoTestView();
+      });
+    }
+
+    const typeForm = document.getElementById("irCandoTypeForm");
+    const typeInput = document.getElementById("irCandoTypeInput");
+    if (typeInput) {
+      let isComposing = false;
+      typeInput.addEventListener("compositionstart", () => { isComposing = true; });
+      typeInput.addEventListener("compositionend", () => { isComposing = false; });
+      typeInput.addEventListener("input", () => {
+        if (store.autoKanaLive && !isComposing && typeof S.convertLiveRomajiInput === "function") {
+          const rawVal = typeInput.value;
+          const pos = typeInput.selectionStart;
+          const converted = S.convertLiveRomajiInput(rawVal);
+          if (converted !== rawVal) {
+            const delta = converted.length - rawVal.length;
+            typeInput.value = converted;
+            if (typeof pos === "number") {
+              const nextPos = Math.max(0, Math.min(converted.length, pos + delta));
+              try { typeInput.setSelectionRange(nextPos, nextPos); } catch {}
+            }
+          }
+        }
+        ui.candoTest.input = typeInput.value;
+      });
+      if (!ui.candoTest.feedback) {
+        try { typeInput.focus(); } catch {}
+      }
+    }
+    if (typeForm) {
+      typeForm.addEventListener("submit", (ev) => {
+        ev.preventDefault();
+        const cur = ui.candoTest;
+        if (cur.feedback || cur.done) return;
+        const itemNow = cur.items[cur.index];
+        if (!itemNow) return;
+        const typed = typeInput ? typeInput.value.trim() : String(cur.input || "").trim();
+        if (!typed) return;
+        cur.input = typed;
+        const correct = isCandoTypeAnswerCorrect(typed, itemNow);
+        handleCandoAnswer(cur, itemNow, correct, typed);
+        renderCandoTestView();
+      });
+    }
+
+    const retryStartBtn = document.getElementById("btnCandoRetryFromStart");
+    if (retryStartBtn) {
+      retryStartBtn.addEventListener("click", () => {
+        startCandoTest(ui.candoTest.candoNo);
+        renderCandoTestView();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
+
+    const nextBtn = document.getElementById("btnCandoNext");
+    if (nextBtn) {
+      try { nextBtn.focus(); } catch {}
+      nextBtn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        if (!cur.feedback || !cur.feedback.correct) return;
+        if (cur.index + 1 >= cur.items.length) {
+          finalizeCandoTestPass(cur);
+        } else {
+          cur.index += 1;
+          cur.picked = null;
+          cur.input = "";
+          cur.blockSelected = [];
+          cur.feedback = null;
+        }
+        renderCandoTestView();
+      });
+    }
   }
 
   /* =========================================================================
@@ -2803,7 +4483,8 @@
       index: 0,
       picked: null,
       results: [],
-      done: false
+      done: false,
+      unlocked: []
     };
   }
 
@@ -2876,6 +4557,25 @@
       const correct = qh.results.filter((r) => r.correct).length;
       const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
       const best = store.quizScores[activeMode.key];
+      const hubUnlocked = Array.isArray(qh.unlocked) ? qh.unlocked : [];
+      const hubUnlockedHtml = hubUnlocked.length
+        ? `
+          <div class="ir-ach-new-wrap" style="margin-bottom:14px;text-align:left;">
+            <div class="ir-eyebrow" style="margin-bottom:6px;text-align:center;">🏆 PENCAPAIAN BARU</div>
+            <div class="ir-achievement-grid">
+              ${hubUnlocked.map((a) => `
+                <div class="ir-achievement-card is-unlocked">
+                  <span class="ir-ach-icon" aria-hidden="true">${esc(a.icon || "🏆")}</span>
+                  <div style="min-width:0;">
+                    <div class="ir-ach-title">${esc(a.title || "")}</div>
+                    <div class="ir-ach-desc">${esc(a.desc || "")}</div>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `
+        : "";
       const reviewHtml = qh.results.map((r, idx) => `
         <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
           <div style="min-width:0;flex:1;">
@@ -2901,6 +4601,7 @@
             ${pct >= 80 ? "Luar biasa! Pemahaman skenario hidup & kerja kamu sangat kuat." : "Kerja bagus! Pelajari pembahasan di bawah lalu ulangi untuk menaikkan skor terbaik."}
           </p>
           ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          ${hubUnlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;">
             <button type="button" class="ir-btn ir-btn-primary" id="btnHubRetry">↻ Ulangi Mode Ini</button>
             <button type="button" class="ir-btn" id="btnHubClear">Pilih Mode Lain</button>
@@ -3022,13 +4723,15 @@
           const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
           if (ui.quizHub.modeKey) {
             recordSessionHistory(store, {
-              kind: "quiz",
+              kind: "quiz-hub",
               label: activeMode ? activeMode.label : ui.quizHub.modeKey,
               correct,
               total,
               pct
             });
             saveQuizHubBest(ui.quizHub.modeKey, correct, total);
+            const unlocked = evaluateCandoAchievements(store, META);
+            ui.quizHub.unlocked = Array.isArray(unlocked) ? unlocked : [];
             saveStore();
           }
           ui.quizHub.done = true;
@@ -3406,6 +5109,37 @@
     }
   }
 
+  function formatEpochTime(ms) {
+    const n = Number(ms);
+    if (!Number.isFinite(n) || n <= 0) return "tanggal tidak tercatat";
+    try {
+      return new Date(n).toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    } catch {
+      try {
+        return new Date(n).toISOString();
+      } catch {
+        return "tanggal tidak tercatat";
+      }
+    }
+  }
+
+  function getLogTypeMeta(type) {
+    const map = {
+      claim: { label: "Klaim ☆☆☆", cls: "ir-badge-accent" },
+      test_pass: { label: "✓ Lulus Uji", cls: "ir-badge-verified" },
+      test_fail: { label: "✕ Gagal Uji", cls: "ir-badge-danger" },
+      reset_verified: { label: "↻ Reset Teruji", cls: "ir-badge-warn" },
+      achievement: { label: "🏆 Prestasi", cls: "ir-badge-warn" }
+    };
+    return map[type] || { label: type || "Aktivitas", cls: "" };
+  }
+
   function renderStatsView() {
     const root = document.getElementById("irodoriRoot");
     if (!root) return;
@@ -3414,6 +5148,53 @@
     const w3 = Math.round((stats.cando.lvl3 / totalCando) * 100);
     const w2 = Math.round((stats.cando.lvl2 / totalCando) * 100);
     const w1 = Math.round((stats.cando.lvl1 / totalCando) * 100);
+    const verifiedCount = Number(stats.cando.verified) || 0;
+    const pctVerified = Number(stats.cando.pctVerified) || 0;
+    const achievementDefs = getAchievementDefs();
+    const achievementsMap = store.achievements && typeof store.achievements === "object" ? store.achievements : {};
+    const unlockedAchievementCount = achievementDefs.filter(
+      (a) => a && Object.prototype.hasOwnProperty.call(achievementsMap, a.id)
+    ).length;
+    const logList = Array.isArray(store.candoTestLog) ? store.candoTestLog : [];
+    const logLimit = 50;
+    const visibleLog = logList.slice(0, logLimit);
+    const lessonVerifyHtml = (META.lessons || []).map((l) => {
+      const lp = getLessonProgress(l);
+      const full = lp.total > 0 && lp.verified >= lp.total;
+      return `<a class="ir-verify-pill ${full ? "is-full" : ""}" href="#/bab/${l.num}/cando" title="Buka Can-do Bab ${l.num}">Bab ${String(l.num).padStart(2, "0")}: <strong>${lp.verified}/${lp.total}</strong> ✅</a>`;
+    }).join("");
+    const achievementsHtml = achievementDefs.map((a) => {
+      const unlocked = Object.prototype.hasOwnProperty.call(achievementsMap, a.id);
+      const at = unlocked ? achievementsMap[a.id] : 0;
+      return `
+        <div class="ir-achievement-card ${unlocked ? "is-unlocked" : "is-locked"}">
+          <span class="ir-ach-icon" aria-hidden="true">${esc(unlocked ? (a.icon || "🏆") : "🔒")}</span>
+          <div style="min-width:0;">
+            <div class="ir-ach-title">${esc(a.title || a.id)}</div>
+            <div class="ir-ach-desc">${esc(a.desc || "")}</div>
+            <div class="ir-ach-time">${unlocked ? `Terbuka: ${esc(formatEpochTime(at))}` : "Belum terbuka"}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+    const logHtml = visibleLog.length
+      ? visibleLog.map((ev) => {
+          const evMeta = getLogTypeMeta(ev.type);
+          return `
+            <div class="ir-log-row">
+              <div class="ir-log-main">
+                <span class="ir-badge ${evMeta.cls}">${esc(evMeta.label)}</span>
+                <strong class="ir-log-label">${esc(ev.label || ev.type || "Aktivitas")}</strong>
+                ${ev.candoNo ? `<span class="ir-badge">Can-do ${esc(ev.candoNo)}</span>` : ""}
+              </div>
+              <div class="ir-log-meta">
+                ${ev.detail ? `<span class="ir-log-detail">${esc(ev.detail)}</span>` : ""}
+                <span class="ir-log-time">${esc(formatEpochTime(ev.at))}</span>
+              </div>
+            </div>
+          `;
+        }).join("")
+      : `<p class="ir-empty-note">Belum ada catatan aktivitas. Klaim Can-do atau ikuti 🧪 Uji Can-do untuk mulai mencatat log.</p>`;
 
     const noticeHtml = ui.stats.notice
       ? `<div class="ir-notice ${ui.stats.notice.type === "error" ? "is-error" : "is-ok"}" role="status">${esc(ui.stats.notice.text)}</div>`
@@ -3439,7 +5220,7 @@
       ? stats.history.map((h) => `
           <div class="ir-history-row">
             <div style="min-width:0;flex:1;">
-              <span class="ir-badge ${h.kind === "drill" ? "ir-badge-warn" : "ir-badge-accent"}">${h.kind === "drill" ? "Ketik" : "Kuis"}</span>
+              <span class="ir-badge ${h.kind === "drill" ? "ir-badge-warn" : (h.kind === "quiz-hub" ? "ir-badge-ok" : "ir-badge-accent")}">${h.kind === "drill" ? "Ketik" : (h.kind === "quiz-hub" ? "Gabungan" : "Kuis")}</span>
               <strong style="margin-left:6px;font-size:13px;">${esc(h.label || h.kind)}</strong>
               <span class="ir-history-time">${esc(formatHistoryTime(h.at))}</span>
             </div>
@@ -3447,6 +5228,27 @@
           </div>
         `).join("")
       : `<p style="margin:0;font-size:13px;color:var(--ir-ink-muted);">Belum ada riwayat sesi. Selesaikan kuis atau latihan ketik untuk mencatat progres di sini.</p>`;
+
+    let totalDialogsStats = 0;
+    let mixedDialogsStats = 0;
+    let sameMaleDialogsStats = 0;
+    let sameFemaleDialogsStats = 0;
+    Object.keys(LESSONS_DATA).forEach((k) => {
+      const ds = LESSONS_DATA[k] && Array.isArray(LESSONS_DATA[k].dialogs) ? LESSONS_DATA[k].dialogs : [];
+      ds.forEach((d) => {
+        totalDialogsStats += 1;
+        if (AUDIO && typeof AUDIO.buildDialogSpeakerMap === "function") {
+          const smap = AUDIO.buildDialogSpeakerMap(d && Array.isArray(d.lines) ? d.lines : []);
+          const genders = new Set(Object.keys(smap).map((spk) => smap[spk].gender));
+          if (genders.has("male") && genders.has("female")) mixedDialogsStats += 1;
+          else if (genders.has("male")) sameMaleDialogsStats += 1;
+          else if (genders.has("female")) sameFemaleDialogsStats += 1;
+        }
+      });
+    });
+    const voiceSummaryHtml = AUDIO && typeof AUDIO.buildDialogSpeakerMap === "function" && totalDialogsStats > 0
+      ? `${mixedDialogsStats} dari ${totalDialogsStats} dialog otomatis dipasangkan ♂ ↔ ♀; ${sameMaleDialogsStats + sameFemaleDialogsStats} dialog sesama gender${sameMaleDialogsStats > 0 && sameFemaleDialogsStats === 0 ? " (pria)" : (sameFemaleDialogsStats > 0 && sameMaleDialogsStats === 0 ? " (wanita)" : "")} dibedakan suara/pitch-nya. Jika perangkat hanya punya 1 suara <code>ja-JP</code>, pembeda pitch otomatis aktif.`
+      : `Suara dialog dipasangkan otomatis ♂ ↔ ♀. Jika perangkat hanya punya 1 suara <code>ja-JP</code>, pembeda pitch otomatis aktif.`;
 
     root.innerHTML = `
       ${renderAudioBannerHtml()}
@@ -3466,19 +5268,46 @@
       ${noticeHtml}
 
       <div class="ir-stats-grid">
-        <div class="ir-panel">
-          <div class="ir-eyebrow" style="margin-bottom:4px;">DISTRIBUSI CAN-DO 3 TINGKAT</div>
-          <div class="ir-big-metric">${stats.cando.lvl3}/${stats.cando.total} <span>(${stats.cando.pctDone}% Mandiri)</span></div>
-          <div class="ir-seg-bar" aria-hidden="true">
-            <span class="is-done" style="width:${w3}%"></span>
-            <span class="is-almost" style="width:${w2}%"></span>
-            <span class="is-help" style="width:${w1}%"></span>
+        <div class="ir-panel ir-stats-dual">
+          <div class="ir-eyebrow" style="margin-bottom:8px;">STATUS GANDA CAN-DO (${stats.cando.total})</div>
+          <div class="ir-dual-metrics">
+            <div class="ir-dual-metric">
+              <div class="ir-dual-metric-head">
+                <span class="ir-badge ir-badge-ok">Klaim Mandiri</span>
+                <span class="ir-dual-sub">bintang manual ☆/☆☆/☆☆☆</span>
+              </div>
+              <div class="ir-big-metric">${stats.cando.lvl3}/${stats.cando.total} <span>(${stats.cando.pctDone}% Mandiri)</span></div>
+              <div class="ir-seg-bar" aria-hidden="true">
+                <span class="is-done" style="width:${w3}%"></span>
+                <span class="is-almost" style="width:${w2}%"></span>
+                <span class="is-help" style="width:${w1}%"></span>
+              </div>
+              <div class="ir-cando-breakdown" style="margin-top:10px;">
+                <span class="ir-bd-item is-done">☆☆☆ Mandiri: <strong>${stats.cando.lvl3}</strong></span>
+                <span class="ir-bd-item is-almost">☆☆ Hampir: <strong>${stats.cando.lvl2}</strong></span>
+                <span class="ir-bd-item is-help">☆ Bantuan: <strong>${stats.cando.lvl1}</strong></span>
+                <span class="ir-bd-item">Belum: <strong>${stats.cando.lvl0}</strong></span>
+              </div>
+            </div>
+            <div class="ir-dual-metric">
+              <div class="ir-dual-metric-head">
+                <span class="ir-badge ir-badge-verified">✅ Teruji</span>
+                <span class="ir-dual-sub">terkunci · lulus Uji Can-do tanpa hint</span>
+              </div>
+              <div class="ir-big-metric is-verified">✅ ${verifiedCount}/${stats.cando.total} <span>(${pctVerified}% Teruji)</span></div>
+              <div class="ir-progress-track" aria-hidden="true" style="margin-top:10px;">
+                <div class="ir-progress-fill is-verified" style="width:${pctVerified}%"></div>
+              </div>
+              <div class="ir-cando-breakdown" style="margin-top:10px;">
+                <span class="ir-bd-item is-verified">✅ Teruji: <strong>${verifiedCount}</strong></span>
+                <span class="ir-bd-item">Belum teruji: <strong>${Math.max(0, stats.cando.total - verifiedCount)}</strong></span>
+              </div>
+              <p class="ir-cando-honest-note" style="margin:8px 0 0;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
+            </div>
           </div>
-          <div class="ir-cando-breakdown" style="margin-top:10px;">
-            <span class="ir-bd-item is-done">☆☆☆ Mandiri: <strong>${stats.cando.lvl3}</strong></span>
-            <span class="ir-bd-item is-almost">☆☆ Hampir: <strong>${stats.cando.lvl2}</strong></span>
-            <span class="ir-bd-item is-help">☆ Bantuan: <strong>${stats.cando.lvl1}</strong></span>
-            <span class="ir-bd-item">Belum: <strong>${stats.cando.lvl0}</strong></span>
+          <div class="ir-lesson-verify-wrap">
+            <div class="ir-eyebrow" style="margin-bottom:6px;">REKAP TERUJI PER BAB</div>
+            <div class="ir-lesson-verify-grid">${lessonVerifyHtml}</div>
           </div>
         </div>
 
@@ -3487,6 +5316,13 @@
           <div class="ir-big-metric">${stats.phrases.mastered}/${stats.phrases.total}</div>
           <p style="margin:6px 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">Frasa kunci yang ditandai hafal di Flashcard &amp; Dialog.</p>
           <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards">🃏 Buka Flashcard →</a>
+        </div>
+
+        <div class="ir-panel">
+          <div class="ir-eyebrow" style="margin-bottom:4px;">KOSAKATA BUKU HAFAL</div>
+          <div class="ir-big-metric">${(stats.vocab && stats.vocab.mastered) || 0}/${(stats.vocab && stats.vocab.total) || 0}</div>
+          <p style="margin:6px 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">Kosakata buku yang ditandai hafal di tab ことば &amp; Studio.</p>
+          <a class="ir-btn ir-btn-accent ir-btn-sm" href="#/flashcards/vocab">📚 Buka Kosakata →</a>
         </div>
 
         <div class="ir-panel">
@@ -3509,6 +5345,34 @@
         </div>
       </div>
 
+      <div class="ir-panel ir-ach-panel">
+        <div class="ir-panel-head-row">
+          <h3 style="margin:0;">🏆 Pencapaian &amp; Log</h3>
+          <span class="ir-badge ir-badge-verified">Pencapaian: ${unlockedAchievementCount}/${achievementDefs.length}</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">Prestasi terbuka otomatis dari klaim bintang, Uji Can-do, Kuis Bab, Kuis Gabungan, dan Latihan Ketik Kana. Semua waktu dicatat dalam zona waktu lokal perangkatmu.</p>
+        <div class="ir-achievement-grid">${achievementsHtml}</div>
+        <div class="ir-log-head">
+          <h3 style="margin:0;">📜 Log Aktivitas Terbaru</h3>
+          <span class="ir-badge">${logList.length > logLimit ? `${logLimit} dari ${logList.length} catatan` : `${logList.length} catatan`}</span>
+        </div>
+        <div class="ir-log-list">${logHtml}</div>
+        <div class="ir-cando-reset-all">
+          <div style="min-width:0;">
+            <strong style="font-size:13px;">Reset Status Teruji (semua Can-do)</strong>
+            <div style="font-size:12px;color:var(--ir-ink-muted);">Hanya menghapus status ✅ Teruji. Klaim bintang, prestasi, dan log tetap tersimpan.</div>
+          </div>
+          <div class="ir-cando-reset-all-actions">
+            ${verifiedCount === 0
+              ? `<button type="button" class="ir-btn ir-btn-danger ir-btn-sm" id="btnResetVerifiedArm" disabled>↻ Reset Semua Status Teruji</button>`
+              : (!ui.stats.resetVerifiedArmed
+                ? `<button type="button" class="ir-btn ir-btn-danger ir-btn-sm" id="btnResetVerifiedArm">↻ Reset Semua Status Teruji</button>`
+                : `<button type="button" class="ir-btn ir-btn-danger-solid ir-btn-sm" id="btnResetVerifiedConfirm">Yakin? Reset Semua Status Teruji</button>
+                   <button type="button" class="ir-btn ir-btn-ghost ir-btn-sm" id="btnResetVerifiedCancel">Batal</button>`)}
+          </div>
+        </div>
+      </div>
+
       <div class="ir-panel">
         <h3 style="margin:0 0 10px;">5 Bab Perlu Penguatan</h3>
         <div class="ir-weak-list">${weakHtml}</div>
@@ -3522,7 +5386,7 @@
       <div class="ir-panel ir-voice-panel" id="voice-settings">
         <h3 style="margin:0 0 6px;">🎙️ Pengaturan Suara Dialog Pria (♂) &amp; Wanita (♀)</h3>
         <p style="margin:0 0 10px;font-size:12.5px;color:var(--ir-ink-muted);">
-          48 dari 53 dialog otomatis dipasangkan ♂ ↔ ♀; 5 dialog sesama pria (Raka &amp; Kenji) dibedakan suara/pitch-nya. Jika perangkat hanya punya 1 suara <code>ja-JP</code>, pembeda pitch otomatis aktif.
+          ${voiceSummaryHtml}
         </p>
         <div class="ir-voice-status" id="irVoiceStatusText">${esc(
           AUDIO && typeof AUDIO.describeVoiceStatus === "function"
@@ -3649,6 +5513,11 @@
             ui.stats.notice = { type: "error", text: (res && res.error) || "Gagal membaca file cadangan." };
           } else {
             store = res.data;
+            evaluateCandoAchievements(store, META);
+            resetCandoTestState();
+            ui.candoResetArmNo = "";
+            ui.candoResetArmLesson = 0;
+            ui.stats.resetVerifiedArmed = false;
             saveStore();
             syncRomajiBtn();
             syncRateBtn();
@@ -3690,11 +5559,51 @@
         ui.quizHub.items = [];
         ui.quizHub.done = false;
         ui.flashcards.deck = [];
+        ui.flashcards.gridFlipped = {};
+        ui.vocab.search = "";
         ui.stats.resetArmed = false;
+        ui.stats.resetVerifiedArmed = false;
+        ui.candoResetArmNo = "";
+        ui.candoResetArmLesson = 0;
+        resetCandoTestState();
         saveStore();
         syncRomajiBtn();
         syncRateBtn();
         ui.stats.notice = { type: "ok", text: "Progres Irodori A1 (mnn_irodori_a1_v1) telah direset." };
+        renderStatsView();
+      });
+    }
+
+    const resetVerifiedArmBtn = document.getElementById("btnResetVerifiedArm");
+    if (resetVerifiedArmBtn) {
+      resetVerifiedArmBtn.addEventListener("click", () => {
+        ui.stats.resetVerifiedArmed = true;
+        renderStatsView();
+      });
+    }
+    const resetVerifiedCancelBtn = document.getElementById("btnResetVerifiedCancel");
+    if (resetVerifiedCancelBtn) {
+      resetVerifiedCancelBtn.addEventListener("click", () => {
+        ui.stats.resetVerifiedArmed = false;
+        renderStatsView();
+      });
+    }
+    const resetVerifiedConfirmBtn = document.getElementById("btnResetVerifiedConfirm");
+    if (resetVerifiedConfirmBtn) {
+      resetVerifiedConfirmBtn.addEventListener("click", () => {
+        const removed = resetAllVerified(store);
+        if (removed > 0) {
+          appendCandoLog(store, {
+            at: Date.now(),
+            type: "reset_verified",
+            label: "Reset semua status Teruji",
+            detail: `${removed} Can-do direset · klaim bintang & prestasi tetap`
+          });
+        }
+        ui.stats.resetVerifiedArmed = false;
+        resetCandoTestState();
+        saveStore();
+        ui.stats.notice = { type: "ok", text: `Status Teruji ${removed} Can-do direset. Klaim bintang, prestasi, dan log tetap tersimpan.` };
         renderStatsView();
       });
     }
@@ -3706,6 +5615,7 @@
   function renderCurrentView() {
     syncTopNavActive();
     if (ui.view === "lesson") renderLessonView();
+    else if (ui.view === "cando-test") renderCandoTestView();
     else if (ui.view === "flashcards") renderFlashcardsView();
     else if (ui.view === "drill") renderDrillView();
     else if (ui.view === "quiz-hub") renderQuizHubView();
@@ -3717,12 +5627,49 @@
   function applyHashRoute() {
     stopSpeech();
     const raw = String(window.location.hash || "").replace(/^#/, "");
+    ui.candoResetArmNo = "";
+    ui.candoResetArmLesson = 0;
+    ui.stats.resetVerifiedArmed = false;
+    const isCandoTestRoute = /^\/uji\/\d{1,2}\/?$/i.test(raw);
+    if (!isCandoTestRoute) resetCandoTestState();
+
+    const ujiMatch = /^\/uji\/(\d{1,2})\/?$/i.exec(raw);
+    if (ujiMatch) {
+      const no = String(ujiMatch[1]).padStart(2, "0");
+      const alreadySame = ui.view === "cando-test" && ui.candoTest.active && ui.candoTest.candoNo === no;
+      if (!alreadySame) startCandoTest(no);
+      ui.view = "cando-test";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+
+    const fcVocabBabMatch = /^\/flashcards\/vocab\/bab\/(\d+)\/?$/i.exec(raw);
+    if (fcVocabBabMatch) {
+      const num = Math.max(1, Math.min((META.lessons || []).length || 18, Number(fcVocabBabMatch[1])));
+      ui.view = "flashcards";
+      resetFlashcards(`bab-${num}`, ui.flashcards.status, false, [num], "vocab");
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
+    if (/^\/flashcards\/vocab\/?$/i.test(raw)) {
+      ui.view = "flashcards";
+      if (/^bab-/.test(ui.flashcards.scope) && ui.flashcards.selectedBabs.length === 1) {
+        resetFlashcards("all", ui.flashcards.status, false, [], "vocab");
+      } else if (ui.flashcards.source !== "vocab" || (!ui.flashcards.deck.length && ui.flashcards.status === "all")) {
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, "vocab");
+      }
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "auto" });
+      return;
+    }
 
     const fcBabMatch = /^\/flashcards\/bab\/(\d+)\/?$/i.exec(raw);
     if (fcBabMatch) {
       const num = Math.max(1, Math.min((META.lessons || []).length || 18, Number(fcBabMatch[1])));
       ui.view = "flashcards";
-      resetFlashcards(`bab-${num}`, ui.flashcards.status, false, [num]);
+      resetFlashcards(`bab-${num}`, ui.flashcards.status, false, [num], "phrases");
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });
       return;
@@ -3730,9 +5677,9 @@
     if (/^\/flashcards\/?$/i.test(raw)) {
       ui.view = "flashcards";
       if (/^bab-/.test(ui.flashcards.scope) && ui.flashcards.selectedBabs.length === 1) {
-        resetFlashcards("all", ui.flashcards.status, false, []);
+        resetFlashcards("all", ui.flashcards.status, false, [], ui.flashcards.source);
       } else if (!ui.flashcards.deck.length && ui.flashcards.status === "all") {
-        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs);
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, ui.flashcards.source);
       }
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });

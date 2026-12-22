@@ -1,5 +1,5 @@
 /* Service Worker — Minna no Nihongo I (Bab 1–25) + Mode Mobile PWA */
-const CACHE_VERSION = "20261222-v71";
+const CACHE_VERSION = "20261222-v74";
 const CACHE_NAME = `mnn-n5-${CACHE_VERSION}`;
 
 const CORE_DATA_JS = [
@@ -65,9 +65,13 @@ const PRECACHE_URLS = [
   `./irodori/data/irodori-meta.js?v=${CACHE_VERSION}`,
   `./irodori/data/irodori-pocket.js?v=${CACHE_VERSION}`,
   `./irodori/data/irodori-emoji.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-vocab.js?v=${CACHE_VERSION}`,
   `./irodori/data/bab-01-06.js?v=${CACHE_VERSION}`,
   `./irodori/data/bab-07-12.js?v=${CACHE_VERSION}`,
   `./irodori/data/bab-13-18.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-cando-tests-01-06.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-cando-tests-07-12.js?v=${CACHE_VERSION}`,
+  `./irodori/data/irodori-cando-tests-13-18.js?v=${CACHE_VERSION}`,
   "./mobile/",
   "./mobile/index.html",
   "./mobile/ujian-akhir/",
