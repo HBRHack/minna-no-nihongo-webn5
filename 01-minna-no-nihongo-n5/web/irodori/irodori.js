@@ -180,6 +180,22 @@
     Object.keys(candoDone).forEach((k) => {
       if (candoDone[k] === true && !(k in candoLevels)) candoLevels[k] = 3;
     });
+    Object.keys(candoLevels).forEach((k) => {
+      if (Number(candoLevels[k]) >= 3) candoDone[k] = true;
+    });
+    const safeScoreMap = (rawMap) => {
+      const out = {};
+      if (!rawMap || typeof rawMap !== "object" || Array.isArray(rawMap)) return out;
+      Object.keys(rawMap).forEach((k) => {
+        const v = rawMap[k];
+        if (!v || typeof v !== "object" || Array.isArray(v)) return;
+        const tot = Math.max(0, Math.floor(Number(v.total) || 0));
+        const cor = Math.max(0, Math.floor(Number(v.correct) || 0));
+        const pct = Math.min(100, Math.max(0, Math.floor(Number(v.bestPct) || 0)));
+        out[k] = { correct: cor, total: tot, bestPct: pct, attempts: Math.max(0, Math.floor(Number(v.attempts) || 0)) };
+      });
+      return out;
+    };
     const seenRaw = src.seenCounts && typeof src.seenCounts === "object" ? src.seenCounts : {};
     return {
       candoDone,
@@ -189,8 +205,8 @@
       achievements: fbNormalizeAchievements(src.achievements),
       cardMastered: Array.isArray(src.cardMastered) ? src.cardMastered.filter((x) => typeof x === "string") : [],
       vocabMastered: Array.isArray(src.vocabMastered) ? src.vocabMastered.filter((x) => typeof x === "string") : [],
-      quizScores: src.quizScores && typeof src.quizScores === "object" && !Array.isArray(src.quizScores) ? { ...src.quizScores } : {},
-      drillBest: src.drillBest && typeof src.drillBest === "object" && !Array.isArray(src.drillBest) ? { ...src.drillBest } : {},
+      quizScores: safeScoreMap(src.quizScores),
+      drillBest: safeScoreMap(src.drillBest),
       wrongQuizIds: Array.isArray(src.wrongQuizIds) ? src.wrongQuizIds.filter((x) => typeof x === "string") : [],
       wrongDrillIds: Array.isArray(src.wrongDrillIds) ? src.wrongDrillIds.filter((x) => typeof x === "string") : [],
       seenCounts: {
@@ -505,10 +521,20 @@
 
   function prepareQuizQuestion(q) {
     if (T && typeof T.prepareQuizQuestion === "function") return T.prepareQuizQuestion(q);
+    const opts = Array.isArray(q.options) ? q.options.slice() : [];
+    const roms = Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : [];
+    const indices = opts.map((_, i) => i);
+    for (let i = indices.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = indices[i];
+      indices[i] = indices[j];
+      indices[j] = tmp;
+    }
     return {
       ...q,
-      options: Array.isArray(q.options) ? q.options.slice() : [],
-      optionRomajis: Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : []
+      options: indices.map((i) => opts[i]),
+      optionRomajis: roms.length ? indices.map((i) => roms[i] || "") : [],
+      answer: indices.indexOf(Number(q.answer)) >= 0 ? indices.indexOf(Number(q.answer)) : 0
     };
   }
 
@@ -604,7 +630,19 @@
     if (T && typeof T.parseBackupJson === "function") return T.parseBackupJson(text);
     try {
       const parsed = JSON.parse(text);
-      const data = parsed && typeof parsed.data === "object" ? parsed.data : parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { ok: false, error: "Format backup tidak valid." };
+      }
+      if (parsed.storageKey && parsed.storageKey !== STORAGE_KEY) {
+        return { ok: false, error: "File ini bukan backup Irodori A1." };
+      }
+      if (parsed.app && parsed.app !== "Irodori A1") {
+        return { ok: false, error: "File ini bukan backup Irodori A1." };
+      }
+      const data = parsed.data && typeof parsed.data === "object" && !Array.isArray(parsed.data) ? parsed.data : parsed;
+      if (!data || typeof data !== "object" || Array.isArray(data)) {
+        return { ok: false, error: "Isi data backup tidak valid." };
+      }
       return { ok: true, data: normalizeStore(data) };
     } catch {
       return { ok: false, error: "Format JSON tidak valid." };
@@ -1766,7 +1804,7 @@
               </div>
             </div>
             ${card.note ? `<p style="margin:0 0 12px;font-size:12.5px;color:var(--ir-ink-muted);">${fmt(card.note)}</p>` : ""}
-            ${card.html ? `<div>${card.html}</div>` : `<div class="ir-rw-grid ir-rw-${esc(layout)}">${linesHtml}</div>`}
+            <div class="ir-rw-grid ir-rw-${esc(layout)}">${linesHtml}</div>
           </div>
         `;
       }).join("");
@@ -1870,7 +1908,7 @@
         `
         : "";
       return `
-        ${best ? `<div style="margin-bottom:10px;"><span class="ir-badge ir-badge-ok">Skor terbaik bab ini: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+        ${best ? `<div style="margin-bottom:10px;"><span class="ir-badge ir-badge-ok">Skor terbaik bab ini: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span></div>` : ""}
         ${quizUnlockedHtml}
         ${cardsHtml}
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -2062,6 +2100,7 @@
 
     root.querySelectorAll("[data-toggle-listen]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopSpeech();
         const dKey = btn.dataset.toggleListen;
         const ds = getDialogState(dKey);
         ds.hideScript = !ds.hideScript;
@@ -2072,6 +2111,7 @@
 
     root.querySelectorAll("[data-reveal-line]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopSpeech();
         const dKey = btn.dataset.revealLine;
         const li = Number(btn.dataset.lineIdx);
         const ds = getDialogState(dKey);
@@ -3197,26 +3237,45 @@
       .replace(/ī/g, "ii");
   }
 
+  function simulateLiveRomaji(raw) {
+    const str = String(raw == null ? "" : raw);
+    if (!str || typeof S.convertLiveRomajiInput !== "function") return str;
+    let buf = "";
+    for (let i = 0; i < str.length; i++) {
+      buf = S.convertLiveRomajiInput(buf + str[i]);
+    }
+    return buf;
+  }
+
   function isDrillAnswerCorrect(rawInput, item) {
     if (!item) return false;
     const rawClean = stripDrillPunct(rawInput);
     if (!rawClean) return false;
 
-    const targetRaw = stripDrillPunct(toSpeechText(item.jp || ""));
-    if (targetRaw && rawClean === targetRaw) return true;
-
-    const targetNormKana = normalizeKanaForDrill(targetRaw);
     const rawNormKana = normalizeKanaForDrill(rawClean);
     const convertedNormKana = normalizeKanaForDrill(convertDrillInputToKana(rawInput));
 
-    if (targetNormKana && (rawNormKana === targetNormKana || convertedNormKana === targetNormKana)) {
-      return true;
+    const targetStrings = [toSpeechText(item.jp || "")];
+    if (item.audio) targetStrings.push(toSpeechText(item.audio));
+
+    for (let i = 0; i < targetStrings.length; i++) {
+      const tRaw = stripDrillPunct(targetStrings[i]);
+      if (!tRaw) continue;
+      if (rawClean === tRaw) return true;
+      const tNorm = normalizeKanaForDrill(tRaw);
+      if (tNorm && (rawNormKana === tNorm || convertedNormKana === tNorm)) return true;
     }
 
     if (item.romaji) {
       const inputRomaji = normalizeRomajiLoose(rawInput);
       const targetRomaji = normalizeRomajiLoose(item.romaji);
       if (targetRomaji && inputRomaji === targetRomaji) return true;
+
+      const targetRomConv = normalizeKanaForDrill(convertDrillInputToKana(item.romaji));
+      if (targetRomConv && (rawNormKana === targetRomConv || convertedNormKana === targetRomConv)) return true;
+
+      const targetLive = normalizeKanaForDrill(simulateLiveRomaji(item.romaji));
+      if (targetLive && (rawNormKana === targetLive || convertedNormKana === targetLive)) return true;
     }
 
     return false;
@@ -3430,7 +3489,7 @@
           <p class="ir-hero-lead" style="margin:6px auto 14px;">
             ${pct >= 80 ? "Mantap! Refleks mendengar dan mengetik Kana kamu semakin tajam." : "Bagus sudah menyelesaikan sesi. Putar ulang audio frasa yang terlewat lalu coba lagi!"}
           </p>
-          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik (${esc(d.scopeKey)}): ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik (${esc(d.scopeKey)}): ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span></div>` : ""}
           ${drillUnlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;">
             <button type="button" class="ir-btn ir-btn-primary" id="btnDrillRetry">↻ Ulangi Sesi</button>
@@ -3540,7 +3599,7 @@
       <div class="ir-breadcrumb">
         <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          ${best ? `<span class="ir-badge ir-badge-ok">Terbaik: ${best.bestPct}% (${best.correct}/${best.total})</span>` : ""}
+          ${best ? `<span class="ir-badge ir-badge-ok">Terbaik: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span>` : ""}
           <a class="ir-btn ir-btn-ghost" href="#/quiz-hub">🎯 Kuis Gabungan</a>
         </div>
       </div>
@@ -3757,6 +3816,7 @@
     if (nextBtn) {
       try { nextBtn.focus(); } catch {}
       nextBtn.addEventListener("click", () => {
+        stopSpeech();
         if (ui.drill.index + 1 >= ui.drill.items.length) {
           const total = ui.drill.results.length;
           const correct = ui.drill.results.filter((r) => r.correct).length;
@@ -3925,6 +3985,9 @@
     if (typeof item.answer === "string" && item.answer.trim() && targets.indexOf(item.answer) < 0) {
       targets.push(item.answer);
     }
+    if (typeof item.audio === "string" && item.audio.trim() && targets.indexOf(item.audio) < 0) {
+      targets.push(item.audio);
+    }
     const rawNorm = normalizeKanaForDrill(raw);
     const convertedNorm = normalizeKanaForDrill(convertDrillInputToKana(raw));
     for (let i = 0; i < targets.length; i++) {
@@ -3933,6 +3996,10 @@
     }
     if (typeof item.answerRomaji === "string" && item.answerRomaji.trim()) {
       if (normalizeRomajiLoose(raw) === normalizeRomajiLoose(item.answerRomaji)) return true;
+      const romConv = normalizeKanaForDrill(convertDrillInputToKana(item.answerRomaji));
+      if (romConv && (rawNorm === romConv || convertedNorm === romConv)) return true;
+      const romLive = normalizeKanaForDrill(simulateLiveRomaji(item.answerRomaji));
+      if (romLive && (rawNorm === romLive || convertedNorm === romLive)) return true;
     }
     return false;
   }
@@ -4255,6 +4322,7 @@
             <div class="ir-chip-group" role="group" aria-label="Mode input jawaban">
               <button type="button" class="ir-chip ${mode === "type" ? "is-active" : ""}" data-cando-input-mode="type" aria-pressed="${mode === "type" ? "true" : "false"}">⌨️ Ketik</button>
               <button type="button" class="ir-chip ${mode === "blocks" ? "is-active" : ""}" data-cando-input-mode="blocks" aria-pressed="${mode === "blocks" ? "true" : "false"}">🧱 Blok Kana</button>
+              ${mode === "type" ? `<button type="button" class="ir-chip ${store.autoKanaLive ? "is-active" : ""}" id="btnCandoAutoKana" aria-pressed="${store.autoKanaLive ? "true" : "false"}" title="Ubah romaji otomatis jadi kana saat mengetik">Auto-Kana: ${store.autoKanaLive ? "ON" : "OFF"}</button>` : ""}
             </div>
           </div>
         `}
@@ -4389,6 +4457,18 @@
       });
     }
 
+    const autoKanaBtn = document.getElementById("btnCandoAutoKana");
+    if (autoKanaBtn) {
+      autoKanaBtn.addEventListener("click", () => {
+        const cur = ui.candoTest;
+        const el = document.getElementById("irCandoTypeInput");
+        if (el) cur.input = el.value;
+        store.autoKanaLive = !store.autoKanaLive;
+        saveStore();
+        renderCandoTestView();
+      });
+    }
+
     const typeForm = document.getElementById("irCandoTypeForm");
     const typeInput = document.getElementById("irCandoTypeInput");
     if (typeInput) {
@@ -4434,6 +4514,7 @@
     const retryStartBtn = document.getElementById("btnCandoRetryFromStart");
     if (retryStartBtn) {
       retryStartBtn.addEventListener("click", () => {
+        stopSpeech();
         startCandoTest(ui.candoTest.candoNo);
         renderCandoTestView();
         window.scrollTo({ top: 0, behavior: "auto" });
@@ -4444,6 +4525,7 @@
     if (nextBtn) {
       try { nextBtn.focus(); } catch {}
       nextBtn.addEventListener("click", () => {
+        stopSpeech();
         const cur = ui.candoTest;
         if (!cur.feedback || !cur.feedback.correct) return;
         if (cur.index + 1 >= cur.items.length) {
@@ -4525,7 +4607,7 @@
                 ${m.key === "wrong"
                   ? `<span style="font-size:11.5px;color:var(--ir-ink-muted);">${poolLen > 0 ? "Fokus perbaiki salahmu" : "Belum ada catatan salah"}</span>`
                   : best
-                  ? `<span class="ir-badge ir-badge-ok">✓ Terbaik: ${best.bestPct}% (${best.correct}/${best.total})</span>`
+                  ? `<span class="ir-badge ir-badge-ok">✓ Terbaik: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span>`
                   : `<span style="font-size:11.5px;color:var(--ir-ink-muted);">Belum dikerjakan</span>`}
                 <span style="font-size:12px;font-weight:700;color:var(--ir-accent-strong);">${isDisabled ? "Kosong" : "Mulai →"}</span>
               </div>
@@ -4600,7 +4682,7 @@
           <p class="ir-hero-lead" style="margin:6px auto 14px;">
             ${pct >= 80 ? "Luar biasa! Pemahaman skenario hidup & kerja kamu sangat kuat." : "Kerja bagus! Pelajari pembahasan di bawah lalu ulangi untuk menaikkan skor terbaik."}
           </p>
-          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${best.bestPct}% (${best.correct}/${best.total})</span></div>` : ""}
+          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span></div>` : ""}
           ${hubUnlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;">
             <button type="button" class="ir-btn ir-btn-primary" id="btnHubRetry">↻ Ulangi Mode Ini</button>
@@ -4739,6 +4821,7 @@
           ui.quizHub.index += 1;
           ui.quizHub.picked = null;
         }
+        stopSpeech();
         renderQuizHubView();
       });
     }
@@ -4746,6 +4829,7 @@
     const retryBtn = document.getElementById("btnHubRetry");
     if (retryBtn && ui.quizHub.modeKey) {
       retryBtn.addEventListener("click", () => {
+        stopSpeech();
         startQuizHubMode(ui.quizHub.modeKey);
         renderQuizHubView();
       });
@@ -4754,6 +4838,7 @@
     const clearBtn = document.getElementById("btnHubClear");
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
+        stopSpeech();
         ui.quizHub.modeKey = null;
         ui.quizHub.items = [];
         ui.quizHub.done = false;
@@ -5677,9 +5762,9 @@
     if (/^\/flashcards\/?$/i.test(raw)) {
       ui.view = "flashcards";
       if (/^bab-/.test(ui.flashcards.scope) && ui.flashcards.selectedBabs.length === 1) {
-        resetFlashcards("all", ui.flashcards.status, false, [], ui.flashcards.source);
-      } else if (!ui.flashcards.deck.length && ui.flashcards.status === "all") {
-        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, ui.flashcards.source);
+        resetFlashcards("all", ui.flashcards.status, false, [], "phrases");
+      } else if (ui.flashcards.source === "vocab" || (!ui.flashcards.deck.length && ui.flashcards.status === "all")) {
+        resetFlashcards(ui.flashcards.scope, ui.flashcards.status, false, ui.flashcards.selectedBabs, "phrases");
       }
       renderCurrentView();
       window.scrollTo({ top: 0, behavior: "auto" });
@@ -5764,6 +5849,7 @@
     const romajiBtn = document.getElementById("btnIrodoriRomaji");
     if (romajiBtn) {
       romajiBtn.addEventListener("click", () => {
+        stopSpeech();
         store.showRomaji = !store.showRomaji;
         saveStore();
         syncRomajiBtn();
@@ -5835,12 +5921,30 @@
     }
   }
 
+  function registerIrodoriSw() {
+    if (
+      typeof navigator !== "undefined"
+      && "serviceWorker" in navigator
+      && navigator.serviceWorker
+      && typeof navigator.serviceWorker.register === "function"
+      && typeof window !== "undefined"
+      && window.location
+      && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
+    ) {
+      const ver = S.ASSET_VERSION || "20261227-v75";
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register(`../sw.js?v=${ver}`, { scope: "../" }).catch(() => {});
+      });
+    }
+  }
+
   function boot() {
     applyTheme(ui.theme);
     syncRomajiBtn();
     syncRateBtn();
     bindChrome();
     applyHashRoute();
+    registerIrodoriSw();
   }
 
   if (document.readyState === "loading") {

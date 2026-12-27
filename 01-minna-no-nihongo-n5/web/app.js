@@ -93,6 +93,7 @@
     formatExamDurationLabel,
     buildCoreKanjiWritePlaylist,
     filterN5KanjiQuizPool,
+    validateAndSanitizeN5Import,
     getSkillSessions,
     recordSkillSessionScore,
     summarizeSkillBabProgress
@@ -1885,10 +1886,15 @@
     const kotobaBabTuntas = ALL_CHAPTERS.filter((c) => prof.kotoba.chapterScores[c.num] && prof.kotoba.chapterScores[c.num].bestPct >= 80).length;
     const recallAch = getRecallAchSummary(prof);
     let irodoriDoneCount = 0;
+    let irodoriVerifiedCount = 0;
+    const validCandoKeyRe = /^(?:0[1-9]|[1-6][0-9]|7[0-9])$/;
     try {
       const irRaw = JSON.parse(localStorage.getItem("mnn_irodori_a1_v1") || "{}");
-      if (irRaw && irRaw.candoDone && typeof irRaw.candoDone === "object") {
-        irodoriDoneCount = Object.values(irRaw.candoDone).filter(Boolean).length;
+      if (irRaw && irRaw.candoDone && typeof irRaw.candoDone === "object" && !Array.isArray(irRaw.candoDone)) {
+        irodoriDoneCount = Object.keys(irRaw.candoDone).filter((k) => validCandoKeyRe.test(k) && Boolean(irRaw.candoDone[k])).length;
+      }
+      if (irRaw && irRaw.candoVerified && typeof irRaw.candoVerified === "object" && !Array.isArray(irRaw.candoVerified)) {
+        irodoriVerifiedCount = Object.keys(irRaw.candoVerified).filter((k) => validCandoKeyRe.test(k) && Boolean(irRaw.candoVerified[k])).length;
       }
     } catch {}
 
@@ -1981,7 +1987,7 @@
           <span>Jalur pendamping praktis berbasis situasi nyata hidup &amp; kerja — penyimpanan progres terpisah dari JLPT Minna N5.</span>
         </div>
         <div class="irodori-entry-right">
-          <span class="irodori-entry-badge">${irodoriDoneCount} / 79 Can-do</span>
+          <span class="irodori-entry-badge">${irodoriVerifiedCount > 0 ? `✅ ${irodoriVerifiedCount} Teruji · ` : ""}${irodoriDoneCount} / 79 Can-do</span>
           <span class="irodori-entry-cta">Buka Irodori A1 →</span>
         </div>
       </a>
@@ -10503,28 +10509,35 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(String(reader.result || "{}"));
-          const imported = data.profile && typeof data.profile === "object" ? data.profile : data;
-          if (!imported || typeof imported.chapters !== "object") {
+          const clean = typeof validateAndSanitizeN5Import === "function"
+            ? validateAndSanitizeN5Import(data)
+            : null;
+          if (!clean) {
             throw new Error("Format tidak valid");
           }
           const cur = activeProfile();
-          cur.chapters = imported.chapters || {};
-          cur.kana = imported.kana || {};
-          cur.refs = imported.refs || {};
-          cur.kotoba = imported.kotoba || { masteredIds: [], reviewIds: [], bestStreak: 0, totalPlayed: 0, chapterScores: {}, wrongIdsByScope: {} };
+          cur.chapters = clean.chapters;
+          cur.kana = clean.kana;
+          cur.refs = clean.refs;
+          cur.kotoba = clean.kotoba;
           ensureProfileKotoba(cur);
-          cur.finalExam = imported.finalExam || null;
-          cur.wrongBank = imported.wrongBank || {};
-          cur.seenBankIds = imported.seenBankIds && typeof imported.seenBankIds === "object" ? imported.seenBankIds : {};
-          cur.seenBankCounts = imported.seenBankCounts && typeof imported.seenBankCounts === "object" ? imported.seenBankCounts : {};
+          cur.finalExam = clean.finalExam;
+          cur.wrongBank = clean.wrongBank;
+          cur.seenBankIds = clean.seenBankIds;
+          cur.seenBankCounts = clean.seenBankCounts;
           ensureSeenBankCounts(cur);
-          if (Array.isArray(imported.history)) cur.history = imported.history;
-          if (imported.kaiwa && typeof imported.kaiwa === "object") cur.kaiwa = imported.kaiwa;
-          if (imported.mensetsu && typeof imported.mensetsu === "object") cur.mensetsu = imported.mensetsu;
-          if (imported.kanaProgress && typeof imported.kanaProgress === "object") cur.kanaProgress = imported.kanaProgress;
+          cur.history = clean.history;
+          cur.kaiwa = clean.kaiwa;
+          cur.choukai = clean.choukai;
+          cur.dokkai = clean.dokkai;
+          cur.jftHistory = clean.jftHistory;
+          cur.jftSeenCounts = clean.jftSeenCounts;
+          cur.finalSeenCounts = clean.finalSeenCounts;
+          cur.mensetsu = clean.mensetsu;
+          cur.kanaProgress = clean.kanaProgress;
           if (typeof ensureExtendedProfileFields === "function") ensureExtendedProfileFields(cur);
-          if (imported.userMode === "perbaikan" || imported.userMode === "teman") {
-            cur.userMode = imported.userMode;
+          if (clean.userMode === "perbaikan" || clean.userMode === "teman") {
+            cur.userMode = clean.userMode;
           }
           if (data.prefs && typeof data.prefs === "object") {
             if (typeof data.prefs.showRomaji === "boolean") state.showRomaji = data.prefs.showRomaji;
@@ -10590,8 +10603,13 @@
         cur.seenBankCounts = {};
         cur.history = [];
         cur.kaiwa = {};
+        cur.choukai = {};
+        cur.dokkai = {};
+        cur.jftHistory = [];
+        cur.jftSeenCounts = {};
+        cur.finalSeenCounts = {};
         cur.mensetsu = { practicedIds: [], quizBest: null };
-        cur.kanaProgress = { writtenKana: {}, writtenKanji: {}, townPos: {}, readingDone: {} };
+        cur.kanaProgress = { writtenKana: {}, writtenKanji: {}, kanjiRead: {}, townPos: {}, readingDone: {} };
         state.confirmResetArmed = false;
         persistProfiles();
         state.profileFeedbackMsg = `✓ Semua skor pada profil "${cur.name}" telah di-reset ke 0%.`;
@@ -11371,12 +11389,12 @@
                 return `
                   <tr>
                     <td><strong>Bab ${ch.num}</strong><div style="font-size:11.5px; color:var(--color-ink-muted);">${esc(ch.title)}</div></td>
-                    <td>${mod ? `<span class="zone-pill ${mod.bestPct >= 80 ? "zone-green" : "zone-amber"}">${mod.bestPct}%</span>` : "-"}</td>
+                    <td>${mod ? `<span class="zone-pill ${(Number(mod.bestPct) || 0) >= 80 ? "zone-green" : "zone-amber"}">${Number(mod.bestPct) || 0}%</span>` : "-"}</td>
                     <td>${kDone}/${kList.length} (${kPct}%)</td>
-                    <td>${kQuiz ? `${kQuiz.bestPct}%` : "-"}</td>
-                    <td>${recSt.score ? `<span class="zone-pill ${recSt.isTuntas ? "zone-green" : "zone-amber"}">${recSt.score.bestPct}%</span>` : "-"} <small>(${recSt.masteredInBab}/${recSt.totalInBab})</small></td>
+                    <td>${kQuiz ? `${Number(kQuiz.bestPct) || 0}%` : "-"}</td>
+                    <td>${recSt.score ? `<span class="zone-pill ${recSt.isTuntas ? "zone-green" : "zone-amber"}">${Number(recSt.score.bestPct) || 0}%</span>` : "-"} <small>(${recSt.masteredInBab}/${recSt.totalInBab})</small></td>
                     <td>${wrongCnt > 0 ? `<span class="zone-pill zone-red">${wrongCnt}</span>` : "0"}</td>
-                    <td>${attempts}×</td>
+                    <td>${Number(attempts) || 0}×</td>
                     <td><button type="button" class="pill-btn" data-statbab="${ch.num}">Buka Bab</button></td>
                   </tr>
                 `;
@@ -11397,19 +11415,25 @@
         </div>
         ${filteredHistory.length === 0 ? `<p class="grammar-explain">Belum ada riwayat latihan pada filter ini. Selesaikan satu kuis untuk mencatat log otomatis!</p>` : `
           <div class="history-timeline">
-            ${filteredHistory.slice(0, 60).map((h) => `
+            ${filteredHistory.slice(0, 60).map((h) => {
+              const hKind = String(h && h.kind ? h.kind : "sesi").toUpperCase();
+              const hCorrect = Number(h && h.correct) || 0;
+              const hTotal = Number(h && h.total) || 0;
+              const hPct = Number(h && h.pct) || 0;
+              return `
               <div class="history-row">
                 <div>
-                  <span class="zone-pill zone-neutral">${esc(h.kind.toUpperCase())}</span>
-                  <strong style="margin-left:6px;">${esc(h.label)}</strong>
+                  <span class="zone-pill zone-neutral">${esc(hKind)}</span>
+                  <strong style="margin-left:6px;">${esc(h && h.label ? h.label : "")}</strong>
                 </div>
                 <div style="display:flex; gap:10px; align-items:center;">
-                  <span>${h.correct}/${h.total}</span>
-                  <span class="zone-pill ${h.pct >= 80 ? "zone-green" : h.pct >= 60 ? "zone-amber" : "zone-red"}">${h.pct}%</span>
-                  <span style="font-size:11.5px; color:var(--color-ink-muted);">${esc(String(h.ts || "").slice(0, 16).replace("T", " "))}</span>
+                  <span>${hCorrect}/${hTotal}</span>
+                  <span class="zone-pill ${hPct >= 80 ? "zone-green" : hPct >= 60 ? "zone-amber" : "zone-red"}">${hPct}%</span>
+                  <span style="font-size:11.5px; color:var(--color-ink-muted);">${esc(String((h && h.ts) || "").slice(0, 16).replace("T", " "))}</span>
                 </div>
               </div>
-            `).join("")}
+              `;
+            }).join("")}
           </div>
         `}
       </article>
@@ -11802,7 +11826,7 @@
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=20261222-v74").catch(() => {});
+        navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION || "20261227-v75"}`).catch(() => {});
       });
     }
   }

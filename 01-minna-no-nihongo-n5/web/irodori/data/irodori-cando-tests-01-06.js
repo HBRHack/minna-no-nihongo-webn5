@@ -331,7 +331,7 @@
           instruction: "Tulis tanggal lahir dalam format bahasa Jepang.",
           scenario: "Formulir meminta tanggal lahir. Kamu lahir pada 12 Mei 2001.",
           prompt: "Tulis: tahun 2001, bulan 5, tanggal 12.",
-          accepted: ["2001ねん5がつ12にち", "2001ねん5がつ12にち。", "2001ねん 5がつ 12にち", "2001ねん5がつ12にちです"],
+          accepted: ["2001ねん5がつ12にち", "2001ねん5がつ12にち。", "2001ねん 5がつ 12にち", "2001ねん5がつ12にちです", "にせんいちねんごがつじゅうににち", "にせんいちねん ごがつ じゅうににち"],
           answer: "2001ねん5がつ12にち",
           answerRomaji: "Nisen ichi nen gogatsu juuni nichi",
           explain: "Urutan tanggal lahir bahasa Jepang: tahun + ねん, bulan + がつ, tanggal + にち. Jadi 2001ねん5がつ12にち."

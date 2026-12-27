@@ -5,7 +5,7 @@
 (function (root) {
   "use strict";
 
-  const ASSET_VERSION = "20261222-v74";
+  const ASSET_VERSION = "20261227-v75";
   const FURIGANA_PAIR_RE = /([0-9０-９,]*[\u4e00-\u9faf々ヶ]+)\[([\u3040-\u309f\u30a0-\u30ffー]+)\]/g;
 
   function detectDeviceProfile() {
@@ -2486,6 +2486,209 @@
     };
   }
 
+  function _isPlainObj(v) {
+    return Boolean(v && typeof v === "object" && !Array.isArray(v));
+  }
+
+  function _toNonNegInt(v, max) {
+    const n = Number(v);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    const i = Math.floor(n);
+    return typeof max === "number" ? Math.min(max, i) : i;
+  }
+
+  function sanitizeScoreEntry(v) {
+    if (!_isPlainObj(v)) return null;
+    const total = _toNonNegInt(v.total);
+    const correct = v.correct !== undefined ? _toNonNegInt(v.correct) : _toNonNegInt(v.bestCorrect);
+    const bestCorrect = v.bestCorrect !== undefined ? _toNonNegInt(v.bestCorrect) : correct;
+    const bestPct = v.bestPct !== undefined
+      ? _toNonNegInt(v.bestPct, 100)
+      : (total > 0 ? _toNonNegInt(Math.round((bestCorrect / total) * 100), 100) : 0);
+    const out = {
+      bestPct,
+      bestCorrect,
+      correct,
+      total,
+      attempts: _toNonNegInt(v.attempts)
+    };
+    if (typeof v.ts === "string") out.ts = v.ts.slice(0, 64);
+    if (typeof v.updatedAt === "string") out.updatedAt = v.updatedAt.slice(0, 64);
+    if (typeof v.lastPct === "number" && Number.isFinite(v.lastPct)) out.lastPct = _toNonNegInt(v.lastPct, 100);
+    return out;
+  }
+
+  function sanitizeScoreMap(raw) {
+    const out = {};
+    if (!_isPlainObj(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      const clean = sanitizeScoreEntry(raw[k]);
+      if (clean) out[k] = clean;
+    });
+    return out;
+  }
+
+  function sanitizeCountMap(raw) {
+    const out = {};
+    if (!_isPlainObj(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      const n = _toNonNegInt(raw[k]);
+      if (n > 0) out[k] = n;
+    });
+    return out;
+  }
+
+  function sanitizeStringArray(raw, maxLen) {
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const out = [];
+    for (let i = 0; i < raw.length; i++) {
+      if (typeof raw[i] !== "string") continue;
+      const s = raw[i].trim();
+      if (!s || seen.has(s)) continue;
+      seen.add(s);
+      out.push(s);
+      if (typeof maxLen === "number" && out.length >= maxLen) break;
+    }
+    return out;
+  }
+
+  function sanitizeStringArrayMap(raw) {
+    const out = {};
+    if (!_isPlainObj(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      if (Array.isArray(raw[k])) out[k] = sanitizeStringArray(raw[k]);
+    });
+    return out;
+  }
+
+  function sanitizeHistoryList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const out = [];
+    for (let i = 0; i < raw.length && out.length < 200; i++) {
+      const h = raw[i];
+      if (!_isPlainObj(h)) continue;
+      const total = _toNonNegInt(h.total);
+      const correct = _toNonNegInt(h.correct);
+      const pct = h.pct !== undefined
+        ? _toNonNegInt(h.pct, 100)
+        : (total > 0 ? _toNonNegInt(Math.round((correct / total) * 100), 100) : 0);
+      out.push({
+        ts: typeof h.ts === "string" ? h.ts.slice(0, 64) : "",
+        kind: String(h.kind || "modul").slice(0, 32),
+        scope: typeof h.scope === "string" ? h.scope.slice(0, 80) : String(h.scope ?? "").slice(0, 80),
+        label: typeof h.label === "string" ? h.label.slice(0, 160) : String(h.label ?? "").slice(0, 160),
+        correct,
+        total,
+        pct
+      });
+    }
+    return out;
+  }
+
+  function sanitizeGenericNestedScoreMap(raw) {
+    const out = {};
+    if (!_isPlainObj(raw)) return out;
+    Object.keys(raw).forEach((k) => {
+      const v = raw[k];
+      if (!_isPlainObj(v)) return;
+      const entry = sanitizeScoreEntry(v);
+      if (entry) {
+        if (_isPlainObj(v.sessions)) {
+          entry.sessions = sanitizeScoreMap(v.sessions);
+        }
+        out[k] = entry;
+      }
+    });
+    return out;
+  }
+
+  function validateAndSanitizeN5Import(data) {
+    if (!_isPlainObj(data)) {
+      throw new Error("Format backup N5 tidak valid.");
+    }
+    if (data.storageKey === "mnn_irodori_a1_v1" || data.app === "Irodori A1") {
+      throw new Error("File ini adalah backup Irodori A1, bukan Minna no Nihongo N5.");
+    }
+    const imp = _isPlainObj(data.profile) ? data.profile : data;
+    if (!_isPlainObj(imp) || !_isPlainObj(imp.chapters)) {
+      throw new Error("Format backup N5 tidak valid: data chapters tidak ditemukan.");
+    }
+    const rawK = _isPlainObj(imp.kotoba) ? imp.kotoba : {};
+    const rawSeen = _isPlainObj(rawK.seenCounts) ? rawK.seenCounts : {};
+    const rawM = _isPlainObj(imp.mensetsu) ? imp.mensetsu : {};
+    const rawKP = _isPlainObj(imp.kanaProgress) ? imp.kanaProgress : {};
+
+    return {
+      chapters: sanitizeScoreMap(imp.chapters),
+      kana: sanitizeScoreMap(imp.kana),
+      refs: sanitizeScoreMap(imp.refs),
+      kotoba: {
+        masteredIds: sanitizeStringArray(rawK.masteredIds),
+        reviewIds: sanitizeStringArray(rawK.reviewIds),
+        bestStreak: _toNonNegInt(rawK.bestStreak),
+        totalPlayed: _toNonNegInt(rawK.totalPlayed),
+        chapterScores: sanitizeScoreMap(rawK.chapterScores),
+        wrongIdsByScope: sanitizeStringArrayMap(rawK.wrongIdsByScope),
+        seenCounts: {
+          quiz: sanitizeCountMap(rawSeen.quiz),
+          recall: sanitizeCountMap(rawSeen.recall),
+          final: sanitizeCountMap(rawSeen.final)
+        },
+        recallMasteredIds: sanitizeStringArray(rawK.recallMasteredIds),
+        recallChapterScores: sanitizeScoreMap(rawK.recallChapterScores),
+        recallBestStreak: _toNonNegInt(rawK.recallBestStreak),
+        recallTotalClean: _toNonNegInt(rawK.recallTotalClean)
+      },
+      finalExam: sanitizeScoreEntry(imp.finalExam),
+      wrongBank: sanitizeStringArrayMap(imp.wrongBank),
+      seenBankIds: sanitizeStringArrayMap(imp.seenBankIds),
+      seenBankCounts: sanitizeCountMap(imp.seenBankCounts),
+      history: sanitizeHistoryList(imp.history),
+      kaiwa: sanitizeGenericNestedScoreMap(imp.kaiwa),
+      choukai: sanitizeGenericNestedScoreMap(imp.choukai),
+      dokkai: sanitizeGenericNestedScoreMap(imp.dokkai),
+      jftHistory: Array.isArray(imp.jftHistory)
+        ? imp.jftHistory.filter(_isPlainObj).slice(0, 100).map((e) => ({
+            ts: typeof e.ts === "string" ? e.ts.slice(0, 64) : "",
+            packId: typeof e.packId === "string" ? e.packId.slice(0, 48) : "",
+            score: _toNonNegInt(e.score, 250),
+            totalScore: _toNonNegInt(e.totalScore, 250),
+            correct: _toNonNegInt(e.correct),
+            total: _toNonNegInt(e.total),
+            passed: Boolean(e.passed)
+          }))
+        : [],
+      jftSeenCounts: sanitizeCountMap(imp.jftSeenCounts),
+      finalSeenCounts: sanitizeCountMap(imp.finalSeenCounts),
+      mensetsu: {
+        practicedIds: sanitizeStringArray(rawM.practicedIds),
+        quizBest: sanitizeScoreEntry(rawM.quizBest)
+      },
+      kanaProgress: {
+        writtenKana: sanitizeCountMap(rawKP.writtenKana),
+        writtenKanji: sanitizeCountMap(rawKP.writtenKanji),
+        kanjiRead: _isPlainObj(rawKP.kanjiRead)
+          ? Object.keys(rawKP.kanjiRead).reduce((acc, ch) => {
+              const e = rawKP.kanjiRead[ch];
+              if (_isPlainObj(e)) {
+                acc[ch] = {
+                  attempts: _toNonNegInt(e.attempts),
+                  correct: _toNonNegInt(e.correct),
+                  streak: _toNonNegInt(e.streak),
+                  mastered: Boolean(e.mastered)
+                };
+              }
+              return acc;
+            }, {})
+          : {},
+        townPos: sanitizeScoreMap(rawKP.townPos),
+        readingDone: sanitizeStringArrayMap(rawKP.readingDone)
+      },
+      userMode: (imp.userMode === "perbaikan" || imp.userMode === "teman") ? imp.userMode : null
+    };
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
@@ -2584,7 +2787,11 @@
     buildN5KanjiQuizDeck,
     formatExamDurationLabel,
     buildCoreKanjiWritePlaylist,
-    filterN5KanjiQuizPool
+    filterN5KanjiQuizPool,
+    sanitizeScoreEntry,
+    sanitizeScoreMap,
+    sanitizeHistoryList,
+    validateAndSanitizeN5Import
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = root.MNN_SHARED;

@@ -89,6 +89,7 @@
     buildN5KanjiQuizDeck,
     buildCoreKanjiWritePlaylist,
     filterN5KanjiQuizPool,
+    validateAndSanitizeN5Import,
     getSkillSessions,
     recordSkillSessionScore,
     summarizeSkillBabProgress
@@ -98,7 +99,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261222-v74";
+  const BANK_VERSION = ASSET_VERSION || "20261227-v75";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -230,10 +231,24 @@
   }
 
   function loadProfileStore() {
-    const parsed = readJson(STORAGE_PROFILES_V3, null);
-    if (parsed && parsed.profiles && typeof parsed.profiles === "object" && Object.keys(parsed.profiles).length > 0) {
-      return parsed;
-    }
+    try {
+      const parsed = readJson(STORAGE_PROFILES_V3, null);
+      if (parsed && parsed.profiles && typeof parsed.profiles === "object" && !Array.isArray(parsed.profiles)) {
+        const cleanProfiles = {};
+        Object.keys(parsed.profiles).forEach((id) => {
+          const p = parsed.profiles[id];
+          if (p && typeof p === "object" && !Array.isArray(p)) {
+            ensureProfileShapes(p);
+            cleanProfiles[id] = p;
+          }
+        });
+        const validIds = Object.keys(cleanProfiles);
+        if (validIds.length > 0) {
+          const activeId = cleanProfiles[parsed.activeId] ? parsed.activeId : validIds[0];
+          return { activeId, profiles: cleanProfiles };
+        }
+      }
+    } catch {}
     return {
       activeId: "teman",
       profiles: {
@@ -6164,8 +6179,8 @@
         </div>
         ${filteredHistory.length === 0 ? `<p style="margin:0; font-size:12.5px; color:var(--color-ink-muted);">Belum ada riwayat pada filter ini.</p>` : filteredHistory.slice(0, 25).map((h) => `
           <div class="m-hist-row">
-            <div><strong>${esc(h.label)}</strong><div style="font-size:11px; color:var(--color-ink-muted);">${esc(String(h.ts || "").slice(0, 16).replace("T", " "))}</div></div>
-            <span class="m-chip is-active">${h.correct}/${h.total} (${h.pct}%)</span>
+            <div><strong>${esc(h && h.label ? h.label : "")}</strong><div style="font-size:11px; color:var(--color-ink-muted);">${esc(String((h && h.ts) || "").slice(0, 16).replace("T", " "))}</div></div>
+            <span class="m-chip is-active">${Number(h && h.correct) || 0}/${Number(h && h.total) || 0} (${Number(h && h.pct) || 0}%)</span>
           </div>
         `).join("")}
       </section>
@@ -6179,9 +6194,9 @@
           const recSt = getKotobaRecallBabStatus(b, prof.kotoba, kList);
           return `
             <div class="m-stat-bab-row">
-              <div><strong>Bab ${b}</strong><div style="font-size:11px; color:var(--color-ink-muted);">ABCD ${kDone}/${kList.length} · ✍️ Isian ${recSt.masteredInBab}/${recSt.totalInBab}${recSt.score ? ` (${recSt.score.bestPct}%)` : ""}</div></div>
+              <div><strong>Bab ${b}</strong><div style="font-size:11px; color:var(--color-ink-muted);">ABCD ${kDone}/${kList.length} · ✍️ Isian ${recSt.masteredInBab}/${recSt.totalInBab}${recSt.score ? ` (${Number(recSt.score.bestPct) || 0}%)` : ""}</div></div>
               <div style="display:flex; gap:6px; align-items:center;">
-                <span>${mod ? `Modul ${mod.bestPct}%` : "Modul -"}</span>
+                <span>${mod ? `Modul ${Number(mod.bestPct) || 0}%` : "Modul -"}</span>
                 <button type="button" class="m-chip" data-mstbab="${b}">Uji</button>
               </div>
             </div>
@@ -6465,26 +6480,38 @@
         reader.onload = () => {
           try {
             const parsed = JSON.parse(String(reader.result || ""));
-            const imp = parsed.profile || parsed;
-            if (!imp || typeof imp !== "object") return;
+            const clean = typeof validateAndSanitizeN5Import === "function"
+              ? validateAndSanitizeN5Import(parsed)
+              : null;
+            if (!clean) throw new Error("Format backup tidak valid");
             const cur = activeProfile();
-            cur.chapters = imp.chapters || {};
-            cur.kana = imp.kana || {};
-            cur.refs = imp.refs || {};
-            if (imp.kotoba) cur.kotoba = imp.kotoba;
-            if (imp.seenBankIds) cur.seenBankIds = imp.seenBankIds;
-            if (imp.seenBankCounts && typeof imp.seenBankCounts === "object") cur.seenBankCounts = imp.seenBankCounts;
-            if (Array.isArray(imp.history)) cur.history = imp.history;
-            if (imp.kaiwa && typeof imp.kaiwa === "object") cur.kaiwa = imp.kaiwa;
-            if (imp.mensetsu && typeof imp.mensetsu === "object") cur.mensetsu = imp.mensetsu;
-            if (imp.kanaProgress && typeof imp.kanaProgress === "object") cur.kanaProgress = imp.kanaProgress;
+            cur.chapters = clean.chapters;
+            cur.kana = clean.kana;
+            cur.refs = clean.refs;
+            cur.kotoba = clean.kotoba;
+            cur.finalExam = clean.finalExam;
+            cur.wrongBank = clean.wrongBank;
+            cur.seenBankIds = clean.seenBankIds;
+            cur.seenBankCounts = clean.seenBankCounts;
+            cur.history = clean.history;
+            cur.kaiwa = clean.kaiwa;
+            cur.choukai = clean.choukai;
+            cur.dokkai = clean.dokkai;
+            cur.jftHistory = clean.jftHistory;
+            cur.jftSeenCounts = clean.jftSeenCounts;
+            cur.finalSeenCounts = clean.finalSeenCounts;
+            cur.mensetsu = clean.mensetsu;
+            cur.kanaProgress = clean.kanaProgress;
+            if (clean.userMode === "perbaikan" || clean.userMode === "teman") {
+              cur.userMode = clean.userMode;
+            }
             ensureProfileShapes(cur);
             persistProfile();
             mobProfileMsg = `✓ Backup berhasil di-import ke "${cur.name}".`;
             renderCurrentTab();
             renderMobileProfileModal();
-          } catch {
-            mobProfileMsg = "File backup JSON tidak valid.";
+          } catch (err) {
+            mobProfileMsg = err && err.message ? err.message : "File backup JSON tidak valid.";
             renderMobileProfileModal();
           }
         };

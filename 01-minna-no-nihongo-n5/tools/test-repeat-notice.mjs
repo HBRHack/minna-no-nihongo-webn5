@@ -136,8 +136,8 @@ check("app.js & mobile.js memakai builder shared-core, guard ABCD bridge, & memp
   assert.match(app, /!card\._retry && !state\.kotobaIsWrongRetry/);
   assert.match(mobile, /!card\._retry && !state\.kotobaIsWrongRetry/);
   assert.match(app, /cur\.seenBankCounts = \{\};/);
-  assert.match(app, /imported\.seenBankCounts/);
-  assert.match(mobile, /imp\.seenBankCounts/);
+  assert.match(app, /clean\.seenBankCounts/);
+  assert.match(mobile, /clean\.seenBankCounts/);
 
   // 5. Kana Town guard menyertakan includes(qObj.answerVal)
   assert.match(app, /!state\.townMcqOpts\.includes\(qObj\.answerVal\)/);
@@ -213,11 +213,11 @@ check("summarizeKotobaRecallAchievements & getKotobaRecallBabStatus terpisah tot
   assert.equal(full.unlockedCount, 8);
 });
 
-check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v74), dan tidak ada versi lama tersisa", () => {
+check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v75), dan tidak ada versi lama tersisa", () => {
   const sw = fs.readFileSync(new URL("../web/sw.js", import.meta.url), "utf8");
   const swVersion = (sw.match(/CACHE_VERSION = "([^"]+)"/) || [])[1];
   assert.equal(swVersion, S.ASSET_VERSION);
-  assert.equal(S.ASSET_VERSION, "20261222-v74");
+  assert.equal(S.ASSET_VERSION, "20261227-v75");
   const files = [
     "../web/index.html",
     "../web/jft/index.html",
