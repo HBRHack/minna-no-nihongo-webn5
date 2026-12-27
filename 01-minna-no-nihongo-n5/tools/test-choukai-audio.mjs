@@ -11,6 +11,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import { readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const ctx = { console };
 ctx.window = ctx;
@@ -94,7 +95,7 @@ check("calcN5SpeechSafetyTimeoutMs berada pada rentang 4500..18000 ms", () => {
   assert.equal(S.calcN5SpeechSafetyTimeoutMs("あ".repeat(500), 0.75), 18000);
 });
 
-const appJs = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+const appJs = readDesktopSrc();
 const mobileJs = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
 
 check("Desktop & Mobile menjaga flag choukaiPlaying/dokkaiPlaying sesudah stopKaiwaPlayback", () => {

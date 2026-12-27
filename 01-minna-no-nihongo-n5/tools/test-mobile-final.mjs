@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const htmlUrl = new URL("../web/mobile/ujian-akhir/index.html", import.meta.url);
 const html = fs.readFileSync(htmlUrl, "utf8");
@@ -256,7 +257,7 @@ check("Audio Gate kondisional, Listening 2x (Simulasi) vs Bebas (Drill), Input G
 
 check("v66: Peletakan aman tombol Selesai, Modal Konfirmasi, & dukungan 🚩 Ragu-ragu di PC + HP", () => {
   const uaCode = fs.readFileSync(new URL("../web/mobile/ujian-akhir/ujian-akhir.js", import.meta.url), "utf8");
-  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const appCode = readDesktopSrc();
 
   // HP: tidak ada lagi tombol Kumpulkan menempel di sebelah Lanjut, pindah ke top card + drawer + modal
   assert.doesNotMatch(uaCode, /btnUaFinishEarly/);
@@ -312,7 +313,7 @@ check("v65: Custom timer total_min (1-180m), migrasi total_60 -> total_min, & fo
 
 check("v65: Stopwatch mode none, Waktu Mengerjakan/Sisa, & renderOptionBreakdownHtml ada di Mobile + PC", () => {
   const uaCode = fs.readFileSync(new URL("../web/mobile/ujian-akhir/ujian-akhir.js", import.meta.url), "utf8");
-  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const appCode = readDesktopSrc();
   assert.match(uaCode, /renderOptionBreakdownHtml\(/);
   assert.match(appCode, /renderOptionBreakdownHtml\(/);
   assert.match(uaCode, /Waktu Mengerjakan/);

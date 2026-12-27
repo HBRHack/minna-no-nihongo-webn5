@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import { buildDesktopVmBundle, readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const jftHtmlPath = new URL("../web/jft/index.html", import.meta.url);
 const jftHtml = fs.readFileSync(jftHtmlPath, "utf8");
@@ -247,7 +248,7 @@ check("Tombol JFT berbeda warna & tanpa garis bawah, link kembali ke Peta Bab #/
   assert.match(stylesCss, /\.pill-btn-jft\s*\{/);
   assert.match(jftHtml, /id="jftExitLink"[^>]*href="\.\.\/#\/"/);
 
-  const appJs = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const appJs = readDesktopSrc();
   const dokMatches = appJs.match(/const dokSessions = DOKKAI_BY_BAB/g) || [];
   assert.equal(dokMatches.length, 1, `dokSessions seharusnya hanya muncul 1x di renderChapter, ditemukan ${dokMatches.length}x`);
 
@@ -299,6 +300,12 @@ check("Tombol JFT berbeda warna & tanpa garis bawah, link kembali ke Peta Bab #/
     const abs = path.resolve(webRoot, rel);
     vm.runInContext(fs.readFileSync(abs, "utf8"), bootCtx, { filename: abs });
   }
+  assert.match(
+    desktopHtml,
+    /<script\s+type="module"\s+src="\.\/app\.js(?:\?[^"]*)?"\s*><\/script>/,
+    "index.html harus memuat ./app.js sebagai Native ES Module"
+  );
+  vm.runInContext(buildDesktopVmBundle(), bootCtx, { filename: path.resolve(webRoot, "./app.bundle.vm.js") });
   bootCtx.document._domReady();
   const ws = elMap.get("workspace");
   assert.ok(ws && ws.innerHTML.length > 500, "Workspace Peta Bab harus terisi setelah boot");

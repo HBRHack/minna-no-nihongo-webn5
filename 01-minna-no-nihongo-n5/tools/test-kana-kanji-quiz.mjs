@@ -13,6 +13,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import { readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const ctx = { console };
 ctx.window = ctx;
@@ -218,7 +219,7 @@ check("Kuis Kanji: pool_first ketat (Bab 1 Core, 3 manual, 1 manual -> input) & 
 });
 
 check("Paritas wiring PC (app.js) & Mobile (mobile.js) untuk v67", () => {
-  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const appCode = readDesktopSrc();
   const mobCode = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
 
   [appCode, mobCode].forEach((code, i) => {
@@ -238,7 +239,7 @@ check("Paritas wiring PC (app.js) & Mobile (mobile.js) untuk v67", () => {
   assert.match(mobCode, /id="btnMobKjRetryWrong"/);
 });
 
-check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Referensi 21 topik (210 soal unik valid)", () => {
+check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Referensi 23 topik (230 soal unik valid)", () => {
   const dataCtx = { window: {} };
   vm.createContext(dataCtx);
   vm.runInContext(fs.readFileSync(new URL("../web/data/fondasi-dasar.js", import.meta.url), "utf8"), dataCtx);
@@ -259,7 +260,7 @@ check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Re
   ["ませんでした", "くなかった", "じゃありませんでした", "なかった"].forEach((pat) => {
     assert.ok(trRaw.includes(pat), `Matriks negatif lampau wajib memuat ${pat}`);
   });
-  const appCode = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const appCode = readDesktopSrc();
   const mobCode = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
   assert.match(appCode, /data-fdcat=/);
   assert.match(mobCode, /data-mfdcat=/);
@@ -277,7 +278,15 @@ check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Re
   });
 
   const refs = dataCtx.window.MNN_REFERENCES;
-  assert.equal(refs.length, 21, "Referensi Minna I wajib 21 topik lengkap");
+  assert.equal(refs.length, 23, "Referensi Minna I wajib 23 topik lengkap");
+  ["pronomina_kosoado", "konjungsi_n5"].forEach((reqId) => {
+    const found = refs.find((r) => r.id === reqId);
+    assert.ok(found, `Topik referensi baru ${reqId} wajib ada`);
+    assert.equal(found.questions.length, 10, `Topik ${reqId} wajib tepat 10 soal`);
+    assert.ok(found.questions.every((q) => q.type === "mcq"), `Semua soal ${reqId} wajib bertipe mcq`);
+    assert.ok(appCode.includes(`"${reqId}"`), `app.js REF_GROUPS wajib mendaftarkan ${reqId}`);
+    assert.ok(mobCode.includes(`"${reqId}"`), `mobile.js REF_GROUPS wajib mendaftarkan ${reqId}`);
+  });
   const seenRefIds = new Set();
   const seenQIds = new Set();
   refs.forEach((ref) => {

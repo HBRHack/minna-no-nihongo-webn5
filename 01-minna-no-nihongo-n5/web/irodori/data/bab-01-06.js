@@ -531,6 +531,256 @@
         ],
         answer: 2,
         explain: "Kepada atasan wajib gunakan bentuk sopan おはようございます. おはよう terlalu santai (hanya untuk teman dekat atau keluarga), こんにちは biasanya dipakai mulai siang hari, dan じゃあ、またあした dipakai saat pulang."
+      },
+      {
+        prompt: "Kamu masuk shift sore jam 16.00 dan baru pertama kali bertemu rekan kerja hari itu. Salam pembuka yang lazim di tempat kerja Jepang adalah…",
+        audio: "おはようございます。きょうもよろしくおねがいします。",
+        options: [
+          "おはようございます。",
+          "おやすみなさい。",
+          "さようなら。",
+          "おさきにしつれいします。"
+        ],
+        optionRomajis: [
+          "Ohayou gozaimasu.",
+          "Oyasuminasai.",
+          "Sayounara.",
+          "Osaki ni shitsurei shimasu."
+        ],
+        answer: 0,
+        explain: "Di tempat kerja Jepang, おはようございます dipakai saat pertama kali bertemu rekan pada hari itu, termasuk untuk shift siang atau malam. おやすみなさい untuk tidur, さようなら untuk perpisahan lama, dan おさきにしつれいします untuk pulang duluan."
+      },
+      {
+        prompt: "Rekan kerjamu pulang duluan sambil berkata: おさきにしつれいします。 Balasan yang paling alami dan sopan adalah…",
+        audio: "おさきにしつれいします",
+        options: [
+          "どういたしまして。",
+          "はじめまして。",
+          "ごめんなさい。",
+          "おつかれさまでした！"
+        ],
+        optionRomajis: [
+          "Dou itashimashite.",
+          "Hajimemashite.",
+          "Gomennasai.",
+          "Otsukaresama deshita!"
+        ],
+        answer: 3,
+        explain: "Pasangan baku untuk おさきにしつれいします adalah おつかれさまでした (terima kasih atas kerja kerasnya). どういたしまして membalas terima kasih, はじめまして untuk kenalan baru, dan ごめんなさい untuk meminta maaf."
+      },
+      {
+        prompt: "Saat melewati lorong kantor yang sempit atau hendak memanggil pelayan restoran, ungkapan paling aman dan profesional adalah…",
+        audio: "すみません、とおしてください",
+        options: [
+          "ごめんなさい！",
+          "おやすみなさい！",
+          "すみません！",
+          "ありがとう！"
+        ],
+        optionRomajis: [
+          "Gomennasai!",
+          "Oyasuminasai!",
+          "Sumimasen!",
+          "Arigatou!"
+        ],
+        answer: 2,
+        explain: "すみません berfungsi sebagai 'permisi' untuk memanggil staf atau meminta jalan di ruang publik dan kerja. ごめんなさい terasa terlalu pribadi/santai untuk pelanggan atau orang asing."
+      },
+      {
+        prompt: "Di depan pintu lift apartemen pagi hari, Bu Watanabe memencet tombol lantai 1 untukmu lalu berkata: いってらっしゃい！きをつけてくださいね。 Arti ucapan Bu Watanabe adalah…",
+        audio: "いってらっしゃい。きをつけてくださいね",
+        options: [
+          "Hati-hati di jalan, ya! (selamat berangkat)",
+          "Selamat tidur, semoga mimpi indah",
+          "Maaf saya datang terlambat",
+          "Pulpenmu jatuh di bawah meja"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "いってらっしゃい adalah sapaan hangat untuk orang yang berangkat keluar rumah/kerja, ditambah きをつけてください (hati-hati, ya). Ini juga lazim diucapkan oleh tetangga yang sudah cukup akrab."
+      },
+      {
+        prompt: "Kamu tanpa sengaja menjatuhkan kartu keretamu di dekat meja. Temanmu melihatnya dan ingin memberitahumu. Kalimat yang tepat adalah…",
+        audio: "これ、おとしましたよ",
+        options: [
+          "おげんきですか？",
+          "またあさってね。",
+          "こんばんは。",
+          "これ、おとしましたよ。"
+        ],
+        optionRomajis: [
+          "Ogenki desu ka?",
+          "Mata asatte ne.",
+          "Konbanwa.",
+          "Kore, otoshimashita yo."
+        ],
+        answer: 3,
+        explain: "これ、おとしましたよ berarti 'barang ini jatuh / Anda menjatuhkan ini, lho'. Tidak cocok memakai sapaan kabar (おげんきですか), malam (こんばんは), atau pamit lusa (またあさってね)."
+      },
+      {
+        prompt: "Rekan yang baru menerima bantuanmu berkata: ありがとうございます。 Balasan formal yang paling tepat adalah…",
+        audio: "ありがとうございます",
+        options: [
+          "おさきにしつれいします。",
+          "いいえ、どういたしまして。",
+          "すみません、おそくなりました。",
+          "おはようございます。"
+        ],
+        optionRomajis: [
+          "Osaki ni shitsurei shimasu.",
+          "Iie, dou itashimashite.",
+          "Sumimasen, osoku narimashita.",
+          "Ohayou gozaimasu."
+        ],
+        answer: 1,
+        explain: "いいえ、どういたしまして adalah balasan formal untuk 'sama-sama' setelah membantu orang lain. Pilihan lain dipakai untuk pamit pulang, minta maaf terlambat, dan sapa pagi."
+      },
+      {
+        prompt: "Saat menerima balasan chat dari atasan di grup kerja, stiker manakah yang PALING sopan untuk dikirim?",
+        audio: "おつかれさまです",
+        options: [
+          "おつかれさまです",
+          "おはよう！",
+          "ごめんね",
+          "またね！"
+        ],
+        optionRomajis: [
+          "Otsukaresama desu",
+          "Ohayou!",
+          "Gomen ne",
+          "Mata ne!"
+        ],
+        answer: 0,
+        explain: "Untuk atasan di chat kerja, pilih ungkapan/stiker sopan seperti おつかれさまです atau ありがとうございます. Bentuk pendek おはよう！, ごめんね, dan またね！ terlalu santai dan hanya untuk teman akrab atau keluarga."
+      },
+      {
+        prompt: "Kamu berpisah dengan teman sebaya pada hari Senin. Besok kalian libur dan baru bertemu lagi hari Rabu (lusa). Kalimat pamit yang pas adalah…",
+        audio: "じゃあ、またあさってね",
+        options: [
+          "さようなら。",
+          "おやすみなさい。",
+          "じゃあ、またあさってね！",
+          "ひさしぶりだね！"
+        ],
+        optionRomajis: [
+          "Sayounara.",
+          "Oyasuminasai.",
+          "Jaa, mata asatte ne!",
+          "Hisashiburi da ne!"
+        ],
+        answer: 2,
+        explain: "あさって berarti lusa, jadi じゃあ、またあさってね！ sangat pas saat baru bertemu lagi dua hari ke depan. ひさしぶり dipakai saat lama tidak bertemu, bukan saat pamit."
+      },
+      {
+        prompt: "Seseorang tanpa sengaja menginjak sepatumu di kereta lalu meminta maaf dengan cemas. Respons tenang dan sopan darimu adalah…",
+        audio: "ごめんなさい。だいじょうぶですか",
+        options: [
+          "おやすみなさい。",
+          "はじめまして。",
+          "さようなら。",
+          "だいじょうぶですよ。こちらこそ、すみません。"
+        ],
+        optionRomajis: [
+          "Oyasuminasai.",
+          "Hajimemashite.",
+          "Sayounara.",
+          "Daijoubu desu yo. Kochira koso, sumimasen."
+        ],
+        answer: 3,
+        explain: "だいじょうぶですよ (tidak apa-apa, kok) diikuti こちらこそ、すみません (saya juga maaf, ya) adalah respons ramah dan sopan yang umum di Jepang saat terjadi insiden kecil di tempat umum."
+      },
+      {
+        prompt: "Di Jepang, gestur menangkupkan kedua telapak tangan di depan dada saat menyapa orang baru sebaiknya dihindari karena gestur itu biasanya dipakai untuk…",
+        audio: "いただきます",
+        options: [
+          "Berdoa atau mengucapkan sebelum makan (いただきます)",
+          "Menyapa atasan di ruang rapat",
+          "Memanggil taksi di jalan raya",
+          "Mengucapkan sampai jumpa besok"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "Di Jepang, gestur standar menyapa adalah membungkuk dari pinggang (おじぎ). Menangkupkan kedua telapak tangan di depan dada lazim dilakukan sebelum makan (いただきます), bukan saat bertemu orang."
+      },
+      {
+        prompt: "Malam hari saat bertemu tetangga di depan gedung apartemen, kamu ingin menyapa sekaligus berbasa-basi singkat tentang cuaca. Kalimat yang paling alami adalah…",
+        audio: "こんばんは。さむくなりましたね",
+        options: [
+          "おはようございます。あしたはやすみですね。",
+          "こんにちは。おとしましたよ。",
+          "おやすみなさい。たすかりました。",
+          "こんばんは。さむくなりましたね。"
+        ],
+        optionRomajis: [
+          "Ohayou gozaimasu. Ashita wa yasumi desu ne.",
+          "Konnichiwa. Otoshimashita yo.",
+          "Oyasuminasai. Tasukarimashita.",
+          "Konbanwa. Samuku narimashita ne."
+        ],
+        answer: 3,
+        explain: "Saat baru bertemu di malam hari gunakan こんばんは (bukan おやすみなさい yang dipakai sebelum tidur/berpisah malam), lalu boleh ditambah komentar cuaca ringan seperti さむくなりましたね."
+      },
+      {
+        prompt: "Manakah pasangan ungkapan SOPAN dan SANTAI yang BENAR untuk arti yang sama?",
+        audio: "ありがとうございます、ありがとう",
+        options: [
+          "おはようございます ↔ おやすみ",
+          "ありがとうございます ↔ ありがとう",
+          "すみません ↔ またあした",
+          "おさきにしつれいします ↔ おはよう"
+        ],
+        optionRomajis: [
+          "Ohayou gozaimasu ↔ Oyasumi",
+          "Arigatou gozaimasu ↔ Arigatou",
+          "Sumimasen ↔ Mata ashita",
+          "Osaki ni shitsurei shimasu ↔ Ohayou"
+        ],
+        answer: 1,
+        explain: "ありがとうございます adalah bentuk sopan dari ありがとう (terima kasih). Pasangan lain mencampurkan fungsi salam yang berbeda (pagi vs tidur, maaf vs besok, pamit pulang vs pagi)."
+      },
+      {
+        prompt: "Teman dekatmu memungutkan payungmu yang terjatuh di bawah kursi. Ucapan terima kasih santai yang terasa akrab adalah…",
+        audio: "ほんとうにありがとう。たすかったよ",
+        options: [
+          "しつれいします。こんばんは。",
+          "おやすみ。いいゆめを。",
+          "ほんとうにありがとう！たすかったよ！",
+          "おさきにしつれいします。"
+        ],
+        optionRomajis: [
+          "Shitsurei shimasu. Konbanwa.",
+          "Oyasumi. Ii yume o.",
+          "Hontou ni arigatou! Tasukatta yo!",
+          "Osaki ni shitsurei shimasu."
+        ],
+        answer: 2,
+        explain: "Ke teman sebaya yang akrab, ほんとうにありがとう！たすかったよ！ (makasih banget, benar-benar tertolong!) terdengar hangat dan alami. Untuk senior atau orang asing gunakan ありがとうございます dan たすかりました."
+      },
+      {
+        prompt: "Kamu mendapat pesan chat dari Yuki: もうねますか？ Arti pertanyaan tersebut adalah…",
+        audio: "もうねますか",
+        options: [
+          "Apakah kamu sudah mau tidur?",
+          "Apakah kamu sedang makan siang?",
+          "Apakah besok kamu masuk pagi?",
+          "Apakah kartu keretamu ketemu?"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "もうねますか？ berarti 'sudah mau tidur?' (ねます = tidur). Jika belum, kamu bisa membalas いいえ、まだです (belum, masih belum)."
+      },
+      {
+        prompt: "Dalam situasi apa orang Jepang biasanya tetap memakai さようなら tanpa terdengar janggal?",
+        audio: "さようなら",
+        options: [
+          "Saat pulang duluan dari shift kantor yang bertemu besok",
+          "Saat membalas stiker おやすみ dari teman dekat",
+          "Saat berterima kasih atas kopi yang dibelikan senior",
+          "Saat murid berpamitan dengan guru atau saat perpisahan jangka panjang"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "さようなら lazim dipakai di sekolah antara guru dan murid, atau ketika berpisah untuk waktu yang sangat lama (misalnya pindah kota atau keluar kerja). Antarrekan kerja harian pakailah おさきにしつれいします atau おつかれさまでした."
       }
     ]
   };
@@ -1061,6 +1311,256 @@
         ],
         answer: 1,
         explain: "コンビニ adalah singkatan dari コンビニエンスストア (minimarket), sedangkan スマホ adalah singkatan dari スマートフォン (smartphone). Restoran keluarga adalah ファミレス dan AC adalah エアコン."
+      },
+      {
+        prompt: "Di loket balai kota, penjelasan petugas terlalu rumit dan kamu ingin memintanya mengulangi satu kali lagi. Kalimat yang paling tepat adalah…",
+        audio: "すみません、よくわかりません。もういちどおねがいします",
+        options: [
+          "はい、だいたいわかりました。",
+          "インドネシアごでおねがいします。",
+          "ゆっくりかえってください。",
+          "すみません、もういちどおねがいします。"
+        ],
+        optionRomajis: [
+          "Hai, daitai wakarimashita.",
+          "Indoneshia-go de onegaishimasu.",
+          "Yukkuri kaette kudasai.",
+          "Sumimasen, mou ichido onegaishimasu."
+        ],
+        answer: 3,
+        explain: "もういちどおねがいします berarti 'tolong ulangi sekali lagi'. Jangan menjawab わかりました kalau sebenarnya belum paham, dan ゆっくりかえってください artinya 'tolong pulang pelan-pelan'."
+      },
+      {
+        prompt: "Petugas menyebutkan alamat dan nomor antrean yang cukup panjang. Kamu ingin mencatat sambil memintanya menulis dengan hiragana. Kalimat tepat adalah…",
+        audio: "すみません、ここにひらがなでかいてください",
+        options: [
+          "すみません、ここにひらがなでかいてください。",
+          "すみません、ここでたべてください。",
+          "すみません、ひらがなはわかりません。",
+          "すみません、ひらがなはいくらですか？"
+        ],
+        optionRomajis: [
+          "Sumimasen, koko ni hiragana de kaite kudasai.",
+          "Sumimasen, koko de tabete kudasai.",
+          "Sumimasen, hiragana wa wakarimasen.",
+          "Sumimasen, hiragana wa ikura desu ka?"
+        ],
+        answer: 0,
+        explain: "ここにひらがなでかいてください meminta lawan bicara menuliskan sesuatu dengan huruf hiragana. たべてください berarti silakan makan, dan いくらですか menanyakan harga."
+      },
+      {
+        prompt: "Lengkapi partikel yang tepat pada kalimat: にほんご（　）すこしわかります。でも、ちゅうごくご（　）わかりません。",
+        audio: "にほんごがすこしわかります。でも、ちゅうごくごはわかりません",
+        options: [
+          "を / に",
+          "で / を",
+          "が / は",
+          "の / から"
+        ],
+        optionRomajis: [
+          "o / ni",
+          "de / o",
+          "ga / wa",
+          "no / kara"
+        ],
+        answer: 2,
+        explain: "Kata kerja わかります memakai partikel が untuk kalimat positif (にほんごがすこしわかります). Pada kalimat negatif atau kontras, partikel sering berubah menjadi は (ちゅうごくごはわかりません)."
+      },
+      {
+        prompt: "Senior menyebutkan kata リモコン saat membersihkan ruang rapat dan kamu tidak tahu artinya. Pertanyaan yang paling alami adalah…",
+        audio: "りもこんってなんですか",
+        options: [
+          "リモコンはどこですか？",
+          "リモコンはすきですか？",
+          "リモコンはいくらですか？",
+          "リモコンってなんですか？"
+        ],
+        optionRomajis: [
+          "Rimokon wa doko desu ka?",
+          "Rimokon wa suki desu ka?",
+          "Rimokon wa ikura desu ka?",
+          "Rimokon tte nan desu ka?"
+        ],
+        answer: 3,
+        explain: "Pola 〜ってなんですか？ dipakai untuk menanyakan arti kata/singkatan yang baru saja didengar. どこ menanyakan lokasi, すき menanyakan kesukaan, dan いくら menanyakan harga."
+      },
+      {
+        prompt: "Tetanggamu bertanya: にほんご、できますか？ Kamu belum mahir, tetapi mengerti bila lawan bicara memakai bahasa yang pelan. Jawaban paling jujur adalah…",
+        audio: "はい、すこしできます。ゆっくりなら、だいたいわかります",
+        options: [
+          "いいえ、インドネシアごができません。",
+          "はい、すこしできます。ゆっくりなら、だいたいわかります。",
+          "はい、おさきにしつれいします。",
+          "いいえ、めもします。"
+        ],
+        optionRomajis: [
+          "Iie, Indoneshia-go ga dekimasen.",
+          "Hai, sukoshi dekimasu. Yukkuri nara, daitai wakarimasu.",
+          "Hai, osaki ni shitsurei shimasu.",
+          "Iie, memo shimasu."
+        ],
+        answer: 1,
+        explain: "はい、すこしできます。ゆっくりなら、だいたいわかります membantu lawan bicara tahu bahwa kamu perlu kecepatan pelan dan kalimat sederhana, jauh lebih efektif daripada sekadar menjawab はい."
+      },
+      {
+        prompt: "Dalam percakapan kerja, kamu mendengar kalimat: もうすこしゆっくりおねがいします。メモします。 Arti kata メモします adalah…",
+        audio: "めもします",
+        options: [
+          "Saya catat dulu",
+          "Saya sudah selesai makan",
+          "Saya mau pulang duluan",
+          "Saya tidak bawa payung"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "メモします berarti mencatat (dari kata 'memo'). Mengatakan メモします memberi sinyal agar lawan bicara menunggu sebentar sambil bicara lebih pelan."
+      },
+      {
+        prompt: "Kamu menerima telepon internal (ないせん) dan suara lawan bicara sangat pelan. Selain minta diulangi, kalimat konfirmasi yang tepat untuk menanyakan ulang ruang rapat adalah…",
+        audio: "すみません、もういちどおねがいします",
+        options: [
+          "おてんきがいいですね。",
+          "リモコンはエアコンのスイッチです。",
+          "かいぎしつですね。わかりました。",
+          "これはにほんごでなんといいますか？"
+        ],
+        optionRomajis: [
+          "Otenki ga ii desu ne.",
+          "Rimokon wa eakon no suitchi desu.",
+          "Kaigishitsu desu ne. Wakarimashita.",
+          "Kore wa Nihongo de nan to iimasu ka?"
+        ],
+        answer: 2,
+        explain: "Mengulang informasi kunci seperti かいぎしつですね。わかりました (ruang rapat, ya. Saya mengerti) membantu mencegah salah dengar di telepon."
+      },
+      {
+        prompt: "Pasangan kata panjang dan singkatan harian (りゃくご) di Jepang yang BENAR adalah…",
+        audio: "りもーとこんとろーらー、りもこん",
+        options: [
+          "スマートホン → エアコン",
+          "コンビニエンスストア → バイト",
+          "アルバイト → ファミレス",
+          "リモートコントローラー → リモコン"
+        ],
+        optionRomajis: [
+          "Sumaatohon → Eakon",
+          "Konbiniensu sutoa → Baito",
+          "Arubaito → Famiresu",
+          "Rimooto kontorooraa → Rimokon"
+        ],
+        answer: 3,
+        explain: "リモートコントローラー disingkat menjadi リモコン (remot TV/AC). Pasangan lainnya tertukar: スマートフォン → スマホ, コンビニエンスストア → コンビニ, dan アルバイト → バイト."
+      },
+      {
+        prompt: "Lengkapi kalimat untuk menanyakan nama benda dalam bahasa Jepang: これはにほんご（　）なんといいますか？",
+        audio: "これはにほんごでなんといいますか",
+        options: [
+          "で",
+          "を",
+          "に",
+          "へ"
+        ],
+        optionRomajis: [
+          "de",
+          "o",
+          "ni",
+          "e"
+        ],
+        answer: 0,
+        explain: "Bahasa yang dipakai sebagai alat/sarana komunikasi ditandai dengan partikel で: にほんごで (dalam bahasa Jepang), えいごで (dalam bahasa Inggris)."
+      },
+      {
+        prompt: "Dalam percakapan Bab 2, kata ホチキス merujuk pada alat kantor berupa…",
+        audio: "ほちきす",
+        options: [
+          "Mesin fotokopi",
+          "Papan tulis putih",
+          "Stapler (steples)",
+          "Penghapus papan"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 2,
+        explain: "ホチキス adalah sebutan umum di Jepang untuk stapler (diambil dari nama merek klasik Hotchkiss)."
+      },
+      {
+        prompt: "Tetangga apartemenmu berkata: となりの203ごうしつのゆみです。 Arti nomor kamar 203ごうしつ adalah…",
+        audio: "にまるさんごうしつ",
+        options: [
+          "Lantai 20 gedung 3",
+          "Loker sepatu nomor 23",
+          "Pintu darurat nomor 302",
+          "Kamar nomor 203"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "ごうしつ berarti nomor kamar, dan angka 0 di tengah nomor kamar sering dibaca まる: 203ごうしつ dibaca にまるさんごうしつ."
+      },
+      {
+        prompt: "Kamu ingin mencoba melafalkan ulang kata baru yang baru saja diajarkan senior untuk mengecek apakah pengucapanmu benar. Kalimat sopan yang tepat adalah…",
+        audio: "もういちどいってもいいですか",
+        options: [
+          "わかりません、さようなら。",
+          "もういちどいってもいいですか？",
+          "ちゅうごくごはできますか？",
+          "ごめんなさい、しつれいします。"
+        ],
+        optionRomajis: [
+          "Wakarimasen, sayounara.",
+          "Mou ichido itte mo ii desu ka?",
+          "Chuugokugo wa dekimasu ka?",
+          "Gomennasai, shitsurei shimasu."
+        ],
+        answer: 1,
+        explain: "もういちどいってもいいですか？ artinya 'boleh saya ulangi ucapkan sekali lagi?'. Ini cara aktif dan sopan untuk memastikan pelafalan kata baru."
+      },
+      {
+        prompt: "Di buku panduan kerja (マニュアル), kamu belum tahu arti kata dan cara bacanya. Kalimat pembuka yang paling tepat kepada rekan kerja adalah…",
+        audio: "すみません、このことば、よくわかりません",
+        options: [
+          "すみません、このことば、よくわかりません。",
+          "おやすみなさい、またあした。",
+          "はい、ばっちりです！",
+          "ざいりゅうカードはここにあります。"
+        ],
+        optionRomajis: [
+          "Sumimasen, kono kotoba, yoku wakarimasen.",
+          "Oyasuminasai, mata ashita.",
+          "Hai, bacchiri desu!",
+          "Zairyuu kaado wa koko ni arimasu."
+        ],
+        answer: 0,
+        explain: "このことば、よくわかりません berarti 'saya kurang paham kata ini'. Ungkapan sederhana ini langsung memberi tahu rekan bagian mana yang perlu dijelaskan."
+      },
+      {
+        prompt: "Di minimarket Jepang saat musim dingin, ada makanan rebusan hangat berisi lobak, telur rebus, konnyaku, dan olahan ikan dalam kuah kaldu gurih. Makanan itu disebut…",
+        audio: "おでん",
+        options: [
+          "かとりせんこう",
+          "リモコン",
+          "おでん",
+          "マニュアル"
+        ],
+        optionRomajis: [
+          "Katorisenkou",
+          "Rimokon",
+          "Oden",
+          "Manyuaru"
+        ],
+        answer: 2,
+        explain: "おでん adalah hidangan rebusan hangat musim dingin yang sangat populer di kedai maupun minimarket Jepang. かとりせんこう adalah obat nyamuk bakar musim panas."
+      },
+      {
+        prompt: "Rekanmu menjawab いいえ、えいごはわかりません。から、やさしいにほんごではなしますね。 Arti kalimat tersebut adalah…",
+        audio: "やさしいにほんごではなしますね",
+        options: [
+          "Saya akan bicara dengan sangat cepat",
+          "Saya bisa bahasa Inggris dengan lancar",
+          "Besok saya tidak masuk kerja",
+          "Saya akan bicara pakai bahasa Jepang yang mudah, ya"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "やさしいにほんご berarti 'bahasa Jepang yang mudah/sederhana' (kalimat pendek, pelan, dan kosakata dasar) yang sering dipakai warga Jepang saat berkomunikasi dengan pendatang baru."
       }
     ]
   };
@@ -1621,6 +2121,241 @@
         ],
         answer: 1,
         explain: "Partikel も langsung menggantikan は untuk makna 'juga / sama'. Jangan pernah menggabungkan は dan も menjadi わたしはも."
+      },
+      {
+        prompt: "Kamu baru pertama kali bertemu rekan satu tim di tempat kerja. Kalimat pembuka perkenalan yang paling tepat dan formal adalah…",
+        audio: "はじめまして。らかともうします",
+        options: [
+          "おさきにしつれいします。",
+          "ごめんなさい。ラカさんです。",
+          "じゃあ、またあした。",
+          "はじめまして。ラカともうします。"
+        ],
+        optionRomajis: [
+          "Osaki ni shitsurei shimasu.",
+          "Gomennasai. Raka-san desu.",
+          "Jaa, mata ashita.",
+          "Hajimemashite. Raka to moushimasu."
+        ],
+        answer: 3,
+        explain: "はじめまして adalah sapaan wajib saat pertemuan pertama, diikuti nama sendiri + です atau bentuk lebih sopan 〜ともうします. Jangan menambahkan 〜さん pada nama sendiri."
+      },
+      {
+        prompt: "Seseorang berkata kepadamu: どうぞよろしくおねがいします。 Balasan yang paling alami untuk menyambut perkenalan tersebut adalah…",
+        audio: "こちらこそよろしくおねがいします",
+        options: [
+          "こちらこそよろしくおねがいします。",
+          "いいえ、インドネシアじゃないです。",
+          "おなまえはなんですか？",
+          "おやすみなさい。"
+        ],
+        optionRomajis: [
+          "Kochira koso yoroshiku onegaishimasu.",
+          "Iie, Indoneshia janai desu.",
+          "Onamae wa nan desu ka?",
+          "Oyasuminasai."
+        ],
+        answer: 0,
+        explain: "こちらこそよろしくおねがいします berarti 'saya juga mohon kerja samanya'. Kata こちらこそ menekankan rasa timbal balik yang sopan."
+      },
+      {
+        prompt: "Rekan baru bertanya: しゅっしんはどちらですか？ Apa maksud pertanyaan tersebut?",
+        audio: "しゅっしんはどちらですか",
+        options: [
+          "Nomor teleponnya berapa?",
+          "Apakah kamu suka makanan pedas?",
+          "Asalnya dari negara atau kota mana?",
+          "Di mana lokasi ruang istirahat?"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 2,
+        explain: "しゅっしんはどちらですか？ menanyakan asal negara atau kota kelahiran secara sopan. Kamu bisa menjawab dengan pola (negara/kota) + からきました."
+      },
+      {
+        prompt: "Lengkapi kalimat asal negara berikut dengan partikel yang benar: ベトナム（　）きました。",
+        audio: "べとなむからきました",
+        options: [
+          "に",
+          "から",
+          "も",
+          "を"
+        ],
+        optionRomajis: [
+          "ni",
+          "kara",
+          "mo",
+          "o"
+        ],
+        answer: 1,
+        explain: "Partikel から berarti 'dari'. Untuk menyatakan negara/kota asal gunakan pola (Tempat) + からきました."
+      },
+      {
+        prompt: "Di formulir pendaftaran (もうしこみしょ) tertulis kolom しめい（ふりがな）. Apa yang harus kamu isi pada kolom tersebut?",
+        audio: "しめい、ふりがな",
+        options: [
+          "Nomor HP Jepang aktif",
+          "Alamat tempat tinggal dan kode pos",
+          "Nama divisi tempat bekerja",
+          "Nama lengkap beserta cara bacanya dalam kana"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "しめい adalah nama lengkap, dan ふりがな meminta panduan cara baca nama tersebut (biasanya ditulis katakana/hiragana di atas nama agar staf mudah memanggil)."
+      },
+      {
+        prompt: "Di Jepang, nama orang asing seperti Raka Pratama pada name tag karyawan (なふだ) biasanya ditulis menggunakan aksara…",
+        audio: "かたかな",
+        options: [
+          "カタカナ",
+          "ひらがな saja tanpa jeda",
+          "Angka Romawi saja",
+          "Huruf era tahun げんごう"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "Kata serapan asing dan nama luar negeri lazim ditulis dengan カタカナ agar rekan kerja maupun pelanggan Jepang mudah membaca dan melafalkannya dengan benar."
+      },
+      {
+        prompt: "Pilih kalimat tanya yang PALING alami dan sopan untuk menanyakan 'Apakah Bapak/Ibu Tanaka juga dari Jepang?' tanpa memakai kata あなた.",
+        audio: "たなかさんもにほんからですか",
+        options: [
+          "あなたはにほんからですか？",
+          "たなかはもにほんですか？",
+          "たなかさんもにほんからですか？",
+          "わたしはたなかさんですか？"
+        ],
+        optionRomajis: [
+          "Anata wa Nihon kara desu ka?",
+          "Tanaka wa mo Nihon desu ka?",
+          "Tanaka-san mo Nihon kara desu ka?",
+          "Watashi wa Tanaka-san desu ka?"
+        ],
+        answer: 2,
+        explain: "Dalam bahasa Jepang, panggil lawan bicara dengan nama + 〜さん, dan gunakan partikel も langsung menggantikan は untuk makna 'juga'. Hindari memakai あなた jika namanya sudah diketahui."
+      },
+      {
+        prompt: "Manakah bentuk penyangkalan kata benda yang PALING sopan atau formal untuk dokumen tertulis?",
+        audio: "がくせいではありません",
+        options: [
+          "がくせいじゃない",
+          "がくせいもです",
+          "がくせいからきました",
+          "がくせいではありません"
+        ],
+        optionRomajis: [
+          "Gakusei janai",
+          "Gakusei mo desu",
+          "Gakusei kara kimashita",
+          "Gakusei dewa arimasen"
+        ],
+        answer: 3,
+        explain: "Urutan tingkat kesopanan negatif kata benda: Nじゃないです (lisan santun) < Nじゃありません (lebih sopan) < Nではありません (formal/tulisan resmi)."
+      },
+      {
+        prompt: "Kamu memperkenalkan diri: インドネシアからきました。 Lalu ingin bertanya balik secara singkat kepada lawan bicara. Ungkapan paling alami adalah…",
+        audio: "たなかさんは",
+        options: [
+          "おかげさまで。",
+          "たなかさんは？",
+          "さようなら？",
+          "おねがいします？"
+        ],
+        optionRomajis: [
+          "Okagesama de.",
+          "Tanaka-san wa?",
+          "Sayounara?",
+          "Onegaishimasu?"
+        ],
+        answer: 1,
+        explain: "Pola Nは？ dengan intonasi naik adalah cara singkat dan sangat alami untuk bertanya balik 'kalau (nama)…?' tanpa harus mengulang seluruh pertanyaan panjang."
+      },
+      {
+        prompt: "Pada formulir balai kelurahan (くやくしょ), kolom こくせき meminta kamu mengisi informasi tentang…",
+        audio: "こくせき",
+        options: [
+          "Kewarganegaraan",
+          "Tanggal mulai bekerja",
+          "Nama atasan langsung",
+          "Nomor ruang rapat"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "こくせき berarti kewarganegaraan (misalnya インドネシア). Untuk alamat pakai じゅうしょ, dan untuk nomor telepon pakai でんわばんごう."
+      },
+      {
+        prompt: "Akhiran nama yang paling serbaguna dan aman dipakai untuk rekan kerja pria maupun wanita tanpa memandang usia adalah…",
+        audio: "さん",
+        options: [
+          "〜ちゃん",
+          "〜くん",
+          "〜さん",
+          "〜ねん"
+        ],
+        optionRomajis: [
+          "-chan",
+          "-kun",
+          "-san",
+          "-nen"
+        ],
+        answer: 2,
+        explain: "〜さん adalah akhiran sopan paling aman untuk pria dan wanita dewasa. 〜ちゃん dan 〜くん lebih akrab (biasanya untuk anak atau bawahan/teman sebaya), sedangkan 〜ねん berarti tahun."
+      },
+      {
+        prompt: "Di konter kelurahan, kamu belum menangkap nama petugas yang baru saja disebutkan. Kalimat sopan untuk meminta pengulangan nama adalah…",
+        audio: "もういちどおなまえをおねがいします",
+        options: [
+          "しゅっしんはどちらですか？",
+          "メールはおしえてください。",
+          "おさきにしつれいします。",
+          "すみません、もういちどおなまえをおねがいします。"
+        ],
+        optionRomajis: [
+          "Shusshin wa dochira desu ka?",
+          "Meeru wa oshiete kudasai.",
+          "Osaki ni shitsurei shimasu.",
+          "Sumimasen, mou ichido onamae o onegaishimasu."
+        ],
+        answer: 3,
+        explain: "もういちどおなまえをおねがいします berarti 'tolong ulangi namanya sekali lagi'. Menambahkan お di depan なまえ membuatnya lebih sopan."
+      },
+      {
+        prompt: "Dalam kalender era Jepang (げんごう), istilah がんねん pada れいわがんねん (2019) berarti…",
+        audio: "れいわがんねん",
+        options: [
+          "Tahun pertama sebuah era",
+          "Tahun terakhir sebuah era",
+          "Bulan pertama dalam kalender",
+          "Hari libur nasional Jepang"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "がんねん adalah sebutan khusus untuk tahun ke-1 suatu era Jepang, sehingga tahun 2019 tidak ditulis れいわ1ねん pada dokumen resmi melainkan れいわがんねん."
+      },
+      {
+        prompt: "Pada formulir online, tertulis simbol 〒 di depan kotak 7 digit angka. Simbol 〒 di Jepang menandakan…",
+        audio: "ゆうびんばんごう",
+        options: [
+          "Nomor telepon rumah",
+          "Kode pos alamat",
+          "Nomor kamar asrama",
+          "Tahun kelahiran Masehi"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 1,
+        explain: "Simbol 〒 adalah tanda resmi kode pos Jepang (7 digit, misalnya 123-4567) yang selalu mengawali kolom じゅうしょ (alamat)."
+      },
+      {
+        prompt: "Saat berkenalan dengan tetangga baru di asrama perusahaan, kamu membaca kartu nama bertuliskan ぶしょ：しょくひんサービスぶ. Arti bagian ぶしょ adalah…",
+        audio: "ぶしょ",
+        options: [
+          "Negara asal",
+          "Tanggal lahir",
+          "Email kantor",
+          "Divisi / bagian kerja"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "ぶしょ berarti divisi atau departemen tempat seseorang bekerja. Pada contoh tersebut, しょくひんサービスぶ adalah Divisi Layanan Makanan."
       }
     ]
   };
@@ -2156,6 +2891,256 @@
         ],
         answer: 1,
         explain: "Dari paling utara ke paling selatan: ほっかいどう (salju & Sapporo), ほんしゅう (Tokyo/Osaka/Kyoto), しこく (barat daya), dan きゅうしゅう (Fukuoka & dekat Okinawa)."
+      },
+      {
+        prompt: "Seorang senior bertanya dengan sopan mengenai usiamu. Kata tanya umur yang LEBIH sopan daripada なんさいですか？ adalah…",
+        audio: "おいくつですか",
+        options: [
+          "だれですか？",
+          "どこですか？",
+          "なんといいますか？",
+          "おいくつですか？"
+        ],
+        optionRomajis: [
+          "Dare desu ka?",
+          "Doko desu ka?",
+          "Nan to iimasu ka?",
+          "Oikutsu desu ka?"
+        ],
+        answer: 3,
+        explain: "おいくつですか？ adalah cara halus dan sopan untuk menanyakan umur orang dewasa atau senior, dibandingkan なんさいですか？ yang lebih umum untuk teman sebaya atau anak-anak."
+      },
+      {
+        prompt: "Rekan kerjamu bertanya: いま、どこにすんでいますか？ Jawaban yang menggunakan kata kerja dan partikel tepat adalah…",
+        audio: "ちばにすんでいます",
+        options: [
+          "ちばにすんでいます。",
+          "ちばですみます。",
+          "ちばからすみました。",
+          "ちばをすんでいます。"
+        ],
+        optionRomajis: [
+          "Chiba ni sunde imasu.",
+          "Chiba de sumimasu.",
+          "Chiba kara sumimashita.",
+          "Chiba o sunde imasu."
+        ],
+        answer: 0,
+        explain: "Tempat tinggal saat ini selalu memakai pola (Tempat) + に + すんでいます. Partikel で, から, atau を tidak tepat untuk すんでいます."
+      },
+      {
+        prompt: "Kamu memperkenalkan teman kerja baru bernama Kenji kepada senior dengan menunjuk ke arahnya. Kalimat paling sopan adalah…",
+        audio: "こちらはどうりょうのけんじさんです",
+        options: [
+          "あれはけんじです。",
+          "あなたはだれですか？",
+          "こちらはどうりょうのけんじさんです。",
+          "けんじさんはすんでいます。"
+        ],
+        optionRomajis: [
+          "Are wa Kenji desu.",
+          "Anata wa dare desu ka?",
+          "Kochira wa douryou no Kenji-san desu.",
+          "Kenji-san wa sunde imasu."
+        ],
+        answer: 2,
+        explain: "Saat memperkenalkan orang, gunakan kata tunjuk sopan こちら (bukan あれ yang biasa untuk benda). どうりょう berarti rekan kerja."
+      },
+      {
+        prompt: "Kamu melihat foto anak di HP rekan kerja Yuki dan ingin tahu usia anak itu. Kalimat tanya yang tepat adalah…",
+        audio: "このこはなんさいですか",
+        options: [
+          "このこはどこにすんでいますか？",
+          "このこはだれがすきですか？",
+          "このこはにほんごがわかりますか？",
+          "このこはなんさいですか？"
+        ],
+        optionRomajis: [
+          "Kono ko wa doko ni sunde imasu ka?",
+          "Kono ko wa dare ga suki desu ka?",
+          "Kono ko wa Nihongo ga wakarimasu ka?",
+          "Kono ko wa nansai desu ka?"
+        ],
+        answer: 3,
+        explain: "なんさいですか？ dipakai untuk menanyakan umur anak-anak atau orang dalam foto secara langsung. どこ menanyakan tempat tinggal, bukan umur."
+      },
+      {
+        prompt: "Pasangan sebutan anggota keluarga SENDIRI (saat bercerita ke orang lain) vs keluarga ORANG LAIN yang BENAR adalah…",
+        audio: "はは、おかあさん",
+        options: [
+          "ちち ↔ おかあさん",
+          "はは ↔ おかあさん",
+          "あね ↔ おとうさん",
+          "いもうと ↔ おにいさん"
+        ],
+        optionRomajis: [
+          "Chichi ↔ Okaasan",
+          "Haha ↔ Okaasan",
+          "Ane ↔ Otousan",
+          "Imouto ↔ Oniisan"
+        ],
+        answer: 1,
+        explain: "はは berarti ibu sendiri, sedangkan おかあさん berarti ibu orang lain (atau panggilan ke ibu sendiri di rumah). Pasangan lain mencampurkan ayah, ibu, kakak, dan adik."
+      },
+      {
+        prompt: "Rekanmu berkata tentang foto keluarganya: こちらはあにです。おおさかではたらいています。 Arti kalimat tersebut adalah…",
+        audio: "こちらはあにです。おおさかではたらいています",
+        options: [
+          "Ini kakak laki-laki saya. Dia bekerja di Osaka.",
+          "Ini adik perempuan saya. Dia tinggal di Kyoto.",
+          "Ini ayah saya. Dia datang dari Tokyo.",
+          "Ini suami teman saya. Dia sekolah di Nagoya."
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "あに berarti kakak laki-laki sendiri, dan おおさかではたらいています berarti 'bekerja di Osaka' (partikel で menandai lokasi aktivitas bekerja)."
+      },
+      {
+        prompt: "Lengkapi kalimat untuk menyatakan 'Saya bekerja di pabrik': こうじょう（　）はたらいています。",
+        audio: "こうじょうではたらいています",
+        options: [
+          "に",
+          "の",
+          "で",
+          "から"
+        ],
+        optionRomajis: [
+          "ni",
+          "no",
+          "de",
+          "kara"
+        ],
+        answer: 2,
+        explain: "Untuk tempat melakukan aktivitas bekerja (はたらきます), gunakan partikel で (こうじょうではたらいています). Berbeda dengan すんでいます yang memakai partikel に."
+      },
+      {
+        prompt: "Kamu membaca bio profil SNS teman baru: インドネシアしゅっしん。いまはちばにすんでいます。 Arti postingan tersebut adalah…",
+        audio: "いんどねしあしゅっしん。いまはちばにすんでいます",
+        options: [
+          "Tinggal di Indonesia, kerja di Chiba",
+          "Lahir di Chiba, liburan ke Indonesia",
+          "Bekerja di Tokyo, suka pantai Okinawa",
+          "Asal Indonesia, sekarang tinggal di Chiba"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "インドネシアしゅっしん berarti asal Indonesia, sedangkan いまはちばにすんでいます berarti sekarang tinggal di Chiba."
+      },
+      {
+        prompt: "Rina menunjukkan foto kucingnya sambil berkata: これはじっかのねこ「モチ」です！2さいです。 Kata じっか berarti…",
+        audio: "じっかのねこ、もちです",
+        options: [
+          "Rumah orang tua / kampung halaman",
+          "Klinik hewan dekat stasiun",
+          "Kantor cabang perusahaan",
+          "Taman bermain musim panas"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "じっか merujuk pada rumah orang tua atau tempat asal keluarga. Di Jepang, banyak pekerja yang merantau bercerita tentang hewan peliharaan di じっか."
+      },
+      {
+        prompt: "Ketika kamu melihat foto anjing temanmu yang sangat lucu, reaksi singkat yang paling alami dalam percakapan Jepang adalah…",
+        audio: "わあ、かわいいですね",
+        options: [
+          "おさきにしつれいします。",
+          "しゅっしんはどちらですか？",
+          "わあ、かわいいですね！",
+          "いいえ、どういたしまして。"
+        ],
+        optionRomajis: [
+          "Osaki ni shitsurei shimasu.",
+          "Shusshin wa dochira desu ka?",
+          "Waa, kawaii desu ne!",
+          "Iie, dou itashimashite."
+        ],
+        answer: 2,
+        explain: "かわいいですね！ (imut/menggemaskan sekali, ya!) adalah pujian paling umum saat melihat foto hewan peliharaan atau anak kecil."
+      },
+      {
+        prompt: "Manakah sebutan Jepang yang benar untuk 'suami saya' dan 'istri saya' saat bercerita kepada rekan kerja?",
+        audio: "おっと、つま",
+        options: [
+          "おとうと dan いもうと",
+          "ちち dan はは",
+          "あに dan あね",
+          "おっと dan つま"
+        ],
+        optionRomajis: [
+          "otouto dan imouto",
+          "chichi dan haha",
+          "ani dan ane",
+          "otto dan tsuma"
+        ],
+        answer: 3,
+        explain: "おっと berarti suami sendiri dan つま berarti istri sendiri. おとうと / いもうと adalah adik, あに / あね adalah kakak, dan ちち / はは adalah orang tua."
+      },
+      {
+        prompt: "Dalam percakapan santai tentang kota besar di Jepang, とうきょう, なごや, きょうと, dan おおさか semuanya terletak di pulau utama bernama…",
+        audio: "ほんしゅう",
+        options: [
+          "ほっかいどう",
+          "ほんしゅう",
+          "しこく",
+          "きゅうしゅう"
+        ],
+        optionRomajis: [
+          "Hokkaidou",
+          "Honshuu",
+          "Shikoku",
+          "Kyuushuu"
+        ],
+        answer: 1,
+        explain: "ほんしゅう adalah pulau terbesar dan terpadat di Jepang yang menaungi Tokyo, Yokohama, Nagoya, Kyoto, Osaka, Kobe, dan Hiroshima."
+      },
+      {
+        prompt: "Kamu ingin merespons kabar mengejutkan dari teman dengan nada tertarik (seperti 'Oh, benarkah?'). Kata seru pendek yang sering dipakai di Bab 4 adalah…",
+        audio: "へー、すごいですね",
+        options: [
+          "へー！",
+          "ごめんなさい。",
+          "おやすみ。",
+          "さようなら。"
+        ],
+        optionRomajis: [
+          "Hee!",
+          "Gomennasai.",
+          "Oyasumi.",
+          "Sayounara."
+        ],
+        answer: 0,
+        explain: "へー！ (dengan bunyi panjang) adalah aizuchi/respon alami yang menunjukkan ketertarikan dan rasa kagum saat mendengarkan cerita orang lain."
+      },
+      {
+        prompt: "Dalam kalimat とうきょうのまちはにぎやかです, fungsi partikel の pada とうきょうのまち adalah…",
+        audio: "とうきょうのまち",
+        options: [
+          "Menyatakan asal negara tempat lahir",
+          "Menyatakan ajakan makan bersama",
+          "Menghubungkan keterangan kepemilikan/asal tempat (kota di Tokyo)",
+          "Menyatakan penyangkalan kata benda"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 2,
+        explain: "Partikel の menghubungkan dua kata benda sehingga N1 menerangkan N2: とうきょうのまち berarti 'kota di Tokyo'."
+      },
+      {
+        prompt: "Saat teman baru menanyakan: このひと、だれですか？ sambil menunjuk foto di meja kerjamu, jawaban yang benar secara tata bahasa adalah…",
+        audio: "それはわたしのいもうとです",
+        options: [
+          "わたしもにすんでいます。",
+          "いいえ、おなまえです。",
+          "ちちははたらきますです。",
+          "わたしのおとうとです。"
+        ],
+        optionRomajis: [
+          "Watashi mo ni sunde imasu.",
+          "Iie, onamae desu.",
+          "Chichi wa hatarakimasu desu.",
+          "Watashi no otouto desu."
+        ],
+        answer: 3,
+        explain: "Gunakan pola N1のN2 + です: わたしのおとうとです (ini adik laki-laki saya). Tiga pilihan lain tidak berterima secara tata bahasa."
       }
     ]
   };
@@ -2732,6 +3717,261 @@
         ],
         answer: 1,
         explain: "V-ないです adalah bentuk negatif lisan yang artinya sama persis dengan V-ません (saya tidak makan). Sangat sering terdengar dalam percakapan sehari-hari di Jepang."
+      },
+      {
+        prompt: "Lengkapi partikel yang benar untuk menyatakan kesukaan: わたしはさかな（　）すきです。でも、なっとう（　）すきじゃないです。",
+        audio: "わたしはさかながすきです。でも、なっとうはすきじゃないです",
+        options: [
+          "を / に",
+          "に / で",
+          "が / は",
+          "の / を"
+        ],
+        optionRomajis: [
+          "o / ni",
+          "ni / de",
+          "ga / wa",
+          "no / o"
+        ],
+        answer: 2,
+        explain: "Bentuk positif すきです memakai partikel が (さかながすきです). Pada kalimat negatif atau kontras, partikel sering diganti menjadi は (なっとうはすきじゃないです)."
+      },
+      {
+        prompt: "Kamu ingin mengatakan 'Saya sangat suka makanan pedas' dalam percakapan dengan rekan kerja. Kalimat yang paling tepat adalah…",
+        audio: "からいりょうりがだいすきです",
+        options: [
+          "からいりょうりはちょっと…",
+          "からいりょうりはあまりたべません。",
+          "からいりょうりはたべられません。",
+          "からいりょうりがだいすきです。"
+        ],
+        optionRomajis: [
+          "Karai ryouri wa chotto...",
+          "Karai ryouri wa amari tabemasen.",
+          "Karai ryouri wa taberaremasen.",
+          "Karai ryouri ga daisuki desu."
+        ],
+        answer: 3,
+        explain: "だいすきです berarti 'sangat suka' dan memakai partikel が. Pilihan lain berarti agak kurang suka, jarang makan, dan tidak bisa makan."
+      },
+      {
+        prompt: "Saat makan siang di kantin, kamu menawarkan kopi kepada teman sebaya yang sudah akrab dengan gaya SANTAI. Kalimat yang paling alami adalah…",
+        audio: "こーひー、のむ",
+        options: [
+          "コーヒー、のむ？",
+          "コーヒーをおめしあがりになりますか？",
+          "コーヒーをください。",
+          "コーヒーはちょっと…"
+        ],
+        optionRomajis: [
+          "Koohii, nomu?",
+          "Koohii o omeshiagari ni narimasu ka?",
+          "Koohii o kudasai.",
+          "Koohii wa chotto..."
+        ],
+        answer: 0,
+        explain: "Ke teman sebaya yang akrab, gunakan bentuk kamus dengan intonasi naik: のむ？ (mau minum?). Untuk atasan atau rekan belum akrab, gunakan bentuk sopan のみますか？."
+      },
+      {
+        prompt: "Di Jepang, kamu ingin menyatakan secara jelas bahwa kamu tidak bisa makan daging babi karena alasan agama/pantangan. Kalimat paling tegas dan jelas adalah…",
+        audio: "ぶたにくはたべられません",
+        options: [
+          "ぶたにくがすきです。",
+          "ぶたにくをください。",
+          "ぶたにくはたべられません。",
+          "ぶたにくはよくたべます。"
+        ],
+        optionRomajis: [
+          "Butaniku ga suki desu.",
+          "Butaniku o kudasai.",
+          "Butaniku wa taberaremasen.",
+          "Butaniku wa yoku tabemasu."
+        ],
+        answer: 2,
+        explain: "ぶたにくはたべられません berarti 'saya tidak bisa makan daging babi' (lebih jelas daripada hanya すきじゃないです untuk pantangan/alergi agar staf restoran serius mengecek bahan)."
+      },
+      {
+        prompt: "Rekanmu memposting foto makan siang di SNS bertuliskan: きょうのおひるごはんはてんぷらうどんです！さいこう！ Arti kata さいこう！ adalah…",
+        audio: "てんぷらうどんです。さいこう",
+        options: [
+          "Terlalu pedas!",
+          "Agak kurang segar",
+          "Terlalu mahal",
+          "Mantap banget / terbaik!"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "さいこう！ berarti 'paling mantap / luar biasa enak', sangat sering muncul di komentar foto makanan di media sosial Jepang."
+      },
+      {
+        prompt: "Melihat bekal buatan sendiri (おべんとう) milik teman yang tampak menggugah selera, komentar paling alami yang bisa kamu ucapkan adalah…",
+        audio: "おいしそうですね",
+        options: [
+          "おやすみなさい。",
+          "おいしそうですね！",
+          "あまりたべません。",
+          "いいえ、けっこうです。"
+        ],
+        optionRomajis: [
+          "Oyasuminasai.",
+          "Oishisou desu ne!",
+          "Amari tabemasen.",
+          "Iie, kekkou desu."
+        ],
+        answer: 1,
+        explain: "おいしそうですね！ berarti 'kelihatannya enak sekali, ya!' — dipakai sebelum mencicipi hanya dari melihat tampilan atau foto makanan."
+      },
+      {
+        prompt: "Manakah kalimat dengan pasangan kata frekuensi POSITIF yang BENAR?",
+        audio: "あさごはんは、いつもぱんとたまごをたべます",
+        options: [
+          "あさごはんは、いつもたべません。",
+          "あさごはんは、あまりたべます。",
+          "あさごはんは、いつもパンとたまごをたべます。",
+          "あさごはんは、じかんにたべます。"
+        ],
+        optionRomajis: [
+          "Asagohan wa, itsumo tabemasen.",
+          "Asagohan wa, amari tabemasu.",
+          "Asagohan wa, itsumo pan to tamago o tabemasu.",
+          "Asagohan wa, jikan ni tabemasu."
+        ],
+        answer: 2,
+        explain: "Kata いつも (selalu) dan よく (sering) berpasangan dengan bentuk positif V-ます. Sementara itu あまり (jarang) wajib berpasangan dengan bentuk negatif V-ません."
+      },
+      {
+        prompt: "Di antara makanan khas Jepang berikut, manakah yang terbuat dari kedelai fermentasi bertekstur lengket dan beraroma kuat?",
+        audio: "なっとう",
+        options: [
+          "てんぷら",
+          "うどん",
+          "おやこどん",
+          "なっとう"
+        ],
+        optionRomajis: [
+          "Tenpura",
+          "Udon",
+          "Oyakodon",
+          "Nattou"
+        ],
+        answer: 3,
+        explain: "なっとう adalah kedelai fermentasi bertekstur lengket berserat yang populer untuk sarapan. てんぷら gorengan tepung, うどん mi tebal, dan おやこどん nasi mangkuk ayam-telur."
+      },
+      {
+        prompt: "Jika kamu ingin memilih menu nasi mangkuk (どんぶり) yang berisi ayam dan telur (bukan daging babi), pilihan yang tepat adalah…",
+        audio: "おやこどん",
+        options: [
+          "おやこどん",
+          "カツどん",
+          "ぶたどん",
+          "しおから"
+        ],
+        optionRomajis: [
+          "Oyakodon",
+          "Katsudon",
+          "Butadon",
+          "Shiokara"
+        ],
+        answer: 0,
+        explain: "おやこどん berisi ayam dan telur (perlu tetap cek bahan saus seperti mirin/alkohol bila ada pantangan). カツどん umumnya memakai daging babi goreng (tonkatsu)."
+      },
+      {
+        prompt: "Kamu ingin memesan air putih dingin kepada rekan/staf saat istirahat makan siang. Kalimat yang tepat adalah…",
+        audio: "つめたいみずをおねがいします",
+        options: [
+          "あついおさけをください。",
+          "さかながすきです。",
+          "つめたいみずをおねがいします。",
+          "みずはちょっと…"
+        ],
+        optionRomajis: [
+          "Atsui osake o kudasai.",
+          "Sakana ga suki desu.",
+          "Tsumetai mizu o onegaishimasu.",
+          "Mizu wa chotto..."
+        ],
+        answer: 2,
+        explain: "つめたい berarti dingin (untuk minuman/benda) dan みず berarti air putih. Jadi つめたいみずをおねがいします berarti 'tolong air putih dingin'."
+      },
+      {
+        prompt: "Dalam sarapan tradisional Jepang, cara yang lazim untuk menikmati sup miso (みそしる) di mangkuk adalah…",
+        audio: "みそしる",
+        options: [
+          "Dimakan memakai pisau dan garpu",
+          "Dicampur dengan kopi susu hangat",
+          "Ditunggu sampai dingin lalu dibekukan",
+          "Diminum langsung dari mangkuk tanpa sendok"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "Di Jepang, kuah みそしる lazim diminum langsung dari bibir mangkuk tanpa sendok, sementara isian tahunya atau rumput lautnya diambil dengan sumpit."
+      },
+      {
+        prompt: "Lengkapi kalimat untuk menyatakan objek yang dimakan: わたしはよくカレー（　）たべます。",
+        audio: "わたしはよくかれーをたべます",
+        options: [
+          "に",
+          "を",
+          "で",
+          "から"
+        ],
+        optionRomajis: [
+          "ni",
+          "o",
+          "de",
+          "kara"
+        ],
+        answer: 1,
+        explain: "Objek langsung dari kata kerja transitif seperti たべます (makan) dan のみます (minum) ditandai oleh partikel を (dibaca 'o')."
+      },
+      {
+        prompt: "Di depan mesin penjual otomatis (じはんき) kantor, kamu mendengar teman berkata: おちゃ、よくのみます。 Arti kalimat tersebut adalah…",
+        audio: "おちゃ、よくのみます",
+        options: [
+          "Saya sering minum teh (hijau)",
+          "Saya tidak pernah minum teh",
+          "Saya alergi terhadap teh",
+          "Teh ini sangat mahal"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "よく berarti 'sering' dan のみます berarti 'minum'. Dalam percakapan lisan, partikel を setelah おちゃ sering dihilangkan."
+      },
+      {
+        prompt: "Makanan khas Jepang berupa irisan ikan mentah segar tanpa nasi bercuka disebut…",
+        audio: "さしみ",
+        options: [
+          "すし",
+          "うめぼし",
+          "さしみ",
+          "そば"
+        ],
+        optionRomajis: [
+          "Sushi",
+          "Umeboshi",
+          "Sashimi",
+          "Soba"
+        ],
+        answer: 2,
+        explain: "さしみ adalah irisan ikan mentah segar saja (biasanya disajikan dengan lobak dan shiso). すし memadukan topping dengan nasi bercuka."
+      },
+      {
+        prompt: "Sebelum mulai makan bersama rekan kerja di ruang istirahat, ungkapan sopan yang diucapkan di Jepang adalah…",
+        audio: "いただきます",
+        options: [
+          "おやすみなさい。",
+          "さようなら。",
+          "おさきにしつれいします。",
+          "いただきます。"
+        ],
+        optionRomajis: [
+          "Oyasuminasai.",
+          "Sayounara.",
+          "Osaki ni shitsurei shimasu.",
+          "Itadakimasu."
+        ],
+        answer: 3,
+        explain: "いただきます adalah ucapan terima kasih sebelum makan sambil menangkupkan kedua telapak tangan secara singkat di depan dada."
       }
     ]
   };
@@ -3309,6 +4549,256 @@
         ],
         answer: 1,
         explain: "しょっけんき adalah mesin penjual tiket makan. Bayar di mesin dulu (gunakan uang kecil atau pembayaran elektronik), ambil tiketnya, lalu berikan kepada staf."
+      },
+      {
+        prompt: "Rekan kerja bertanya: なににしますか？ Kamu memutuskan untuk memilih kari. Kalimat paling alami dalam bahasa Jepang adalah…",
+        audio: "わたしはかれーにします",
+        options: [
+          "わたしはカレーにします。",
+          "わたしはカレーがすんでいます。",
+          "わたしはカレーからきました。",
+          "わたしはカレーではありません。"
+        ],
+        optionRomajis: [
+          "Watashi wa karee ni shimasu.",
+          "Watashi wa karee ga sunde imasu.",
+          "Watashi wa karee kara kimashita.",
+          "Watashi wa karee dewa arimasen."
+        ],
+        answer: 0,
+        explain: "Pola (Menu) + にします dipakai saat memutuskan pilihan di restoran atau kafe ('saya pilih kari')."
+      },
+      {
+        prompt: "Sebutan hitungan umum (ひとつ〜ここのつ) yang BENAR untuk memesan 2 porsi kentang goreng adalah…",
+        audio: "ふたつ",
+        options: [
+          "ひとつ",
+          "よっつ",
+          "ふたつ",
+          "ななつ"
+        ],
+        optionRomajis: [
+          "hitotsu",
+          "yottsu",
+          "futatsu",
+          "nanatsu"
+        ],
+        answer: 2,
+        explain: "Urutan hitungan benda/porsi: ひとつ (1), ふたつ (2), みっつ (3), よっつ (4), いつつ (5), むっつ (6), ななつ (7), やっつ (8), ここのつ (9)."
+      },
+      {
+        prompt: "Kamu ingin makan burger langsung di dalam restoran cepat saji (pajak konsumsi 10%). Jawaban yang tepat saat kasir bertanya こちらでおめしあがりですか？ adalah…",
+        audio: "はい、てんないでたべます",
+        options: [
+          "いいえ、もちかえりです。",
+          "とりざらをおねがいします。",
+          "おかいけいおねがいします。",
+          "はい、てんないでたべます。"
+        ],
+        optionRomajis: [
+          "Iie, mochikaeri desu.",
+          "Torizara o onegaishimasu.",
+          "Okaikei onegaishimasu.",
+          "Hai, tennai de tabemasu."
+        ],
+        answer: 3,
+        explain: "てんない berarti 'di dalam toko' (makan di tempat, kena pajak 10%). もちかえり / テイクアウト berarti bawa pulang (pajak 8%)."
+      },
+      {
+        prompt: "Selesai makan malam bersama di izakaya, kamu ingin memanggil staf untuk membayar tagihan. Ungkapan yang tepat adalah…",
+        audio: "すみません、おかいけいおねがいします",
+        options: [
+          "すみません、おかいけいおねがいします。",
+          "すみません、はじめまして。",
+          "すみません、いらっしゃいませ。",
+          "すみません、おさきにしつれいします。"
+        ],
+        optionRomajis: [
+          "Sumimasen, okaikei onegaishimasu.",
+          "Sumimasen, hajimemashite.",
+          "Sumimasen, irasshaimase.",
+          "Sumimasen, osaki ni shitsurei shimasu."
+        ],
+        answer: 0,
+        explain: "おかいけいおねがいします adalah ungkapan baku untuk meminta tagihan/membayar di restoran. いらっしゃいませ diucapkan oleh staf toko, bukan pelanggan."
+      },
+      {
+        prompt: "Di papan menu fast food tertulis たんぴん dan セット. Perbedaan arti kedua istilah tersebut adalah…",
+        audio: "たんぴん、せっと",
+        options: [
+          "たんぴん untuk bawa pulang, セット untuk makan di tempat",
+          "たんぴん berarti minuman dingin, セット berarti minuman panas",
+          "たんぴん berarti pesan satuan, セット berarti paket hemat (burger + kentang + minum)",
+          "たんぴん berarti ukuran besar, セット berarti ukuran kecil"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 2,
+        explain: "たんぴん merujuk pada menu satuan (burger saja), sedangkan セット adalah paket lengkap biasanya berisi burger, kentang goreng, dan minuman."
+      },
+      {
+        prompt: "Kamu ingin memesan 1 buah paket burger keju sambil menunjuk gambar di kasir. Kalimat singkat yang paling pas adalah…",
+        audio: "これをひとつください",
+        options: [
+          "ここはひとつです。",
+          "これはいくらですか？",
+          "これはもちかえりません。",
+          "これをひとつください。"
+        ],
+        optionRomajis: [
+          "Koko wa hitotsu desu.",
+          "Kore wa ikura desu ka?",
+          "Kore wa mochikaerimasen.",
+          "Kore o hitotsu kudasai."
+        ],
+        answer: 3,
+        explain: "これをひとつください berarti 'tolong yang ini satu'. Jika memesan lebih dari satu tinggal ganti jumlahnya (ふたつ, みっつ, dst.)."
+      },
+      {
+        prompt: "Menu izakaya berupa ayam goreng Jepang tanpa tulang yang biasa disajikan dengan perasan lemon atau mayones disebut…",
+        audio: "からあげ",
+        options: [
+          "からあげ",
+          "えだまめ",
+          "やきとり",
+          "ウーロンちゃ"
+        ],
+        optionRomajis: [
+          "Karaage",
+          "Edamame",
+          "Yakitori",
+          "Uuron-cha"
+        ],
+        answer: 0,
+        explain: "からあげ adalah ayam goreng tepung tipis khas Jepang. えだまめ adalah kedelai rebus, やきとり adalah sate ayam, dan ウーロンちゃ adalah teh oolong."
+      },
+      {
+        prompt: "Kamu ingin bertanya 'berapa porsi/buah?' saat memesan camilan untuk berbagi bersama teman. Kata tanya yang tepat adalah…",
+        audio: "いくつにしますか",
+        options: [
+          "なんさいにしますか？",
+          "だれにしますか？",
+          "いくつにしますか？",
+          "どこにしますか？"
+        ],
+        optionRomajis: [
+          "Nansai ni shimasu ka?",
+          "Dare ni shimasu ka?",
+          "Ikutsu ni shimasu ka?",
+          "Doko ni shimasu ka?"
+        ],
+        answer: 2,
+        explain: "いくつ adalah kata tanya jumlah untuk sistem hitungan ひとつ, ふたつ, みっつ… (berbeda dengan なんさい yang menanyakan umur)."
+      },
+      {
+        prompt: "Saat baru duduk di restoran Jepang, staf biasanya langsung memberikan lap basah pembersih tangan dan segelas air putih gratis. Lap basah tersebut disebut…",
+        audio: "おしぼり",
+        options: [
+          "しょっけんき",
+          "ていしょく",
+          "おつまみ",
+          "おしぼり"
+        ],
+        optionRomajis: [
+          "Shokkenki",
+          "Teishoku",
+          "Otsumami",
+          "Oshibori"
+        ],
+        answer: 3,
+        explain: "おしぼり adalah handuk kecil/lap basah pembersih tangan yang diberikan gratis saat masuk restoran di Jepang."
+      },
+      {
+        prompt: "Di kedai ramen, kamu tidak suka daun bawang sehingga ingin memesan tanpa daun bawang. Di papan menu/percakapan kamu bisa menambahkan permintaan seperti…",
+        audio: "ねぎぬきでおねがいします",
+        options: [
+          "ねぎぬきでおねがいします。",
+          "ねぎひとつください。",
+          "ねぎはどこにすんでいますか？",
+          "ねぎはなんさいですか？"
+        ],
+        optionRomajis: [
+          "Negi-nuki de onegaishimasu.",
+          "Negi hitotsu kudasai.",
+          "Negi wa doko ni sunde imasu ka?",
+          "Negi wa nansai desu ka?"
+        ],
+        answer: 0,
+        explain: "Akhiran ぬき berarti 'tanpa', jadi ねぎぬきでおねがいします meminta pesanan disajikan tanpa daun bawang (ねぎ)."
+      },
+      {
+        prompt: "Kamu dan temanmu makan siang di kafe lalu ingin membayar masing-masing secara terpisah. Frasa kasir yang paling tepat adalah…",
+        audio: "べつべつでおねがいします",
+        options: [
+          "ぜんぶおねがいします。",
+          "てんないでおねがいします。",
+          "べつべつでおねがいします。",
+          "おおもりでおねがいします。"
+        ],
+        optionRomajis: [
+          "Zenbu onegaishimasu.",
+          "Tennai de onegaishimasu.",
+          "Betsubetsu de onegaishimasu.",
+          "Oomori de onegaishimasu."
+        ],
+        answer: 2,
+        explain: "べつべつ berarti 'terpisah masing-masing'. Jika ingin membayar jadi satu (disatukan), gunakan いっしょに."
+      },
+      {
+        prompt: "Kamu melihat papan kedai bertuliskan かいてんずし di dekat stasiun. Pengalaman makan khas di tempat itu adalah…",
+        audio: "かいてんずし",
+        options: [
+          "Kedai kopi tanpa kursi",
+          "Restoran mi soba berdiri",
+          "Toko buku bekas dan alat tulis",
+          "Restoran sushi dengan ban berjalan (sering pakai tablet)"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 3,
+        explain: "かいてんずし berarti sushi berjalan/berputar, tempat pelanggan bisa mengambil piring sushi atau memesan lewat tablet layar sentuh."
+      },
+      {
+        prompt: "Di izakaya, staf menyapamu dengan ramah saat kamu masuk: いらっしゃいませ！ Artinya adalah…",
+        audio: "いらっしゃいませ",
+        options: [
+          "Selamat datang (di toko/restoran)",
+          "Terima kasih sudah menunggu",
+          "Permisi pulang duluan",
+          "Pajak makan di tempat sepuluh persen"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 0,
+        explain: "いらっしゃいませ adalah sapaan baku staf toko atau restoran saat pelanggan masuk; pelanggan cukup mengangguk kecil atau langsung menyebut jumlah orang."
+      },
+      {
+        prompt: "Hal penting yang perlu diperhatikan saat memakai mesin tiket makan (しょっけんき) di kedai ramen atau gyudon adalah…",
+        audio: "しょっけんきはこぜにをつかいます",
+        options: [
+          "Semua mesin hanya menerima kartu kredit luar negeri",
+          "Mesin berada di kamar mandi belakang",
+          "Sebagian mesin tidak menerima uang kertas pecahan besar",
+          "Kamu harus menelepon manajer sebelum menekan tombol"
+        ],
+        optionRomajis: ["", "", "", ""],
+        answer: 2,
+        explain: "Banyak しょっけんき tidak menerima uang pecahan besar (5.000/10.000 yen), jadi siapkan uang kecil, koin, atau kartu IC/QR bila tersedia."
+      },
+      {
+        prompt: "Menu paket unik di jaringan restoran burger Jepang yang mengganti roti burger dengan nasi disebut…",
+        audio: "らいすばーがー",
+        options: [
+          "チーズバーガー",
+          "フィッシュバーガー",
+          "アップルパイ",
+          "ライスバーガー"
+        ],
+        optionRomajis: [
+          "Chiizu baagaa",
+          "Fisshu baagaa",
+          "Appuru pai",
+          "Raisu baagaa"
+        ],
+        answer: 3,
+        explain: "ライスバーガー memakai nasi padat sebagai pengganti roti burger, menu populer khas jaringan lokal seperti モスバーガー."
       }
     ]
   };

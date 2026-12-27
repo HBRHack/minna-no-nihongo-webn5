@@ -87,6 +87,14 @@ const PRECACHE_URLS = [
   `./shared-core.js?v=${CACHE_VERSION}`,
   `./router.js?v=${CACHE_VERSION}`,
   `./app.js?v=${CACHE_VERSION}`,
+  `./core/audio-tts.js?v=${CACHE_VERSION}`,
+  `./views/overview.js?v=${CACHE_VERSION}`,
+  `./views/kana-kanji.js?v=${CACHE_VERSION}`,
+  `./views/kotoba.js?v=${CACHE_VERSION}`,
+  `./views/final-exam.js?v=${CACHE_VERSION}`,
+  `./views/chapter.js?v=${CACHE_VERSION}`,
+  `./views/refs-fondasi-stats.js?v=${CACHE_VERSION}`,
+  `./views/modals.js?v=${CACHE_VERSION}`,
   `./vendor/hanzi-writer.min.js?v=${CACHE_VERSION}`,
   `./data/kana-town-reading.json?v=${CACHE_VERSION}`,
   `./data/kana-strokes.json?v=${CACHE_VERSION}`,
@@ -154,16 +162,19 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const isModuleAsset = url.pathname.includes("/views/") || url.pathname.includes("/core/");
   event.respondWith(
-    caches.match(req).then((cached) => {
-      if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      });
-    })
+    caches.match(req)
+      .then((cached) => (cached || (isModuleAsset ? caches.match(req, { ignoreSearch: true }) : null)))
+      .then((cached) => {
+        if (cached) return cached;
+        return fetch(req).then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        });
+      })
   );
 });

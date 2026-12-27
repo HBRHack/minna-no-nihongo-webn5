@@ -2689,6 +2689,113 @@
     };
   }
 
+  function sanitizeKotobaSearchDir(dir) {
+    return dir === "jp-id" || dir === "id-jp" ? dir : "all";
+  }
+
+  function _scoreTextMatch(target, q, isCompact) {
+    if (!target || !q) return 0;
+    if (target === q) return 1;
+    if (target.startsWith(q)) return 2;
+    if (!isCompact) {
+      const words = target.split(/[\s,;/()（）・「」『』、。.!！?？\-]+/);
+      for (let i = 0; i < words.length; i++) {
+        if (words[i] && words[i].startsWith(q)) return 2;
+      }
+    }
+    if (target.includes(q)) return 3;
+    return 0;
+  }
+
+  function searchGlobalKotoba(items, query, opts = {}) {
+    const dir = sanitizeKotobaSearchDir(opts && opts.dir);
+    const rawQ = String(query || "").trim();
+    if (!rawQ) {
+      return { query: "", dir, total: 0, results: [], hasMore: false };
+    }
+    const list = Array.isArray(items) ? items : [];
+    const qLow = rawQ.toLowerCase();
+    const qCompact = qLow.replace(/[\s'-]+/g, "");
+    const qHira = katakanaToHiragana(rawQ).toLowerCase().replace(/\s+/g, "");
+
+    const matched = [];
+    for (let idx = 0; idx < list.length; idx++) {
+      const item = list[idx];
+      if (!item || typeof item !== "object") continue;
+
+      const jpSource = String(item.kanji || item.jp || "");
+      const jpPlain = stripFuriganaMarkup(jpSource).toLowerCase();
+      const jpPlainAlt = item.jp ? stripFuriganaMarkup(String(item.jp)).toLowerCase() : "";
+      const kanaRaw = String(
+        item.kana
+        || (jpSource ? extractFuriganaReading(jpSource) : "")
+        || stripFuriganaMarkup(String(item.jp || ""))
+        || ""
+      );
+      const kanaLow = kanaRaw.toLowerCase();
+      const kanaHira = katakanaToHiragana(kanaRaw).toLowerCase().replace(/\s+/g, "");
+      const jpHira = jpSource ? katakanaToHiragana(stripFuriganaMarkup(jpSource)).toLowerCase().replace(/\s+/g, "") : "";
+      const romajiLow = String(item.romaji || "").toLowerCase().trim();
+      const romajiCompact = romajiLow.replace(/[\s'-]+/g, "");
+      const artiRaw = item.arti != null
+        ? String(item.arti)
+        : (item.meaning != null
+          ? String(item.meaning)
+          : (item.jp != null ? String(item.id || "") : ""));
+      const artiLow = artiRaw.toLowerCase();
+
+      let jpScore = 0;
+      if (dir === "all" || dir === "jp-id") {
+        const scores = [
+          _scoreTextMatch(jpPlain, qLow, false),
+          jpPlainAlt ? _scoreTextMatch(jpPlainAlt, qLow, false) : 0,
+          _scoreTextMatch(kanaLow, qLow, false),
+          _scoreTextMatch(kanaHira, qHira, true),
+          jpHira ? _scoreTextMatch(jpHira, qHira, true) : 0,
+          _scoreTextMatch(romajiLow, qLow, false),
+          qCompact ? _scoreTextMatch(romajiCompact, qCompact, true) : 0
+        ];
+        for (let s = 0; s < scores.length; s++) {
+          if (scores[s] > 0 && (jpScore === 0 || scores[s] < jpScore)) jpScore = scores[s];
+        }
+      }
+
+      let idScore = 0;
+      if (dir === "all" || dir === "id-jp") {
+        idScore = _scoreTextMatch(artiLow, qLow, false);
+      }
+
+      let best = 0;
+      if (dir === "jp-id") best = jpScore;
+      else if (dir === "id-jp") best = idScore;
+      else best = jpScore && idScore ? Math.min(jpScore, idScore) : (jpScore || idScore);
+
+      if (best > 0) {
+        matched.push({
+          item,
+          rank: best,
+          bab: Number(item.bab || item.babNum) || 0,
+          idx
+        });
+      }
+    }
+
+    matched.sort((a, b) => (a.rank - b.rank) || (a.bab - b.bab) || (a.idx - b.idx));
+    const total = matched.length;
+    const rawLimit = opts ? opts.limit : undefined;
+    const limit = rawLimit === 0 || rawLimit === "all"
+      ? total
+      : (Number.isFinite(Number(rawLimit)) && Number(rawLimit) > 0 ? Math.floor(Number(rawLimit)) : 20);
+    const sliced = matched.slice(0, limit).map((m) => m.item);
+    return {
+      query: rawQ,
+      dir,
+      total,
+      results: sliced,
+      hasMore: total > sliced.length
+    };
+  }
+
   root.MNN_SHARED = {
     ASSET_VERSION,
     FURIGANA_PAIR_RE,
@@ -2791,7 +2898,9 @@
     sanitizeScoreEntry,
     sanitizeScoreMap,
     sanitizeHistoryList,
-    validateAndSanitizeN5Import
+    validateAndSanitizeN5Import,
+    sanitizeKotobaSearchDir,
+    searchGlobalKotoba
   };
   if (typeof module !== "undefined" && module.exports) {
     module.exports = root.MNN_SHARED;

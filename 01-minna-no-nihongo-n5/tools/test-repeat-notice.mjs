@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import { listDesktopModuleFiles, readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const ctx = { console };
 ctx.window = ctx;
@@ -109,7 +110,7 @@ check("shared-core mengekspor helper yang dipakai desktop & mobile", () => {
 });
 
 check("app.js & mobile.js memakai builder shared-core, guard ABCD bridge, & memperbaiki semua bug logika", () => {
-  const app = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const app = readDesktopSrc();
   const mobile = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
   assert.match(app, /buildKotobaMcqOptions\(card/);
   assert.match(mobile, /buildKotobaMcqOptions\(card/);
@@ -226,6 +227,7 @@ check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v75), dan tidak ada ver
     "../web/mobile/ujian-akhir/index.html",
     "../web/mobile/mobile.js",
     "../web/app.js",
+    ...listDesktopModuleFiles().map((rel) => `../web/${rel.replace(/^\.\//, "")}`),
     "../web/sw.js"
   ];
   files.forEach((rel) => {

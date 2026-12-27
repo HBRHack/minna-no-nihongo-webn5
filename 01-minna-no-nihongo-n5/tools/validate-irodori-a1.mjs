@@ -219,7 +219,7 @@ for (let b = 1; b <= 18; b++) {
   });
   if (realWorldCards.length < 1) fail(`Bab ${b}: realWorldCards harus >= 1 (ditemukan ${realWorldCards.length})`);
   if (lifeTips.length < 2) fail(`Bab ${b}: lifeTips harus >= 2 (ditemukan ${lifeTips.length})`);
-  if (quiz.length < 5) fail(`Bab ${b}: quiz harus >= 5 (ditemukan ${quiz.length})`);
+  if (quiz.length !== 20) fail(`Bab ${b}: quiz wajib tepat 20 (ditemukan ${quiz.length})`);
 
   totals.dialogs += dialogs.length;
   dialogs.forEach((dlg) => {
@@ -232,11 +232,22 @@ for (let b = 1; b <= 18; b++) {
   totals.lifeTips += lifeTips.length;
   totals.quiz += quiz.length;
 
+  const seenQuizPrompts = new Set();
   quiz.forEach((q, qi) => {
     const label = `Bab ${b} quiz[${qi}]`;
     if (!q || typeof q !== "object") {
       fail(`${label}: item kuis tidak valid`);
       return;
+    }
+    if (typeof q.prompt !== "string" || !q.prompt.trim()) {
+      fail(`${label}: prompt wajib terisi`);
+    } else if (seenQuizPrompts.has(q.prompt.trim())) {
+      fail(`${label}: prompt duplikat di Bab ${b}`);
+    } else {
+      seenQuizPrompts.add(q.prompt.trim());
+    }
+    if (typeof q.explain !== "string" || !q.explain.trim()) {
+      fail(`${label}: explain wajib terisi`);
     }
     const opts = Array.isArray(q.options) ? q.options : [];
     const optRomajis = Array.isArray(q.optionRomajis) ? q.optionRomajis : [];
@@ -259,6 +270,9 @@ for (let b = 1; b <= 18; b++) {
 
 if (totals.grammarNotes < 70) {
   fail(`Total grammarNotes harus >= 70 (ditemukan ${totals.grammarNotes})`);
+}
+if (totals.quiz !== 360) {
+  fail(`Kuis Skenario: Final Gate wajib 18 bab × 20 = 360 soal (ditemukan ${totals.quiz})`);
 }
 
 // Marker konten kunci Bab 16 & Bab 18
@@ -475,8 +489,16 @@ for (const modName of ["irodori-audio.js", "irodori-tools.js"]) {
       vm.createContext(toolsSandbox);
       vm.runInContext(src, toolsSandbox, { filename: modPath });
       const api = toolsSandbox.window.MNN_IRODORI_TOOLS;
-      if (!api || typeof api.buildPhraseKanaBlocks !== "function") {
-        fail("web/irodori/irodori-tools.js: fungsi buildPhraseKanaBlocks tidak diekspor pada MNN_IRODORI_TOOLS");
+      for (const fnName of [
+        "buildPhraseKanaBlocks",
+        "evaluateCandoTestScore",
+        "parseCandoScore",
+        "buildCustomQuizPool",
+        "scoreSimulationSession"
+      ]) {
+        if (!api || typeof api[fnName] !== "function") {
+          fail(`web/irodori/irodori-tools.js: fungsi ${fnName} tidak diekspor pada MNN_IRODORI_TOOLS`);
+        }
       }
       if (api && typeof api.normalizeStore === "function") {
         const norm = api.normalizeStore({ vocabMastered: ["v1-0-0", "v1-0-0", 123, ""] });
@@ -592,8 +614,13 @@ const candoTestStats = { candos: 0, items: 0, audioChoice: 0, readingChoice: 0, 
         fail(`${label}: lesson tidak cocok dengan metadata (${test.lesson} vs ${candoMeta ? candoMeta.lesson : "?"})`);
       }
       const items = Array.isArray(test.items) ? test.items : [];
-      if (items.length < 2) {
-        fail(`${label}: minimal 2 item uji (ditemukan ${items.length})`);
+      if (items.length !== 5) {
+        fail(`${label}: wajib tepat 5 item uji (ditemukan ${items.length})`);
+      }
+      const typeCount = items.filter((x) => x && x.type === "type-answer").length;
+      const choiceCount = items.filter((x) => x && (x.type === "audio-choice" || x.type === "reading-choice")).length;
+      if (typeCount !== 2 || choiceCount !== 3) {
+        fail(`${label}: komposisi wajib 3 pilihan + 2 type-answer (ditemukan ${choiceCount} pilihan + ${typeCount} type-answer)`);
       }
       items.forEach((it, ii) => {
         const ilabel = `${label} item[${ii}]`;
@@ -730,6 +757,10 @@ const candoTestStats = { candos: 0, items: 0, audioChoice: 0, readingChoice: 0, 
           });
         }
       });
+    }
+    const totalChoices = candoTestStats.audioChoice + candoTestStats.readingChoice;
+    if (candoTestStats.candos !== 79 || candoTestStats.items !== 395 || totalChoices !== 237 || candoTestStats.typeAnswer !== 158) {
+      fail(`bank uji Can-do: Final Gate wajib 79 Can-do × 5 = 395 soal (237 pilihan + 158 type-answer); ditemukan ${candoTestStats.candos} Can-do, ${candoTestStats.items} soal (${totalChoices} pilihan + ${candoTestStats.typeAnswer} type-answer)`);
     }
   } else if (bankFound === 0) {
     // error file hilang sudah dicatat di atas

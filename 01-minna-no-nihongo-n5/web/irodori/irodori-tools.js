@@ -633,7 +633,7 @@
           lessonQuizCount += 1;
           if (safePct >= 100) lessonQuizPerfect = true;
         }
-      } else if (QUIZ_HUB_SCORE_KEYS.indexOf(k) >= 0) {
+      } else if (QUIZ_HUB_SCORE_KEYS.indexOf(k) >= 0 || /^custom-/.test(k)) {
         hubQuizCount += 1;
         if (safePct >= 80) hubQuizPass80 = true;
         if (safePct >= 100) hubQuizPerfect = true;
@@ -1187,6 +1187,173 @@
     };
   }
 
+  function evaluateCandoTestScore(correct, total) {
+    const safeTotal = toNonNegInt(total);
+    const safeCorrect = Math.min(safeTotal, toNonNegInt(correct));
+    const pct = safeTotal > 0 ? Math.round((safeCorrect / safeTotal) * 100) : 0;
+    const passed = safeTotal > 0 && pct >= 80;
+    const perfect = safeTotal > 0 && safeCorrect === safeTotal;
+    return { correct: safeCorrect, total: safeTotal, pct, passed, perfect };
+  }
+
+  function parseCandoScore(scoreStr) {
+    if (typeof scoreStr !== "string") return null;
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(scoreStr);
+    if (!m) return null;
+    const correct = toNonNegInt(m[1]);
+    const total = toNonNegInt(m[2]);
+    if (total <= 0 || correct > total) return null;
+    const ev = evaluateCandoTestScore(correct, total);
+    return {
+      correct: ev.correct,
+      total: ev.total,
+      pct: ev.pct,
+      passed: ev.passed,
+      perfect: ev.perfect,
+      isFivePerfect: ev.total >= 5 && ev.correct === ev.total
+    };
+  }
+
+  function buildCustomQuizPool(options) {
+    const opts = isPlainObject(options) ? options : {};
+    const rawBabs = Array.isArray(opts.selectedBabs) ? opts.selectedBabs : [];
+    const babSet = new Set();
+    for (let i = 0; i < rawBabs.length; i++) {
+      const n = Number(rawBabs[i]);
+      if (Number.isInteger(n) && n >= 1 && n <= 18) babSet.add(n);
+    }
+    const babs = Array.from(babSet).sort(function (a, b) { return a - b; });
+    if (babs.length === 0) return [];
+
+    const source =
+      opts.source === "cando-choice" || opts.source === "mixed" || opts.source === "wrong"
+        ? opts.source
+        : "scenario";
+    const lessonsData = isPlainObject(opts.lessonsData) ? opts.lessonsData : {};
+    const candoTests = isPlainObject(opts.candoTests) ? opts.candoTests : {};
+    const wrongSet = new Set(dedupeStrings(opts.wrongQuizIds));
+    const seenMap = isPlainObject(opts.seenMap) ? opts.seenMap : {};
+
+    const needScenario = source === "scenario" || source === "mixed" || source === "wrong";
+    const needCando = source === "cando-choice" || source === "mixed" || source === "wrong";
+
+    const scenarioItems = [];
+    if (needScenario) {
+      for (let i = 0; i < babs.length; i++) {
+        const babNum = babs[i];
+        const lessonObj = lessonsData[babNum] || lessonsData[String(babNum)];
+        if (!isPlainObject(lessonObj) || !Array.isArray(lessonObj.quiz)) continue;
+        for (let qi = 0; qi < lessonObj.quiz.length; qi++) {
+          const q = lessonObj.quiz[qi];
+          if (!isPlainObject(q) || !Array.isArray(q.options) || q.options.length < 2) continue;
+          scenarioItems.push({
+            itemId: "b" + babNum + "-q" + qi,
+            babNum,
+            quizIdx: qi,
+            sourceKind: "scenario",
+            prompt: String(q.prompt || ""),
+            audio: String(q.audio || ""),
+            options: q.options.slice(),
+            optionRomajis: Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : [],
+            answer: Number(q.answer),
+            explain: String(q.explain || "")
+          });
+        }
+      }
+    }
+
+    const candoItems = [];
+    if (needCando) {
+      const testKeys = Object.keys(candoTests);
+      for (let i = 0; i < testKeys.length; i++) {
+        const test = candoTests[testKeys[i]];
+        if (!isPlainObject(test)) continue;
+        const babNum = Number(test.lesson);
+        if (!babSet.has(babNum)) continue;
+        const list = Array.isArray(test.items) ? test.items : [];
+        const candoNo = String(test.candoNo == null ? testKeys[i] : test.candoNo);
+        for (let j = 0; j < list.length; j++) {
+          const it = list[j];
+          if (!isPlainObject(it)) continue;
+          if (it.type !== "audio-choice" && it.type !== "reading-choice") continue;
+          if (!Array.isArray(it.options) || it.options.length < 2) continue;
+          candoItems.push({
+            itemId: "ct-" + String(it.id == null ? candoNo + "-" + j : it.id),
+            babNum,
+            candoNo,
+            sourceKind: it.type,
+            prompt: String(it.question || it.instruction || ""),
+            instruction: String(it.instruction || ""),
+            scenario: String(it.scenario || ""),
+            materialTitle: String(it.materialTitle || ""),
+            materialLines: Array.isArray(it.materialLines)
+              ? it.materialLines.map(function (ln) { return isPlainObject(ln) ? { ...ln } : ln; })
+              : [],
+            question: String(it.question || ""),
+            audio: String(it.audio || ""),
+            options: it.options.slice(),
+            optionRomajis: Array.isArray(it.optionRomajis) ? it.optionRomajis.slice() : [],
+            answer: Number(it.answer),
+            explain: String(it.explain || "")
+          });
+        }
+      }
+    }
+
+    let pool;
+    if (source === "scenario") pool = scenarioItems;
+    else if (source === "cando-choice") pool = candoItems;
+    else if (source === "mixed") pool = scenarioItems.concat(candoItems);
+    else {
+      pool = scenarioItems.concat(candoItems).filter(function (it) {
+        return wrongSet.has(it.itemId);
+      });
+    }
+
+    const ordered = orderLeastSeen(pool, function (it) { return it.itemId; }, seenMap);
+    const lim = opts.limit;
+    if (lim === null || lim === undefined || lim === "all" || !Number.isFinite(Number(lim)) || Number(lim) <= 0) {
+      return ordered;
+    }
+    return ordered.slice(0, Math.min(Math.floor(Number(lim)), ordered.length));
+  }
+
+  function scoreSimulationSession(items, answersMap, flaggedMap) {
+    const list = Array.isArray(items) ? items : [];
+    const answers = isPlainObject(answersMap) ? answersMap : {};
+    const flagged = isPlainObject(flaggedMap) ? flaggedMap : {};
+    let answered = 0;
+    let unanswered = 0;
+    let flaggedCount = 0;
+    let correct = 0;
+    const results = list.map(function (item, idx) {
+      const hasOwn =
+        Object.prototype.hasOwnProperty.call(answers, idx) ||
+        Object.prototype.hasOwnProperty.call(answers, String(idx));
+      const rawPicked = hasOwn
+        ? (Object.prototype.hasOwnProperty.call(answers, idx) ? answers[idx] : answers[String(idx)])
+        : undefined;
+      const hasPicked = rawPicked !== undefined && rawPicked !== null && rawPicked !== "" && Number.isInteger(Number(rawPicked));
+      const picked = hasPicked ? Number(rawPicked) : null;
+      const isFlagged = Boolean(flagged[idx] || flagged[String(idx)]);
+      const isCorrect = hasPicked && isPlainObject(item) && picked === Number(item.answer);
+      if (hasPicked) answered += 1;
+      else unanswered += 1;
+      if (isFlagged) flaggedCount += 1;
+      if (isCorrect) correct += 1;
+      return {
+        item,
+        picked,
+        correct: isCorrect,
+        flagged: isFlagged,
+        unanswered: !hasPicked
+      };
+    });
+    const total = list.length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    return { total, answered, unanswered, flaggedCount, correct, pct, results };
+  }
+
   root.MNN_IRODORI_TOOLS = {
     STORAGE_KEY,
     EXPECTED_STORE_KEYS,
@@ -1202,6 +1369,10 @@
     resetAllVerified,
     appendCandoLog,
     evaluateCandoAchievements,
+    evaluateCandoTestScore,
+    parseCandoScore,
+    buildCustomQuizPool,
+    scoreSimulationSession,
     prepareQuizQuestion,
     orderLeastSeen,
     recordAttempt,

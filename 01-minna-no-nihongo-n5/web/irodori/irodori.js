@@ -476,7 +476,7 @@
           lessonQuizCount += 1;
           if (safePct >= 100) lessonQuizPerfect = true;
         }
-      } else if (hubKeys.indexOf(k) >= 0) {
+      } else if (hubKeys.indexOf(k) >= 0 || /^custom-/.test(k)) {
         hubQuizCount += 1;
         if (safePct >= 80) hubQuizPass80 = true;
         if (safePct >= 100) hubQuizPerfect = true;
@@ -541,6 +541,95 @@
   function orderLeastSeen(items, idFn, seenMap) {
     if (T && typeof T.orderLeastSeen === "function") return T.orderLeastSeen(items, idFn, seenMap);
     return shuffleList(items);
+  }
+
+  function evaluateCandoTestScore(correct, total) {
+    if (T && typeof T.evaluateCandoTestScore === "function") return T.evaluateCandoTestScore(correct, total);
+    const safeTotal = Math.max(0, Math.floor(Number(total) || 0));
+    const safeCorrect = Math.min(safeTotal, Math.max(0, Math.floor(Number(correct) || 0)));
+    const pct = safeTotal > 0 ? Math.round((safeCorrect / safeTotal) * 100) : 0;
+    return {
+      correct: safeCorrect,
+      total: safeTotal,
+      pct,
+      passed: safeTotal > 0 && pct >= 80,
+      perfect: safeTotal > 0 && safeCorrect === safeTotal
+    };
+  }
+
+  function parseCandoScore(scoreStr) {
+    if (T && typeof T.parseCandoScore === "function") return T.parseCandoScore(scoreStr);
+    if (typeof scoreStr !== "string") return null;
+    const m = /^\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(scoreStr);
+    if (!m) return null;
+    const correct = Math.max(0, Math.floor(Number(m[1]) || 0));
+    const total = Math.max(0, Math.floor(Number(m[2]) || 0));
+    if (total <= 0 || correct > total) return null;
+    const ev = evaluateCandoTestScore(correct, total);
+    return {
+      ...ev,
+      isFivePerfect: ev.total >= 5 && ev.correct === ev.total
+    };
+  }
+
+  function buildCustomQuizPool(options) {
+    if (T && typeof T.buildCustomQuizPool === "function") return T.buildCustomQuizPool(options);
+    const opts = options && typeof options === "object" ? options : {};
+    const babs = Array.isArray(opts.selectedBabs) ? opts.selectedBabs : [];
+    const seenMap = opts.seenMap && typeof opts.seenMap === "object" ? opts.seenMap : {};
+    const lessonsData = opts.lessonsData && typeof opts.lessonsData === "object" ? opts.lessonsData : {};
+    const pool = [];
+    babs.forEach((babNum) => {
+      const d = lessonsData[babNum] || lessonsData[String(babNum)];
+      if (!d || !Array.isArray(d.quiz)) return;
+      d.quiz.forEach((q, qi) => {
+        if (!q || !Array.isArray(q.options) || q.options.length < 2) return;
+        pool.push({
+          itemId: `b${babNum}-q${qi}`,
+          babNum: Number(babNum),
+          quizIdx: qi,
+          sourceKind: "scenario",
+          prompt: String(q.prompt || ""),
+          audio: String(q.audio || ""),
+          options: q.options.slice(),
+          optionRomajis: Array.isArray(q.optionRomajis) ? q.optionRomajis.slice() : [],
+          answer: Number(q.answer),
+          explain: String(q.explain || "")
+        });
+      });
+    });
+    const ordered = orderLeastSeen(pool, (it) => it.itemId, seenMap);
+    const lim = opts.limit;
+    if (lim === null || lim === undefined || lim === "all" || !Number.isFinite(Number(lim)) || Number(lim) <= 0) {
+      return ordered;
+    }
+    return ordered.slice(0, Math.min(Math.floor(Number(lim)), ordered.length));
+  }
+
+  function scoreSimulationSession(items, answersMap, flaggedMap) {
+    if (T && typeof T.scoreSimulationSession === "function") return T.scoreSimulationSession(items, answersMap, flaggedMap);
+    const list = Array.isArray(items) ? items : [];
+    const answers = answersMap && typeof answersMap === "object" ? answersMap : {};
+    const flagged = flaggedMap && typeof flaggedMap === "object" ? flaggedMap : {};
+    let answered = 0;
+    let unanswered = 0;
+    let flaggedCount = 0;
+    let correct = 0;
+    const results = list.map((item, idx) => {
+      const raw = Object.prototype.hasOwnProperty.call(answers, idx) ? answers[idx] : answers[String(idx)];
+      const hasPicked = raw !== undefined && raw !== null && raw !== "" && Number.isInteger(Number(raw));
+      const picked = hasPicked ? Number(raw) : null;
+      const isFlagged = Boolean(flagged[idx] || flagged[String(idx)]);
+      const isCorrect = hasPicked && item && picked === Number(item.answer);
+      if (hasPicked) answered += 1;
+      else unanswered += 1;
+      if (isFlagged) flaggedCount += 1;
+      if (isCorrect) correct += 1;
+      return { item, picked, correct: isCorrect, flagged: isFlagged, unanswered: !hasPicked };
+    });
+    const total = list.length;
+    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+    return { total, answered, unanswered, flaggedCount, correct, pct, results };
   }
 
   function recordAttempt(st, kind, itemId, isCorrect) {
@@ -679,7 +768,8 @@
     searchQuery: "",
     theme: document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark",
     deferredInstallPrompt: null,
-    quizState: {}, // per bab: { deck: [...], answers: { idx: optIdx }, submitted: bool }
+    lessonQuizSize: 10,
+    quizState: {}, // per bab: { size, poolTotal, deck: [...], answers: { idx: optIdx }, submitted: bool, unlocked: [] }
     dialogState: {}, // per key `bN-dI`: { hideScript: bool, revealedLines: {}, skipSpeaker: "" }
     activeDialogKey: null,
     activeDialogLineIdx: -1,
@@ -688,6 +778,11 @@
       viewMode: "cards", // "cards" | "table"
       kindFilter: "all", // "all" | "statement" | "word"
       search: ""
+    },
+    globalKotoba: {
+      query: "",
+      dir: "all", // "all" | "jp-id" | "id-jp"
+      showAll: false
     },
     flashcards: {
       source: "phrases", // "phrases" | "vocab"
@@ -698,6 +793,7 @@
       front: "id2jp", // "id2jp" | "jp2id"
       viewMode: "card", // "card" | "grid" | "table"
       search: "",
+      searchDir: "all", // "all" | "jp-id" | "id-jp"
       gridFlipped: {}, // itemId -> bool
       pickerOpen: true,
       deck: [],
@@ -723,12 +819,29 @@
     },
     quizHub: {
       modeKey: null,
+      modeLabel: "",
+      sessionKind: "preset", // "preset" | "custom"
+      sessionMode: "relax", // "relax" | "sim"
       items: [],
       index: 0,
       picked: null,
+      answers: {}, // idx -> optIdx (sim mode)
+      flagged: {}, // idx -> bool (sim mode)
+      timerMin: 0,
+      remainingSec: 0,
+      confirmFinishOpen: false,
+      reviewFilter: "all", // "all" | "wrong" | "flagged"
       results: [],
       done: false,
       unlocked: []
+    },
+    quizHubConfig: {
+      viewTab: "presets", // "presets" | "custom"
+      selectedBabs: Array.from({ length: 18 }, (_, i) => i + 1),
+      source: "mixed", // "scenario" | "cando-choice" | "mixed" | "wrong"
+      limit: 20, // 10 | 20 | 30 | 50 | "all"
+      mode: "relax", // "relax" | "sim"
+      timerMin: 0 // 0 | 10 | 20 | 30
     },
     pocket: {
       tab: "emergency", // "emergency" | "numbers" | "signs" | "tasks"
@@ -754,6 +867,9 @@
       blockSelected: [],
       feedback: null,
       results: [],
+      reviewFilter: "all",
+      passed: false,
+      perfect: false,
       done: false,
       unlocked: []
     },
@@ -1220,6 +1336,25 @@
         </div>
       </section>
 
+      <section class="ir-panel ir-gkb-panel" aria-label="Global Search Kotoba Irodori A1">
+        <div class="ir-gkb-head">
+          <div>
+            <strong>🔍 Global Search Kotoba &amp; Ungkapan Irodori A1</strong>
+            <div class="ir-gkb-sub">Cari cepat di seluruh <strong>Bab 01–18</strong> (kosakata buku &amp; frasa dialog) dengan filter arah pencarian.</div>
+          </div>
+          <div class="ir-chip-group" role="group" aria-label="Arah pencarian kotoba">
+            <button type="button" class="ir-chip ${ui.globalKotoba.dir === "all" ? "is-active" : ""}" data-ir-gkdir="all">Semua</button>
+            <button type="button" class="ir-chip ${ui.globalKotoba.dir === "jp-id" ? "is-active" : ""}" data-ir-gkdir="jp-id">JP → ID</button>
+            <button type="button" class="ir-chip ${ui.globalKotoba.dir === "id-jp" ? "is-active" : ""}" data-ir-gkdir="id-jp">ID → JP</button>
+          </div>
+        </div>
+        <div class="ir-gkb-input-wrap">
+          <input type="search" class="ir-search" id="irGlobalKotobaInput" value="${esc(ui.globalKotoba.query)}" placeholder="🔍 Cari kana, romaji, atau arti Indonesia (Bab 01–18)…" aria-label="Cari global kotoba Irodori A1">
+          <button type="button" class="ir-gkb-clear" id="btnIrGlobalKotobaClear" title="Hapus pencarian" ${ui.globalKotoba.query ? "" : "hidden"}>×</button>
+        </div>
+        <div id="irGlobalKotobaResults"></div>
+      </section>
+
       <div class="ir-toolbar">
         <div class="ir-chip-group" role="group" aria-label="Filter Gelombang">
           ${waveChips.map(([id, lbl]) => `
@@ -1278,6 +1413,117 @@
         renderMapView();
       });
     }
+
+    renderGlobalKotobaResults();
+    const gkInput = document.getElementById("irGlobalKotobaInput");
+    const gkClear = document.getElementById("btnIrGlobalKotobaClear");
+    if (gkInput) {
+      gkInput.addEventListener("input", () => {
+        ui.globalKotoba.query = gkInput.value;
+        ui.globalKotoba.showAll = false;
+        if (gkClear) gkClear.hidden = !ui.globalKotoba.query;
+        renderGlobalKotobaResults();
+      });
+    }
+    if (gkClear) {
+      gkClear.addEventListener("click", () => {
+        ui.globalKotoba.query = "";
+        ui.globalKotoba.showAll = false;
+        if (gkInput) { gkInput.value = ""; gkInput.focus(); }
+        gkClear.hidden = true;
+        renderGlobalKotobaResults();
+      });
+    }
+    root.querySelectorAll("[data-ir-gkdir]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.globalKotoba.dir = btn.dataset.irGkdir === "jp-id" || btn.dataset.irGkdir === "id-jp" ? btn.dataset.irGkdir : "all";
+        ui.globalKotoba.showAll = false;
+        root.querySelectorAll("[data-ir-gkdir]").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.irGkdir === ui.globalKotoba.dir);
+        });
+        renderGlobalKotobaResults();
+      });
+    });
+  }
+
+  function getAllIrodoriGlobalPool() {
+    const allBabs = Array.from({ length: (META.lessons || []).length || 18 }, (_, i) => i + 1);
+    const vocabItems = getSelectedBabsVocabPool(allBabs).map((it) => ({
+      ...it,
+      isPhrase: false,
+      kindLabel: it.kind === "statement" ? "Ungkapan" : "Kata"
+    }));
+    const seenKeys = new Set(vocabItems.map((it) => `${it.babNum}::${it.jp}`));
+    const phraseItems = getSelectedBabsPool(allBabs)
+      .filter((it) => !seenKeys.has(`${it.babNum}::${it.jp}`))
+      .map((it) => ({
+        ...it,
+        isPhrase: true,
+        kindLabel: "Frasa"
+      }));
+    return [...vocabItems, ...phraseItems];
+  }
+
+  function renderGlobalKotobaResults() {
+    const box = document.getElementById("irGlobalKotobaResults");
+    if (!box) return;
+    const q = String(ui.globalKotoba.query || "").trim();
+    const dir = ui.globalKotoba.dir === "jp-id" || ui.globalKotoba.dir === "id-jp" ? ui.globalKotoba.dir : "all";
+    if (!q) {
+      box.innerHTML = "";
+      return;
+    }
+    const pool = getAllIrodoriGlobalPool();
+    const allMatched = filterFlashcardsBySearch(pool, q, dir);
+    const limit = ui.globalKotoba.showAll ? allMatched.length : 20;
+    const visible = allMatched.slice(0, limit);
+    const hasMore = allMatched.length > visible.length;
+
+    if (!allMatched.length) {
+      const dirLbl = dir === "jp-id" ? "JP → ID" : dir === "id-jp" ? "ID → JP" : "Semua";
+      box.innerHTML = `<div class="ir-gkb-empty">Tidak ditemukan hasil di Irodori A1 untuk "<strong>${esc(q)}</strong>" (${esc(dirLbl)}).</div>`;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="ir-gkb-meta">
+        <span>Ditemukan <strong>${allMatched.length}</strong> hasil lintas Bab 01–18</span>
+      </div>
+      <div class="ir-gkb-grid">
+        ${visible.map((it) => `
+          <article class="ir-gkb-card">
+            <div class="ir-gkb-card-top">
+              <span class="ir-badge ir-badge-warn">🎨 Irodori A1 · Bab ${String(it.babNum).padStart(2, "0")}</span>
+              <span class="ir-badge">${esc(it.kindLabel)}</span>
+              <button type="button" class="ir-btn-audio" data-ir-gk-speak="${esc(it.audio || it.jp)}" title="Dengar audio">🔊</button>
+            </div>
+            <div class="ir-gkb-jp">${formatJp(it.jp)}</div>
+            ${store.showRomaji && it.romaji ? `<div class="ir-gkb-romaji">${esc(it.romaji)}</div>` : ""}
+            <div class="ir-gkb-id">${esc(it.id)}</div>
+            ${it.group ? `<div class="ir-gkb-group">${esc(it.group)}</div>` : ""}
+            <div class="ir-gkb-actions">
+              <a class="ir-btn ir-btn-ghost ir-btn-sm" href="#/bab/${it.babNum}/${it.isPhrase ? "dialog" : "vocab"}">Buka Bab ${it.babNum} →</a>
+              <a class="ir-btn ir-btn-primary ir-btn-sm" href="#/${it.isPhrase ? `flashcards/bab/${it.babNum}` : `flashcards/vocab/bab/${it.babNum}`}">🃏 Flashcard</a>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+      ${hasMore ? `<div class="ir-gkb-more"><button type="button" class="ir-btn" id="btnIrGkShowAll">Tampilkan semua (${allMatched.length} hasil)</button></div>` : ""}
+    `;
+
+    box.querySelectorAll("[data-ir-gk-speak]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        stopSpeech();
+        speakJp(btn.dataset.irGkSpeak, btn, 0);
+      });
+    });
+    const showAllBtn = document.getElementById("btnIrGkShowAll");
+    if (showAllBtn) {
+      showAllBtn.addEventListener("click", () => {
+        ui.globalKotoba.showAll = true;
+        renderGlobalKotobaResults();
+      });
+    }
   }
 
   /* =========================================================================
@@ -1294,17 +1540,29 @@
     return ui.dialogState[dKey];
   }
 
-  function ensureLessonQuizState(lessonNum, rawQuiz) {
+  function ensureLessonQuizState(lessonNum, rawQuiz, requestedSize) {
+    const targetSize = Number(requestedSize) || Number(ui.lessonQuizSize) || 10;
+    const expectedLen = Math.min(targetSize, rawQuiz.length);
     const existing = ui.quizState[lessonNum];
-    if (existing && Array.isArray(existing.deck) && existing.deck.length === rawQuiz.length) {
+    if (
+      existing &&
+      existing.size === targetSize &&
+      existing.poolTotal === rawQuiz.length &&
+      Array.isArray(existing.deck) &&
+      existing.deck.length === expectedLen
+    ) {
       return existing;
     }
-    const deck = rawQuiz.map((q, origIdx) => {
-      const prepared = prepareQuizQuestion(q);
-      prepared.origIdx = origIdx;
+    const seenMap = store.seenCounts && store.seenCounts.quiz ? store.seenCounts.quiz : {};
+    const indexed = rawQuiz.map((q, origIdx) => ({ q, origIdx, itemId: `b${lessonNum}-q${origIdx}` }));
+    const ordered = orderLeastSeen(indexed, (it) => it.itemId, seenMap);
+    const deck = ordered.slice(0, expectedLen).map((it) => {
+      const prepared = prepareQuizQuestion(it.q);
+      prepared.origIdx = it.origIdx;
+      prepared.itemId = it.itemId;
       return prepared;
     });
-    const state = { deck, answers: {}, submitted: false };
+    const state = { size: targetSize, poolTotal: rawQuiz.length, deck, answers: {}, submitted: false, unlocked: [] };
     ui.quizState[lessonNum] = state;
     return state;
   }
@@ -1426,8 +1684,11 @@
           : lvl === 1
           ? `<span class="ir-badge ir-badge-warn">☆ Bantuan</span>`
           : `<span class="ir-badge">Belum dinilai</span>`;
+        const parsedScore = verified ? parseCandoScore(verified.score) : null;
         const verifiedBadge = verified
-          ? `<span class="ir-badge ir-badge-verified">✅ Teruji${verified.score ? ` · ${esc(verified.score)}` : ""}</span>`
+          ? (parsedScore && parsedScore.isFivePerfect
+            ? `<span class="ir-badge ir-badge-perfect">🌟 Teruji ${esc(verified.score)}</span>`
+            : `<span class="ir-badge ir-badge-verified">✅ Teruji${verified.score ? ` · ${esc(verified.score)}` : ""}</span>`)
           : `<span class="ir-badge ir-badge-unverified">Belum teruji</span>`;
         const isArmed = armCando === String(c.no);
         const resetHtml = verified
@@ -1477,7 +1738,7 @@
         <div class="ir-cando-legend">
           <span><strong>Dua status terpisah:</strong></span>
           <span>☆ Bantuan · ☆☆ Hampir · ☆☆☆ Mandiri = klaim bintang manual</span>
-          <span>✅ Teruji = terkunci, hanya terbuka setelah lulus semua soal 🧪 Uji Can-do tanpa hint</span>
+          <span>✅ Teruji = terkunci, hanya terbuka setelah lulus ≥80% soal 🧪 Uji Can-do tanpa hint (4/5 lulus, 5/5 sempurna)</span>
           <span>Reset Teruji tidak menghapus klaim bintang</span>
         </div>
         <div class="ir-panel ir-cando-honest-note">
@@ -1848,24 +2109,53 @@
     if (ui.tab === "quiz") {
       const rawQs = Array.isArray(data.quiz) ? data.quiz : [];
       if (!rawQs.length) return renderPlaceholder(lesson, "🎯 Kuis");
-      const qsState = ensureLessonQuizState(lesson.num, rawQs);
+      const activeSize = Number(ui.lessonQuizSize) === 20 ? 20 : 10;
+      const qsState = ensureLessonQuizState(lesson.num, rawQs, activeSize);
       const deck = qsState.deck;
       const best = store.quizScores[String(lesson.num)];
+      const seenMap = store.seenCounts && store.seenCounts.quiz ? store.seenCounts.quiz : {};
+      let seenCount = 0;
+      for (let i = 0; i < rawQs.length; i++) {
+        if ((Number(seenMap[`b${lesson.num}-q${i}`]) || 0) > 0) seenCount += 1;
+      }
+      const sizeSwitcherHtml = `
+        <div class="ir-lesson-quiz-bar">
+          <div class="ir-chip-group" role="group" aria-label="Pilih jumlah soal kuis bab">
+            <button type="button" class="ir-chip ${activeSize === 10 ? "is-active" : ""}" data-lesson-quiz-size="10">10 soal (Default)${rawQs.length < 10 ? ` · tersedia ${rawQs.length}` : ""}</button>
+            <button type="button" class="ir-chip ${activeSize === 20 ? "is-active" : ""}" data-lesson-quiz-size="20">20 soal (Lengkap)${rawQs.length < 20 ? ` · tersedia ${rawQs.length}` : ""}</button>
+          </div>
+          <span class="ir-badge ir-badge-accent">Cakupan bank: ${seenCount}/${rawQs.length} dilihat</span>
+        </div>
+      `;
       const cardsHtml = deck.map((q, qi) => {
         const picked = qsState.answers[qi];
         const optRomajis = Array.isArray(q.optionRomajis) ? q.optionRomajis : [];
+        const isCorrectAns = qsState.submitted && picked === q.answer;
         return `
-          <div class="ir-panel">
+          <div class="ir-panel ${qsState.submitted ? (isCorrectAns ? "ir-review-card-ok" : "ir-review-card-wrong") : ""}">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-              <div style="font-size:11.5px;font-weight:800;color:var(--ir-accent);">SOAL ${qi + 1} / ${deck.length}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;font-weight:800;color:var(--ir-accent);">SOAL ${qi + 1} / ${deck.length}</span>
+                ${qsState.submitted ? `<span class="ir-badge ${isCorrectAns ? "ir-badge-ok" : "ir-badge-danger"}">${isCorrectAns ? "✓ Benar" : "✕ Salah"}</span>` : ""}
+              </div>
               ${q.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(q.audio)}" title="Dengar skenario soal">🔊 Dengar Skenario</button>` : ""}
             </div>
             <div style="font-size:14.5px;font-weight:700;line-height:1.7;">${formatJp(q.prompt || "")}</div>
             ${(q.options || []).map((opt, oi) => {
               let cls = "ir-quiz-opt";
+              const markers = [];
               if (qsState.submitted) {
-                if (oi === q.answer) cls += " is-correct";
-                else if (picked === oi) cls += " is-wrong";
+                if (oi === q.answer) {
+                  cls += " is-correct";
+                  markers.push(`<span class="ir-opt-tag is-correct">✓ Jawaban Benar</span>`);
+                }
+                if (picked === oi && oi !== q.answer) {
+                  cls += " is-wrong is-picked";
+                  markers.push(`<span class="ir-opt-tag is-wrong">✕ Pilihanmu</span>`);
+                } else if (picked === oi && oi === q.answer) {
+                  cls += " is-picked";
+                  markers.push(`<span class="ir-opt-tag is-picked">Pilihanmu</span>`);
+                }
               } else if (picked === oi) {
                 cls += " is-selected";
               }
@@ -1873,10 +2163,11 @@
               return `
                 <button type="button" class="${cls}" data-quiz-q="${qi}" data-quiz-opt="${oi}" ${qsState.submitted ? "disabled" : ""}>
                   <strong>${String.fromCharCode(65 + oi)}.</strong>
-                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;">
                     <span style="line-height:1.65;">${formatJp(opt)}</span>
                     ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
                   </span>
+                  ${markers.length ? `<span class="ir-opt-tags">${markers.join("")}</span>` : ""}
                 </button>
               `;
             }).join("")}
@@ -1909,6 +2200,7 @@
         : "";
       return `
         ${best ? `<div style="margin-bottom:10px;"><span class="ir-badge ir-badge-ok">Skor terbaik bab ini: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span></div>` : ""}
+        ${sizeSwitcherHtml}
         ${quizUnlockedHtml}
         ${cardsHtml}
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
@@ -2213,6 +2505,19 @@
       });
     });
 
+    root.querySelectorAll("[data-lesson-quiz-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!data || !Array.isArray(data.quiz)) return;
+        const nextSize = Number(btn.dataset.lessonQuizSize) === 20 ? 20 : 10;
+        if (ui.lessonQuizSize === nextSize && ui.quizState[lesson.num] && ui.quizState[lesson.num].size === nextSize) return;
+        stopSpeech();
+        ui.lessonQuizSize = nextSize;
+        delete ui.quizState[lesson.num];
+        ensureLessonQuizState(lesson.num, data.quiz, nextSize);
+        renderLessonView();
+      });
+    });
+
     root.querySelectorAll("[data-quiz-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qi = Number(btn.dataset.quizQ);
@@ -2227,7 +2532,7 @@
     const submitQuiz = document.getElementById("btnSubmitQuiz");
     if (submitQuiz && data && Array.isArray(data.quiz)) {
       submitQuiz.addEventListener("click", () => {
-        const cur = ensureLessonQuizState(lesson.num, data.quiz);
+        const cur = ensureLessonQuizState(lesson.num, data.quiz, ui.lessonQuizSize);
         cur.submitted = true;
         const deck = cur.deck;
         const total = deck.length;
@@ -2260,8 +2565,9 @@
     const retryQuiz = document.getElementById("btnRetryQuiz");
     if (retryQuiz && data && Array.isArray(data.quiz)) {
       retryQuiz.addEventListener("click", () => {
+        stopSpeech();
         delete ui.quizState[lesson.num];
-        ensureLessonQuizState(lesson.num, data.quiz);
+        ensureLessonQuizState(lesson.num, data.quiz, ui.lessonQuizSize);
         renderLessonView();
       });
     }
@@ -2423,13 +2729,29 @@
     return getDrillPool(scope || "all");
   }
 
-  function filterFlashcardsBySearch(items, query) {
-    const q = String(query || "").trim().toLowerCase();
+  function _localKataToHira(s) {
+    return String(s || "").replace(/[\u30a1-\u30f6]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60));
+  }
+
+  function filterFlashcardsBySearch(items, query, dir) {
+    const q = String(query || "").trim();
     if (!q) return items;
+    const safeDir = dir === "jp-id" || dir === "id-jp" ? dir : "all";
+    if (typeof window !== "undefined" && window.MNN_SHARED && typeof window.MNN_SHARED.searchGlobalKotoba === "function") {
+      return window.MNN_SHARED.searchGlobalKotoba(items, q, { dir: safeDir, limit: 0 }).results;
+    }
+    const qLow = q.toLowerCase();
+    const qHira = _localKataToHira(q).toLowerCase().replace(/\s+/g, "");
     return items.filter((it) => {
-      const kindSearch = it.kind ? (it.kind === "statement" ? "ungkapan" : "kata") : "";
-      const hay = `${it.jp} ${it.romaji} ${it.id} ${it.group || ""} bab ${it.babNum} ${String(it.babNum).padStart(2, "0")} ${kindSearch}`.toLowerCase();
-      return hay.includes(q);
+      const jpLow = String(it.jp || "").toLowerCase();
+      const jpHira = _localKataToHira(it.jp || "").toLowerCase().replace(/\s+/g, "");
+      const romLow = String(it.romaji || "").toLowerCase();
+      const idLow = String(it.id || "").toLowerCase();
+      const hitJp = jpLow.includes(qLow) || jpHira.includes(qHira) || romLow.includes(qLow);
+      const hitId = idLow.includes(qLow);
+      if (safeDir === "jp-id") return hitJp;
+      if (safeDir === "id-jp") return hitId;
+      return hitJp || hitId;
     });
   }
 
@@ -2561,7 +2883,7 @@
     const singleBabNum = normBabs.length === 1 ? normBabs[0] : (/^bab-(\d+)$/.test(fc.scope) ? Number(fc.scope.slice(4)) : 0);
     const emojiSizeCls = store.emojiSize === "md" ? "is-md" : "is-lg";
     const filteredList = (fc.viewMode === "grid" || fc.viewMode === "table")
-      ? filterFlashcardsBySearch(fc.deck, fc.search)
+      ? filterFlashcardsBySearch(fc.deck, fc.search, fc.searchDir || "all")
       : fc.deck;
 
     const waveChips = [
@@ -2652,6 +2974,11 @@
       bodyHtml = `
         <div class="ir-fc-search-row">
           <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari ${unitLabel} kana, romaji, atau arti…" aria-label="Cari ${unitLabel} di Grid Kartu">
+          <div class="ir-chip-group" role="group" aria-label="Arah pencarian">
+            <button type="button" class="ir-chip ${(fc.searchDir || "all") === "all" ? "is-active" : ""}" data-fc-sdir="all">Semua</button>
+            <button type="button" class="ir-chip ${fc.searchDir === "jp-id" ? "is-active" : ""}" data-fc-sdir="jp-id">JP → ID</button>
+            <button type="button" class="ir-chip ${fc.searchDir === "id-jp" ? "is-active" : ""}" data-fc-sdir="id-jp">ID → JP</button>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} kartu</span>
             <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
@@ -2708,6 +3035,11 @@
       bodyHtml = `
         <div class="ir-fc-search-row">
           <input type="search" class="ir-search" id="irFcSearch" value="${esc(fc.search)}" placeholder="Cari ${unitLabel} kana, romaji, atau arti…" aria-label="Cari ${unitLabel} di Tabel Hafalan">
+          <div class="ir-chip-group" role="group" aria-label="Arah pencarian">
+            <button type="button" class="ir-chip ${(fc.searchDir || "all") === "all" ? "is-active" : ""}" data-fc-sdir="all">Semua</button>
+            <button type="button" class="ir-chip ${fc.searchDir === "jp-id" ? "is-active" : ""}" data-fc-sdir="jp-id">JP → ID</button>
+            <button type="button" class="ir-chip ${fc.searchDir === "id-jp" ? "is-active" : ""}" data-fc-sdir="id-jp">ID → JP</button>
+          </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <span class="ir-badge ir-badge-accent">Menampilkan ${filteredList.length} / ${fc.deck.length} ${unitLabel}</span>
             <span class="ir-badge ir-badge-ok">Hafal: ${masteredInScope}/${allPool.length}</span>
@@ -3026,6 +3358,12 @@
         }
       });
     }
+    root.querySelectorAll("[data-fc-sdir]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.flashcards.searchDir = btn.dataset.fcSdir === "jp-id" || btn.dataset.fcSdir === "id-jp" ? btn.dataset.fcSdir : "all";
+        renderFlashcardsView();
+      });
+    });
 
     const cardEl = document.getElementById("irFlashcardInner");
     if (cardEl) {
@@ -3944,6 +4282,9 @@
       blockSelected: [],
       feedback: null,
       results: [],
+      reviewFilter: "all",
+      passed: false,
+      perfect: false,
       done: false,
       unlocked: []
     };
@@ -4006,45 +4347,108 @@
 
   function handleCandoAnswer(ct, item, correct, typed) {
     const now = Date.now();
-    ct.feedback = { correct: Boolean(correct), typed: typed || "" };
-    if (correct) {
-      ct.results.push({ itemId: item.id, correct: true, at: now });
-      return;
-    }
-    appendCandoLog(store, {
-      at: now,
-      type: "test_fail",
-      candoNo: ct.candoNo,
-      label: `Uji Can-do ${ct.candoNo} belum lulus (soal ${ct.index + 1})`,
-      detail: `Item ${item.id || ct.index + 1} belum tepat`
+    const isOk = Boolean(correct);
+    ct.feedback = { correct: isOk, typed: typed || "" };
+    ct.results.push({
+      itemId: item.id,
+      item,
+      correct: isOk,
+      picked: ct.picked,
+      typed: typed || "",
+      at: now
     });
-    saveStore();
   }
 
-  function finalizeCandoTestPass(ct) {
+  function finalizeCandoTestSession(ct) {
     const now = Date.now();
     const total = ct.items.length;
     const correct = ct.results.filter((r) => r.correct).length;
-    const wasVerified = Boolean(getCandoVerified(store, ct.candoNo));
-    const score = `${correct}/${total}`;
-    setCandoVerified(store, ct.candoNo, { at: now, score });
-    appendCandoLog(store, {
-      at: now,
-      type: "test_pass",
-      candoNo: ct.candoNo,
-      label: `Lulus Uji Can-do ${ct.candoNo} (${score})${wasVerified ? " · uji ulang" : ""}`,
-      detail: wasVerified ? "Uji ulang tetap lulus" : "Lulus tanpa hint"
-    });
-    const unlocked = evaluateCandoAchievements(store, META);
-    ct.unlocked = Array.isArray(unlocked) ? unlocked : [];
+    const evalRes = evaluateCandoTestScore(correct, total);
+    const score = `${evalRes.correct}/${evalRes.total}`;
+    if (evalRes.passed) {
+      const prev = getCandoVerified(store, ct.candoNo);
+      const prevParsed = prev ? parseCandoScore(prev.score) : null;
+      const shouldUpgrade =
+        !prev ||
+        !prevParsed ||
+        evalRes.total > prevParsed.total ||
+        (evalRes.total === prevParsed.total && evalRes.pct >= prevParsed.pct);
+      if (shouldUpgrade) {
+        setCandoVerified(store, ct.candoNo, { at: now, score });
+      }
+      const suffixParts = [];
+      if (evalRes.perfect) suffixParts.push("Sempurna!");
+      if (prev) suffixParts.push("uji ulang");
+      const suffix = suffixParts.length ? ` · ${suffixParts.join(" · ")}` : "";
+      appendCandoLog(store, {
+        at: now,
+        type: "test_pass",
+        candoNo: ct.candoNo,
+        label: `Lulus Uji Can-do ${ct.candoNo} (${score})${suffix}`,
+        detail: evalRes.perfect ? "Lulus sempurna tanpa hint" : `Lulus KKM ${evalRes.pct}% tanpa hint`
+      });
+      const unlocked = evaluateCandoAchievements(store, META);
+      ct.unlocked = Array.isArray(unlocked) ? unlocked : [];
+    } else {
+      appendCandoLog(store, {
+        at: now,
+        type: "test_fail",
+        candoNo: ct.candoNo,
+        label: `Uji Can-do ${ct.candoNo} belum lulus (${score})`,
+        detail: `Skor ${evalRes.pct}% · minimal 80% untuk status Teruji`
+      });
+      ct.unlocked = [];
+    }
+    ct.passed = evalRes.passed;
+    ct.perfect = evalRes.perfect;
+    ct.reviewFilter = "all";
     ct.done = true;
     saveStore();
     return ct.unlocked;
   }
 
+  function finalizeCandoTestPass(ct) {
+    return finalizeCandoTestSession(ct);
+  }
+
+  function renderFullChoiceReviewOptions(item, picked) {
+    const opts = Array.isArray(item && item.options) ? item.options : [];
+    const romajis = Array.isArray(item && item.optionRomajis) ? item.optionRomajis : [];
+    const ansIdx = Number(item && item.answer);
+    const hasPicked = picked !== null && picked !== undefined && Number.isInteger(Number(picked));
+    const pickedIdx = hasPicked ? Number(picked) : -1;
+    return `
+      <div class="ir-review-opts">
+        ${opts.map((opt, oi) => {
+          const isAns = oi === ansIdx;
+          const isPick = hasPicked && oi === pickedIdx;
+          const rowCls = isAns
+            ? (isPick ? "ir-review-opt is-correct is-picked" : "ir-review-opt is-correct")
+            : (isPick ? "ir-review-opt is-wrong is-picked" : "ir-review-opt");
+          const tags = [];
+          if (isAns) tags.push(`<span class="ir-opt-tag is-correct">✓ Jawaban Benar</span>`);
+          if (isPick && !isAns) tags.push(`<span class="ir-opt-tag is-wrong">✕ Pilihanmu</span>`);
+          else if (isPick && isAns) tags.push(`<span class="ir-opt-tag is-picked">Pilihanmu</span>`);
+          const rText = romajis[oi] || "";
+          return `
+            <div class="${rowCls}">
+              <strong>${String.fromCharCode(65 + oi)}.</strong>
+              <span class="ir-review-opt-body">
+                <span>${formatJp(opt)}</span>
+                ${store.showRomaji && rText ? `<span class="ir-review-opt-romaji">${esc(rText)}</span>` : ""}
+              </span>
+              ${tags.length ? `<span class="ir-opt-tags">${tags.join("")}</span>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
   function renderCandoFeedbackHtml(ct, item, isLast) {
     const fb = ct.feedback;
     if (!fb) return "";
+    const nextLabel = isLast ? "Lihat Hasil →" : "Lanjut →";
     if (!fb.correct) {
       let correctAnswerHtml = "";
       if (item.type === "audio-choice" || item.type === "reading-choice") {
@@ -4070,7 +4474,7 @@
           ${typedHtml}
           ${item.explain ? `<p class="ir-cando-explain">${formatJp(item.explain)}</p>` : ""}
           <div class="ir-cando-feedback-actions">
-            <button type="button" class="ir-btn ir-btn-primary" id="btnCandoRetryFromStart">Coba Ulang dari Awal</button>
+            <button type="button" class="ir-btn ir-btn-primary" id="btnCandoNext">${nextLabel}</button>
           </div>
         </div>
       `;
@@ -4091,7 +4495,7 @@
         ${answerLine}
         ${item.explain ? `<p class="ir-cando-explain">${formatJp(item.explain)}</p>` : ""}
         <div class="ir-cando-feedback-actions">
-          <button type="button" class="ir-btn ir-btn-primary" id="btnCandoNext">Lanjut →</button>
+          <button type="button" class="ir-btn ir-btn-primary" id="btnCandoNext">${nextLabel}</button>
         </div>
       </div>
     `;
@@ -4130,9 +4534,39 @@
     if (ct.done) {
       const total = ct.items.length;
       const correct = ct.results.filter((r) => r.correct).length;
-      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const wrongCount = total - correct;
+      const evalRes = evaluateCandoTestScore(correct, total);
+      const passed = typeof ct.passed === "boolean" ? ct.passed : evalRes.passed;
+      const perfect = typeof ct.perfect === "boolean" ? ct.perfect : evalRes.perfect;
+      const pct = evalRes.pct;
       const verified = getCandoVerified(store, ct.candoNo);
       const unlocked = Array.isArray(ct.unlocked) ? ct.unlocked : [];
+      const reviewFilter = ct.reviewFilter === "wrong" ? "wrong" : "all";
+      const minPassLabel = total >= 5 ? "Minimal 80% / 4 dari 5" : `Minimal 80% (${total} dari ${total})`;
+
+      let panelCls = "ir-panel ir-summary-panel";
+      let statusTitle = "";
+      let statusSub = "";
+      let savedBadgeHtml = "";
+      if (perfect && total >= 5) {
+        panelCls += " ir-cando-perfect-panel";
+        statusTitle = `<div class="ir-cando-success-title is-perfect">🌟 Teruji Sempurna (${total}/${total})!</div>`;
+        statusSub = `<p class="ir-hero-lead" style="margin:6px auto 10px;">Luar biasa! Kamu menjawab seluruh ${total} soal tanpa hint dengan sempurna.</p>`;
+        savedBadgeHtml = `<div><span class="ir-badge ir-badge-perfect">🌟 Teruji Sempurna · ${esc(verified ? verified.score : `${correct}/${total}`)}</span></div>`;
+      } else if (passed) {
+        panelCls += " ir-cando-success-panel";
+        statusTitle = `<div class="ir-cando-success-title">✅ Teruji! (Lulus KKM 80%+)</div>`;
+        statusSub = total >= 5 && !perfect
+          ? `<p class="ir-hero-lead" style="margin:6px auto 10px;">Mantap! Status Teruji sudah tersimpan. Kamu bisa coba ulang kapan saja untuk mengejar <strong>${total}/${total} Sempurna</strong>.</p>`
+          : `<p class="ir-hero-lead" style="margin:6px auto 10px;">Mantap! Seluruh soal berhasil dijawab dengan tepat.</p>`;
+        savedBadgeHtml = verified ? `<div><span class="ir-badge ir-badge-verified">✅ Teruji tersimpan${verified.score ? ` · ${esc(verified.score)}` : ""}</span></div>` : "";
+      } else {
+        panelCls += " ir-cando-fail-panel";
+        statusTitle = `<div class="ir-cando-success-title is-fail">✕ Belum Lulus (${minPassLabel})</div>`;
+        statusSub = `<p class="ir-hero-lead" style="margin:6px auto 10px;">Jangan khawatir! Pelajari review soal yang salah di bawah, lalu coba ulang tes untuk membuka status <strong>Teruji</strong>.</p>`;
+        savedBadgeHtml = verified ? `<div><span class="ir-badge ir-badge-verified">Status Teruji sebelumnya tetap aman · ${esc(verified.score)}</span></div>` : "";
+      }
+
       const unlockedHtml = unlocked.length
         ? `
           <div class="ir-ach-new-wrap">
@@ -4151,34 +4585,105 @@
           </div>
         `
         : "";
+
+      const reviewRows = ct.results.map((r, idx) => ({ r, idx })).filter(({ r }) => {
+        if (reviewFilter === "wrong") return !r.correct;
+        return true;
+      });
+      const reviewListHtml = reviewRows.length
+        ? reviewRows.map(({ r, idx }) => {
+            const rItem = r.item || ct.items[idx] || {};
+            const isChoice = rItem.type === "audio-choice" || rItem.type === "reading-choice";
+            const audioText = rItem.audio || (rItem.type === "type-answer" ? rItem.answer : "");
+            const typeLbl = rItem.type === "audio-choice" ? "🎧 Dengar" : rItem.type === "reading-choice" ? "📖 Baca" : "✍️ Tulis";
+            return `
+              <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
+                <div style="min-width:0;flex:1;">
+                  <div class="ir-review-meta">
+                    <span class="ir-badge ${r.correct ? "ir-badge-ok" : "ir-badge-danger"}">${r.correct ? "✓ Benar" : "✕ Salah"}</span>
+                    <span class="ir-badge">${typeLbl}</span>
+                    <span style="font-size:11.5px;color:var(--ir-ink-muted);">Soal ${idx + 1}</span>
+                  </div>
+                  ${rItem.scenario ? `<div style="font-size:12.5px;color:var(--ir-ink-muted);margin-bottom:4px;">${formatJp(rItem.scenario)}</div>` : ""}
+                  ${rItem.type === "reading-choice" && Array.isArray(rItem.materialLines) && rItem.materialLines.length ? `
+                    <div class="ir-cando-reading-card" style="margin:6px 0;">
+                      <div class="ir-cando-reading-title">${esc(rItem.materialTitle || "Papan")}</div>
+                      <div class="ir-cando-reading-lines">
+                        ${rItem.materialLines.map((ln) => `
+                          <div class="ir-sign-line">
+                            <div class="ir-sign-jp">${formatSignJp(ln && ln.jp ? ln.jp : "")}</div>
+                            ${store.showRomaji && ln && ln.romaji ? `<div class="ir-rw-romaji">${esc(ln.romaji)}</div>` : ""}
+                            ${ln && ln.id ? `<div class="ir-rw-id">${esc(ln.id)}</div>` : ""}
+                          </div>
+                        `).join("")}
+                      </div>
+                    </div>
+                  ` : ""}
+                  <div style="font-size:14px;font-weight:700;line-height:1.65;">${formatJp(rItem.question || rItem.prompt || rItem.instruction || "")}</div>
+                  ${rItem.type === "audio-choice" && rItem.audio ? `<div style="font-size:12.5px;margin-top:4px;color:var(--ir-accent-strong);">Teks audio: <strong>${formatJp(rItem.audio)}</strong></div>` : ""}
+                  ${isChoice
+                    ? renderFullChoiceReviewOptions(rItem, r.picked)
+                    : `<div class="ir-review-type-box">
+                         <div>Jawaban benar: <strong>${formatJp(rItem.answer || "")}</strong>${store.showRomaji && rItem.answerRomaji ? ` <em>(${esc(rItem.answerRomaji)})</em>` : ""}</div>
+                         <div style="color:${r.correct ? "var(--ir-ok)" : "var(--ir-danger)"};">Jawabanmu: <strong>${esc(r.typed || "(kosong)")}</strong></div>
+                       </div>`}
+                  ${rItem.explain ? `<div style="font-size:12.5px;color:var(--ir-ink-muted);margin-top:6px;line-height:1.65;">${formatJp(rItem.explain)}</div>` : ""}
+                </div>
+                ${audioText ? `<button type="button" class="ir-btn-audio" data-speak="${esc(audioText)}" title="Dengar audio">🔊</button>` : ""}
+              </div>
+            `;
+          }).join("")
+        : `<p class="ir-empty-note">Tidak ada soal salah! Semua soal terjawab dengan benar.</p>`;
+
       root.innerHTML = `
         ${renderAudioBannerHtml()}
         <div class="ir-breadcrumb">
           <a class="ir-btn ir-btn-ghost" href="${backHref}">← Kembali ke Can-do</a>
           <a class="ir-btn ir-btn-ghost" href="#/">← Peta 9 Topik</a>
         </div>
-        <div class="ir-panel ir-summary-panel ir-cando-success-panel">
+        <div class="${panelCls}">
           <p class="ir-eyebrow">HASIL UJI CAN-DO ${esc(ct.candoNo)} · TANPA HINT</p>
-          <div class="ir-cando-success-title">✅ Teruji!</div>
+          ${statusTitle}
           ${metaCando ? `<div class="ir-cando-success-cando">Can-do ${esc(ct.candoNo)} · ${formatJp(metaCando.titleJp)}</div>` : ""}
           <div class="ir-summary-score">${correct} / ${total} <span>(${pct}%)</span></div>
-          <p class="ir-cando-honest-note" style="margin:8px auto 14px;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
-          ${verified ? `<div><span class="ir-badge ir-badge-verified">✅ Teruji tersimpan${verified.score ? ` · ${esc(verified.score)}` : ""}</span></div>` : ""}
+          ${statusSub}
+          <p class="ir-cando-honest-note" style="margin:6px auto 12px;">Uji tanpa hint — Teruji berarti lulus simulasi web, bukan penilaian resmi/ujian lisan.</p>
+          ${savedBadgeHtml}
           ${unlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;margin-top:14px;">
             <a class="ir-btn ir-btn-primary" href="${backHref}">← Kembali ke Can-do</a>
-            <button type="button" class="ir-btn ir-btn-accent" id="btnCandoRetest">↻ Ulangi Tes</button>
+            <button type="button" class="ir-btn ${passed ? "ir-btn-accent" : "ir-btn-primary"}" id="btnCandoRetest">${passed ? "↻ Ulangi Tes" : "↻ Coba Ulang Tes"}</button>
           </div>
+        </div>
+        <div class="ir-panel">
+          <div class="ir-panel-head-row">
+            <h3 style="margin:0;">Review Soal (${total} soal)</h3>
+            <div class="ir-chip-group" role="group" aria-label="Filter review soal Can-do">
+              <button type="button" class="ir-chip ${reviewFilter === "all" ? "is-active" : ""}" data-cando-review-filter="all">Semua (${total})</button>
+              <button type="button" class="ir-chip ${reviewFilter === "wrong" ? "is-active" : ""}" data-cando-review-filter="wrong">Salah Saja (${wrongCount})</button>
+            </div>
+          </div>
+          <div class="ir-review-list">${reviewListHtml}</div>
         </div>
       `;
       const retestBtn = document.getElementById("btnCandoRetest");
       if (retestBtn) {
         retestBtn.addEventListener("click", () => {
+          stopSpeech();
           startCandoTest(ct.candoNo);
           renderCandoTestView();
           window.scrollTo({ top: 0, behavior: "auto" });
         });
       }
+      root.querySelectorAll("[data-cando-review-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          ct.reviewFilter = btn.dataset.candoReviewFilter === "wrong" ? "wrong" : "all";
+          renderCandoTestView();
+        });
+      });
+      root.querySelectorAll("[data-speak]").forEach((btn) => {
+        btn.addEventListener("click", () => speakJp(btn.dataset.speak, btn, 0));
+      });
       return;
     }
 
@@ -4527,9 +5032,9 @@
       nextBtn.addEventListener("click", () => {
         stopSpeech();
         const cur = ui.candoTest;
-        if (!cur.feedback || !cur.feedback.correct) return;
+        if (!cur.feedback) return;
         if (cur.index + 1 >= cur.items.length) {
-          finalizeCandoTestPass(cur);
+          finalizeCandoTestSession(cur);
         } else {
           cur.index += 1;
           cur.picked = null;
@@ -4538,14 +5043,76 @@
           cur.feedback = null;
         }
         renderCandoTestView();
+        window.scrollTo({ top: 0, behavior: "auto" });
       });
     }
   }
 
   /* =========================================================================
-   * View 5: Kuis Skenario Gabungan (#/quiz-hub)
+   * View 5: Kuis Skenario Gabungan & Kuis Kustom / Ujian Akhir (#/quiz-hub)
    * ========================================================================= */
+  let quizHubTimerId = null;
+
+  function clearQuizHubTimer() {
+    if (quizHubTimerId !== null) {
+      clearInterval(quizHubTimerId);
+      quizHubTimerId = null;
+    }
+  }
+
+  function formatCountdown(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const mm = Math.floor(s / 60);
+    const ss = s % 60;
+    return `${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")}`;
+  }
+
+  function startQuizHubTimerIfNeeded() {
+    const qh = ui.quizHub;
+    if (ui.view !== "quiz-hub" || qh.done || qh.sessionMode !== "sim" || !(qh.remainingSec > 0)) {
+      clearQuizHubTimer();
+      return;
+    }
+    if (quizHubTimerId !== null) return;
+    quizHubTimerId = setInterval(() => {
+      if (ui.view !== "quiz-hub" || ui.quizHub.done || ui.quizHub.sessionMode !== "sim") {
+        clearQuizHubTimer();
+        return;
+      }
+      ui.quizHub.remainingSec = Math.max(0, ui.quizHub.remainingSec - 1);
+      const badge = document.getElementById("irSimTimerBadge");
+      if (badge) {
+        badge.textContent = `⏱️ ${formatCountdown(ui.quizHub.remainingSec)}`;
+        badge.classList.toggle("is-urgent", ui.quizHub.remainingSec <= 60);
+      }
+      if (ui.quizHub.remainingSec <= 0) {
+        clearQuizHubTimer();
+        finalizeQuizHubSimSession();
+        renderQuizHubView();
+      }
+    }, 1000);
+  }
+
+  function getCustomQuizPool(overrides) {
+    const cfg = ui.quizHubConfig;
+    const o = overrides && typeof overrides === "object" ? overrides : {};
+    const selectedBabs = Array.isArray(o.selectedBabs) ? o.selectedBabs : cfg.selectedBabs;
+    const source = o.source || cfg.source;
+    const limit = Object.prototype.hasOwnProperty.call(o, "limit") ? o.limit : cfg.limit;
+    const seenMap = store.seenCounts && store.seenCounts.quiz ? store.seenCounts.quiz : {};
+    return buildCustomQuizPool({
+      selectedBabs,
+      source,
+      lessonsData: LESSONS_DATA,
+      candoTests: window.MNN_IRODORI_A1_CANDO_TESTS || {},
+      wrongQuizIds: store.wrongQuizIds || [],
+      seenMap,
+      limit
+    });
+  }
+
   function startQuizHubMode(modeKey) {
+    clearQuizHubTimer();
     const mode = QUIZ_HUB_MODES.find((m) => m.key === modeKey);
     if (!mode) return;
     const rawPool = getQuizPool(mode.wave);
@@ -4557,17 +5124,110 @@
       prepared.babNum = it.babNum;
       prepared.quizIdx = it.quizIdx;
       prepared.itemId = it.itemId;
+      prepared.sourceKind = "scenario";
       return prepared;
     });
+    ui.quizHubConfig.viewTab = "presets";
     ui.quizHub = {
       modeKey: mode.key,
+      modeLabel: mode.label,
+      sessionKind: "preset",
+      sessionMode: "relax",
       items,
       index: 0,
       picked: null,
+      answers: {},
+      flagged: {},
+      timerMin: 0,
+      remainingSec: 0,
+      confirmFinishOpen: false,
+      reviewFilter: "all",
       results: [],
       done: false,
       unlocked: []
     };
+  }
+
+  function startCustomQuizSession() {
+    clearQuizHubTimer();
+    const cfg = ui.quizHubConfig;
+    const rawPool = getCustomQuizPool();
+    if (!rawPool.length) return;
+    const items = rawPool.map((it) => {
+      const prepared = prepareQuizQuestion(it);
+      prepared.babNum = it.babNum;
+      prepared.quizIdx = it.quizIdx;
+      prepared.candoNo = it.candoNo || "";
+      prepared.itemId = it.itemId;
+      prepared.sourceKind = it.sourceKind || "scenario";
+      prepared.instruction = it.instruction || "";
+      prepared.scenario = it.scenario || "";
+      prepared.materialTitle = it.materialTitle || "";
+      prepared.materialLines = Array.isArray(it.materialLines) ? it.materialLines : [];
+      prepared.question = it.question || "";
+      prepared.audio = it.audio || "";
+      prepared.explain = it.explain || "";
+      return prepared;
+    });
+    const sourceLabels = {
+      scenario: "Skenario Bab",
+      "cando-choice": "Pilihan Can-Do",
+      mixed: "Campuran",
+      wrong: "Bank Salah"
+    };
+    const babCount = cfg.selectedBabs.length;
+    const isSim = cfg.mode === "sim";
+    const timerMin = isSim ? (Number(cfg.timerMin) || 0) : 0;
+    const label = isSim
+      ? `Simulasi Ujian Akhir (${babCount} bab · ${items.length} soal)`
+      : `Kuis Kustom · ${sourceLabels[cfg.source] || "Campuran"} (${items.length} soal)`;
+    ui.quizHub = {
+      modeKey: isSim ? "custom-sim" : "custom-relax",
+      modeLabel: label,
+      sessionKind: "custom",
+      sessionMode: isSim ? "sim" : "relax",
+      items,
+      index: 0,
+      picked: null,
+      answers: {},
+      flagged: {},
+      timerMin,
+      remainingSec: timerMin * 60,
+      confirmFinishOpen: false,
+      reviewFilter: "all",
+      results: [],
+      done: false,
+      unlocked: []
+    };
+    startQuizHubTimerIfNeeded();
+  }
+
+  function finalizeQuizHubSimSession() {
+    clearQuizHubTimer();
+    const qh = ui.quizHub;
+    const scored = scoreSimulationSession(qh.items, qh.answers, qh.flagged);
+    scored.results.forEach((r) => {
+      if (r && r.item && r.item.itemId) {
+        recordAttempt(store, "quiz", r.item.itemId, r.correct);
+      }
+    });
+    if (qh.modeKey) {
+      recordSessionHistory(store, {
+        kind: "quiz-hub",
+        label: qh.modeLabel || qh.modeKey,
+        correct: scored.correct,
+        total: scored.total,
+        pct: scored.pct
+      });
+      saveQuizHubBest(qh.modeKey, scored.correct, scored.total);
+      const unlocked = evaluateCandoAchievements(store, META);
+      qh.unlocked = Array.isArray(unlocked) ? unlocked : [];
+      saveStore();
+    }
+    qh.results = scored.results;
+    qh.reviewFilter = "all";
+    qh.confirmFinishOpen = false;
+    qh.done = true;
   }
 
   function saveQuizHubBest(modeKey, correct, total) {
@@ -4581,12 +5241,227 @@
     return false;
   }
 
+  function getQuizSourceBadgeHtml(item) {
+    if (!item) return "";
+    if (item.sourceKind === "reading-choice") return `<span class="ir-badge ir-badge-warn">📖 Baca${item.candoNo ? ` · CD ${esc(item.candoNo)}` : ""}</span>`;
+    if (item.sourceKind === "audio-choice") return `<span class="ir-badge ir-badge-warn">🎧 Dengar${item.candoNo ? ` · CD ${esc(item.candoNo)}` : ""}</span>`;
+    return "";
+  }
+
+  function renderQuizHubPromptHtml(item, revealHints) {
+    if (!item) return "";
+    if (item.sourceKind === "reading-choice") {
+      const lines = Array.isArray(item.materialLines) ? item.materialLines : [];
+      return `
+        ${item.instruction ? `<p class="ir-cando-test-instr">${formatJp(item.instruction)}</p>` : ""}
+        <div class="ir-cando-reading-card">
+          <div class="ir-cando-reading-title">${esc(item.materialTitle || "Papan")}</div>
+          <div class="ir-cando-reading-lines">
+            ${lines.map((ln) => `
+              <div class="ir-sign-line">
+                <div class="ir-sign-jp">${formatSignJp(ln && ln.jp ? ln.jp : "")}</div>
+                ${revealHints && store.showRomaji && ln && ln.romaji ? `<div class="ir-rw-romaji">${esc(ln.romaji)}</div>` : ""}
+                ${revealHints && ln && ln.id ? `<div class="ir-rw-id">${esc(ln.id)}</div>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          ${revealHints ? "" : `<div class="ir-cando-audio-note" style="margin-top:8px;">Baca papan di atas dulu — romaji &amp; arti Indonesia muncul saat pembahasan.</div>`}
+        </div>
+        ${item.question ? `<div class="ir-cando-question">${formatJp(item.question)}</div>` : ""}
+      `;
+    }
+    if (item.sourceKind === "audio-choice") {
+      return `
+        ${item.instruction ? `<p class="ir-cando-test-instr">${formatJp(item.instruction)}</p>` : ""}
+        ${item.scenario ? `<div class="ir-cando-scenario"><span class="ir-cando-scenario-lbl">Skenario</span><p>${formatJp(item.scenario)}</p></div>` : ""}
+        ${item.audio ? `
+          <div class="ir-cando-audio-row">
+            <button type="button" class="ir-btn ir-btn-primary" data-speak="${esc(item.audio)}" data-idle-label="🔊 Putar Audio">🔊 Putar Audio</button>
+            <span class="ir-cando-audio-note">Dengarkan audio, lalu pilih respons paling tepat.</span>
+          </div>
+        ` : ""}
+        ${revealHints && item.audio ? `<div class="ir-cando-audio-reveal">Teks audio: <strong>${formatJp(item.audio)}</strong></div>` : ""}
+      `;
+    }
+    return `<div style="font-size:15.5px;font-weight:700;line-height:1.75;margin-bottom:8px;">${formatJp(item.prompt || "")}</div>`;
+  }
+
+  function renderQuizHubConfigHtml() {
+    const cfg = ui.quizHubConfig;
+    const selectedSet = new Set(cfg.selectedBabs);
+    const scenarioCount = getCustomQuizPool({ source: "scenario", limit: "all" }).length;
+    const candoCount = getCustomQuizPool({ source: "cando-choice", limit: "all" }).length;
+    const mixedCount = getCustomQuizPool({ source: "mixed", limit: "all" }).length;
+    const wrongCount = getCustomQuizPool({ source: "wrong", limit: "all" }).length;
+    const activePoolLen = getCustomQuizPool({ limit: "all" }).length;
+    const sessionCount = cfg.limit === "all" ? activePoolLen : Math.min(Number(cfg.limit) || activePoolLen, activePoolLen);
+
+    const sources = [
+      ["scenario", "Skenario Bab", scenarioCount],
+      ["cando-choice", "Soal Pilihan Can-Do", candoCount],
+      ["mixed", "Campuran", mixedCount],
+      ["wrong", "Bank Salah", wrongCount]
+    ];
+    const limits = [
+      [10, "10"],
+      [20, "20"],
+      [30, "30"],
+      [50, "50"],
+      ["all", "Semua"]
+    ];
+    const timers = [
+      [0, "Tanpa Timer"],
+      [10, "10 menit"],
+      [20, "20 menit"],
+      [30, "30 menit"]
+    ];
+
+    return `
+      <div class="ir-panel ir-hub-config">
+        <div class="ir-hub-config-section">
+          <div class="ir-hub-config-head">
+            <span class="ir-control-lbl">Cakupan Bab (${cfg.selectedBabs.length}/18):</span>
+            <div class="ir-chip-group">
+              <button type="button" class="ir-chip" data-cfg-preset="all">Semua (1–18)</button>
+              <button type="button" class="ir-chip" data-cfg-preset="w1">Gelombang 1 (1–6)</button>
+              <button type="button" class="ir-chip" data-cfg-preset="w2">Gelombang 2 (7–12)</button>
+              <button type="button" class="ir-chip" data-cfg-preset="w3">Gelombang 3 (13–18)</button>
+              <button type="button" class="ir-chip" data-cfg-preset="clear">Kosongkan</button>
+            </div>
+          </div>
+          <div class="ir-hub-bab-grid" role="group" aria-label="Pilih bab untuk kuis kustom">
+            ${Array.from({ length: 18 }, (_, i) => i + 1).map((bab) => {
+              const on = selectedSet.has(bab);
+              return `<button type="button" class="ir-bab-pill ${on ? "is-active" : ""}" data-cfg-bab="${bab}" aria-pressed="${on ? "true" : "false"}">Bab ${String(bab).padStart(2, "0")}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="ir-hub-config-section">
+          <span class="ir-control-lbl">Sumber Soal:</span>
+          <div class="ir-chip-group" role="group" aria-label="Sumber soal kuis kustom">
+            ${sources.map(([id, lbl, cnt]) => `
+              <button type="button" class="ir-chip ${cfg.source === id ? "is-active" : ""}" data-cfg-source="${id}" aria-pressed="${cfg.source === id ? "true" : "false"}">${esc(lbl)} (${cnt})</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="ir-hub-config-section">
+          <span class="ir-control-lbl">Jumlah Soal:</span>
+          <div class="ir-chip-group" role="group" aria-label="Jumlah soal kuis kustom">
+            ${limits.map(([val, lbl]) => `
+              <button type="button" class="ir-chip ${String(cfg.limit) === String(val) ? "is-active" : ""}" data-cfg-limit="${val}" aria-pressed="${String(cfg.limit) === String(val) ? "true" : "false"}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="ir-hub-config-section">
+          <span class="ir-control-lbl">Mode:</span>
+          <div class="ir-chip-group" role="group" aria-label="Mode kuis kustom">
+            <button type="button" class="ir-chip ${cfg.mode === "relax" ? "is-active" : ""}" data-cfg-mode="relax" aria-pressed="${cfg.mode === "relax" ? "true" : "false"}">🌿 Santai (pembahasan langsung)</button>
+            <button type="button" class="ir-chip ${cfg.mode === "sim" ? "is-active" : ""}" data-cfg-mode="sim" aria-pressed="${cfg.mode === "sim" ? "true" : "false"}">🎓 Simulasi Ujian Akhir (pembahasan di akhir)</button>
+          </div>
+        </div>
+
+        ${cfg.mode === "sim" ? `
+          <div class="ir-hub-config-section">
+            <span class="ir-control-lbl">Timer Ujian:</span>
+            <div class="ir-chip-group" role="group" aria-label="Timer simulasi ujian">
+              ${timers.map(([val, lbl]) => `
+                <button type="button" class="ir-chip ${Number(cfg.timerMin) === val ? "is-active" : ""}" data-cfg-timer="${val}" aria-pressed="${Number(cfg.timerMin) === val ? "true" : "false"}">${esc(lbl)}</button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="ir-hub-config-foot">
+          <div class="ir-hub-config-summary">
+            Pool tersedia: <strong>${activePoolLen} soal</strong> · Sesi ini akan memakai <strong>${sessionCount} soal</strong> (prioritas paling jarang dilihat <code>0/N</code>)
+          </div>
+          <button type="button" class="ir-btn ir-btn-primary" id="btnStartCustomQuiz" ${sessionCount === 0 ? "disabled" : ""}>
+            ${sessionCount === 0
+              ? "Pilih bab / sumber yang punya soal"
+              : (cfg.mode === "sim" ? `🎓 Mulai Simulasi (${sessionCount} soal)` : `▶ Mulai Kuis Kustom (${sessionCount} soal)`)}
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderQuizHubReviewHtml(qh) {
+    const total = qh.results.length;
+    const wrongCount = qh.results.filter((r) => !r.correct).length;
+    const flaggedCount = qh.results.filter((r) => r.flagged).length;
+    const isSim = qh.sessionMode === "sim";
+    const activeFilter = qh.reviewFilter === "wrong" || (isSim && qh.reviewFilter === "flagged") ? qh.reviewFilter : "all";
+
+    const filtered = qh.results.map((r, idx) => ({ r, idx })).filter(({ r }) => {
+      if (activeFilter === "wrong") return !r.correct;
+      if (activeFilter === "flagged") return Boolean(r.flagged);
+      return true;
+    });
+
+    const itemsHtml = filtered.length
+      ? filtered.map(({ r, idx }) => {
+          const item = r.item || {};
+          const isUnanswered = r.unanswered || r.picked === null || r.picked === undefined;
+          const statusBadge = isUnanswered
+            ? `<span class="ir-badge ir-badge-warn">○ Belum Dijawab</span>`
+            : r.correct
+            ? `<span class="ir-badge ir-badge-ok">✓ Benar</span>`
+            : `<span class="ir-badge ir-badge-danger">✕ Salah</span>`;
+          return `
+            <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
+              <div style="min-width:0;flex:1;">
+                <div class="ir-review-meta">
+                  ${statusBadge}
+                  <span class="ir-badge">Bab ${String(item.babNum || 0).padStart(2, "0")}</span>
+                  ${getQuizSourceBadgeHtml(item)}
+                  ${r.flagged ? `<span class="ir-badge ir-badge-warn">🚩 Ragu-ragu</span>` : ""}
+                  <span style="font-size:11.5px;color:var(--ir-ink-muted);">Soal ${idx + 1}</span>
+                </div>
+                ${renderQuizHubPromptHtml(item, true)}
+                ${renderFullChoiceReviewOptions(item, isUnanswered ? null : r.picked)}
+                ${item.explain ? `<div style="font-size:12.5px;color:var(--ir-ink-muted);margin-top:6px;line-height:1.65;">${formatJp(item.explain)}</div>` : ""}
+              </div>
+              ${item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(item.audio)}" title="Dengar audio">🔊</button>` : ""}
+            </div>
+          `;
+        }).join("")
+      : `<p class="ir-empty-note">${activeFilter === "flagged" ? "Tidak ada soal yang ditandai ragu-ragu." : "Tidak ada soal salah! Luar biasa."}</p>`;
+
+    return `
+      <div class="ir-panel">
+        <div class="ir-panel-head-row">
+          <h3 style="margin:0;">Pembahasan Lengkap (${total} soal)</h3>
+          <div class="ir-chip-group" role="group" aria-label="Filter pembahasan kuis">
+            <button type="button" class="ir-chip ${activeFilter === "all" ? "is-active" : ""}" data-hub-review-filter="all">Semua (${total})</button>
+            <button type="button" class="ir-chip ${activeFilter === "wrong" ? "is-active" : ""}" data-hub-review-filter="wrong">Salah Saja (${wrongCount})</button>
+            ${isSim ? `<button type="button" class="ir-chip ${activeFilter === "flagged" ? "is-active" : ""}" data-hub-review-filter="flagged">🚩 Ragu-ragu (${flaggedCount})</button>` : ""}
+          </div>
+        </div>
+        <div class="ir-review-list">${itemsHtml}</div>
+      </div>
+    `;
+  }
+
   function renderQuizHubView() {
     const root = document.getElementById("irodoriRoot");
     if (!root) return;
 
     const qh = ui.quizHub;
-    const activeMode = QUIZ_HUB_MODES.find((m) => m.key === qh.modeKey) || null;
+    const cfg = ui.quizHubConfig;
+    const inSession = Boolean(qh.modeKey && (qh.items.length > 0 || qh.done));
+    const viewTab = cfg.viewTab === "custom" ? "custom" : "presets";
+    const activePreset = QUIZ_HUB_MODES.find((m) => m.key === qh.modeKey) || null;
+    const sessionLabel = qh.modeLabel || (activePreset ? activePreset.label : "Kuis Gabungan");
+
+    const modeTabsHtml = `
+      <div class="ir-hub-tabs" role="tablist" aria-label="Mode Kuis Skenario">
+        <button type="button" role="tab" aria-selected="${viewTab === "presets" ? "true" : "false"}" class="ir-tab ${viewTab === "presets" ? "is-active" : ""}" data-hub-tab="presets">⚡ Preset Cepat</button>
+        <button type="button" role="tab" aria-selected="${viewTab === "custom" ? "true" : "false"}" class="ir-tab ${viewTab === "custom" ? "is-active" : ""}" data-hub-tab="custom">⚙️ Kuis Kustom / Ujian Akhir</button>
+      </div>
+    `;
 
     const modeGridHtml = `
       <div class="ir-hub-modes">
@@ -4594,7 +5469,7 @@
           const poolLen = getQuizPool(m.wave).length;
           const count = m.limit ? Math.min(m.limit, poolLen) : poolLen;
           const best = store.quizScores[m.key];
-          const isActive = qh.modeKey === m.key && !qh.done;
+          const isActive = qh.sessionKind === "preset" && qh.modeKey === m.key && !qh.done;
           const isDisabled = m.key === "wrong" && poolLen === 0;
           const title = m.key === "wrong" ? `${m.label} (${poolLen})` : m.label;
           return `
@@ -4618,27 +5493,35 @@
     `;
 
     let sessionHtml = "";
-    if (!activeMode) {
-      sessionHtml = `
-        <div class="ir-panel ir-placeholder">
-          <div class="ir-placeholder-icon" aria-hidden="true">🎯</div>
-          <h3>Pilih mode kuis skenario di atas</h3>
-          <p>Semua soal diurutkan dari yang paling jarang dilihat &amp; opsi ABCD diacak otomatis. Lengkap dengan audio, romaji <code>R: ON/OFF</code>, dan pembahasan langsung.</p>
-        </div>
-      `;
+    let modalHtml = "";
+
+    if (!inSession) {
+      if (viewTab === "presets") {
+        sessionHtml = `
+          <div class="ir-panel ir-placeholder">
+            <div class="ir-placeholder-icon" aria-hidden="true">🎯</div>
+            <h3>Pilih mode kuis skenario di atas</h3>
+            <p>Semua soal diurutkan dari yang paling jarang dilihat &amp; opsi ABCD diacak otomatis. Lengkap dengan audio, romaji <code>R: ON/OFF</code>, dan pembahasan langsung.</p>
+          </div>
+        `;
+      } else {
+        sessionHtml = "";
+      }
     } else if (!qh.items.length) {
       sessionHtml = `
         <div class="ir-panel ir-placeholder">
           <div class="ir-placeholder-icon" aria-hidden="true">🎉</div>
           <h3>Soal belum tersedia untuk mode ini</h3>
-          <p>${activeMode.key === "wrong" ? "Tidak ada soal kuis di Bank Salah. Bagus sekali!" : "Pilih mode lain untuk memulai."}</p>
+          <p>${qh.modeKey === "wrong" ? "Tidak ada soal kuis di Bank Salah. Bagus sekali!" : "Pilih mode atau kombinasi bab/sumber lain untuk memulai."}</p>
         </div>
       `;
     } else if (qh.done) {
       const total = qh.results.length;
       const correct = qh.results.filter((r) => r.correct).length;
       const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const best = store.quizScores[activeMode.key];
+      const best = store.quizScores[qh.modeKey];
+      const flaggedTotal = qh.results.filter((r) => r.flagged).length;
+      const unansweredTotal = qh.results.filter((r) => r.unanswered).length;
       const hubUnlocked = Array.isArray(qh.unlocked) ? qh.unlocked : [];
       const hubUnlockedHtml = hubUnlocked.length
         ? `
@@ -4658,43 +5541,126 @@
           </div>
         `
         : "";
-      const reviewHtml = qh.results.map((r, idx) => `
-        <div class="ir-review-item ${r.correct ? "is-ok" : "is-wrong"}">
-          <div style="min-width:0;flex:1;">
-            <div class="ir-review-meta">
-              <span class="ir-badge ${r.correct ? "ir-badge-ok" : "ir-badge-danger"}">${r.correct ? "✓ Benar" : "✕ Salah"}</span>
-              <span class="ir-badge">Bab ${String(r.item.babNum).padStart(2, "0")}</span>
-              <span style="font-size:11.5px;color:var(--ir-ink-muted);">Soal ${idx + 1}</span>
-            </div>
-            <div style="font-size:14px;font-weight:700;line-height:1.65;">${formatJp(r.item.prompt)}</div>
-            <div style="font-size:12.5px;color:var(--ir-ok);margin-top:4px;">Jawaban benar: <strong>${String.fromCharCode(65 + r.item.answer)}.</strong> ${formatJp(r.item.options[r.item.answer] || "")}</div>
-            ${!r.correct ? `<div style="font-size:12px;color:var(--ir-danger);margin-top:2px;">Pilihanmu: <strong>${String.fromCharCode(65 + r.picked)}.</strong> ${formatJp(r.item.options[r.picked] || "")}</div>` : ""}
-            ${r.item.explain ? `<div style="font-size:12px;color:var(--ir-ink-muted);margin-top:4px;">${formatJp(r.item.explain)}</div>` : ""}
-          </div>
-          ${r.item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(r.item.audio)}" title="Dengar skenario">🔊</button>` : ""}
-        </div>
-      `).join("");
-
       sessionHtml = `
         <div class="ir-panel ir-summary-panel">
-          <p class="ir-eyebrow">HASIL · ${esc(activeMode.label.toUpperCase())}</p>
+          <p class="ir-eyebrow">HASIL · ${esc(sessionLabel.toUpperCase())}</p>
           <div class="ir-summary-score">${correct} / ${total} <span>(${pct}%)</span></div>
           <p class="ir-hero-lead" style="margin:6px auto 14px;">
-            ${pct >= 80 ? "Luar biasa! Pemahaman skenario hidup & kerja kamu sangat kuat." : "Kerja bagus! Pelajari pembahasan di bawah lalu ulangi untuk menaikkan skor terbaik."}
+            ${pct >= 80 ? "Luar biasa! Pemahaman skenario hidup & kerja kamu sangat kuat." : "Kerja bagus! Pelajari pembahasan lengkap A/B/C/D di bawah lalu ulangi untuk menaikkan skor terbaik."}
           </p>
-          ${best ? `<div style="margin-bottom:14px;"><span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span></div>` : ""}
+          <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+            ${best ? `<span class="ir-badge ir-badge-ok">Skor terbaik tersimpan: ${Number(best.bestPct) || 0}% (${Number(best.correct) || 0}/${Number(best.total) || 0})</span>` : ""}
+            ${qh.sessionMode === "sim" && unansweredTotal > 0 ? `<span class="ir-badge ir-badge-warn">Belum dijawab: ${unansweredTotal}</span>` : ""}
+            ${qh.sessionMode === "sim" && flaggedTotal > 0 ? `<span class="ir-badge ir-badge-warn">🚩 Ragu-ragu: ${flaggedTotal}</span>` : ""}
+          </div>
           ${hubUnlockedHtml}
           <div class="ir-quick-actions" style="justify-content:center;">
-            <button type="button" class="ir-btn ir-btn-primary" id="btnHubRetry">↻ Ulangi Mode Ini</button>
-            <button type="button" class="ir-btn" id="btnHubClear">Pilih Mode Lain</button>
+            <button type="button" class="ir-btn ir-btn-primary" id="btnHubRetry">↻ Ulangi Sesi Ini</button>
+            <button type="button" class="ir-btn" id="btnHubClear">${qh.sessionKind === "custom" ? "Ubah Pengaturan" : "Pilih Mode Lain"}</button>
             <a class="ir-btn ir-btn-ghost" href="#/stats">📊 Statistik &amp; Bank Salah</a>
           </div>
         </div>
+        ${renderQuizHubReviewHtml(qh)}
+      `;
+    } else if (qh.sessionMode === "sim") {
+      const item = qh.items[qh.index];
+      const total = qh.items.length;
+      const picked = Object.prototype.hasOwnProperty.call(qh.answers, qh.index) ? qh.answers[qh.index] : null;
+      const isFlagged = Boolean(qh.flagged[qh.index]);
+      const answeredCount = qh.items.reduce((acc, _, i) => acc + (Object.prototype.hasOwnProperty.call(qh.answers, i) ? 1 : 0), 0);
+      const unansweredCount = total - answeredCount;
+      const flaggedCount = qh.items.reduce((acc, _, i) => acc + (qh.flagged[i] ? 1 : 0), 0);
+
+      sessionHtml = `
         <div class="ir-panel">
-          <h3 style="margin:0 0 10px;">Pembahasan Lengkap (${total} soal)</h3>
-          <div class="ir-review-list">${reviewHtml}</div>
+          <div class="ir-drill-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="ir-badge ir-badge-accent">SOAL ${qh.index + 1} / ${total}</span>
+              <span class="ir-badge">Bab ${String(item.babNum || 0).padStart(2, "0")}</span>
+              ${getQuizSourceBadgeHtml(item)}
+              <span class="ir-badge">Terjawab: ${answeredCount}/${total}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${qh.timerMin > 0 ? `<span class="ir-sim-timer ${qh.remainingSec <= 60 ? "is-urgent" : ""}" id="irSimTimerBadge">⏱️ ${formatCountdown(qh.remainingSec)}</span>` : `<span class="ir-badge">Tanpa Timer</span>`}
+              ${item.sourceKind !== "audio-choice" && item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(item.audio)}" data-idle-label="🔊 Dengar Skenario">🔊 Dengar Skenario</button>` : ""}
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            ${renderQuizHubPromptHtml(item, false)}
+          </div>
+
+          <div class="ir-cando-options" role="group" aria-label="Pilihan jawaban simulasi">
+            ${item.options.map((opt, oi) => {
+              const cls = picked === oi ? "ir-quiz-opt is-selected" : "ir-quiz-opt";
+              const rText = (item.optionRomajis && item.optionRomajis[oi]) || "";
+              return `
+                <button type="button" class="${cls}" data-sim-opt="${oi}">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0;">
+                    <span style="line-height:1.65;">${formatJp(opt)}</span>
+                    ${store.showRomaji && rText ? `<span style="font-size:11.5px;color:var(--ir-accent-strong);font-style:italic;">${esc(rText)}</span>` : ""}
+                  </span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+
+          <div class="ir-sim-actions-row">
+            <button type="button" class="ir-btn ${isFlagged ? "ir-btn-warn" : "ir-btn-ghost"}" id="btnSimFlag" aria-pressed="${isFlagged ? "true" : "false"}">${isFlagged ? "🚩 Ragu-ragu (Aktif)" : "🚩 Tandai Ragu-ragu"}</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="ir-btn" id="btnSimPrev" ${qh.index <= 0 ? "disabled" : ""}>← Sebelumnya</button>
+              <button type="button" class="ir-btn ir-btn-primary" id="btnSimNext" ${qh.index >= total - 1 ? "disabled" : ""}>Berikutnya →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ir-panel ir-sim-nav-panel">
+          <div class="ir-panel-head-row">
+            <h3 style="margin:0;font-size:14px;">Navigator Nomor Soal</h3>
+            <div class="ir-sim-legend">
+              <span class="ir-sim-leg"><span class="ir-sim-dot is-answered"></span>Terjawab (${answeredCount})</span>
+              <span class="ir-sim-leg"><span class="ir-sim-dot"></span>Belum (${unansweredCount})</span>
+              <span class="ir-sim-leg"><span class="ir-sim-dot is-flagged"></span>Ragu (${flaggedCount})</span>
+            </div>
+          </div>
+          <div class="ir-sim-nav-grid" role="group" aria-label="Lompat ke nomor soal">
+            ${qh.items.map((_, i) => {
+              const cls = [
+                "ir-sim-num",
+                i === qh.index ? "is-current" : "",
+                Object.prototype.hasOwnProperty.call(qh.answers, i) ? "is-answered" : "",
+                qh.flagged[i] ? "is-flagged" : ""
+              ].filter(Boolean).join(" ");
+              return `<button type="button" class="${cls}" data-sim-jump="${i}" aria-label="Soal ${i + 1}${qh.flagged[i] ? ", ditandai ragu-ragu" : ""}">${i + 1}${qh.flagged[i] ? "🚩" : ""}</button>`;
+            }).join("")}
+          </div>
+          <div class="ir-sim-finish-zone">
+            <span style="font-size:12px;color:var(--ir-ink-muted);">Periksa kembali soal yang ditandai sebelum menyelesaikan ujian.</span>
+            <button type="button" class="ir-btn ir-btn-danger" id="btnSimOpenFinish">Selesai &amp; Nilai Ujian</button>
+          </div>
         </div>
       `;
+
+      if (qh.confirmFinishOpen) {
+        modalHtml = `
+          <div class="ir-modal-backdrop" id="irSimModalBackdrop">
+            <div class="ir-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="irSimModalTitle">
+              <h3 id="irSimModalTitle" style="margin:0 0 6px;">Konfirmasi Selesai Ujian</h3>
+              <p style="margin:0 0 12px;font-size:13px;color:var(--ir-ink-muted);">Setelah diselesaikan, jawaban tidak dapat diubah dan pembahasan lengkap akan ditampilkan.</p>
+              <div class="ir-sim-modal-stats">
+                <div class="ir-sim-modal-stat is-ok"><strong>${answeredCount}</strong><span>Terjawab</span></div>
+                <div class="ir-sim-modal-stat ${unansweredCount > 0 ? "is-warn" : ""}"><strong>${unansweredCount}</strong><span>Belum Dijawab</span></div>
+                <div class="ir-sim-modal-stat ${flaggedCount > 0 ? "is-warn" : ""}"><strong>${flaggedCount}</strong><span>Ragu-ragu</span></div>
+              </div>
+              <div class="ir-sim-modal-actions">
+                <button type="button" class="ir-btn" id="btnSimModalCancel">Lanjut Kerjakan</button>
+                <button type="button" class="ir-btn ir-btn-primary" id="btnSimModalConfirm">Ya, Selesaikan &amp; Nilai</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
     } else {
       const item = qh.items[qh.index];
       const total = qh.items.length;
@@ -4708,20 +5674,21 @@
           <div class="ir-drill-head">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="ir-badge ir-badge-accent">SOAL ${qh.index + 1} / ${total}</span>
-              <span class="ir-badge">Bab ${String(item.babNum).padStart(2, "0")}</span>
-              <span class="ir-badge">${esc(activeMode.label)}</span>
+              <span class="ir-badge">Bab ${String(item.babNum || 0).padStart(2, "0")}</span>
+              ${getQuizSourceBadgeHtml(item)}
+              <span class="ir-badge">${esc(sessionLabel)}</span>
               ${store.streak > 0 ? `<span class="ir-badge ir-badge-warn">🔥 ${store.streak}</span>` : ""}
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="ir-badge ir-badge-ok">Benar: ${correctCount}/${answeredCount}</span>
-              ${item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(item.audio)}" data-idle-label="🔊 Dengar Skenario">🔊 Dengar Skenario</button>` : ""}
+              ${item.sourceKind !== "audio-choice" && item.audio ? `<button type="button" class="ir-btn-audio" data-speak="${esc(item.audio)}" data-idle-label="🔊 Dengar Skenario">🔊 Dengar Skenario</button>` : ""}
             </div>
           </div>
           <div class="ir-progress-track" style="margin:10px 0 16px;" aria-hidden="true">
             <div class="ir-progress-fill" style="width:${pctBar}%"></div>
           </div>
 
-          <div style="font-size:15.5px;font-weight:700;line-height:1.75;margin-bottom:8px;">${formatJp(item.prompt)}</div>
+          ${renderQuizHubPromptHtml(item, qh.picked !== null)}
 
           ${item.options.map((opt, oi) => {
             let cls = "ir-quiz-opt";
@@ -4762,23 +5729,107 @@
       </div>
 
       <section class="ir-detail-hero">
-        <p class="ir-eyebrow">EVALUASI GABUNGAN · SKENARIO NYATA</p>
+        <p class="ir-eyebrow">EVALUASI GABUNGAN · SKENARIO &amp; SIMULASI UJIAN AKHIR</p>
         <h1 class="ir-detail-jp" style="font-size:clamp(20px,3vw,25px);">🎯 Kuis Skenario Gabungan</h1>
         <p class="ir-hero-lead" style="margin:4px 0 0;">
-          Uji respons percakapan nyata lintas bab per gelombang atau fokus ulang pada <strong>Bank Salah</strong>. Semua opsi ABCD diacak otomatis.
+          Pilih <strong>Preset Cepat</strong> atau rakit sendiri <strong>Kuis Kustom / Simulasi Ujian Akhir</strong> (bebas pilih bab, sumber soal Can-Do + Skenario, timer opsional, &amp; tanda ragu-ragu).
         </p>
       </section>
 
-      ${modeGridHtml}
+      ${inSession && !qh.done ? "" : modeTabsHtml}
+      ${!inSession ? (viewTab === "presets" ? modeGridHtml : renderQuizHubConfigHtml()) : ""}
       ${sessionHtml}
+      ${modalHtml}
     `;
+
+    startQuizHubTimerIfNeeded();
+
+    root.querySelectorAll("[data-hub-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const nextTab = btn.dataset.hubTab === "custom" ? "custom" : "presets";
+        if (ui.quizHubConfig.viewTab === nextTab && !inSession) return;
+        stopSpeech();
+        clearQuizHubTimer();
+        ui.quizHubConfig.viewTab = nextTab;
+        ui.quizHub.modeKey = null;
+        ui.quizHub.items = [];
+        ui.quizHub.done = false;
+        ui.quizHub.confirmFinishOpen = false;
+        renderQuizHubView();
+      });
+    });
 
     root.querySelectorAll("[data-hub-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
+        stopSpeech();
         startQuizHubMode(btn.dataset.hubMode);
         renderQuizHubView();
       });
     });
+
+    root.querySelectorAll("[data-cfg-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = btn.dataset.cfgPreset;
+        if (p === "all") cfg.selectedBabs = Array.from({ length: 18 }, (_, i) => i + 1);
+        else if (p === "w1") cfg.selectedBabs = [1, 2, 3, 4, 5, 6];
+        else if (p === "w2") cfg.selectedBabs = [7, 8, 9, 10, 11, 12];
+        else if (p === "w3") cfg.selectedBabs = [13, 14, 15, 16, 17, 18];
+        else if (p === "clear") cfg.selectedBabs = [];
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-cfg-bab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const num = Number(btn.dataset.cfgBab);
+        if (!Number.isInteger(num)) return;
+        const set = new Set(cfg.selectedBabs);
+        if (set.has(num)) set.delete(num);
+        else set.add(num);
+        cfg.selectedBabs = Array.from(set).sort((a, b) => a - b);
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-cfg-source]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const src = btn.dataset.cfgSource;
+        cfg.source = ["scenario", "cando-choice", "mixed", "wrong"].includes(src) ? src : "mixed";
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-cfg-limit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const raw = btn.dataset.cfgLimit;
+        cfg.limit = raw === "all" ? "all" : Number(raw) || 20;
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-cfg-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cfg.mode = btn.dataset.cfgMode === "sim" ? "sim" : "relax";
+        renderQuizHubView();
+      });
+    });
+
+    root.querySelectorAll("[data-cfg-timer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        cfg.timerMin = Number(btn.dataset.cfgTimer) || 0;
+        renderQuizHubView();
+      });
+    });
+
+    const startCustomBtn = document.getElementById("btnStartCustomQuiz");
+    if (startCustomBtn) {
+      startCustomBtn.addEventListener("click", () => {
+        stopSpeech();
+        startCustomQuizSession();
+        renderQuizHubView();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
 
     root.querySelectorAll("[data-hub-opt]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -4788,7 +5839,7 @@
         const picked = Number(btn.dataset.hubOpt);
         const correct = picked === item.answer;
         ui.quizHub.picked = picked;
-        ui.quizHub.results.push({ item, picked, correct });
+        ui.quizHub.results.push({ item, picked, correct, flagged: false, unanswered: false });
         recordAttempt(store, "quiz", item.itemId, correct);
         saveStore();
         renderQuizHubView();
@@ -4806,7 +5857,7 @@
           if (ui.quizHub.modeKey) {
             recordSessionHistory(store, {
               kind: "quiz-hub",
-              label: activeMode ? activeMode.label : ui.quizHub.modeKey,
+              label: sessionLabel,
               correct,
               total,
               pct
@@ -4816,6 +5867,7 @@
             ui.quizHub.unlocked = Array.isArray(unlocked) ? unlocked : [];
             saveStore();
           }
+          ui.quizHub.reviewFilter = "all";
           ui.quizHub.done = true;
         } else {
           ui.quizHub.index += 1;
@@ -4826,12 +5878,112 @@
       });
     }
 
+    root.querySelectorAll("[data-sim-opt]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = Number(btn.dataset.simOpt);
+        if (!Number.isInteger(picked)) return;
+        ui.quizHub.answers[ui.quizHub.index] = picked;
+        renderQuizHubView();
+      });
+    });
+
+    const simFlagBtn = document.getElementById("btnSimFlag");
+    if (simFlagBtn) {
+      simFlagBtn.addEventListener("click", () => {
+        const i = ui.quizHub.index;
+        ui.quizHub.flagged[i] = !ui.quizHub.flagged[i];
+        renderQuizHubView();
+      });
+    }
+
+    const simPrevBtn = document.getElementById("btnSimPrev");
+    if (simPrevBtn) {
+      simPrevBtn.addEventListener("click", () => {
+        if (ui.quizHub.index > 0) {
+          stopSpeech();
+          ui.quizHub.index -= 1;
+          renderQuizHubView();
+        }
+      });
+    }
+
+    const simNextBtn = document.getElementById("btnSimNext");
+    if (simNextBtn) {
+      simNextBtn.addEventListener("click", () => {
+        if (ui.quizHub.index < ui.quizHub.items.length - 1) {
+          stopSpeech();
+          ui.quizHub.index += 1;
+          renderQuizHubView();
+        }
+      });
+    }
+
+    root.querySelectorAll("[data-sim-jump]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.dataset.simJump);
+        if (Number.isInteger(target) && target >= 0 && target < ui.quizHub.items.length) {
+          stopSpeech();
+          ui.quizHub.index = target;
+          renderQuizHubView();
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      });
+    });
+
+    const openFinishBtn = document.getElementById("btnSimOpenFinish");
+    if (openFinishBtn) {
+      openFinishBtn.addEventListener("click", () => {
+        ui.quizHub.confirmFinishOpen = true;
+        renderQuizHubView();
+      });
+    }
+
+    const modalBackdrop = document.getElementById("irSimModalBackdrop");
+    if (modalBackdrop) {
+      modalBackdrop.addEventListener("click", (ev) => {
+        if (ev.target === modalBackdrop) {
+          ui.quizHub.confirmFinishOpen = false;
+          renderQuizHubView();
+        }
+      });
+    }
+
+    const modalCancelBtn = document.getElementById("btnSimModalCancel");
+    if (modalCancelBtn) {
+      try { modalCancelBtn.focus(); } catch {}
+      modalCancelBtn.addEventListener("click", () => {
+        ui.quizHub.confirmFinishOpen = false;
+        renderQuizHubView();
+      });
+    }
+
+    const modalConfirmBtn = document.getElementById("btnSimModalConfirm");
+    if (modalConfirmBtn) {
+      modalConfirmBtn.addEventListener("click", () => {
+        stopSpeech();
+        finalizeQuizHubSimSession();
+        renderQuizHubView();
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+    }
+
+    root.querySelectorAll("[data-hub-review-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.hubReviewFilter;
+        ui.quizHub.reviewFilter = f === "wrong" || f === "flagged" ? f : "all";
+        renderQuizHubView();
+      });
+    });
+
     const retryBtn = document.getElementById("btnHubRetry");
     if (retryBtn && ui.quizHub.modeKey) {
       retryBtn.addEventListener("click", () => {
         stopSpeech();
-        startQuizHubMode(ui.quizHub.modeKey);
+        clearQuizHubTimer();
+        if (ui.quizHub.sessionKind === "custom") startCustomQuizSession();
+        else startQuizHubMode(ui.quizHub.modeKey);
         renderQuizHubView();
+        window.scrollTo({ top: 0, behavior: "auto" });
       });
     }
 
@@ -4839,11 +5991,13 @@
     if (clearBtn) {
       clearBtn.addEventListener("click", () => {
         stopSpeech();
+        clearQuizHubTimer();
         ui.quizHub.modeKey = null;
         ui.quizHub.items = [];
         ui.quizHub.done = false;
         ui.quizHub.picked = null;
         ui.quizHub.results = [];
+        ui.quizHub.confirmFinishOpen = false;
         renderQuizHubView();
       });
     }
@@ -5639,10 +6793,12 @@
       resetConfirmBtn.addEventListener("click", () => {
         store = normalizeStore({});
         ui.quizState = {};
+        clearQuizHubTimer();
         ui.drill.items = [];
         ui.drill.done = false;
         ui.quizHub.items = [];
         ui.quizHub.done = false;
+        ui.quizHub.confirmFinishOpen = false;
         ui.flashcards.deck = [];
         ui.flashcards.gridFlipped = {};
         ui.vocab.search = "";
@@ -5711,6 +6867,7 @@
 
   function applyHashRoute() {
     stopSpeech();
+    clearQuizHubTimer();
     const raw = String(window.location.hash || "").replace(/^#/, "");
     ui.candoResetArmNo = "";
     ui.candoResetArmLesson = 0;
@@ -5892,6 +7049,12 @@
     }
 
     window.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && ui.view === "quiz-hub" && ui.quizHub.confirmFinishOpen) {
+        ev.preventDefault();
+        ui.quizHub.confirmFinishOpen = false;
+        renderQuizHubView();
+        return;
+      }
       if (ui.view !== "flashcards" || ui.flashcards.viewMode !== "card") return;
       const tag = ev.target && ev.target.tagName ? ev.target.tagName.toUpperCase() : "";
       if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;

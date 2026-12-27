@@ -2348,3 +2348,137 @@ html[data-theme="dark"] .m-quick-pill-irodori {
   background: var(--color-surface);
   color: var(--color-ink-muted);
 }
+
+/* ===== MOBILE GLOBAL SEARCH KOTOBA ===== */
+.m-global-search-panel {
+  margin: 8px 12px 0;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m-global-search-panel[hidden] {
+  display: none;
+}
+.m-gkb-panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.m-gkb-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.m-gkb-input-wrap .m-search {
+  width: 100%;
+  padding-right: 34px;
+}
+.m-gkb-clear {
+  position: absolute;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(127, 127, 127, 0.18);
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1;
+}
+.m-chip-irodori.is-active {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.18);
+}
+.m-search-tool-row {
+  margin-top: 6px;
+}
+.m-gkb-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.m-gkb-group-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+.m-gkb-card {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.m-gkb-card.is-irodori {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+.m-gkb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.m-gkb-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.m-gkb-minna {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--color-accent, #2563eb);
+}
+.m-gkb-irodori {
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+}
+[data-theme="dark"] .m-gkb-irodori {
+  color: #fbbf24;
+}
+.m-gkb-jp {
+  font-family: var(--font-jp, "Noto Sans JP", sans-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+.m-gkb-romaji {
+  font-size: 11.5px;
+  color: var(--color-ink-muted);
+}
+.m-gkb-arti {
+  font-size: 13px;
+}
+.m-gkb-link {
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent, #2563eb);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.m-gkb-status {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.m-gkb-status.is-err {
+  color: #dc2626;
+}
+.m-book-row.is-search-highlight,
+.m-multi-card.is-search-highlight {
+  outline: 2.5px solid var(--color-accent, #2563eb);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}

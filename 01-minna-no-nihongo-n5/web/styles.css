@@ -3867,3 +3867,198 @@ tr.is-ed1-row td {
   color: var(--color-ink-muted);
   cursor: pointer;
 }
+
+/* ===== GLOBAL SEARCH KOTOBA ===== */
+.global-kotoba-box {
+  margin: 18px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+}
+.global-kotoba-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.global-kotoba-head strong {
+  display: block;
+  font-size: 15px;
+}
+.global-kotoba-sub {
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+.global-kotoba-sources,
+.global-kotoba-dirs,
+.kotoba-search-dirs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.global-kotoba-controls,
+.kotoba-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.kotoba-search-row {
+  width: 100%;
+}
+.global-kotoba-input-wrap {
+  position: relative;
+  flex: 1 1 240px;
+  display: flex;
+  align-items: center;
+}
+.global-kotoba-input-wrap .kotoba-search-input {
+  width: 100%;
+  padding-right: 34px;
+}
+.global-kotoba-clear {
+  position: absolute;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface-muted, rgba(127, 127, 127, 0.16));
+  color: var(--color-ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.chip-irodori.is-active {
+  border-color: #d97706;
+  background: rgba(217, 119, 6, 0.16);
+  color: var(--color-ink);
+}
+.global-kotoba-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.global-kotoba-status.is-error {
+  color: #dc2626;
+}
+.global-kotoba-group {
+  margin-top: 14px;
+}
+.global-kotoba-group-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.global-kotoba-empty {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--color-border-strong);
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+.global-kotoba-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+.global-kotoba-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+.global-kotoba-item.is-irodori {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+.global-kotoba-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.global-kotoba-item-top .tts-btn {
+  margin-left: auto;
+}
+.gkb-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.gkb-badge-minna {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--color-accent, #2563eb);
+}
+.gkb-badge-irodori {
+  background: rgba(217, 119, 6, 0.16);
+  color: #b45309;
+}
+[data-theme="dark"] .gkb-badge-irodori {
+  color: #fbbf24;
+}
+.gkb-kind {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-ink-muted);
+}
+.global-kotoba-jp {
+  font-family: var(--font-jp, "Noto Sans JP", sans-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.global-kotoba-kanji {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+.global-kotoba-romaji {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+.global-kotoba-arti {
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.global-kotoba-link {
+  margin-top: auto;
+  padding-top: 6px;
+  border: 0;
+  background: none;
+  color: var(--color-accent, #2563eb);
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.global-kotoba-link:hover {
+  text-decoration: underline;
+}
+.global-kotoba-more-wrap {
+  margin-top: 12px;
+  text-align: center;
+}
+.kotoba-multi-card.is-search-highlight {
+  outline: 2.5px solid var(--color-accent, #2563eb);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}

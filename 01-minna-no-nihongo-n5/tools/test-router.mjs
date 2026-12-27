@@ -5,7 +5,7 @@
  *   node tools/test-router.mjs
  *
  * Yang diuji hanya perilaku murni: parse, build, canonical, same.
- * Pemetaan rute <-> state aplikasi ada di web/app.js & web/mobile/mobile.js
+ * Pemetaan rute <-> state aplikasi ada di web/app.js (+ web/views/*.js) & web/mobile/mobile.js
  * dan diuji manual di browser (lihat .scratch/n5/url-routing-hash/spec.md).
  */
 import assert from "node:assert/strict";

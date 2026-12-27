@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { readDesktopSrc } from "./lib/read-desktop-src.mjs";
 
 const rootDir = fileURLToPath(new URL("..", import.meta.url));
 const webDir = path.join(rootDir, "web");
@@ -197,12 +198,12 @@ check("Irodori grader Auto-Kana Live + Kana murni lulus 59/59 Uji Can-do & 149/1
       assert.equal(isCandoOk("ぜんぜんちがうこたえ", it), false, `Uji Can-do meloloskan jawaban salah: ${it.id}`);
     }
   }
-  assert.equal(typeCount, 59);
+  assert.equal(typeCount, 158);
 });
 
 check("Pemeriksaan source statis: SW Irodori, no card.html, Auto-Kana toggle, reset #/flashcards, guard h.kind & Mobile profile", () => {
   const iro = fs.readFileSync(path.join(webDir, "irodori/irodori.js"), "utf8");
-  const app = fs.readFileSync(path.join(webDir, "app.js"), "utf8");
+  const app = readDesktopSrc();
   const mob = fs.readFileSync(path.join(webDir, "mobile/mobile.js"), "utf8");
   assert.match(iro, /navigator\.serviceWorker\.register\(`\.\.\/sw\.js\?v=/);
   assert.doesNotMatch(iro, /card\.html/);

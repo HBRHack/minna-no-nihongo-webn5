@@ -1092,5 +1092,192 @@ window.MNN_REFERENCES = [
       { id: "rkon_9", type: "mcq", badge: "KS · な Berujung -i", prompt: "Bentuk negatif yang benar untuk 「ゆうめい (terkenal)」 adalah...", promptRomaji: "yuumei (sifat な)", sub: "Jangan terkecoh bunyi -ei!", options: [{ jp: "ゆうめくないです", romaji: "yuumekunai desu" }, { jp: "ゆうめいじゃありません", romaji: "yuumei ja arimasen" }, { jp: "ゆうめいくないです", romaji: "yuumeikunai desu" }, { jp: "ゆうめいなありません", romaji: "yuumei na arimasen" }], answer: 1, explain: "BENAR: ゆうめいじゃありません (karena ゆうめい adalah kata sifat な)." },
       { id: "rkon_10", type: "mcq", badge: "Partikel · Bertemu", prompt: "「えきで ともだち （　） あいます。」 (Bertemu teman di stasiun).", promptRomaji: "tomodachi (?) aimasu", sub: "Target bertemu memakai に!", options: [{ jp: "に", romaji: "ni" }, { jp: "を", romaji: "o" }, { jp: "で", romaji: "de" }, { jp: "から", romaji: "kara" }], answer: 0, explain: "BENAR: ともだちに あいます (target bertemu memakai に)." }
     ]
+  },
+  {
+    id: "pronomina_kosoado",
+    icon: "👉",
+    title: "Kata Ganti Orang & Kata Tunjuk こそあど (代名詞・指示語)",
+    refSource: "Ref. Minna no Nihongo I · Bab 1, 2, 3, 16 & Etika Sapaan",
+    summary: "Mengapa menerjemahkan 'kamu' mentah-mentah ke あなた (anata) sering terdengar kaku atau tidak sopan di Jepang? Dan mengapa bahasa Jepang membagi jarak tunjuk menjadi 3 zona (こ ko, そ so, あ a), bukan 2 (ini/itu)? Modul ini merangkum aku, kamu, dia, kami/kita, mereka, serta sistem こそあど (kosoado) secara manusiawi agar kalimatmu langsung terdengar alami.",
+    tip: "Analogi 3 zona jarak: こ (ko) = gelembung pembicara ('ini', dekat aku) · そ (so) = gelembung lawan bicara ('itu', dekat kamu) · あ (a) = jauh dari aku dan kamu ('itu jauh di sana') · ど (do) = tanda tanya ('mana'). Aturan emas: hindari あなた (anata) ke atasan/guru/orang asing — ganti dengan [Nama]+さん (san) atau jabatan! Waspadai juga かれ (kare) / かのじょ (kanojo) karena dalam obrolan sering berarti 'pacar'.",
+    groups: [
+      {
+        name: "1. Kata Ganti Orang — Aku & Kamu (わたし・ぼく・おれ・あなた・きみ・なまえ+さん)",
+        items: [
+          { jp: "わたし", kanji: "私", romaji: "watashi", arti: "aku / saya — netral & sopan, aman untuk pria/wanita di semua situasi (kantor, kelas, orang baru)" },
+          { jp: "ぼく", kanji: "僕", romaji: "boku", arti: "aku — dipakai pria dalam situasi kasual-sopan (ke teman, adik kelas, atau obrolan santai)" },
+          { jp: "おれ", kanji: "俺", romaji: "ore", arti: "gue / aku — dipakai pria sangat kasual atau kasar (hanya teman sangat akrab; hindari di kantor & ke senior)" },
+          { jp: "あなた", kanji: "—", romaji: "anata", arti: "kamu / Anda — PERINGATAN: hindari ke atasan, guru, atau orang asing karena terasa menjaga jarak/tidak sopan; lazim dipakai istri ke suami atau pada iklan/formulir" },
+          { jp: "きみ", kanji: "君", romaji: "kimi", arti: "kamu — dipakai atasan/orang lebih tua ke bawahan atau antar teman akrab (jangan dipakai ke senior/guru)" },
+          { jp: "たなかさん", kanji: "田中さん", romaji: "Tanaka-san", arti: "contoh pengganti alami 'kamu' — di Jepang panggil [Nama]+さん (san) atau jabatan seperti せんせい (sensei, guru) / てんちょう (tenchou, manajer toko)" }
+        ]
+      },
+      {
+        name: "2. Kata Ganti Orang — Dia, Kami/Kita & Mereka (かれ・かのじょ・あのひと・わたしたち・かれら・みなさん)",
+        items: [
+          { jp: "かれ", kanji: "彼", romaji: "kare", arti: "dia (laki-laki) — JEBAKAN: dalam percakapan sering berarti 'pacar laki-laki'; lebih aman sebut [Nama]+さん atau あのひと (ano hito)" },
+          { jp: "かのじょ", kanji: "彼女", romaji: "kanojo", arti: "dia (perempuan) — JEBAKAN: dalam percakapan sering berarti 'pacar perempuan'; gunakan [Nama]+さん atau あのひと (ano hito)" },
+          { jp: "あのひと", kanji: "あの人", romaji: "ano hito", arti: "dia / orang itu — alternatif netral & aman; bentuk lebih sopan: あのかた (ano kata, beliau)" },
+          { jp: "わたしたち", kanji: "私たち", romaji: "watashitachi", arti: "kami / kita — bahasa Jepang tidak memisahkan inklusif vs eksklusif, ditentukan dari konteks" },
+          { jp: "ぼくら", kanji: "僕ら", romaji: "bokura", arti: "kami / kita (pria, kasual) — versi akrab dari わたしたち (watashitachi)" },
+          { jp: "かれら", kanji: "彼ら", romaji: "karera", arti: "mereka — bernuansa buku/tulisan; dalam lisan sehari-hari lebih alami pakai あのひとたち (ano hitotachi)" },
+          { jp: "みなさん", kanji: "皆さん", romaji: "minasan", arti: "kalian / hadirin sekalian (sopan) — versi akrab/kasual: みんな (minna, semua)" }
+        ]
+      },
+      {
+        name: "3. Kata Tunjuk こそあど — Benda Mandiri (これ・それ・あれ・どれ)",
+        items: [
+          { jp: "これ", kanji: "—", romaji: "kore", arti: "ini (benda dekat pembicara / zona こ) — berdiri sendiri, TIDAK langsung diikuti kata benda" },
+          { jp: "それ", kanji: "—", romaji: "sore", arti: "itu (benda dekat lawan bicara / zona そ) — berdiri sendiri, dipakai saat benda ada di tangan/dekat lawan bicara" },
+          { jp: "あれ", kanji: "—", romaji: "are", arti: "itu jauh di sana (jauh dari pembicara & lawan bicara / zona あ) — berdiri sendiri" },
+          { jp: "どれ", kanji: "—", romaji: "dore", arti: "yang mana (untuk 3 pilihan atau lebih / zona ど) — berdiri sendiri" }
+        ]
+      },
+      {
+        name: "4. Kata Tunjuk こそあど — Penunjuk + Kata Benda (この・その・あの・どの)",
+        items: [
+          { jp: "このほん", kanji: "この本", romaji: "kono hon", arti: "buku ini — pola この (kono) + kata benda, untuk benda dekat pembicara" },
+          { jp: "そのかばん", kanji: "—", romaji: "sono kaban", arti: "tas itu (dekat kamu) — pola その (sono) + kata benda, untuk benda dekat lawan bicara" },
+          { jp: "あのたてもの", kanji: "あの建物", romaji: "ano tatemono", arti: "gedung itu (jauh di sana) — pola あの (ano) + kata benda, jauh dari keduanya" },
+          { jp: "どのペン", kanji: "—", romaji: "dono pen", arti: "pulpen yang mana — pola どの (dono) + kata benda, untuk bertanya 3 pilihan atau lebih" }
+        ]
+      },
+      {
+        name: "5. Kata Tunjuk こそあど — Tempat, Arah Sopan & Jenis (ここ・こちら・こんな)",
+        items: [
+          { jp: "ここ", kanji: "—", romaji: "koko", arti: "di sini (zona こ) — pasangan lengkap: そこ (soko, di situ dekatmu) · あそこ (asoko, di sana jauh) · どこ (doko, di mana)" },
+          { jp: "そこ", kanji: "—", romaji: "soko", arti: "di situ (zona そ, dekat lawan bicara)" },
+          { jp: "あそこ", kanji: "—", romaji: "asoko", arti: "di sana jauh (zona あ, jauh dari pembicara & lawan bicara)" },
+          { jp: "どこ", kanji: "—", romaji: "doko", arti: "di mana (zona ど, kata tanya tempat)" },
+          { jp: "こちら", kanji: "—", romaji: "kochira", arti: "sebelah sini / orang ini (sopan) — pasangan: そちら (sochira) · あちら (achira) · どちら (dochira, sebelah mana / mana dari 2 pilihan)" },
+          { jp: "どちら", kanji: "—", romaji: "dochira", arti: "yang mana (dari 2 pilihan) / sebelah mana (sopan) — beda dengan どれ (dore) yang untuk 3 pilihan atau lebih" },
+          { jp: "こんな", kanji: "—", romaji: "konna", arti: "yang seperti ini (+ kata benda) — pasangan: そんな (sonna, seperti itu) · あんな (anna, seperti itu jauh) · どんな (donna, yang seperti apa)" },
+          { jp: "どんな", kanji: "—", romaji: "donna", arti: "yang seperti apa (+ kata benda) — contoh: どんな たべものが すきですか (donna tabemono ga suki desu ka)" }
+        ]
+      },
+      {
+        name: "6. Kontras & Batas Salah (Bandingkan yang Benar vs yang Salah)",
+        items: [
+          { jp: "このほんです", kanji: "この本です", romaji: "kono hon desu", arti: "BENAR: 'ini buku ini' (この + kata benda) · SALAH: これ ほん です (kore hon desu) karena これ tidak boleh langsung menempel ke kata benda" },
+          { jp: "せんせいのおなまえはなんですか", kanji: "先生のお名前は何ですか", romaji: "sensei no onamae wa nan desu ka", arti: "BENAR: bertanya ke guru memakai jabatan · SALAH: あなたの なまえは なんですか (anata no namae wa...) terdengar tidak sopan" },
+          { jp: "あのひとはたなかさんです", kanji: "あの人は田中さんです", romaji: "ano hito wa Tanaka-san desu", arti: "BENAR: memperkenalkan rekan secara netral · WASPADA: かれ/かのじょ (kare/kanojo) sering disalahartikan sebagai pacar" },
+          { jp: "どちらのほうがすきですか", kanji: "どちらの方が好きですか", romaji: "dochira no hou ga suki desu ka", arti: "BENAR: memilih di antara 2 opsi (misal kopi atau teh) · SALAH: どれの ほうが... (dore dipakai untuk 3 pilihan atau lebih)" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rpro_1", type: "mcq", badge: "Sapaan · Etika", prompt: "Saat bertanya nama kepada guru atau atasan yang belum kita kenal baik, mana ungkapan yang paling sopan dan alami?", promptRomaji: "Hindari あなた (anata)!", sub: "Gunakan jabatan atau [Nama]+さん.", options: [{ jp: "あなたの なまえは なんですか", romaji: "anata no namae wa nan desu ka" }, { jp: "きみの なまえは なんですか", romaji: "kimi no namae wa nan desu ka" }, { jp: "せんせいの おなまえは なんですか", romaji: "sensei no onamae wa nan desu ka" }, { jp: "かれの なまえは なんですか", romaji: "kare no namae wa nan desu ka" }], answer: 2, explain: "BENAR: せんせいの おなまえは なんですか (sensei no onamae wa nan desu ka). Hindari あなた (anata) dan きみ (kimi) ke guru/atasan." },
+      { id: "rpro_2", type: "mcq", badge: "Aku · Register", prompt: "Manakah kata ganti 'aku' untuk pria yang masih terdengar kasual-sopan (bukan yang paling kasar)?", promptRomaji: "わたし vs ぼく vs おれ", sub: "おれ (ore) terlalu kasar untuk senior/kantor.", options: [{ jp: "おれ", romaji: "ore" }, { jp: "ぼく", romaji: "boku" }, { jp: "あなた", romaji: "anata" }, { jp: "かれら", romaji: "karera" }], answer: 1, explain: "BENAR: ぼく (boku) dipakai pria secara kasual-sopan. わたし (watashi) paling netral/formal, sedangkan おれ (ore) sangat kasual/kasar." },
+      { id: "rpro_3", type: "mcq", badge: "Dia · Jebakan", prompt: "Kalau kamu bilang 「かのじょは わたしと おなじ かいしゃです」 dalam obrolan santai, pendengar Jepang bisa mengira かのじょ berarti...", promptRomaji: "kanojo = dia perempuan / ?", sub: "Waspadai makna ganda かれ & かのじょ!", options: [{ jp: "bos / atasan", romaji: "joushi" }, { jp: "pacar perempuan", romaji: "kanojo (girlfriend)" }, { jp: "guru bahasa", romaji: "sensei" }, { jp: "tetangga rumah", romaji: "tonari no hito" }], answer: 1, explain: "BENAR: かのじょ (kanojo) juga berarti 'pacar perempuan', dan かれ (kare) berarti 'pacar laki-laki'. Gunakan [Nama]+さん atau あのひと (ano hito) agar aman." },
+      { id: "rpro_4", type: "mcq", badge: "Jamak · Kalian", prompt: "Ungkapan sopan untuk menyapa 'kalian / hadirin sekalian' di awal kelas atau rapat adalah...", promptRomaji: "kalian (sopan)", sub: "Bedakan bentuk sopan vs kasual.", options: [{ jp: "みなさん", romaji: "minasan" }, { jp: "わたしたち", romaji: "watashitachi" }, { jp: "ぼくら", romaji: "bokura" }, { jp: "かれら", romaji: "karera" }], answer: 0, explain: "BENAR: みなさん (minasan) = kalian/hadirin sekalian (sopan). Versi akrabnya adalah みんな (minna)." },
+      { id: "rpro_5", type: "mcq", badge: "こそあど · Jarak", prompt: "Benda yang kamu tunjuk sedang dipegang oleh lawan bicara (dekat dia, agak jauh darimu). Kata tunjuk mandiri yang tepat adalah...", promptRomaji: "Zona そ (so)", sub: "Benda dekat lawan bicara = ?", options: [{ jp: "これ", romaji: "kore" }, { jp: "それ", romaji: "sore" }, { jp: "あれ", romaji: "are" }, { jp: "どれ", romaji: "dore" }], answer: 1, explain: "BENAR: それ (sore) dipakai untuk benda di zona そ (dekat lawan bicara)." },
+      { id: "rpro_6", type: "mcq", badge: "こそあど · Kontras", prompt: "Pilih frasa bahasa Jepang yang BENAR untuk mengatakan 'buku ini':", promptRomaji: "これ vs この", sub: "Ingat: kata benda butuh この/その/あの/どの!", options: [{ jp: "これ ほん", romaji: "kore hon" }, { jp: "この ほん", romaji: "kono hon" }, { jp: "ここ ほん", romaji: "koko hon" }, { jp: "こんな ほん です", romaji: "konna hon desu" }], answer: 1, explain: "BENAR: この ほん (kono hon). これ (kore) berdiri sendiri dan tidak boleh langsung menempel ke kata benda." },
+      { id: "rpro_7", type: "mcq", badge: "こそあど · Tempat", prompt: "Kantin terletak jauh di ujung gedung (jauh dari pembicara maupun lawan bicara). Kata tempat yang tepat adalah...", promptRomaji: "Zona あ (a)", sub: "しょくどうは （　）です。", options: [{ jp: "ここ", romaji: "koko" }, { jp: "そこ", romaji: "soko" }, { jp: "あそこ", romaji: "asoko" }, { jp: "どこ", romaji: "doko" }], answer: 2, explain: "BENAR: あそこ (asoko) = di sana jauh (zona あ, jauh dari keduanya)." },
+      { id: "rpro_8", type: "mcq", badge: "こそあど · 2 Pilihan", prompt: "Memilih di antara DUA benda (kopi atau teh), kata tanya yang paling tepat adalah...", promptRomaji: "どちら vs どれ", sub: "2 pilihan vs 3 pilihan atau lebih.", options: [{ jp: "どれ", romaji: "dore" }, { jp: "どの", romaji: "dono" }, { jp: "どちら", romaji: "dochira" }, { jp: "どんな", romaji: "donna" }], answer: 2, explain: "BENAR: どちら (dochira) dipakai untuk 2 pilihan (contoh: どちらの ほうが すきですか). どれ (dore) untuk 3 pilihan atau lebih." },
+      { id: "rpro_9", type: "mcq", badge: "こそあど · Jenis", prompt: "「（　） おんがくが すきですか。」 (Kamu suka musik yang seperti apa?)", promptRomaji: "(?) ongaku ga suki desu ka", sub: "Menanyakan jenis / sifat suatu kata benda.", options: [{ jp: "どれ", romaji: "dore" }, { jp: "どこ", romaji: "doko" }, { jp: "どんな", romaji: "donna" }, { jp: "だれ", romaji: "dare" }], answer: 2, explain: "BENAR: どんな (donna) + kata benda berarti 'yang seperti apa'." },
+      { id: "rpro_10", type: "mcq", badge: "Kontras · Salah vs Benar", prompt: "Manakah kalimat yang BENAR untuk memperkenalkan rekan kerja baru secara sopan?", promptRomaji: "Pilih yang paling tepat & sopan", sub: "Perhatikan kesopanan こちら (kochira) & あのひと.", options: [{ jp: "これ たなかさんです", romaji: "kore Tanaka-san desu" }, { jp: "こちらは たなかさんです", romaji: "kochira wa Tanaka-san desu" }, { jp: "あなたの たなかさんです", romaji: "anata no Tanaka-san desu" }, { jp: "ここは たなかさんです", romaji: "koko wa Tanaka-san desu" }], answer: 1, explain: "BENAR: こちらは たなかさんです (kochira wa Tanaka-san desu). こちら (kochira) adalah bentuk sopan untuk memperkenalkan orang." }
+    ]
+  },
+  {
+    id: "konjungsi_n5",
+    icon: "🔗",
+    title: "Konjungsi & Kata Sambung Wajib N5 (接続詞・接続表現)",
+    refSource: "Ref. Minna no Nihongo I · Bab 1–25 + JapanesePod101 (6 Kategori)",
+    summary: "Mengapa kalimat N5 sering terasa patah-patah seperti robot tanpa kata sambung? Modul ini menyatukan pola sambung inti Minna no Nihongo I (Bab 1–25) dengan 6 kategori konjungsi dari JapanesePod101: Daftar Kata Benda, Tambah & Urut, Syarat, Sebab-Akibat, Kontras, Pilihan, hingga Transisi Percakapan — lengkap dengan label register [Inti N5], [Catatan Formal], [Catatan Transisi], dan [Catatan Kasual].",
+    tip: "Analogi 6 rambu lalu lintas kalimat: 1) Daftar = と (to) · や (ya) · 〜か〜 (~ka~) · 〜も (~mo) | 2) Lanjut/Urut = そして (soshite) · それから (sorekara) · それに (soreni) · また (mata) · 〜て (~te) · 〜てから (~tekara) | 3) Syarat = もし〜たら (moshi ~tara) · 〜と (~to) · 〜ても (~temo) | 4) Sebab-Akibat = 〜から (~kara) · だから/ですから (dakara/desukara) · それで (sorede) · 〜ので (~node) | 5) Putar Balik = でも (demo) · 〜が (~ga) · 〜けど (~kedo) · しかし (shikashi) · それでも (soredemo) | 6) Pilihan & Transisi = それとも (soretomo) · または (matawa) · ところで (tokorode) · それでは/じゃあ (soredewa/jaa) · たとえば (tatoeba) · つまり (tsumari). PERINGATAN: だって (datte) dan 〜たって (tatte) bersifat kasual — saat ujian N5 wajib pakai 〜から dan 〜ても!",
+    groups: [
+      {
+        name: "1. Penghubung Kata Benda & Daftar (と・や・など・〜か〜・〜も) [Inti N5]",
+        items: [
+          { jp: "パンとたまご", kanji: "パンと卵", romaji: "pan to tamago", arti: "[Inti N5 · Bab 4/10] と (to) = dan (daftar LENGKAP — hanya menyebutkan semua item yang ada)" },
+          { jp: "パンやたまごなど", kanji: "パンや卵など", romaji: "pan ya tamago nado", arti: "[Inti N5 · Bab 10] や〜など (ya ~ nado) = dan lain-lain (contoh SEBAGIAN dari banyak benda)" },
+          { jp: "コーヒーかこうちゃ", kanji: "コーヒーか紅茶", romaji: "koohii ka koucha", arti: "[Inti N5] 〜か〜 (~ka~) = atau (memilih satu di antara kata benda dalam 1 kalimat)" },
+          { jp: "わたしもにほんごをべんきょうします", kanji: "私も日本語を勉強します", romaji: "watashi mo nihongo o benkyou shimasu", arti: "[Inti N5 · Bab 1] 〜も (~mo) = juga / baik A maupun B (partikel penyama)" }
+        ]
+      },
+      {
+        name: "2. Menambah & Mengurutkan (そして・それから・それに・また・〜て・〜てから・〜まえに・〜あとで)",
+        items: [
+          { jp: "そして", kanji: "—", romaji: "soshite", arti: "[Inti N5] そして (soshite) = dan / lalu — menyambung dua informasi atau sifat setara di awal kalimat baru" },
+          { jp: "それから", kanji: "—", romaji: "sorekara", arti: "[Inti N5] それから (sorekara) = setelah itu / dan lagi — menyatakan urutan waktu atau menambah daftar baru" },
+          { jp: "それに", kanji: "—", romaji: "soreni", arti: "[Inti N5] それに (soreni) = selain itu / lagi pula — memperkuat alasan atau keunggulan yang searah" },
+          { jp: "また", kanji: "—", romaji: "mata", arti: "[Catatan Transisi] また (mata) = selain itu / juga (menambah poin setara). Catatan: sebagai adverbia berarti 'lagi'" },
+          { jp: "あさおきて、あさごはんをたべます", kanji: "朝起きて、朝ご飯を食べます", romaji: "asa okite, asagohan o tabemasu", arti: "[Inti N5 · Bab 16] 〜て (~te) = lalu / dan — menyambung aksi berurutan atau dua kata sifat dalam 1 kalimat" },
+          { jp: "てをあらってからたべます", kanji: "手を洗ってから食べます", romaji: "te o aratte kara tabemasu", arti: "[Inti N5 · Bab 16] 〜てから (~te kara) = setelah selesai melakukan A, baru melakukan B" },
+          { jp: "ねるまえにはをみがきます", kanji: "寝る前に歯を磨きます", romaji: "neru mae ni ha o migakimasu", arti: "[Inti N5 · Bab 18] 〜まえに (~mae ni) = sebelum melakukan... (kata kerja selalu bentuk kamus!)" },
+          { jp: "しごとのあとでのみにいきます", kanji: "仕事の後で飲みに行きます", romaji: "shigoto no ato de nomi ni ikimasu", arti: "[Inti N5 · Bab 19/20] 〜あとで (~ato de) = sesudah melakukan... (KB の あとで / KK bentuk-た + あとで)" }
+        ]
+      },
+      {
+        name: "3. Syarat & Pengandaian (もし〜たら・〜たら・〜と・〜ても) [Inti N5 Bab 23 & 25]",
+        items: [
+          { jp: "もしあめがふったら、いきません", kanji: "もし雨が降ったら、行きません", romaji: "moshi ame ga futtara, ikimasen", arti: "[Inti N5 · Bab 25] もし〜たら (moshi ~tara) = kalau / seandainya... paling serbaguna, boleh diikuti ajakan, keinginan, atau perintah" },
+          { jp: "いえにかえったら、でんわします", kanji: "家に帰ったら、電話します", romaji: "ie ni kaettara, denwa shimasu", arti: "[Inti N5 · Bab 25] 〜たら (~tara) = kalau sudah / nanti setelah... (syarat waktu pasti di masa depan)" },
+          { jp: "このボタンをおすと、おつりがでます", kanji: "このボタンを押すと、おつりが出ます", romaji: "kono botan o osu to, otsuri ga demasu", arti: "[Inti N5 · Bab 23] 〜と (~to) = kalau A terjadi, otomatis B (mesin, petunjuk jalan, hukum alam — dilarang diikuti ajakan!)" },
+          { jp: "あめがふってもいきます", kanji: "雨が降っても行きます", romaji: "ame ga futte mo ikimasu", arti: "[Inti N5 · Bab 25] 〜ても (~te mo) = meskipun / walaupun — bentuk baku wajib N5" }
+        ]
+      },
+      {
+        name: "4. Sebab & Akibat (〜から・だから・ですから・それで・〜ので)",
+        items: [
+          { jp: "じかんがありませんから、タクシーでいきます", kanji: "時間がありませんから、タクシーで行きます", romaji: "jikan ga arimasen kara, takushii de ikimasu", arti: "[Inti N5 · Bab 9] 〜から (~kara) = karena — menempel langsung di akhir klausa alasan" },
+          { jp: "だから", kanji: "—", romaji: "dakara", arti: "[Inti N5] だから (dakara) = oleh karena itu / jadi — membuka kalimat akibat (kasual-netral)" },
+          { jp: "ですから", kanji: "—", romaji: "desukara", arti: "[Inti N5] ですから (desukara) = oleh karena itu — bentuk sopan/formal dari だから, aman untuk kantor & kelas" },
+          { jp: "それで", kanji: "—", romaji: "sorede", arti: "[Catatan Transisi] それで (sorede) = karena itu / jadilah... — menyatakan akibat alami berurutan dari kejadian sebelumnya" },
+          { jp: "あめがふっているので、うちでやすみます", kanji: "雨が降っているので、家で休みます", romaji: "ame ga futte iru node, uchi de yasumimasu", arti: "[Catatan Transisi N5→N4] 〜ので (~node) = karena (lembut & objektif) — lebih halus daripada 〜から saat meminta izin atau alasan sopan" }
+        ]
+      },
+      {
+        name: "5. Pertentangan & Kontras (でも・〜が・〜けど・しかし・それでも)",
+        items: [
+          { jp: "でも", kanji: "—", romaji: "demo", arti: "[Inti N5] でも (demo) = tetapi / namun — berdiri sendiri di awal kalimat baru (percakapan harian)" },
+          { jp: "にほんのたべものはおいしいですが、たかいです", kanji: "日本の食べ物はおいしいですが、高いです", romaji: "nihon no tabemono wa oishii desu ga, takai desu", arti: "[Inti N5 · Bab 8] 〜が (~ga) = tetapi — menyambung 2 klausa di tengah 1 kalimat sopan" },
+          { jp: "おいしいけど、ちょっとたかいです", kanji: "おいしいけど、ちょっと高いです", romaji: "oishii kedo, chotto takai desu", arti: "[Catatan Percakapan] 〜けど / けれども (~kedo / keredomo) = tapi / walaupun — versi lisan lembut dari 〜が di tengah kalimat" },
+          { jp: "しかし", kanji: "—", romaji: "shikashi", arti: "[Catatan Formal] しかし (shikashi) = namun / akan tetapi — lebih formal & tegas daripada でも, sering muncul di tulisan & berita" },
+          { jp: "それでも", kanji: "—", romaji: "soredemo", arti: "[Catatan Transisi] それでも (soredemo) = meski begitu tetap saja... — kontras kuat di balik hambatan" }
+        ]
+      },
+      {
+        name: "6. Pilihan & Ragam Aksi (それとも・または・〜たり〜たりします)",
+        items: [
+          { jp: "コーヒーにしますか。それとも、おちゃにしますか", kanji: "コーヒーにしますか。それとも、お茶にしますか", romaji: "koohii ni shimasu ka. soretomo, ocha ni shimasu ka", arti: "[Inti N5] それとも (soretomo) = ataukah... — menghubungkan 2 pilihan dalam kalimat tanya" },
+          { jp: "でんしゃまたはバスでいきます", kanji: "電車またはバスで行きます", romaji: "densha matawa basu de ikimasu", arti: "[Catatan Formal] または (matawa) = atau — lazim di tulisan/formulir. Versi sangat formal: もしくは (moshikuwa) / あるいは (aruiwa)" },
+          { jp: "にちようびはそうじをしたり、せんたくをしたりします", kanji: "日曜日は掃除をしたり、洗濯をしたりします", romaji: "nichiyoubi wa souji o shitari, sentaku o shitari shimasu", arti: "[Inti N5 · Bab 19] 〜たり〜たりします (~tari ~tari shimasu) = melakukan A, B, dan lain-lain" }
+        ]
+      },
+      {
+        name: "7. Transisi Percakapan, Contoh, Ringkasan & Catatan Kasual (ところで・それでは・たとえば・つまり・だって・〜たって)",
+        items: [
+          { jp: "ところで、しゅうまつはなにかよていがありますか", kanji: "ところで、週末は何か予定がありますか", romaji: "tokorode, shuumatsu wa nanika yotei ga arimasu ka", arti: "[Inti N5] ところで (tokorode) = ngomong-ngomong / omong-omong — berpindah topik percakapan dengan halus" },
+          { jp: "それでは、はじめましょう", kanji: "それでは、始めましょう", romaji: "soredewa, hajimemashou", arti: "[Inti N5] それでは (soredewa) = kalau begitu / baiklah (sopan, rapat/kelas). Versi akrab: じゃあ (jaa)" },
+          { jp: "たとえば、すしやラーメンがすきです", kanji: "例えば、寿司やラーメンが好きです", romaji: "tatoeba, sushi ya raamen ga suki desu", arti: "[Inti N5] たとえば (tatoeba) = misalnya / contohnya — membuka contoh konkret" },
+          { jp: "つまり、あしたはやすみです", kanji: "つまり、明日は休みです", romaji: "tsumari, ashita wa yasumi desu", arti: "[Catatan Transisi] つまり (tsumari) = dengan kata lain / intinya — merangkum ucapan sebelumnya" },
+          { jp: "だって、じかんがなかったんだもん", kanji: "—", romaji: "datte, jikan ga nakatta n da mon", arti: "[Catatan Kasual] だって (datte) = 'soalnya / tapi kan...' (membela diri ke teman/keluarga). PERINGATAN: formal/ujian N5 wajib pakai 〜から / ですから" },
+          { jp: "いそいだってまにあわないよ", kanji: "急いだって間に合わないよ", romaji: "isoidatte maniawanai yo", arti: "[Catatan Kasual] 〜たって (~tatte) = versi kasual dari 〜ても (~temo, 'meskipun/kalaupun...'). PERINGATAN: formal/ujian N5 wajib pakai 〜ても" }
+        ]
+      },
+      {
+        name: "8. Kontras & Batas Salah Khusus N5 (Wajib Hafal untuk Ujian)",
+        items: [
+          { jp: "パンやたまごをかいました", kanji: "パンや卵を買いました", romaji: "pan ya tamago o kaimashita", arti: "BENAR: や (ya) untuk contoh sebagian · BEDA dengan と (to) yang berarti daftar lengkap cuma 2 benda itu saja" },
+          { jp: "たかいです。でも、おいしいです", kanji: "高いです。でも、おいしいです", romaji: "takai desu. demo, oishii desu", arti: "BENAR: でも (demo) & しかし (shikashi) membuka kalimat baru · BEDA dengan 〜が (~ga) & 〜けど (~kedo) di tengah 1 kalimat" },
+          { jp: "あめがふりました。ですから、いきません", kanji: "雨が降りました。ですから、行きません", romaji: "ame ga furimashita. desukara, ikimasen", arti: "BENAR: だから/ですから di awal kalimat akibat · BEDA dengan 〜から (~kara) yang menempel di akhir alasan" },
+          { jp: "もしじかんがあったら、いきましょう", kanji: "もし時間があったら、行きましょう", romaji: "moshi jikan ga attara, ikimashou", arti: "BENAR: 〜たら (~tara) BOLEH diikuti ajakan/keinginan · SALAH bila memakai 〜と (~to) diikuti ajakan!" },
+          { jp: "あつくてもがんばります", kanji: "暑くても頑張ります", romaji: "atsukute mo ganbarimasu", arti: "BENAR (baku N5): 〜ても (~temo) = meskipun · bentuk kasual 〜たって (~tatte) jangan dipakai saat ujian" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rknj_1", type: "mcq", badge: "Daftar · と vs や", prompt: "Kamu membeli roti, telur, DAN masih banyak barang lain lagi (hanya menyebut contoh sebagian). Partikel penghubung yang paling tepat adalah...", promptRomaji: "パン （　） たまご （　） を かいました", sub: "Daftar lengkap = と · contoh sebagian = ?", options: [{ jp: "と", romaji: "to" }, { jp: "や", romaji: "ya" }, { jp: "か", romaji: "ka" }, { jp: "も", romaji: "mo" }], answer: 1, explain: "BENAR: や (ya) dipakai untuk menyebut contoh sebagian dari banyak benda (sering berpasangan dengan など nado). と (to) untuk daftar lengkap." },
+      { id: "rknj_2", type: "mcq", badge: "Urutan · Waktu", prompt: "「あさごはんを たべました。（　）、かいしゃへ いきます。」 (Saya sarapan. Setelah itu, saya pergi ke kantor.)", promptRomaji: "Urutan setelah melakukan A", sub: "Konjungsi penanda urutan di awal kalimat.", options: [{ jp: "でも", romaji: "demo" }, { jp: "それから", romaji: "sorekara" }, { jp: "だから", romaji: "dakara" }, { jp: "だって", romaji: "datte" }], answer: 1, explain: "BENAR: それから (sorekara) = setelah itu / lalu (menyatakan urutan waktu)." },
+      { id: "rknj_3", type: "mcq", badge: "Tambahan · Alasan", prompt: "「この カフェは やすいです。（　）、コーヒーも おいしいです。」 (Kafe ini murah. Selain itu, kopinya juga enak.)", promptRomaji: "Memperkuat alasan searah", sub: "Arti: selain itu / lagi pula.", options: [{ jp: "それに", romaji: "soreni" }, { jp: "でも", romaji: "demo" }, { jp: "だから", romaji: "dakara" }, { jp: "それとも", romaji: "soretomo" }], answer: 0, explain: "BENAR: それに (soreni) = selain itu / lagi pula (menambah keunggulan/alasan yang searah)." },
+      { id: "rknj_4", type: "mcq", badge: "Urutan · 〜てから", prompt: "Pilih kalimat yang benar untuk 'Setelah mencuci tangan, saya makan':", promptRomaji: "Pola 〜てから (Bab 16)", sub: "Bentuk-て + から.", options: [{ jp: "てを あらってから たべます", romaji: "te o aratte kara tabemasu" }, { jp: "てを あらうから たべます", romaji: "te o arau kara tabemasu" }, { jp: "てを あらってまえに たべます", romaji: "te o aratte mae ni tabemasu" }, { jp: "てを あらいながら たべます", romaji: "te o arainagara tabemasu" }], answer: 0, explain: "BENAR: てを あらってから たべます (te o aratte kara tabemasu). 〜てから = setelah melakukan A, baru B." },
+      { id: "rknj_5", type: "mcq", badge: "Waktu · 〜まえに", prompt: "「（　） まえに、はを みがきます。」 (Sebelum tidur, saya menggosok gigi.)", promptRomaji: "(?) mae ni, ha o migakimasu", sub: "Wajib bentuk kamus sebelum まえに!", options: [{ jp: "ねた", romaji: "neta" }, { jp: "ねる", romaji: "neru" }, { jp: "ねて", romaji: "nete" }, { jp: "ねます", romaji: "nemasu" }], answer: 1, explain: "BENAR: ねる まえに (neru mae ni). Di depan まえに (mae ni), kata kerja selalu memakai bentuk kamus (bukan bentuk lampau た)." },
+      { id: "rknj_6", type: "mcq", badge: "Syarat · 〜たら vs 〜と", prompt: "「もし じかんが （　）、いっしょに えいがを みに いきましょう。」 (Kalau ada waktu, ayo pergi nonton film bersama.)", promptRomaji: "Diikuti ajakan 〜ましょう!", sub: "Ingat: 〜と tidak boleh diikuti ajakan!", options: [{ jp: "あると", romaji: "aru to" }, { jp: "あったら", romaji: "attara" }, { jp: "あってから", romaji: "atte kara" }, { jp: "あるまえに", romaji: "aru mae ni" }], answer: 1, explain: "BENAR: あったら (attara, pola もし〜たら Bab 25). Karena ada ajakan いきましょう, wajib memakai 〜たら (bukan 〜と)." },
+      { id: "rknj_7", type: "mcq", badge: "Pilihan · Tanya", prompt: "「コーヒーに しますか。（　）、おちゃに しますか。」 (Mau kopi? Ataukah teh?)", promptRomaji: "Pilihan dalam kalimat tanya", sub: "Arti: atau / ataukah.", options: [{ jp: "それとも", romaji: "soretomo" }, { jp: "それで", romaji: "sorede" }, { jp: "それでも", romaji: "soredemo" }, { jp: "つまり", romaji: "tsumari" }], answer: 0, explain: "BENAR: それとも (soretomo) dipakai untuk menghubungkan 2 pilihan dalam kalimat tanya." },
+      { id: "rknj_8", type: "mcq", badge: "Kontras · でも vs 〜が", prompt: "「にほんごは むずかしいです。（　）、おもしろいです。」 (Bahasa Jepang sulit. Tetapi, menarik.)", promptRomaji: "Awal kalimat baru!", sub: "Pertentangan yang membuka kalimat kedua.", options: [{ jp: "が", romaji: "ga" }, { jp: "でも", romaji: "demo" }, { jp: "だから", romaji: "dakara" }, { jp: "それに", romaji: "soreni" }], answer: 1, explain: "BENAR: でも (demo) berdiri sendiri di awal kalimat baru. 〜が (~ga) & 〜けど (~kedo) dipakai di tengah 1 kalimat." },
+      { id: "rknj_9", type: "mcq", badge: "Transisi · Ganti Topik", prompt: "「（　）、こんしゅうまつは なにか よていが ありますか。」 (Ngomong-ngomong, apakah ada rencana akhir pekan ini?)", promptRomaji: "Mengalihkan topik obrolan", sub: "Arti: ngomong-ngomong / omong-omong.", options: [{ jp: "たとえば", romaji: "tatoeba" }, { jp: "つまり", romaji: "tsumari" }, { jp: "ところで", romaji: "tokorode" }, { jp: "しかし", romaji: "shikashi" }], answer: 2, explain: "BENAR: ところで (tokorode) berarti 'ngomong-ngomong' untuk berpindah topik dengan halus." },
+      { id: "rknj_10", type: "mcq", badge: "Register · Baku vs Kasual", prompt: "Dalam ujian N5 / situasi formal, bentuk baku pengganti kata kasual 「〜たって」 ('meskipun') dan 「だって」 ('soalnya') berturut-turut adalah...", promptRomaji: "〜たって → ? · だって → ?", sub: "Jangan pakai bentuk kasual saat ujian!", options: [{ jp: "〜ても ・ 〜から", romaji: "~temo · ~kara" }, { jp: "〜と ・ 〜が", romaji: "~to · ~ga" }, { jp: "〜たり ・ 〜まえに", romaji: "~tari · ~mae ni" }, { jp: "〜てから ・ 〜も", romaji: "~tekara · ~mo" }], answer: 0, explain: "BENAR: 〜たって (~tatte) = versi kasual dari 〜ても (~temo, meskipun), dan だって (datte) = versi kasual dari 〜から (~kara, karena/soalnya)." }
+    ]
   }
 ];

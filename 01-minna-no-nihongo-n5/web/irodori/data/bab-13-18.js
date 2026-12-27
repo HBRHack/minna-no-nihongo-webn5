@@ -654,6 +654,258 @@
         ],
         answer: 0,
         explain: "Tanda くうしゃ berwarna merah menunjukkan taksi tidak membawa penumpang dan siap dinaiki. Ingat juga pintunya otomatis!"
+      },
+      {
+        prompt: "Petugas stasiun berkata: しんじゅくいきは、4ばんせんですよ。 Kamu ingin memastikan apakah harus keluar gerbang tiket dulu. Kalimat yang tepat adalah…",
+        audio: "かいさつをでますか",
+        options: [
+          "かいさつに、のりますか？",
+          "かいさつを、でますか？",
+          "かいさつは、いくらですか？",
+          "かいさつで、かえますか？"
+        ],
+        optionRomajis: [
+          "Kaisatsu ni, norimasu ka?",
+          "Kaisatsu o, demasu ka?",
+          "Kaisatsu wa, ikura desu ka?",
+          "Kaisatsu de, kaemasu ka?"
+        ],
+        answer: 1,
+        explain: "Untuk 'keluar dari gerbang tiket', gunakan partikel を dengan kata kerja でます (かいさつをでますか？). Jebakan: のります berarti naik kendaraan, bukan keluar gerbang."
+      },
+      {
+        prompt: "Di dalam kereta terdengar pengumuman: まもなく、よよぎ、よよぎです。おでぐちは、ひだりがわです。 Artinya…",
+        audio: "まもなくよよぎです。おでぐちはひだりがわです。",
+        options: [
+          "Kereta jurusan Yoyogi ditunda 15 menit",
+          "Pintu kanan akan ditutup sebentar lagi di Yoyogi",
+          "Sebentar lagi tiba di Yoyogi, pintu keluar ada di sebelah kiri",
+          "Stasiun Yoyogi sudah terlewat dua stasiun yang lalu"
+        ],
+        optionRomajis: [
+          "Kereta jurusan Yoyogi ditunda 15 menit",
+          "Pintu kanan akan ditutup sebentar lagi di Yoyogi",
+          "Sebentar lagi tiba di Yoyogi, pintu keluar ada di sebelah kiri",
+          "Stasiun Yoyogi sudah terlewat dua stasiun yang lalu"
+        ],
+        answer: 2,
+        explain: "まもなく berarti sebentar lagi tiba, おでぐち adalah pintu keluar, dan ひだりがわ berarti sebelah kiri (みぎがわ = sebelah kanan)."
+      },
+      {
+        prompt: "Kamu tertidur di bus dan ingin memastikan nama halte tempat bus berhenti saat ini. Pertanyaan paling tepat adalah…",
+        audio: "すみません、いまここはどこですか",
+        options: [
+          "すみません、いま ここは どこですか？",
+          "すみません、いま ここは なんじですか？",
+          "すみません、いま ここは いくらですか？",
+          "すみません、いま ここは だれですか？"
+        ],
+        optionRomajis: [
+          "Sumimasen, ima koko wa doko desu ka?",
+          "Sumimasen, ima koko wa nanji desu ka?",
+          "Sumimasen, ima koko wa ikura desu ka?",
+          "Sumimasen, ima koko wa dare desu ka?"
+        ],
+        answer: 0,
+        explain: "Gunakan ここはどこですか？ untuk menanyakan posisi saat ini. Kalau ingin tanya perhentian berikutnya, ganti ここは menjadi つぎは (つぎはどこですか？)."
+      },
+      {
+        prompt: "Penumpang di sebelahmu menjawab: つぎははらじゅくです。しぶやは、そのつぎです。 Artinya…",
+        audio: "つぎははらじゅくです。しぶやはそのつぎです。",
+        options: [
+          "Shibuya sudah terlewat satu stasiun",
+          "Harajuku tidak dilayani kereta ini",
+          "Kereta langsung berhenti di Shibuya sekarang",
+          "Stasiun berikutnya Harajuku, dan Shibuya satu stasiun setelahnya"
+        ],
+        optionRomajis: [
+          "Shibuya sudah terlewat satu stasiun",
+          "Harajuku tidak dilayani kereta ini",
+          "Kereta langsung berhenti di Shibuya sekarang",
+          "Stasiun berikutnya Harajuku, dan Shibuya satu stasiun setelahnya"
+        ],
+        answer: 3,
+        explain: "つぎ berarti berikutnya, dan そのつぎ berarti satu stasiun setelah perhentian berikutnya itu."
+      },
+      {
+        prompt: "Pilih kalimat dengan partikel yang benar untuk 'Pindah ke kereta bawah tanah di Stasiun Shibuya'.",
+        audio: "しぶやえきでちかてつにのりかえます",
+        options: [
+          "しぶやえきに、ちかてつを のりかえます。",
+          "しぶやえきへ、ちかてつで のりかえます。",
+          "しぶやえきで、ちかてつに のりかえます。",
+          "しぶやえきを、ちかてつから のりかえます。"
+        ],
+        optionRomajis: [
+          "Shibuya-eki ni, chikatetsu o norikaemasu.",
+          "Shibuya-eki e, chikatetsu de norikaemasu.",
+          "Shibuya-eki de, chikatetsu ni norikaemasu.",
+          "Shibuya-eki o, chikatetsu kara norikaemasu."
+        ],
+        answer: 2,
+        explain: "Tempat transit memakai で (しぶやえきで), sedangkan jalur tujuan pindah memakai に (ちかてつにのりかえます)."
+      },
+      {
+        prompt: "Pilih kalimat yang tepat untuk menyatakan durasi perjalanan 'naik kereta kira-kira butuh 1 jam'.",
+        audio: "でんしゃでいちじかんぐらいかかります",
+        options: [
+          "でんしゃで 1じ ぐらい かかります。",
+          "でんしゃで 1じかん ぐらい かかります。",
+          "でんしゃに 1じかん ぐらい かかります。",
+          "でんしゃで 1じぷん ぐらい かかります。"
+        ],
+        optionRomajis: [
+          "Densha de ichiji gurai kakarimasu.",
+          "Densha de ichijikan gurai kakarimasu.",
+          "Densha ni ichijikan gurai kakarimasu.",
+          "Densha de ichijipun gurai kakarimasu."
+        ],
+        answer: 1,
+        explain: "Untuk durasi jam wajib tambah かん (1じかん), bukan 1じ (pukul 1). Alat transportasi memakai partikel で."
+      },
+      {
+        prompt: "Kamu ingin turun di stasiun kecil dan memastikan kepada petugas apakah kereta cepat itu berhenti di sana. Kalimat yang tepat adalah…",
+        audio: "みどりえきにとまりますか",
+        options: [
+          "みどりえきに とまりますか？",
+          "みどりえきで おきますか？",
+          "みどりえきを はしりますか？",
+          "みどりえきから おりますか？"
+        ],
+        optionRomajis: [
+          "Midori-eki ni tomarimasu ka?",
+          "Midori-eki de okimasu ka?",
+          "Midori-eki o hashirimasu ka?",
+          "Midori-eki kara orimasu ka?"
+        ],
+        answer: 0,
+        explain: "Gunakan (nama stasiun) にとまりますか？ untuk mengecek apakah kereta atau bus berhenti di stasiun tersebut."
+      },
+      {
+        prompt: "Kamu ingin bertanya rute lengkap dari sini ke balai kota kepada rekan kerja. Kalimat paling alami adalah…",
+        audio: "ここからしやくしょまでどうやっていきますか",
+        options: [
+          "しやくしょは、なんばんせんですか？",
+          "しやくしょまで、だれといきますか？",
+          "しやくしょは、いつやすみますか？",
+          "ここから しやくしょまで、どうやっていきますか？"
+        ],
+        optionRomajis: [
+          "Shiyakusho wa, nanban-sen desu ka?",
+          "Shiyakusho made, dare to ikimasu ka?",
+          "Shiyakusho wa, itsu yasumimasu ka?",
+          "Koko kara shiyakusho made, dou yatte ikimasu ka?"
+        ],
+        answer: 3,
+        explain: "どうやっていきますか？ menanyakan cara dan urutan rute secara utuh, berbeda dengan だれと (dengan siapa) atau いつ (kapan)."
+      },
+      {
+        prompt: "Petugas mengingatkan: とっきゅうは、べつりょうきんがかかります。 Arti peringatan tersebut adalah…",
+        audio: "とっきゅうはべつりょうきんがかかります",
+        options: [
+          "Kereta ekspres terbatas hanya jalan saat hujan",
+          "Kereta ekspres terbatas dikenakan biaya tambahan",
+          "Kereta ekspres terbatas gratis dengan kartu IC",
+          "Kereta ekspres terbatas berhenti di semua stasiun kecil"
+        ],
+        optionRomajis: [
+          "Kereta ekspres terbatas hanya jalan saat hujan",
+          "Kereta ekspres terbatas dikenakan biaya tambahan",
+          "Kereta ekspres terbatas gratis dengan kartu IC",
+          "Kereta ekspres terbatas berhenti di semua stasiun kecil"
+        ],
+        answer: 1,
+        explain: "とっきゅう adalah kereta ekspres terbatas dan べつりょうきん berarti biaya tambahan terpisah. Kereta lokal yang berhenti di semua stasiun adalah かくえきていしゃ."
+      },
+      {
+        prompt: "Saat naik bus bertarif jarak jauh di banyak kota Jepang, urutan yang benar adalah…",
+        audio: "うしろからのってせいりけんをとります",
+        options: [
+          "Naik dari pintu depan tanpa tiket, bayar di luar halte",
+          "Naik dan turun selalu lewat jendela darurat belakang",
+          "Naik dari pintu belakang, ambil せいりけん, lalu bayar sesuai nomor di layar depan",
+          "Memberi tip langsung kepada sopir sebelum duduk"
+        ],
+        optionRomajis: [
+          "Naik dari pintu depan tanpa tiket, bayar di luar halte",
+          "Naik dan turun selalu lewat jendela darurat belakang",
+          "Naik dari pintu belakang, ambil seiriken, lalu bayar sesuai nomor di layar depan",
+          "Memberi tip langsung kepada sopir sebelum duduk"
+        ],
+        answer: 2,
+        explain: "せいりけん adalah karcis bernomor yang menunjukkan halte tempat naik agar tarif akhir sesuai jarak di papan layar depan bus."
+      },
+      {
+        prompt: "Etika yang benar saat naik taksi di Jepang adalah…",
+        audio: "たくしーのとびらはじどうです",
+        options: [
+          "Jangan membuka atau membanting pintu belakang sendiri karena otomatis, dan tidak perlu memberi tip",
+          "Wajib membuka pintu belakang sekuat tenaga lalu memberi tip 10%",
+          "Mengetuk kaca depan tiga kali sebelum menyuruh sopir berhenti",
+          "Membayar hanya menggunakan karcis せいりけん dari bus"
+        ],
+        optionRomajis: [
+          "Jangan membuka atau membanting pintu belakang sendiri karena otomatis, dan tidak perlu memberi tip",
+          "Wajib membuka pintu belakang sekuat tenaga lalu memberi tip 10%",
+          "Mengetuk kaca depan tiga kali sebelum menyuruh sopir berhenti",
+          "Membayar hanya menggunakan karcis seiriken dari bus"
+        ],
+        answer: 0,
+        explain: "Pintu belakang taksi Jepang digerakkan otomatis oleh sopir dan tarif dihitung jujur sesuai argo tanpa budaya tip."
+      },
+      {
+        prompt: "Pilih kalimat rentang rute yang benar (bebas jebakan partikel ganda) untuk 'Dari Tokyo sampai Kyoto naik Shinkansen'.",
+        audio: "とうきょうからきょうとまでしんかんせんでいきます",
+        options: [
+          "とうきょうまで、きょうとから しんかんせんで いきます。",
+          "とうきょうから きょうとまで、しんかんせんで いきます。",
+          "とうきょうから きょうとまでへ、しんかんせんで いきます。",
+          "とうきょうに きょうとから、しんかんせんで いきます。"
+        ],
+        optionRomajis: [
+          "Toukyou made, Kyouto kara shinkansen de ikimasu.",
+          "Toukyou kara Kyouto made, shinkansen de ikimasu.",
+          "Toukyou kara Kyouto made e, shinkansen de ikimasu.",
+          "Toukyou ni Kyouto kara, shinkansen de ikimasu."
+        ],
+        answer: 1,
+        explain: "Gunakan urutan (awal) から (akhir) まで dan jangan pernah menambah へ tepat setelah まで (bukan までへ)."
+      },
+      {
+        prompt: "Begitu kamu masuk taksi, sopir menyapa: いらっしゃいませ。どちらまでですか？ Jawaban paling sopan dan jelas adalah…",
+        audio: "さくらえきまでおねがいします",
+        options: [
+          "さくらえきから、きました。",
+          "さくらえきは、しずかですね。",
+          "さくらえきで、おりてあります。",
+          "さくらえきまで、おねがいします。"
+        ],
+        optionRomajis: [
+          "Sakura-eki kara, kimashita.",
+          "Sakura-eki wa, shizuka desu ne.",
+          "Sakura-eki de, orite arimasu.",
+          "Sakura-eki made, onegaishimasu."
+        ],
+        answer: 3,
+        explain: "どちらまでですか？ menanyakan tujuan antar. Jawab dengan (tujuan) まで、おねがいします agar sopan dan langsung jelas."
+      },
+      {
+        prompt: "Kamu melihat rambu stasiun bertuliskan のりかえ dan きたぐち. Arti keduanya berturut-turut adalah…",
+        audio: "のりかえときたぐち",
+        options: [
+          "Pintu masuk dan mesin tiket",
+          "Tiket kertas dan ruang tunggu",
+          "Transit pindah jalur dan pintu utara",
+          "Pintu keluar selatan dan peron akhir"
+        ],
+        optionRomajis: [
+          "Pintu masuk dan mesin tiket",
+          "Tiket kertas dan ruang tunggu",
+          "Transit pindah jalur dan pintu utara",
+          "Pintu keluar selatan dan peron akhir"
+        ],
+        answer: 2,
+        explain: "のりかえ berarti transit atau pindah jalur kereta/bus, sedangkan きたぐち adalah pintu utara (みなみぐち = selatan)."
       }
     ]
   };
@@ -1218,6 +1470,258 @@
         ],
         answer: 1,
         explain: "わび・さび adalah nilai estetika Jepang yang melihat keindahan dalam kesederhanaan, ketenangan, dan kealamian."
+      },
+      {
+        prompt: "Kamu belum tahu apakah ada ATM di sekitar stasiun dan ingin bertanya kepada pejalan kaki. Kalimat yang tepat adalah…",
+        audio: "このちかくにえーてぃーえむはありますか",
+        options: [
+          "すみません。このちかくに、ATMは ありますか？",
+          "すみません。このちかくで、ATMは いますか？",
+          "すみません。ATMは、なんがいですか？",
+          "すみません。ATMは、にぎやかですか？"
+        ],
+        optionRomajis: [
+          "Sumimasen. Kono chikaku ni, ee-tii-emu wa arimasu ka?",
+          "Sumimasen. Kono chikaku de, ee-tii-emu wa imasu ka?",
+          "Sumimasen. Ee-tii-emu wa, nangai desu ka?",
+          "Sumimasen. Ee-tii-emu wa, nigiyaka desu ka?"
+        ],
+        answer: 0,
+        explain: "Gunakan このちかくに〜はありますか？ untuk mengecek keberadaan fasilitas atau mesin mati di sekitar. Jangan pakai います karena ATM bukan makhluk hidup."
+      },
+      {
+        prompt: "Temanmu menunjukkan lokasi dengan berkata: みちのまえに、おおきいきがあります。 Artinya…",
+        audio: "みちのまえにおおきいきがあります",
+        options: [
+          "Di belakang pohon ada gedung baru",
+          "Di sebelah jalan ada minimarket buka 24 jam",
+          "Di dalam toko ada loker koin besar",
+          "Di depan jalan ada pohon besar"
+        ],
+        optionRomajis: [
+          "Di belakang pohon ada gedung baru",
+          "Di sebelah jalan ada minimarket buka 24 jam",
+          "Di dalam toko ada loker koin besar",
+          "Di depan jalan ada pohon besar"
+        ],
+        answer: 3,
+        explain: "みちのまえ berarti di depan jalan, dan おおきいき adalah pohon besar. Hati-hati tertukar dengan となり (sebelah) atau うしろ (belakang)."
+      },
+      {
+        prompt: "Pilih kalimat yang benar (waspada jebakan kata sifat な berakhiran い) untuk 'Di sini kuil yang terkenal'.",
+        audio: "ここはゆうめいなおてらですね",
+        options: [
+          "ここは、ゆうめい おてら ですね。",
+          "ここは、ゆうめいくて おてら ですね。",
+          "ここは、ゆうめいな おてら ですね。",
+          "ここは、ゆうめいで おてら ですね。"
+        ],
+        optionRomajis: [
+          "Koko wa, yuumei otera desu ne.",
+          "Koko wa, yuumeikute otera desu ne.",
+          "Koko wa, yuumei na otera desu ne.",
+          "Koko wa, yuumei de otera desu ne."
+        ],
+        answer: 2,
+        explain: "Sama seperti きれい, kata ゆうめい berakhiran huruf い tetapi termasuk kata sifat な! Jadi wajib memakai な di depan kata benda."
+      },
+      {
+        prompt: "Pilih bentuk sambung yang tepat untuk kata sifat khusus いい: 'Hari ini cuacanya bagus dan terasa nyaman'.",
+        audio: "きょうはてんきがよくてきもちがいいです",
+        options: [
+          "きょうは てんきが いいくて、きもちが いいです。",
+          "きょうは てんきが よくて、きもちが いいです。",
+          "きょうは てんきが いいで、きもちが いいです。",
+          "きょうは てんきが いいと、きもちが いいです。"
+        ],
+        optionRomajis: [
+          "Kyou wa tenki ga iikute, kimochi ga ii desu.",
+          "Kyou wa tenki ga yokute, kimochi ga ii desu.",
+          "Kyou wa tenki ga ii de, kimochi ga ii desu.",
+          "Kyou wa tenki ga ii to, kimochi ga ii desu."
+        ],
+        answer: 1,
+        explain: "Bentuk sambung dari いい selalu berubah menjadi よくて (bukan いいくて), dan dua kata sifat tidak disambung dengan と."
+      },
+      {
+        prompt: "Saat menelepon teman untuk ketemuan di pintu barat stasiun, kamu akhirnya melihat dia melambaikan tangan. Ungkapan paling alami adalah…",
+        audio: "あっ、けんじさんがみえました",
+        options: [
+          "あ、けんじさんが みえました！",
+          "あ、けんじさんが おります！",
+          "あ、けんじさんが かかりました！",
+          "あ、けんじさんが あらいました！"
+        ],
+        optionRomajis: [
+          "A, Kenji-san ga miemashita!",
+          "A, Kenji-san ga orimasu!",
+          "A, Kenji-san ga kakarimashita!",
+          "A, Kenji-san ga araimashita!"
+        ],
+        answer: 0,
+        explain: "みえました berarti 'sudah kelihatan' dan sangat pas untuk menutup telepon saat akhirnya saling menemukan di tengah keramaian."
+      },
+      {
+        prompt: "Di pintu depan sebuah restoran ramen tergantung papan kayu bertuliskan じゅんびちゅう. Apa artinya?",
+        audio: "じゅんびちゅう",
+        options: [
+          "Restoran buka 24 jam penuh tanpa libur",
+          "Restoran hanya menerima pembayaran QR",
+          "Restoran sudah pindah ke kota sebelah",
+          "Restoran sedang persiapan atau istirahat (belum buka)"
+        ],
+        optionRomajis: [
+          "Restoran buka 24 jam penuh tanpa libur",
+          "Restoran hanya menerima pembayaran QR",
+          "Restoran sudah pindah ke kota sebelah",
+          "Restoran sedang persiapan atau istirahat (belum buka)"
+        ],
+        answer: 3,
+        explain: "じゅんびちゅう menandakan toko sedang bersiap atau istirahat sebelum jam layanan berikutnya. Jika sedang buka, papannya bertuliskan えいぎょうちゅう."
+      },
+      {
+        prompt: "Perbedaan arti antara papan ていきゅうび dan ねんじゅうむきゅう di pintu toko Jepang adalah…",
+        audio: "ていきゅうびとねんじゅうむきゅう",
+        options: [
+          "ていきゅうび = jam buka pagi; ねんじゅうむきゅう = tutup saat hujan",
+          "ていきゅうび = hari libur rutin mingguan; ねんじゅうむきゅう = buka setiap hari sepanjang tahun tanpa libur",
+          "ていきゅうび = ruang merokok; ねんじゅうむきゅう = area parkir sepeda",
+          "ていきゅうび = promo spesial; ねんじゅうむきゅう = tutup sementara"
+        ],
+        optionRomajis: [
+          "Teikyuubi = jam buka pagi; nenjuu mukyuu = tutup saat hujan",
+          "Teikyuubi = hari libur rutin mingguan; nenjuu mukyuu = buka setiap hari sepanjang tahun tanpa libur",
+          "Teikyuubi = ruang merokok; nenjuu mukyuu = area parkir sepeda",
+          "Teikyuubi = promo spesial; nenjuu mukyuu = tutup sementara"
+        ],
+        answer: 1,
+        explain: "Cek ていきゅうび agar tidak datang di hari libur rutin toko, sedangkan ねんじゅうむきゅう berarti buka terus sepanjang tahun."
+      },
+      {
+        prompt: "Pada malam hari atau akhir pekan, tempat paling praktis mencari ATM yang buka 24 jam dan menerima banyak kartu internasional adalah…",
+        audio: "こんびにのえーてぃーえむ",
+        options: [
+          "Loket karcis di pintu belakang bus",
+          "Ruang loker koin di bawah tanah",
+          "ATM di minimarket besar seperti 7-Eleven, Lawson, atau FamilyMart",
+          "Mesin penjual otomatis minuman di pinggir gang"
+        ],
+        optionRomajis: [
+          "Loket karcis di pintu belakang bus",
+          "Ruang loker koin di bawah tanah",
+          "ATM di minimarket besar seperti 7-Eleven, Lawson, atau FamilyMart",
+          "Mesin penjual otomatis minuman di pinggir gang"
+        ],
+        answer: 2,
+        explain: "ATM bank di stasiun sering tutup lebih cepat atau berbiaya di luar jam kerja, sedangkan ATM minimarket besar buka 24 jam."
+      },
+      {
+        prompt: "Pilih kalimat yang benar untuk menjelaskan posisi kotak pos di samping toko buku.",
+        audio: "ほんやのよこにぽすとがあります",
+        options: [
+          "ほんやの よこに、ポストが あります。",
+          "ほんやの よこに、ポストが います。",
+          "ほんやと よこを、ポストが あります。",
+          "ほんやで よこは、ポストが います。"
+        ],
+        optionRomajis: [
+          "Honya no yoko ni, posuto ga arimasu.",
+          "Honya no yoko ni, posuto ga imasu.",
+          "Honya to yoko o, posuto ga arimasu.",
+          "Honya de yoko wa, posuto ga imasu."
+        ],
+        answer: 0,
+        explain: "Gunakan pola (patokan) の (posisi) に dan kata kerja あります karena kotak pos adalah benda mati, bukan orang."
+      },
+      {
+        prompt: "Petugas menunjukkan gedung perpustakaan: あの ( … ) ビルです。 Bentuk gabungan dua kata sifat い (しろい + おおきい) yang tepat adalah…",
+        audio: "あのしろくておおきいびるです",
+        options: [
+          "しろいで おおきい",
+          "しろいな おおきい",
+          "しろく おおきい",
+          "しろくて おおきい"
+        ],
+        optionRomajis: [
+          "Shiroi de ookii",
+          "Shiroi na ookii",
+          "Shiroku ookii",
+          "Shirokute ookii"
+        ],
+        answer: 3,
+        explain: "Untuk menyambung kata sifat い, buang い terakhir lalu tambah くて (しろい → しろくて)."
+      },
+      {
+        prompt: "Setelah jalan-jalan sore bersama teman, kamu ingin bilang 'Kota ini praktis dan tadi menyenangkan!'. Kalimat paling tepat adalah…",
+        audio: "このまちはべんりでたのしかったです",
+        options: [
+          "このまちは、べんりくて、たのしかったです！",
+          "このまちは、べんりで、たのしかったです！",
+          "このまちは、べんりな、たのしいでした！",
+          "このまちは、べんりの、たのしかったでした！"
+        ],
+        optionRomajis: [
+          "Kono machi wa, benrikute, tanoshikatta desu!",
+          "Kono machi wa, benri de, tanoshikatta desu!",
+          "Kono machi wa, benri na, tanoshii deshita!",
+          "Kono machi wa, benri no, tanoshikatta deshita!"
+        ],
+        answer: 1,
+        explain: "Kata sifat な (べんり) disambung dengan で, dan penunjuk waktu lampau cukup ditaruh di kata sifat terakhir (たのしかったです)."
+      },
+      {
+        prompt: "Kenji mengajak: とちょうのてんぼうしつにいきましょう。むりょうで、やけいがみえますよ。 Apa keuntungan yang dia sebutkan?",
+        audio: "むりょうでやけいがみえますよ",
+        options: [
+          "Ada diskon makanan 50% untuk turis asing",
+          "Bisa berendam di pemandian air panas umum",
+          "Buka khusus Senin saja dan wajib beli karcis",
+          "Gratis dan bisa melihat pemandangan malam kota"
+        ],
+        optionRomajis: [
+          "Ada diskon makanan 50% untuk turis asing",
+          "Bisa berendam di pemandian air panas umum",
+          "Buka khusus Senin saja dan wajib beli karcis",
+          "Gratis dan bisa melihat pemandangan malam kota"
+        ],
+        answer: 3,
+        explain: "むりょう berarti gratis (¥0), dan やけい berarti pemandangan malam kota."
+      },
+      {
+        prompt: "Di dekat stasiun lama di Jepang, apa yang dimaksud dengan しょうてんがい?",
+        audio: "しょうてんがい",
+        options: [
+          "Lorong deretan toko lokal beratap dengan harga ramah",
+          "Jalur kereta bawah tanah khusus bandara",
+          "Gedung pencakar langit berisi kantor pemerintah",
+          "Area pemandian air panas luar ruangan"
+        ],
+        optionRomajis: [
+          "Lorong deretan toko lokal beratap dengan harga ramah",
+          "Jalur kereta bawah tanah khusus bandara",
+          "Gedung pencakar langit berisi kantor pemerintah",
+          "Area pemandian air panas luar ruangan"
+        ],
+        answer: 0,
+        explain: "しょうてんがい adalah kawasan pertokoan atau lorong toko lokal tradisional yang sering berada dekat stasiun lama."
+      },
+      {
+        prompt: "Sebaliknya, tombol warna biru pada mesin penjual otomatis Jepang bertuliskan つめた〜い berarti…",
+        audio: "つめたいのみもの",
+        options: [
+          "Minuman khusus hangat",
+          "Minuman tanpa gula",
+          "Minuman dingin",
+          "Minuman sudah habis"
+        ],
+        optionRomajis: [
+          "Minuman khusus hangat",
+          "Minuman tanpa gula",
+          "Minuman dingin",
+          "Minuman sudah habis"
+        ],
+        answer: 2,
+        explain: "Label biru (つめた〜い) menandakan minuman dingin, kebalikan dari label merah (あったか〜い) yang hangat."
       }
     ]
   };
@@ -1782,6 +2286,258 @@
         ],
         answer: 3,
         explain: "Menahan tombol あく (buka) sampai penumpang lain masuk dengan aman adalah etika dasar lift di Jepang."
+      },
+      {
+        prompt: "Ukuran jaket yang dipajang di rak terlalu kecil. Kalimat paling tepat untuk menanyakan ukuran L kepada staf adalah…",
+        audio: "このじゃけっとのえるさいずはありますか",
+        options: [
+          "すみません。このジャケットの、Lサイズは ありますか？",
+          "すみません。このジャケットは、なんがいですか？",
+          "すみません。このジャケットを、おしてください。",
+          "すみません。このジャケットは、どこでおりますか？"
+        ],
+        optionRomajis: [
+          "Sumimasen. Kono jaketto no, eru-saizu wa arimasu ka?",
+          "Sumimasen. Kono jaketto wa, nangai desu ka?",
+          "Sumimasen. Kono jaketto o, oshite kudasai.",
+          "Sumimasen. Kono jaketto wa, doko de orimasu ka?"
+        ],
+        answer: 0,
+        explain: "Gunakan pola (barang) の (ukuran) はありますか？ untuk mengecek ketersediaan ukuran lain di toko pakaian."
+      },
+      {
+        prompt: "Staf membawakan jaket berwarna biru dongker. Kamu ingin meminta izin mencobanya di ruang pas. Ucapkan…",
+        audio: "これ、しちゃくしてもいいですか",
+        options: [
+          "これ、かえっても いいですか？",
+          "これ、やめても いいですか？",
+          "これ、しちゃくしても いいですか？",
+          "これ、あたためても いいですか？"
+        ],
+        optionRomajis: [
+          "Kore, kaette mo ii desu ka?",
+          "Kore, yamete mo ii desu ka?",
+          "Kore, shichaku shite mo ii desu ka?",
+          "Kore, atatamete mo ii desu ka?"
+        ],
+        answer: 2,
+        explain: "しちゃくします berarti mencoba pakaian di toko. Jebakan: あたためます adalah menghangatkan makanan di minimarket."
+      },
+      {
+        prompt: "Saat masuk ke dalam ruang pas (しちゃくしつ) toko pakaian di Jepang, etika yang paling umum adalah…",
+        audio: "くつをぬいでどうぞ",
+        options: [
+          "Membawa minuman panas terbuka agar tidak haus",
+          "Melepas sepatu sebelum naik ke karpet dan memakai penutup wajah untuk atasan berwarna terang",
+          "Meninggalkan semua gantungan baju di luar pintu toko",
+          "Membayar dulu di kasir sebelum mencoba ukuran"
+        ],
+        optionRomajis: [
+          "Membawa minuman panas terbuka agar tidak haus",
+          "Melepas sepatu sebelum naik ke karpet dan memakai penutup wajah untuk atasan berwarna terang",
+          "Meninggalkan semua gantungan baju di luar pintu toko",
+          "Membayar dulu di kasir sebelum mencoba ukuran"
+        ],
+        answer: 1,
+        explain: "Penutup wajah mencegah noda riasan menempel di baju terang, dan sepatu dilepas agar karpet ruang pas tetap bersih."
+      },
+      {
+        prompt: "Saat memilih jaket, kamu berkata: こんいろのも、すてきですね。 Arti kalimat tersebut adalah…",
+        audio: "こんいろのもすてきですね",
+        options: [
+          "Yang ukuran kecil harganya terlalu mahal",
+          "Yang warna hitam sedang habis stok",
+          "Yang ini agak aneh bentuknya",
+          "Yang warna biru dongker juga menawan / bagus ya"
+        ],
+        optionRomajis: [
+          "Yang ukuran kecil harganya terlalu mahal",
+          "Yang warna hitam sedang habis stok",
+          "Yang ini agak aneh bentuknya",
+          "Yang warna biru dongker juga menawan / bagus ya"
+        ],
+        answer: 3,
+        explain: "こんいろ adalah biru dongker (navy), の menggantikan kata benda jaket, dan すてき berarti bagus sekali/menawan."
+      },
+      {
+        prompt: "Pada papan panduan lantai mal (フロアガイド), arti istilah おくじょう dan ふじんふく berturut-turut adalah…",
+        audio: "おくじょうとふじんふく",
+        options: [
+          "Atap gedung (area istirahat) dan pakaian wanita",
+          "Basemen 1 makanan dan pakaian olahraga",
+          "Pusat informasi dan toko obat harian",
+          "Pintu keluar darurat dan ruang menyusui"
+        ],
+        optionRomajis: [
+          "Atap gedung (area istirahat) dan pakaian wanita",
+          "Basemen 1 makanan dan pakaian olahraga",
+          "Pusat informasi dan toko obat harian",
+          "Pintu keluar darurat dan ruang menyusui"
+        ],
+        answer: 0,
+        explain: "おくじょう biasanya menjadi taman terbuka di atap gedung (RF), sedangkan ふじんふく adalah area pakaian wanita."
+      },
+      {
+        prompt: "Perbedaan penomoran lantai sejajar tanah di gedung Jepang dibanding beberapa negara lain adalah…",
+        audio: "いっかいとちかいっかい",
+        options: [
+          "Selalu memakai huruf G (Ground)",
+          "Tidak memiliki lantai basemen sama sekali",
+          "Lantai sejajar tanah langsung disebut 1F (いっかい), dan bawah tanah pertama disebut B1F (ちかいっかい)",
+          "Semua gedung mal memakai huruf L untuk lantai pertama"
+        ],
+        optionRomajis: [
+          "Selalu memakai huruf G (Ground)",
+          "Tidak memiliki lantai basemen sama sekali",
+          "Lantai sejajar tanah langsung disebut 1F (ikkai), dan bawah tanah pertama disebut B1F (chika ikkai)",
+          "Semua gedung mal memakai huruf L untuk lantai pertama"
+        ],
+        answer: 2,
+        explain: "Di Jepang jangan mencari tombol G di lift karena lantai dasar langsung ditulis 1F (いっかい)."
+      },
+      {
+        prompt: "Setelah kamu memutuskan membeli jaket, staf berkata: おかいけいは、あちらのレジへどうぞ！ Artinya…",
+        audio: "おかいけいはあちらのれじへどうぞ",
+        options: [
+          "Ruang pas ada di lantai paling atas",
+          "Untuk pembayaran silakan menuju kasir sebelah sana",
+          "Silakan menunggu jaket baru minggu depan",
+          "Silakan lepas sepatu sebelum keluar gedung"
+        ],
+        optionRomajis: [
+          "Ruang pas ada di lantai paling atas",
+          "Untuk pembayaran silakan menuju kasir sebelah sana",
+          "Silakan menunggu jaket baru minggu depan",
+          "Silakan lepas sepatu sebelum keluar gedung"
+        ],
+        answer: 1,
+        explain: "おかいけい adalah pembayaran di toko/restoran, dan レジ adalah meja kasir."
+      },
+      {
+        prompt: "Kamu ingin membeli obat flu dan sampo sekaligus dengan banyak promo diskon. Toko yang paling pas dituju adalah…",
+        audio: "どらっぐすとあ",
+        options: [
+          "ドラッグストア",
+          "ふるほんや",
+          "バスセンター",
+          "コインロッカー"
+        ],
+        optionRomajis: [
+          "Doraggusutoa",
+          "Furuhon'ya",
+          "Basusentaa",
+          "Koin rokkaa"
+        ],
+        answer: 0,
+        explain: "ドラッグストア (toko obat/drugstore) menjual obat bebas, sampo, kosmetik, hingga kebutuhan harian dan sering mengadakan セール."
+      },
+      {
+        prompt: "Saat berada di pusat perbelanjaan (mal) atau hotel berbintang, sebutan paling halus untuk toilet pada papan petunjuk adalah…",
+        audio: "けしょうしつ",
+        options: [
+          "あんないじょ",
+          "ひじょうぐち",
+          "うりば",
+          "けしょうしつ"
+        ],
+        optionRomajis: [
+          "Annaijo",
+          "Hijouguchi",
+          "Uriba",
+          "Keshoushitsu"
+        ],
+        answer: 3,
+        explain: "Urutan kehalusan sebutan toilet di Jepang: トイレ (umum/santai), おてあらい (sopan harian), dan けしょうしつ (halus di mal atau hotel)."
+      },
+      {
+        prompt: "Rambu berwarna hijau dengan gambar orang berlari bertuliskan ひじょうぐち di dalam gedung menunjukkan…",
+        audio: "ひじょうぐち",
+        options: [
+          "Lift khusus barang berat",
+          "Tempat parkir sepeda motor",
+          "Pintu keluar darurat",
+          "Toko buku bekas"
+        ],
+        optionRomajis: [
+          "Lift khusus barang berat",
+          "Tempat parkir sepeda motor",
+          "Pintu keluar darurat",
+          "Toko buku bekas"
+        ],
+        answer: 2,
+        explain: "ひじょうぐち adalah pintu keluar darurat yang penting dikenali saat berada di mal, hotel, atau stasiun bawah tanah."
+      },
+      {
+        prompt: "Apa perbedaan nuansa antara mengucapkan かわいい！ dan かわいいですね。 saat melihat tas di toko?",
+        audio: "かわいいですね",
+        options: [
+          "かわいい！ diucapkan spontan pada diri sendiri, sedangkan かわいいですね mengajak teman ikut setuju",
+          "かわいい！ hanya dipakai staf kasir, sedangkan かわいいですね dipakai pelanggan",
+          "かわいい！ berarti sangat mahal, sedangkan かわいいですね berarti sangat murah",
+          "Keduanya hanya boleh digunakan untuk bangunan tua"
+        ],
+        optionRomajis: [
+          "Kawaii! diucapkan spontan pada diri sendiri, sedangkan kawaii desu ne mengajak teman ikut setuju",
+          "Kawaii! hanya dipakai staf kasir, sedangkan kawaii desu ne dipakai pelanggan",
+          "Kawaii! berarti sangat mahal, sedangkan kawaii desu ne berarti sangat murah",
+          "Keduanya hanya boleh digunakan untuk bangunan tua"
+        ],
+        answer: 0,
+        explain: "Akhiran ですね berfungsi meminta empati atau persetujuan lawan bicara terhadap kesan kita."
+      },
+      {
+        prompt: "Keluar dari ruang pas, Arif berkata tersenyum: サイズはちょうどいいです！ Artinya…",
+        audio: "さいずはちょうどいいです",
+        options: [
+          "Ukurannya terlalu sempit di bahu",
+          "Ukurannya kebesaran satu nomor",
+          "Ukurannya pas sekali",
+          "Warnanya berbeda dari di rak"
+        ],
+        optionRomajis: [
+          "Ukurannya terlalu sempit di bahu",
+          "Ukurannya kebesaran satu nomor",
+          "Ukurannya pas sekali",
+          "Warnanya berbeda dari di rak"
+        ],
+        answer: 2,
+        explain: "ちょうどいい berarti tepat sekali atau pas (tidak kebesaran dan tidak kekecilan)."
+      },
+      {
+        prompt: "Pilih kalimat yang benar untuk bertanya 'Apakah ada warna lain?' lalu meminta 'yang warna hitam'.",
+        audio: "べつのいろはありますか。くろいのをください。",
+        options: [
+          "べつな いろは ありますか？ くろい で ください。",
+          "べつの いろは ありますか？ くろいの を ください。",
+          "べつの いろが おりますか？ くろく を ください。",
+          "べつを いろは ありますか？ くろな のを ください。"
+        ],
+        optionRomajis: [
+          "Betsu na iro wa arimasu ka? Kuroi de kudasai.",
+          "Betsu no iro wa arimasu ka? Kuroi no o kudasai.",
+          "Betsu no iro ga orimasu ka? Kuroku o kudasai.",
+          "Betsu o iro wa arimasu ka? Kuro na no o kudasai."
+        ],
+        answer: 1,
+        explain: "Gunakan べつのいろ (warna lain) dan くろいの (yang hitam) agar tidak perlu mengulang nama barang."
+      },
+      {
+        prompt: "Saat hujan, Arif berkata: いりぐちのかさたてに、かさをいれてきました。 Apa yang dia lakukan?",
+        audio: "いりぐちのかさたてにかさをいれてきました",
+        options: [
+          "Membeli payung baru di lantai 5",
+          "Mengembalikan payung milik temannya ke kasir",
+          "Meninggalkan payung di dalam gerbong kereta",
+          "Menaruh payungnya di rak payung dekat pintu masuk"
+        ],
+        optionRomajis: [
+          "Membeli payung baru di lantai 5",
+          "Mengembalikan payung milik temannya ke kasir",
+          "Meninggalkan payung di dalam gerbong kereta",
+          "Menaruh payungnya di rak payung dekat pintu masuk"
+        ],
+        answer: 3,
+        explain: "かさたて adalah rak payung yang biasanya tersedia di depan pintu masuk toko atau gedung agar lantai tidak basah."
       }
     ]
   };
@@ -2399,6 +3155,258 @@
         ],
         answer: 0,
         explain: "Selalu cek ぜいこみ (total akhir sudah masuk pajak) agar tidak kaget dengan nominal sedikit lebih tinggi di kasir."
+      },
+      {
+        prompt: "Kamu menunjuk kue di etalase kaca yang jauh dari dirimu maupun staf toko. Kalimat bertanya harga yang tepat adalah…",
+        audio: "あれはいくらですか",
+        options: [
+          "ここは、いくらですか？",
+          "あれは、いくらですか？",
+          "これは、いくらですか？",
+          "それは、いくらですか？"
+        ],
+        optionRomajis: [
+          "Koko wa, ikura desu ka?",
+          "Are wa, ikura desu ka?",
+          "Kore wa, ikura desu ka?",
+          "Sore wa, ikura desu ka?"
+        ],
+        answer: 1,
+        explain: "これ dekat pembicara, それ dekat lawan bicara, dan あれ untuk benda yang jauh dari keduanya. ここ dipakai untuk tempat, bukan benda."
+      },
+      {
+        prompt: "Pilih kalimat yang tepat untuk memesan 2 buah nasi kepal (おにぎり) di konter toko.",
+        audio: "おにぎりをにこください",
+        options: [
+          "おにぎりを 2まい ください。",
+          "おにぎりを 2ほん ください。",
+          "おにぎりを 2グラム ください。",
+          "おにぎりを 2こ ください。"
+        ],
+        optionRomajis: [
+          "Onigiri o nimai kudasai.",
+          "Onigiri o nihon kudasai.",
+          "Onigiri o niguramu kudasai.",
+          "Onigiri o niko kudasai."
+        ],
+        answer: 3,
+        explain: "Satuan 〜こ dipakai untuk benda kecil/bulat seperti onigiri, apel, atau kroket. 〜まい untuk benda tipis, 〜ほん untuk benda panjang/botol."
+      },
+      {
+        prompt: "Di minimarket, kasir mengambil bentomu lalu bertanya: こちら、あたためますか？ Artinya…",
+        audio: "こちらあたためますか",
+        options: [
+          "Apakah mau membayar dengan uang tunai?",
+          "Apakah ingin dibungkus sebagai kado?",
+          "Apakah yang ini mau dihangatkan?",
+          "Apakah mau memakai kartu poin?"
+        ],
+        optionRomajis: [
+          "Apakah mau membayar dengan uang tunai?",
+          "Apakah ingin dibungkus sebagai kado?",
+          "Apakah yang ini mau dihangatkan?",
+          "Apakah mau memakai kartu poin?"
+        ],
+        answer: 2,
+        explain: "あたためます berarti menghangatkan di microwave. Kamu bisa menjawab はい、おねがいします (ya, tolong) atau いいえ、だいじょうぶです (tidak usah)."
+      },
+      {
+        prompt: "Pilih partikel yang tepat untuk menyatakan metode pembayaran dengan kartu IC: 'Saya bayar pakai Suica'.",
+        audio: "すいかではらいます",
+        options: [
+          "Suicaで はらいます。",
+          "Suicaに はらいます。",
+          "Suicaを はらいます。",
+          "Suicaの はらいます。"
+        ],
+        optionRomajis: [
+          "Suica de haraimasu.",
+          "Suica ni haraimasu.",
+          "Suica o haraimasu.",
+          "Suica no haraimasu."
+        ],
+        answer: 0,
+        explain: "Sama seperti alat transportasi, sarana atau metode pembayaran memakai partikel で (げんきんで, Suicaで, PayPayで)."
+      },
+      {
+        prompt: "Sebelum mengantre di kedai makan, kamu ingin memastikan apakah bisa bayar memakai QR PayPay. Tanyakan…",
+        audio: "ぺいぺいはつかえますか",
+        options: [
+          "PayPayは、いくらですか？",
+          "PayPayは、なんがいですか？",
+          "PayPayは、あしたですか？",
+          "PayPayは、つかえますか？"
+        ],
+        optionRomajis: [
+          "PayPay wa, ikura desu ka?",
+          "PayPay wa, nangai desu ka?",
+          "PayPay wa, ashita desu ka?",
+          "PayPay wa, tsukaemasu ka?"
+        ],
+        answer: 3,
+        explain: "つかえますか？ berarti 'apakah bisa digunakan?'. Ungkapan ini berlaku juga untuk Suica, PASMO, maupun kartu kredit."
+      },
+      {
+        prompt: "Cara baca bunyi khusus yang benar untuk harga ¥300, ¥600, dan ¥800 adalah…",
+        audio: "さんびゃくえんとろっぴゃくえんとはっぴゃくえん",
+        options: [
+          "さんひゃくえん · ろくひゃくえん · はちひゃくえん",
+          "さんびゃくえん · ろっぴゃくえん · はっぴゃくえん",
+          "さんぴゃくえん · ろくびゃくえん · はちぴゃくえん",
+          "さんびゃくえん · ろくひゃくえん · はっぴゃくえん"
+        ],
+        optionRomajis: [
+          "Sanhyaku-en · rokuhyaku-en · hachihyaku-en",
+          "Sanbyaku-en · roppyaku-en · happyaku-en",
+          "Sanpyaku-en · rokubyaku-en · hachipyaku-en",
+          "Sanbyaku-en · rokuhyaku-en · happyaku-en"
+        ],
+        answer: 1,
+        explain: "Tiga ratusan yang wajib dihafal perubahan bunyinya adalah 300 (さんびゃく), 600 (ろっぴゃく), dan 800 (はっぴゃく)."
+      },
+      {
+        prompt: "Sebuah paket sushi seharga awal ¥1.000 diberi label 20%びき. Harga dasarnya sebelum pajak menjadi…",
+        audio: "にじゅっぱーせんとびき",
+        options: [
+          "¥200",
+          "¥500",
+          "¥800",
+          "¥980"
+        ],
+        optionRomajis: [
+          "200 en",
+          "500 en",
+          "800 en",
+          "980 en"
+        ],
+        answer: 2,
+        explain: "20%びき artinya dipotong 20% (hemat ¥200 dari ¥1.000), sehingga harga dasarnya menjadi ¥800."
+      },
+      {
+        prompt: "Selain いいえ、だいじょうぶです, ungkapan sopan lain untuk menolak tawaran kantong plastik atau sendok ekstra dari kasir adalah…",
+        audio: "いいえ、けっこうです",
+        options: [
+          "いいえ、けっこうです。",
+          "いいえ、おねがいします。",
+          "いいえ、かしこまりました。",
+          "いいえ、いらっしゃいませ。"
+        ],
+        optionRomajis: [
+          "Iie, kekkou desu.",
+          "Iie, onegaishimasu.",
+          "Iie, kashikomarimashita.",
+          "Iie, irasshaimase."
+        ],
+        answer: 0,
+        explain: "けっこうです adalah cara sopan menolak tawaran. Hati-hati: かしこまりました dan いらっしゃいませ adalah ungkapan staf toko."
+      },
+      {
+        prompt: "Tentang uang kertas Jepang (2024–2026), pernyataan mana yang benar?",
+        audio: "にせんえんさつはめずらしいです",
+        options: [
+          "Uang kertas lama langsung dilarang dipakai sejak Juli 2024",
+          "Koin ¥500 sudah diganti menjadi koin plastik",
+          "Toko di Jepang hanya menerima pecahan ¥5.000",
+          "Uang ¥2.000 sangat jarang beredar karena banyak mesin tidak menerimanya, dan uang lama tetap sah"
+        ],
+        optionRomajis: [
+          "Uang kertas lama langsung dilarang dipakai sejak Juli 2024",
+          "Koin 500 yen sudah diganti menjadi koin plastik",
+          "Toko di Jepang hanya menerima pecahan 5.000 yen",
+          "Uang 2.000 yen sangat jarang beredar karena banyak mesin tidak menerimanya, dan uang lama tetap sah"
+        ],
+        answer: 3,
+        explain: "Sejak Juli 2024 hadir seri uang kertas baru (¥10.000, ¥5.000, ¥1.000), namun uang lama tetap sah dipakai; uang ¥2.000 jarang dipakai di mesin otomatis."
+      },
+      {
+        prompt: "Jika staf menyebut angka harga terlalu cepat sehingga kamu kurang menangkapnya, langkah paling praktis di Jepang adalah…",
+        audio: "もういちどおねがいします",
+        options: [
+          "Langsung meninggalkan barang di meja kasir tanpa bicara",
+          "Meminta staf mengetik atau menunjukkannya di layar kalkulator atau ponsel",
+          "Menawar harga menjadi setengah tanpa alasan",
+          "Membayar pakai tiket kereta lama"
+        ],
+        optionRomajis: [
+          "Langsung meninggalkan barang di meja kasir tanpa bicara",
+          "Meminta staf mengetik atau menunjukkannya di layar kalkulator atau ponsel",
+          "Menawar harga menjadi setengah tanpa alasan",
+          "Membayar pakai tiket kereta lama"
+        ],
+        answer: 1,
+        explain: "Di Jepang budaya menawar sangat jarang, namun meminta staf menampilkan angka di kalkulator atau layar kasir sangat lumrah."
+      },
+      {
+        prompt: "Di antara jajanan klasik Jepang berikut, yang berbentuk ikan hangat berisi pasta kacang merah manis adalah…",
+        audio: "たいやき",
+        options: [
+          "おにぎり",
+          "コロッケ",
+          "たいやき",
+          "メンチカツ"
+        ],
+        optionRomajis: [
+          "Onigiri",
+          "Korokke",
+          "Taiyaki",
+          "Menchikatsu"
+        ],
+        answer: 2,
+        explain: "たいやき adalah kue panggang berbentuk ikan isi pasta kacang merah manis. コロッケ adalah kentang goreng tepung roti, dan おにぎり adalah nasi kepal."
+      },
+      {
+        prompt: "Saat melihat papan supermarket bertuliskan とくばい dan ねさげかかく, artinya…",
+        audio: "とくばいとねさげかかく",
+        options: [
+          "Khusus bayar tunai dan tidak menerima kartu",
+          "Produk sedang habis dan akan datang besok",
+          "Khusus anggota berusia di atas 60 tahun",
+          "Penjualan khusus/promo harian dan harga turun/diskon"
+        ],
+        optionRomajis: [
+          "Khusus bayar tunai dan tidak menerima kartu",
+          "Produk sedang habis dan akan datang besok",
+          "Khusus anggota berusia di atas 60 tahun",
+          "Penjualan khusus/promo harian dan harga turun/diskon"
+        ],
+        answer: 3,
+        explain: "とくばい menandai promo spesial hari itu, dan ねさげかかく berarti harga sedang diturunkan."
+      },
+      {
+        prompt: "Kamu berkata di mesin stasiun: PASMOをチャージします。 Apa yang sedang kamu lakukan?",
+        audio: "ぱすもをちゃーじします",
+        options: [
+          "Mengembalikan kartu PASMO permanen",
+          "Mengisi ulang saldo kartu PASMO",
+          "Menukarkan koin ¥10 menjadi uang kertas",
+          "Mencetak tiket masuk museum"
+        ],
+        optionRomajis: [
+          "Mengembalikan kartu PASMO permanen",
+          "Mengisi ulang saldo kartu PASMO",
+          "Menukarkan koin 10 yen menjadi uang kertas",
+          "Mencetak tiket masuk museum"
+        ],
+        answer: 1,
+        explain: "チャージします adalah kata serapan modern untuk mengisi ulang (top up) saldo kartu IC seperti Suica atau PASMO."
+      },
+      {
+        prompt: "Setelah selesai membayar di kasir, kamu membutuhkan bukti pembelian untuk laporan kerja. Kalimat yang tepat adalah…",
+        audio: "れしーとをおねがいします",
+        options: [
+          "レシートを おねがいします。",
+          "レシートを あたためますか？",
+          "レシートは、なんがいですか？",
+          "レシートに、のりかえます。"
+        ],
+        optionRomajis: [
+          "Reshiito o onegaishimasu.",
+          "Reshiito o atatamemasu ka?",
+          "Reshiito wa, nangai desu ka?",
+          "Reshiito ni, norikaemasu."
+        ],
+        answer: 0,
+        explain: "レシートをおねがいします adalah ungkapan standar dan sopan untuk meminta struk pembayaran."
       }
     ]
   };
@@ -3011,6 +4019,258 @@
         ],
         answer: 1,
         explain: "しゃしんをとってくれますか？ adalah cara sopan meminta seseorang memotretkan kita."
+      },
+      {
+        prompt: "Rekan kerja bertanya: しゅうまつは、なにをしましたか？ Kamu ingin menjawab 'Saya pergi menonton film'.",
+        audio: "えいがをみにいきました",
+        options: [
+          "えいがを みに いきました。",
+          "えいがを みに いきます。",
+          "えいがで みて いません。",
+          "えいがに みに おきました。"
+        ],
+        optionRomajis: [
+          "Eiga o mi ni ikimashita.",
+          "Eiga o mi ni ikimasu.",
+          "Eiga de mite imasen.",
+          "Eiga ni mi ni okimashita."
+        ],
+        answer: 0,
+        explain: "Karena ditanya aktivitas akhir pekan lalu (しましたか), wajib jawab dengan bentuk lampau 〜ました (いきました)."
+      },
+      {
+        prompt: "Pilih kalimat negasi kuat yang benar untuk 'Kemarin saya tidak makan apa-apa'.",
+        audio: "きのうはなにもたべませんでした",
+        options: [
+          "きのうは、なにも たべました。",
+          "きのうは、どこにも たべませんでした。",
+          "きのうは、なにも たべませんでした。",
+          "きのうは、なにを たべましたか。"
+        ],
+        optionRomajis: [
+          "Kinou wa, nani mo tabemashita.",
+          "Kinou wa, doko ni mo tabemasen deshita.",
+          "Kinou wa, nani mo tabemasen deshita.",
+          "Kinou wa, nani o tabemashita ka."
+        ],
+        answer: 2,
+        explain: "なにも (tidak apa-apa) selalu berpasangan dengan bentuk negatif ませんでした. Gunakan どこにも hanya untuk tempat."
+      },
+      {
+        prompt: "Ubah kalimat kata benda 'きのうは、あめです' (kemarin hujan) menjadi bentuk lampau yang benar.",
+        audio: "きのうはあめでした",
+        options: [
+          "きのうは、あめかったです。",
+          "きのうは、あめでした。",
+          "きのうは、あめくなかったです。",
+          "きのうは、あめました。"
+        ],
+        optionRomajis: [
+          "Kinou wa, amekatta desu.",
+          "Kinou wa, ame deshita.",
+          "Kinou wa, amekunakatta desu.",
+          "Kinou wa, amemashita."
+        ],
+        answer: 1,
+        explain: "Kata benda membentuk kalimat lampau positif dengan でした (あめでした), bukan 〜かったです."
+      },
+      {
+        prompt: "Pilih bentuk lampau positif yang tepat untuk kata sifat な: 'Di sana kemarin sangat tenang (しずか)'.",
+        audio: "そこはとてもしずかでした",
+        options: [
+          "そこは、とても しずかかったです。",
+          "そこは、とても しずか でしたか？",
+          "そこは、とても しずかなくでした。",
+          "そこは、とても しずかでした。"
+        ],
+        optionRomajis: [
+          "Soko wa, totemo shizukakatta desu.",
+          "Soko wa, totemo shizuka deshita ka?",
+          "Soko wa, totemo shizukanaku deshita.",
+          "Soko wa, totemo shizuka deshita."
+        ],
+        answer: 3,
+        explain: "Kata sifat な memakai でした untuk bentuk lampau positif (sama seperti kata benda), bukan 〜かったです."
+      },
+      {
+        prompt: "Ucapkan 'Sangat menyenangkan, tapi agak capek sedikit' setelah pulang jalan-jalan akhir pekan.",
+        audio: "とてもたのしかったです。でも、ちょっとつかれました。",
+        options: [
+          "とても たのしかったです。でも、ちょっと つかれました。",
+          "とても たのしいでした。それに、ちょっと つかれます。",
+          "とても たのしくなかったです。でも、ちょっと げんきです。",
+          "とても たのしかったです。でも、ちょっと つかれませんでした。"
+        ],
+        optionRomajis: [
+          "Totemo tanoshikatta desu. Demo, chotto tsukaremashita.",
+          "Totemo tanoshii deshita. Sore ni, chotto tsukaremasu.",
+          "Totemo tanoshikunakatta desu. Demo, chotto genki desu.",
+          "Totemo tanoshikatta desu. Demo, chotto tsukaremasen deshita."
+        ],
+        answer: 0,
+        explain: "たのしい (kata sifat い) → たのしかったです, lalu gunakan でも (tetapi) untuk menyambung kesan yang sedikit berlawanan (つかれました)."
+      },
+      {
+        prompt: "Pilih bentuk lampau negatif yang tepat untuk 'Minggu lalu tidak begitu sibuk (いそがしい)'.",
+        audio: "せんしゅうはあまりいそがしくなかったです",
+        options: [
+          "せんしゅうは、あまり いそがしいじゃなかったです。",
+          "せんしゅうは、あまり いそがしいかったです。",
+          "せんしゅうは、あまり いそがしくなかったです。",
+          "せんしゅうは、あまり いそがしくありません。"
+        ],
+        optionRomajis: [
+          "Senshuu wa, amari isogashii ja nakatta desu.",
+          "Senshuu wa, amari isogashiikatta desu.",
+          "Senshuu wa, amari isogashikunakatta desu.",
+          "Senshuu wa, amari isogashiku arimasen."
+        ],
+        answer: 2,
+        explain: "Buang huruf い terakhir pada いそがしい lalu tambah くなかったです. Bentuk 〜くありません adalah bentuk sekarang, bukan lampau."
+      },
+      {
+        prompt: "Di depan restoran yakiniku tertulis たべほうだい・のみほうだい. Apa artinya?",
+        audio: "たべほうだいのみほうだい",
+        options: [
+          "Makan sepuasnya dan minum sepuasnya",
+          "Makan di tempat dilarang, hanya bawa pulang",
+          "Khusus pemesanan tiket lewat internet",
+          "Diskon 50% setelah pukul 9 malam"
+        ],
+        optionRomajis: [
+          "Makan sepuasnya dan minum sepuasnya",
+          "Makan di tempat dilarang, hanya bawa pulang",
+          "Khusus pemesanan tiket lewat internet",
+          "Diskon 50% setelah pukul 9 malam"
+        ],
+        answer: 0,
+        explain: "たべほうだい berarti makan sepuasnya dan のみほうだい berarti minum sepuasnya (biasanya dibatasi waktu tertentu)."
+      },
+      {
+        prompt: "Apa itu マンガきっさ yang populer untuk bersantai akhir pekan di Jepang?",
+        audio: "まんがきっさ",
+        options: [
+          "Toko khusus menjual tiket kereta Shinkansen",
+          "Tempat sewa bilik pribadi untuk membaca komik, memakai internet, dan minum sepuasnya",
+          "Kantor pengiriman barang lintas prefektur",
+          "Kolam pemandian air panas luar ruangan"
+        ],
+        optionRomajis: [
+          "Toko khusus menjual tiket kereta Shinkansen",
+          "Tempat sewa bilik pribadi untuk membaca komik, memakai internet, dan minum sepuasnya",
+          "Kantor pengiriman barang lintas prefektur",
+          "Kolam pemandian air panas luar ruangan"
+        ],
+        answer: 1,
+        explain: "マンガきっさ (kafe komik dan internet) menyewakan こしつ (ruang privat) dengan sistem パック (paket durasi)."
+      },
+      {
+        prompt: "Pada tabel tarif masuk akuarium (りょうきんひょう), arti kolom おとな dan こうこうせい adalah…",
+        audio: "おとなとこうこうせい",
+        options: [
+          "Balita gratis dan lansia",
+          "Anak SD dan wisatawan asing",
+          "Rombongan malam dan hari libur",
+          "Dewasa dan pelajar SMA"
+        ],
+        optionRomajis: [
+          "Balita gratis dan lansia",
+          "Anak SD dan wisatawan asing",
+          "Rombongan malam dan hari libur",
+          "Dewasa dan pelajar SMA"
+        ],
+        answer: 3,
+        explain: "おとな adalah dewasa (18 tahun ke atas), こうこうせい adalah pelajar SMA (biasanya perlu menunjukkan kartu pelajar), dan こども adalah anak SD/SMP."
+      },
+      {
+        prompt: "Setelah selesai jalan bersama, teman mengirim chat: いま、いえにつきました！ Artinya…",
+        audio: "いまいえにつきました",
+        options: [
+          "Sekarang saya baru berangkat dari rumah",
+          "Besok saya tidak jadi keluar rumah",
+          "Sekarang saya sudah sampai rumah!",
+          "Saya lupa membawa kunci rumah"
+        ],
+        optionRomajis: [
+          "Sekarang saya baru berangkat dari rumah",
+          "Besok saya tidak jadi keluar rumah",
+          "Sekarang saya sudah sampai rumah!",
+          "Saya lupa membawa kunci rumah"
+        ],
+        answer: 2,
+        explain: "つきました berarti 'sudah tiba/sampai'. Mengirim kabar sudah sampai rumah sangat lazim dalam etika pertemanan di Jepang."
+      },
+      {
+        prompt: "Di dalam museum, kamu ingin memastikan apakah boleh memotret pameran. Kalimat sopan yang tepat adalah…",
+        audio: "しゃしんをとってもいいですか",
+        options: [
+          "すみません、しゃしんを とっても いいですか？",
+          "すみません、しゃしんを おくりますか？",
+          "すみません、しゃしんは つまらないですか？",
+          "すみません、しゃしんを みましたか？"
+        ],
+        optionRomajis: [
+          "Sumimasen, shashin o totte mo ii desu ka?",
+          "Sumimasen, shashin o okurimasu ka?",
+          "Sumimasen, shashin wa tsumaranai desu ka?",
+          "Sumimasen, shashin o mimashita ka?"
+        ],
+        answer: 0,
+        explain: "Gunakan pola V-てもいいですか？ (とります → とってもいいですか？) untuk meminta izin memotret sebelum menyalakan kamera."
+      },
+      {
+        prompt: "Teman mengirim chat: きょうはありがとう！すごくたのしかったよ！ Balasan hangat yang paling alami adalah…",
+        audio: "おつかれさま、ゆっくりやすんでね。しゃしんおくりますね。",
+        options: [
+          "いいえ、ちか1かいです。",
+          "もういちど、かいさつをでてください。",
+          "おつかれさま、ゆっくりやすんでね！しゃしん、おくりますね！",
+          "あまり、おいしくなかったです。"
+        ],
+        optionRomajis: [
+          "Iie, chika ikkai desu.",
+          "Mou ichido, kaisatsu o dete kudasai.",
+          "Otsukaresama, yukkuri yasunde ne! Shashin, okurimasu ne!",
+          "Amari, oishikunakatta desu."
+        ],
+        answer: 2,
+        explain: "おつかれさま (terima kasih atas hari ini) dan ゆっくりやすんでね (istirahat yang cukup ya) adalah penutup chat pulang yang sangat hangat."
+      },
+      {
+        prompt: "Bercerita tentang akhir pekan, temanmu berkata: すいぞくかんで、ペンギンとクラゲをみました。 Apa yang dia lihat?",
+        audio: "すいぞくかんでぺんぎんとくらげをみました",
+        options: [
+          "Kucing hoki dan anjing laut di stasiun",
+          "Penguin dan ubur-ubur di akuarium",
+          "Pemandian air panas dan bunga sakura",
+          "Pameran robot di gedung pemerintah"
+        ],
+        optionRomajis: [
+          "Kucing hoki dan anjing laut di stasiun",
+          "Penguin dan ubur-ubur di akuarium",
+          "Pemandian air panas dan bunga sakura",
+          "Pameran robot di gedung pemerintah"
+        ],
+        answer: 1,
+        explain: "すいぞくかん berarti akuarium wisata, ペンギン adalah penguin, dan クラゲ adalah ubur-ubur."
+      },
+      {
+        prompt: "Ikon film monster klasik Jepang ゴジラ (Godzilla) pertama kali tayang pada tahun…",
+        audio: "ごじらのえいが",
+        options: [
+          "1988",
+          "2004",
+          "2024",
+          "1954"
+        ],
+        optionRomajis: [
+          "1988",
+          "2004",
+          "2024",
+          "1954"
+        ],
+        answer: 3,
+        explain: "Film pertama ゴジラ tayang pada tahun 1954 di bawah arahan sutradara Ishiro Honda dan menjadi ikon budaya populer Jepang."
       }
     ]
   };
@@ -3706,6 +4966,258 @@
         ],
         answer: 2,
         explain: "マイナほけんしょう adalah kartu My Number terintegrasi asuransi kesehatan publik Jepang yang praktis dibawa saat bepergian."
+      },
+      {
+        prompt: "Rekan kerja bertanya: にほんで、なにがしたいですか？ Kamu ingin menjawab 'Saya ingin mendaki Gunung Fuji'.",
+        audio: "ふじさんにのぼりたいです",
+        options: [
+          "ふじさんに のぼりますたいです。",
+          "ふじさんに のぼりたいです。",
+          "ふじさんを のぼりませんでした。",
+          "ふじさんで のぼりたくないです。"
+        ],
+        optionRomajis: [
+          "Fujisan ni noborimasutai desu.",
+          "Fujisan ni noboritai desu.",
+          "Fujisan o noborimasen deshita.",
+          "Fujisan de noboritakunai desu."
+        ],
+        answer: 1,
+        explain: "Hapus ます dari kata kerja lalu tambah たいです (のぼります → のぼりたいです). Jangan menggabungkan ますたい."
+      },
+      {
+        prompt: "Untuk menyatakan 'Saya ingin mencoba naik Shinkansen', kalimat yang paling alami adalah…",
+        audio: "しんかんせんにのってみたいです",
+        options: [
+          "しんかんせんを のりましたいです。",
+          "しんかんせんに のらたいです。",
+          "しんかんせんは もうすぎました。",
+          "しんかんせんに のってみたいです。"
+        ],
+        optionRomajis: [
+          "Shinkansen o norimashitai desu.",
+          "Shinkansen ni noratai desu.",
+          "Shinkansen wa mou sugimashita.",
+          "Shinkansen ni notte mitai desu."
+        ],
+        answer: 3,
+        explain: "Pola V-てみたいです menyatakan keinginan untuk mencoba pengalaman baru, dan naik kendaraan tetap memakai partikel に."
+      },
+      {
+        prompt: "Pilih kata yang tepat untuk tempat yang belum ditentukan: 'Saya ingin makan di suatu tempat'.",
+        audio: "どこかでごはんをたべたいです",
+        options: [
+          "どこにも で、ごはんを たべたいです。",
+          "なにも で、ごはんを たべたいです。",
+          "どこか で、ごはんを たべたいです。",
+          "だれか に、ごはんを たべませんでした。"
+        ],
+        optionRomajis: [
+          "Doko ni mo de, gohan o tabetai desu.",
+          "Nani mo de, gohan o tabetai desu.",
+          "Dokoka de, gohan o tabetai desu.",
+          "Dareka ni, gohan o tabemasen deshita."
+        ],
+        answer: 2,
+        explain: "どこか berarti 'suatu tempat' untuk lokasi yang belum diputuskan. どこにも hanya dipakai dengan kalimat negatif (〜ません)."
+      },
+      {
+        prompt: "Pilih kata sambung yang tepat untuk dua kesan searah: 'Pemandangannya indah. ( … ), makanannya juga enak.'",
+        audio: "けしきがきれいでした。それに、ごはんもおいしかったです。",
+        options: [
+          "それに",
+          "でも",
+          "あまり",
+          "どこにも"
+        ],
+        optionRomajis: [
+          "Sore ni",
+          "Demo",
+          "Amari",
+          "Doko ni mo"
+        ],
+        answer: 0,
+        explain: "それに (selain itu) dipakai untuk menumpuk dua kesan yang sama-sama positif atau sama-sama negatif. Gunakan でも bila berlawanan."
+      },
+      {
+        prompt: "Kamu sudah menyebut satu rencana, lalu ingin menambahkan satu keinginan lain secara lisan: 'Saya ingin mendaki Gunung Fuji. ( … ), saya juga ingin masuk onsen.'",
+        audio: "ふじさんにのぼりたいです。あと、おんせんにもはいりたいです。",
+        options: [
+          "でも",
+          "とても",
+          "ぜひ",
+          "あと"
+        ],
+        optionRomajis: [
+          "Demo",
+          "Totemo",
+          "Zehi",
+          "Ato"
+        ],
+        answer: 3,
+        explain: "あと (lalu / selain itu juga) sangat alami untuk menambah informasi atau rencana baru dalam percakapan lisan."
+      },
+      {
+        prompt: "Pilih kalimat dengan partikel arah tujuan yang benar untuk 'Bulan depan saya pergi ke Hiroshima'.",
+        audio: "らいげつひろしまへいきます",
+        options: [
+          "らいげつ、ひろしまを いきます。",
+          "らいげつ、ひろしまへ いきます。",
+          "らいげつ、ひろしまの いきます。",
+          "らいげつ、ひろしまが いきました。"
+        ],
+        optionRomajis: [
+          "Raigetsu, Hiroshima o ikimasu.",
+          "Raigetsu, Hiroshima e ikimasu.",
+          "Raigetsu, Hiroshima no ikimasu.",
+          "Raigetsu, Hiroshima ga ikimashita."
+        ],
+        answer: 1,
+        explain: "Tujuan arah pergi memakai partikel へ (atau に). Jangan memakai を untuk kata kerja いきます."
+      },
+      {
+        prompt: "Saat ditanya soal persiapan hotel untuk Golden Week, temanmu menjawab: もうよやくしました。 Artinya…",
+        audio: "もうよやくしました",
+        options: [
+          "Saya belum tahu tempatnya",
+          "Saya tidak jadi pergi berlibur",
+          "Sudah saya pesan / reservasi",
+          "Saya lupa membawa tiket pulang"
+        ],
+        optionRomajis: [
+          "Saya belum tahu tempatnya",
+          "Saya tidak jadi pergi berlibur",
+          "Sudah saya pesan / reservasi",
+          "Saya lupa membawa tiket pulang"
+        ],
+        answer: 2,
+        explain: "もう berarti sudah, dan よやくしました adalah sudah memesan/reservasi (hotel, tiket, atau restoran)."
+      },
+      {
+        prompt: "Di postingan SNS perjalanan tertulis: てんきがよくて、ふじさんがきれいにみえました。 Artinya…",
+        audio: "てんきがよくてふじさんがきれいにみえました",
+        options: [
+          "Cuacanya cerah sehingga Gunung Fuji terlihat indah",
+          "Karena hujan deras, Gunung Fuji tidak terlihat sama sekali",
+          "Gunung Fuji ditutup karena salju tebal",
+          "Perjalanan ke Gunung Fuji sangat macet"
+        ],
+        optionRomajis: [
+          "Cuacanya cerah sehingga Gunung Fuji terlihat indah",
+          "Karena hujan deras, Gunung Fuji tidak terlihat sama sekali",
+          "Gunung Fuji ditutup karena salju tebal",
+          "Perjalanan ke Gunung Fuji sangat macet"
+        ],
+        answer: 0,
+        explain: "てんきがよくて berarti cuacanya bagus, dan きれいにみえました berarti terlihat dengan indah."
+      },
+      {
+        prompt: "Pada rambu pemandian air panas (おんせんサイン), arti だついじょ dan おんなゆ adalah…",
+        audio: "だついじょとおんなゆ",
+        options: [
+          "Kolam luar ruangan dan meja makan malam",
+          "Pemandian pria dan resepsionis tiket",
+          "Area sepatu luar dan toko oleh-oleh",
+          "Ruang melepas pakaian/loker dan area pemandian wanita (tirai merah/oranye)"
+        ],
+        optionRomajis: [
+          "Kolam luar ruangan dan meja makan malam",
+          "Pemandian pria dan resepsionis tiket",
+          "Area sepatu luar dan toko oleh-oleh",
+          "Ruang melepas pakaian/loker dan area pemandian wanita (tirai merah/oranye)"
+        ],
+        answer: 3,
+        explain: "おんなゆ bertirai merah/oranye untuk wanita (おとこゆ biru/abu-abu untuk pria), dan だついじょ adalah ruang ganti dan loker."
+      },
+      {
+        prompt: "Rangkaian hari libur panjang Golden Week berlangsung pada akhir April hingga awal Mei. Saran paling penting sebelum berwisata saat itu adalah…",
+        audio: "ごーるでんうぃーくのよやく",
+        options: [
+          "Datang langsung ke hotel tanpa reservasi agar lebih murah",
+          "Pesan tiket dan hotel jauh-jauh hari karena harga melonjak dan cepat habis",
+          "Semua taman hiburan tutup selama Golden Week",
+          "Tidak boleh naik Shinkansen selama bulan Mei"
+        ],
+        optionRomajis: [
+          "Datang langsung ke hotel tanpa reservasi agar lebih murah",
+          "Pesan tiket dan hotel jauh-jauh hari karena harga melonjak dan cepat habis",
+          "Semua taman hiburan tutup selama Golden Week",
+          "Tidak boleh naik Shinkansen selama bulan Mei"
+        ],
+        answer: 1,
+        explain: "Golden Week adalah musim puncak liburan domestik Jepang, jadi tiket kereta/pesawat dan kamar hotel wajib dipesan sejak awal."
+      },
+      {
+        prompt: "Saat naik Shinkansen di beberapa jalur utama dengan membawa koper berukuran ekstra besar, hal yang wajib diperhatikan adalah…",
+        audio: "しんかんせんのおおきなにもつ",
+        options: [
+          "Koper boleh ditaruh di tengah lorong pintu keluar",
+          "Koper wajib dikirim terpisah ke bandara saja",
+          "Penumpang dilarang membawa koper sama sekali",
+          "Pesan kursi khusus ruang bagasi sebelumnya secara daring"
+        ],
+        optionRomajis: [
+          "Koper boleh ditaruh di tengah lorong pintu keluar",
+          "Koper wajib dikirim terpisah ke bandara saja",
+          "Penumpang dilarang membawa koper sama sekali",
+          "Pesan kursi khusus ruang bagasi sebelumnya secara daring"
+        ],
+        answer: 3,
+        explain: "Beberapa jalur Shinkansen mewajibkan reservasi kursi khusus ruang bagasi bagi koper berukuran ekstra besar."
+      },
+      {
+        prompt: "Musim pendakian resmi Gunung Fuji (3.776 m) yang memungkinkan pemula naik ke puncak dibuka sekitar…",
+        audio: "ふじさんのなつやすみとざん",
+        options: [
+          "Awal Juli hingga awal September",
+          "Awal Desember hingga akhir Februari",
+          "Sepanjang tahun tanpa penutupan",
+          "Hanya satu minggu saat Tahun Baru"
+        ],
+        optionRomajis: [
+          "Awal Juli hingga awal September",
+          "Awal Desember hingga akhir Februari",
+          "Sepanjang tahun tanpa penutupan",
+          "Hanya satu minggu saat Tahun Baru"
+        ],
+        answer: 0,
+        explain: "Di luar awal Juli–awal September, jalur puncak Gunung Fuji ditutup demi keselamatan akibat salju dan badai es."
+      },
+      {
+        prompt: "Camilan tradisional favorit karakter Doraemon dan kota pelabuhan terbesar kedua di Jepang dekat Tokyo berturut-turut adalah…",
+        audio: "どらやきとよこはま",
+        options: [
+          "たいやき dan Beppu",
+          "どらやき dan Yokohama",
+          "コロッケ dan Hiroshima",
+          "おにぎり dan Nara"
+        ],
+        optionRomajis: [
+          "Taiyaki dan Beppu",
+          "Dorayaki dan Yokohama",
+          "Korokke dan Hiroshima",
+          "Onigiri dan Nara"
+        ],
+        answer: 1,
+        explain: "どらやき adalah dua kue lembut isi pasta kacang merah manis, dan Yokohama berjarak sekitar 30 menit kereta dari Tokyo."
+      },
+      {
+        prompt: "Teman mengajakmu ke Kyoto dan kamu sangat bersemangat menjawab: ぜひいきたいです！ Nuansa kata ぜひ adalah…",
+        audio: "ぜひいきたいです",
+        options: [
+          "Sepertinya tidak sempat pergi",
+          "Mungkin lain kali saja",
+          "Sangat ingin / pasti mau sekali pergi",
+          "Sudah pernah bosan ke sana"
+        ],
+        optionRomajis: [
+          "Sepertinya tidak sempat pergi",
+          "Mungkin lain kali saja",
+          "Sangat ingin / pasti mau sekali pergi",
+          "Sudah pernah bosan ke sana"
+        ],
+        answer: 2,
+        explain: "ぜひ menambahkan penekanan antusiasme ('pasti / sangat ingin / jangan sampai dilewatkan')."
       }
     ]
   };
