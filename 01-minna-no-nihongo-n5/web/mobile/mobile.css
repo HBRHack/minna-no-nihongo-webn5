@@ -2063,6 +2063,44 @@ html[data-theme="dark"] .m-quick-pill-irodori {
   border-color: var(--color-accent);
   box-shadow: inset 0 0 0 1px var(--color-accent);
 }
+.m-town-start-bar {
+  padding: 12px;
+  border-radius: 14px;
+  border: 1.5px solid var(--color-accent-border);
+  background: var(--color-accent-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.m-town-cat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.m-town-cat-heading {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-ink);
+  margin: 6px 0 0;
+  padding-bottom: 4px;
+  border-bottom: 1.5px solid var(--color-border);
+}
+.m-kana-focus-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.m-kana-focus-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
 .m-blind-prompt {
   width: 100%;
   text-align: center;

@@ -239,6 +239,64 @@ check("Paritas wiring PC (app.js) & Mobile (mobile.js) untuk v67", () => {
   assert.match(mobCode, /id="btnMobKjRetryWrong"/);
 });
 
+check("Kana Town 32 baris Gojuuon terkategori + Layar Tes Fokus Anti-Clue (Desktop & Mobile)", () => {
+  const dists = townData.districts;
+  assert.equal(dists.length, 32, `Kana Town wajib tepat 32 blok Gojuuon, dapat ${dists.length}`);
+  const byGrp = {};
+  dists.forEach((d) => { byGrp[d.group] = (byGrp[d.group] || 0) + 1; });
+  assert.deepEqual(byGrp, {
+    hiragana: 10,
+    katakana: 10,
+    dakuten_hira: 5,
+    dakuten_kata: 5,
+    yoon: 1,
+    lookalike: 1
+  });
+  ["hira-8", "kata-2", "kata-3", "kata-4", "dakuten-hira", "dakuten-kata"].forEach((oldId) => {
+    assert.ok(!dists.some((d) => d.id === oldId), `Blok gabungan lama ${oldId} tidak boleh tersisa`);
+  });
+
+  const appCode = readDesktopSrc();
+  const mobCode = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
+  for (const tok of [
+    "townActive",
+    "writerQuizActive",
+    'id="btnTownStart"',
+    'id="btnTownBackSetup"',
+    'id="btnWriterStartQuiz"',
+    'id="btnWriterBackSetup"',
+    "town-cat-heading"
+  ]) {
+    assert.ok(appCode.includes(tok), `Desktop wajib memiliki ${tok}`);
+  }
+  for (const tok of [
+    "townActive",
+    "writerQuizActive",
+    'id="btnMobTownStart"',
+    'id="btnMobTownBackSetup"',
+    'id="btnMobWriterStartQuiz"',
+    'id="btnMobWriterBackSetup"',
+    "m-town-cat-heading"
+  ]) {
+    assert.ok(mobCode.includes(tok), `Mobile wajib memiliki ${tok}`);
+  }
+});
+
+check("Boot Loading Screen N5 (Desktop & Mobile) terpasang dengan progress bar & watchdog", () => {
+  const deskHtml = fs.readFileSync(new URL("../web/index.html", import.meta.url), "utf8");
+  const mobHtml = fs.readFileSync(new URL("../web/mobile/index.html", import.meta.url), "utf8");
+  const deskApp = fs.readFileSync(new URL("../web/app.js", import.meta.url), "utf8");
+  const mobApp = fs.readFileSync(new URL("../web/mobile/mobile.js", import.meta.url), "utf8");
+
+  for (const [label, html] of [["web/index.html", deskHtml], ["web/mobile/index.html", mobHtml]]) {
+    for (const tok of ['id="mnnBootLoader"', "__mnnLoadStep", "__mnnHideBootLoader", 'id="mnnBootRetry"']) {
+      assert.ok(html.includes(tok), `${label} wajib memuat ${tok}`);
+    }
+  }
+  assert.ok(deskApp.includes("__mnnHideBootLoader()"), "web/app.js wajib memanggil __mnnHideBootLoader()");
+  assert.ok(mobApp.includes("__mnnHideBootLoader()"), "web/mobile/mobile.js wajib memanggil __mnnHideBootLoader()");
+});
+
 check("Kelengkapan akhir N5: Fondasi 11 pilar (5 kategori + jembatan N4) + Referensi 26 topik (260 soal unik valid)", () => {
   const dataCtx = { window: {} };
   vm.createContext(dataCtx);

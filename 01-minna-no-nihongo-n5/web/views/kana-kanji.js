@@ -77,6 +77,8 @@ export function createKanaKanjiView(ctx) {
     state.view = "kana";
     state.selectedNum = null;
     state.kanaTab = subTab || "hiragana";
+    state.townActive = false;
+    state.writerQuizActive = false;
     state.activeTab = state.kanaTab === "kuis" ? "kuis" : "materi";
     if (state.kanaTab === "hiragana") {
       state.selectedKana = KANA_DATA.hiraganaRows[0] && KANA_DATA.hiraganaRows[0].cells[0];
@@ -121,37 +123,42 @@ export function createKanaKanjiView(ctx) {
     const prof = activeProfile();
     const savedAll = prof.kana && prof.kana.all;
     const kanaSum = typeof summarizeKanaProgress === "function" ? summarizeKanaProgress(prof) : { kanaMasteredTotal: 0, kanjiMastered: 0, townDone: 0, readingDone: 0 };
+    const isKanaFocusTest = (state.kanaTab === "town" && state.townActive) || (state.kanaTab === "tulis" && state.writerMode === "quiz" && state.writerQuizActive);
 
-    ws.innerHTML = `
-      <section class="chapter-header">
-        <div class="chapter-header-top">
-          <span class="zone-pill zone-green">MODUL AKSARA · KANA TOWN, KOREKSI TULIS, BACA 10, &amp; KANJI KOTOBA</span>
-          <span class="zone-pill zone-neutral">Hafal Tulis: ${kanaSum.kanaMasteredTotal}/92 Kana · ${kanaSum.kanjiMastered} Kanji</span>
-          <span class="zone-pill zone-neutral">Pos Town: ${kanaSum.townDone}/16 · Baca 10: ${kanaSum.readingDone}/5</span>
-          ${savedAll ? `<span class="zone-pill zone-green">Kuis Kana: ${savedAll.bestPct}%</span>` : ""}
-        </div>
-        <h1 class="page-title">${esc(KANA_DATA.title)}</h1>
-        <p class="page-lead">${esc(KANA_DATA.subtitle)}</p>
+    if (isKanaFocusTest) {
+      ws.innerHTML = `<div id="chapterBody"></div>`;
+    } else {
+      ws.innerHTML = `
+        <section class="chapter-header">
+          <div class="chapter-header-top">
+            <span class="zone-pill zone-green">MODUL AKSARA · KANA TOWN, KOREKSI TULIS, BACA 10, &amp; KANJI KOTOBA</span>
+            <span class="zone-pill zone-neutral">Hafal Tulis: ${kanaSum.kanaMasteredTotal}/92 Kana · ${kanaSum.kanjiMastered} Kanji</span>
+            <span class="zone-pill zone-neutral">Baris Town: ${kanaSum.townDone}/32 · Baca 10: ${kanaSum.readingDone}/5</span>
+            ${savedAll ? `<span class="zone-pill zone-green">Kuis Kana: ${savedAll.bestPct}%</span>` : ""}
+          </div>
+          <h1 class="page-title">${esc(KANA_DATA.title)}</h1>
+          <p class="page-lead">${esc(KANA_DATA.subtitle)}</p>
 
-        <div class="mode-tabs" role="tablist" aria-label="Tab modul Kana">
-          <button type="button" class="mode-tab ${state.kanaTab === "hiragana" ? "is-active" : ""}" data-ktab="hiragana">あ Hiragana (46)</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "katakana" ? "is-active" : ""}" data-ktab="katakana">ア Katakana (46)</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "town" ? "is-active" : ""}" data-ktab="town">🏘️ Kana Town</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "tulis" ? "is-active" : ""}" data-ktab="tulis">✍️ Koreksi Tulis</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "baca" ? "is-active" : ""}" data-ktab="baca">📖 Baca 10 Kalimat</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "kanji" ? "is-active" : ""}" data-ktab="kanji">🈯 Kanji Bab 1–25</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "aturan" ? "is-active" : ""}" data-ktab="aturan">゛ Aturan Bunyi</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "kembar" ? "is-active" : ""}" data-ktab="kembar">👀 Kembar</button>
-          <button type="button" class="mode-tab ${state.kanaTab === "kuis" ? "is-active" : ""}" data-ktab="kuis">📝 Kuis (${KANA_DATA.questions.length})</button>
-        </div>
-      </section>
+          <div class="mode-tabs" role="tablist" aria-label="Tab modul Kana">
+            <button type="button" class="mode-tab ${state.kanaTab === "hiragana" ? "is-active" : ""}" data-ktab="hiragana">あ Hiragana (46)</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "katakana" ? "is-active" : ""}" data-ktab="katakana">ア Katakana (46)</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "town" ? "is-active" : ""}" data-ktab="town">🏘️ Kana Town</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "tulis" ? "is-active" : ""}" data-ktab="tulis">✍️ Koreksi Tulis</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "baca" ? "is-active" : ""}" data-ktab="baca">📖 Baca 10 Kalimat</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "kanji" ? "is-active" : ""}" data-ktab="kanji">🈯 Kanji Bab 1–25</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "aturan" ? "is-active" : ""}" data-ktab="aturan">゛ Aturan Bunyi</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "kembar" ? "is-active" : ""}" data-ktab="kembar">👀 Kembar</button>
+            <button type="button" class="mode-tab ${state.kanaTab === "kuis" ? "is-active" : ""}" data-ktab="kuis">📝 Kuis (${KANA_DATA.questions.length})</button>
+          </div>
+        </section>
 
-      <div id="chapterBody"></div>
-    `;
+        <div id="chapterBody"></div>
+      `;
 
-    ws.querySelectorAll("[data-ktab]").forEach((btn) => {
-      btn.addEventListener("click", () => openKana(btn.dataset.ktab));
-    });
+      ws.querySelectorAll("[data-ktab]").forEach((btn) => {
+        btn.addEventListener("click", () => openKana(btn.dataset.ktab));
+      });
+    }
 
     const body = document.getElementById("chapterBody");
     if (state.kanaTab === "hiragana" || state.kanaTab === "katakana") {
@@ -360,30 +367,248 @@ export function createKanaKanjiView(ctx) {
       fetchLazyAsset("lazyKanaTown", "./data/kana-town-reading.json", () => {
         if (state.kanaTab === "town") renderKanaView();
       });
-      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat 16 Pos Kana Town...")}</p></section>`;
+      body.innerHTML = `<section class="grammar-card" style="margin-top:16px;"><p>${esc(state.lazyErrorMsg || "⏳ Memuat 32 Baris Gojuuon Kana Town...")}</p></section>`;
       return;
     }
 
     const prof = activeProfile();
     ensureExtendedProfileFields(prof);
     const districts = Array.isArray(data.districts) ? data.districts : [];
-    const groups = [
-      ["all", `Semua Pos (${districts.length})`],
-      ["hiragana", "Hiragana (8)"],
-      ["katakana", "Katakana (4)"],
-      ["dakuten", "Dakuten ゛゜ (2)"],
-      ["yoon", "Yoon ゃゅょ (1)"],
-      ["lookalike", "Kembar & Sokuon (1)"]
+    const TOWN_CATEGORIES = [
+      { id: "hiragana", tab: "あ Hiragana Murni", heading: "あ Hiragana Murni (10 Baris)" },
+      { id: "katakana", tab: "ア Katakana Murni", heading: "ア Katakana Murni (10 Baris)" },
+      { id: "dakuten_hira", tab: "が Dakuten Hira", heading: "が Dakuten & Handakuten Hiragana (5 Baris)" },
+      { id: "dakuten_kata", tab: "ガ Dakuten Kata", heading: "ガ Dakuten & Handakuten Katakana (5 Baris)" },
+      { id: "yoon", tab: "ゃ Yoon", heading: "ゃ Yoon / Bunyi Gabung" },
+      { id: "lookalike", tab: "👀 Kembar", heading: "👀 Huruf Kembar, Sokuon & Chouon" }
     ];
-    const filtered = state.townGroup === "all" ? districts : districts.filter((d) => d.group === state.townGroup);
-    if (!Array.isArray(state.townSelectedPosIds) || state.townSelectedPosIds.length === 0) {
+    const groups = [
+      ["all", `Semua (${districts.length})`],
+      ...TOWN_CATEGORIES.map((c) => [c.id, `${c.tab} (${districts.filter((d) => d.group === c.id).length})`])
+    ];
+    const validIds = new Set(districts.map((d) => d.id));
+    state.townSelectedPosIds = (Array.isArray(state.townSelectedPosIds) ? state.townSelectedPosIds : []).filter((id) => validIds.has(id));
+    if (state.townSelectedPosIds.length === 0) {
       state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
     }
     const customInfo = buildCustomTownPool(districts, state.townSelectedPosIds, state.townSelectedChars);
+    const savedPos = prof.kanaProgress.townPos || {};
+    const selPosSet = new Set(state.townSelectedPosIds);
+    const selCharSet = new Set(state.townSelectedChars || []);
+    const activeLoopVal = sanitizeLoopTarget(state.townLoopTarget);
+
+    // ===== LAYAR PENGATURAN (ANTI-CLUE: BELUM MENAMPILKAN SOAL) =====
+    if (!state.townActive) {
+      const catsToRender = state.townGroup === "all"
+        ? TOWN_CATEGORIES
+        : TOWN_CATEGORIES.filter((c) => c.id === state.townGroup);
+      const goalLabel = state.townGoal === "test" ? "Tes" : "Hafalan";
+
+      const renderDistrictCard = (d) => {
+        const st = savedPos[d.id];
+        const done = st && st.bestPct >= 80;
+        const isPicked = selPosSet.has(d.id);
+        return `
+          <button type="button" class="town-card ${isPicked ? "is-active" : ""} ${done ? "is-done" : ""}" data-tpos="${esc(d.id)}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
+              <strong>${isPicked ? "✓ " : ""}${esc(d.title)}</strong>
+              ${st ? `<span class="zone-pill ${done ? "zone-green" : "zone-amber"}">${st.bestPct}%</span>` : `<span class="zone-pill zone-neutral">${d.items.length}</span>`}
+            </div>
+            <span style="font-size:12px; color:var(--color-ink-muted);">${esc(d.subtitle)}</span>
+            <span class="jp" style="font-size:13px;">${esc(d.items.slice(0, 6).map((x) => x.k).join(" · "))}</span>
+          </button>
+        `;
+      };
+
+      body.innerHTML = `
+        <div class="kotoba-filter-row" style="margin-top:16px;">
+          <div class="kotoba-setting-pills">
+            ${groups.map(([gKey, gLabel]) => `
+              <button type="button" class="filter-chip ${state.townGroup === gKey ? "is-active" : ""}" data-tgroup="${gKey}">${esc(gLabel)}</button>
+            `).join("")}
+          </div>
+          <div class="kotoba-setting-pills">
+            ${[["kana2rom","Kana → Romaji"],["rom2kana","Romaji → Kana"],["pair","あ ↔ ア"],["audio","🔊 Audio → Kana"]].map(([mKey, mLbl]) => `
+              <button type="button" class="filter-chip ${state.townMode === mKey ? "is-active" : ""}" data-tmode="${mKey}">${esc(mLbl)}</button>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="town-start-bar">
+          <div>
+            <strong>🎯 Siap Mulai: ${customInfo.selectedDistricts.length} Baris · ${customInfo.pool.length} Huruf Aktif</strong>
+            <div style="font-size:12.5px; color:var(--color-ink-muted);">Saat tes dimulai, seluruh tab papan huruf &amp; daftar baris disembunyikan agar bebas clue.</div>
+          </div>
+          <button type="button" class="btn-primary" id="btnTownStart" ${customInfo.pool.length ? "" : "disabled"}>▶️ Mulai ${esc(goalLabel)} (${customInfo.pool.length} Huruf)</button>
+        </div>
+
+        <div class="town-custom-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="font-size:13.5px;">Pilih Cepat Kategori / Baris</strong>
+            <div class="kotoba-setting-pills">
+              <button type="button" class="pill-btn" id="btnTownPickAllPos">Pilih Semua</button>
+              <button type="button" class="pill-btn" id="btnTownPickHiraPos">Semua Hira Murni</button>
+              <button type="button" class="pill-btn" id="btnTownPickKataPos">Semua Kata Murni</button>
+              <button type="button" class="pill-btn" id="btnTownPickDakHiraPos">Dakuten Hira</button>
+              <button type="button" class="pill-btn" id="btnTownPickDakKataPos">Dakuten Kata</button>
+              <button type="button" class="pill-btn" id="btnTownResetPos1">Reset (A–O)</button>
+            </div>
+          </div>
+          <div class="loop-bar">
+            <button type="button" class="filter-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-tgoal="loop">🔁 Mode Hafalan (Loop)</button>
+            <button type="button" class="filter-chip ${state.townGoal === "test" ? "is-active" : ""}" data-tgoal="test">📝 Mode Testing (Ujian 1×)</button>
+            ${state.townGoal === "loop" ? `
+              <button type="button" class="filter-chip ${state.townRetryWrong ? "chip-amber is-active" : ""}" id="btnTownRetryToggle" title="Huruf yang salah akan diulang sampai 2× benar beruntun">
+                🔁 Ulangi Salah (2× Benar): ${state.townRetryWrong ? "ON" : "OFF"}
+              </button>
+              <span style="font-size:12.5px; color:var(--color-ink-muted); margin-left:6px;">Loop:</span>
+              ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️ Infinite"]].map(([lv, lbl]) => `
+                <button type="button" class="filter-chip ${activeLoopVal === lv ? "is-active" : ""}" data-tloop="${lv}">${esc(lbl)}</button>
+              `).join("")}
+              <input type="number" min="1" max="20" id="townLoopInput" class="loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" title="Atur jumlah putaran bebas (1–20)" />
+            ` : `<span class="zone-pill zone-amber">Setiap huruf diuji tepat 1× tanpa pengulangan</span>`}
+          </div>
+          <div class="loop-bar" style="margin-top:6px;">
+            <span style="font-size:12.5px; font-weight:700;">Format Jawab:</span>
+            ${[["mcq","🔤 ABCD"],["input","⌨️ Isian Murni"],["mix","🔀 Campur"]].map(([fk, fl]) => `
+              <button type="button" class="filter-chip ${state.townAnswerFormat === fk ? "is-active" : ""}" data-tformat="${fk}">${esc(fl)}</button>
+            `).join("")}
+            <span class="zone-pill zone-green">🎯 Opsi ketat dari ${customInfo.pool.length} huruf terpilih</span>
+            ${customInfo.pool.length === 1 ? `<span class="zone-pill zone-amber">1 huruf → otomatis Isian Murni</span>` : ""}
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              <span style="font-size:12.5px; color:var(--color-ink-muted);">Pilih huruf satu per satu (${selCharSet.size > 0 ? `${selCharSet.size} dipilih` : "Semua huruf dari baris tercentang"}):</span>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="pill-btn" id="btnTownAllChars">Centang Semua</button>
+                <button type="button" class="pill-btn" id="btnTownClearChars">Semua (Default)</button>
+              </div>
+            </div>
+            <div class="town-char-chips">
+              ${customInfo.allPosItems.map((it) => `
+                <button type="button" class="town-char-chip ${selCharSet.has(it.k) ? "is-picked" : ""}" data-tchar="${esc(it.k)}">${esc(it.k)}</button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        ${catsToRender.map((cat) => {
+          const itemsInCat = districts.filter((d) => d.group === cat.id);
+          if (!itemsInCat.length) return "";
+          return `
+            <section class="town-cat-section">
+              <h2 class="town-cat-heading">${esc(cat.heading)}</h2>
+              <div class="town-grid">${itemsInCat.map(renderDistrictCard).join("")}</div>
+            </section>
+          `;
+        }).join("")}
+      `;
+
+      body.querySelectorAll("[data-tgroup]").forEach((btn) => btn.addEventListener("click", () => {
+        state.townGroup = btn.dataset.tgroup;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-tmode]").forEach((btn) => btn.addEventListener("click", () => {
+        state.townMode = btn.dataset.tmode;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-tgoal]").forEach((btn) => btn.addEventListener("click", () => {
+        state.townGoal = btn.dataset.tgoal;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-tloop]").forEach((btn) => btn.addEventListener("click", () => {
+        state.townLoopTarget = sanitizeLoopTarget(btn.dataset.tloop);
+        renderKanaView();
+      }));
+      const loopInp = document.getElementById("townLoopInput");
+      if (loopInp) loopInp.addEventListener("change", () => {
+        state.townLoopTarget = sanitizeLoopTarget(loopInp.value);
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-tpos]").forEach((btn) => btn.addEventListener("click", () => {
+        const id = btn.dataset.tpos;
+        const curSet = new Set(state.townSelectedPosIds);
+        if (curSet.has(id)) {
+          if (curSet.size > 1) curSet.delete(id);
+        } else {
+          curSet.add(id);
+        }
+        state.townSelectedPosIds = [...curSet];
+        state.townSelectedChars = [];
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-tchar]").forEach((btn) => btn.addEventListener("click", () => {
+        const ch = btn.dataset.tchar;
+        const set = new Set(state.townSelectedChars);
+        if (set.has(ch)) set.delete(ch);
+        else set.add(ch);
+        state.townSelectedChars = [...set];
+        renderKanaView();
+      }));
+      document.getElementById("btnTownPickAllPos").addEventListener("click", () => {
+        state.townSelectedPosIds = districts.map((d) => d.id);
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownPickHiraPos").addEventListener("click", () => {
+        state.townSelectedPosIds = districts.filter((d) => d.group === "hiragana").map((d) => d.id);
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownPickKataPos").addEventListener("click", () => {
+        state.townSelectedPosIds = districts.filter((d) => d.group === "katakana").map((d) => d.id);
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownPickDakHiraPos").addEventListener("click", () => {
+        state.townSelectedPosIds = districts.filter((d) => d.group === "dakuten_hira").map((d) => d.id);
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownPickDakKataPos").addEventListener("click", () => {
+        state.townSelectedPosIds = districts.filter((d) => d.group === "dakuten_kata").map((d) => d.id);
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownResetPos1").addEventListener("click", () => {
+        state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      document.getElementById("btnTownAllChars").addEventListener("click", () => {
+        state.townSelectedChars = customInfo.allPosItems.map((it) => it.k);
+        renderKanaView();
+      });
+      document.getElementById("btnTownClearChars").addEventListener("click", () => {
+        state.townSelectedChars = [];
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-tformat]").forEach((btn) => btn.addEventListener("click", () => {
+        state.townAnswerFormat = btn.dataset.tformat;
+        state.townMcqOpts = [];
+        state.townInput = "";
+        renderKanaView();
+      }));
+      const btnTownRetryTog = document.getElementById("btnTownRetryToggle");
+      if (btnTownRetryTog) btnTownRetryTog.addEventListener("click", () => {
+        state.townRetryWrong = !state.townRetryWrong;
+        renderKanaView();
+      });
+      const btnStart = document.getElementById("btnTownStart");
+      if (btnStart) btnStart.addEventListener("click", () => {
+        if (!customInfo.pool.length) return;
+        prepareTownDeck(districts);
+        state.townActive = true;
+        renderKanaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      return;
+    }
+
+    // ===== LAYAR TES FOKUS STERIL (0% CLUE) =====
     if (!state.townDeck.length && customInfo.pool.length) {
       prepareTownDeck(districts);
     }
-
     const isInf = state.townGoal === "loop" && sanitizeLoopTarget(state.townLoopTarget) === 0;
     const totalDeck = state.townDeck.length;
     const isFinished = state.townFinishedManually || (!isInf && totalDeck > 0 && state.townIdx >= totalDeck);
@@ -399,155 +624,79 @@ export function createKanaKanjiView(ctx) {
     if (qObj && qObj.showMcq && (!state.townMcqOpts.length || !state.townMcqOpts.includes(qObj.answerVal))) {
       state.townMcqOpts = qObj.options;
     }
-
-    const savedPos = prof.kanaProgress.townPos || {};
-    const selPosSet = new Set(state.townSelectedPosIds);
-    const selCharSet = new Set(state.townSelectedChars || []);
-    const activeLoopVal = sanitizeLoopTarget(state.townLoopTarget);
     const pctDone = state.townTotalAnswered > 0 ? Math.round((state.townCorrect / state.townTotalAnswered) * 100) : 0;
 
+    const handleBackToSetup = () => {
+      if (!isFinished && state.townTotalAnswered > 0) {
+        if (!window.confirm("Yakin kembali ke pengaturan? Progres sesi ini belum disimpan.")) return;
+      }
+      stopKaiwaPlayback();
+      state.townActive = false;
+      renderKanaView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
     body.innerHTML = `
-      <div class="kotoba-filter-row" style="margin-top:16px;">
-        <div class="kotoba-setting-pills">
-          ${groups.map(([gKey, gLabel]) => `
-            <button type="button" class="filter-chip ${state.townGroup === gKey ? "is-active" : ""}" data-tgroup="${gKey}">${esc(gLabel)}</button>
-          `).join("")}
-        </div>
-        <div class="kotoba-setting-pills">
-          ${[["kana2rom","Kana → Romaji"],["rom2kana","Romaji → Kana"],["pair","あ ↔ ア"],["audio","🔊 Audio → Kana"]].map(([mKey, mLbl]) => `
-            <button type="button" class="filter-chip ${state.townMode === mKey ? "is-active" : ""}" data-tmode="${mKey}">${esc(mLbl)}</button>
-          `).join("")}
+      <div class="kana-focus-bar">
+        <button type="button" class="pill-btn" id="btnTownBackSetup">← Kembali ke Pengaturan</button>
+        <strong class="kana-focus-title">🏘️ Sesi ${state.townGoal === "test" ? "Testing" : "Hafalan"} Kana · ${customInfo.selectedDistricts.length} Baris · ${customInfo.pool.length} Huruf</strong>
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span class="zone-pill zone-neutral">${isInf ? `Dijawab: ${state.townTotalAnswered} · 🔥 ${state.townStreak}` : `${Math.min(state.townIdx + (isFinished ? 0 : 1), totalDeck)} / ${totalDeck} · Benar: ${state.townCorrect}`}</span>
+          ${isInf && !isFinished && state.townTotalAnswered > 0 ? `<button type="button" class="pill-btn" id="btnTownFinishInf">🏁 Selesai &amp; Simpan</button>` : ""}
         </div>
       </div>
 
-      <div class="town-custom-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="font-size:13.5px;">🎯 Multi-Pilih Pos &amp; Satuan (${customInfo.selectedDistricts.length} Pos · ${customInfo.pool.length} huruf aktif)</strong>
-          <div class="kotoba-setting-pills">
-            <button type="button" class="pill-btn" id="btnTownPickAllPos">Pilih Semua Pos</button>
-            <button type="button" class="pill-btn" id="btnTownPickHiraPos">Semua Hira</button>
-            <button type="button" class="pill-btn" id="btnTownPickKataPos">Semua Kata</button>
-            <button type="button" class="pill-btn" id="btnTownResetPos1">Reset Pos 1</button>
-          </div>
-        </div>
-        <div class="loop-bar">
-          <button type="button" class="filter-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-tgoal="loop">🔁 Mode Hafalan (Loop)</button>
-          <button type="button" class="filter-chip ${state.townGoal === "test" ? "is-active" : ""}" data-tgoal="test">📝 Mode Testing (Ujian 1×)</button>
-          ${state.townGoal === "loop" ? `
-            <button type="button" class="filter-chip ${state.townRetryWrong ? "chip-amber is-active" : ""}" id="btnTownRetryToggle" title="Huruf yang salah akan diulang sampai 2× benar beruntun">
-              🔁 Ulangi Salah (2× Benar): ${state.townRetryWrong ? "ON" : "OFF"}
-            </button>
-            <span style="font-size:12.5px; color:var(--color-ink-muted); margin-left:6px;">Loop:</span>
-            ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️ Infinite"]].map(([lv, lbl]) => `
-              <button type="button" class="filter-chip ${activeLoopVal === lv ? "is-active" : ""}" data-tloop="${lv}">${esc(lbl)}</button>
-            `).join("")}
-            <input type="number" min="1" max="20" id="townLoopInput" class="loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" title="Atur jumlah putaran bebas (1–20)" />
-          ` : `<span class="zone-pill zone-amber">Setiap huruf diuji tepat 1× tanpa pengulangan</span>`}
-        </div>
-        <div class="loop-bar" style="margin-top:6px;">
-          <span style="font-size:12.5px; font-weight:700;">Format Jawab:</span>
-          ${[["mcq","🔤 ABCD"],["input","⌨️ Isian Murni"],["mix","🔀 Campur"]].map(([fk, fl]) => `
-            <button type="button" class="filter-chip ${state.townAnswerFormat === fk ? "is-active" : ""}" data-tformat="${fk}">${esc(fl)}</button>
-          `).join("")}
-          <span class="zone-pill zone-green">🎯 Opsi ketat dari ${customInfo.pool.length} huruf terpilih</span>
-          ${customInfo.pool.length === 1 ? `<span class="zone-pill zone-amber">1 huruf → otomatis Isian Murni</span>` : ""}
-        </div>
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
-            <span style="font-size:12.5px; color:var(--color-ink-muted);">Pilih huruf satu per satu (${selCharSet.size > 0 ? `${selCharSet.size} dipilih` : "Semua huruf dari Pos tercentang"}):</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="pill-btn" id="btnTownAllChars">Centang Semua</button>
-              <button type="button" class="pill-btn" id="btnTownClearChars">Semua (Default)</button>
+      <section class="grammar-card" style="margin-top:12px;">
+        ${isFinished ? `
+          <div style="text-align:center; padding:18px 10px;">
+            <div style="font-size:42px; font-weight:800; color:var(--color-accent);">${pctDone}%</div>
+            <p style="margin:8px 0 6px;">Selesai! <strong>${state.townCorrect}/${state.townTotalAnswered}</strong> jawaban tepat (${state.townGoal === "loop" ? "Mode Hafalan Loop" : "Mode Testing Resmi"})${state.townGraduatedCount > 0 ? ` · <strong>${state.townGraduatedCount}</strong> huruf yang sempat salah berhasil matang!` : ""}.</p>
+            <p style="margin:0 0 16px; font-size:13px; color:var(--color-ink-muted);">Baris yang diuji: <strong>${esc(customInfo.selectedDistricts.map((d) => d.title).join(" · "))}</strong></p>
+            <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+              ${state.townWrongItems.length > 0 ? `<button type="button" class="btn-primary" id="btnTownRetryWrong">🔁 Latih Ulang ${state.townWrongItems.length} Huruf Salah</button>` : ""}
+              <button type="button" class="btn-secondary" id="btnTownRestart">↻ Ulangi Sesi Ini</button>
+              <button type="button" class="btn-secondary" id="btnTownNextPos">Baris Berikutnya →</button>
+              <button type="button" class="pill-btn" id="btnTownBackSetupDone">← Kembali ke Pengaturan</button>
             </div>
           </div>
-          <div class="town-char-chips">
-            ${customInfo.allPosItems.map((it) => `
-              <button type="button" class="town-char-chip ${selCharSet.has(it.k) ? "is-picked" : ""}" data-tchar="${esc(it.k)}">${esc(it.k)}</button>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-
-      <div class="town-grid">
-        ${filtered.map((d) => {
-          const st = savedPos[d.id];
-          const done = st && st.bestPct >= 80;
-          const isPicked = selPosSet.has(d.id);
-          return `
-            <button type="button" class="town-card ${isPicked ? "is-active" : ""} ${done ? "is-done" : ""}" data-tpos="${esc(d.id)}">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; width:100%;">
-                <strong>${isPicked ? "✓ " : ""}${esc(d.title)}</strong>
-                ${st ? `<span class="zone-pill ${done ? "zone-green" : "zone-amber"}">${st.bestPct}%</span>` : `<span class="zone-pill zone-neutral">${d.items.length}</span>`}
-              </div>
-              <span style="font-size:12px; color:var(--color-ink-muted);">${esc(d.subtitle)}</span>
-              <span class="jp" style="font-size:13px;">${esc(d.items.slice(0, 6).map((x) => x.k).join(" · "))}</span>
-            </button>
-          `;
-        }).join("")}
-      </div>
-
-      ${customInfo.pool.length ? `
-        <section class="grammar-card" style="margin-top:16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-            <div>
-              <h2 class="grammar-title" style="margin:0;">${customInfo.selectedDistricts.length > 1 ? `Gabungan ${customInfo.selectedDistricts.length} Pos (${customInfo.pool.length} Huruf)` : esc(activeDist.title)}</h2>
-              <p class="grammar-explain" style="margin:4px 0 0;">${state.townGoal === "loop" ? (isInf ? "♾️ Mode Infinite aktif (salah otomatis diulang)" : `🔁 Mode Hafalan ${activeLoopVal}× putaran (${totalDeck} kartu total)`) : `📝 Mode Testing Resmi (${totalDeck} soal)`}</p>
-            </div>
-            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-              <span class="zone-pill zone-neutral">${isInf ? `Dijawab: ${state.townTotalAnswered} · 🔥 ${state.townStreak}` : `${Math.min(state.townIdx + (isFinished ? 0 : 1), totalDeck)} / ${totalDeck} · Benar: ${state.townCorrect}`}</span>
-              ${isInf && !isFinished && state.townTotalAnswered > 0 ? `<button type="button" class="pill-btn" id="btnTownFinishInf">🏁 Selesai &amp; Simpan</button>` : ""}
-            </div>
+        ` : qObj ? `
+          <div style="text-align:center; padding:14px 10px; background:var(--color-paper); border-radius:14px; border:1px solid var(--color-border);">
+            ${curItem._retryConfirm ? `<div class="zone-pill zone-green" style="margin-bottom:6px;">🔁 Konfirmasi Matang (2/2 Benar Beruntun)</div>` : curItem._requeued ? `<div class="zone-pill zone-amber" style="margin-bottom:6px;">🔁 Ulangi Yang Salah (Wajib 2× Benar)</div>` : curItem._loopRound && activeLoopVal > 1 ? `<div class="zone-pill zone-neutral" style="margin-bottom:6px;">Putaran ke-${curItem._loopRound}/${activeLoopVal}</div>` : ""}
+            <div class="${qObj.effectiveMode === "rom2kana" ? "romaji" : "jp"}" style="font-size:58px; font-weight:800; line-height:1.15;">${esc(qObj.promptMain)}</div>
+            ${qObj.effectiveMode === "audio" || state.townAnswered ? `<div style="margin-top:10px;"><button type="button" class="pill-btn" data-speak="${esc(qObj.speakText)}">🔊 Putar Audio Huruf</button></div>` : ""}
           </div>
 
-          ${isFinished ? `
-            <div style="text-align:center; padding:18px 10px;">
-              <div style="font-size:42px; font-weight:800; color:var(--color-accent);">${pctDone}%</div>
-              <p style="margin:8px 0 16px;">Selesai! <strong>${state.townCorrect}/${state.townTotalAnswered}</strong> jawaban tepat (${state.townGoal === "loop" ? "Mode Hafalan Loop" : "Mode Testing Resmi"})${state.townGraduatedCount > 0 ? ` · <strong>${state.townGraduatedCount}</strong> huruf yang sempat salah berhasil matang!` : ""}.</p>
-              <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
-                ${state.townWrongItems.length > 0 ? `<button type="button" class="btn-primary" id="btnTownRetryWrong">🔁 Latih Ulang ${state.townWrongItems.length} Huruf Salah</button>` : ""}
-                <button type="button" class="btn-secondary" id="btnTownRestart">↻ Ulangi Sesi Ini</button>
-                <button type="button" class="btn-secondary" id="btnTownNextPos">Pos Berikutnya →</button>
+          ${qObj.showInput ? `
+            <form id="townRomajiForm" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+              <input type="text" id="townRomajiInput" class="search-input" style="flex:1; min-width:180px;" placeholder="${esc(qObj.inputPlaceholder || "Ketik jawaban...")}" value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" />
+              <button type="submit" class="btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek Jawaban</button>
+            </form>
+          ` : `
+            <div class="quiz-options" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
+              ${state.townMcqOpts.map((opt) => {
+                const isSel = state.townPicked === opt;
+                const isRight = state.townAnswered && (opt === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(opt, qObj.answerVal, qObj.altAnswers)));
+                const cls = state.townAnswered ? (isRight ? "is-correct" : isSel ? "is-wrong" : "") : "";
+                return `<button type="button" class="quiz-option ${cls}" data-townopt="${esc(opt)}" ${state.townAnswered ? "disabled" : ""}><span class="jp" style="font-size:20px;">${esc(opt)}</span></button>`;
+              }).join("")}
+            </div>
+          `}
+
+          ${state.townAnswered ? `
+            <div class="trap-note" style="margin-top:12px; border-left:4px solid ${state.townOk ? "#16a34a" : "#dc2626"};">
+              <strong>${state.townOk ? "✓ Tepat!" : "✕ Belum tepat."}</strong>
+              Jawaban: <strong class="jp">${esc(curItem.k)}</strong> = <span class="romaji">${esc(curItem.r)}</span>
+              ${curItem.altR && curItem.altR.length ? `(atau ${esc(curItem.altR.join(", "))})` : ""}
+              ${curItem.pair ? ` · Pasangan: <span class="jp">${esc(curItem.pair)}</span>` : ""}
+              ${curItem.example ? ` · Contoh: <span class="jp">${esc(curItem.example)}</span> (${esc(curItem.arti || "")})` : ""}
+              ${state.townLastRetryMsg ? `<div style="margin-top:6px; font-size:12.5px; font-weight:700;">${esc(state.townLastRetryMsg)}</div>` : ""}
+              <div style="margin-top:10px;">
+                <button type="button" class="btn-primary" id="btnTownNextCard">Lanjut Soal Berikutnya →</button>
               </div>
             </div>
-          ` : qObj ? `
-            <div style="text-align:center; padding:14px 10px; background:var(--color-paper); border-radius:14px; border:1px solid var(--color-border);">
-              ${curItem._retryConfirm ? `<div class="zone-pill zone-green" style="margin-bottom:6px;">🔁 Konfirmasi Matang (2/2 Benar Beruntun)</div>` : curItem._requeued ? `<div class="zone-pill zone-amber" style="margin-bottom:6px;">🔁 Ulangi Yang Salah (Wajib 2× Benar)</div>` : curItem._loopRound && activeLoopVal > 1 ? `<div class="zone-pill zone-neutral" style="margin-bottom:6px;">Putaran ke-${curItem._loopRound}/${activeLoopVal}</div>` : ""}
-              <div class="${qObj.effectiveMode === "rom2kana" ? "romaji" : "jp"}" style="font-size:58px; font-weight:800; line-height:1.15;">${esc(qObj.promptMain)}</div>
-              ${qObj.effectiveMode === "audio" || state.townAnswered ? `<div style="margin-top:10px;"><button type="button" class="pill-btn" data-speak="${esc(qObj.speakText)}">🔊 Putar Audio Huruf</button></div>` : ""}
-            </div>
-
-            ${qObj.showInput ? `
-              <form id="townRomajiForm" style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
-                <input type="text" id="townRomajiInput" class="search-input" style="flex:1; min-width:180px;" placeholder="${esc(qObj.inputPlaceholder || "Ketik jawaban...")}" value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" />
-                <button type="submit" class="btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek Jawaban</button>
-              </form>
-            ` : `
-              <div class="quiz-options" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:8px;">
-                ${state.townMcqOpts.map((opt) => {
-                  const isSel = state.townPicked === opt;
-                  const isRight = state.townAnswered && (opt === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(opt, qObj.answerVal, qObj.altAnswers)));
-                  const cls = state.townAnswered ? (isRight ? "is-correct" : isSel ? "is-wrong" : "") : "";
-                  return `<button type="button" class="quiz-option ${cls}" data-townopt="${esc(opt)}" ${state.townAnswered ? "disabled" : ""}><span class="jp" style="font-size:20px;">${esc(opt)}</span></button>`;
-                }).join("")}
-              </div>
-            `}
-
-            ${state.townAnswered ? `
-              <div class="trap-note" style="margin-top:12px; border-left:4px solid ${state.townOk ? "#16a34a" : "#dc2626"};">
-                <strong>${state.townOk ? "✓ Tepat!" : "✕ Belum tepat."}</strong>
-                Jawaban: <strong class="jp">${esc(curItem.k)}</strong> = <span class="romaji">${esc(curItem.r)}</span>
-                ${curItem.altR && curItem.altR.length ? `(atau ${esc(curItem.altR.join(", "))})` : ""}
-                ${curItem.pair ? ` · Pasangan: <span class="jp">${esc(curItem.pair)}</span>` : ""}
-                ${curItem.example ? ` · Contoh: <span class="jp">${esc(curItem.example)}</span> (${esc(curItem.arti || "")})` : ""}
-                ${state.townLastRetryMsg ? `<div style="margin-top:6px; font-size:12.5px; font-weight:700;">${esc(state.townLastRetryMsg)}</div>` : ""}
-                <div style="margin-top:10px;">
-                  <button type="button" class="btn-primary" id="btnTownNextCard">Lanjut Soal Berikutnya →</button>
-                </div>
-              </div>
-            ` : ""}
           ` : ""}
-        </section>
-      ` : ""}
+        ` : `<p>Tidak ada huruf dalam sesi ini.</p>`}
+      </section>
     `;
 
     const finishTownSession = () => {
@@ -565,7 +714,7 @@ export function createKanaKanjiView(ctx) {
       recordProfileHistory(prof, {
         kind: "kana",
         scope: customInfo.selectedDistricts.length === 1 ? `town-${customInfo.selectedDistricts[0].id}` : "town-custom",
-        label: `Kana Town (${state.townGoal === "test" ? "Testing" : "Loop"}): ${customInfo.selectedDistricts.length} Pos`,
+        label: `Kana Town (${state.townGoal === "test" ? "Testing" : "Loop"}): ${customInfo.selectedDistricts.length} Baris`,
         correct: state.townCorrect,
         total: state.townTotalAnswered
       });
@@ -604,99 +753,11 @@ export function createKanaKanjiView(ctx) {
       renderKanaView();
     };
 
-    body.querySelectorAll("[data-tgroup]").forEach((btn) => btn.addEventListener("click", () => {
-      state.townGroup = btn.dataset.tgroup;
-      renderKanaView();
-    }));
-    body.querySelectorAll("[data-tmode]").forEach((btn) => btn.addEventListener("click", () => {
-      state.townMode = btn.dataset.tmode;
-      prepareTownDeck(districts);
-      renderKanaView();
-    }));
-    body.querySelectorAll("[data-tgoal]").forEach((btn) => btn.addEventListener("click", () => {
-      state.townGoal = btn.dataset.tgoal;
-      prepareTownDeck(districts);
-      renderKanaView();
-    }));
-    body.querySelectorAll("[data-tloop]").forEach((btn) => btn.addEventListener("click", () => {
-      state.townLoopTarget = sanitizeLoopTarget(btn.dataset.tloop);
-      prepareTownDeck(districts);
-      renderKanaView();
-    }));
-    const loopInp = document.getElementById("townLoopInput");
-    if (loopInp) loopInp.addEventListener("change", () => {
-      state.townLoopTarget = sanitizeLoopTarget(loopInp.value);
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    body.querySelectorAll("[data-tpos]").forEach((btn) => btn.addEventListener("click", () => {
-      const id = btn.dataset.tpos;
-      const curSet = new Set(state.townSelectedPosIds);
-      if (curSet.has(id)) {
-        if (curSet.size > 1) curSet.delete(id);
-      } else {
-        curSet.add(id);
-      }
-      state.townSelectedPosIds = [...curSet];
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    }));
-    body.querySelectorAll("[data-tchar]").forEach((btn) => btn.addEventListener("click", () => {
-      const ch = btn.dataset.tchar;
-      const set = new Set(state.townSelectedChars);
-      if (set.has(ch)) set.delete(ch);
-      else set.add(ch);
-      state.townSelectedChars = [...set];
-      prepareTownDeck(districts);
-      renderKanaView();
-    }));
-    document.getElementById("btnTownPickAllPos").addEventListener("click", () => {
-      state.townSelectedPosIds = districts.map((d) => d.id);
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    document.getElementById("btnTownPickHiraPos").addEventListener("click", () => {
-      state.townSelectedPosIds = districts.filter((d) => d.group === "hiragana").map((d) => d.id);
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    document.getElementById("btnTownPickKataPos").addEventListener("click", () => {
-      state.townSelectedPosIds = districts.filter((d) => d.group === "katakana").map((d) => d.id);
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    document.getElementById("btnTownResetPos1").addEventListener("click", () => {
-      state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    document.getElementById("btnTownAllChars").addEventListener("click", () => {
-      state.townSelectedChars = customInfo.allPosItems.map((it) => it.k);
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
-    document.getElementById("btnTownClearChars").addEventListener("click", () => {
-      state.townSelectedChars = [];
-      prepareTownDeck(districts);
-      renderKanaView();
-    });
+    const btnBack = document.getElementById("btnTownBackSetup");
+    if (btnBack) btnBack.addEventListener("click", handleBackToSetup);
+    const btnBackDone = document.getElementById("btnTownBackSetupDone");
+    if (btnBackDone) btnBackDone.addEventListener("click", handleBackToSetup);
 
-    body.querySelectorAll("[data-tformat]").forEach((btn) => btn.addEventListener("click", () => {
-      state.townAnswerFormat = btn.dataset.tformat;
-      state.townMcqOpts = [];
-      state.townInput = "";
-      renderKanaView();
-    }));
-    const btnTownRetryTog = document.getElementById("btnTownRetryToggle");
-    if (btnTownRetryTog) btnTownRetryTog.addEventListener("click", () => {
-      state.townRetryWrong = !state.townRetryWrong;
-      renderKanaView();
-    });
     const romForm = document.getElementById("townRomajiForm");
     if (romForm && qObj) {
       romForm.addEventListener("submit", (e) => {
@@ -874,22 +935,31 @@ export function createKanaKanjiView(ctx) {
       : (chars.find((c) => c.k === state.writerChar) || chars[0]);
     if (!isQuizMode && activeItem) state.writerChar = activeItem.k;
 
-    body.innerHTML = `
-      <div class="kotoba-filter-row" style="margin-top:16px;">
-        <div class="kotoba-setting-pills">
-          ${[["hira","あ Hiragana (46)"],["kata","ア Katakana (46)"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `
-            <button type="button" class="filter-chip ${state.writerScript === k ? "is-active" : ""}" data-wscript="${k}">${esc(lbl)}</button>
-          `).join("")}
+    // ===== SETUP KUIS TULIS (ANTI-CLUE: BELUM MENAMPILKAN KANVAS KUIS) =====
+    if (isQuizMode && !state.writerQuizActive) {
+      body.innerHTML = `
+        <div class="kotoba-filter-row" style="margin-top:16px;">
+          <div class="kotoba-setting-pills">
+            ${[["hira","あ Hiragana (46)"],["kata","ア Katakana (46)"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `
+              <button type="button" class="filter-chip ${state.writerScript === k ? "is-active" : ""}" data-wscript="${k}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+          <div class="kotoba-setting-pills">
+            <button type="button" class="filter-chip" data-wmode="practice">✍️ Latihan (Panduan)</button>
+            <button type="button" class="filter-chip is-active" data-wmode="quiz">⚡ Kuis Tulis (Tanpa Contekan)</button>
+            <button type="button" class="pill-btn" id="btnWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran Mirip (1.3)" : "📏 Ketat (1.0)"}</button>
+            <span class="zone-pill zone-green">Dikuasai: ${masteredCount}/${chars.length}</span>
+          </div>
         </div>
-        <div class="kotoba-setting-pills">
-          <button type="button" class="filter-chip ${!isQuizMode ? "is-active" : ""}" data-wmode="practice">✍️ Latihan (Panduan)</button>
-          <button type="button" class="filter-chip ${isQuizMode ? "is-active" : ""}" data-wmode="quiz">⚡ Kuis Tulis (Tanpa Contekan)</button>
-          <button type="button" class="pill-btn" id="btnWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran Mirip (1.3)" : "📏 Ketat (1.0)"}</button>
-          <span class="zone-pill zone-green">Dikuasai: ${masteredCount}/${chars.length}</span>
-        </div>
-      </div>
 
-      ${isQuizMode ? `
+        <div class="town-start-bar">
+          <div>
+            <strong>🎯 Siap Kuis Tulis: ${activePool.length} Huruf Aktif</strong>
+            <div style="font-size:12.5px; color:var(--color-ink-muted);">Saat kuis dimulai, seluruh tab papan huruf &amp; daftar huruf disembunyikan total agar bebas clue.</div>
+          </div>
+          <button type="button" class="btn-primary" id="btnWriterStartQuiz" ${activePool.length ? "" : "disabled"}>▶️ Mulai Kuis Tulis (${activePool.length} Huruf)</button>
+        </div>
+
         <div class="town-custom-panel">
           <div class="loop-bar">
             <button type="button" class="filter-chip ${state.writerGoal === "loop" ? "is-active" : ""}" data-wgoal="loop">🔁 Hafalan (Loop)</button>
@@ -908,29 +978,159 @@ export function createKanaKanjiView(ctx) {
             ${rowGroups.map((rg, ri) => `<button type="button" class="pill-btn" data-wrow="${ri}">${esc(rg.label)}</button>`).join("")}
             <button type="button" class="pill-btn" id="btnWriterPickAll">Semua</button>
             <button type="button" class="pill-btn" id="btnWriterClearPick">Reset</button>
-            <button type="button" class="pill-btn" id="btnToggleWriterPicker">${state.writerShowPicker ? "🙈 Tutup Pilihan Huruf" : "⚙️ Pilih Huruf Satuan"}</button>
           </div>
         </div>
-      ` : ""}
 
-      <div class="writer-layout">
-        <div class="writer-panel">
-          ${isQuizMode && state.writerFinished ? `
+        <div class="grammar-card" style="margin-top:12px;">
+          <h3 class="grammar-title" style="margin-bottom:8px;">Centang Huruf Satuan untuk Kuis / Loop (${pickedSet.size > 0 ? `${pickedSet.size} dipilih` : "Semua huruf"})</h3>
+          <div class="writer-char-picker">
+            ${chars.map((c) => {
+              const isPicked = pickedSet.has(c.k);
+              const isMast = masteredMap[c.k] && masteredMap[c.k].mastered;
+              return `
+                <button type="button" class="writer-char-btn ${isPicked ? "is-picked" : ""} ${isMast ? "is-mastered" : ""}" data-wchar="${esc(c.k)}">
+                  <div>${esc(c.k)}</div>
+                  <div style="font-size:10px; font-weight:500; color:var(--color-ink-muted);">${esc(c.r)}</div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      const btnStartW = document.getElementById("btnWriterStartQuiz");
+      if (btnStartW) btnStartW.addEventListener("click", () => {
+        if (!activePool.length) return;
+        prepareWriterQuizDeck(chars);
+        state.writerQuizActive = true;
+        renderKanaView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      const btnLenSetup = document.getElementById("btnWriterLeniency");
+      if (btnLenSetup) btnLenSetup.addEventListener("click", () => {
+        state.writerLeniency = state.writerLeniency >= 1.2 ? 1.0 : 1.3;
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-wscript]").forEach((btn) => btn.addEventListener("click", () => {
+        state.writerScript = btn.dataset.wscript;
+        state.writerSelectedChars = [];
+        const list = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
+        if (list[0]) state.writerChar = list[0].k;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-wmode]").forEach((btn) => btn.addEventListener("click", () => {
+        state.writerMode = btn.dataset.wmode;
+        state.writerQuizActive = false;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-wgoal]").forEach((btn) => btn.addEventListener("click", () => {
+        state.writerGoal = btn.dataset.wgoal;
+        renderKanaView();
+      }));
+      body.querySelectorAll("[data-wloop]").forEach((btn) => btn.addEventListener("click", () => {
+        state.writerLoopTarget = sanitizeLoopTarget(btn.dataset.wloop);
+        renderKanaView();
+      }));
+      const wLoopSetup = document.getElementById("writerLoopInput");
+      if (wLoopSetup) wLoopSetup.addEventListener("change", () => {
+        state.writerLoopTarget = sanitizeLoopTarget(wLoopSetup.value);
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-wrow]").forEach((btn) => btn.addEventListener("click", () => {
+        const grp = rowGroups[Number(btn.dataset.wrow)];
+        if (!grp) return;
+        const cur = new Set(state.writerSelectedChars);
+        const allIn = grp.chars.every((ch) => cur.has(ch));
+        grp.chars.forEach((ch) => (allIn ? cur.delete(ch) : cur.add(ch)));
+        state.writerSelectedChars = [...cur];
+        renderKanaView();
+      }));
+      document.getElementById("btnWriterPickAll").addEventListener("click", () => {
+        state.writerSelectedChars = chars.map((c) => c.k);
+        renderKanaView();
+      });
+      document.getElementById("btnWriterClearPick").addEventListener("click", () => {
+        state.writerSelectedChars = [];
+        renderKanaView();
+      });
+      body.querySelectorAll("[data-wchar]").forEach((btn) => btn.addEventListener("click", () => {
+        const ch = btn.dataset.wchar;
+        const cur = new Set(state.writerSelectedChars);
+        if (cur.has(ch)) cur.delete(ch);
+        else cur.add(ch);
+        state.writerSelectedChars = [...cur];
+        renderKanaView();
+      }));
+      return;
+    }
+
+    // ===== LAYAR TES FOKUS KUIS TULIS (0% CLUE) ATAU MODE LATIHAN PANDUAN =====
+    const handleWriterBack = () => {
+      if (!state.writerFinished && state.writerTotalDone > 0) {
+        if (!window.confirm("Yakin kembali ke pengaturan? Progres sesi ini belum disimpan.")) return;
+      }
+      stopKaiwaPlayback();
+      state.writerQuizActive = false;
+      renderKanaView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    if (isQuizMode && state.writerQuizActive) {
+      body.innerHTML = `
+        <div class="kana-focus-bar">
+          <button type="button" class="pill-btn" id="btnWriterBackSetup">← Kembali ke Pengaturan</button>
+          <strong class="kana-focus-title">✍️ Kuis Tulis Kana · ${activePool.length} Huruf</strong>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="pill-btn" id="btnWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran (1.3)" : "📏 Ketat (1.0)"}</button>
+            <span class="zone-pill zone-neutral">${isInf ? `Dijawab: ${state.writerTotalDone} · 🔥 ${state.writerStreak}` : `${Math.min(state.writerIdx + (state.writerFinished ? 0 : 1), quizTotal)}/${quizTotal} · Lulus: ${state.writerCorrectCount}`}</span>
+          </div>
+        </div>
+
+        <div class="writer-panel" style="max-width:460px; margin:16px auto 0;">
+          ${state.writerFinished ? `
             <div style="text-align:center; padding:14px 8px;">
               <div style="font-size:38px; font-weight:800; color:var(--color-accent);">${state.writerTotalDone > 0 ? Math.round((state.writerCorrectCount / state.writerTotalDone) * 100) : 0}%</div>
               <p style="margin:6px 0 14px;">Selesai Kuis Tulis! <strong>${state.writerCorrectCount}/${state.writerTotalDone}</strong> huruf lulus (≤3 salah).</p>
-              <button type="button" class="btn-primary" id="btnWriterQuizReplay">↻ Mulai Kuis Tulis Lagi</button>
+              <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+                <button type="button" class="btn-primary" id="btnWriterQuizReplay">↻ Mulai Kuis Tulis Lagi</button>
+                <button type="button" class="pill-btn" id="btnWriterBackSetupDone">← Kembali ke Pengaturan</button>
+              </div>
             </div>
           ` : activeItem ? `
-            ${isQuizMode ? `
-              <div class="writer-blind-prompt">
-                <div style="font-size:12px; color:var(--color-ink-muted); font-weight:700;">
-                  ${isInf ? `♾️ Dijawab: ${state.writerTotalDone} · 🔥 ${state.writerStreak}` : `Soal ${state.writerIdx + 1}/${quizTotal} · Lulus: ${state.writerCorrectCount}`}
-                </div>
-                <div style="font-size:26px; font-weight:800; margin-top:4px;">Tulis huruf: <span class="romaji">"${esc(activeItem.r)}"</span></div>
-                ${state.writerAnswered ? `<div class="jp" style="font-size:34px; font-weight:800; color:var(--color-accent); margin-top:4px;">${esc(activeItem.k)} (${state.writerLastMistakes} salah)</div>` : ""}
-              </div>
-            ` : `
+            <div class="writer-blind-prompt">
+              <div style="font-size:26px; font-weight:800;">Tulis huruf: <span class="romaji">"${esc(activeItem.r)}"</span></div>
+              ${state.writerAnswered ? `<div class="jp" style="font-size:34px; font-weight:800; color:var(--color-accent); margin-top:4px;">${esc(activeItem.k)} (${state.writerLastMistakes} salah)</div>` : ""}
+            </div>
+            <div class="writer-stage" id="kanaWriterStage" aria-label="Area tulis huruf Jepang"></div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+              <button type="button" class="btn-primary" id="btnWriterQuiz">↻ Coba Tulis Ulang</button>
+              <button type="button" class="pill-btn" data-speak="${esc(activeItem.k)}">🔊 Audio</button>
+              ${state.writerAnswered ? `<button type="button" class="btn-primary" id="btnWriterNextQ">Lanjut Soal →</button>` : ""}
+              ${isInf && state.writerTotalDone > 0 ? `<button type="button" class="pill-btn" id="btnWriterFinishInf">🏁 Selesai</button>` : ""}
+            </div>
+            <p id="kanaWriterStatus" style="font-size:13px; text-align:center; color:var(--color-ink-muted); margin:0;">${esc(state.writerMsg)}</p>
+          ` : `<p>Tidak ada huruf dipilih.</p>`}
+        </div>
+      `;
+    } else {
+      body.innerHTML = `
+        <div class="kotoba-filter-row" style="margin-top:16px;">
+          <div class="kotoba-setting-pills">
+            ${[["hira","あ Hiragana (46)"],["kata","ア Katakana (46)"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `
+              <button type="button" class="filter-chip ${state.writerScript === k ? "is-active" : ""}" data-wscript="${k}">${esc(lbl)}</button>
+            `).join("")}
+          </div>
+          <div class="kotoba-setting-pills">
+            <button type="button" class="filter-chip is-active" data-wmode="practice">✍️ Latihan (Panduan)</button>
+            <button type="button" class="filter-chip" data-wmode="quiz">⚡ Kuis Tulis (Tanpa Contekan)</button>
+            <button type="button" class="pill-btn" id="btnWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran Mirip (1.3)" : "📏 Ketat (1.0)"}</button>
+            <span class="zone-pill zone-green">Dikuasai: ${masteredCount}/${chars.length}</span>
+          </div>
+        </div>
+
+        <div class="writer-layout">
+          <div class="writer-panel">
+            ${activeItem ? `
               <div style="text-align:center;">
                 <span class="jp" style="font-size:28px; font-weight:800;">${esc(activeItem.k)}</span>
                 <span class="romaji" style="font-size:15px; margin-left:6px;">"${esc(activeItem.r)}"</span>
@@ -938,40 +1138,40 @@ export function createKanaKanjiView(ctx) {
                   ${strokes[activeItem.k] ? `${strokes[activeItem.k].strokes.length} goresan resmi` : ""}
                 </div>
               </div>
-            `}
-            <div class="writer-stage" id="kanaWriterStage" aria-label="Area tulis huruf Jepang"></div>
-            <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
-              ${!isQuizMode ? `<button type="button" class="btn-secondary" id="btnWriterAnimate">▶️ Contoh</button>` : ""}
-              <button type="button" class="btn-primary" id="btnWriterQuiz">${isQuizMode ? "↻ Coba Tulis Ulang" : "✍️ Koreksi Goresan"}</button>
-              ${!isQuizMode ? `<button type="button" class="pill-btn" id="btnWriterOutline">${state.writerOutline ? "👁️ Sembunyikan Panduan" : "👁️ Tampilkan Panduan"}</button>` : ""}
-              <button type="button" class="pill-btn" data-speak="${esc(activeItem.k)}">🔊 Audio</button>
-              ${isQuizMode && state.writerAnswered ? `<button type="button" class="btn-primary" id="btnWriterNextQ">Lanjut Soal →</button>` : ""}
-              ${isQuizMode && isInf && state.writerTotalDone > 0 ? `<button type="button" class="pill-btn" id="btnWriterFinishInf">🏁 Selesai</button>` : ""}
-            </div>
-            <p id="kanaWriterStatus" style="font-size:13px; text-align:center; color:var(--color-ink-muted); margin:0;">${esc(state.writerMsg)}</p>
-          ` : `<p>Tidak ada huruf dipilih.</p>`}
-        </div>
+              <div class="writer-stage" id="kanaWriterStage" aria-label="Area tulis huruf Jepang"></div>
+              <div style="display:flex; flex-wrap:wrap; gap:6px; justify-content:center;">
+                <button type="button" class="btn-secondary" id="btnWriterAnimate">▶️ Contoh</button>
+                <button type="button" class="btn-primary" id="btnWriterQuiz">✍️ Koreksi Goresan</button>
+                <button type="button" class="pill-btn" id="btnWriterOutline">${state.writerOutline ? "👁️ Sembunyikan Panduan" : "👁️ Tampilkan Panduan"}</button>
+                <button type="button" class="pill-btn" data-speak="${esc(activeItem.k)}">🔊 Audio</button>
+              </div>
+              <p id="kanaWriterStatus" style="font-size:13px; text-align:center; color:var(--color-ink-muted); margin:0;">${esc(state.writerMsg)}</p>
+            ` : `<p>Tidak ada huruf dipilih.</p>`}
+          </div>
 
-        ${!isQuizMode || state.writerShowPicker ? `
           <div class="grammar-card" style="margin:0;">
-            <h3 class="grammar-title" style="margin-bottom:8px;">${isQuizMode ? "Centang Huruf Satuan untuk Kuis / Loop" : "Pilih Huruf untuk Dilatih"}</h3>
+            <h3 class="grammar-title" style="margin-bottom:8px;">Pilih Huruf untuk Dilatih</h3>
             <div class="writer-char-picker">
               ${chars.map((c) => {
-                const isAct = activeItem && c.k === activeItem.k && !isQuizMode;
-                const isPicked = isQuizMode && pickedSet.has(c.k);
+                const isAct = activeItem && c.k === activeItem.k;
                 const isMast = masteredMap[c.k] && masteredMap[c.k].mastered;
                 return `
-                  <button type="button" class="writer-char-btn ${isAct ? "is-active" : ""} ${isPicked ? "is-picked" : ""} ${isMast ? "is-mastered" : ""}" data-wchar="${esc(c.k)}" ${isQuizMode ? "" : `title="${esc(c.r)}"`}>
+                  <button type="button" class="writer-char-btn ${isAct ? "is-active" : ""} ${isMast ? "is-mastered" : ""}" data-wchar="${esc(c.k)}" title="${esc(c.r)}">
                     <div>${esc(c.k)}</div>
-                    ${isQuizMode ? "" : `<div style="font-size:10px; font-weight:500; color:var(--color-ink-muted);">${esc(c.r)}</div>`}
+                    <div style="font-size:10px; font-weight:500; color:var(--color-ink-muted);">${esc(c.r)}</div>
                   </button>
                 `;
               }).join("")}
             </div>
           </div>
-        ` : `<div class="grammar-card" style="margin:0;"><p style="margin:0; font-size:13px; color:var(--color-ink-muted);">Daftar huruf disembunyikan selama Kuis Tulis agar tidak menjadi contekan. Klik <strong>⚙️ Pilih Huruf Satuan</strong> di atas jika ingin mengganti daftar huruf.</p></div>`}
-      </div>
-    `;
+        </div>
+      `;
+    }
+
+    const btnWBack = document.getElementById("btnWriterBackSetup");
+    if (btnWBack) btnWBack.addEventListener("click", handleWriterBack);
+    const btnWBackDone = document.getElementById("btnWriterBackSetupDone");
+    if (btnWBackDone) btnWBackDone.addEventListener("click", handleWriterBack);
 
     const shouldShowOutline = isQuizMode ? state.writerAnswered : state.writerOutline;
     const ctrl = activeItem && !state.writerFinished ? mountDesktopStrokeWriter({
@@ -1064,7 +1264,7 @@ export function createKanaKanjiView(ctx) {
     }));
     body.querySelectorAll("[data-wmode]").forEach((btn) => btn.addEventListener("click", () => {
       state.writerMode = btn.dataset.wmode;
-      if (state.writerMode === "quiz") prepareWriterQuizDeck(chars);
+      state.writerQuizActive = false;
       renderKanaView();
     }));
     body.querySelectorAll("[data-wgoal]").forEach((btn) => btn.addEventListener("click", () => {

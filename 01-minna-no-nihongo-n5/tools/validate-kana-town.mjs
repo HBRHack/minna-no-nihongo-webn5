@@ -43,12 +43,12 @@ for (const k of uniqueKanji) {
   }
 }
 
-// Verify Kana Town districts & 5 x 10-sentence Reading passages
+// Verify Kana Town districts (32 Gojuuon blocks) & 5 x 10-sentence Reading passages
 const districts = Array.isArray(townReading.districts) ? townReading.districts : [];
-if (districts.length < 16) problems.push(`kana-town-reading.json: minimal 16 districts, dapat ${districts.length}`);
+if (districts.length < 32) problems.push(`kana-town-reading.json: minimal 32 districts (Gojuuon rows), dapat ${districts.length}`);
 districts.forEach((d) => {
-  if (!d.id || !d.title || !Array.isArray(d.items) || d.items.length < 5) {
-    problems.push(`District '${d && d.id}': struktur atau jumlah item tidak valid`);
+  if (!d.id || !d.title || !Array.isArray(d.items) || d.items.length < 3) {
+    problems.push(`District '${d && d.id}': struktur atau jumlah item tidak valid (min 3 huruf)`);
   }
 });
 

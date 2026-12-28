@@ -101,7 +101,7 @@
   const STORAGE_PREFS_V3 = "mnn_prefs_v3";
   const STORAGE_THEME = "mnn_theme_mode_v1";
   const STORAGE_UI_MODE = "mnn_ui_mode";
-  const BANK_VERSION = ASSET_VERSION || "20261228-v76";
+  const BANK_VERSION = ASSET_VERSION || "20261228-v77";
 
   const KOTOBA_DATA = window.MNN_KOTOBA || {};
   const KAIWA_DATA = window.MNN_KAIWA || {};
@@ -767,6 +767,7 @@
     lazyKanjiStrokes: null,
     lazyErrorMsg: "",
     townGroup: "all",
+    townActive: false,
     townPosId: "hira-1",
     townSelectedPosIds: ["hira-1"],
     townSelectedChars: [],
@@ -799,6 +800,7 @@
     writerChar: "あ",
     writerOutline: true,
     writerMode: "practice",
+    writerQuizActive: false,
     writerGoal: "loop",
     writerLoopTarget: 1,
     writerLeniency: 1.3,
@@ -4404,7 +4406,8 @@
         <button type="button" class="m-rail-pill ${state.kanaMode === "kanji" ? "is-active" : ""}" data-knmode="kanji">🈯 Kanji Bab 1–25</button>
       </div>
     `;
-    const topBar = `${modeRail}${setRail}`;
+    const isMobKanaFocus = (state.kanaMode === "town" && state.townActive) || (state.kanaMode === "tulis" && state.writerMode === "quiz" && state.writerQuizActive);
+    const topBar = isMobKanaFocus ? "" : `${modeRail}${setRail}`;
 
     if (state.kanaMode === "swipe") {
       const deck = state.kanaDeck;
@@ -4610,210 +4613,285 @@
       const data = state.lazyKanaTown;
       if (!data) {
         fetchLazyMobAsset("lazyKanaTown", "kana-town-reading.json", () => { if (state.tab === "kana" && state.kanaMode === "town") renderKanaTab(app); });
-        app.innerHTML = `${topBar}<section class="m-fondasi-card"><p style="margin:0;">${esc(state.lazyErrorMsg || "⏳ Memuat 16 Pos Kana Town...")}</p></section>`;
+        app.innerHTML = `${topBar}<section class="m-fondasi-card"><p style="margin:0;">${esc(state.lazyErrorMsg || "⏳ Memuat 32 Baris Gojuuon Kana Town...")}</p></section>`;
       } else {
         const prof = activeProfile();
         ensureProfileShapes(prof);
         const districts = Array.isArray(data.districts) ? data.districts : [];
-        const groups = [["all","Semua (16)"],["hiragana","Hira (8)"],["katakana","Kata (4)"],["dakuten","゛゜ (2)"],["yoon","Yoon"],["lookalike","Kembar"]];
-        const filtered = state.townGroup === "all" ? districts : districts.filter((d) => d.group === state.townGroup);
-        if (!Array.isArray(state.townSelectedPosIds) || state.townSelectedPosIds.length === 0) {
+        const TOWN_CATEGORIES = [
+          { id: "hiragana", tab: "あ Hira", heading: "あ Hiragana Murni (10 Baris)" },
+          { id: "katakana", tab: "ア Kata", heading: "ア Katakana Murni (10 Baris)" },
+          { id: "dakuten_hira", tab: "が Dak Hira", heading: "が Dakuten & Handakuten Hiragana (5 Baris)" },
+          { id: "dakuten_kata", tab: "ガ Dak Kata", heading: "ガ Dakuten & Handakuten Katakana (5 Baris)" },
+          { id: "yoon", tab: "ゃ Yoon", heading: "ゃ Yoon / Bunyi Gabung" },
+          { id: "lookalike", tab: "👀 Kembar", heading: "👀 Huruf Kembar, Sokuon & Chouon" }
+        ];
+        const groups = [
+          ["all", `Semua (${districts.length})`],
+          ...TOWN_CATEGORIES.map((c) => [c.id, `${c.tab} (${districts.filter((d) => d.group === c.id).length})`])
+        ];
+        const validIds = new Set(districts.map((d) => d.id));
+        state.townSelectedPosIds = (Array.isArray(state.townSelectedPosIds) ? state.townSelectedPosIds : []).filter((id) => validIds.has(id));
+        if (state.townSelectedPosIds.length === 0) {
           state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"];
         }
         const customInfo = buildCustomTownPool(districts, state.townSelectedPosIds, state.townSelectedChars);
-        if (!state.townDeck.length && customInfo.pool.length) prepareMobTownDeck(districts);
-        const isInf = state.townGoal === "loop" && sanitizeLoopTarget(state.townLoopTarget) === 0;
         const activeLoopVal = sanitizeLoopTarget(state.townLoopTarget);
-        const totalDeck = state.townDeck.length;
-        const donePos = state.townFinishedManually || (!isInf && totalDeck > 0 && state.townIdx >= totalDeck);
-        const curItem = !donePos && totalDeck > 0 ? state.townDeck[state.townIdx] : null;
-        const activeDist = (curItem && districts.find((d) => d.id === curItem._distId)) || customInfo.selectedDistricts[0] || districts[0];
-        const qObj = curItem
-          ? buildKanaTownQuestion(activeDist, curItem, state.townMode, districts, {
-              selectedPool: customInfo.pool,
-              answerFormat: state.townAnswerFormat,
-              itemIdx: state.townIdx
-            })
-          : null;
-        if (qObj && qObj.showMcq && (!state.townMcqOpts.length || !state.townMcqOpts.includes(qObj.answerVal))) {
-          state.townMcqOpts = qObj.options;
-        }
         const savedPos = prof.kanaProgress.townPos || {};
         const selPosSet = new Set(state.townSelectedPosIds);
         const selCharSet = new Set(state.townSelectedChars || []);
 
-        app.innerHTML = `
-          ${topBar}
-          <div class="m-chip-row">
-            ${groups.map(([k, lbl]) => `<button type="button" class="m-chip ${state.townGroup === k ? "is-active" : ""}" data-mtgrp="${k}">${esc(lbl)}</button>`).join("")}
-          </div>
-          <div class="m-chip-row">
-            ${[["kana2rom","Kana→Rom"],["rom2kana","Rom→Kana"],["pair","あ↔ア"],["audio","🔊 Audio"]].map(([k, lbl]) => `<button type="button" class="m-chip ${state.townMode === k ? "is-active" : ""}" data-mtmode="${k}">${esc(lbl)}</button>`).join("")}
-          </div>
-          <div class="m-custom-box">
-            <div class="m-hud-row"><strong>🎯 ${customInfo.selectedDistricts.length} Pos · ${customInfo.pool.length} huruf</strong><div style="display:flex; gap:4px;"><button type="button" class="m-chip" id="btnMobTownAllPos">Semua Pos</button><button type="button" class="m-chip" id="btnMobTownResetPos">Reset</button></div></div>
-            <div class="m-loop-row">
-              <button type="button" class="m-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-mtgoal="loop">🔁 Hafalan</button>
-              <button type="button" class="m-chip ${state.townGoal === "test" ? "is-active" : ""}" data-mtgoal="test">📝 Testing</button>
-              ${state.townGoal === "loop" ? `
-                <button type="button" class="m-chip ${state.townRetryWrong ? "is-warn is-active" : ""}" id="btnMobTownRetryToggle">🔁 2×: ${state.townRetryWrong ? "ON" : "OFF"}</button>
-                ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️"]].map(([lv, lbl]) => `<button type="button" class="m-chip ${activeLoopVal === lv ? "is-active" : ""}" data-mtloop="${lv}">${esc(lbl)}</button>`).join("")}
-                <input type="number" min="1" max="20" id="mobTownLoopInput" class="m-loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" />
-              ` : ""}
+        if (!state.townActive) {
+          const catsToRender = state.townGroup === "all"
+            ? TOWN_CATEGORIES
+            : TOWN_CATEGORIES.filter((c) => c.id === state.townGroup);
+          const goalLabel = state.townGoal === "test" ? "Tes" : "Hafalan";
+
+          app.innerHTML = `
+            ${topBar}
+            <div class="m-chip-row">
+              ${groups.map(([k, lbl]) => `<button type="button" class="m-chip ${state.townGroup === k ? "is-active" : ""}" data-mtgrp="${k}">${esc(lbl)}</button>`).join("")}
             </div>
             <div class="m-chip-row">
-              ${[["mcq","🔤 ABCD"],["input","⌨️ Isian"],["mix","🔀 Campur"]].map(([fk, fl]) => `<button type="button" class="m-chip ${state.townAnswerFormat === fk ? "is-active" : ""}" data-mtformat="${fk}">${esc(fl)}</button>`).join("")}
-              <span style="font-size:11px; color:var(--zone-green-fg); font-weight:700; align-self:center;">🎯 Ketat ${customInfo.pool.length} huruf</span>
+              ${[["kana2rom","Kana→Rom"],["rom2kana","Rom→Kana"],["pair","あ↔ア"],["audio","🔊 Audio"]].map(([k, lbl]) => `<button type="button" class="m-chip ${state.townMode === k ? "is-active" : ""}" data-mtmode="${k}">${esc(lbl)}</button>`).join("")}
             </div>
-            <div class="m-hud-row"><span style="font-size:11.5px; color:var(--color-ink-muted);">Huruf satuan (${selCharSet.size || "Semua"}):</span><button type="button" class="m-chip" id="btnMobTownClearChars">Semua</button></div>
-            <div class="m-char-grid">
-              ${customInfo.allPosItems.map((it) => `<button type="button" class="m-char-btn ${selCharSet.has(it.k) ? "is-picked" : ""}" data-mtchar="${esc(it.k)}">${esc(it.k)}</button>`).join("")}
+            <div class="m-town-start-bar">
+              <div style="font-size:12.5px;"><strong>🎯 Siap: ${customInfo.selectedDistricts.length} Baris · ${customInfo.pool.length} Huruf</strong><div style="font-size:11.5px; color:var(--color-ink-muted); margin-top:2px;">Saat mulai, tab atas &amp; daftar baris disembunyikan agar bebas clue.</div></div>
+              <button type="button" class="m-btn-primary" id="btnMobTownStart" style="width:100%;" ${customInfo.pool.length ? "" : "disabled"}>▶️ Mulai ${esc(goalLabel)} (${customInfo.pool.length} Huruf)</button>
             </div>
-          </div>
-          <div class="m-town-grid">
-            ${filtered.map((d) => {
-              const st = savedPos[d.id];
-              const ok = st && st.bestPct >= 80;
-              const isP = selPosSet.has(d.id);
-              return `<button type="button" class="m-town-card ${isP ? "is-active" : ""} ${ok ? "is-done" : ""}" data-mtpos="${esc(d.id)}"><strong>${isP ? "✓ " : ""}${esc(d.title)}</strong><span>${st ? `${st.bestPct}%` : `${d.items.length} huruf`}</span></button>`;
+            <div class="m-custom-box">
+              <div class="m-hud-row"><strong>Pilih Cepat Kategori</strong></div>
+              <div class="m-chip-row">
+                <button type="button" class="m-chip" id="btnMobTownAllPos">Semua</button>
+                <button type="button" class="m-chip" id="btnMobTownHiraPos">Hira Murni</button>
+                <button type="button" class="m-chip" id="btnMobTownKataPos">Kata Murni</button>
+                <button type="button" class="m-chip" id="btnMobTownDakHiraPos">Dak Hira</button>
+                <button type="button" class="m-chip" id="btnMobTownDakKataPos">Dak Kata</button>
+                <button type="button" class="m-chip" id="btnMobTownResetPos">Reset</button>
+              </div>
+              <div class="m-loop-row">
+                <button type="button" class="m-chip ${state.townGoal === "loop" ? "is-active" : ""}" data-mtgoal="loop">🔁 Hafalan</button>
+                <button type="button" class="m-chip ${state.townGoal === "test" ? "is-active" : ""}" data-mtgoal="test">📝 Testing</button>
+                ${state.townGoal === "loop" ? `
+                  <button type="button" class="m-chip ${state.townRetryWrong ? "is-warn is-active" : ""}" id="btnMobTownRetryToggle">🔁 2×: ${state.townRetryWrong ? "ON" : "OFF"}</button>
+                  ${[[1,"1×"],[2,"2×"],[3,"3×"],[5,"5×"],[0,"♾️"]].map(([lv, lbl]) => `<button type="button" class="m-chip ${activeLoopVal === lv ? "is-active" : ""}" data-mtloop="${lv}">${esc(lbl)}</button>`).join("")}
+                  <input type="number" min="1" max="20" id="mobTownLoopInput" class="m-loop-input" value="${activeLoopVal > 0 ? activeLoopVal : ""}" placeholder="N×" />
+                ` : ""}
+              </div>
+              <div class="m-chip-row">
+                ${[["mcq","🔤 ABCD"],["input","⌨️ Isian"],["mix","🔀 Campur"]].map(([fk, fl]) => `<button type="button" class="m-chip ${state.townAnswerFormat === fk ? "is-active" : ""}" data-mtformat="${fk}">${esc(fl)}</button>`).join("")}
+                <span style="font-size:11px; color:var(--zone-green-fg); font-weight:700; align-self:center;">🎯 Ketat ${customInfo.pool.length} huruf</span>
+              </div>
+              <div class="m-hud-row"><span style="font-size:11.5px; color:var(--color-ink-muted);">Huruf satuan (${selCharSet.size || "Semua"}):</span><button type="button" class="m-chip" id="btnMobTownClearChars">Semua</button></div>
+              <div class="m-char-grid">
+                ${customInfo.allPosItems.map((it) => `<button type="button" class="m-char-btn ${selCharSet.has(it.k) ? "is-picked" : ""}" data-mtchar="${esc(it.k)}">${esc(it.k)}</button>`).join("")}
+              </div>
+            </div>
+            ${catsToRender.map((cat) => {
+              const itemsInCat = districts.filter((d) => d.group === cat.id);
+              if (!itemsInCat.length) return "";
+              return `
+                <div class="m-town-cat-section">
+                  <div class="m-town-cat-heading">${esc(cat.heading)}</div>
+                  <div class="m-town-grid">
+                    ${itemsInCat.map((d) => {
+                      const st = savedPos[d.id];
+                      const ok = st && st.bestPct >= 80;
+                      const isP = selPosSet.has(d.id);
+                      return `<button type="button" class="m-town-card ${isP ? "is-active" : ""} ${ok ? "is-done" : ""}" data-mtpos="${esc(d.id)}"><strong>${isP ? "✓ " : ""}${esc(d.title)}</strong><span>${st ? `${st.bestPct}%` : `${d.items.length} huruf`}</span></button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
             }).join("")}
-          </div>
-          ${customInfo.pool.length ? (donePos ? renderQuizResultCardHtml({
-            eyebrow: customInfo.selectedDistricts.length > 1 ? `GABUNGAN ${customInfo.selectedDistricts.length} POS` : activeDist.title,
-            score: state.townCorrect,
-            total: Math.max(1, state.townTotalAnswered),
-            subtitle: state.townGraduatedCount > 0 ? `${state.townGraduatedCount} huruf sempat salah berhasil matang!` : "",
-            actionsHtml: `${state.townWrongItems.length > 0 ? `<button type="button" class="m-btn-primary" id="btnMobTownRetryWrong" style="width:100%;">🔁 Latih Ulang ${state.townWrongItems.length} Salah</button>` : ""}<button type="button" class="m-btn-soft" id="btnMobTownReplay" style="width:100%;">↻ Ulangi</button><button type="button" class="m-btn-primary" id="btnMobTownNextPos" style="width:100%;">Pos Berikutnya →</button>`
-          }) : qObj ? `
-            <article class="m-quiz-card">
-              <div class="m-hud-row">
-                <span>${isInf ? `♾️ ${state.townTotalAnswered} · 🔥 ${state.townStreak}` : `${esc(activeDist.title)} · ${state.townIdx + 1}/${totalDeck}`}</span>
-                <div style="display:flex; gap:6px; align-items:center;"><span>Benar: ${state.townCorrect}</span>${isInf && state.townTotalAnswered > 0 ? `<button type="button" class="m-chip is-warn" id="btnMobTownFinishInf">🏁</button>` : ""}</div>
-              </div>
-              ${curItem._retryConfirm ? `<div style="text-align:center; font-size:11.5px; font-weight:700; color:var(--zone-green-fg); background:var(--zone-green-bg); padding:4px 8px; border-radius:8px; margin-bottom:6px;">🔁 Konfirmasi Matang (2/2 Benar Beruntun)</div>` : curItem._requeued ? `<div style="text-align:center; font-size:11.5px; font-weight:700; color:var(--zone-amber-fg); background:var(--zone-amber-bg); padding:4px 8px; border-radius:8px; margin-bottom:6px;">🔁 Ulangi Yang Salah (Wajib 2× Benar)</div>` : ""}
-              <div class="m-town-prompt">
-                <div class="${qObj.effectiveMode === "rom2kana" ? "m-romaji" : "m-kana-glyph-xl"}" style="font-size:48px;">${esc(qObj.promptMain)}</div>
-                ${qObj.effectiveMode === "audio" || state.townAnswered ? `<button type="button" class="m-tts-btn" style="margin-top:8px;" data-mspeak="${esc(qObj.speakText)}">🔊</button>` : ""}
-              </div>
-              ${qObj.showInput
-                ? `<form class="m-town-form" id="mobTownForm"><input type="text" id="mobTownInput" class="m-town-input" placeholder="${esc(qObj.inputPlaceholder || "Ketik jawaban...")}" value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" /><button type="submit" class="m-btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek</button></form>`
-                : renderMcqOptionsHtml(state.townMcqOpts, state.townAnswered, state.townMcqOpts.indexOf(state.townPicked), state.townMcqOpts.findIndex((o) => o === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(o, qObj.answerVal, qObj.altAnswers))), "data-mtopt", (opt) => ({ mainHtml: esc(opt), subHtml: "" }))
+          `;
+
+          app.querySelectorAll("[data-mtgrp]").forEach((b) => b.addEventListener("click", () => { state.townGroup = b.dataset.mtgrp; renderKanaTab(app); }));
+          app.querySelectorAll("[data-mtmode]").forEach((b) => b.addEventListener("click", () => { state.townMode = b.dataset.mtmode; renderKanaTab(app); }));
+          app.querySelectorAll("[data-mtformat]").forEach((b) => b.addEventListener("click", () => { state.townAnswerFormat = b.dataset.mtformat; state.townMcqOpts = []; state.townInput = ""; renderKanaTab(app); }));
+          const bMtRetryTog = document.getElementById("btnMobTownRetryToggle");
+          if (bMtRetryTog) bMtRetryTog.addEventListener("click", () => { state.townRetryWrong = !state.townRetryWrong; renderKanaTab(app); });
+          app.querySelectorAll("[data-mtgoal]").forEach((b) => b.addEventListener("click", () => { state.townGoal = b.dataset.mtgoal; renderKanaTab(app); }));
+          app.querySelectorAll("[data-mtloop]").forEach((b) => b.addEventListener("click", () => { state.townLoopTarget = sanitizeLoopTarget(b.dataset.mtloop); renderKanaTab(app); }));
+          const mtLoopIn = document.getElementById("mobTownLoopInput");
+          if (mtLoopIn) mtLoopIn.addEventListener("change", () => { state.townLoopTarget = sanitizeLoopTarget(mtLoopIn.value); renderKanaTab(app); });
+          app.querySelectorAll("[data-mtpos]").forEach((b) => b.addEventListener("click", () => {
+            const id = b.dataset.mtpos;
+            const s = new Set(state.townSelectedPosIds);
+            if (s.has(id)) { if (s.size > 1) s.delete(id); } else s.add(id);
+            state.townSelectedPosIds = [...s];
+            state.townSelectedChars = [];
+            renderKanaTab(app);
+          }));
+          app.querySelectorAll("[data-mtchar]").forEach((b) => b.addEventListener("click", () => {
+            const ch = b.dataset.mtchar;
+            const s = new Set(state.townSelectedChars);
+            if (s.has(ch)) s.delete(ch); else s.add(ch);
+            state.townSelectedChars = [...s];
+            renderKanaTab(app);
+          }));
+          document.getElementById("btnMobTownAllPos").addEventListener("click", () => { state.townSelectedPosIds = districts.map((d) => d.id); state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownHiraPos").addEventListener("click", () => { state.townSelectedPosIds = districts.filter((d) => d.group === "hiragana").map((d) => d.id); state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownKataPos").addEventListener("click", () => { state.townSelectedPosIds = districts.filter((d) => d.group === "katakana").map((d) => d.id); state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownDakHiraPos").addEventListener("click", () => { state.townSelectedPosIds = districts.filter((d) => d.group === "dakuten_hira").map((d) => d.id); state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownDakKataPos").addEventListener("click", () => { state.townSelectedPosIds = districts.filter((d) => d.group === "dakuten_kata").map((d) => d.id); state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownResetPos").addEventListener("click", () => { state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"]; state.townSelectedChars = []; renderKanaTab(app); });
+          document.getElementById("btnMobTownClearChars").addEventListener("click", () => { state.townSelectedChars = []; renderKanaTab(app); });
+          const bMtStart = document.getElementById("btnMobTownStart");
+          if (bMtStart) bMtStart.addEventListener("click", () => {
+            if (!customInfo.pool.length) return;
+            prepareMobTownDeck(districts);
+            state.townActive = true;
+            renderKanaTab(app);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+        } else {
+          // ===== LAYAR TES FOKUS STERIL MOBILE (0% CLUE) =====
+          if (!state.townDeck.length && customInfo.pool.length) prepareMobTownDeck(districts);
+          const isInf = state.townGoal === "loop" && activeLoopVal === 0;
+          const totalDeck = state.townDeck.length;
+          const donePos = state.townFinishedManually || (!isInf && totalDeck > 0 && state.townIdx >= totalDeck);
+          const curItem = !donePos && totalDeck > 0 ? state.townDeck[state.townIdx] : null;
+          const activeDist = (curItem && districts.find((d) => d.id === curItem._distId)) || customInfo.selectedDistricts[0] || districts[0];
+          const qObj = curItem
+            ? buildKanaTownQuestion(activeDist, curItem, state.townMode, districts, {
+                selectedPool: customInfo.pool,
+                answerFormat: state.townAnswerFormat,
+                itemIdx: state.townIdx
+              })
+            : null;
+          if (qObj && qObj.showMcq && (!state.townMcqOpts.length || !state.townMcqOpts.includes(qObj.answerVal))) {
+            state.townMcqOpts = qObj.options;
+          }
+
+          const handleMobTownBack = () => {
+            if (!donePos && state.townTotalAnswered > 0) {
+              if (!window.confirm("Yakin kembali ke pengaturan? Progres sesi ini belum disimpan.")) return;
+            }
+            stopKaiwaPlayback();
+            state.townActive = false;
+            renderKanaTab(app);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+
+          app.innerHTML = `
+            <div class="m-kana-focus-bar">
+              <button type="button" class="m-chip" id="btnMobTownBackSetup">← Kembali</button>
+              <strong class="m-kana-focus-title">🏘️ Sesi ${state.townGoal === "test" ? "Tes" : "Hafalan"} · ${customInfo.selectedDistricts.length} Baris (${customInfo.pool.length} Huruf)</strong>
+            </div>
+            ${customInfo.pool.length ? (donePos ? renderQuizResultCardHtml({
+              eyebrow: `HASIL ${customInfo.selectedDistricts.length} BARIS KANA`,
+              score: state.townCorrect,
+              total: Math.max(1, state.townTotalAnswered),
+              subtitle: `Baris diuji: ${customInfo.selectedDistricts.map((d) => d.title).join(" · ")}${state.townGraduatedCount > 0 ? ` · ${state.townGraduatedCount} huruf sempat salah berhasil matang!` : ""}`,
+              actionsHtml: `${state.townWrongItems.length > 0 ? `<button type="button" class="m-btn-primary" id="btnMobTownRetryWrong" style="width:100%;">🔁 Latih Ulang ${state.townWrongItems.length} Salah</button>` : ""}<button type="button" class="m-btn-soft" id="btnMobTownReplay" style="width:100%;">↻ Ulangi</button><button type="button" class="m-btn-primary" id="btnMobTownNextPos" style="width:100%;">Baris Berikutnya →</button><button type="button" class="m-btn-soft" id="btnMobTownBackSetupDone" style="width:100%;">← Kembali ke Pengaturan</button>`
+            }) : qObj ? `
+              <article class="m-quiz-card">
+                <div class="m-hud-row">
+                  <span>${isInf ? `♾️ ${state.townTotalAnswered} · 🔥 ${state.townStreak}` : `Soal ${state.townIdx + 1}/${totalDeck}`}</span>
+                  <div style="display:flex; gap:6px; align-items:center;"><span>Benar: ${state.townCorrect}</span>${isInf && state.townTotalAnswered > 0 ? `<button type="button" class="m-chip is-warn" id="btnMobTownFinishInf">🏁</button>` : ""}</div>
+                </div>
+                ${curItem._retryConfirm ? `<div style="text-align:center; font-size:11.5px; font-weight:700; color:var(--zone-green-fg); background:var(--zone-green-bg); padding:4px 8px; border-radius:8px; margin-bottom:6px;">🔁 Konfirmasi Matang (2/2 Benar Beruntun)</div>` : curItem._requeued ? `<div style="text-align:center; font-size:11.5px; font-weight:700; color:var(--zone-amber-fg); background:var(--zone-amber-bg); padding:4px 8px; border-radius:8px; margin-bottom:6px;">🔁 Ulangi Yang Salah (Wajib 2× Benar)</div>` : ""}
+                <div class="m-town-prompt">
+                  <div class="${qObj.effectiveMode === "rom2kana" ? "m-romaji" : "m-kana-glyph-xl"}" style="font-size:48px;">${esc(qObj.promptMain)}</div>
+                  ${qObj.effectiveMode === "audio" || state.townAnswered ? `<button type="button" class="m-tts-btn" style="margin-top:8px;" data-mspeak="${esc(qObj.speakText)}">🔊</button>` : ""}
+                </div>
+                ${qObj.showInput
+                  ? `<form class="m-town-form" id="mobTownForm"><input type="text" id="mobTownInput" class="m-town-input" placeholder="${esc(qObj.inputPlaceholder || "Ketik jawaban...")}" value="${esc(state.townInput)}" ${state.townAnswered ? "disabled" : ""} autocomplete="off" /><button type="submit" class="m-btn-primary" ${state.townAnswered ? "disabled" : ""}>Cek</button></form>`
+                  : renderMcqOptionsHtml(state.townMcqOpts, state.townAnswered, state.townMcqOpts.indexOf(state.townPicked), state.townMcqOpts.findIndex((o) => o === qObj.answerVal || (qObj.effectiveMode === "kana2rom" && isKanaTownRomajiMatch(o, qObj.answerVal, qObj.altAnswers))), "data-mtopt", (opt) => ({ mainHtml: esc(opt), subHtml: "" }))
+                }
+                ${state.townAnswered ? `<div class="m-feedback ${state.townOk ? "is-ok" : "is-bad"}">${state.townOk ? "✓ Tepat!" : "✕ Belum tepat."} ${esc(curItem.k)} = "${esc(curItem.r)}"${state.townLastRetryMsg ? `<div style="margin-top:4px; font-weight:700;">${esc(state.townLastRetryMsg)}</div>` : ""}</div><button type="button" class="m-btn-primary" id="btnMobTownNext" style="width:100%;">Lanjut →</button>` : ""}
+              </article>
+            ` : "") : ""}
+          `;
+
+          const finishMobTownSession = () => {
+            const tot = Math.max(1, state.townTotalAnswered);
+            const pct = Math.round((state.townCorrect / tot) * 100);
+            if (customInfo.selectedDistricts.length === 1 && !state.townSelectedChars.length) {
+              const oid = customInfo.selectedDistricts[0].id;
+              const prev = prof.kanaProgress.townPos[oid];
+              prof.kanaProgress.townPos[oid] = { attempts: (prev && prev.attempts ? prev.attempts : 0) + 1, bestPct: prev ? Math.max(prev.bestPct || 0, pct) : pct, lastPct: pct };
+            }
+            recordProfileHistory(prof, { kind: "kana", scope: customInfo.selectedDistricts.length === 1 ? `town-${customInfo.selectedDistricts[0].id}` : "town-custom", label: `Kana Town (${state.townGoal === "test" ? "Testing" : "Loop"}): ${customInfo.selectedDistricts.length} Baris`, correct: state.townCorrect, total: state.townTotalAnswered });
+            persistProfile();
+          };
+
+          const submitMobTown = (okVal, picked) => {
+            if (state.townAnswered || !qObj) return;
+            state.townAnswered = true;
+            state.townOk = !!okVal;
+            state.townPicked = picked;
+            state.townTotalAnswered += 1;
+            state.townLastRetryMsg = "";
+            if (state.townOk) { state.townCorrect += 1; state.townStreak += 1; }
+            else {
+              state.townStreak = 0;
+              if (curItem && !state.townWrongItems.some((w) => w.k === curItem.k)) {
+                state.townWrongItems.push({ ...curItem, _requeued: false, _retryConfirm: false });
               }
-              ${state.townAnswered ? `<div class="m-feedback ${state.townOk ? "is-ok" : "is-bad"}">${state.townOk ? "✓ Tepat!" : "✕ Belum tepat."} ${esc(curItem.k)} = "${esc(curItem.r)}"${state.townLastRetryMsg ? `<div style="margin-top:4px; font-weight:700;">${esc(state.townLastRetryMsg)}</div>` : ""}</div><button type="button" class="m-btn-primary" id="btnMobTownNext" style="width:100%;">Lanjut →</button>` : ""}
-            </article>
-          ` : "") : ""}
-        `;
-
-        const finishMobTownSession = () => {
-          const tot = Math.max(1, state.townTotalAnswered);
-          const pct = Math.round((state.townCorrect / tot) * 100);
-          if (customInfo.selectedDistricts.length === 1 && !state.townSelectedChars.length) {
-            const oid = customInfo.selectedDistricts[0].id;
-            const prev = prof.kanaProgress.townPos[oid];
-            prof.kanaProgress.townPos[oid] = { attempts: (prev && prev.attempts ? prev.attempts : 0) + 1, bestPct: prev ? Math.max(prev.bestPct || 0, pct) : pct, lastPct: pct };
-          }
-          recordProfileHistory(prof, { kind: "kana", scope: customInfo.selectedDistricts.length === 1 ? `town-${customInfo.selectedDistricts[0].id}` : "town-custom", label: `Kana Town (${state.townGoal === "test" ? "Testing" : "Loop"}): ${customInfo.selectedDistricts.length} Pos`, correct: state.townCorrect, total: state.townTotalAnswered });
-          persistProfile();
-        };
-
-        const submitMobTown = (okVal, picked) => {
-          if (state.townAnswered || !qObj) return;
-          state.townAnswered = true;
-          state.townOk = !!okVal;
-          state.townPicked = picked;
-          state.townTotalAnswered += 1;
-          state.townLastRetryMsg = "";
-          if (state.townOk) { state.townCorrect += 1; state.townStreak += 1; }
-          else {
-            state.townStreak = 0;
-            if (curItem && !state.townWrongItems.some((w) => w.k === curItem.k)) {
-              state.townWrongItems.push({ ...curItem, _requeued: false, _retryConfirm: false });
             }
-          }
-          if (state.townGoal === "loop" && state.townRetryWrong && curItem) {
-            const retryRes = evaluateMasteryRetry(state.townRetryMap, curItem.k, state.townOk, { needClean: 2, maxRequeues: 5 });
-            if (retryRes.shouldRequeue) {
-              queueRequeueItem(state.townDeck, state.townIdx, { ...curItem, _retryConfirm: retryRes.stage === "confirm_retry" }, retryRes.gap);
-              state.townLastRetryMsg = retryRes.stage === "wrong_retry"
-                ? "🔁 Huruf ini akan muncul lagi sampai 2× benar beruntun!"
-                : `✓ Lolos ${retryRes.cleanCount}/${retryRes.needClean} — muncul 1× lagi biar matang!`;
-            } else if (retryRes.stage === "graduated") {
-              state.townGraduatedCount += 1;
-              state.townLastRetryMsg = "🌟 Matang! 2× benar beruntun.";
+            if (state.townGoal === "loop" && state.townRetryWrong && curItem) {
+              const retryRes = evaluateMasteryRetry(state.townRetryMap, curItem.k, state.townOk, { needClean: 2, maxRequeues: 5 });
+              if (retryRes.shouldRequeue) {
+                queueRequeueItem(state.townDeck, state.townIdx, { ...curItem, _retryConfirm: retryRes.stage === "confirm_retry" }, retryRes.gap);
+                state.townLastRetryMsg = retryRes.stage === "wrong_retry"
+                  ? "🔁 Huruf ini akan muncul lagi sampai 2× benar beruntun!"
+                  : `✓ Lolos ${retryRes.cleanCount}/${retryRes.needClean} — muncul 1× lagi biar matang!`;
+              } else if (retryRes.stage === "graduated") {
+                state.townGraduatedCount += 1;
+                state.townLastRetryMsg = "🌟 Matang! 2× benar beruntun.";
+              }
             }
-          }
-          if (!isInf && state.townIdx + 1 >= state.townDeck.length) finishMobTownSession();
-          renderKanaTab(app);
-        };
-        app.querySelectorAll("[data-mtgrp]").forEach((b) => b.addEventListener("click", () => { state.townGroup = b.dataset.mtgrp; renderKanaTab(app); }));
-        app.querySelectorAll("[data-mtmode]").forEach((b) => b.addEventListener("click", () => { state.townMode = b.dataset.mtmode; prepareMobTownDeck(districts); renderKanaTab(app); }));
-        app.querySelectorAll("[data-mtformat]").forEach((b) => b.addEventListener("click", () => { state.townAnswerFormat = b.dataset.mtformat; state.townMcqOpts = []; state.townInput = ""; renderKanaTab(app); }));
-        const bMtRetryTog = document.getElementById("btnMobTownRetryToggle");
-        if (bMtRetryTog) bMtRetryTog.addEventListener("click", () => { state.townRetryWrong = !state.townRetryWrong; renderKanaTab(app); });
-        app.querySelectorAll("[data-mtgoal]").forEach((b) => b.addEventListener("click", () => { state.townGoal = b.dataset.mtgoal; prepareMobTownDeck(districts); renderKanaTab(app); }));
-        app.querySelectorAll("[data-mtloop]").forEach((b) => b.addEventListener("click", () => { state.townLoopTarget = sanitizeLoopTarget(b.dataset.mtloop); prepareMobTownDeck(districts); renderKanaTab(app); }));
-        const mtLoopIn = document.getElementById("mobTownLoopInput");
-        if (mtLoopIn) mtLoopIn.addEventListener("change", () => { state.townLoopTarget = sanitizeLoopTarget(mtLoopIn.value); prepareMobTownDeck(districts); renderKanaTab(app); });
-        app.querySelectorAll("[data-mtpos]").forEach((b) => b.addEventListener("click", () => {
-          const id = b.dataset.mtpos;
-          const s = new Set(state.townSelectedPosIds);
-          if (s.has(id)) { if (s.size > 1) s.delete(id); } else s.add(id);
-          state.townSelectedPosIds = [...s];
-          state.townSelectedChars = [];
-          prepareMobTownDeck(districts);
-          renderKanaTab(app);
-        }));
-        app.querySelectorAll("[data-mtchar]").forEach((b) => b.addEventListener("click", () => {
-          const ch = b.dataset.mtchar;
-          const s = new Set(state.townSelectedChars);
-          if (s.has(ch)) s.delete(ch); else s.add(ch);
-          state.townSelectedChars = [...s];
-          prepareMobTownDeck(districts);
-          renderKanaTab(app);
-        }));
-        document.getElementById("btnMobTownAllPos").addEventListener("click", () => { state.townSelectedPosIds = districts.map((d) => d.id); state.townSelectedChars = []; prepareMobTownDeck(districts); renderKanaTab(app); });
-        document.getElementById("btnMobTownResetPos").addEventListener("click", () => { state.townSelectedPosIds = [districts[0] ? districts[0].id : "hira-1"]; state.townSelectedChars = []; prepareMobTownDeck(districts); renderKanaTab(app); });
-        document.getElementById("btnMobTownClearChars").addEventListener("click", () => { state.townSelectedChars = []; prepareMobTownDeck(districts); renderKanaTab(app); });
-        const mForm = document.getElementById("mobTownForm");
-        if (mForm && qObj) mForm.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const inp = document.getElementById("mobTownInput");
-          const val = inp ? inp.value : "";
-          state.townInput = val;
-          submitMobTown(isKanaTownInputMatch(val, curItem, qObj.effectiveMode), val);
-        });
-        app.querySelectorAll("[data-mtopt]").forEach((b) => b.addEventListener("click", () => {
-          if (!qObj) return;
-          const val = state.townMcqOpts[Number(b.dataset.mtopt)];
-          const ok = qObj.effectiveMode === "kana2rom" ? isKanaTownRomajiMatch(val, qObj.answerVal, qObj.altAnswers) : val === qObj.answerVal;
-          submitMobTown(ok, val);
-        }));
-        const bNext = document.getElementById("btnMobTownNext");
-        if (bNext) bNext.addEventListener("click", () => {
-          state.townIdx += 1;
-          if (isInf && state.townIdx >= state.townDeck.length) state.townDeck.push(...shuffleCopy(customInfo.pool));
-          state.townAnswered = false; state.townOk = false; state.townInput = ""; state.townPicked = null; state.townLastRetryMsg = ""; state.townMcqOpts = [];
-          renderKanaTab(app);
-        });
-        const bMtRetryWrong = document.getElementById("btnMobTownRetryWrong");
-        if (bMtRetryWrong) bMtRetryWrong.addEventListener("click", () => {
-          const retryPool = state.townWrongItems.slice();
-          if (!retryPool.length) return;
-          state.townGoal = "loop";
-          state.townRetryWrong = true;
-          prepareMobTownDeck(districts, retryPool);
-          renderKanaTab(app);
-        });
-        const bFinMt = document.getElementById("btnMobTownFinishInf");
-        if (bFinMt) bFinMt.addEventListener("click", () => { finishMobTownSession(); state.townFinishedManually = true; renderKanaTab(app); });
-        const bRep = document.getElementById("btnMobTownReplay");
-        if (bRep) bRep.addEventListener("click", () => { prepareMobTownDeck(districts); renderKanaTab(app); });
-        const bNpos = document.getElementById("btnMobTownNextPos");
-        if (bNpos && activeDist) bNpos.addEventListener("click", () => {
-          const idx = districts.findIndex((d) => d.id === activeDist.id);
-          const nxt = districts[(idx + 1) % districts.length];
-          if (nxt) { state.townSelectedPosIds = [nxt.id]; state.townSelectedChars = []; state.townGroup = "all"; prepareMobTownDeck(districts); renderKanaTab(app); }
-        });
+            if (!isInf && state.townIdx + 1 >= state.townDeck.length) finishMobTownSession();
+            renderKanaTab(app);
+          };
+
+          const bMtBack = document.getElementById("btnMobTownBackSetup");
+          if (bMtBack) bMtBack.addEventListener("click", handleMobTownBack);
+          const bMtBackDone = document.getElementById("btnMobTownBackSetupDone");
+          if (bMtBackDone) bMtBackDone.addEventListener("click", handleMobTownBack);
+          const mForm = document.getElementById("mobTownForm");
+          if (mForm && qObj) mForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = document.getElementById("mobTownInput");
+            const val = inp ? inp.value : "";
+            state.townInput = val;
+            submitMobTown(isKanaTownInputMatch(val, curItem, qObj.effectiveMode), val);
+          });
+          app.querySelectorAll("[data-mtopt]").forEach((b) => b.addEventListener("click", () => {
+            if (!qObj) return;
+            const val = state.townMcqOpts[Number(b.dataset.mtopt)];
+            const ok = qObj.effectiveMode === "kana2rom" ? isKanaTownRomajiMatch(val, qObj.answerVal, qObj.altAnswers) : val === qObj.answerVal;
+            submitMobTown(ok, val);
+          }));
+          const bNext = document.getElementById("btnMobTownNext");
+          if (bNext) bNext.addEventListener("click", () => {
+            state.townIdx += 1;
+            if (isInf && state.townIdx >= state.townDeck.length) state.townDeck.push(...shuffleCopy(customInfo.pool));
+            state.townAnswered = false; state.townOk = false; state.townInput = ""; state.townPicked = null; state.townLastRetryMsg = ""; state.townMcqOpts = [];
+            renderKanaTab(app);
+          });
+          const bMtRetryWrong = document.getElementById("btnMobTownRetryWrong");
+          if (bMtRetryWrong) bMtRetryWrong.addEventListener("click", () => {
+            const retryPool = state.townWrongItems.slice();
+            if (!retryPool.length) return;
+            state.townGoal = "loop";
+            state.townRetryWrong = true;
+            prepareMobTownDeck(districts, retryPool);
+            renderKanaTab(app);
+          });
+          const bFinMt = document.getElementById("btnMobTownFinishInf");
+          if (bFinMt) bFinMt.addEventListener("click", () => { finishMobTownSession(); state.townFinishedManually = true; renderKanaTab(app); });
+          const bRep = document.getElementById("btnMobTownReplay");
+          if (bRep) bRep.addEventListener("click", () => { prepareMobTownDeck(districts); renderKanaTab(app); });
+          const bNpos = document.getElementById("btnMobTownNextPos");
+          if (bNpos && activeDist) bNpos.addEventListener("click", () => {
+            const idx = districts.findIndex((d) => d.id === activeDist.id);
+            const nxt = districts[(idx + 1) % districts.length];
+            if (nxt) { state.townSelectedPosIds = [nxt.id]; state.townSelectedChars = []; state.townGroup = "all"; prepareMobTownDeck(districts); renderKanaTab(app); }
+          });
+        }
       }
     } else if (state.kanaMode === "tulis") {
       const strokes = state.lazyKanaStrokes;
@@ -4834,25 +4912,24 @@
         const isQuizMode = state.writerMode === "quiz";
         const activeLoopVal = sanitizeLoopTarget(state.writerLoopTarget);
         const isInf = state.writerGoal === "loop" && activeLoopVal === 0;
-        if (isQuizMode && !state.writerDeck.length && !state.writerFinished) prepareMobWriterDeck(chars);
-        const quizTotal = state.writerDeck.length;
-        const activeItem = isQuizMode
-          ? (state.writerIdx < quizTotal ? state.writerDeck[state.writerIdx] : null)
-          : (chars.find((c) => c.k === state.writerChar) || chars[0]);
-        if (!isQuizMode && activeItem) state.writerChar = activeItem.k;
 
-        app.innerHTML = `
-          ${topBar}
-          <div class="m-chip-row">
-            ${[["hira","あ Hiragana"],["kata","ア Katakana"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `<button type="button" class="m-chip ${state.writerScript === k ? "is-active" : ""}" data-mwscript="${k}">${esc(lbl)}</button>`).join("")}
-            <span class="m-chip is-active">Hafal ${doneCnt}/${chars.length}</span>
-          </div>
-          <div class="m-chip-row">
-            <button type="button" class="m-chip ${!isQuizMode ? "is-active" : ""}" data-mwmode="practice">✍️ Latihan</button>
-            <button type="button" class="m-chip ${isQuizMode ? "is-active" : ""}" data-mwmode="quiz">⚡ Kuis Tulis</button>
-            <button type="button" class="m-chip" id="btnMobWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran 1.3" : "📏 Ketat 1.0"}</button>
-          </div>
-          ${isQuizMode ? `
+        if (isQuizMode && !state.writerQuizActive) {
+          // ===== SETUP KUIS TULIS MOBILE (ANTI-CLUE) =====
+          app.innerHTML = `
+            ${topBar}
+            <div class="m-chip-row">
+              ${[["hira","あ Hiragana"],["kata","ア Katakana"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `<button type="button" class="m-chip ${state.writerScript === k ? "is-active" : ""}" data-mwscript="${k}">${esc(lbl)}</button>`).join("")}
+              <span class="m-chip is-active">Hafal ${doneCnt}/${chars.length}</span>
+            </div>
+            <div class="m-chip-row">
+              <button type="button" class="m-chip" data-mwmode="practice">✍️ Latihan</button>
+              <button type="button" class="m-chip is-active" data-mwmode="quiz">⚡ Kuis Tulis</button>
+              <button type="button" class="m-chip" id="btnMobWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran 1.3" : "📏 Ketat 1.0"}</button>
+            </div>
+            <div class="m-town-start-bar">
+              <div style="font-size:12.5px;"><strong>🎯 Siap Kuis Tulis: ${activePool.length} Huruf</strong><div style="font-size:11.5px; color:var(--color-ink-muted); margin-top:2px;">Tab atas &amp; daftar huruf disembunyikan saat kuis berjalan.</div></div>
+              <button type="button" class="m-btn-primary" id="btnMobWriterStartQuiz" style="width:100%;" ${activePool.length ? "" : "disabled"}>▶️ Mulai Kuis Tulis (${activePool.length} Huruf)</button>
+            </div>
             <div class="m-custom-box">
               <div class="m-loop-row">
                 <button type="button" class="m-chip ${state.writerGoal === "loop" ? "is-active" : ""}" data-mwgoal="loop">🔁 Hafalan</button>
@@ -4866,139 +4943,211 @@
                 ${rowGroups.map((rg, ri) => `<button type="button" class="m-chip" data-mwrow="${ri}">${esc(rg.label)}</button>`).join("")}
                 <button type="button" class="m-chip" id="btnMobWriterPickAll">Semua</button>
                 <button type="button" class="m-chip" id="btnMobWriterClearPick">Reset</button>
-                <button type="button" class="m-chip" id="btnMobToggleWriterPicker">${state.writerShowPicker ? "🙈 Tutup Pilihan" : "⚙️ Pilih Huruf"}</button>
               </div>
             </div>
-          ` : ""}
-          ${isQuizMode && state.writerFinished ? renderQuizResultCardHtml({
-            eyebrow: "HASIL KUIS TULIS KANA",
-            score: state.writerCorrectCount,
-            total: Math.max(1, state.writerTotalDone),
-            actionsHtml: `<button type="button" class="m-btn-primary" id="btnMobWQuizReplay" style="width:100%;">↻ Ulangi Kuis Tulis</button>`
-          }) : activeItem ? `
-            <div class="m-writer-card">
-              ${isQuizMode ? `
-                <div class="m-blind-prompt">
-                  <div style="font-size:11.5px; color:var(--color-ink-muted);">${isInf ? `♾️ ${state.writerTotalDone} · 🔥 ${state.writerStreak}` : `Soal ${state.writerIdx + 1}/${quizTotal} · Lulus: ${state.writerCorrectCount}`}</div>
-                  <strong style="font-size:22px;">Tulis: "${esc(activeItem.r)}"</strong>
-                  ${state.writerAnswered ? `<div style="font-size:30px; font-weight:800; color:var(--color-accent);">${esc(activeItem.k)} (${state.writerLastMistakes} salah)</div>` : ""}
-                </div>
-              ` : `<div><strong style="font-size:24px;">${esc(activeItem.k)}</strong> <span class="m-romaji">"${esc(activeItem.r)}"</span></div>`}
-              <div class="m-writer-stage" id="mobKanaWriterStage"></div>
-              <div class="m-writer-actions">
-                ${!isQuizMode ? `<button type="button" class="m-btn-soft" id="btnMobWriterAnim">▶️</button>` : ""}
-                <button type="button" class="m-btn-primary" id="btnMobWriterQuiz">${isQuizMode ? "↻ Ulang" : "✍️ Koreksi"}</button>
-                ${!isQuizMode ? `<button type="button" class="m-btn-soft" id="btnMobWriterOutline">${state.writerOutline ? "👁️ ON" : "👁️ OFF"}</button>` : ""}
-                <button type="button" class="m-tts-btn" data-mspeak="${esc(activeItem.k)}">🔊</button>
-                ${isQuizMode && state.writerAnswered ? `<button type="button" class="m-btn-primary" id="btnMobWNextQ">Lanjut →</button>` : ""}
-                ${isQuizMode && isInf && state.writerTotalDone > 0 ? `<button type="button" class="m-chip is-warn" id="btnMobWFinishInf">🏁</button>` : ""}
-              </div>
-              <p class="m-writer-status" id="mobKanaWriterStatus">${isQuizMode ? "Tulis huruf di kotak (3× salah baru muncul petunjuk)." : "Sentuh &amp; tarik di kotak mengikuti urutan goresan."}</p>
-            </div>
-          ` : ""}
-          ${!isQuizMode || state.writerShowPicker ? `
             <div class="m-fondasi-card">
-              <strong style="font-size:13px;">${isQuizMode ? "Centang Huruf Satuan untuk Kuis / Loop" : "Pilih Huruf"}</strong>
+              <strong style="font-size:13px;">Centang Huruf Satuan (${pickedSet.size || "Semua"})</strong>
               <div class="m-char-grid">
-                ${chars.map((c) => `<button type="button" class="m-char-btn ${!isQuizMode && activeItem && c.k === activeItem.k ? "is-active" : ""} ${isQuizMode && pickedSet.has(c.k) ? "is-picked" : ""} ${wk[c.k] && wk[c.k].mastered ? "is-mastered" : ""}" data-mwchar="${esc(c.k)}">${esc(c.k)}</button>`).join("")}
+                ${chars.map((c) => `<button type="button" class="m-char-btn ${pickedSet.has(c.k) ? "is-picked" : ""} ${wk[c.k] && wk[c.k].mastered ? "is-mastered" : ""}" data-mwchar="${esc(c.k)}">${esc(c.k)}</button>`).join("")}
               </div>
             </div>
-          ` : ""}
-        `;
-        const shouldShowOutline = isQuizMode ? state.writerAnswered : state.writerOutline;
-        const ctrl = activeItem && !state.writerFinished ? mountMobileStrokeWriter({
-          stageId: "mobKanaWriterStage",
-          statusId: "mobKanaWriterStatus",
-          char: activeItem.k,
-          charData: strokes[activeItem.k],
-          outline: shouldShowOutline,
-          kind: "kana",
-          leniency: state.writerLeniency,
-          hintAfter: 3,
-          silentMode: isQuizMode,
-          onMastered: (_res, mistakes) => {
-            const btn = app.querySelector(`[data-mwchar="${activeItem.k}"]`);
-            if (btn && mistakes <= 1) btn.classList.add("is-mastered");
-            if (isQuizMode && !state.writerAnswered) {
-              state.writerAnswered = true;
-              state.writerLastMistakes = mistakes;
-              state.writerTotalDone += 1;
-              if (mistakes <= 3) { state.writerCorrectCount += 1; state.writerStreak += 1; }
-              else { state.writerStreak = 0; }
-              if (state.writerGoal === "loop" && mistakes > 1) queueRequeueItem(state.writerDeck, state.writerIdx, activeItem, 2);
-              renderKanaTab(app);
-            }
-          }
-        }) : null;
-        if (ctrl && (!isQuizMode || !state.writerAnswered)) ctrl.startQuiz();
-        const bAnim = document.getElementById("btnMobWriterAnim");
-        if (bAnim && ctrl && ctrl.writer) bAnim.addEventListener("click", () => ctrl.writer.animateCharacter({ onComplete: () => ctrl.startQuiz() }));
-        const bQ = document.getElementById("btnMobWriterQuiz");
-        if (bQ && ctrl) bQ.addEventListener("click", () => {
-          if (isQuizMode && state.writerAnswered) { state.writerAnswered = false; renderKanaTab(app); }
-          else ctrl.startQuiz();
-        });
-        const bO = document.getElementById("btnMobWriterOutline");
-        if (bO) bO.addEventListener("click", () => { state.writerOutline = !state.writerOutline; renderKanaTab(app); });
-        const bLen = document.getElementById("btnMobWriterLeniency");
-        if (bLen) bLen.addEventListener("click", () => { state.writerLeniency = state.writerLeniency >= 1.2 ? 1.0 : 1.3; renderKanaTab(app); });
-        const bWNext = document.getElementById("btnMobWNextQ");
-        if (bWNext) bWNext.addEventListener("click", () => {
-          state.writerIdx += 1;
-          if (isInf && state.writerIdx >= state.writerDeck.length) state.writerDeck.push(...shuffleCopy(activePool));
-          else if (!isInf && state.writerIdx >= state.writerDeck.length) state.writerFinished = true;
-          state.writerAnswered = false;
-          renderKanaTab(app);
-        });
-        const bWFin = document.getElementById("btnMobWFinishInf");
-        if (bWFin) bWFin.addEventListener("click", () => { state.writerFinished = true; renderKanaTab(app); });
-        const bWRep = document.getElementById("btnMobWQuizReplay");
-        if (bWRep) bWRep.addEventListener("click", () => { prepareMobWriterDeck(chars); renderKanaTab(app); });
-        app.querySelectorAll("[data-mwscript]").forEach((b) => b.addEventListener("click", () => {
-          state.writerScript = b.dataset.mwscript;
-          state.writerSelectedChars = [];
-          const list = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
-          if (list[0]) state.writerChar = list[0].k;
-          if (isQuizMode) prepareMobWriterDeck(list);
-          renderKanaTab(app);
-        }));
-        app.querySelectorAll("[data-mwmode]").forEach((b) => b.addEventListener("click", () => {
-          state.writerMode = b.dataset.mwmode;
-          if (state.writerMode === "quiz") prepareMobWriterDeck(chars);
-          renderKanaTab(app);
-        }));
-        app.querySelectorAll("[data-mwgoal]").forEach((b) => b.addEventListener("click", () => { state.writerGoal = b.dataset.mwgoal; prepareMobWriterDeck(chars); renderKanaTab(app); }));
-        app.querySelectorAll("[data-mwloop]").forEach((b) => b.addEventListener("click", () => { state.writerLoopTarget = sanitizeLoopTarget(b.dataset.mwloop); prepareMobWriterDeck(chars); renderKanaTab(app); }));
-        const mwLoopIn = document.getElementById("mobWriterLoopInput");
-        if (mwLoopIn) mwLoopIn.addEventListener("change", () => { state.writerLoopTarget = sanitizeLoopTarget(mwLoopIn.value); prepareMobWriterDeck(chars); renderKanaTab(app); });
-        app.querySelectorAll("[data-mwrow]").forEach((b) => b.addEventListener("click", () => {
-          const grp = rowGroups[Number(b.dataset.mwrow)];
-          if (!grp) return;
-          const s = new Set(state.writerSelectedChars);
-          const allIn = grp.chars.every((ch) => s.has(ch));
-          grp.chars.forEach((ch) => (allIn ? s.delete(ch) : s.add(ch)));
-          state.writerSelectedChars = [...s];
-          prepareMobWriterDeck(chars);
-          renderKanaTab(app);
-        }));
-        const bMobTogWP = document.getElementById("btnMobToggleWriterPicker");
-        if (bMobTogWP) bMobTogWP.addEventListener("click", () => { state.writerShowPicker = !state.writerShowPicker; renderKanaTab(app); });
-        const bWAll = document.getElementById("btnMobWriterPickAll");
-        if (bWAll) bWAll.addEventListener("click", () => { state.writerSelectedChars = chars.map((c) => c.k); prepareMobWriterDeck(chars); renderKanaTab(app); });
-        const bWClr = document.getElementById("btnMobWriterClearPick");
-        if (bWClr) bWClr.addEventListener("click", () => { state.writerSelectedChars = []; prepareMobWriterDeck(chars); renderKanaTab(app); });
-        app.querySelectorAll("[data-mwchar]").forEach((b) => b.addEventListener("click", () => {
-          const ch = b.dataset.mwchar;
-          if (isQuizMode) {
+          `;
+          const bStartW = document.getElementById("btnMobWriterStartQuiz");
+          if (bStartW) bStartW.addEventListener("click", () => {
+            if (!activePool.length) return;
+            prepareMobWriterDeck(chars);
+            state.writerQuizActive = true;
+            renderKanaTab(app);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          });
+          const bLenS = document.getElementById("btnMobWriterLeniency");
+          if (bLenS) bLenS.addEventListener("click", () => { state.writerLeniency = state.writerLeniency >= 1.2 ? 1.0 : 1.3; renderKanaTab(app); });
+          app.querySelectorAll("[data-mwscript]").forEach((b) => b.addEventListener("click", () => {
+            state.writerScript = b.dataset.mwscript;
+            state.writerSelectedChars = [];
+            const list = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
+            if (list[0]) state.writerChar = list[0].k;
+            renderKanaTab(app);
+          }));
+          app.querySelectorAll("[data-mwmode]").forEach((b) => b.addEventListener("click", () => {
+            state.writerMode = b.dataset.mwmode;
+            state.writerQuizActive = false;
+            renderKanaTab(app);
+          }));
+          app.querySelectorAll("[data-mwgoal]").forEach((b) => b.addEventListener("click", () => { state.writerGoal = b.dataset.mwgoal; renderKanaTab(app); }));
+          app.querySelectorAll("[data-mwloop]").forEach((b) => b.addEventListener("click", () => { state.writerLoopTarget = sanitizeLoopTarget(b.dataset.mwloop); renderKanaTab(app); }));
+          const mwLoopS = document.getElementById("mobWriterLoopInput");
+          if (mwLoopS) mwLoopS.addEventListener("change", () => { state.writerLoopTarget = sanitizeLoopTarget(mwLoopS.value); renderKanaTab(app); });
+          app.querySelectorAll("[data-mwrow]").forEach((b) => b.addEventListener("click", () => {
+            const grp = rowGroups[Number(b.dataset.mwrow)];
+            if (!grp) return;
+            const s = new Set(state.writerSelectedChars);
+            const allIn = grp.chars.every((ch) => s.has(ch));
+            grp.chars.forEach((ch) => (allIn ? s.delete(ch) : s.add(ch)));
+            state.writerSelectedChars = [...s];
+            renderKanaTab(app);
+          }));
+          document.getElementById("btnMobWriterPickAll").addEventListener("click", () => { state.writerSelectedChars = chars.map((c) => c.k); renderKanaTab(app); });
+          document.getElementById("btnMobWriterClearPick").addEventListener("click", () => { state.writerSelectedChars = []; renderKanaTab(app); });
+          app.querySelectorAll("[data-mwchar]").forEach((b) => b.addEventListener("click", () => {
+            const ch = b.dataset.mwchar;
             const s = new Set(state.writerSelectedChars);
             if (s.has(ch)) s.delete(ch); else s.add(ch);
             state.writerSelectedChars = [...s];
-            prepareMobWriterDeck(chars);
+            renderKanaTab(app);
+          }));
+        } else {
+          if (isQuizMode && !state.writerDeck.length && !state.writerFinished) prepareMobWriterDeck(chars);
+          const quizTotal = state.writerDeck.length;
+          const activeItem = isQuizMode
+            ? (state.writerIdx < quizTotal ? state.writerDeck[state.writerIdx] : null)
+            : (chars.find((c) => c.k === state.writerChar) || chars[0]);
+          if (!isQuizMode && activeItem) state.writerChar = activeItem.k;
+
+          const handleMobWriterBack = () => {
+            if (!state.writerFinished && state.writerTotalDone > 0) {
+              if (!window.confirm("Yakin kembali ke pengaturan? Progres sesi ini belum disimpan.")) return;
+            }
+            stopKaiwaPlayback();
+            state.writerQuizActive = false;
+            renderKanaTab(app);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+
+          if (isQuizMode && state.writerQuizActive) {
+            app.innerHTML = `
+              <div class="m-kana-focus-bar">
+                <button type="button" class="m-chip" id="btnMobWriterBackSetup">← Kembali</button>
+                <strong class="m-kana-focus-title">✍️ Kuis Tulis · ${activePool.length} Huruf</strong>
+              </div>
+              ${state.writerFinished ? renderQuizResultCardHtml({
+                eyebrow: "HASIL KUIS TULIS KANA",
+                score: state.writerCorrectCount,
+                total: Math.max(1, state.writerTotalDone),
+                actionsHtml: `<button type="button" class="m-btn-primary" id="btnMobWQuizReplay" style="width:100%;">↻ Ulangi Kuis Tulis</button><button type="button" class="m-btn-soft" id="btnMobWriterBackSetupDone" style="width:100%;">← Kembali ke Pengaturan</button>`
+              }) : activeItem ? `
+                <div class="m-writer-card">
+                  <div class="m-blind-prompt">
+                    <div style="font-size:11.5px; color:var(--color-ink-muted);">${isInf ? `♾️ ${state.writerTotalDone} · 🔥 ${state.writerStreak}` : `Soal ${state.writerIdx + 1}/${quizTotal} · Lulus: ${state.writerCorrectCount}`}</div>
+                    <strong style="font-size:22px;">Tulis: "${esc(activeItem.r)}"</strong>
+                    ${state.writerAnswered ? `<div style="font-size:30px; font-weight:800; color:var(--color-accent);">${esc(activeItem.k)} (${state.writerLastMistakes} salah)</div>` : ""}
+                  </div>
+                  <div class="m-writer-stage" id="mobKanaWriterStage"></div>
+                  <div class="m-writer-actions">
+                    <button type="button" class="m-btn-primary" id="btnMobWriterQuiz">↻ Ulang</button>
+                    <button type="button" class="m-tts-btn" data-mspeak="${esc(activeItem.k)}">🔊</button>
+                    ${state.writerAnswered ? `<button type="button" class="m-btn-primary" id="btnMobWNextQ">Lanjut →</button>` : ""}
+                    ${isInf && state.writerTotalDone > 0 ? `<button type="button" class="m-chip is-warn" id="btnMobWFinishInf">🏁</button>` : ""}
+                  </div>
+                  <p class="m-writer-status" id="mobKanaWriterStatus">Tulis huruf di kotak (3× salah baru muncul petunjuk).</p>
+                </div>
+              ` : ""}
+            `;
           } else {
-            state.writerChar = ch;
+            app.innerHTML = `
+              ${topBar}
+              <div class="m-chip-row">
+                ${[["hira","あ Hiragana"],["kata","ア Katakana"],["dakuten","が/パ Dakuten"]].map(([k, lbl]) => `<button type="button" class="m-chip ${state.writerScript === k ? "is-active" : ""}" data-mwscript="${k}">${esc(lbl)}</button>`).join("")}
+                <span class="m-chip is-active">Hafal ${doneCnt}/${chars.length}</span>
+              </div>
+              <div class="m-chip-row">
+                <button type="button" class="m-chip is-active" data-mwmode="practice">✍️ Latihan</button>
+                <button type="button" class="m-chip" data-mwmode="quiz">⚡ Kuis Tulis</button>
+                <button type="button" class="m-chip" id="btnMobWriterLeniency">${state.writerLeniency >= 1.2 ? "🎯 Toleran 1.3" : "📏 Ketat 1.0"}</button>
+              </div>
+              ${activeItem ? `
+                <div class="m-writer-card">
+                  <div><strong style="font-size:24px;">${esc(activeItem.k)}</strong> <span class="m-romaji">"${esc(activeItem.r)}"</span></div>
+                  <div class="m-writer-stage" id="mobKanaWriterStage"></div>
+                  <div class="m-writer-actions">
+                    <button type="button" class="m-btn-soft" id="btnMobWriterAnim">▶️</button>
+                    <button type="button" class="m-btn-primary" id="btnMobWriterQuiz">✍️ Koreksi</button>
+                    <button type="button" class="m-btn-soft" id="btnMobWriterOutline">${state.writerOutline ? "👁️ ON" : "👁️ OFF"}</button>
+                    <button type="button" class="m-tts-btn" data-mspeak="${esc(activeItem.k)}">🔊</button>
+                  </div>
+                  <p class="m-writer-status" id="mobKanaWriterStatus">Sentuh &amp; tarik di kotak mengikuti urutan goresan.</p>
+                </div>
+              ` : ""}
+              <div class="m-fondasi-card">
+                <strong style="font-size:13px;">Pilih Huruf</strong>
+                <div class="m-char-grid">
+                  ${chars.map((c) => `<button type="button" class="m-char-btn ${activeItem && c.k === activeItem.k ? "is-active" : ""} ${wk[c.k] && wk[c.k].mastered ? "is-mastered" : ""}" data-mwchar="${esc(c.k)}">${esc(c.k)}</button>`).join("")}
+                </div>
+              </div>
+            `;
           }
-          renderKanaTab(app);
-        }));
+
+          const bWBack = document.getElementById("btnMobWriterBackSetup");
+          if (bWBack) bWBack.addEventListener("click", handleMobWriterBack);
+          const bWBackDone = document.getElementById("btnMobWriterBackSetupDone");
+          if (bWBackDone) bWBackDone.addEventListener("click", handleMobWriterBack);
+
+          const shouldShowOutline = isQuizMode ? state.writerAnswered : state.writerOutline;
+          const ctrl = activeItem && !state.writerFinished ? mountMobileStrokeWriter({
+            stageId: "mobKanaWriterStage",
+            statusId: "mobKanaWriterStatus",
+            char: activeItem.k,
+            charData: strokes[activeItem.k],
+            outline: shouldShowOutline,
+            kind: "kana",
+            leniency: state.writerLeniency,
+            hintAfter: 3,
+            silentMode: isQuizMode,
+            onMastered: (_res, mistakes) => {
+              const btn = app.querySelector(`[data-mwchar="${activeItem.k}"]`);
+              if (btn && mistakes <= 1) btn.classList.add("is-mastered");
+              if (isQuizMode && !state.writerAnswered) {
+                state.writerAnswered = true;
+                state.writerLastMistakes = mistakes;
+                state.writerTotalDone += 1;
+                if (mistakes <= 3) { state.writerCorrectCount += 1; state.writerStreak += 1; }
+                else { state.writerStreak = 0; }
+                if (state.writerGoal === "loop" && mistakes > 1) queueRequeueItem(state.writerDeck, state.writerIdx, activeItem, 2);
+                renderKanaTab(app);
+              }
+            }
+          }) : null;
+          if (ctrl && (!isQuizMode || !state.writerAnswered)) ctrl.startQuiz();
+          const bAnim = document.getElementById("btnMobWriterAnim");
+          if (bAnim && ctrl && ctrl.writer) bAnim.addEventListener("click", () => ctrl.writer.animateCharacter({ onComplete: () => ctrl.startQuiz() }));
+          const bQ = document.getElementById("btnMobWriterQuiz");
+          if (bQ && ctrl) bQ.addEventListener("click", () => {
+            if (isQuizMode && state.writerAnswered) { state.writerAnswered = false; renderKanaTab(app); }
+            else ctrl.startQuiz();
+          });
+          const bO = document.getElementById("btnMobWriterOutline");
+          if (bO) bO.addEventListener("click", () => { state.writerOutline = !state.writerOutline; renderKanaTab(app); });
+          const bLen = document.getElementById("btnMobWriterLeniency");
+          if (bLen) bLen.addEventListener("click", () => { state.writerLeniency = state.writerLeniency >= 1.2 ? 1.0 : 1.3; renderKanaTab(app); });
+          const bWNext = document.getElementById("btnMobWNextQ");
+          if (bWNext) bWNext.addEventListener("click", () => {
+            state.writerIdx += 1;
+            if (isInf && state.writerIdx >= state.writerDeck.length) state.writerDeck.push(...shuffleCopy(activePool));
+            else if (!isInf && state.writerIdx >= state.writerDeck.length) state.writerFinished = true;
+            state.writerAnswered = false;
+            renderKanaTab(app);
+          });
+          const bWFin = document.getElementById("btnMobWFinishInf");
+          if (bWFin) bWFin.addEventListener("click", () => { state.writerFinished = true; renderKanaTab(app); });
+          const bWRep = document.getElementById("btnMobWQuizReplay");
+          if (bWRep) bWRep.addEventListener("click", () => { prepareMobWriterDeck(chars); renderKanaTab(app); });
+          app.querySelectorAll("[data-mwscript]").forEach((b) => b.addEventListener("click", () => {
+            state.writerScript = b.dataset.mwscript;
+            state.writerSelectedChars = [];
+            const list = getKanaWriterItems(state.writerScript, KANA_DATA, strokes);
+            if (list[0]) state.writerChar = list[0].k;
+            renderKanaTab(app);
+          }));
+          app.querySelectorAll("[data-mwmode]").forEach((b) => b.addEventListener("click", () => {
+            state.writerMode = b.dataset.mwmode;
+            state.writerQuizActive = false;
+            renderKanaTab(app);
+          }));
+          app.querySelectorAll("[data-mwchar]").forEach((b) => b.addEventListener("click", () => {
+            state.writerChar = b.dataset.mwchar;
+            renderKanaTab(app);
+          }));
+        }
       }
     } else if (state.kanaMode === "baca") {
       const data = state.lazyKanaTown;
@@ -5675,6 +5824,8 @@
     }));
     app.querySelectorAll("[data-knmode]").forEach((b) => b.addEventListener("click", () => {
       state.kanaMode = b.dataset.knmode;
+      state.townActive = false;
+      state.writerQuizActive = false;
       if (state.kanaMode === "guess" && state.kanaQuizDeck.length === 0) startKanaGuessQuiz();
       renderKanaTab(app);
     }));
@@ -5734,7 +5885,11 @@
 
   // ===== ROUTER & INIT =====
   function switchTab(nextTab) {
-    if (state.tab !== nextTab) stopKaiwaPlayback();
+    if (state.tab !== nextTab) {
+      stopKaiwaPlayback();
+      state.townActive = false;
+      state.writerQuizActive = false;
+    }
     state.tab = nextTab;
     if (nextTab === "kotoba") {
       startKotobaSession(state.kotobaScope, state.kotobaMemMode, null, "kotoba");
@@ -6880,6 +7035,9 @@
     });
 
     initMobilePwa();
+    if (typeof window !== "undefined" && typeof window.__mnnHideBootLoader === "function") {
+      window.__mnnHideBootLoader();
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

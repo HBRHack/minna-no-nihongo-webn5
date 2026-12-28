@@ -47,15 +47,201 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="manifest" href="./manifest.webmanifest?v=20261228-v76">
-  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261228-v76">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20261228-v76">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("mnn_theme_mode_v1");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style id="mnnBootStyle">
+    #mnnBootLoader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: #11161f;
+      color: #f1f5f9;
+      font-family: "Plus Jakarta Sans", "Noto Sans JP", system-ui, -apple-system, sans-serif;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    html[data-theme="light"] #mnnBootLoader {
+      background: #f7f4ee;
+      color: #1c1917;
+    }
+    #mnnBootLoader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mnn-boot-card {
+      width: min(360px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    html[data-theme="light"] .mnn-boot-card {
+      background: #ffffff;
+      border-color: rgba(28, 25, 23, 0.12);
+      box-shadow: 0 14px 34px rgba(28, 25, 23, 0.08);
+    }
+    .mnn-boot-emblem {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #2dd4bf;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+    }
+    html[data-theme="light"] .mnn-boot-emblem {
+      color: #0f766e;
+      background: rgba(15, 118, 110, 0.09);
+      border-color: rgba(15, 118, 110, 0.28);
+    }
+    .mnn-boot-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 22px;
+      border: 2px solid transparent;
+      border-top-color: currentColor;
+      animation: mnnBootSpin 1.1s linear infinite;
+    }
+    @keyframes mnnBootSpin {
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mnn-boot-ring { animation: none; border-color: currentColor; opacity: 0.35; }
+      #mnnBootLoader { transition: none; }
+    }
+    .mnn-boot-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .mnn-boot-status {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.78;
+      min-height: 18px;
+    }
+    .mnn-boot-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(148, 163, 184, 0.22);
+    }
+    .mnn-boot-bar-fill {
+      width: 8%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14b8a6, #38bdf8);
+      transition: width 0.2s ease;
+    }
+    .mnn-boot-pct {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.75;
+    }
+    .mnn-boot-retry {
+      margin-top: 4px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid #14b8a6;
+      background: #14b8a6;
+      color: #062220;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+  <link rel="manifest" href="./manifest.webmanifest?v=20261228-v77">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg?v=20261228-v77">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20261228-v77">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=20261228-v76">
+  <link rel="stylesheet" href="./styles.css?v=20261228-v77">
 </head>
 <body>
+  <div id="mnnBootLoader" role="status" aria-live="polite" aria-label="Memuat Minna no Nihongo I N5">
+    <div class="mnn-boot-card">
+      <div class="mnn-boot-emblem" aria-hidden="true">
+        み
+        <span class="mnn-boot-ring"></span>
+      </div>
+      <h2 class="mnn-boot-title">Minna no Nihongo I (N5)</h2>
+      <p class="mnn-boot-status" id="mnnBootStatus">Memuat file belajar Bab 1–25...</p>
+      <div class="mnn-boot-bar" aria-hidden="true">
+        <div class="mnn-boot-bar-fill" id="mnnBootBarFill"></div>
+      </div>
+      <span class="mnn-boot-pct" id="mnnBootPct">8%</span>
+      <button type="button" class="mnn-boot-retry" id="mnnBootRetry" hidden onclick="window.location.reload()">↻ Muat Ulang</button>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var done = false;
+      var wd = setTimeout(function () {
+        if (done) return;
+        var st = document.getElementById("mnnBootStatus");
+        var rt = document.getElementById("mnnBootRetry");
+        if (st) st.textContent = "Koneksi agak lambat. Coba muat ulang halaman.";
+        if (rt) rt.hidden = false;
+      }, 12000);
+      window.__mnnLoadStep = function (pct, label) {
+        if (done) return;
+        var fill = document.getElementById("mnnBootBarFill");
+        var p = document.getElementById("mnnBootPct");
+        var st = document.getElementById("mnnBootStatus");
+        var clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+        if (fill) fill.style.width = clamped + "%";
+        if (p) p.textContent = clamped + "%";
+        if (st && label) st.textContent = label;
+      };
+      window.__mnnHideBootLoader = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(wd);
+        var fill = document.getElementById("mnnBootBarFill");
+        var p = document.getElementById("mnnBootPct");
+        var st = document.getElementById("mnnBootStatus");
+        var el = document.getElementById("mnnBootLoader");
+        if (fill) fill.style.width = "100%";
+        if (p) p.textContent = "100%";
+        if (st) st.textContent = "Siap belajar!";
+        if (el) {
+          el.classList.add("is-hidden");
+          setTimeout(function () { el.hidden = true; }, 240);
+        }
+      };
+      window.addEventListener("load", function () {
+        setTimeout(function () {
+          if (window.__mnnHideBootLoader) window.__mnnHideBootLoader();
+        }, 450);
+      });
+    })();
+  </script>
   <header class="topbar" role="banner">
     <div class="topbar-left">
       <button type="button" class="icon-btn mobile-only" id="btnToggleSidebar" aria-label="Buka daftar Bab 1–25" aria-expanded="false">
@@ -229,65 +415,70 @@
   <!-- Urutan Script: Bab 1–16, Bab 17 ASLI, Bab 18–25, Soal Ekstra, Kana, Kotoba, Referensi (11), Tes Akhir, Bank Bab 1-25, App -->
   <!-- Versi ?v=... wajib naik setiap kali file diubah agar browser tidak memakai cache lama. -->
   <script>window.MNN_MODULES = []; window.MNN_EXTRA_QUESTIONS = {}; window.MNN_BANK = {};</script>
-  <script src="./data/modul-01-05.js?v=20261228-v76"></script>
-  <script src="./data/modul-06-10.js?v=20261228-v76"></script>
-  <script src="./data/modul-11-16.js?v=20261228-v76"></script>
-  <script src="./data/bab-17.js?v=20261228-v76"></script>
-  <script src="./data/modul-18-25.js?v=20261228-v76"></script>
-  <script src="./data/soal-ekstra-merah-oranye.js?v=20261228-v76"></script>
-  <script src="./data/soal-ekstra-hijau.js?v=20261228-v76"></script>
-  <script src="./data/soal-ekstra-kuning-a.js?v=20261228-v76"></script>
-  <script src="./data/soal-ekstra-kuning-b.js?v=20261228-v76"></script>
-  <script src="./data/kana-dasar.js?v=20261228-v76"></script>
-  <script src="./data/kotoba-1-25.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-01-05.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-06-10.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-11-15.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-16-20.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-21-25.js?v=20261228-v76"></script>
-  <script src="./data/kaiwa-kasual.js?v=20261228-v76"></script>
-  <script src="./data/choukai-01-05.js?v=20261228-v76"></script>
-  <script src="./data/choukai-06-10.js?v=20261228-v76"></script>
-  <script src="./data/choukai-11-15.js?v=20261228-v76"></script>
-  <script src="./data/choukai-16-20.js?v=20261228-v76"></script>
-  <script src="./data/choukai-21-25.js?v=20261228-v76"></script>
-  <script src="./data/dokkai-01-05.js?v=20261228-v76"></script>
-  <script src="./data/dokkai-06-10.js?v=20261228-v76"></script>
-  <script src="./data/dokkai-11-15.js?v=20261228-v76"></script>
-  <script src="./data/dokkai-16-20.js?v=20261228-v76"></script>
-  <script src="./data/dokkai-21-25.js?v=20261228-v76"></script>
-  <script src="./data/kanji-n5-deck.js?v=20261228-v76"></script>
-  <script src="./data/mensetsu-32.js?v=20261228-v76"></script>
-  <script src="./data/fondasi-dasar.js?v=20261228-v76"></script>
-  <script src="./data/referensi-minna.js?v=20261228-v76"></script>
-  <script src="./data/tes-akhir-1-25.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-01.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-02.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-03.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-04.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-05.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-06.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-07.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-08.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-09.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-10.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-11.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-12.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-13.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-14.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-15.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-16.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-17.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-18.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-19.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-20.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-21.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-22.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-23.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-24.js?v=20261228-v76"></script>
-  <script src="./data/bank/bab-25.js?v=20261228-v76"></script>
-  <script src="./shared-core.js?v=20261228-v76"></script>
-  <script src="./router.js?v=20261228-v76"></script>
-  <script type="module" src="./app.js?v=20261228-v76"></script>
+  <script src="./data/modul-01-05.js?v=20261228-v77"></script>
+  <script src="./data/modul-06-10.js?v=20261228-v77"></script>
+  <script src="./data/modul-11-16.js?v=20261228-v77"></script>
+  <script src="./data/bab-17.js?v=20261228-v77"></script>
+  <script src="./data/modul-18-25.js?v=20261228-v77"></script>
+  <script src="./data/soal-ekstra-merah-oranye.js?v=20261228-v77"></script>
+  <script src="./data/soal-ekstra-hijau.js?v=20261228-v77"></script>
+  <script src="./data/soal-ekstra-kuning-a.js?v=20261228-v77"></script>
+  <script src="./data/soal-ekstra-kuning-b.js?v=20261228-v77"></script>
+  <script>if (window.__mnnLoadStep) window.__mnnLoadStep(24, "Memuat Kana, Kotoba, & Kaiwa...");</script>
+  <script src="./data/kana-dasar.js?v=20261228-v77"></script>
+  <script src="./data/kotoba-1-25.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-01-05.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-06-10.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-11-15.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-16-20.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-21-25.js?v=20261228-v77"></script>
+  <script src="./data/kaiwa-kasual.js?v=20261228-v77"></script>
+  <script>if (window.__mnnLoadStep) window.__mnnLoadStep(44, "Memuat Choukai & Dokkai...");</script>
+  <script src="./data/choukai-01-05.js?v=20261228-v77"></script>
+  <script src="./data/choukai-06-10.js?v=20261228-v77"></script>
+  <script src="./data/choukai-11-15.js?v=20261228-v77"></script>
+  <script src="./data/choukai-16-20.js?v=20261228-v77"></script>
+  <script src="./data/choukai-21-25.js?v=20261228-v77"></script>
+  <script src="./data/dokkai-01-05.js?v=20261228-v77"></script>
+  <script src="./data/dokkai-06-10.js?v=20261228-v77"></script>
+  <script src="./data/dokkai-11-15.js?v=20261228-v77"></script>
+  <script src="./data/dokkai-16-20.js?v=20261228-v77"></script>
+  <script src="./data/dokkai-21-25.js?v=20261228-v77"></script>
+  <script>if (window.__mnnLoadStep) window.__mnnLoadStep(64, "Memuat Kanji, Fondasi, & Referensi...");</script>
+  <script src="./data/kanji-n5-deck.js?v=20261228-v77"></script>
+  <script src="./data/mensetsu-32.js?v=20261228-v77"></script>
+  <script src="./data/fondasi-dasar.js?v=20261228-v77"></script>
+  <script src="./data/referensi-minna.js?v=20261228-v77"></script>
+  <script src="./data/tes-akhir-1-25.js?v=20261228-v77"></script>
+  <script>if (window.__mnnLoadStep) window.__mnnLoadStep(78, "Memuat Bank Soal Bab 1–25...");</script>
+  <script src="./data/bank/bab-01.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-02.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-03.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-04.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-05.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-06.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-07.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-08.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-09.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-10.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-11.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-12.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-13.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-14.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-15.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-16.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-17.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-18.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-19.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-20.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-21.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-22.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-23.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-24.js?v=20261228-v77"></script>
+  <script src="./data/bank/bab-25.js?v=20261228-v77"></script>
+  <script>if (window.__mnnLoadStep) window.__mnnLoadStep(94, "Menyiapkan Studio N5...");</script>
+  <script src="./shared-core.js?v=20261228-v77"></script>
+  <script src="./router.js?v=20261228-v77"></script>
+  <script type="module" src="./app.js?v=20261228-v77"></script>
 </body>
 </html>

@@ -550,6 +550,7 @@ import { createModalsView } from "./views/modals.js";
     lazyLoadingKey: "",
     lazyErrorMsg: "",
     townGroup: "all",
+    townActive: false,
     townPosId: "hira-1",
     townSelectedPosIds: ["hira-1"],
     townSelectedChars: [],
@@ -577,6 +578,7 @@ import { createModalsView } from "./views/modals.js";
     writerChar: "あ",
     writerOutline: true,
     writerMode: "practice", // 'practice' | 'quiz'
+    writerQuizActive: false,
     writerGoal: "loop", // 'loop' | 'test'
     writerLoopTarget: 1, // 0 = Infinite, 1..20
     writerLeniency: 1.3,
@@ -1933,6 +1935,9 @@ import { createModalsView } from "./views/modals.js";
     });
 
     initPwa();
+    if (typeof window !== "undefined" && typeof window.__mnnHideBootLoader === "function") {
+      window.__mnnHideBootLoader();
+    }
   }
 
   function initPwa() {
@@ -1977,7 +1982,7 @@ import { createModalsView } from "./views/modals.js";
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION || "20261228-v76"}`).catch(() => {});
+        navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION || "20261228-v77"}`).catch(() => {});
       });
     }
   }
