@@ -1163,13 +1163,28 @@ window.MNN_REFERENCES = [
           { jp: "あのひとはたなかさんです", kanji: "あの人は田中さんです", romaji: "ano hito wa Tanaka-san desu", arti: "BENAR: memperkenalkan rekan secara netral · WASPADA: かれ/かのじょ (kare/kanojo) sering disalahartikan sebagai pacar" },
           { jp: "どちらのほうがすきですか", kanji: "どちらの方が好きですか", romaji: "dochira no hou ga suki desu ka", arti: "BENAR: memilih di antara 2 opsi (misal kopi atau teh) · SALAH: どれの ほうが... (dore dipakai untuk 3 pilihan atau lebih)" }
         ]
+      },
+      {
+        name: "7. Kepemilikan, Subjek–Objek & Refleksif Dasar (の・もの・は/が/を/に・じぶん)",
+        items: [
+          { jp: "わたしの", kanji: "私の", romaji: "watashi no", arti: "milikku / kepunyaanku (my + kata benda) — contoh: わたしの ほん (buku milikku)" },
+          { jp: "わたしの もの", kanji: "私の物", romaji: "watashi no mono", arti: "punyaku (mine, berdiri sendiri) — bisa juga disingkat menjadi わたしの です (milik saya)" },
+          { jp: "わたしたちの", kanji: "私たちの", romaji: "watashitachi no", arti: "milik kami / milik kita (our) — bentuk mandiri (ours): わたしたちの もの" },
+          { jp: "あなたの / [なまえ]さんの", kanji: "あなたの / ～さんの", romaji: "anata no / ~san no", arti: "milikmu (your) — dalam percakapan nyata lebih sopan pakai [Nama]さんの" },
+          { jp: "かれの / かのじょの", kanji: "彼の / 彼女の", romaji: "kare no / kanojo no", arti: "miliknya pria / miliknya wanita (his / her) — bentuk mandiri: かれの もの / かのじょの もの" },
+          { jp: "かれらの / あのひとたちの", kanji: "彼らの / あの人たちの", romaji: "karera no / ano hitotachi no", arti: "milik mereka (their) — lisan harian lebih alami pakai あのひとたちの" },
+          { jp: "だれの", kanji: "誰の", romaji: "dare no", arti: "milik siapa? (whose) — contoh: これは だれの かさですか (ini payung siapa?)" },
+          { jp: "じぶんで", kanji: "自分で", romaji: "jibun de", arti: "sendiri (myself / by myself) — contoh: じぶんで つくりました (saya buat sendiri)" },
+          { jp: "わたしは / わたしが", kanji: "私は / 私が", romaji: "watashi wa / watashi ga", arti: "subjek (I) — は menandai topik umum, が menegaskan pelaku atau informasi baru" },
+          { jp: "わたしを / わたしに", kanji: "私を / 私に", romaji: "watashi o / watashi ni", arti: "objek (me) — を objek aksi langsung, に penerima atau arah (mis. わたしに ください)" }
+        ]
       }
     ],
     questions: [
       { id: "rpro_1", type: "mcq", badge: "Sapaan · Etika", prompt: "Saat bertanya nama kepada guru atau atasan yang belum kita kenal baik, mana ungkapan yang paling sopan dan alami?", promptRomaji: "Hindari あなた (anata)!", sub: "Gunakan jabatan atau [Nama]+さん.", options: [{ jp: "あなたの なまえは なんですか", romaji: "anata no namae wa nan desu ka" }, { jp: "きみの なまえは なんですか", romaji: "kimi no namae wa nan desu ka" }, { jp: "せんせいの おなまえは なんですか", romaji: "sensei no onamae wa nan desu ka" }, { jp: "かれの なまえは なんですか", romaji: "kare no namae wa nan desu ka" }], answer: 2, explain: "BENAR: せんせいの おなまえは なんですか (sensei no onamae wa nan desu ka). Hindari あなた (anata) dan きみ (kimi) ke guru/atasan." },
-      { id: "rpro_2", type: "mcq", badge: "Aku · Register", prompt: "Manakah kata ganti 'aku' untuk pria yang masih terdengar kasual-sopan (bukan yang paling kasar)?", promptRomaji: "わたし vs ぼく vs おれ", sub: "おれ (ore) terlalu kasar untuk senior/kantor.", options: [{ jp: "おれ", romaji: "ore" }, { jp: "ぼく", romaji: "boku" }, { jp: "あなた", romaji: "anata" }, { jp: "かれら", romaji: "karera" }], answer: 1, explain: "BENAR: ぼく (boku) dipakai pria secara kasual-sopan. わたし (watashi) paling netral/formal, sedangkan おれ (ore) sangat kasual/kasar." },
+      { id: "rpro_2", type: "mcq", badge: "Refleksif · Sendiri", prompt: "「この ケーキは （　） つくりました。」 (Kue ini saya buat sendiri.)", promptRomaji: "by myself / sendiri", sub: "Gunakan kata refleksif じぶん + partikel cara.", options: [{ jp: "わたしを", romaji: "watashi o" }, { jp: "じぶんで", romaji: "jibun de" }, { jp: "だれの", romaji: "dare no" }, { jp: "わたしの", romaji: "watashi no" }], answer: 1, explain: "BENAR: じぶんで (jibun de) = sendiri / dengan tangan sendiri (by myself)." },
       { id: "rpro_3", type: "mcq", badge: "Dia · Jebakan", prompt: "Kalau kamu bilang 「かのじょは わたしと おなじ かいしゃです」 dalam obrolan santai, pendengar Jepang bisa mengira かのじょ berarti...", promptRomaji: "kanojo = dia perempuan / ?", sub: "Waspadai makna ganda かれ & かのじょ!", options: [{ jp: "bos / atasan", romaji: "joushi" }, { jp: "pacar perempuan", romaji: "kanojo (girlfriend)" }, { jp: "guru bahasa", romaji: "sensei" }, { jp: "tetangga rumah", romaji: "tonari no hito" }], answer: 1, explain: "BENAR: かのじょ (kanojo) juga berarti 'pacar perempuan', dan かれ (kare) berarti 'pacar laki-laki'. Gunakan [Nama]+さん atau あのひと (ano hito) agar aman." },
-      { id: "rpro_4", type: "mcq", badge: "Jamak · Kalian", prompt: "Ungkapan sopan untuk menyapa 'kalian / hadirin sekalian' di awal kelas atau rapat adalah...", promptRomaji: "kalian (sopan)", sub: "Bedakan bentuk sopan vs kasual.", options: [{ jp: "みなさん", romaji: "minasan" }, { jp: "わたしたち", romaji: "watashitachi" }, { jp: "ぼくら", romaji: "bokura" }, { jp: "かれら", romaji: "karera" }], answer: 0, explain: "BENAR: みなさん (minasan) = kalian/hadirin sekalian (sopan). Versi akrabnya adalah みんな (minna)." },
+      { id: "rpro_4", type: "mcq", badge: "Kepemilikan · Whose", prompt: "「これは （　） かさですか。」 — 「わたしの ものです。」 (Ini payung siapa? — Punyaku.)", promptRomaji: "whose = ?", sub: "Kata tanya kepemilikan + partikel の.", options: [{ jp: "だれの", romaji: "dare no" }, { jp: "どれの", romaji: "dore no" }, { jp: "どこの", romaji: "doko no" }, { jp: "なにの", romaji: "nani no" }], answer: 0, explain: "BENAR: だれの (dare no) = milik siapa? (whose). Jawabannya memakai わたしの もの (watashi no mono, punyaku / mine) atau disingkat わたしの です." },
       { id: "rpro_5", type: "mcq", badge: "こそあど · Jarak", prompt: "Benda yang kamu tunjuk sedang dipegang oleh lawan bicara (dekat dia, agak jauh darimu). Kata tunjuk mandiri yang tepat adalah...", promptRomaji: "Zona そ (so)", sub: "Benda dekat lawan bicara = ?", options: [{ jp: "これ", romaji: "kore" }, { jp: "それ", romaji: "sore" }, { jp: "あれ", romaji: "are" }, { jp: "どれ", romaji: "dore" }], answer: 1, explain: "BENAR: それ (sore) dipakai untuk benda di zona そ (dekat lawan bicara)." },
       { id: "rpro_6", type: "mcq", badge: "こそあど · Kontras", prompt: "Pilih frasa bahasa Jepang yang BENAR untuk mengatakan 'buku ini':", promptRomaji: "これ vs この", sub: "Ingat: kata benda butuh この/その/あの/どの!", options: [{ jp: "これ ほん", romaji: "kore hon" }, { jp: "この ほん", romaji: "kono hon" }, { jp: "ここ ほん", romaji: "koko hon" }, { jp: "こんな ほん です", romaji: "konna hon desu" }], answer: 1, explain: "BENAR: この ほん (kono hon). これ (kore) berdiri sendiri dan tidak boleh langsung menempel ke kata benda." },
       { id: "rpro_7", type: "mcq", badge: "こそあど · Tempat", prompt: "Kantin terletak jauh di ujung gedung (jauh dari pembicara maupun lawan bicara). Kata tempat yang tepat adalah...", promptRomaji: "Zona あ (a)", sub: "しょくどうは （　）です。", options: [{ jp: "ここ", romaji: "koko" }, { jp: "そこ", romaji: "soko" }, { jp: "あそこ", romaji: "asoko" }, { jp: "どこ", romaji: "doko" }], answer: 2, explain: "BENAR: あそこ (asoko) = di sana jauh (zona あ, jauh dari keduanya)." },
@@ -1278,6 +1293,154 @@ window.MNN_REFERENCES = [
       { id: "rknj_8", type: "mcq", badge: "Kontras · でも vs 〜が", prompt: "「にほんごは むずかしいです。（　）、おもしろいです。」 (Bahasa Jepang sulit. Tetapi, menarik.)", promptRomaji: "Awal kalimat baru!", sub: "Pertentangan yang membuka kalimat kedua.", options: [{ jp: "が", romaji: "ga" }, { jp: "でも", romaji: "demo" }, { jp: "だから", romaji: "dakara" }, { jp: "それに", romaji: "soreni" }], answer: 1, explain: "BENAR: でも (demo) berdiri sendiri di awal kalimat baru. 〜が (~ga) & 〜けど (~kedo) dipakai di tengah 1 kalimat." },
       { id: "rknj_9", type: "mcq", badge: "Transisi · Ganti Topik", prompt: "「（　）、こんしゅうまつは なにか よていが ありますか。」 (Ngomong-ngomong, apakah ada rencana akhir pekan ini?)", promptRomaji: "Mengalihkan topik obrolan", sub: "Arti: ngomong-ngomong / omong-omong.", options: [{ jp: "たとえば", romaji: "tatoeba" }, { jp: "つまり", romaji: "tsumari" }, { jp: "ところで", romaji: "tokorode" }, { jp: "しかし", romaji: "shikashi" }], answer: 2, explain: "BENAR: ところで (tokorode) berarti 'ngomong-ngomong' untuk berpindah topik dengan halus." },
       { id: "rknj_10", type: "mcq", badge: "Register · Baku vs Kasual", prompt: "Dalam ujian N5 / situasi formal, bentuk baku pengganti kata kasual 「〜たって」 ('meskipun') dan 「だって」 ('soalnya') berturut-turut adalah...", promptRomaji: "〜たって → ? · だって → ?", sub: "Jangan pakai bentuk kasual saat ujian!", options: [{ jp: "〜ても ・ 〜から", romaji: "~temo · ~kara" }, { jp: "〜と ・ 〜が", romaji: "~to · ~ga" }, { jp: "〜たり ・ 〜まえに", romaji: "~tari · ~mae ni" }, { jp: "〜てから ・ 〜も", romaji: "~tekara · ~mo" }], answer: 0, explain: "BENAR: 〜たって (~tatte) = versi kasual dari 〜ても (~temo, meskipun), dan だって (datte) = versi kasual dari 〜から (~kara, karena/soalnya)." }
+    ]
+  },
+  {
+    id: "imbuhan_dasar_n5",
+    icon: "🧩",
+    title: "Imbuhan Awalan & Akhiran Dasar N5 (接頭語・接尾語)",
+    refSource: "Minna no Nihongo I (Bab 1–25)",
+    summary: "Banyak kosakata Jepang terasa lebih mudah ditebak jika kamu mengenali awalan sopan (お〜 / ご〜), penanda rutinitas (まい〜), serta akhiran warga negara (〜じん), bahasa (〜ご), toko (〜や), urutan (〜め), hingga cara melakukan sesuatu (〜かた).",
+    tip: "Patokan cepat お vs ご: kata asli Jepang (おかね, おちゃ, おなまえ) memakai お〜; kata serapan bunyi kanji (ごかぞく, ごしゅじん, ごしゅっしん) memakai ご〜. Gunakan 〜ちゅう untuk kegiatan yang sedang berlangsung (じゅぎょうちゅう) dan 〜じゅう untuk mencakup seluruh durasi/wilayah (いちにちじゅう).",
+    groups: [
+      {
+        name: "1. Awalan Sopan, Rutin & Negatif Dasar (お〜・ご〜・まい〜・ふ〜)",
+        items: [
+          { jp: "お〜", kanji: "お〜", romaji: "o-", arti: "awalan sopan untuk kata asli Jepang — contoh: おかね (uang), おちゃ (teh), おなまえ (nama)" },
+          { jp: "ご〜", kanji: "ご〜", romaji: "go-", arti: "awalan sopan untuk kata bunyi kanji — contoh: ごかぞく (keluarga Anda), ごしゅじん (suami Anda)" },
+          { jp: "まい〜", kanji: "毎〜", romaji: "mai-", arti: "setiap — contoh: まいにち (setiap hari), まいあさ (setiap pagi), まいしゅう (setiap minggu)" },
+          { jp: "ふ〜", kanji: "不〜", romaji: "fu-", arti: "tidak / kurang (pengantar N4) — contoh: ふべん (tidak praktis), ふあん (cemas)" }
+        ]
+      },
+      {
+        name: "2. Akhiran Orang, Bahasa, Jamak & Toko (〜じん・〜ご・〜さん・〜たち・〜や)",
+        items: [
+          { jp: "〜じん", kanji: "〜人", romaji: "-jin", arti: "warga negara — contoh: にほんじん (orang Jepang), インドネシアじん (orang Indonesia)" },
+          { jp: "〜ご", kanji: "〜語", romaji: "-go", arti: "bahasa — contoh: にほんご (bahasa Jepang), えいご (bahasa Inggris)" },
+          { jp: "〜さん / 〜ちゃん / 〜くん", kanji: "—", romaji: "-san / -chan / -kun", arti: "sapaan nama — さん (netral sopan), ちゃん (anak/akrab), くん (anak/laki-laki lebih muda)" },
+          { jp: "〜たち", kanji: "〜達", romaji: "-tachi", arti: "jamak orang — contoh: わたしたち (kami/kita), こどもたち (anak-anak)" },
+          { jp: "〜や", kanji: "〜屋", romaji: "-ya", arti: "toko / penjual — contoh: ほんや (toko buku), はなや (toko bunga), パンや (toko roti)" }
+        ]
+      },
+      {
+        name: "3. Akhiran Umur, Urutan, Durasi & Cara (〜さい・〜め・〜ちゅう・〜かた・〜じゅう)",
+        items: [
+          { jp: "〜さい", kanji: "〜歳", romaji: "-sai", arti: "umur / tahun — contoh: 25さい (25 tahun); bacaan khusus: はたち (20 tahun)" },
+          { jp: "〜め", kanji: "〜目", romaji: "-me", arti: "urutan ke- — contoh: ひとつめ (yang pertama), ふたつめ (yang kedua), いつつめ (yang kelima)" },
+          { jp: "〜ちゅう", kanji: "〜中", romaji: "-chuu", arti: "sedang berlangsung — contoh: じゅぎょうちゅう (sedang pelajaran), しごとちゅう (sedang kerja)" },
+          { jp: "〜かた", kanji: "〜方", romaji: "-kata", arti: "cara melakukan (jembatan ke N4) — akar ます + かた: かきかた (cara menulis), よみかた (cara membaca)" },
+          { jp: "〜じゅう", kanji: "〜中", romaji: "-juu", arti: "sepanjang / seluruh — contoh: いちにちじゅう (sepanjang hari), せかいじゅう (seluruh dunia)" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rimb_1", type: "mcq", badge: "Awalan · Sopan", prompt: "Manakah awalan sopan yang paling tepat untuk kata かぞく (keluarga orang lain)?", promptRomaji: "お〜 vs ご〜", sub: "Kata bunyi kanji memakai ご〜.", options: [{ jp: "おかぞく", romaji: "okazoku" }, { jp: "ごかぞく", romaji: "gokazoku" }, { jp: "まいかぞく", romaji: "maikazoku" }, { jp: "ふかぞく", romaji: "fukazoku" }], answer: 1, explain: "BENAR: ごかぞく (gokazoku) karena かぞく adalah kata bunyi kanji (kango)." },
+      { id: "rimb_2", type: "mcq", badge: "Awalan · Rutin", prompt: "Untuk menyatakan 'setiap pagi', imbuhan yang tepat pada あさ (pagi) adalah...", promptRomaji: "setiap = ?", sub: "Sama dengan pola 'setiap hari'.", options: [{ jp: "おあさ", romaji: "oasa" }, { jp: "ごあさ", romaji: "goasa" }, { jp: "まいあさ", romaji: "maiasa" }, { jp: "ふあさ", romaji: "fuasa" }], answer: 2, explain: "BENAR: まいあさ (maiasa) = setiap pagi." },
+      { id: "rimb_3", type: "mcq", badge: "Akhiran · Negara", prompt: "Arti dari kata インドネシアじん adalah...", promptRomaji: "negara + じん", sub: "Bedakan 〜じん vs 〜ご.", options: [{ jp: "bahasa Indonesia", romaji: "Indoneshiago" }, { jp: "orang Indonesia", romaji: "Indoneshiajin" }, { jp: "toko Indonesia", romaji: "Indoneshiaya" }, { jp: "cara Indonesia", romaji: "Indoneshiakata" }], answer: 1, explain: "BENAR: 〜じん (-jin) menunjukkan warga negara / orang dari negara tersebut." },
+      { id: "rimb_4", type: "mcq", badge: "Akhiran · Bahasa", prompt: "Untuk menyebut 'bahasa Jepang', akhiran yang menempel setelah にほん adalah...", promptRomaji: "にほん + ?", sub: "Bahasa = 〜ご.", options: [{ jp: "〜じん", romaji: "-jin" }, { jp: "〜ご", romaji: "-go" }, { jp: "〜や", romaji: "-ya" }, { jp: "〜め", romaji: "-me" }], answer: 1, explain: "BENAR: にほんご (nihongo) = bahasa Jepang." },
+      { id: "rimb_5", type: "mcq", badge: "Akhiran · Toko", prompt: "「はなを かいに （　）へ いきます。」 (Saya pergi ke toko bunga untuk membeli bunga.)", promptRomaji: "toko bunga = ?", sub: "Nama benda + 〜や.", options: [{ jp: "はなや", romaji: "hanaya" }, { jp: "はなじん", romaji: "hanajin" }, { jp: "はなかた", romaji: "hanakata" }, { jp: "はなちゅう", romaji: "hanachuu" }], answer: 0, explain: "BENAR: はなや (hanaya) = toko bunga." },
+      { id: "rimb_6", type: "mcq", badge: "Akhiran · Urutan", prompt: "Arti dari ungkapan ふたつめ adalah...", promptRomaji: "bilangan + め", sub: "Contoh: persimpangan kedua.", options: [{ jp: "2 buah", romaji: "futatsu" }, { jp: "yang kedua", romaji: "futatsume" }, { jp: "2 orang", romaji: "futari" }, { jp: "2 tahun", romaji: "nisai" }], answer: 1, explain: "BENAR: ふたつめ (futatsume) = yang kedua (urutan ke-2)." },
+      { id: "rimb_7", type: "mcq", badge: "Akhiran · Umur", prompt: "Bacaan khusus yang BENAR untuk umur '20 tahun' di Jepang adalah...", promptRomaji: "20さい = ?", sub: "Bentuk pengecualian wajib N5!", options: [{ jp: "にじゅっさい", romaji: "nijussai" }, { jp: "はたち", romaji: "hatachi" }, { jp: "にじゅうめ", romaji: "nijuume" }, { jp: "ふたつさい", romaji: "futatsusai" }], answer: 1, explain: "BENAR: はたち (hatachi) adalah bacaan khusus untuk umur 20 tahun." },
+      { id: "rimb_8", type: "mcq", badge: "Akhiran · Sedang", prompt: "「いま じゅぎょう（　）ですから、しずかに してください。」 (Sekarang sedang pelajaran, harap tenang.)", promptRomaji: "sedang berlangsung = ?", sub: "Bedakan 〜ちゅう vs 〜じゅう.", options: [{ jp: "ちゅう", romaji: "chuu" }, { jp: "かた", romaji: "kata" }, { jp: "や", romaji: "ya" }, { jp: "たち", romaji: "tachi" }], answer: 0, explain: "BENAR: じゅぎょうちゅう (jugyouchuu) = sedang berlangsung pelajaran." },
+      { id: "rimb_9", type: "mcq", badge: "Akhiran · Sepanjang", prompt: "「きのうは あめが いちにち（　） ふりました。」 (Kemarin hujan turun sepanjang hari.)", promptRomaji: "seluruh hari = ?", sub: "Menunjukkan cakupan seluruh durasi.", options: [{ jp: "じゅう", romaji: "juu" }, { jp: "かた", romaji: "kata" }, { jp: "め", romaji: "me" }, { jp: "ご", romaji: "go" }], answer: 0, explain: "BENAR: いちにちじゅう (ichinichijuu) = sepanjang hari." },
+      { id: "rimb_10", type: "mcq", badge: "Akhiran · Cara", prompt: "Manakah kata yang berarti 'cara membaca kanji' (jembatan N5 → N4)?", promptRomaji: "よみます + かた", sub: "Buang ます lalu tambahkan 〜かた.", options: [{ jp: "よむかた", romaji: "yomukata" }, { jp: "よみかた", romaji: "yomikata" }, { jp: "よんでかた", romaji: "yondekata" }, { jp: "よみちゅう", romaji: "yomichuu" }], answer: 1, explain: "BENAR: よみかた (yomikata) = cara membaca. Rumusnya: bentuk ます tanpa ます + かた." }
+    ]
+  },
+  {
+    id: "antonim_doushi",
+    icon: "⚡",
+    title: "Lawan Kata Kerja Wajib N5 (動詞のペア)",
+    refSource: "Minna no Nihongo I (Bab 4–25)",
+    summary: "Topik antonim N5 sebelumnya hanya memuat kata sifat. Di sini terkumpul 14 pasangan lawan kata kerja inti N5 yang paling sering muncul dan tertukar dalam soal partikel, membaca, dan mendengarkan.",
+    tip: "Hafalkan pasangan beserta partikelnya: はいります (masuk) pakai に, でます (keluar) pakai を; のります (naik) pakai に, おります (turun) pakai を; かします (meminjamkan) ke penerima に, かります (meminjam) dari pemberi に/から.",
+    groups: [
+      {
+        name: "1. Gerak, Transportasi & Ruangan",
+        items: [
+          { jp: "いきます ↔ きます", kanji: "行きます ↔ 来ます", romaji: "ikimasu ↔ kimasu", arti: "pergi ↔ datang" },
+          { jp: "はいります ↔ でます", kanji: "入ります ↔ 出ます", romaji: "hairimasu ↔ demasu", arti: "masuk (に) ↔ keluar (を)" },
+          { jp: "のります ↔ おります", kanji: "乗ります ↔ 降ります", romaji: "norimasu ↔ orimasu", arti: "naik kendaraan (に) ↔ turun kendaraan (を)" },
+          { jp: "あけます ↔ しめます", kanji: "開けます ↔ 閉めます", romaji: "akemasu ↔ shimemasu", arti: "membuka ↔ menutup (pintu, jendela)" },
+          { jp: "つけます ↔ けします", kanji: "点けます ↔ 消します", romaji: "tsukemasu ↔ keshimasu", arti: "menyalakan ↔ mematikan (lampu, AC)" },
+          { jp: "いれます ↔ だします", kanji: "入れます ↔ 出します", romaji: "iremasu ↔ dashimasu", arti: "memasukkan ↔ mengeluarkan" },
+          { jp: "おきます ↔ ねます", kanji: "起きます ↔ 寝ます", romaji: "okimasu ↔ nemasu", arti: "bangun tidur ↔ tidur" }
+        ]
+      },
+      {
+        name: "2. Transaksi, Belajar & Aktivitas",
+        items: [
+          { jp: "かします ↔ かります", kanji: "貸します ↔ 借ります", romaji: "kashimasu ↔ karimasu", arti: "meminjamkan ↔ meminjam" },
+          { jp: "あげます ↔ もらいます", kanji: "—", romaji: "agemasu ↔ moraimasu", arti: "memberi ↔ menerima" },
+          { jp: "おしえます ↔ ならいます", kanji: "教えます ↔ 習います", romaji: "oshiemasu ↔ naraimasu", arti: "mengajar ↔ belajar dari orang" },
+          { jp: "うります ↔ かいます", kanji: "売ります ↔ 買います", romaji: "urimasu ↔ kaimasu", arti: "menjual ↔ membeli" },
+          { jp: "はじめます ↔ おわります", kanji: "始めます ↔ 終わります", romaji: "hajimemasu ↔ owarimasu", arti: "memulai ↔ selesai / berakhir" },
+          { jp: "すわります ↔ たちます", kanji: "座ります ↔ 立ちます", romaji: "suwarimasu ↔ tachimasu", arti: "duduk ↔ berdiri" },
+          { jp: "おぼえます ↔ わすれます", kanji: "覚えます ↔ 忘れます", romaji: "oboemasu ↔ wasuremasu", arti: "mengingat / menghafal ↔ lupa" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rantv_1", type: "mcq", badge: "Gerak · Lawan", prompt: "Lawan kata dari はいります (masuk) adalah...", promptRomaji: "はいります ↔ ?", sub: "Dipakai dengan partikel を saat keluar ruangan.", options: [{ jp: "おります", romaji: "orimasu" }, { jp: "でます", romaji: "demasu" }, { jp: "しめます", romaji: "shimemasu" }, { jp: "けします", romaji: "keshimasu" }], answer: 1, explain: "BENAR: はいります (masuk) ↔ でます (keluar)." },
+      { id: "rantv_2", type: "mcq", badge: "Transpor · Lawan", prompt: "「えきで でんしゃを （　）。」 (Turun kereta di stasiun.) Lawan dari のります adalah...", promptRomaji: "のります ↔ ?", sub: "Waspada: partikel untuk turun kendaraan adalah を.", options: [{ jp: "おります", romaji: "orimasu" }, { jp: "でます", romaji: "demasu" }, { jp: "きます", romaji: "kimasu" }, { jp: "たちます", romaji: "tachimasu" }], answer: 0, explain: "BENAR: のります (naik) ↔ おります (turun kendaraan)." },
+      { id: "rantv_3", type: "mcq", badge: "Listrik · Lawan", prompt: "Saat keluar ruangan kita mematikan lampu. Lawan dari つけます (menyalakan) adalah...", promptRomaji: "つけます ↔ ?", sub: "Lampu/AC: でんきを 〜.", options: [{ jp: "しめます", romaji: "shimemasu" }, { jp: "けします", romaji: "keshimasu" }, { jp: "だします", romaji: "dashimasu" }, { jp: "おわります", romaji: "owarimasu" }], answer: 1, explain: "BENAR: つけます (menyalakan) ↔ けします (mematikan)." },
+      { id: "rantv_4", type: "mcq", badge: "Pintu · Lawan", prompt: "Lawan dari あけます (membuka pintu/jendela) adalah...", promptRomaji: "あけます ↔ ?", sub: "Jangan tertukar dengan けします!", options: [{ jp: "けします", romaji: "keshimasu" }, { jp: "いれます", romaji: "iremasu" }, { jp: "しめます", romaji: "shimemasu" }, { jp: "かります", romaji: "karimasu" }], answer: 2, explain: "BENAR: あけます (membuka) ↔ しめます (menutup)." },
+      { id: "rantv_5", type: "mcq", badge: "Transaksi · Pinjam", prompt: "「ともだちに かさを （　）。」 (Saya meminjamkan payung kepada teman.) Lawan dari かります adalah...", promptRomaji: "かります ↔ ?", sub: "Meminjamkan = ?.", options: [{ jp: "かします", romaji: "kashimasu" }, { jp: "かいます", romaji: "kaimasu" }, { jp: "うります", romaji: "urimasu" }, { jp: "あげます", romaji: "agemasu" }], answer: 0, explain: "BENAR: かります (meminjam) ↔ かします (meminjamkan)." },
+      { id: "rantv_6", type: "mcq", badge: "Beri-Terima · Lawan", prompt: "Lawan dari あげます (memberi kepada orang lain) adalah...", promptRomaji: "あげます ↔ ?", sub: "Menerima = ?.", options: [{ jp: "ならいます", romaji: "naraimasu" }, { jp: "もらいます", romaji: "moraimasu" }, { jp: "かります", romaji: "karimasu" }, { jp: "かいます", romaji: "kaimasu" }], answer: 1, explain: "BENAR: あげます (memberi) ↔ もらいます (menerima)." },
+      { id: "rantv_7", type: "mcq", badge: "Belajar · Lawan", prompt: "「やまださんに にほんごを （　）。」 (Belajar bahasa Jepang dari Ibu Yamada.) Lawan dari おしえます adalah...", promptRomaji: "おしえます ↔ ?", sub: "Belajar dari guru/orang lain.", options: [{ jp: "おぼえます", romaji: "oboemasu" }, { jp: "ならいます", romaji: "naraimasu" }, { jp: "わすれます", romaji: "wasuremasu" }, { jp: "はじめます", romaji: "hajimemasu" }], answer: 1, explain: "BENAR: おしえます (mengajar) ↔ ならいます (belajar dari orang)." },
+      { id: "rantv_8", type: "mcq", badge: "Jual-Beli · Lawan", prompt: "Lawan kata dari かいます (membeli) adalah...", promptRomaji: "かいます ↔ ?", sub: "Jangan tertukar dengan かします!", options: [{ jp: "うります", romaji: "urimasu" }, { jp: "かします", romaji: "kashimasu" }, { jp: "だします", romaji: "dashimasu" }, { jp: "かります", romaji: "karimasu" }], answer: 0, explain: "BENAR: かいます (membeli) ↔ うります (menjual)." },
+      { id: "rantv_9", type: "mcq", badge: "Postur · Lawan", prompt: "Lawan kata dari すわります (duduk) adalah...", promptRomaji: "すわります ↔ ?", sub: "Berdiri di kelas/kereta.", options: [{ jp: "おきます", romaji: "okimasu" }, { jp: "たちます", romaji: "tachimasu" }, { jp: "ねます", romaji: "nemasu" }, { jp: "きます", romaji: "kimasu" }], answer: 1, explain: "BENAR: すわります (duduk) ↔ たちます (berdiri)." },
+      { id: "rantv_10", type: "mcq", badge: "Ingatan · Lawan", prompt: "Lawan kata dari おぼえます (mengingat / menghafal) adalah...", promptRomaji: "おぼえます ↔ ?", sub: "Lupa tugas/payung.", options: [{ jp: "おわります", romaji: "owarimasu" }, { jp: "わすれます", romaji: "wasuremasu" }, { jp: "いれます", romaji: "iremasu" }, { jp: "しめます", romaji: "shimemasu" }], answer: 1, explain: "BENAR: おぼえます (mengingat/menghafal) ↔ わすれます (lupa)." }
+    ]
+  },
+  {
+    id: "sinonim_n5",
+    icon: "🔁",
+    title: "Sinonim & Persamaan Kata Dasar N5 (類義語・にた ことば)",
+    refSource: "Minna no Nihongo I (Bab 1–25) & Persiapan JFT A1",
+    summary: "Mengenali pasangan kata yang artinya berdekatan membantu menjawab soal JFT A1 dan menghindari kesalahan nuansa — misalnya kapan memakai とても vs たいへん, わかる vs しっている, atau すみません vs ごめんなさい.",
+    tip: "Ingat dua jebakan paling sering di N5: 1) きく punya 2 arti (mendengar dengan を vs bertanya kepada orang dengan に); 2) わかる berarti memahami maknanya (tidak pakai しる untuk kemampuan bahasa), sedangkan しっている berarti tahu informasi atau kenal seseorang.",
+    groups: [
+      {
+        name: "1. Kata Sifat & Adverbia Mirip",
+        items: [
+          { jp: "とても ≒ たいへん", kanji: "とても ≒ 大変", romaji: "totemo ≈ taihen", arti: "sangat — とても netral sehari-hari; たいへん sedikit lebih formal/tertulis" },
+          { jp: "すこし ≒ ちょっと", kanji: "少し ≒ ちょっと", romaji: "sukoshi ≈ chotto", arti: "sedikit — ちょっと lebih lisan & halus saat menolak atau meminta maaf" },
+          { jp: "たくさん ≒ おおい", kanji: "沢山 ≒ 多い", romaji: "takusan ≈ ooi", arti: "banyak — たくさん dipakai sebagai adverbia/benda; おおい adalah kata sifat い di predikat" },
+          { jp: "すぐ ≒ はやく", kanji: "すぐ ≒ 早く", romaji: "sugu ≈ hayaku", arti: "segera (tanpa menunda) vs cepat (kecepatan atau lebih awal waktunya)" },
+          { jp: "きれい ≒ うつくしい", kanji: "綺麗 ≒ 美しい", romaji: "kirei ≈ utsukushii", arti: "cantik / bersih harian (きれい termasuk KS-な!) vs indah mendalam (puitis/sastra)" }
+        ]
+      },
+      {
+        name: "2. Kata Kerja Mirip yang Sering Tertukar",
+        items: [
+          { jp: "みる ≒ よむ", kanji: "見る ≒ 読む", romaji: "miru ≈ yomu", arti: "melihat / menonton gambar & TV vs membaca teks (buku, koran, email)" },
+          { jp: "きく (dengar) ≒ きく (tanya)", kanji: "聞く ≒ 訊く", romaji: "kiku ≈ kiku", arti: "mendengar (おんがくを きく) vs bertanya (せんせいに きく) — bedakan dari partikel!" },
+          { jp: "はなす ≒ いう", kanji: "話す ≒ 言う", romaji: "hanasu ≈ iu", arti: "berbicara / bercakap / bahasa vs mengucapkan kata atau kalimat kutipan" },
+          { jp: "わかる ≒ しっている", kanji: "分かる ≒ 知っている", romaji: "wakaru ≈ shitte iru", arti: "mengerti / paham maknanya vs tahu informasi atau mengenal seseorang" },
+          { jp: "かえる ≒ もどる", kanji: "帰る ≒ 戻る", romaji: "kaeru ≈ modoru", arti: "pulang ke rumah / negara asal vs kembali ke titik atau tempat sebelumnya" }
+        ]
+      },
+      {
+        name: "3. Ungkapan & Nuansa Harian N5",
+        items: [
+          { jp: "もう ≒ すでに", kanji: "もう ≒ 既に", romaji: "mou ≈ sudeni", arti: "sudah — もう paling umum di lisan N5; すでに lebih resmi/tertulis" },
+          { jp: "いつも ≒ まいにち", kanji: "いつも ≒ 毎日", romaji: "itsumo ≈ mainichi", arti: "selalu (di setiap kesempatan) vs setiap hari (rutinitas harian)" },
+          { jp: "すみません ≒ ごめんなさい", kanji: "—", romaji: "sumimasen ≈ gomen nasai", arti: "maaf / permisi sopan ke siapa saja vs maaf akrab ke teman dekat atau keluarga" },
+          { jp: "おわる ≒ やめる", kanji: "終わる ≒ 辞める", romaji: "owaru ≈ yameru", arti: "selesai alami sampai akhir vs berhenti / menghentikan di tengah jalan" }
+        ]
+      }
+    ],
+    questions: [
+      { id: "rsin_1", type: "mcq", badge: "Adverbia · Formal", prompt: "Kata yang artinya sama dengan とても ('sangat') tetapi terdengar lebih formal atau tertulis adalah...", promptRomaji: "とても ≒ ?", sub: "Sering dipakai di berita/surat sopan.", options: [{ jp: "ちょっと", romaji: "chotto" }, { jp: "たいへん", romaji: "taihen" }, { jp: "いつも", romaji: "itsumo" }, { jp: "すぐ", romaji: "sugu" }], answer: 1, explain: "BENAR: たいへん (taihen) = sangat (lebih formal dari とても)." },
+      { id: "rsin_2", type: "mcq", badge: "Adverbia · Lisan", prompt: "Versi lebih lisan dan halus dari すこし ('sedikit') yang sering dipakai saat menolak tawaran adalah...", promptRomaji: "すこし ≒ ?", sub: "Contoh: あしたは （　） いそがしいです。", options: [{ jp: "ちょっと", romaji: "chotto" }, { jp: "もう", romaji: "mou" }, { jp: "たくさん", romaji: "takusan" }, { jp: "すでに", romaji: "sudeni" }], answer: 0, explain: "BENAR: ちょっと (chotto) adalah padanan lisan dari すこし yang sangat halus saat menolak ajakan." },
+      { id: "rsin_3", type: "mcq", badge: "Banyak · Pemakaian", prompt: "Pilih kalimat yang BENAR menggunakan kata sifat おおい ('banyak'):", promptRomaji: "たくさん vs おおい", sub: "おおい tidak bisa langsung menempel di depan KB dengan を!", options: [{ jp: "ひとが おおいです", romaji: "hito ga ooi desu" }, { jp: "おおい ひとを みました", romaji: "ooi hito o mimashita" }, { jp: "おおい りんごを たべます", romaji: "ooi ringo o tabemasu" }, { jp: "りんごが たくさん です", romaji: "ringo ga takusan desu" }], answer: 0, explain: "BENAR: ひとが おおいです (hito ga ooi desu). おおい dipakai sebagai predikat; untuk jumlah di depan kata kerja gunakan たくさん." },
+      { id: "rsin_4", type: "mcq", badge: "Kerja · Paham vs Tahu", prompt: "「にほんごが （　） か。」 (Apakah kamu mengerti bahasa Jepang?)", promptRomaji: "わかる vs しっている", sub: "Kemampuan memahami makna bahasa!", options: [{ jp: "わかります", romaji: "wakarimasu" }, { jp: "しっています", romaji: "shitte imasu" }, { jp: "よみます", romaji: "yomimasu" }, { jp: "もどります", romaji: "modorimasu" }], answer: 0, explain: "BENAR: わかります (wakarimasu) dipakai untuk kemampuan memahami bahasa/makna. しっています untuk mengetahui informasi atau mengenal orang." },
+      { id: "rsin_5", type: "mcq", badge: "Kerja · Pulang vs Kembali", prompt: "Untuk menyatakan 'pulang ke rumah / negara asal', kata kerja yang paling tepat adalah...", promptRomaji: "かえる vs もどる", sub: "Kembali ke tempat asal tinggal.", options: [{ jp: "かえる", romaji: "kaeru" }, { jp: "もどる", romaji: "modoru" }, { jp: "やめる", romaji: "yameru" }, { jp: "おわる", romaji: "owaru" }], answer: 0, explain: "BENAR: かえる (kaeru) = pulang ke rumah atau negara asal. もどる (modoru) = kembali ke titik sebelumnya." },
+      { id: "rsin_6", type: "mcq", badge: "Kerja · Bicara vs Ucap", prompt: "「わたしは えいごを （　） ことができます。」 (Saya bisa berbicara bahasa Inggris.)", promptRomaji: "はなす vs いう", sub: "Untuk kemampuan bahasa gunakan...", options: [{ jp: "いう", romaji: "iu" }, { jp: "はなす", romaji: "hanasu" }, { jp: "きく", romaji: "kiku" }, { jp: "みる", romaji: "miru" }], answer: 1, explain: "BENAR: はなす (hanasu) dipakai untuk bercakap-cakap atau berbicara suatu bahasa. いう (iu) untuk mengucapkan kalimat/kutipan." },
+      { id: "rsin_7", type: "mcq", badge: "Maaf · Kesopanan", prompt: "Ungkapan minta maaf yang paling aman dan sopan untuk orang asing, guru, atau atasan adalah...", promptRomaji: "すみません vs ごめんなさい", sub: "Bisa juga dipakai untuk 'permisi'!", options: [{ jp: "ごめんなさい", romaji: "gomen nasai" }, { jp: "すみません", romaji: "sumimasen" }, { jp: "やめます", romaji: "yamemasu" }, { jp: "もう", romaji: "mou" }], answer: 1, explain: "BENAR: すみません (sumimasen) sopan dipakai ke siapa saja (termasuk untuk memanggil pelayan atau permisi). ごめんなさい lebih akrab." },
+      { id: "rsin_8", type: "mcq", badge: "Kerja · Selesai vs Berhenti", prompt: "「しごとが 5じに （　）。」 (Pekerjaan selesai secara alami pada jam 5.)", promptRomaji: "おわる vs やめる", sub: "Tuntas sesuai jadwal.", options: [{ jp: "おわります", romaji: "owarimasu" }, { jp: "やめます", romaji: "yamemasu" }, { jp: "もどります", romaji: "modorimasu" }, { jp: "かります", romaji: "karimasu" }], answer: 0, explain: "BENAR: おわります (owarimasu) = selesai alami sampai akhir. やめます (yamemasu) = berhenti di tengah jalan atau menghentikan kebiasaan." },
+      { id: "rsin_9", type: "mcq", badge: "Kerja · Makna Ganda", prompt: "Pada kalimat 「せんせいに ききます」, arti kata きく adalah...", promptRomaji: "おんがくを きく vs せんせいに きく", sub: "Perhatikan partikel に sebelum きく!", options: [{ jp: "mendengar", romaji: "listen" }, { jp: "bertanya", romaji: "ask" }, { jp: "membaca", romaji: "read" }, { jp: "menulis", romaji: "write" }], answer: 1, explain: "BENAR: Dengan partikel に (kepada guru), ききます berarti 'bertanya'. Dengan を (おんがくを ききます), artinya 'mendengar'." },
+      { id: "rsin_10", type: "mcq", badge: "Waktu · Sudah", prompt: "「（　） ひるごはんを たべました。」 (Saya sudah makan siang.)", promptRomaji: "もう ≒ すでに", sub: "Kata sehari-hari paling umum di N5.", options: [{ jp: "もう", romaji: "mou" }, { jp: "いつも", romaji: "itsumo" }, { jp: "すぐ", romaji: "sugu" }, { jp: "ちょっと", romaji: "chotto" }], answer: 0, explain: "BENAR: もう (mou) = sudah (harian N5). Padanan lebih formal/tertulisnya adalah すでに (sudeni)." }
     ]
   }
 ];

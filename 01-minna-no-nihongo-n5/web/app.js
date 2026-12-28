@@ -1977,7 +1977,7 @@ import { createModalsView } from "./views/modals.js";
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION || "20261227-v75"}`).catch(() => {});
+        navigator.serviceWorker.register(`./sw.js?v=${ASSET_VERSION || "20261228-v76"}`).catch(() => {});
       });
     }
   }

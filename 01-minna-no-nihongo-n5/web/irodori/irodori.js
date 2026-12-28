@@ -7094,7 +7094,7 @@
       && window.location
       && (window.location.protocol === "https:" || window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
     ) {
-      const ver = S.ASSET_VERSION || "20261227-v75";
+      const ver = S.ASSET_VERSION || "20261228-v76";
       window.addEventListener("load", () => {
         navigator.serviceWorker.register(`../sw.js?v=${ver}`, { scope: "../" }).catch(() => {});
       });

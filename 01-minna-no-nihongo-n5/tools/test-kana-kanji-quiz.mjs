@@ -239,21 +239,21 @@ check("Paritas wiring PC (app.js) & Mobile (mobile.js) untuk v67", () => {
   assert.match(mobCode, /id="btnMobKjRetryWrong"/);
 });
 
-check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Referensi 23 topik (230 soal unik valid)", () => {
+check("Kelengkapan akhir N5: Fondasi 11 pilar (5 kategori + jembatan N4) + Referensi 26 topik (260 soal unik valid)", () => {
   const dataCtx = { window: {} };
   vm.createContext(dataCtx);
   vm.runInContext(fs.readFileSync(new URL("../web/data/fondasi-dasar.js", import.meta.url), "utf8"), dataCtx);
   vm.runInContext(fs.readFileSync(new URL("../web/data/referensi-minna.js", import.meta.url), "utf8"), dataCtx);
 
   const fd = dataCtx.window.MNN_FONDASI;
-  assert.equal(fd.sections.length, 10, "Fondasi wajib 10 pilar (Bab 0 + Kit Kalimat + Perubahan + 5W1H + Angka/Satuan)");
+  assert.equal(fd.sections.length, 11, "Fondasi wajib 11 pilar (Bab 0 + Kit Kalimat + Perubahan + 5W1H + Angka/Satuan + Jembatan N4)");
   assert.ok(Array.isArray(fd.categories) && fd.categories.length === 5, "Fondasi wajib 5 kategori tab");
   const validCatIds = new Set(fd.categories.map((c) => c.id));
   fd.sections.forEach((s) => {
     assert.ok(validCatIds.has(s.category), `Pilar ${s.id} category '${s.category}' tidak valid`);
   });
   const secIds = new Set(fd.sections.map((s) => s.id));
-  ["fondasi-transforms", "fondasi-5w1h", "fondasi-counters"].forEach((id) => {
+  ["fondasi-transforms", "fondasi-5w1h", "fondasi-counters", "fondasi-bridge-n4"].forEach((id) => {
     assert.ok(secIds.has(id), `Pilar Fondasi ${id} wajib ada`);
   });
   const trRaw = JSON.stringify(fd.sections.find((s) => s.id === "fondasi-transforms"));
@@ -278,8 +278,13 @@ check("Kelengkapan akhir N5: Fondasi 10 pilar (5 kategori + negatif lampau) + Re
   });
 
   const refs = dataCtx.window.MNN_REFERENCES;
-  assert.equal(refs.length, 23, "Referensi Minna I wajib 23 topik lengkap");
-  ["pronomina_kosoado", "konjungsi_n5"].forEach((reqId) => {
+  assert.equal(refs.length, 26, "Referensi Minna I wajib 26 topik lengkap");
+  const pronoRef = refs.find((r) => r.id === "pronomina_kosoado");
+  const pronoBlob = JSON.stringify(pronoRef.groups);
+  ["わたしの", "わたしの もの", "だれの", "じぶんで"].forEach((must) => {
+    assert.ok(pronoBlob.includes(must), `pronomina_kosoado wajib memuat kepemilikan/refleksif: ${must}`);
+  });
+  ["pronomina_kosoado", "konjungsi_n5", "imbuhan_dasar_n5", "antonim_doushi", "sinonim_n5"].forEach((reqId) => {
     const found = refs.find((r) => r.id === reqId);
     assert.ok(found, `Topik referensi baru ${reqId} wajib ada`);
     assert.equal(found.questions.length, 10, `Topik ${reqId} wajib tepat 10 soal`);

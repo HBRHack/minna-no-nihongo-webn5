@@ -800,8 +800,8 @@ if (!existsSync(swPath)) {
     fail("web/shared-core.js: ASSET_VERSION tidak ditemukan");
   } else if (cacheVerMatch[1] !== assetVerMatch[1]) {
     fail(`Versi tidak sinkron: sw.js CACHE_VERSION (${cacheVerMatch[1]}) !== shared-core.js ASSET_VERSION (${assetVerMatch[1]})`);
-  } else if (cacheVerMatch[1] !== "20261227-v75") {
-    fail(`Versi harus 20261227-v75 (ditemukan ${cacheVerMatch[1]})`);
+  } else if (cacheVerMatch[1] !== "20261228-v76") {
+    fail(`Versi harus 20261228-v76 (ditemukan ${cacheVerMatch[1]})`);
   }
 
   const requiredPrecache = [

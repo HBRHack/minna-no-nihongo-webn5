@@ -1588,6 +1588,188 @@ window.MNN_FONDASI = {
           feedbackWrong: "Payung memakai ～ほん (-hon), dengan pengecualian bunyi angka 3 → さんぼん (sanbon)."
         }
       ]
+    },
+    {
+      id: "fondasi-bridge-n4",
+      category: "kalimat",
+      badge: "Pilar 11 · Jembatan N5 → N4",
+      title: "Jembatan N5 → N4: Checklist 4 Modal Wajib Sebelum Bab 26–50",
+      summary: "Penutup seluruh N5 (Bab 1–25) sekaligus batu loncatan langsung menuju N4 (Bab 26–50). Jika 4 modal ini sudah mantap — Bentuk Biasa (普通形[ふつうけい]), Kepemilikan の・もの, Kompas Partikel Dasar, dan Peta Pola Lanjutan — maka belajar N4 akan terasa dua kali lebih ringan.",
+      why: "Di N4 Bab 26–50, hampir semua pola baru (〜んです, 〜はず, 〜ように, 〜のに, 〜らしい) menempel langsung pada Bentuk Biasa (普通形[ふつうけい]) dari N5. Pelajar yang melompat ke N4 tanpa mengunci 4 kelas kata bentuk biasa dan partikel dasar akan kewalahan di tengah jalan.",
+      analogy: "Anggap N5 sebagai fondasi lantai 1 rumahmu: 4 tiang sudutnya adalah Kata Kerja, Kata Sifat い, Kata Sifat な, dan Kata Benda dalam bentuk biasa. Tanpa mengunci baut ke-4 tiang itu, lantai 2 (N4) akan mudah goyang saat bertemu tata bahasa majemuk.",
+      microChunk: {
+        label: "Rumus Jembatan Wajib N5 → N4",
+        jp: "[普通形[ふつうけい] 4 クラス] ＋ [～んです / ～と おもいます / ～とき / ～まえに]",
+        romaji: "[Futsuukei 4 kelas] + [-ndesu / -to omoimasu / -toki / -mae ni]",
+        id: "Pastikan kamu bisa mengubah 4 kelas kata (KK, KS-い, KS-な, KB) ke positif/negatif/lampau/negatif-lampau tanpa ragu sebelum membuka N4 Bab 26."
+      },
+      groups: [
+        {
+          label: "1. Rekap Bentuk Biasa (普通形[ふつうけい]) 4 Kelas Kata",
+          rows: [
+            {
+              form: "Kata Kerja (動詞[どうし])",
+              romaji: "nomu / nomanai / nonda / nomanakatta",
+              formula: "のむ / のまない / のんだ / のまなかった",
+              formulaRomaji: "nomu / nomanai / nonda / nomanakatta",
+              meaning: "Di N4, bentuk ini langsung dipakai di depan ～んです, ～よう, ～かもしれない, ～のに, dan ～こと.",
+              example: "あした いく。／ きのう いかなくて、ざんねんだった。",
+              exampleRomaji: "Ashita iku. / Kinou ikanakute, zannen datta.",
+              exampleId: "Besok pergi. / Kemarin tidak pergi, sayang sekali."
+            },
+            {
+              form: "Kata Sifat い (い形容詞[けいようし])",
+              romaji: "takai / takakunai / takakatta / takakunakatta",
+              formula: "たかい / たかくない / たかかった / たかくなかった（いい → よくない）",
+              formulaRomaji: "takai / takakunai / takakatta / takakunakatta (ii → yokunai)",
+              meaning: "Cukup lepas です dari bentuk sopan! Wajib hafal pengecualian いい → よ (yo) untuk semua perubahan.",
+              example: "きのうの てんきは よかった。／ さむくなかった。",
+              exampleRomaji: "Kinou no tenki wa yokatta. / Samukunakatta.",
+              exampleId: "Cuaca kemarin bagus. / Tidak dingin."
+            },
+            {
+              form: "Kata Sifat な & Kata Benda (な形容詞[けいようし]・名詞[めいし])",
+              romaji: "da / ja nai / datta / ja nakatta",
+              formula: "だ / じゃない / だった / じゃなかった（～な・～の sebelum ～んです/～ので!）",
+              formulaRomaji: "da / ja nai / datta / ja nakatta (-na / -no sebelum -ndesu / -node)",
+              meaning: "Jebakan nomor 1 di N4: だ (da) WAJIB berubah jadi な (na) sebelum ～んです / ～ので / ～のに (contoh: ひまな んです, あめな ので)!",
+              example: "あしたは あめだ。→ あしたは あめな んです。",
+              exampleRomaji: "Ashita wa ame da. → Ashita wa ame na n desu.",
+              exampleId: "Besok hujan. → Soalnya besok hujan."
+            }
+          ]
+        },
+        {
+          label: "2. Kepemilikan の・もの & Kompas Partikel Dasar",
+          rows: [
+            {
+              form: "Kepemilikan & Refleksif",
+              romaji: "watashi no / watashi no mono / dare no / jibun de",
+              formula: "わたしの ＋ KB   |   わたしの もの   |   だれの？   |   じぶんで",
+              formulaRomaji: "watashi no + KB | watashi no mono | dare no? | jibun de",
+              meaning: "Siapkan refleks my/mine/whose/by myself sebelum masuk ke kalimat penerima/pemberi dan pasif di N4.",
+              example: "これは わたしの ものです。／ じぶんで やります。",
+              exampleRomaji: "Kore wa watashi no mono desu. / Jibun de yarimasu.",
+              exampleId: "Ini milikku. / Saya kerjakan sendiri."
+            },
+            {
+              form: "5 Partikel Penentu Arah (に・で・を・は・が)",
+              romaji: "ni / de / o / wa / ga",
+              formula: "に (diam/tujuan/waktu) · で (tempat aksi/alat) · を (objek/keluar) · は (topik) · が (subjek baru/bisa/suka)",
+              formulaRomaji: "ni / de / o / wa / ga",
+              meaning: "Modal mutlak saat belajar pasangan kata kerja otomatis vs sengaja (自動詞[じどうし]・他動詞[たどうし]) di N4 Bab 29.",
+              example: "えきで でんしゃを おります。／ にほんごが わかります。",
+              exampleRomaji: "Eki de densha o orimasu. / Nihongo ga wakarimasu.",
+              exampleId: "Turun kereta di stasiun. / Mengerti bahasa Jepang."
+            }
+          ]
+        },
+        {
+          label: "3. Peta Pola N5 yang Langsung Naik Level di N4 Bab 26–50",
+          rows: [
+            {
+              form: "～ことができます → Bentuk Potensial (可能形[かのうけい])",
+              romaji: "hanasu koto ga dekimasu → hanasemasu",
+              formula: "N5: はなす ことが できます  →  N4 (Bab 27): はなせます",
+              formulaRomaji: "N5: hanasu koto ga dekimasu → N4 (Bab 27): hanasemasu",
+              meaning: "Ekspresi kemampuan N5 diringkas menjadi 1 kata di N4, tetap memakai partikel が (ga).",
+              example: "わたしは かんじが よめます。",
+              exampleRomaji: "Watashi wa kanji ga yomemasu.",
+              exampleId: "Saya bisa membaca kanji."
+            },
+            {
+              form: "～から (Alasan) → ～んです / ～ので / ～のに",
+              romaji: "-kara → -ndesu / -node / -noni",
+              formula: "N5: あめですから  →  N4 (Bab 26/39/45): あめな んです / あめな ので",
+              formulaRomaji: "N5: ame desu kara → N4 (Bab 26/39/45): ame na n desu / ame na node",
+              meaning: "Menambah nuansa sopan, objektif, dan penjelasan alasan alami dalam percakapan kerja Jepang.",
+              example: "ねつが あるので、やすみます。",
+              exampleRomaji: "Netsu ga aru node, yasumimasu.",
+              exampleId: "Karena demam, saya izin istirahat."
+            },
+            {
+              form: "～あげます/もらいます/くれます → Keigo (敬語[けいご])",
+              romaji: "agemasu/moraimasu/kuremasu → keigo (Bab 41, 49–50)",
+              formula: "N5 (Bab 24): ～て もらいます  →  N4 (Bab 41/49): ～て いただきます / そんけいご・けんじょうご",
+              formulaRomaji: "N5 (Bab 24): -te moraimasu → N4 (Bab 41/49): -te itadakimasu",
+              meaning: "Kompas memberi-menerima N5 diperluas menjadi bahasa hormat dunia kerja di akhir N4.",
+              example: "しゃちょうに おしえて いただきました。",
+              exampleRomaji: "Shachou ni oshiete itadakimashita.",
+              exampleId: "Saya diajari oleh direktur."
+            }
+          ]
+        }
+      ],
+      nonExamples: [
+        {
+          rightJp: "あしたは やすみな んです。",
+          rightRomaji: "Ashita wa yasumi na n desu.",
+          rightId: "Soalnya besok libur.",
+          wrongJp: "あしたは やすみだ んです。",
+          wrongRomaji: "Ashita wa yasumi da n desu.",
+          why: "Di depan ～んです (ndan), ～ので (node), dan ～のに (noni), Kata Benda & KS-な memakai な (na), BUKAN だ (da)!"
+        },
+        {
+          rightJp: "きのうの しけんは よくなかったです。",
+          rightRomaji: "Kinou no shiken wa yokunakatta desu.",
+          rightId: "Ujian kemarin tidak bagus.",
+          wrongJp: "きのうの しけんは いくなかったです。",
+          wrongRomaji: "Kinou no shiken wa ikunakatta desu.",
+          why: "いい selalu berubah lewat akar よ (yo): よくない / よかった / よくなかった."
+        },
+        {
+          rightJp: "でんしゃを おります。",
+          rightRomaji: "Densha o orimasu.",
+          rightId: "Turun dari kereta.",
+          wrongJp: "でんしゃに おります。",
+          wrongRomaji: "Densha ni orimasu.",
+          why: "Naik memakai に (でんしゃに のります), sedangkan turun/keluar memakai を (でんしゃを おります)."
+        }
+      ],
+      miniCheck: [
+        {
+          id: "fc_br_1",
+          prompt: "Saat masuk ke pola N4 ～んです, perubahan Kata Benda やすみ (libur) yang BENAR adalah...",
+          promptJp: "あしたは （　　　　） んです。",
+          promptRomaji: "Ashita wa ( _____ ) n desu.",
+          options: [
+            { jp: "やすみだ", romaji: "yasumi da" },
+            { jp: "やすみな", romaji: "yasumi na" },
+            { jp: "やすみの", romaji: "yasumi no" }
+          ],
+          answer: 1,
+          feedbackRight: "Tepat! Kata Benda dan KS-な wajib memakai な (na) di depan ～んです, ～ので, dan ～のに.",
+          feedbackWrong: "Ingat jebakan N5→N4: だ (da) berubah menjadi な (na) sebelum ～んです → やすみな んです."
+        },
+        {
+          id: "fc_br_2",
+          prompt: "Bentuk negatif lampau biasa (普通形[ふつうけい]) dari いい (bagus) adalah...",
+          promptJp: "きのうは てんきが （　　　　）。",
+          promptRomaji: "Kinou wa tenki ga ( _____ ).",
+          options: [
+            { jp: "いくなかった", romaji: "ikunakatta" },
+            { jp: "よくなかった", romaji: "yokunakatta" },
+            { jp: "よかったじゃない", romaji: "yokatta ja nai" }
+          ],
+          answer: 1,
+          feedbackRight: "Benar! いい selalu memakai akar よ (yo): よくない → よくなかった.",
+          feedbackWrong: "Pengecualian wajib N5: jangan pernah membentuk いい dari い → gunakan akar よ (よくなかった)."
+        },
+        {
+          id: "fc_br_3",
+          prompt: "Partikel yang tepat untuk kalimat 'Turun dari bus di depan stasiun' adalah...",
+          promptJp: "えきの まえで バス（　） おります。",
+          promptRomaji: "Eki no mae de basu ( _ ) orimasu.",
+          options: [
+            { jp: "を", romaji: "o" },
+            { jp: "に", romaji: "ni" },
+            { jp: "で", romaji: "de" }
+          ],
+          answer: 0,
+          feedbackRight: "Mantap! Keluar atau turun dari kendaraan memakai partikel を (o).",
+          feedbackWrong: "Naik memakai に (バスに のります), tetapi turun memakai を (バスを おります)."
+        }
+      ]
     }
   ],
   tricks: [

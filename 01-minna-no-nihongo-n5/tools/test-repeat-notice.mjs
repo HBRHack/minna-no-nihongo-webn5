@@ -218,7 +218,7 @@ check("versi cache PWA konsisten: sw.js = ASSET_VERSION (v75), dan tidak ada ver
   const sw = fs.readFileSync(new URL("../web/sw.js", import.meta.url), "utf8");
   const swVersion = (sw.match(/CACHE_VERSION = "([^"]+)"/) || [])[1];
   assert.equal(swVersion, S.ASSET_VERSION);
-  assert.equal(S.ASSET_VERSION, "20261227-v75");
+  assert.equal(S.ASSET_VERSION, "20261228-v76");
   const files = [
     "../web/index.html",
     "../web/jft/index.html",

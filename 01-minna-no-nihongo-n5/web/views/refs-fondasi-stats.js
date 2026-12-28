@@ -1,9 +1,9 @@
 /**
  * Modul View Referensi, Fondasi, Kaiwa Kasual, Mensetsu 33, & Statistik N5 (Zero-Build Native ES Module)
  * Diekstrak dari web/app.js (Fase 5):
- * - Referensi Minna N5 (23 topik termasuk pronomina_kosoado & konjungsi_n5)
+ * - Referensi Minna N5 (26 topik termasuk pronomina_kosoado, konjungsi_n5, imbuhan_dasar_n5, antonim_doushi, sinonim_n5)
  * - Kuis Kaiwa (Buku & Kasual), Kaiwa Kasual (20 skenario)
- * - Fondasi Dasar (10 pilar), Mensetsu 33, & Statistik Progres
+ * - Fondasi Dasar (11 pilar), Mensetsu 33, & Statistik Progres
  *
  * Pola arsitektur: Context Injection (0 circular import ke app.js).
  */
@@ -144,7 +144,7 @@ export function createRefsFondasiStatsView(ctx) {
   }
 
   const REF_GROUPS = [
-    { id: "waktu_angka", label: "🔢 Angka, Waktu & Tata Bahasa", ids: ["angka", "tanggal", "tanya_adverbia", "antonim", "konjugasi_partikel", "pronomina_kosoado", "konjungsi_n5"] },
+    { id: "waktu_angka", label: "🔢 Angka, Waktu & Tata Bahasa", ids: ["angka", "tanggal", "tanya_adverbia", "antonim", "antonim_doushi", "sinonim_n5", "imbuhan_dasar_n5", "konjugasi_partikel", "pronomina_kosoado", "konjungsi_n5"] },
     { id: "keseharian", label: "🏠 Rumah, Makanan & Tubuh", ids: ["warna", "makanan", "keluarga", "tubuh", "olahraga", "rumah"] },
     { id: "kota_kerja", label: "🚉 Kota, Transpor & Profesi", ids: ["stasiun", "kota", "profesi", "atm_pos", "lalu_lintas", "depato_libur"] },
     { id: "budaya_mensetsu", label: "🎭 Salam, Budaya & Mensetsu", ids: ["budaya", "aisatsu", "survival", "aksi_sapaan", "mensetsu"] }

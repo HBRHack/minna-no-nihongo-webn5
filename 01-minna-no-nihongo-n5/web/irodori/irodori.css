@@ -64,13 +64,27 @@ body {
 
 ruby {
   ruby-position: over;
+  ruby-align: center;
+  line-height: 2.75;
+  margin: 0 0.16em;
 }
 
 rt {
-  font-size: 0.56em;
-  color: var(--ir-ink-muted);
-  font-weight: 500;
-  letter-spacing: 0.01em;
+  font-size: 0.88em;
+  color: #0f172a;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  padding-bottom: 0.2em;
+}
+
+html[data-theme="dark"] rt {
+  color: #ffffff;
+}
+
+.ir-hero h1 rt,
+.ir-flash-jp rt {
+  font-size: 0.68em;
 }
 
 code {
